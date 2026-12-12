@@ -5,10 +5,6 @@ export function toTitleCase(input?: string) {
   return input.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1));
 }
 
-export function typeAccentVar(_type?: string) {
-  return 'var(--accent)';
-}
-
 export function renderAuthorsBold(authors: string) {
   // This function will be used by components, returning the processed data
   try {

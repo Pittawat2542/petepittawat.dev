@@ -4,7 +4,7 @@ import {
   type BlogCoverDecorationLayer,
   type BlogCoverDecorationTone,
   type BlogCoverSpec,
-} from '@/lib/blog-cover';
+} from '../../../lib/blog-cover';
 
 interface BlogCoverDecorationsProps {
   readonly spec: BlogCoverSpec;

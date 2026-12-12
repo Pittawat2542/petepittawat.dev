@@ -2,6 +2,8 @@ import { SEARCH_OPEN_EVENT } from '@/scripts/openSearch';
 import { requiredElement } from './dom';
 
 export function createDetails(root: HTMLElement) {
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
   const dialog = requiredElement<HTMLDialogElement>(root, '[data-listing-dialog]');
   const content = requiredElement(dialog, '[data-dialog-content]');
   let active: HTMLElement | null = null;
@@ -12,6 +14,29 @@ export function createDetails(root: HTMLElement) {
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', dialog.id);
+  }
+
+  // Watch both the available width and the links, including changes after fonts load.
+  const links = new ResizeObserver(entries => {
+    const rows = new Set(
+      entries.map(({ target }) => target.closest('.collection-card__resources'))
+    );
+    for (const row of rows) {
+      if (!row) continue;
+      const [first, second] = row.querySelectorAll('a');
+      if (!first || !second) continue;
+      const gap = parseFloat(window.getComputedStyle(row).columnGap);
+      row.toggleAttribute(
+        'data-pair-fits',
+        first.getBoundingClientRect().width + second.getBoundingClientRect().width + gap <=
+          row.getBoundingClientRect().width
+      );
+    }
+  });
+  for (const row of root.querySelectorAll('.collection-card__resources')) {
+    if (row.childElementCount < 2) continue;
+    links.observe(row);
+    for (const link of row.querySelectorAll('a')) links.observe(link);
   }
 
   function open(node: HTMLElement, trigger?: HTMLButtonElement) {
@@ -63,21 +88,34 @@ export function createDetails(root: HTMLElement) {
   }
 
   // Native buttons provide click, Enter and Space activation. Leave links alone.
-  root.addEventListener('click', event => {
-    if (!(event.target instanceof Element)) return;
-    const trigger = event.target.closest<HTMLButtonElement>('button[data-details-trigger]');
-    const node = trigger?.closest<HTMLElement>('[data-listing-item]');
-    if (trigger && node) open(node, trigger);
-  });
-  dialog.addEventListener('close', restore);
-  dialog.addEventListener('click', event => {
-    if (
-      event.target === dialog ||
-      (event.target instanceof Element && event.target.closest('[data-close-details]'))
-    )
-      close();
-  });
-  window.addEventListener(SEARCH_OPEN_EVENT, close);
-  window.addEventListener('pagehide', close);
-  return { open, close };
+  root.addEventListener(
+    'click',
+    event => {
+      if (!(event.target instanceof Element)) return;
+      const trigger = event.target.closest<HTMLButtonElement>('button[data-details-trigger]');
+      const node = trigger?.closest<HTMLElement>('[data-listing-item]');
+      if (trigger && node) open(node, trigger);
+    },
+    options
+  );
+  dialog.addEventListener('close', restore, options);
+  dialog.addEventListener(
+    'click',
+    event => {
+      if (
+        event.target === dialog ||
+        (event.target instanceof Element && event.target.closest('[data-close-details]'))
+      )
+        close();
+    },
+    options
+  );
+  window.addEventListener(SEARCH_OPEN_EVENT, close, options);
+  window.addEventListener('pagehide', close, options);
+  function dispose() {
+    close();
+    links.disconnect();
+    controller.abort();
+  }
+  return { open, close, dispose };
 }

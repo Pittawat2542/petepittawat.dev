@@ -28,7 +28,6 @@ export async function buildBlogListing(locale: 'en' | 'th') {
     };
     return {
       post,
-      state,
       meta,
       series: series.get(post.id),
     };

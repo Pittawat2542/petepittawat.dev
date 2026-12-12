@@ -55,7 +55,7 @@ test('site actions use one approved Button variant', async t => {
           if (el.matches('[role="combobox"], .language-switcher__option')) return false;
           return (
             !el.classList.contains('site-button') ||
-            ['primary', 'outline', 'subtle'].filter(name =>
+            ['primary', 'soft', 'outline', 'subtle'].filter(name =>
               el.classList.contains('site-button--' + name)
             ).length !== 1
           );
@@ -152,19 +152,44 @@ test('article tags are navigable links and card badges are static labels', async
   await linked.press('Enter');
   await page.waitForURL(url => url.pathname.replace(/\/$/, '') === destination);
   await page.goto('/projects/');
-  const label = page.locator('.media-card__body span.site-badge').first();
+  const label = page.locator('.media-card__badges span.site-badge').first();
   assert.equal(await label.evaluate(el => el.tabIndex), -1);
   const spacing = await label.evaluate(el => {
     const style = getComputedStyle(el);
     return [parseFloat(style.paddingInlineStart), parseFloat(style.paddingBlockStart)];
   });
   assert.ok(spacing[0] > spacing[1] && spacing[1] > 0, 'badge padding survives the page reset');
-  await label.hover();
+  // Cover badges are decorative and pass pointer events through to the artwork.
+  await label.evaluate(el => el.scrollIntoView({ block: 'center' }));
+  const badgeBox = await label.boundingBox();
+  await page.mouse.move(badgeBox.x + badgeBox.width / 2, badgeBox.y + badgeBox.height / 2);
   assert.deepEqual((await label.evaluate(feedback)).slice(0, 2), ['none', 'none']);
   await page.goto('/about/');
   const rule = page.locator('.site-rule').first();
   assert.equal((await rule.boundingBox()).height, 1);
   assert.equal(await rule.getAttribute('role'), 'none');
+});
+
+test('About renders basic cards without media wrappers or hydration', async t => {
+  const page = await open(t, '/about/', 390, { javaScriptEnabled: false });
+  const cards = page.locator('.about-page section.card-surface');
+  assert.ok(await cards.count());
+  assert.equal(
+    await cards.locator('.media-card__media, .media-card__body, astro-island').count(),
+    0
+  );
+  await page.locator('section.card-surface.spotlight-card > .milestone-timeline').waitFor();
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(
+      await cards.evaluateAll(elements =>
+        elements.every(
+          el =>
+            getComputedStyle(el).padding === '0px' && el.getBoundingClientRect().right <= innerWidth
+        )
+      )
+    );
+  }
 });
 
 test('About and footer social links use small decorative brand marks', async t => {
@@ -204,22 +229,41 @@ test('archive counts and code languages use static badges in both article langua
   }
 });
 
-test('resource links keep their labels and use small brand marks across collections', async t => {
+test('collection cards offer direct links and show tags and resource icons in details', async t => {
   const page = await open(t, '/projects/');
   for (const path of ['projects', 'publications', 'talks']) {
     await page.goto('/' + path + '/');
-    const links = page.locator('main a.site-button').filter({ has: page.locator('.brand-icon') });
+    const card = page.locator('[data-featured-list] .collection-card');
+    const links = card.locator('.collection-card__resources a');
     assert.ok(await links.count(), path);
+    assert.equal(await card.locator('.site-tag, .brand-icon').count(), 0);
+    await card.locator('.media-card__details').click();
+    const dialog = page.getByRole('dialog');
+    assert.equal(await dialog.locator('h3').innerText(), await card.locator('h3').innerText());
+    assert.equal(await dialog.locator('header').innerText(), await card.locator('h3').innerText());
     assert.ok(
-      await links.evaluateAll(els =>
-        els.every(
-          el =>
-            el.textContent.trim() &&
-            el.querySelector('.brand-icon[data-size="sm"] svg[aria-hidden="true"]')
-        )
-      ),
-      path
+      await dialog
+        .locator('.card-details-modal__body > .card-details-modal__tags:first-child .site-tag')
+        .count()
     );
+    assert.equal(
+      await dialog.locator('img').getAttribute('src'),
+      await card.locator('img').getAttribute('src')
+    );
+    const destinations = await dialog
+      .locator('footer a')
+      .evaluateAll(els => els.map(el => el.href));
+    for (const link of await links.all()) {
+      assert.ok((await link.innerText()).trim());
+      assert.ok(destinations.includes(await link.evaluate(el => el.href)));
+    }
+    if (path === 'projects') {
+      await dialog
+        .locator('footer .brand-icon[data-size="sm"] svg[aria-hidden="true"]')
+        .first()
+        .waitFor();
+    }
+    await page.keyboard.press('Escape');
   }
 });
 
@@ -492,6 +536,245 @@ test('research and search lead to original articles and local permalinks remain 
   }
 });
 
+test('Generated card covers follow live color scheme changes without JavaScript', async t => {
+  const page = await open(t, '/projects/', 1280, { javaScriptEnabled: false, colorScheme: 'dark' });
+  for (const collection of ['projects', 'publications', 'talks', 'blog']) {
+    if (collection !== 'projects') await page.goto('/' + collection + '/');
+    const image = page.locator('[data-featured-list] .card-cover img').first();
+    const original = await image.getAttribute('src');
+    const box = await image.boundingBox();
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme });
+      const path = colorScheme === 'light' ? original.replace(/\.webp$/, '.light.webp') : original;
+      // Poll from the test runner because page scripts are disabled.
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline) {
+        const current = await image.evaluate(img => img.complete && img.currentSrc);
+        if (current && new URL(current).pathname === path) break;
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      await image.evaluate(img => img.decode());
+      const state = await image.evaluate(img => ({
+        path: new URL(img.currentSrc).pathname,
+        width: img.naturalWidth,
+      }));
+      assert.deepEqual(state, { path, width: 1200 });
+      assert.deepEqual(await image.boundingBox(), box);
+    }
+  }
+});
+
+test('Generated card covers retain a fallback without JavaScript when images fail', async t => {
+  const page = await open(t, '/', 1280, { javaScriptEnabled: false });
+  await page.route('**/visual/cards/**/*.webp', route => route.abort());
+  for (const collection of ['projects', 'publications', 'talks', 'blog']) {
+    await page.goto('/' + collection + '/');
+    const cover = page.locator('[data-featured-list] .card-cover').first();
+    await cover.waitFor();
+    const state = await cover.evaluate(el => {
+      const image = el.querySelector('img');
+      return {
+        failed: image.complete && !image.naturalWidth,
+        fallback: getComputedStyle(el).backgroundImage.includes('radial-gradient'),
+        priority: image.fetchPriority,
+        alt: image.alt,
+        height: el.getBoundingClientRect().height,
+      };
+    });
+    assert.ok(state.failed && state.fallback && state.height > 0, collection);
+    assert.equal(state.priority, 'high');
+    assert.equal(state.alt, '');
+  }
+});
+
+test('Linked cards and nested actions use the input hover tint and focus border', async t => {
+  const page = await open(t, '/blog/');
+  for (const route of ['/blog/', '/projects/']) {
+    if (route !== '/blog/') await page.goto(route);
+    const card = page.locator('.media-card:visible').first();
+    const target = route === '/blog/' ? card : card.locator('button.media-card__details');
+    const appearance = () =>
+      card.evaluate(el => {
+        const style = getComputedStyle(el);
+        return { fill: style.backgroundColor, border: style.borderColor, shadow: style.boxShadow };
+      });
+    await page.mouse.move(1, 1);
+    const rest = await appearance();
+    assert.match(rest.fill, /\/ 0\.78\)/);
+    await target.hover();
+    const hover = await appearance();
+    assert.notEqual(hover.fill, rest.fill);
+    assert.notEqual(hover.border, rest.border);
+    assert.equal(hover.shadow, 'none');
+    await page.mouse.move(1, 1);
+    await target.focus();
+    assert.deepEqual(await appearance(), { ...rest, border: hover.border });
+  }
+});
+
+test('Only featured cards highlight View details when hovering the title', async t => {
+  const page = await open(t, '/projects/');
+  for (const featured of [true, false]) {
+    const card = page
+      .locator(
+        featured
+          ? '.project-card.media-card--featured:visible'
+          : '.project-card:not(.media-card--featured):visible'
+      )
+      .first();
+    const details = card.locator('.media-card__details');
+    const fill = () =>
+      details.evaluate(async el => {
+        await Promise.all(el.getAnimations().map(a => a.finished.catch(() => {})));
+        return getComputedStyle(el).backgroundColor;
+      });
+    await page.mouse.move(1, 1);
+    const rest = await fill();
+    await card.locator('h3').first().hover();
+    const grouped = await fill();
+    assert.equal(grouped !== rest, featured);
+    if (featured) {
+      await details.hover();
+      assert.equal(await fill(), grouped);
+    }
+  }
+});
+
+test('Featured BlogCard fits complete excerpt lines below a top-aligned heading', async t => {
+  const page = await open(t, '/');
+  for (const path of ['/', '/blog/']) {
+    if (path !== '/') await page.goto(path);
+    const card = page.locator('.blog-card--featured-essay').first();
+    await card.locator('p').evaluate(p => {
+      p.textContent = (p.textContent + ' ').repeat(8);
+    });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const metrics = await card.evaluate(el => {
+        const body = el.querySelector('.media-card__body');
+        const p = el.querySelector('p');
+        const line = parseFloat(getComputedStyle(p).lineHeight);
+        return {
+          top:
+            el.querySelector('h3').getBoundingClientRect().top - body.getBoundingClientRect().top,
+          padding: parseFloat(getComputedStyle(body).paddingTop),
+          available: Math.floor((p.parentElement.getBoundingClientRect().height + 0.1) / line),
+          lines: Math.round(p.getBoundingClientRect().height / line),
+          clamp: Number(getComputedStyle(p).webkitLineClamp),
+        };
+      });
+      assert.ok(Math.abs(metrics.top - metrics.padding) < 1);
+      assert.ok(metrics.available >= 3);
+      assert.equal(metrics.lines, metrics.available);
+      assert.equal(metrics.clamp, metrics.available);
+    }
+  }
+});
+
+test('BlogCard artwork fades toward the copy at each layout size', async t => {
+  const page = await open(t, '/blog/');
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const list of ['featured', 'grid']) {
+      const card = page.locator(`[data-${list}-list] .blog-card:visible`).first();
+      const art = card.locator('.card-art');
+      const mask = await art.evaluate(el => getComputedStyle(el).maskImage);
+      const image = await art.boundingBox();
+      const body = await card.locator('.media-card__body').boundingBox();
+      assert.match(mask, /linear-gradient/);
+      if (list === 'featured' && width >= 1024) {
+        assert.match(mask, /to right/);
+        assert.ok(image.x < body.x && image.x + image.width > body.x);
+      } else {
+        assert.doesNotMatch(mask, /to right/);
+        assert.ok(image.y < body.y && image.y + image.height > body.y);
+      }
+    }
+  }
+});
+
+test('BlogCard hover zooms the cover, moves the arrow and respects reduced motion', async t => {
+  const page = await open(t, '/blog/', 1280, { reducedMotion: 'no-preference' });
+  const card = page.locator('a.blog-card').first();
+  const content = () =>
+    card.evaluate(async el => {
+      await Promise.all(
+        el
+          .getAnimations({ subtree: true })
+          .filter(a => a instanceof CSSTransition)
+          .map(a => a.finished)
+      );
+      return [
+        ...el.querySelectorAll('h3, p, time, .media-card__badges, .media-card__footer span'),
+      ].map(child => {
+        const css = getComputedStyle(child);
+        return [css.color, css.backgroundColor, css.translate, css.scale, css.rotate];
+      });
+    });
+  const arrow = card.locator('.blog-card__arrow');
+  const zoom = () => card.locator('.card-cover').evaluate(el => getComputedStyle(el).scale);
+  const offset = () => arrow.evaluate(el => getComputedStyle(el).translate);
+  assert.equal(await card.locator('time .lucide-calendar').count(), 1);
+  assert.equal(await card.locator('.blog-card__footer .lucide-clock-3').count(), 1);
+  const badge = card.locator('.media-card__media [data-slot=badge]');
+  const mediaBox = await card.locator('.media-card__media').boundingBox();
+  const badgeBox = await badge.boundingBox();
+  assert.ok(Math.abs(mediaBox.x + mediaBox.width - badgeBox.x - badgeBox.width - 12) < 1);
+  assert.ok(Math.abs(badgeBox.y - mediaBox.y - 12) < 1);
+  await card.locator('h3 + time').waitFor();
+  assert.doesNotMatch(await card.innerText(), /(Thai|English) (edition|only)/i);
+  assert.ok(
+    await card.evaluate(
+      el =>
+        Math.abs(el.querySelector('.media-card__media').clientWidth / el.clientWidth - 0.5) < 0.01
+    )
+  );
+  await card.scrollIntoViewIfNeeded();
+  await page.mouse.move(1, 1);
+  const rest = await content();
+  assert.equal(await zoom(), '1');
+  assert.equal(await offset(), 'none');
+  await card.locator('h3').hover();
+  assert.deepEqual(await content(), rest);
+  assert.equal(await zoom(), '1.035');
+  assert.equal(await offset(), '4px');
+  await page.mouse.move(1, 1);
+  await content();
+  assert.equal(await zoom(), '1');
+  assert.equal(await offset(), 'none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await card.locator('.media-card__media').hover();
+  assert.equal(await zoom(), 'none');
+  assert.equal(await offset(), 'none');
+  assert.equal(await card.evaluate(el => getComputedStyle(el).textDecorationLine), 'none');
+});
+
+test('Compact blog badges stay at the top right of the card across breakpoints', async t => {
+  const page = await open(t, '/');
+  const cards = page.locator('.blog-card--compact-note');
+  assert.ok(await cards.count());
+  for (const width of [390, 720, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const card of await cards.all()) {
+      const box = await card.boundingBox();
+      const badge = await card.locator('.site-badge').boundingBox();
+      const heading = await card.locator('h3').boundingBox();
+      const date = await card.locator('time').boundingBox();
+      assert.ok(Math.abs(box.x + box.width - badge.x - badge.width) <= 26);
+      assert.ok(Math.abs(badge.y - box.y) <= 26);
+      assert.ok(heading.x + heading.width <= badge.x || heading.y >= badge.y + badge.height);
+      assert.ok(date.y >= heading.y + heading.height);
+      const clock = card.locator('.lucide-clock-3');
+      if (await clock.count()) {
+        const calendar = await card.locator('.lucide-calendar').boundingBox();
+        const reading = await clock.boundingBox();
+        assert.ok(reading.x > calendar.x && Math.abs(reading.y - calendar.y) < 1);
+      }
+    }
+  }
+});
+
 test('keyboard users can see focus on a blog card', async t => {
   const page = await open(t, '/blog/');
   const card = page.locator('a.blog-card').first();
@@ -617,7 +900,11 @@ test('collection summaries, tags and overflow actions fit above the next card se
                 content.selectNodeContents(child);
                 const clipped = child.matches('.site-button')
                   ? content.getBoundingClientRect().bottom > rect.bottom + 1
-                  : child.scrollHeight > child.clientHeight + 1;
+                  : child.scrollHeight > child.clientHeight + 1 &&
+                    !(
+                      child.matches('[data-card-description]') &&
+                      Number(getComputedStyle(child).webkitLineClamp) >= 3
+                    );
                 return (
                   rect.height > 0 &&
                   (rect.bottom > box.bottom + 1 || rect.right > box.right + 1 || clipped)
@@ -630,9 +917,45 @@ test('collection summaries, tags and overflow actions fit above the next card se
       if (width === 390) {
         const card = page.locator('[data-featured-list] .media-card');
         const media = await card.locator('.media-card__media').boundingBox();
-        const tags = await card.locator('[data-adaptive-overflow]').last().boundingBox();
-        assert.ok(media.y > tags.y + tags.height, path + ' tags touch the image');
+        const heading = await card.locator('h3').boundingBox();
+        assert.ok(heading.y >= media.y + media.height, path + ' title touches the image');
       }
+    }
+  }
+});
+
+test('collection footers keep direct links and details on one line', async t => {
+  const page = await open(t, '/publications/');
+  for (const path of ['/publications/', '/talks/', '/projects/']) {
+    await page.goto(path);
+    // Exercise offscreen cards too, regardless of the browser's rendering budget.
+    await page.addStyleTag({
+      content: '[data-listing-item] {content-visibility:visible !important}',
+    });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1440, 320, 390, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(
+        () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      );
+      const errors = await page.locator('.collection-card:visible').evaluateAll(cards => {
+        return cards
+          .filter(card => {
+            const details = card.querySelector('.media-card__details').getBoundingClientRect();
+            const links = card.querySelectorAll('.collection-card__resources a');
+            return [...links].some(link => {
+              if (getComputedStyle(link).visibility === 'hidden') return false;
+              const rect = link.getBoundingClientRect();
+              return (
+                rect.right > details.left ||
+                Math.abs(rect.top - details.top) > 1 ||
+                rect.height > details.height + 1
+              );
+            });
+          })
+          .map(card => card.querySelector('h3').innerText);
+      });
+      assert.deepEqual(errors, [], path + ' at ' + width);
     }
   }
 });
@@ -838,27 +1161,6 @@ test('homepage cards align their headings and actions across the row', async t =
   }
 });
 
-test('Generated card covers follow live color scheme changes without JavaScript', async t => {
-  const page = await open(t, '/projects/', 1280, { javaScriptEnabled: false, colorScheme: 'dark' });
-  for (const collection of ['projects', 'publications', 'talks', 'blog']) {
-    if (collection !== 'projects') await page.goto('/' + collection + '/');
-    const image = page.locator('[data-featured-list] .card-cover img').first();
-    const original = await image.getAttribute('src');
-    const box = await image.boundingBox();
-    for (const colorScheme of ['light', 'dark']) {
-      await page.emulateMedia({ colorScheme });
-      const path = colorScheme === 'light' ? original.replace(/\.webp$/, '.light.webp') : original;
-      await t.waitFor(async () => {
-        const loaded = await image.evaluate(img =>
-          img.complete && img.naturalWidth === 1200 ? img.currentSrc : ''
-        );
-        assert.ok(loaded.endsWith(path), `Expected ${path}, got ${loaded}`);
-      });
-      assert.deepEqual(await image.boundingBox(), box);
-    }
-  }
-});
-
 test('archive controls use the shared springs and respect motion changes', async t => {
   const page = await open(t, '/blog/?lang=en', 1280, { reducedMotion: 'no-preference' });
   const timing = (selector, pseudo) =>
@@ -872,7 +1174,7 @@ test('archive controls use the shared springs and respect motion changes', async
   const spring = await timing('.language-switcher__track', '::before');
   assert.equal(spring[0], '0.24s');
   assert.match(spring[1], /^linear\(.*1\.02/);
-  const cover = await timing('.blog-card .card-cover img');
+  const cover = await timing('.blog-card .card-cover');
   assert.equal(cover[0], '0.3s');
   assert.match(cover[1], /^linear\(/);
   assert.doesNotMatch(cover[1], /1\.0[1-9]/);
@@ -909,6 +1211,34 @@ test('archive controls use the shared springs and respect motion changes', async
   await menu.waitFor();
   assert.equal(await menu.evaluate(el => el.getAnimations().length), 0);
   assert.equal(await menu.evaluate(el => getComputedStyle(el).opacity), '1');
+});
+
+test('Search and listing dialogs blur the backdrop and dismiss on outside clicks', async t => {
+  const page = await open(t, '/projects/', 1280, { reducedMotion: 'no-preference' });
+  const search = page.locator('#open-search-desktop');
+  await search.click();
+  const panel = page.getByRole('dialog', { name: 'Site Search' });
+  await panel.waitFor();
+  assert.equal(
+    await page.locator('.site-dialog-overlay').evaluate(el => getComputedStyle(el).backdropFilter),
+    'blur(14px)'
+  );
+  await page.mouse.click(10, 10);
+  await panel.waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement?.id === 'open-search-desktop');
+  const trigger = page.locator('button[data-details-trigger]:visible').first();
+  await trigger.click();
+  const details = page.locator('[data-listing-dialog]');
+  await details.waitFor();
+  assert.equal(
+    await details.evaluate(el => getComputedStyle(el, '::backdrop').backdropFilter),
+    'blur(14px)'
+  );
+  await details.locator('h3').click();
+  assert.ok(await details.isVisible());
+  await page.mouse.click(10, 10);
+  await details.waitFor({ state: 'hidden' });
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
 });
 
 test('detail dialogs restore focus and survive reopening during exit', async t => {

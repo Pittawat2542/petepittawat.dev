@@ -20,10 +20,7 @@ const featured = entries.find(entry => entry.meta.id === featuredId);
   {featured && (
     <BlogCard
       post={featured.post}
-      featured
       presentation="featured"
-      tone="editorial"
-      languageState={featured.state}
       seriesInfo={featured.series}
       listingMeta={featured.meta}
     />
@@ -35,8 +32,6 @@ const featured = entries.find(entry => entry.meta.id === featuredId);
     .map(entry => (
       <BlogCard
         post={entry.post}
-        tone="editorial"
-        languageState={entry.state}
         seriesInfo={entry.series}
         listingMeta={entry.meta}
         hidden={!visibleIds.has(entry.meta.id)}

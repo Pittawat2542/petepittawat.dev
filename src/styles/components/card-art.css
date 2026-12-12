@@ -1,0 +1,51 @@
+:is(.blog-card, .collection-card) .media-card__media {
+  overflow: visible;
+  background: none;
+}
+
+:is(.blog-card, .collection-card) .media-card__media::after {
+  content: none;
+}
+
+:is(.blog-card, .collection-card) .media-card__media > .card-art {
+  width: auto;
+  height: auto;
+}
+
+/* Keep the fade stationary while the artwork zooms beneath it. */
+:is(.blog-card, .collection-card) .card-art {
+  position: absolute;
+  inset: var(--card-art-inset, 0 0 -3rem);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    var(--card-fade, to bottom),
+    black 42%,
+    #000b 62%,
+    #0002 84%,
+    transparent
+  );
+}
+
+:is(.blog-card, .collection-card) .media-card__badges {
+  top: var(--space-3);
+  right: var(--space-3);
+  left: auto;
+  max-width: calc(100% - 2 * var(--space-3));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-art > :is(.blog-cover-root, .card-cover) {
+    scale: var(--card-cover-scale, 1);
+    transition: scale var(--motion-duration-slow) var(--motion-spring-settle);
+  }
+
+  :is(.blog-card, .collection-card)[data-state='Hover'] {
+    --card-cover-scale: 1.035;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.blog-card, .collection-card):hover {
+      --card-cover-scale: 1.035;
+    }
+  }
+}

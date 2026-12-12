@@ -1,250 +1,170 @@
-import { Badge } from '@/components/ui/core/badge';
-import type { CSSProperties, FC } from 'react';
-import { memo, useMemo } from 'react';
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
-
-import { BlogCardContent } from '@/components/ui/blog/BlogCardContent';
-import CardVisualPanel from './CardVisualPanel';
+import { ArrowRight, ArrowUpRight, BookOpen, Calendar, Clock3 } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import { Tag } from '../core/Tag';
+import CardCover from './CardCover';
 import { blogCardSpec } from '@/lib/card-visual';
-import { BlogCardTag } from '@/components/ui/blog/BlogCardTag';
+import { Badge } from '@/components/ui/core/badge';
 import { getBlogCoverCssVariables, resolveBlogCoverSpec } from '@/lib/blog-cover';
 import {
-  getBlogExclusiveLocaleLabel,
   getBlogTranslationKey,
   getBlogPostRouteSlug,
   getBlogPostDestination,
-  type BlogPostLanguageState,
 } from '@/lib/blog-translations';
+import { estimateReadingMetrics } from '@/lib/reading-time';
+import '@/styles/components/blog-card.css';
 import type { BlogPost } from '@/types';
 import type { ListingItem, SeriesInfo } from '@/lib/listing';
 import { cn } from '@/lib/utils';
-import { useBlogCardSeries } from '@/lib/useBlogCardSeries';
-import MediaContentCard from './MediaContentCard';
+import Card from './Card';
 import { featuredClasses } from './cardPresentation';
 
-/**
- * Blog post card component properties
- */
 interface BlogCardProps {
-  readonly listingMeta?: ListingItem | undefined;
+  readonly post: BlogPost;
+  readonly presentation?: 'standard' | 'featured' | 'compact';
+  readonly listingMeta?: ListingItem;
   readonly seriesInfo?: SeriesInfo | undefined;
-  readonly hidden?: boolean | undefined;
-  /** The blog post data to display */
-  readonly post: { id: string; collection: 'blog'; data: BlogPost['data'] };
-  /** Whether this card should be displayed with featured styling */
-  readonly featured?: boolean | undefined;
-  /** Homepage/editorial presentation variant. */
-  readonly presentation?: 'standard' | 'featured' | 'compact' | undefined;
-  /** Estimated reading time in minutes. */
-  readonly readingTimeMin?: number | undefined;
-  /** Array of all posts used to calculate series information */
-  readonly allPosts?:
-    readonly { id: string; collection: 'blog'; data: BlogPost['data'] }[] | undefined;
-  /** Locale-aware translation state for this card */
-  readonly languageState?:
-    BlogPostLanguageState<{ id: string; collection: 'blog'; data: BlogPost['data'] }> | undefined;
-  /** Additional CSS classes to apply */
-  readonly className?: string | undefined;
-  /** Inline styles to apply */
-  readonly style?: CSSProperties | undefined;
-  /** Presentational tone for page-specific styling */
-  readonly tone?: 'default' | 'editorial' | undefined;
+  readonly hidden?: boolean;
+  readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
-/**
- * A responsive blog post card component with glass morphism effects.
- *
- * Features:
- * - Glass morphism design with hover effects
- * - Responsive layout with consistent vertical presentation
- * - Series detection and display
- * - Optimized with React.memo for performance
- * - Accessible with proper ARIA labels
- *
- * @param props - The component props
- * @returns A memoized blog card component
- */
-const BlogCardComponent: FC<BlogCardProps> = ({
+export function BlogCard({
   post,
-  featured = false,
-  presentation,
-  readingTimeMin,
-  allPosts = [],
-  languageState,
+  presentation = 'standard',
   className,
   style,
   listingMeta,
   seriesInfo,
   hidden,
-}) => {
-  const resolvedPresentation = presentation ?? (featured ? 'featured' : 'standard');
-  const isEditorialFeature = resolvedPresentation === 'featured';
-  const isCompact = resolvedPresentation === 'compact';
-  const legacySeries = useBlogCardSeries(post, seriesInfo ? [] : allPosts);
-  const { isPartOfSeries, partNumber, totalParts, seriesTitle } = seriesInfo ?? legacySeries;
-  const fallbackTag = post.data.tags?.[0] ?? 'Article';
-  const coverSpec = useMemo(
-    () =>
-      resolveBlogCoverSpec({
-        title: post.data.title,
-        excerpt: post.data.excerpt,
-        lang: post.data.lang,
-        routeSlug: getBlogPostRouteSlug(post),
-        tags: post.data.tags,
-        pubDate: post.data.pubDate,
-      }),
-    [post]
+}: BlogCardProps) {
+  const featured = presentation === 'featured';
+  const compact = presentation === 'compact';
+  const { title, excerpt, pubDate, lang, tags, externalUrl } = post.data;
+  const spec = resolveBlogCoverSpec({
+    title,
+    excerpt,
+    lang,
+    tags,
+    pubDate,
+    routeSlug: getBlogPostRouteSlug(post),
+  });
+  const minutes =
+    !externalUrl && post.body ? estimateReadingMetrics(post.body).readingTimeMin : undefined;
+  const Arrow = externalUrl ? ArrowUpRight : ArrowRight;
+
+  const date = (
+    <time className="blog-card__detail type-meta text-white/75" dateTime={pubDate.toISOString()}>
+      <Calendar size={15} aria-hidden="true" />
+      {pubDate.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        timeZone: 'UTC',
+      })}
+    </time>
   );
-  const mergedStyle: CSSProperties = {
-    ...getBlogCoverCssVariables(coverSpec.theme),
-    ...style,
-  } as CSSProperties;
-  const languageLabel = languageState?.isFallback
-    ? getBlogExclusiveLocaleLabel(post.data.lang)
-    : post.data.lang === 'th'
-      ? 'Thai edition'
-      : 'English edition';
-  const href = getBlogPostDestination(post);
-  const ctaLabel = resolvedPresentation === 'standard' ? 'Continue reading' : 'Read essay';
+  const readingTime = minutes && (
+    <span className="blog-card__detail">
+      <Clock3 size={15} aria-hidden="true" />
+      {lang === 'th' ? `อ่าน ${minutes} นาที` : `${minutes} min read`}
+    </span>
+  );
+
+  const action = (
+    <span
+      className={cn('blog-card__detail text-sm font-semibold text-white', !compact && 'ml-auto')}
+    >
+      <span>{externalUrl ? 'Read externally' : lang === 'th' ? 'อ่านบทความ' : 'Read article'}</span>
+      <Arrow className="blog-card__arrow" size={17} aria-hidden="true" />
+    </span>
+  );
+
+  const badge =
+    seriesInfo?.isPartOfSeries && seriesInfo.seriesTitle ? (
+      <Badge>
+        <BookOpen size={12} className="shrink-0" aria-hidden="true" />
+        {seriesInfo.seriesTitle}
+        {seriesInfo.totalParts > 0 && (
+          <span>
+            ({seriesInfo.partNumber}/{seriesInfo.totalParts})
+          </span>
+        )}
+      </Badge>
+    ) : tags?.[0] ? (
+      <Tag tag={tags[0]} />
+    ) : (
+      <Badge>Article</Badge>
+    );
 
   return (
     <li
       id={listingMeta?.id}
       data-listing-item={listingMeta ? true : undefined}
       data-meta={listingMeta ? JSON.stringify(listingMeta) : undefined}
-      data-featured={listingMeta ? String(isEditorialFeature) : undefined}
+      data-featured={listingMeta ? String(featured) : undefined}
       hidden={hidden}
       className={cn(
         'flex h-full min-w-0',
-        isEditorialFeature && featuredClasses.blogItem,
-        isCompact && 'latest-blog__compact-item'
+        featured && featuredClasses.blogItem,
+        compact && 'latest-blog__compact-item'
       )}
     >
-      <MediaContentCard
+      <Card
         as="a"
         accent="var(--blog-cover-accent, var(--accent-blog))"
-        featured={featured || isEditorialFeature}
+        featured={featured}
         className={cn(
-          'blog-card blog-card--editorial w-full',
-          isEditorialFeature && featuredClasses.blogCard,
-          isCompact && 'blog-card--compact-note',
+          'blog-card w-full',
+          featured && featuredClasses.blogCard,
+          compact && 'blog-card--compact-note',
           className
         )}
-        style={mergedStyle}
-        href={href}
-        target={post.data.externalUrl ? '_blank' : undefined}
-        rel={post.data.externalUrl ? 'noopener noreferrer' : undefined}
-        aria-label={`Read ${post.data.externalUrl ? 'external ' : ''}blog post: ${post.data.title}`}
+        style={{ ...getBlogCoverCssVariables(spec.theme), ...style }}
+        href={getBlogPostDestination(post)}
+        target={externalUrl ? '_blank' : undefined}
+        rel={externalUrl ? 'noopener noreferrer' : undefined}
+        aria-label={`Read ${externalUrl ? 'external ' : ''}blog post: ${title}`}
         media={
-          <CardVisualPanel
-            spec={blogCardSpec(getBlogTranslationKey(post))}
-            className="mb-0 [aspect-ratio:auto] h-full rounded-none border-0 shadow-none"
-            priority={featured || isEditorialFeature}
-          />
+          <div className="card-art">
+            <CardCover spec={blogCardSpec(getBlogTranslationKey(post))} priority={featured} />
+          </div>
         }
-        mediaClassName={
-          isEditorialFeature
-            ? featuredClasses.blogMedia
-            : isCompact
-              ? 'blog-card__media--compact-note'
-              : undefined
-        }
-        bodyClassName={isCompact ? 'blog-card__body--compact-note' : undefined}
-        footerClassName={
-          resolvedPresentation === 'standard' ? undefined : featuredClasses.blogFooter
-        }
-        mediaBadges={
-          <>
-            <BlogCardTag
-              isPartOfSeries={isPartOfSeries}
-              {...(seriesTitle && { seriesTitle })}
-              partNumber={partNumber}
-              totalParts={totalParts}
-              fallbackTag={fallbackTag}
-            />
-            {!isCompact && <Badge className="uppercase">{languageLabel}</Badge>}
-            {post.data.externalUrl && (
-              <Badge>
-                <ExternalLink size={12} aria-hidden="true" />
-                External
-              </Badge>
-            )}
-          </>
-        }
+        mediaBadges={badge}
+        footerClassName={presentation === 'standard' ? undefined : featuredClasses.blogFooter}
         footer={
           <div
-            data-blog-footer={listingMeta ? true : undefined}
             className={cn(
-              'type-meta flex items-center gap-4 text-white/72',
-              resolvedPresentation === 'standard' ? 'justify-between' : 'justify-end'
+              'blog-card__footer type-meta text-white/75',
+              compact && 'blog-card__compact-row'
             )}
           >
-            {resolvedPresentation === 'standard' || listingMeta ? (
-              <span data-card-year className="media-card__label">
-                {post.data.pubDate.toLocaleDateString('en-us', { year: 'numeric' })}
-              </span>
-            ) : null}
-            <span className="ease-settle inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-white transition-colors duration-(--motion-duration-fast) group-hover:text-[color:var(--card-accent,var(--accent))]">
-              {listingMeta ? (
-                <>
-                  <span data-standard-cta>Continue reading</span>
-                  <span data-featured-cta>Read essay</span>
-                </>
-              ) : (
-                ctaLabel
-              )}
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white/82 transition-[translate,background-color,color,border-color] group-hover:border-[color:var(--card-accent,var(--accent))]/28 group-hover:bg-[color:var(--card-accent,var(--accent))] group-hover:text-slate-950 motion-safe:group-hover:translate-x-[3px] md:h-9 md:w-9">
-                <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
-              </span>
-            </span>
+            {compact ? (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {date}
+                {readingTime}
+              </div>
+            ) : (
+              readingTime
+            )}
+            {compact ? <div className="blog-card__action">{action}</div> : action}
           </div>
         }
       >
-        <BlogCardContent
-          title={post.data.title}
-          excerpt={post.data.excerpt}
-          pubDate={post.data.pubDate}
-          lang={post.data.lang}
-          readingTimeMin={readingTimeMin}
-          tone="editorial"
-          presentation={resolvedPresentation}
-          {...(languageState?.isFallback
-            ? { languageBadgeLabel: getBlogExclusiveLocaleLabel(post.data.lang) }
-            : {})}
-          isPartOfSeries={isPartOfSeries}
-          seriesTitle={seriesTitle ?? ''}
-          partNumber={partNumber}
-          totalParts={totalParts}
-          fallbackTag={fallbackTag}
-          showTag={false}
-        />
-      </MediaContentCard>
+        <div className={cn('blog-card__copy space-y-3', !compact && 'md:space-y-4')}>
+          <h3
+            lang={lang}
+            className={cn('type-card-title font-semibold text-white', compact && 'line-clamp-3')}
+          >
+            {title}
+          </h3>
+          {!compact && date}
+          <div className="blog-card__excerpt type-body text-left text-white/68">
+            <p lang={lang} className={compact ? 'line-clamp-2' : 'line-clamp-3'}>
+              {excerpt}
+            </p>
+          </div>
+        </div>
+      </Card>
     </li>
   );
-};
-
-/**
- * Memoized blog card component for optimal performance.
- *
- * The component is memoized with a custom comparison function that checks:
- * - Post id (primary identifier)
- * - Featured status
- * - CSS classes and all posts reference
- *
- * This prevents unnecessary re-renders when parent components update
- * but the card's essential props remain unchanged.
- */
-export const BlogCard = memo(BlogCardComponent, (prevProps, nextProps) => {
-  // Custom comparison for better performance
-  return (
-    prevProps.post.id === nextProps.post.id &&
-    prevProps.featured === nextProps.featured &&
-    prevProps.presentation === nextProps.presentation &&
-    prevProps.readingTimeMin === nextProps.readingTimeMin &&
-    prevProps.languageState === nextProps.languageState &&
-    prevProps.className === nextProps.className &&
-    prevProps.allPosts === nextProps.allPosts &&
-    prevProps.tone === nextProps.tone
-  );
-});
-BlogCard.displayName = 'BlogCard';
+}

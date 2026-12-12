@@ -343,18 +343,7 @@
   --blog-index-empty-border: color-mix(in oklab, var(--white) 10%, transparent);
 
   /* Shared media card */
-  --media-card-radius: var(--editorial-radius);
-  --media-card-media-radius: calc(var(--media-card-radius) - 1px);
-  --media-card-surface: var(--panel-background);
-  --media-card-border: var(--border-default);
-  --media-card-hover-border: color-mix(
-    in oklab,
-    var(--card-accent, var(--accent)) 36%,
-    var(--white) 10%
-  );
-  --media-card-shadow: none;
-  --media-card-shadow-hover: none;
-  --media-card-focus-ring: var(--focus-ring);
+  --media-card-media-radius: calc(var(--radius-card) - 1px);
   --media-card-media-aspect: 16 / 7;
   --media-card-padding: var(--inset-card);
   --media-card-footer-padding-y: var(--space-4);

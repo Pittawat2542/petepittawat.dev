@@ -1,7 +1,7 @@
 ---
 import { Badge } from '@/components/ui/core/badge';
 import { Milestone } from 'lucide-react';
-import GlassCard from '@/components/ui/core/GlassCard.astro';
+import Card from '@/components/ui/cards/Card';
 import type { AboutTimelineItem } from '@/lib/content';
 
 interface Props {
@@ -34,7 +34,7 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
   </div>
 
   <div class="milestones-grid">
-    <GlassCard variant="glow" className="spotlight-card">
+    <Card padding="none" className="spotlight-card">
       <span class="eyebrow">{milestones.spotlightTitle}</span>
       <ol class="milestone-timeline">
         {spotlightTimeline.map(item => (
@@ -47,9 +47,9 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
           </li>
         ))}
       </ol>
-    </GlassCard>
+    </Card>
 
-    <GlassCard variant="premium" className="journey-card">
+    <Card padding="none" className="journey-card">
       <h3>{milestones.educationTitle}</h3>
       <div class="journey-card__group">
         {milestones.educationEntries.map(entry => (
@@ -62,7 +62,7 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
           </div>
         ))}
       </div>
-    </GlassCard>
+    </Card>
   </div>
 
   <details class="timeline-details">

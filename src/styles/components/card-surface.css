@@ -1,0 +1,102 @@
+/* Match Input's glass fill while keeping the card gradient over it. */
+.card-surface {
+  --card-fill: color-mix(in oklab, var(--color-surface) var(--brand-nav-opacity), transparent);
+  --card-hover-fill: color-mix(in oklab, var(--text-primary) 8%, var(--color-surface));
+  background-color: var(--card-fill);
+}
+
+/* Keep the highlight behind the content and the pointer target stationary. */
+a.card-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+a.card-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: radial-gradient(ellipse at 100% 100%, var(--brand-primary), transparent 75%);
+  opacity: var(--card-highlight, 0);
+}
+
+a.card-surface:hover {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-surface:not(:focus-visible, :has(:focus-visible)) {
+    transition:
+      background-color var(--motion-duration-fast) ease,
+      border-color var(--motion-duration-fast) ease;
+  }
+
+  a.card-surface::before {
+    transition: opacity var(--motion-duration-normal) ease;
+  }
+
+  a.card-surface:active:not(:focus-visible)::before {
+    transition-duration: var(--motion-duration-press);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.card-surface:hover {
+    --card-highlight: 0.12;
+  }
+
+  .card-surface:is(a[href], button:enabled, [role='button'], .media-card--featured):hover,
+  .card-surface:has(:is(a[href], button:enabled):hover) {
+    --card-fill: color-mix(in oklab, var(--card-hover-fill) var(--brand-nav-opacity), transparent);
+    border-color: var(--color-accent-primary);
+  }
+}
+
+a.card-surface:active:not(:focus-visible)::before {
+  opacity: 0.24;
+}
+
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  a.card-surface::before {
+    content: none;
+  }
+}
+
+.card-surface:focus-within {
+  border-color: var(--color-accent-primary);
+}
+
+.card-surface:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .card-surface:focus-within {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+}
+
+.media-card__badges {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 5;
+  display: flex;
+  max-width: calc(100% - 2 * var(--space-4));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-icon);
+  pointer-events: none;
+}
+
+/* Keep media labels readable over light and dark covers. */
+.media-card__badges .site-badge:not(.site-tag) {
+  color: var(--brand-dark-ink);
+  background: color-mix(in srgb, var(--brand-dark-canvas) var(--brand-nav-opacity), transparent);
+  backdrop-filter: var(--brand-nav-filter);
+}

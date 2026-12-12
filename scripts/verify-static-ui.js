@@ -58,42 +58,41 @@ export default async function verifyStaticUi(page) {
       'back-to-top remains active at the top'
     );
   });
-  await check('featured transitions honor card-provided overflow limits', async () => {
-    await page.goto(`${origin}/projects/`);
-    const { title, total } = await page.evaluate(() => {
-      const item = [...document.querySelectorAll('[data-grid-list] [data-listing-item]')].find(
-        node => JSON.parse(node.dataset['meta']).tags.length >= 4
-      );
-      const row = item.querySelector('[data-adaptive-overflow]');
-      row.dataset['overflowMax'] = '2';
-      row.dataset['overflowFeaturedMax'] = '3';
-      const { title, tags } = JSON.parse(item.dataset['meta']);
-      return { title, total: tags.length };
-    });
-    await page.locator('[data-listing-query] input').fill(title);
+  await check('publication citations retain author credit when featured and restored', async () => {
+    await page.goto(`${origin}/publications/`);
+    const cards = page.locator('.publication-card');
+    assert(
+      !(await cards.locator('[data-card-overflow-more]').count()),
+      'unexpected overflow counter'
+    );
+    const bylines = cards.locator('.publication-byline');
+    assert((await bylines.count()) === (await cards.count()), 'missing publication citations');
+    assert(
+      (await bylines.locator('strong').count()) === (await cards.count()),
+      'missing author highlight'
+    );
+    const citation = page
+      .locator('[data-grid-list] .publication-card')
+      .filter({ hasText: /et\s+al\./ })
+      .first();
+    const title = await citation.locator('h3').innerText();
+    const authors = await citation.locator('.publication-byline').innerText();
+    const query = page.locator('[data-listing-query] input');
+    await query.fill(title);
+    const featured = page.locator('[data-featured-list]');
+    await featured.getByRole('heading', { name: title, exact: true }).waitFor();
+    assert(
+      (await featured.locator('.publication-byline').innerText()) === authors,
+      'citation changed on promotion'
+    );
+    await query.fill('');
     await page
-      .locator('[data-featured-list]')
+      .locator('[data-grid-list]')
       .getByRole('heading', { name: title, exact: true })
       .waitFor();
-    const row = page.locator('[data-featured-list] [data-adaptive-overflow]');
     assert(
-      (await row.locator('[data-card-overflow-item]:visible').count()) === 2,
-      'featured limit is hard-coded instead of read from the card'
-    );
-    assert(
-      (await row.locator('[data-card-overflow-more]').innerText()) === '+' + (total - 2) + ' more',
-      'featured overflow count is wrong'
-    );
-    await page.locator('[data-listing-query] input').fill('');
-    const demoted = page
-      .locator('[data-grid-list] [data-listing-item]')
-      .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
-    await demoted.waitFor();
-    assert(
-      (await demoted
-        .locator('[data-adaptive-overflow] [data-card-overflow-item]:visible')
-        .count()) === 1,
-      'normal overflow limit is ignored after demotion'
+      (await citation.locator('.publication-byline').innerText()) === authors,
+      'citation changed on demotion'
     );
   });
   for (const route of ['projects', 'publications', 'talks']) {

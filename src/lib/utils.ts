@@ -46,7 +46,7 @@ export function getAccentColorVar(accent: string): string {
  *
  * @example
  * ```tsx
- * <Card style={createAccentStyle('blue-500')} />
+ * <div style={createAccentStyle('blue-500')} />
  * ```
  */
 export function createAccentStyle(accent: string): CSSProperties {

@@ -1,18 +1,16 @@
 import { Separator } from '@/components/ui/core/separator';
-import { Button } from '@/components/ui/navigation/Button';
 import { BlogCardOverlays } from '@/components/ui/blog/BlogCardOverlays';
 import '@/styles/components/media-card.css';
 import { cn, createAccentStyle } from '@/lib/utils';
-import { ArrowRight } from 'lucide-react';
 import { featuredClasses } from './cardPresentation';
-import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 
-interface MediaContentCardProps extends HTMLAttributes<HTMLElement> {
-  readonly accent: string;
-  readonly media: ReactNode;
+interface CardProps extends HTMLAttributes<HTMLElement> {
+  readonly accent?: string;
+  readonly media?: ReactNode;
+  readonly padding?: 'default' | 'compact' | 'none';
   readonly mediaBadges?: ReactNode | undefined;
   readonly footer?: ReactNode | undefined;
-  readonly detailsTitle?: string;
   readonly featured?: boolean | undefined;
   readonly as?: ElementType | undefined;
   readonly bodyClassName?: string | undefined;
@@ -26,12 +24,18 @@ interface MediaContentCardProps extends HTMLAttributes<HTMLElement> {
   readonly children: ReactNode;
 }
 
-export default function MediaContentCard({
+const spacing = {
+  default: 'p-6 md:p-8',
+  compact: 'p-4',
+  none: 'p-0',
+};
+
+export default function Card({
   accent,
+  padding = 'default',
   media,
   mediaBadges,
   footer,
-  detailsTitle,
   featured = false,
   as,
   className,
@@ -42,46 +46,44 @@ export default function MediaContentCard({
   children,
   style,
   ...rest
-}: MediaContentCardProps) {
-  const Component = as ?? 'article';
-  const cardStyle = {
-    ...createAccentStyle(accent),
-    ...style,
-  } as CSSProperties;
+}: CardProps) {
+  const hasMedia = media != null && media !== false;
+  const hasFooter = Boolean(footer);
+  const structured = hasMedia || hasFooter;
+  const Component = as ?? (structured ? 'article' : 'section');
+  const cardStyle = accent ? { ...createAccentStyle(accent), ...style } : style;
+
+  if (!structured) {
+    return (
+      <Component
+        {...rest}
+        className={cn('card-surface text-card-foreground', spacing[padding], className)}
+        style={cardStyle}
+      >
+        {children}
+      </Component>
+    );
+  }
 
   return (
     <Component
       {...rest}
-      className={cn(
-        'media-card',
-        as === 'a' && 'group',
-        featured && featuredClasses.card,
-        className
-      )}
+      className={cn('card-surface media-card', featured && featuredClasses.card, className)}
       style={cardStyle}
     >
       {overlayIntensity === 'default' && (
         <BlogCardOverlays accent="var(--card-accent)" intensity={overlayIntensity} />
       )}
-      <div className={cn('media-card__media', mediaClassName)}>
-        {media}
-        {mediaBadges ? <div className="media-card__badges">{mediaBadges}</div> : null}
-      </div>
+      {hasMedia && (
+        <div className={cn('media-card__media', mediaClassName)}>
+          {media}
+          {mediaBadges ? <div className="media-card__badges">{mediaBadges}</div> : null}
+        </div>
+      )}
       <div className={cn('media-card__body', bodyClassName)}>{children}</div>
-      {footer || detailsTitle ? (
+      {hasFooter ? (
         <div className={cn('media-card__footer', footerClassName)}>
           <Separator className="absolute inset-x-0 top-0" />
-          {detailsTitle && (
-            <Button
-              variant="outline"
-              type="button"
-              className="media-card__details"
-              data-details-trigger
-              aria-label={`View details for ${detailsTitle}`}
-            >
-              View details <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-          )}
           {footer}
         </div>
       ) : null}

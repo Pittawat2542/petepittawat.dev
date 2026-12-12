@@ -1,6 +1,6 @@
 ---
 import { Activity, Handshake, Mic } from 'lucide-react';
-import GlassCard from '@/components/ui/core/GlassCard.astro';
+import Card from '@/components/ui/cards/Card';
 
 interface Props {
   currentWork: {
@@ -27,7 +27,7 @@ const { currentWork } = Astro.props as Props;
   </div>
 
   <div class="current-work-grid">
-    <GlassCard variant="premium" className="current-work-card current-work-card--primary">
+    <Card padding="none" className="current-work-card current-work-card--primary">
       <div class="current-work-card__body">
         <span class="eyebrow text-[color:var(--accent)]">Current focus</span>
         <ul class="current-work-list">
@@ -39,9 +39,9 @@ const { currentWork } = Astro.props as Props;
           ))}
         </ul>
       </div>
-    </GlassCard>
+    </Card>
 
-    <GlassCard variant="premium" className="current-work-card">
+    <Card padding="none" className="current-work-card">
       <div class="current-work-card__body">
         <div class="current-work-card__title">
           <Handshake className="h-4 w-4 text-[color:var(--accent)]" />
@@ -56,9 +56,9 @@ const { currentWork } = Astro.props as Props;
           ))}
         </ul>
       </div>
-    </GlassCard>
+    </Card>
 
-    <GlassCard variant="premium" className="current-work-card">
+    <Card padding="none" className="current-work-card">
       <div class="current-work-card__body">
         <div class="current-work-card__title">
           <Mic className="h-4 w-4 text-[color:var(--accent)]" />
@@ -73,6 +73,6 @@ const { currentWork } = Astro.props as Props;
           ))}
         </ul>
       </div>
-    </GlassCard>
+    </Card>
   </div>
 </section>

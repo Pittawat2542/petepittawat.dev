@@ -1,6 +1,6 @@
 ---
 import { Activity, Flame, Globe, Layers, ShieldCheck, BadgeCheck } from 'lucide-react';
-import GlassCard from '@/components/ui/core/GlassCard.astro';
+import Card from '@/components/ui/cards/Card';
 import type { ResearchThemeIcon } from '@/data/site/copy';
 
 interface Props {
@@ -36,13 +36,13 @@ const themeIconMap = {
     {focusAreas.items.map(theme => {
       const Icon = themeIconMap[theme.icon] || BadgeCheck;
       return (
-        <GlassCard variant="premium" className="theme-card">
+        <Card padding="none" className="theme-card">
           <div class="theme-card__icon" aria-hidden="true">
             <Icon className="h-9 w-9" />
           </div>
           <h3>{theme.title}</h3>
           <p>{theme.description}</p>
-        </GlassCard>
+        </Card>
       );
     })}
   </div>

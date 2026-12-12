@@ -1,11 +1,10 @@
-import { resolveVisibleItemCount } from './cardOverflow';
+import { resolveVisibleItemCount, setItemHidden } from '../core/itemOverflow';
 
 /** Shared by build-rendered cards and their browser presentation updates. */
 export const featuredClasses = {
   card: 'media-card--featured',
   blogCard: 'blog-card--featured-essay',
   blogItem: 'latest-blog__featured-item',
-  blogMedia: 'blog-card__media--featured-essay',
   blogFooter: 'blog-card__footer--editorial-note',
 } as const;
 
@@ -14,13 +13,16 @@ export function updateCardPresentation(node: HTMLElement, featured: boolean) {
   node.dataset['featured'] = String(featured);
   const card = node.querySelector<HTMLElement>('.media-card');
   card?.classList.toggle(featuredClasses.card, featured);
+  if (card?.classList.contains('collection-card'))
+    card.toggleAttribute('data-hover-group', featured);
+  const animate = !document.activeElement?.matches(':focus-visible');
   for (const row of node.querySelectorAll<HTMLElement>('[data-adaptive-overflow]')) {
     const total = Number(row.dataset['adaptiveOverflow']);
     const limit = Number(row.dataset[featured ? 'overflowFeaturedMax' : 'overflowMax']);
     const count = resolveVisibleItemCount(total, limit, Number(row.dataset['overflowMin']));
     Array.from(row.querySelectorAll<HTMLElement>('[data-card-overflow-item]')).forEach(
       (item, index) => {
-        item.hidden = index >= count;
+        if (item.hidden !== index >= count) setItemHidden(item, index >= count, animate);
       }
     );
     const overflow = row.querySelector<HTMLElement>('[data-card-overflow-more]');
@@ -40,7 +42,6 @@ export function updateCardPresentation(node: HTMLElement, featured: boolean) {
   if (card?.classList.contains('blog-card')) {
     card.classList.toggle(featuredClasses.blogCard, featured);
     node.classList.toggle(featuredClasses.blogItem, featured);
-    card.querySelector('.media-card__media')?.classList.toggle(featuredClasses.blogMedia, featured);
     card
       .querySelector('.media-card__footer')
       ?.classList.toggle(featuredClasses.blogFooter, featured);

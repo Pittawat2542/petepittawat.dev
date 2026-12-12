@@ -60,46 +60,9 @@
     --editorial-arrow-shift: 3px;
   }
 
-  .media-card:is(a, [role='button']) {
-    translate: 0;
-    scale: 1;
-    transition:
-      translate var(--motion-duration-fast) var(--motion-spring-default),
-      scale var(--motion-duration-fast) var(--motion-spring-settle),
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .media-card:is(a, [role='button']):focus-visible {
-    transform: none;
-    translate: 0;
-  }
-
   .editorial-filter-panel__body,
   .timeline-details[open] > ol {
     animation: editorial-content-enter var(--motion-duration-fast) var(--motion-ease-decelerate);
-  }
-
-  .site-dialog {
-    scale: 1;
-  }
-
-  .site-dialog[data-state='open'] {
-    animation: editorial-dialog-enter var(--motion-duration-normal) var(--motion-ease-decelerate);
-  }
-
-  .site-dialog[data-state='closed'] {
-    animation: editorial-dialog-enter var(--motion-duration-fast) var(--motion-spring-settle)
-      reverse;
-  }
-
-  .site-dialog-overlay[data-state='open'] {
-    animation: editorial-overlay-enter var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .site-dialog-overlay[data-state='closed'] {
-    animation: editorial-overlay-enter var(--motion-duration-fast) var(--motion-spring-settle)
-      reverse;
   }
 }
 
@@ -118,16 +81,6 @@
   ):hover {
     --editorial-arrow-shift: 3px;
   }
-
-  .media-card:is(a, [role='button']):hover {
-    transform: none;
-    translate: 0;
-  }
-
-  .media-card:is(a, [role='button']):active:not(:focus-visible) {
-    translate: 0;
-    scale: 1;
-  }
 }
 
 @keyframes editorial-content-enter {
@@ -138,26 +91,6 @@
   to {
     opacity: 1;
     translate: 0;
-  }
-}
-
-@keyframes editorial-dialog-enter {
-  from {
-    opacity: 0;
-    scale: 0.985;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-@keyframes editorial-overlay-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 

@@ -1,0 +1,111 @@
+@import './card-art.css';
+.blog-card {
+  --blog-card-cover-width: 50%;
+}
+
+@media (min-width: 720px) {
+  .blog-card--compact-note {
+    --card-fade: to right;
+    --card-art-inset: 0 -2rem 0 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-card--featured-essay {
+    --card-fade: to right;
+    --card-art-inset: 0 -2rem 0 0;
+  }
+}
+
+.blog-card--featured-essay .blog-card__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Reserve three lines and use any extra height above the footer for complete lines. */
+.blog-card--featured-essay .blog-card__excerpt {
+  flex: 1;
+  min-height: 3lh;
+  container-type: size;
+}
+
+.blog-card--featured-essay .blog-card__excerpt p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-line-clamp: max(3, round(down, 100cqh / 1lh, 1));
+}
+
+.blog-card__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.blog-card__compact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+}
+
+/* Measure the space left after the date and reading time, independent of card width. */
+.blog-card__action {
+  container: read-action / inline-size;
+  display: flex;
+  flex: 1;
+  min-width: 2rem;
+  justify-content: flex-end;
+}
+
+@container read-action (width < 7.5rem) {
+  .blog-card__action .blog-card__detail {
+    width: 2rem;
+    height: 2rem;
+    justify-content: center;
+    border-radius: var(--radius-control);
+    background: color-mix(in oklab, currentColor 10%, transparent);
+  }
+
+  .blog-card__action .blog-card__detail > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.blog-card__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-card__arrow {
+    transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+
+  .blog-card[data-state='Hover'] .blog-card__arrow {
+    translate: 4px 0;
+  }
+
+  .blog-card[target='_blank'][data-state='Hover'] .blog-card__arrow {
+    translate: 3px -3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .blog-card:hover .blog-card__arrow {
+      translate: 4px 0;
+    }
+
+    .blog-card[target='_blank']:hover .blog-card__arrow {
+      translate: 3px -3px;
+    }
+  }
+}

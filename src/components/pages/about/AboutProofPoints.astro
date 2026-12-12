@@ -1,6 +1,6 @@
 ---
 import { BadgeCheck, FlaskConical, BookOpenText, Workflow } from 'lucide-react';
-import GlassCard from '@/components/ui/core/GlassCard.astro';
+import Card from '@/components/ui/cards/Card';
 
 interface Props {
   proofPoints: {
@@ -29,7 +29,7 @@ const proofIcons = [FlaskConical, Workflow, BookOpenText] as const;
     {proofPoints.items.map((item, index) => {
       const Icon = proofIcons[index] || BadgeCheck;
       return (
-        <GlassCard variant="premium" className="proof-card">
+        <Card padding="none" className="proof-card">
           <div class="proof-card__icon" aria-hidden="true">
             <Icon className="h-8 w-8" />
           </div>
@@ -38,7 +38,7 @@ const proofIcons = [FlaskConical, Workflow, BookOpenText] as const;
             <p class="proof-card__value">{item.value}</p>
             <p class="proof-card__hint">{item.hint}</p>
           </div>
-        </GlassCard>
+        </Card>
       );
     })}
   </div>

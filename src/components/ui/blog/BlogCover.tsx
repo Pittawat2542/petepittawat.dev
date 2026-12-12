@@ -4,7 +4,7 @@ import '@/styles/components/blog-cover.css';
 import {
   getBlogCoverCssVariables,
   resolveBlogCoverSpec,
-  type BlogCoverLocale,
+  type BlogCoverSpecInput,
   type BlogCoverSpec,
 } from '@/lib/blog-cover';
 import { cn } from '@/lib/utils';
@@ -15,13 +15,7 @@ import { BlogCoverDecorations } from './BlogCoverDecorations';
 type BlogCoverVariant = 'hero' | 'card';
 type BlogCoverRenderMode = 'full' | 'background';
 
-export interface BlogCoverProps {
-  readonly title: string;
-  readonly excerpt: string;
-  readonly lang: BlogCoverLocale;
-  readonly routeSlug: string;
-  readonly tags?: readonly string[] | undefined;
-  readonly pubDate?: Date | string | number | undefined;
+export type BlogCoverProps = (BlogCoverSpecInput | { readonly spec: BlogCoverSpec }) & {
   readonly coverImageSrc?: string | undefined;
   readonly imageLoading?: 'eager' | 'lazy' | undefined;
   readonly imageFetchPriority?: 'high' | 'low' | 'auto' | undefined;
@@ -33,15 +27,9 @@ export interface BlogCoverProps {
   readonly variant: BlogCoverVariant;
   readonly renderMode?: BlogCoverRenderMode | undefined;
   readonly className?: string | undefined;
-}
+};
 
 const BlogCover: FC<BlogCoverProps> = ({
-  title,
-  excerpt,
-  lang,
-  routeSlug,
-  tags = [],
-  pubDate,
   coverImageSrc,
   imageLoading = 'lazy',
   imageFetchPriority,
@@ -53,15 +41,10 @@ const BlogCover: FC<BlogCoverProps> = ({
   variant,
   renderMode = 'full',
   className,
+  ...source
 }) => {
-  const spec = resolveBlogCoverSpec({
-    title,
-    excerpt,
-    lang,
-    routeSlug,
-    tags,
-    pubDate,
-  });
+  const spec = 'spec' in source ? source.spec : resolveBlogCoverSpec(source);
+  const { lang, excerpt } = spec;
   const style = getCoverStyle(spec);
   const coverImageAttributes = {
     ...(imageFetchPriority ? { fetchPriority: imageFetchPriority } : {}),

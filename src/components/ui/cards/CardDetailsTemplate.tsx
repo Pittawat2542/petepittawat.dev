@@ -1,39 +1,49 @@
-import { Separator } from '@/components/ui/core/separator';
+import '@/styles/components/card-details.css';
 import { Button } from '@/components/ui/navigation/Button';
 import '@/styles/components/dialog-surface.css';
-import { X } from 'lucide-react';
+import type { CardVisualSpec } from '@/lib/card-visual';
+import { Tag } from '../core/Tag';
+import CardCover from './CardCover';
+import { Link2, Tags, X, type LucideIcon } from 'lucide-react';
 import { memo, type CSSProperties, type FC, type ReactNode } from 'react';
 
 export interface CardDetailsTemplateSection {
   readonly title: string;
+  readonly icon: LucideIcon;
   readonly content: ReactNode;
 }
 
 interface CardDetailsTemplateProps {
   readonly accent: string;
-  readonly eyebrow: string;
+  readonly cover: CardVisualSpec;
+  readonly tags: readonly string[];
   readonly title: string;
-  readonly description?: string;
+  readonly metadata?: ReactNode;
+  readonly description?: string | undefined;
+  readonly resources?: ReactNode;
   readonly sections: readonly CardDetailsTemplateSection[];
 }
 
 const CardDetailsTemplateComponent: FC<CardDetailsTemplateProps> = ({
   accent,
-  eyebrow,
+  cover,
+  tags,
   title,
+  metadata,
   description,
   sections,
+  resources,
 }) => (
   <template data-details-template>
     <div
-      className="dialog-surface card-details-modal relative flex max-h-[86vh] flex-col"
+      className="dialog-surface card-details-modal"
       style={{ '--card-accent': accent } as CSSProperties}
     >
-      <header className="relative z-10 flex items-start justify-between gap-4 px-5 py-5 sm:px-6">
-        <div className="min-w-0">
-          <span className="media-card__label">{eyebrow}</span>
-          <h3 className="type-card-title mt-2 font-semibold text-white">{title}</h3>
+      <header>
+        <div className="card-details-modal__cover">
+          <CardCover spec={cover} />
         </div>
+        <h3>{title}</h3>
         <Button
           variant="subtle"
           type="button"
@@ -44,17 +54,39 @@ const CardDetailsTemplateComponent: FC<CardDetailsTemplateProps> = ({
           <X size={16} aria-hidden="true" />
         </Button>
       </header>
-      <Separator />
 
-      <div className="relative z-10 grid gap-5 overflow-y-auto px-5 py-5 sm:px-6">
-        {description && <p className="max-w-[65ch] text-base text-white/90">{description}</p>}
-        {sections.map(section => (
-          <section key={section.title} className="grid gap-3">
-            <h4 className="media-card__label">{section.title}</h4>
-            {section.content}
-          </section>
-        ))}
-      </div>
+      {(tags.length > 0 || Boolean(metadata) || Boolean(description) || sections.length > 0) && (
+        <div className="card-details-modal__body">
+          {tags.length > 0 && (
+            <div className="card-details-modal__tags" role="group" aria-label="Tags">
+              <Tags size={16} aria-hidden="true" />
+              {tags.map(tag => (
+                <Tag key={tag} tag={tag} />
+              ))}
+            </div>
+          )}
+          {metadata && <div className="collection-card__meta">{metadata}</div>}
+          {description && <p>{description}</p>}
+          {sections.map(section => (
+            <section key={section.title}>
+              <h4>
+                <section.icon size={16} aria-hidden="true" />
+                {section.title}
+              </h4>
+              {section.content}
+            </section>
+          ))}
+        </div>
+      )}
+      {resources && (
+        <footer aria-label="Resources">
+          <h4>
+            <Link2 size={16} aria-hidden="true" />
+            Resources
+          </h4>
+          <div>{resources}</div>
+        </footer>
+      )}
     </div>
   </template>
 );
