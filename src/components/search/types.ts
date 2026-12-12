@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
-import { BookText, FolderKanban, ScrollText, Mic, Home } from 'lucide-react';
+import { Home } from 'lucide-react';
+import { contentIcons } from '@/lib/content-icons';
 
 export type SearchItemType = 'blog' | 'project' | 'publication' | 'talk' | 'page';
 export type SearchLocale = 'en' | 'th';
@@ -45,10 +46,10 @@ export type SearchTypeMeta = {
 };
 
 export const SEARCH_TYPE_META: SearchTypeMeta[] = [
-  { key: 'blog', label: 'Blog', Icon: BookText },
-  { key: 'project', label: 'Projects', Icon: FolderKanban },
-  { key: 'publication', label: 'Publications', Icon: ScrollText },
-  { key: 'talk', label: 'Talks', Icon: Mic },
+  { key: 'blog', label: 'Blog', Icon: contentIcons.blog },
+  { key: 'project', label: 'Projects', Icon: contentIcons.project },
+  { key: 'publication', label: 'Publications', Icon: contentIcons.publication },
+  { key: 'talk', label: 'Talks', Icon: contentIcons.talk },
   { key: 'page', label: 'Pages', Icon: Home },
 ];
 

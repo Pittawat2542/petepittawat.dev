@@ -1,5 +1,6 @@
 import { memo, type FC } from 'react';
-import { CalendarDays, FileText } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
+import { contentIcons } from '@/lib/content-icons';
 import { CardInfoPanel, CardMetaChip, CardMetaRow, CardTagList } from '@/components/ui/cards';
 import CardVisualPanel from '@/components/ui/cards/CardVisualPanel';
 import MediaContentCard from '@/components/ui/cards/MediaContentCard';
@@ -53,7 +54,7 @@ const PublicationCardComponent: FC<PublicationCardProps> = ({ item, featured = f
     >
       <div className="flex h-full flex-col">
         <CardMetaRow viewportSafe={featured} className={cardViewportRowClassName}>
-          <CardMetaChip icon={FileText}>Publication</CardMetaChip>
+          <CardMetaChip icon={contentIcons.publication}>Publication</CardMetaChip>
           {item.type ? (
             <CardMetaChip title={item.type}>{toTitleCase(item.type)}</CardMetaChip>
           ) : null}

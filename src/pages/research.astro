@@ -12,7 +12,8 @@ import {
 import { SITE_CONFIG } from '@/lib/constants';
 import { getBlogPosts, getProjects, getPublications, getTalks } from '@/lib/content';
 import { getPreferredBlogPosts, groupBlogPostsByTranslation } from '@/lib/blog-translations';
-import { ArrowRight, BookOpenText, Boxes, FileText, Mic } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { contentIcons } from '@/lib/content-icons';
 
 const pageCopy = siteCopyEn.listingPages.research;
 const [blogPosts, projects, publications, talks] = await Promise.all([
@@ -30,13 +31,6 @@ const themes = resolveResearchThemeArtifacts(RESEARCH_THEMES, {
 });
 
 assertResearchThemesResolved(themes);
-
-const artifactIcons = {
-  blog: BookOpenText,
-  project: Boxes,
-  publication: FileText,
-  talk: Mic,
-} as const;
 
 const artifactLabels = {
   blog: 'Writing',
@@ -60,10 +54,15 @@ const themeQuestions = [
 ];
 
 const archiveLinks = [
-  { label: 'Publications', count: themeStats.publications, href: '/publications', icon: FileText },
-  { label: 'Talks', count: themeStats.talks, href: '/talks', icon: Mic },
-  { label: 'Projects', count: themeStats.projects, href: '/projects', icon: Boxes },
-  { label: 'Posts', count: themeStats.posts, href: '/blog', icon: BookOpenText },
+  {
+    label: 'Publications',
+    count: themeStats.publications,
+    href: '/publications',
+    icon: contentIcons.publication,
+  },
+  { label: 'Talks', count: themeStats.talks, href: '/talks', icon: contentIcons.talk },
+  { label: 'Projects', count: themeStats.projects, href: '/projects', icon: contentIcons.project },
+  { label: 'Posts', count: themeStats.posts, href: '/blog', icon: contentIcons.blog },
 ];
 ---
 
@@ -163,7 +162,7 @@ const archiveLinks = [
 
           <ul class="research-map-artifacts" aria-label={`${theme.title} artifacts`}>
             {theme.artifacts.map(artifact => {
-              const Icon = artifactIcons[artifact.type];
+              const Icon = contentIcons[artifact.type];
               return (
                 <li class="research-map-artifact">
                   <a class="research-map-artifact__link" href={artifact.href}>

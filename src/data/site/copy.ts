@@ -14,7 +14,7 @@ export type SiteLocale = 'en' | 'th';
 export type SiteNavLinkKey =
   'home' | 'blog' | 'projects' | 'research' | 'publications' | 'talks' | 'about';
 export type HeroTopicIcon = 'brain' | 'activity' | 'bar-chart-3' | 'network';
-export type HomeStatIcon = 'book-text' | 'scroll-text' | 'mic';
+export type HomeStatIcon = 'blog' | 'publication' | 'talk';
 export type ResearchThemeIcon = 'activity' | 'layers' | 'shield-check' | 'globe';
 export type ResearchPillarIcon = 'activity' | 'chart-column' | 'brain-circuit' | 'network';
 
@@ -394,7 +394,7 @@ const siteCopyEn: SiteCopy = {
           accentBgColor: 'var(--accent-blog)',
           description:
             'Essays, technical notes, and field observations on language models, agent workflows, and software practice.',
-          icon: 'book-text',
+          icon: 'blog',
         },
         {
           key: 'publications',
@@ -405,7 +405,7 @@ const siteCopyEn: SiteCopy = {
           accentBgColor: 'var(--accent-publications)',
           description:
             'Papers on prompting, reasoning, evaluation, game-related LLM work, and applied AI systems.',
-          icon: 'scroll-text',
+          icon: 'publication',
         },
         {
           key: 'talks',
@@ -416,7 +416,7 @@ const siteCopyEn: SiteCopy = {
           accentBgColor: 'var(--accent-talks)',
           description:
             'Conference talks, invited lectures, and workshops on reasoning models, evaluation, and AI engineering.',
-          icon: 'mic',
+          icon: 'talk',
         },
       ],
     },
@@ -666,7 +666,7 @@ const siteCopyTh: SiteCopy = {
           accentBgColor: 'var(--accent-blog)',
           description:
             'บทความ ความเห็นเชิงเทคนิค และบันทึกภาคสนามเกี่ยวกับโมเดลภาษา agent workflow และการพัฒนาซอฟต์แวร์',
-          icon: 'book-text',
+          icon: 'blog',
         },
         {
           key: 'publications',
@@ -677,7 +677,7 @@ const siteCopyTh: SiteCopy = {
           accentBgColor: 'var(--accent-publications)',
           description:
             'งานตีพิมพ์ด้าน prompting reasoning evaluation งาน LLM ที่เกี่ยวกับเกม และระบบ AI ประยุกต์',
-          icon: 'scroll-text',
+          icon: 'publication',
         },
         {
           key: 'talks',
@@ -688,7 +688,7 @@ const siteCopyTh: SiteCopy = {
           accentBgColor: 'var(--accent-talks)',
           description:
             'งานบรรยายในงานประชุม บรรยายรับเชิญ และเวิร์กช็อปด้านโมเดลให้เหตุผล การประเมินผล และ AI engineering',
-          icon: 'mic',
+          icon: 'talk',
         },
       ],
     },

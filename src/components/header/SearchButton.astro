@@ -1,4 +1,5 @@
 ---
+import { Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import '@/styles/components/search-trigger.css';
 
@@ -33,20 +34,7 @@ const title = variant === 'desktop' ? 'Search (⌘/Ctrl + K)' : 'Search';
 ---
 
 <button id={config.id} class={buttonClass} aria-label="Open search" title={title} type="button">
-  <svg
-    width={config.iconSize}
-    height={config.iconSize}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="11" cy="11" r="8"></circle>
-    <path d="m21 21-4.3-4.3"></path>
-  </svg>
+  <Search size={config.iconSize} aria-hidden="true" />
   {config.showText && <span class="opacity-90">Search</span>}
   {config.showShortcut && (
     <span class="search-trigger__shortcut ml-2 items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-xs text-white/70">

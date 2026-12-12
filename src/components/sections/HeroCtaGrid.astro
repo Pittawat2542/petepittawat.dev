@@ -1,5 +1,5 @@
 ---
-import { BookText, Mic, ScrollText } from 'lucide-react';
+import { contentIcons } from '@/lib/content-icons';
 import HeroCtaCard from '@/components/sections/hero/HeroCtaCard.astro';
 import type { SiteCopy } from '@/data/site/copy';
 
@@ -13,12 +13,6 @@ type HeroCtaStats = Record<'posts' | 'publications' | 'talks', number>;
 
 const { heading, copy, stats } = Astro.props as Props;
 
-const iconMap = {
-  'book-text': BookText,
-  'scroll-text': ScrollText,
-  mic: Mic,
-} as const;
-
 const formatCtaLabel = (template: string, count: number) =>
   template.replace('{count}', count.toLocaleString('en-US'));
 
@@ -26,7 +20,7 @@ const ctas = copy.cards.map(config => ({
   ...config,
   count: stats[config.key] ?? 0,
   ctaLabel: formatCtaLabel(config.linkText, stats[config.key] ?? 0),
-  Icon: iconMap[config.icon],
+  Icon: contentIcons[config.icon],
 }));
 ---
 
