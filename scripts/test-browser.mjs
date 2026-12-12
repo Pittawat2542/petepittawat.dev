@@ -357,6 +357,37 @@ test('exact page names outrank fuzzy matches in Thai archives', async t => {
   );
 });
 
+test('archive toolbar aligns controls and keeps the result count compact', async t => {
+  const page = await open(t, '/projects/');
+  const toolbar = page.locator('[data-listing-toolbar]');
+  await toolbar.locator('[data-toggle-filters]').click();
+  await toolbar.locator('#listing-sort').waitFor();
+  for (const width of [1320, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await toolbar.evaluate(el => {
+      const style = getComputedStyle(el);
+      const search = el.querySelector('[data-listing-query] .glass-input');
+      const count = el.querySelector('[data-results-count]');
+      return {
+        height: search.offsetHeight,
+        heights: [
+          ...el.querySelectorAll('[data-toggle-filters], .glass-select, .choice-search'),
+        ].map(control => control.offsetHeight),
+        compact:
+          parseFloat(getComputedStyle(count).fontSize) <
+          parseFloat(getComputedStyle(search).fontSize),
+        surface: [style.borderWidth, style.padding, style.backgroundColor],
+      };
+    });
+    assert.deepEqual(layout.surface, ['0px', '0px', 'rgba(0, 0, 0, 0)']);
+    assert.ok(layout.compact);
+    assert.ok(
+      layout.heights.every(height => height === layout.height),
+      JSON.stringify(layout)
+    );
+  }
+});
+
 test('archive, tag and universal search share the approved field', async t => {
   const page = await open(t, '/projects/');
   async function checkField(selector, height, placeholderOpacity = '0') {
@@ -398,13 +429,16 @@ test('archive tags use the searchable multi-select and restore choices from the 
   const page = await open(t, '/projects/', 390);
   const toggle = page.getByRole('button', { name: 'Toggle filters' });
   const tags = page.getByRole('combobox', { name: 'Search tags' });
+  const clearTags = page.getByRole('button', { name: 'Clear tags' });
   await toggle.click();
   await tags.click();
+  assert.equal(await clearTags.count(), 0);
   const list = page.getByRole('listbox', { name: 'Search tags' });
   const labels = await list.locator('[data-option-label]').allTextContents();
   assert.ok(labels.length > 2);
   await tags.fill(labels[0]);
   await tags.press('Enter');
+  await clearTags.waitFor();
   await list.getByRole('option').nth(1).click();
   assert.equal(await list.locator('[aria-selected=true] .choice-mark').count(), 2);
   assert.deepEqual(new URL(page.url()).searchParams.getAll('tag'), labels.slice(0, 2).sort());
@@ -415,7 +449,8 @@ test('archive tags use the searchable multi-select and restore choices from the 
   await toggle.click();
   await tags.waitFor();
   assert.deepEqual(await chips.allTextContents(), labels.slice(0, 2));
-  await page.getByRole('button', { name: 'Clear tags' }).click();
+  await clearTags.click();
+  await clearTags.waitFor({ state: 'hidden' });
   assert.equal(await chips.count(), 0);
   assert.ok(!new URL(page.url()).searchParams.has('tag'));
 });

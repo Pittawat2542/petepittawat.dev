@@ -23,6 +23,7 @@ export function mountFilters(
     const items = getItems();
     const options = listingOptions(items, fields);
     const counts = listingTagCounts(items);
+    const selectedTags = state.tags.filter(Boolean);
     root.render(
       <>
         <div className="editorial-filter-groups">
@@ -86,16 +87,18 @@ export function mountFilters(
             <label className="editorial-control-label" htmlFor="listing-tags">
               Tags
             </label>
-            <Button type="button" variant="subtle" size="sm" data-clear-tags>
-              Clear tags
-            </Button>
+            {selectedTags.length > 0 && (
+              <Button type="button" variant="subtle" size="sm" data-clear-tags>
+                Clear tags
+              </Button>
+            )}
           </div>
           <Combobox
             id="listing-tags"
             multiple
             aria-label="Search tags"
             placeholder="Search tags"
-            value={state.tags.filter(Boolean)}
+            value={selectedTags}
             onValueChange={tags => {
               state.tags = tags;
               render();

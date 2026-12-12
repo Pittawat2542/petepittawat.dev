@@ -286,14 +286,10 @@
   --listing-control-shadow-hover: none;
   --listing-control-focus-ring: var(--focus-ring);
 
-  --filter-pane-radius: var(--listing-toolbar-radius);
-  --filter-pane-padding: var(--inset-card);
+  --field-height: 2.875rem;
   --filter-pane-gap: var(--gap-actions);
   --filter-pane-section-gap: var(--inset-row);
-  --filter-pane-surface: var(--panel-background);
-  --filter-pane-border: color-mix(in oklab, var(--white) 11%, transparent);
   --filter-pane-divider: color-mix(in oklab, var(--white) 12%, transparent);
-  --filter-pane-shadow: none;
   --filter-pane-label: var(--text-muted);
   --filter-pane-label-strong: color-mix(in oklab, var(--white) 76%, transparent);
   --filter-pane-control-surface: color-mix(

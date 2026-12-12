@@ -2,14 +2,7 @@
 
 .editorial-filter-panel {
   container: filter-pane / inline-size;
-  border: 1px solid var(--filter-pane-border);
-  border-radius: var(--filter-pane-radius);
-  background: var(--filter-pane-surface);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  padding: var(--filter-pane-padding);
   color: var(--filter-pane-label-strong);
-  box-shadow: var(--filter-pane-shadow);
 }
 
 .editorial-filter-panel__body {
