@@ -9,7 +9,7 @@ const SwitchComponent = forwardRef<ComponentRef<typeof RadixSwitch.Root>, Switch
     <RadixSwitch.Root
       ref={ref}
       className={cn(
-        'peer inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors',
+        'peer inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-[var(--radius-control)] border-2 border-transparent transition-colors',
         'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
         'data-[state=checked]:bg-primary data-[state=unchecked]:bg-muted',
         className

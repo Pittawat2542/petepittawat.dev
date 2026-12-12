@@ -31,6 +31,8 @@
   border: 1px solid var(--blog-index-empty-border);
   border-radius: var(--listing-toolbar-radius);
   background: var(--blog-index-empty-surface);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   padding: var(--inset-card);
   color: var(--listing-toolbar-muted-strong);
   box-shadow: var(--listing-toolbar-shadow);
@@ -85,6 +87,8 @@
   border: 1px solid var(--blog-index-empty-border);
   border-radius: var(--listing-toolbar-radius);
   background: var(--blog-index-empty-surface);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   padding: var(--inset-card);
   color: var(--listing-toolbar-muted-strong);
   box-shadow: var(--listing-toolbar-shadow);

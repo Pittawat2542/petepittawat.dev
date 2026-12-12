@@ -5,7 +5,9 @@
   padding: var(--inset-card);
   border: 1px solid var(--editorial-rule);
   border-radius: var(--editorial-radius);
-  background: var(--color-surface-deep);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
 }
 .research-map-teaser__eyebrow {
   margin: 0 0 var(--space-4);

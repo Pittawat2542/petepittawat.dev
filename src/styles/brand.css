@@ -31,7 +31,7 @@
   --brand-hover: var(--brand-primary-variant);
   --brand-link-dark: color-mix(in oklab, var(--pittawat-blue) 44%, white);
 
-  /* Keep the glow behind the artwork and the backdrop blur inside the header. */
+  /* Keep the glow behind artwork and blur only the backdrop of UI surfaces. */
   --brand-orbit-glow: conic-gradient(
     from 12deg,
     transparent,
@@ -55,6 +55,7 @@
     transparent 40%,
     color-mix(in oklab, var(--brand-primary) 7%, transparent)
   );
+  --brand-panel-opacity: 100%;
   --brand-nav-opacity: 100%;
   --brand-nav-filter: none;
 
@@ -94,6 +95,7 @@
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   :root {
+    --brand-panel-opacity: 88%;
     --brand-nav-opacity: 78%;
     --brand-nav-filter: blur(14px);
   }
@@ -101,6 +103,7 @@
 
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root {
+    --brand-panel-opacity: 100%;
     --brand-nav-opacity: 100%;
     --brand-nav-filter: none;
     --brand-nav-gradient: none;

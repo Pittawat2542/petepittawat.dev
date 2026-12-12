@@ -166,12 +166,12 @@ const BlogCardComponent: FC<BlogCardProps> = ({
               tone="editorial"
             />
             {!isCompact ? (
-              <span className="type-caption inline-flex rounded-full border border-white/12 bg-slate-950/42 px-3 py-1 font-semibold tracking-[0.14em] text-white/76 uppercase backdrop-blur-md md:px-3 md:text-xs">
+              <span className="type-caption inline-flex rounded-[var(--radius-control)] border border-white/12 bg-slate-950/42 px-3 py-1 font-semibold tracking-[0.14em] text-white/76 uppercase backdrop-blur-md md:px-3 md:text-xs">
                 {languageLabel}
               </span>
             ) : null}
             {post.data.externalUrl ? (
-              <span className="type-caption inline-flex items-center gap-2 rounded-full border border-white/12 bg-slate-950/48 px-3 py-1 font-semibold text-white/82 backdrop-blur-md md:px-3 md:text-xs">
+              <span className="type-caption inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/12 bg-slate-950/48 px-3 py-1 font-semibold text-white/82 backdrop-blur-md md:px-3 md:text-xs">
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 External
               </span>

@@ -34,9 +34,11 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --radius-2xl: var(--radius-card);
+  --radius-xl: var(--radius-card);
+  --radius-lg: var(--radius-control);
+  --radius-md: var(--radius-control);
+  --radius-sm: var(--radius-control);
 
   --text-xs: var(--type-meta);
   --text-xs--line-height: var(--leading-body);
@@ -201,15 +203,40 @@
   }
 }
 
+/* Only elements with a radius are affected. Browsers without corner-shape keep round corners. */
+@layer base {
+  :where(body *) {
+    corner-shape: var(--corner-shape);
+  }
+  :where(
+    .avatar-round,
+    .hero-galaxy,
+    .hero-galaxy *,
+    .hero-aspect-star,
+    .hero-aspect-star__core,
+    .hero-aspect-star__spark,
+    .rounded-full,
+    .section-eyebrow__dot,
+    .editorial-page-hero__eyebrow-dot,
+    .research-eyebrow > span,
+    .about-hero__eyebrow-dot,
+    .current-work-list__dot
+  ) {
+    corner-shape: round;
+  }
+}
+
 @utility glass-card {
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--border-default);
-  background: var(--surface-card);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   color: var(--text-primary);
   &:is(a, [role='button']):hover {
     border-color: var(--border-selected);
-    background: var(--surface-card-hover);
+    background-color: var(--color-surface-raised);
   }
   &:focus-visible {
     outline: none;
@@ -239,12 +266,10 @@
 @layer components {
   .shape-squircle {
     border-radius: var(--shape-squircle-radius-lg);
-    clip-path: var(--shape-squircle-clip);
   }
 
   .shape-squircle-sm {
     border-radius: var(--shape-squircle-radius-md);
-    clip-path: var(--shape-squircle-clip);
   }
 }
 
@@ -252,7 +277,9 @@
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--border-default);
-  background: var(--surface-card);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   color: var(--text-primary);
 }
 
@@ -260,7 +287,9 @@
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--border-default);
-  background: var(--surface-card);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   color: var(--text-primary);
 }
 
@@ -268,7 +297,9 @@
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--border-default);
-  background: var(--surface-card);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   color: var(--text-primary);
 }
 
@@ -384,7 +415,9 @@
 }
 
 @utility glass-menu-panel {
-  background: var(--surface-overlay);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-overlay);
@@ -819,12 +852,16 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-stack);
   }
-  .site-dialog {
+  .site-dialog:not(.search-dialog) {
     border-radius: var(--radius-dialog);
-    background: var(--surface-overlay);
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
     box-shadow: var(--shadow-overlay);
   }
   .site-dialog-overlay {
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
     background: var(--color-overlay-backdrop);
   }
 
@@ -844,7 +881,6 @@
     --card-accent-resolved: var(--card-accent, var(--page-accent, rgba(99, 102, 241, 1)));
     position: relative;
     border-radius: var(--shape-squircle-radius-lg);
-    clip-path: var(--shape-squircle-clip);
     overflow: hidden;
     isolation: isolate;
     background: linear-gradient(
@@ -889,7 +925,6 @@
     box-shadow: 0 42px 90px -40px
       color-mix(in oklab, var(--card-accent-resolved) 20%, rgba(5, 12, 28, 0.75));
     /* Ensure clipping is maintained during hover animations */
-    clip-path: var(--shape-squircle-clip);
   }
 
   .aurora-card::before {
@@ -929,7 +964,6 @@
     mix-blend-mode: screen;
     z-index: 1;
     /* Ensure layers are properly clipped during animations */
-    clip-path: var(--shape-squircle-clip);
     /* Add a slight delay to ensure clipping is applied before other animations */
     transition-delay: 0ms, 0ms;
     /* Add containment to prevent paint issues */
@@ -945,14 +979,12 @@
     opacity: 0.9;
     transform: scale(1.015);
     /* Ensure clipping is maintained during animations */
-    clip-path: var(--shape-squircle-clip);
   }
 
   .aurora-card:hover .aurora-card__layer--halo,
   .aurora-card:focus-within .aurora-card__layer--halo {
     opacity: 0.6;
     /* Ensure clipping is maintained during animations */
-    clip-path: var(--shape-squircle-clip);
   }
 
   .aurora-card__bubble {

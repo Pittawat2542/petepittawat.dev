@@ -24,13 +24,19 @@
 .site-button--primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
 }
-.site-button--secondary,
+.site-button--secondary {
+  background: var(--brand-secondary);
+  color: var(--brand-on-secondary);
+}
+.site-button--secondary:hover:not(:disabled) {
+  background: var(--brand-secondary-variant);
+  color: var(--brand-on-secondary-variant);
+}
 .site-button--outline {
   border-color: var(--border-default);
   background: var(--color-surface);
   color: var(--text-primary);
 }
-.site-button--secondary:hover:not(:disabled),
 .site-button--outline:hover:not(:disabled),
 .site-button--ghost:hover:not(:disabled) {
   border-color: var(--border-strong);

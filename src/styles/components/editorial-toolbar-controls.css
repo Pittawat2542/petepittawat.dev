@@ -62,7 +62,7 @@
   height: 1.35rem;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--page-accent, var(--accent));
   padding-inline: var(--space-2);
   color: var(--black);
@@ -173,7 +173,9 @@
 
 .selector__content--editorial {
   border-color: var(--filter-pane-control-border);
-  background: var(--surface-overlay);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   color: var(--white);
   box-shadow: var(--shadow-overlay);
 }

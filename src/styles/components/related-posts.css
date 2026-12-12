@@ -39,7 +39,9 @@
   min-height: clamp(15rem, 22vw, 18rem);
   border-radius: var(--radius-card);
   border: 1px solid var(--border-default);
-  background: var(--surface-card);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   transition:
     border-color var(--motion-duration-fast) ease-out,
     background-color var(--motion-duration-fast) ease-out;
@@ -63,7 +65,7 @@
 
 .article-related-card:hover {
   border-color: var(--border-selected);
-  background: var(--surface-card-hover);
+  background-color: var(--color-surface-raised);
 }
 
 .article-related-link:focus-visible {

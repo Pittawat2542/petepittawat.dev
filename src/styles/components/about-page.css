@@ -71,7 +71,9 @@
   padding: var(--inset-card);
   border: 1px solid var(--editorial-rule);
   border-radius: var(--editorial-radius);
-  background: var(--color-surface-deep);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
 }
 
 .about-page .about-hero__profile-main {
@@ -83,7 +85,8 @@
   max-width: 11rem;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--editorial-control-radius);
+  border-radius: 50%;
+  corner-shape: round;
 }
 
 .about-page .about-hero__image {

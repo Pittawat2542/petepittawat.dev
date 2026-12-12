@@ -5,7 +5,10 @@ const CardComponent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('bg-card text-card-foreground rounded-[var(--radius-card)] border', className)}
+      className={cn(
+        'glass-surface text-card-foreground rounded-[var(--radius-card)] border',
+        className
+      )}
       {...props}
     />
   )

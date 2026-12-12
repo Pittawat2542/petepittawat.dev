@@ -22,7 +22,9 @@
   padding: var(--space-1);
   border: 1px solid var(--filter-pane-control-border);
   border-radius: var(--radius-card);
-  background: var(--surface-overlay);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   color: var(--white);
   box-shadow: var(--shadow-overlay);
 }
@@ -72,7 +74,7 @@
 }
 .static-listing-dialog::backdrop {
   background: var(--color-overlay-backdrop);
-  backdrop-filter: blur(4px);
+  backdrop-filter: var(--panel-filter);
 }
 /* Padding on the list item reserves the card's shadow/focus paint area. */
 [data-grid-list] > [data-listing-item]:nth-child(n + 4) {

@@ -84,7 +84,9 @@ const icons = {
     opacity: 0;
     pointer-events: none;
     border-top: 1px solid var(--nav-border);
-    background: var(--color-surface-deep);
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
     transition:
       opacity var(--motion-duration-normal) var(--motion-ease-standard),
       border-color var(--motion-duration-normal) var(--motion-ease-standard),
@@ -124,7 +126,7 @@ const icons = {
     gap: var(--space-3);
     width: 100%;
     min-height: 3.85rem;
-    border-radius: 0;
+    border-radius: var(--radius-control);
     padding: 0 var(--space-1);
     color: var(--nav-link-color);
     outline: 2px solid transparent;
@@ -167,7 +169,6 @@ const icons = {
     color: var(--nav-link-color-active);
     background: color-mix(in oklab, var(--white, #f9fafb) 5%, transparent);
     outline-color: var(--accent, #60a5fa);
-    border-radius: 0.375rem;
   }
 
   .mobile-menu-link__icon {

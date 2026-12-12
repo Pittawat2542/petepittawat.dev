@@ -46,7 +46,7 @@ export default function ListingToolbar({
       >
         <span className="selector__current--editorial relative flex items-center gap-2 pr-5">
           {key !== 'sort' && (
-            <span className="selector__icon--editorial inline-flex shrink-0 rounded-full p-1">
+            <span className="selector__icon--editorial inline-flex shrink-0 rounded-[var(--radius-control)] p-1">
               <Calendar size={15} />
             </span>
           )}

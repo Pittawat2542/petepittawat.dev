@@ -124,7 +124,7 @@ import '@/styles/components/prose.css';
     width: 100%;
     margin: var(--space-stack) 0;
     border-collapse: collapse;
-    border-radius: 1.1rem;
+    border-radius: var(--radius-card);
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
@@ -362,10 +362,6 @@ import '@/styles/components/prose.css';
       right: 0.75rem;
       letter-spacing: 0.12em;
       padding: var(--space-1) var(--space-2);
-    }
-
-    .article-body :global(.mdx-figure img) {
-      border-radius: 0.95rem;
     }
   }
 </style>

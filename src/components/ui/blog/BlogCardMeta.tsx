@@ -41,7 +41,7 @@ const BlogCardMetaComponent: FC<BlogCardMetaProps> = ({
       ) : null}
       {(languageBadgeLabel ?? (lang === 'th' ? 'TH' : undefined)) && (
         <span
-          className={`type-meta rounded-full px-2 py-1 font-semibold ${
+          className={`type-meta rounded-[var(--radius-control)] px-2 py-1 font-semibold ${
             tone === 'editorial'
               ? 'border border-white/10 bg-white/[0.06] text-white/72'
               : 'border border-white/10 bg-white/8 text-white/85'

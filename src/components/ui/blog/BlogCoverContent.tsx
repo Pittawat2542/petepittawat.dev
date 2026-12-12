@@ -12,7 +12,7 @@ interface BlogCoverContentProps {
 const CoverChip: FC<{ label: string; subtle?: boolean | undefined }> = ({ label, subtle }) => (
   <span
     className={cn(
-      'type-micro inline-flex items-center rounded-full border px-3 py-1 font-semibold tracking-[0.16em] uppercase',
+      'type-micro inline-flex items-center rounded-[var(--radius-control)] border px-3 py-1 font-semibold tracking-[0.16em] uppercase',
       subtle
         ? 'border-white/12 bg-white/8 text-white/72'
         : 'text-[color:var(--blog-cover-accent-contrast)]'

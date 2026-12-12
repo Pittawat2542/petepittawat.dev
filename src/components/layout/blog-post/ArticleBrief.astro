@@ -20,8 +20,11 @@ const { excerpt } = Astro.props as Props;
     display: grid;
     gap: var(--space-3);
     padding: var(--inset-card);
+    border-radius: var(--radius-card);
     border-left: 2px solid var(--color-accent-primary);
-    background: var(--color-surface-deep);
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
   }
 
   .article-brief__label,
@@ -49,7 +52,6 @@ const { excerpt } = Astro.props as Props;
 
   @media (max-width: 720px) {
     .article-brief {
-      border-radius: 0;
       padding: var(--space-4);
     }
   }

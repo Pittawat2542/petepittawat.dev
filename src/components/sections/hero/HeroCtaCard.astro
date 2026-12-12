@@ -34,10 +34,15 @@ const { href, title, description, ctaLabel, Icon, accent } = Astro.props as Prop
 <style>
   .hero-cta-card {
     display: grid;
+    grid-template-rows: auto 1fr auto;
     gap: var(--space-4);
     height: 100%;
-    padding: var(--inset-row) 0;
-    border-block: 1px solid var(--editorial-rule);
+    padding: var(--inset-card);
+    border-radius: var(--radius-card);
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
+    border: 1px solid var(--editorial-rule);
     color: var(--text-primary);
     text-decoration: none;
   }

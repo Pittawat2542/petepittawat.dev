@@ -12,6 +12,8 @@
   border: 1px solid var(--media-card-border);
   border-radius: var(--media-card-radius);
   background: var(--media-card-surface);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   box-shadow: var(--media-card-shadow);
   color: var(--white);
   contain: layout style paint;

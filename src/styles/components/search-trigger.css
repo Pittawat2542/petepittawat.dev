@@ -19,6 +19,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  corner-shape: inherit;
   background: color-mix(in oklab, var(--white, #f9fafb) 6%, transparent);
   opacity: 0;
   transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);

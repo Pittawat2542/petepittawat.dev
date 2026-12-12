@@ -24,8 +24,8 @@ const BlogCardTagComponent: FC<BlogCardTagProps> = ({
       <span
         className={
           tone === 'editorial'
-            ? 'type-meta inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-white/82 shadow-none transition-all duration-300 group-hover:border-white/16 group-hover:bg-white/[0.09] md:gap-2 md:px-3 md:text-xs'
-            : 'type-meta inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/10 px-3 py-1 text-[color:var(--card-accent,var(--accent))] shadow-[0_6px_18px_rgba(9,14,24,0.25)] transition-all duration-300 group-hover:border-white/25 group-hover:bg-white/16 group-hover:text-[color:var(--card-accent,var(--accent))]/90 md:gap-2 md:px-3 md:text-xs'
+            ? 'type-meta inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/10 bg-white/[0.06] px-3 py-1 text-white/82 shadow-none transition-all duration-300 group-hover:border-white/16 group-hover:bg-white/[0.09] md:gap-2 md:px-3 md:text-xs'
+            : 'type-meta inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/14 bg-white/10 px-3 py-1 text-[color:var(--card-accent,var(--accent))] shadow-[0_6px_18px_rgba(9,14,24,0.25)] transition-all duration-300 group-hover:border-white/25 group-hover:bg-white/16 group-hover:text-[color:var(--card-accent,var(--accent))]/90 md:gap-2 md:px-3 md:text-xs'
         }
         style={{
           ...(tone === 'editorial'
@@ -71,8 +71,8 @@ const BlogCardTagComponent: FC<BlogCardTagProps> = ({
     <span
       className={
         tone === 'editorial'
-          ? 'type-meta inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/50 px-3 py-1 text-white/82 transition-all duration-300 group-hover:border-white/16 group-hover:bg-slate-950/65 group-hover:text-white md:gap-2 md:px-3 md:text-xs'
-          : 'type-meta inline-flex items-center gap-2 rounded-full border border-white/12 px-3 py-1 text-white/65 transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/8 group-hover:text-white/85 md:gap-2 md:px-3 md:text-xs'
+          ? 'type-meta inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/10 bg-slate-950/50 px-3 py-1 text-white/82 transition-all duration-300 group-hover:border-white/16 group-hover:bg-slate-950/65 group-hover:text-white md:gap-2 md:px-3 md:text-xs'
+          : 'type-meta inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/12 px-3 py-1 text-white/65 transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/8 group-hover:text-white/85 md:gap-2 md:px-3 md:text-xs'
       }
     >
       {fallbackTag}
