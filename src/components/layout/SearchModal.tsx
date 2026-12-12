@@ -106,7 +106,11 @@ const SearchModalComponent: FC<SearchModalProps> = ({
             )}
             {showSuggestions && <SearchSuggestions suggestions={suggestions} />}
             {showTagSuggestions && (
-              <SearchTagSuggestions tags={tagSuggestions} onTagSelect={setQuery} query={query} />
+              <SearchTagSuggestions
+                tags={tagSuggestions}
+                onTagSelect={setQuery}
+                query={trimmedQuery}
+              />
             )}
             {showEmpty && <SearchEmptyState suggestions={suggestions} />}
             {showResults && (

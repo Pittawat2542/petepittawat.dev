@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { buildHref } from '../utils';
 import type { AugmentedSearchItem } from '../types';
 
@@ -7,7 +7,6 @@ export const searchResultId = (index: number) => `${searchResultsId}-${index}`;
 
 export function useSearchNavigation(
   results: AugmentedSearchItem[],
-  query: string,
   onItemSelected: (item: AugmentedSearchItem) => void
 ) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -26,8 +25,6 @@ export function useSearchNavigation(
       scroller.scrollTop += rowBounds.bottom - scrollBounds.bottom;
     }
   }, [activeIndex]);
-
-  const getHref = useCallback((item: AugmentedSearchItem) => buildHref(item, query), [query]);
 
   const onResultKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { key, nativeEvent } = event;
@@ -59,7 +56,7 @@ export function useSearchNavigation(
         const item = results[activeIndex];
         if (!item) return;
         event.preventDefault();
-        const href = getHref(item);
+        const href = buildHref(item);
         onItemSelected(item);
         if (event.metaKey || event.ctrlKey) {
           window.open(href, '_blank', 'noopener,noreferrer');
@@ -71,5 +68,5 @@ export function useSearchNavigation(
     }
   };
 
-  return { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref };
+  return { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref: buildHref };
 }

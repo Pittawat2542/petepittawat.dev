@@ -105,7 +105,7 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
 
   const visibleResults = loaded && query.trim() ? filtered.slice(0, visibleLimit) : [];
   const { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
-    useSearchNavigation(visibleResults, query, handleItemSelected);
+    useSearchNavigation(visibleResults, handleItemSelected);
 
   const resetResults = useCallback(() => {
     setVisibleLimit(resultBatchSize);

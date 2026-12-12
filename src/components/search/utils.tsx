@@ -1,12 +1,10 @@
-import type {
-  AugmentedSearchItem,
-  SearchItem,
-  SearchItemLocale,
-  SearchItemType,
-  SearchLocale,
-} from './types';
+import type { AugmentedSearchItem, SearchItem, SearchItemType, SearchLocale } from './types';
 import type { ReactNode } from 'react';
 import { getLangFromPathname } from '@/i18n/utils';
+import {
+  getStoredBlogLocalePreference,
+  resolveBlogLocalePreference,
+} from '@/lib/blog-locale-preference';
 
 function normalize(value: unknown) {
   return String(value ?? '').toLowerCase();
@@ -109,11 +107,6 @@ function scoreSearchContent(content: SearchableContent, query: string) {
   return bestScore > 0 ? { score: bestScore, titlePositions } : null;
 }
 
-function localePriority(locale: SearchItemLocale, activeLocale: SearchLocale, fallback: boolean) {
-  if (!fallback && locale === activeLocale) return 2_000;
-  return 0;
-}
-
 export function resolveSearchItem(
   item: SearchItem,
   activeLocale: SearchLocale,
@@ -150,79 +143,15 @@ export function scoreItem(
   query: string,
   activeLocale: SearchLocale
 ): MatchResult | null {
-  const candidates: Array<{
-    variant: AugmentedSearchItem;
-    score: number;
-    titlePositions?: number[] | undefined;
-  }> = [];
-
-  const activeVariant = item.locales?.[activeLocale];
-  const fallbackLocale = getOtherLocale(activeLocale);
-  const otherVariant = item.locales?.[fallbackLocale];
-
-  if (!item.locales) {
-    const scored = scoreSearchContent(item, query);
-    if (scored) {
-      candidates.push({
-        variant: resolveSearchItem(item, activeLocale),
-        score:
-          scored.score + localePriority(item.locale, activeLocale, item.locale !== activeLocale),
-        titlePositions: scored.titlePositions,
-      });
-    }
-  } else {
-    if (activeVariant) {
-      const resolved = resolveSearchItem(item, activeLocale);
-      const scored = scoreSearchContent(
-        {
-          title: activeVariant.title,
-          description: activeVariant.description,
-          tags: activeVariant.tags,
-          extra: activeVariant.extra,
-        },
-        query
-      );
-      if (scored) {
-        candidates.push({
-          variant: resolved,
-          score: scored.score + localePriority(activeLocale, activeLocale, false),
-          titlePositions: scored.titlePositions,
-        });
-      }
-    }
-
-    if (otherVariant) {
-      const resolved = resolveSearchItem(item, fallbackLocale, activeLocale);
-      const scored = scoreSearchContent(
-        {
-          title: otherVariant.title,
-          description: otherVariant.description,
-          tags: otherVariant.tags,
-          extra: otherVariant.extra,
-        },
-        query
-      );
-      if (scored) {
-        candidates.push({
-          variant: resolved,
-          score: scored.score + localePriority(fallbackLocale, activeLocale, true),
-          titlePositions: scored.titlePositions,
-        });
-      }
-    }
+  // Prefer a matching translation within each record, then compare records by relevance.
+  const locales = item.locales ? [activeLocale, getOtherLocale(activeLocale)] : [activeLocale];
+  for (const locale of locales) {
+    if (item.locales && !item.locales[locale]) continue;
+    const variant = resolveSearchItem(item, locale, activeLocale);
+    const scored = scoreSearchContent(variant, query);
+    if (scored) return { item: variant, ...scored };
   }
-
-  if (!candidates.length) return null;
-
-  candidates.sort((a, b) => b.score - a.score);
-  const best = candidates[0];
-  if (!best) return null;
-
-  return {
-    item: { ...best.variant, __titlePositions: best.titlePositions },
-    score: best.score,
-    titlePositions: best.titlePositions,
-  };
+  return null;
 }
 
 export function highlightTitle(title: string, positions?: number[]) {
@@ -262,32 +191,20 @@ export function highlightTitle(title: string, positions?: number[]) {
   return nodes;
 }
 
-export function buildHref(item: AugmentedSearchItem, query: string) {
-  if (typeof window === 'undefined') return item.localizedUrl;
-  const raw = String(item.localizedUrl || '');
-  const hashIndex = raw.indexOf('#');
-  const hasHash = hashIndex >= 0;
-  const base = hasHash ? raw.slice(0, hashIndex) : raw;
-  const hash = hasHash ? raw.slice(hashIndex) : '';
-  const url = new URL(base, window.location.origin);
-  const preferTitle =
-    hasHash && (item.type === 'project' || item.type === 'publication' || item.type === 'talk');
-  const qValue = (preferTitle ? item.title : query).trim();
-  const path = url.pathname.replace(/\/$/, '');
-  const supportsQ =
-    preferTitle ||
-    /^\/projects$/.test(path) ||
-    /^\/publications$/.test(path) ||
-    /^\/talks$/.test(path) ||
-    path.startsWith('/tags');
-
-  if (supportsQ && qValue) {
-    url.searchParams.set('q', qValue);
-  } else if (supportsQ) {
-    url.searchParams.delete('q');
+export function buildHref(item: AugmentedSearchItem) {
+  // Only individual archive records use the title to reveal their anchored card.
+  if (
+    typeof window === 'undefined' ||
+    item.type === 'page' ||
+    item.type === 'blog' ||
+    !item.localizedUrl.includes('#')
+  ) {
+    return item.localizedUrl;
   }
-
-  return `${url.pathname}${url.search}${hash}`;
+  const url = new URL(item.localizedUrl, window.location.origin);
+  if (url.origin !== window.location.origin) return item.localizedUrl;
+  url.searchParams.set('q', item.title.trim());
+  return url.pathname + url.search + url.hash;
 }
 
 export function ensureAllTypes(): Set<SearchItemType> {
@@ -296,5 +213,12 @@ export function ensureAllTypes(): Set<SearchItemType> {
 
 export function getActiveSearchLocale() {
   if (typeof window === 'undefined') return 'en' as const;
-  return getLangFromPathname(window.location.pathname);
+  const { pathname, search } = window.location;
+  if (/^\/blog\/?$|^\/tags(?:\/|$)/.test(pathname)) {
+    return resolveBlogLocalePreference({
+      searchParams: search,
+      storedLocale: getStoredBlogLocalePreference(),
+    });
+  }
+  return getLangFromPathname(pathname);
 }

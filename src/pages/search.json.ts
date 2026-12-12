@@ -1,7 +1,7 @@
 import type { APIContext } from 'astro';
 import { siteCopyEn } from '@/data/site/copy';
 import {
-  getBlogPostPath,
+  getBlogPostDestination,
   getPreferredBlogPosts,
   groupBlogPostsByTranslation,
 } from '@/lib/blog-translations';
@@ -59,14 +59,14 @@ export async function GET(_context: APIContext) {
             en: {
               title: enPost.data.title,
               description: enPost.data.excerpt,
-              localizedUrl: getBlogPostPath(enPost),
+              localizedUrl: getBlogPostDestination(enPost),
               tags: enPost.data.tags,
               date: enPost.data.pubDate.toISOString(),
             },
             th: {
               title: thPost.data.title,
               description: thPost.data.excerpt,
-              localizedUrl: getBlogPostPath(thPost),
+              localizedUrl: getBlogPostDestination(thPost),
               tags: thPost.data.tags,
               date: thPost.data.pubDate.toISOString(),
             },
@@ -87,8 +87,8 @@ export async function GET(_context: APIContext) {
       availableLocales: locales ? ['en', 'th'] : [canonicalPost.data.lang],
       title: canonicalPost.data.title,
       description: canonicalPost.data.excerpt,
-      localizedUrl: getBlogPostPath(canonicalPost),
-      alternateUrl: alternatePost ? getBlogPostPath(alternatePost) : undefined,
+      localizedUrl: getBlogPostDestination(canonicalPost),
+      alternateUrl: alternatePost ? getBlogPostDestination(alternatePost) : undefined,
       tags: canonicalPost.data.tags,
       date: canonicalPost.data.pubDate.toISOString(),
       locales,

@@ -4,7 +4,7 @@
  */
 
 import { useMemo } from 'react';
-import { resolveSearchItem, scoreItem } from '../utils';
+import { resolveSearchItem, scoreItem, type MatchResult } from '../utils';
 import type { AugmentedSearchItem, SearchItem, SearchItemType, SearchLocale } from '../types';
 
 export function useSearchFiltering(
@@ -13,26 +13,30 @@ export function useSearchFiltering(
   typeFilter: Set<SearchItemType>,
   activeLocale: SearchLocale
 ) {
+  const trimmed = query.trim();
+  const base = useMemo(() => items.filter(item => typeFilter.has(item.type)), [items, typeFilter]);
   const filtered = useMemo<AugmentedSearchItem[]>(() => {
-    const allowed = new Set(typeFilter);
-    const base = items.filter(item => allowed.has(item.type));
-    const trimmed = query.trim();
+    if (trimmed === '#') return [];
     if (!trimmed) {
       return base.map(item => resolveSearchItem(item, activeLocale));
     }
 
-    const matches: { item: AugmentedSearchItem; score: number; positions: number[] | undefined }[] =
-      [];
+    const matches: MatchResult[] = [];
     for (const item of base) {
       const result = scoreItem(item, trimmed, activeLocale);
-      if (result) {
-        matches.push({ item: result.item, score: result.score, positions: result.titlePositions });
-      }
+      if (result) matches.push(result);
     }
 
-    matches.sort((a, b) => b.score - a.score);
-    return matches.map(match => ({ ...match.item, __titlePositions: match.positions }));
-  }, [activeLocale, items, query, typeFilter]);
+    const term = trimmed.toLowerCase();
+    const exactTitle = (match: MatchResult) => Number(match.item.title.toLowerCase() === term);
+    matches.sort(
+      (a, b) =>
+        exactTitle(b) - exactTitle(a) ||
+        b.score - a.score ||
+        Number(a.item.isFallback) - Number(b.item.isFallback)
+    );
+    return matches.map(match => ({ ...match.item, __titlePositions: match.titlePositions }));
+  }, [activeLocale, base, trimmed]);
 
   const countsByType = useMemo(() => {
     const map = new Map<SearchItemType, number>();
@@ -49,38 +53,22 @@ export function useSearchFiltering(
   );
 
   const tagSuggestions = useMemo(() => {
+    if (!trimmed.startsWith('#')) return [];
+    const term = trimmed.slice(1).trim().toLowerCase();
+    const candidates = term ? filtered : base.map(item => resolveSearchItem(item, activeLocale));
     const counts = new Map<string, number>();
-    for (const item of filtered) {
-      if (item.tags) {
-        for (const tag of item.tags) {
-          const normalized = tag.trim();
-          if (normalized) {
-            counts.set(normalized, (counts.get(normalized) ?? 0) + 1);
-          }
-        }
+    for (const item of candidates) {
+      for (const tag of item.tags ?? []) {
+        const name = tag.trim();
+        if (!name) continue;
+        if (!name.toLowerCase().includes(term)) continue;
+        counts.set(name, (counts.get(name) ?? 0) + 1);
       }
     }
-
-    const allTags = Array.from(counts.entries()).map(([name, count]) => ({
-      name,
-      count,
-    }));
-
-    if (query.startsWith('#')) {
-      const cleanQuery = query.slice(1).trim().toLowerCase();
-      if (!cleanQuery) {
-        return allTags
-          .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-          .slice(0, 15);
-      }
-      return allTags
-        .filter(t => t.name.toLowerCase().includes(cleanQuery))
-        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-        .slice(0, 15);
-    }
-
-    return [];
-  }, [filtered, query]);
+    return Array.from(counts, ([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .slice(0, 15);
+  }, [activeLocale, base, filtered, trimmed]);
 
   return {
     filtered,
