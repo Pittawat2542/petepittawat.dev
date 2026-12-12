@@ -228,6 +228,32 @@ test('resource links keep their labels and use small brand marks across collecti
   }
 });
 
+test('search hints open on hover and keyboard focus and dismiss independently', async t => {
+  const page = await open(t, '/');
+  const input = await search(page, 'research');
+  const dialog = page.getByRole('dialog', { name: 'Site Search' });
+  const clear = dialog.getByRole('button', { name: 'Clear search' });
+  const close = dialog.getByRole('button', { name: 'Close search' });
+  const tip = page.getByRole('tooltip');
+  await clear.hover();
+  await tip.waitFor();
+  assert.equal(await tip.textContent(), 'Clear search');
+  // Move through the hoverable space between the trigger and its hint.
+  await page.mouse.move(1, 1, { steps: 10 });
+  await tip.waitFor({ state: 'hidden' });
+  await input.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  assert.ok(await close.evaluate(el => document.activeElement === el));
+  await tip.waitFor();
+  assert.match(await tip.textContent(), /Esc/);
+  await page.keyboard.press('Escape');
+  await tip.waitFor({ state: 'hidden' });
+  assert.ok(await close.evaluate(el => document.activeElement === el));
+  await close.press('Enter');
+  await dialog.waitFor({ state: 'hidden' });
+});
+
 test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
 test('search, focus trapping and mobile archive layout', async t =>
   verifyReviewUi(await open(t, '/')));

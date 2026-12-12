@@ -1,3 +1,4 @@
+import { Tooltip } from '@/components/ui/core/tooltip';
 import { Button } from '@/components/ui/navigation/Button';
 import { Command, Search as SearchIcon } from 'lucide-react';
 
@@ -16,34 +17,31 @@ const SearchTriggersComponent: FC<SearchTriggersProps> = ({ hideTriggers = false
   return (
     <>
       {/* Desktop trigger */}
-      <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="subtle"
-          className="hidden! md:inline-flex!"
-          aria-label="Open search"
-          title="Search (⌘/Ctrl + K)"
-        >
-          <SearchIcon size={16} className="opacity-80" />
-          <span className="opacity-90">Search</span>
-          <span className="ml-2 hidden items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-xs text-white/70 lg:inline-flex">
-            <Command size={12} />K
-          </span>
-        </Button>
-      </DialogTrigger>
+      <Tooltip content="Open search (⌘/Ctrl + K)" side="bottom">
+        <DialogTrigger asChild>
+          <Button
+            type="button"
+            variant="subtle"
+            className="hidden! md:inline-flex!"
+            aria-label="Open search"
+          >
+            <SearchIcon size={16} className="opacity-80" />
+            <span className="opacity-90">Search</span>
+            <span className="ml-2 hidden items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-xs text-white/70 lg:inline-flex">
+              <Command size={12} />K
+            </span>
+          </Button>
+        </DialogTrigger>
+      </Tooltip>
 
       {/* Mobile trigger */}
-      <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="subtle"
-          className="md:hidden!"
-          aria-label="Open search"
-          title="Search"
-        >
-          <SearchIcon size={18} className="opacity-90" />
-        </Button>
-      </DialogTrigger>
+      <Tooltip content="Open search (⌘/Ctrl + K)" side="bottom">
+        <DialogTrigger asChild>
+          <Button type="button" variant="subtle" className="md:hidden!" aria-label="Open search">
+            <SearchIcon size={18} className="opacity-90" />
+          </Button>
+        </DialogTrigger>
+      </Tooltip>
     </>
   );
 };

@@ -1,3 +1,4 @@
+import { Tooltip } from '@/components/ui/core/tooltip';
 import { Button } from '@/components/ui/navigation/Button';
 import '@/styles/components/glass-input.css';
 
@@ -79,6 +80,21 @@ const SearchInputComponent: FC<SearchInputProps> = ({
       ? 'text-white/60 opacity-90'
       : 'text-[color:var(--white,#FFFFFF)]/80 opacity-70';
 
+  const clearButton = (
+    <Button
+      type="button"
+      variant="subtle"
+      size="sm"
+      onClick={clearValue}
+      data-clear-query={staticControls ? '' : undefined}
+      hidden={!value}
+      className="z-10"
+      aria-label="Clear search"
+      title={staticControls ? 'Clear search' : undefined}
+    >
+      <X size={sizeConfig.icon - 2} />
+    </Button>
+  );
   return (
     <label
       className={cn(
@@ -149,21 +165,13 @@ const SearchInputComponent: FC<SearchInputProps> = ({
         />
 
         {/* Clear button */}
-        {(value || staticControls) && (
-          <Button
-            type="button"
-            variant="subtle"
-            size="sm"
-            onClick={clearValue}
-            data-clear-query={staticControls ? '' : undefined}
-            hidden={!value}
-            className="z-10"
-            aria-label="Clear search"
-            title="Clear search"
-          >
-            <X size={sizeConfig.icon - 2} />
-          </Button>
-        )}
+        {staticControls
+          ? clearButton
+          : value && (
+              <Tooltip content="Clear search" side="bottom">
+                {clearButton}
+              </Tooltip>
+            )}
       </div>
     </label>
   );

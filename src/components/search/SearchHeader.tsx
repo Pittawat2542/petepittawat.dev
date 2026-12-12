@@ -1,3 +1,4 @@
+import { Tooltip } from '@/components/ui/core/tooltip';
 import { Button } from '@/components/ui/navigation/Button';
 import type { SearchItemType } from './types';
 
@@ -49,11 +50,13 @@ const SearchHeaderComponent: FC<SearchHeaderProps> = ({
             size="lg"
           />
         </div>
-        <DialogClose asChild>
-          <Button type="button" variant="subtle" aria-label="Close search" title="Close (Esc)">
-            <X size={16} aria-hidden="true" />
-          </Button>
-        </DialogClose>
+        <Tooltip content="Close search (Esc)" side="bottom">
+          <DialogClose asChild>
+            <Button type="button" variant="subtle" aria-label="Close search">
+              <X size={16} aria-hidden="true" />
+            </Button>
+          </DialogClose>
+        </Tooltip>
       </div>
 
       <SearchFilterChips
