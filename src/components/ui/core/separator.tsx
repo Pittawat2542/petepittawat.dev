@@ -1,27 +1,26 @@
-import { forwardRef, memo, type HTMLAttributes } from 'react';
+import './surfaces.css';
+import type { ComponentProps } from 'react';
+import * as SeparatorPrimitive from '@radix-ui/react-separator';
 import { cn } from '@/lib/utils';
 
-export interface SeparatorProps extends HTMLAttributes<HTMLDivElement> {
-  readonly orientation?: 'horizontal' | 'vertical';
-}
+export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive.Root>;
 
-const SeparatorComponent = forwardRef<HTMLDivElement, SeparatorProps>(
-  ({ className, orientation = 'horizontal', ...props }, ref) => (
-    <div
-      ref={ref}
-      role="separator"
-      aria-orientation={orientation}
+export function Separator({
+  className,
+  orientation = 'horizontal',
+  decorative = true,
+  ...props
+}: SeparatorProps) {
+  return (
+    <SeparatorPrimitive.Root
+      data-slot="separator"
+      decorative={decorative}
+      orientation={orientation}
       className={cn(
-        'bg-border shrink-0',
-        orientation === 'vertical' ? 'h-full w-px' : 'h-px w-full',
+        'site-rule shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',
         className
       )}
       {...props}
     />
-  )
-);
-SeparatorComponent.displayName = 'SeparatorComponent';
-
-// Memoize the separator component
-export const Separator = memo(SeparatorComponent);
-Separator.displayName = 'Separator';
+  );
+}

@@ -1,41 +1,59 @@
-import { memo, useId, type FC, type ReactNode } from 'react';
+import './surfaces.css';
+import type { ComponentProps, ReactNode } from 'react';
+import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { cn } from '@/lib/utils';
 
-interface TooltipProps {
-  readonly content: ReactNode;
-  readonly children: ReactNode;
-  readonly side?: 'top' | 'bottom';
+export function TooltipProvider({
+  delayDuration = 0,
+  ...props
+}: ComponentProps<typeof TooltipPrimitive.Provider>) {
+  return <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />;
 }
 
-const TooltipComponent: FC<TooltipProps> = ({ content, children, side = 'top' }) => {
-  const id = useId();
-  const position =
-    side === 'top'
-      ? 'bottom-full mb-2 origin-bottom left-1/2 -translate-x-1/2'
-      : 'top-full mt-2 origin-top left-1/2 -translate-x-1/2';
+export const TooltipTrigger = TooltipPrimitive.Trigger;
 
+export function TooltipContent({
+  children,
+  className,
+  sideOffset = 4,
+  ...props
+}: ComponentProps<typeof TooltipPrimitive.Content>) {
   return (
-    <span className="group/tt relative inline-flex" aria-describedby={id}>
-      {children}
-      <span
-        role="tooltip"
-        id={id}
+    <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Content
+        data-slot="tooltip-content"
+        sideOffset={sideOffset}
+        collisionPadding={8}
         className={cn(
-          'pointer-events-none absolute z-[2000] rounded-md px-2 py-1 text-xs whitespace-nowrap',
-          'bg-[color:var(--black)] text-[color:var(--white)] shadow-lg ring-1 ring-[color:var(--white)]/10',
-          'saturate-150 backdrop-blur-lg md:backdrop-blur-xl',
-          'opacity-0 transition-[opacity,scale] duration-(--motion-duration-fast) motion-safe:scale-95',
-          'group-focus-within/tt:opacity-100 group-focus-within/tt:transition-none group-hover/tt:opacity-100 motion-safe:group-focus-within/tt:scale-100 motion-safe:group-hover/tt:scale-100 motion-safe:group-hover/tt:duration-(--motion-duration-normal)',
-          position
+          'site-tip z-[2000] w-fit max-w-[min(18rem,var(--radix-tooltip-content-available-width))] px-3 py-1.5 text-xs wrap-anywhere',
+          className
         )}
+        {...props}
       >
-        {content}
-      </span>
-    </span>
+        {children}
+        <TooltipPrimitive.Arrow className="site-tip-arrow" />
+      </TooltipPrimitive.Content>
+    </TooltipPrimitive.Portal>
   );
+}
+
+type TooltipProps = ComponentProps<typeof TooltipPrimitive.Root> & {
+  content?: ReactNode;
+  side?: 'top' | 'bottom';
 };
 
-// Memoize the tooltip component
-export const Tooltip = memo(TooltipComponent);
-Tooltip.displayName = 'Tooltip';
+export function Tooltip({ content, children, side = 'top', ...props }: TooltipProps) {
+  if (content === undefined)
+    return <TooltipPrimitive.Root {...props}>{children}</TooltipPrimitive.Root>;
+
+  return (
+    <TooltipProvider>
+      <TooltipPrimitive.Root {...props}>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent side={side}>{content}</TooltipContent>
+      </TooltipPrimitive.Root>
+    </TooltipProvider>
+  );
+}
+
 export default Tooltip;

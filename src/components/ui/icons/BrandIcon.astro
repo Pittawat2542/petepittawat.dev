@@ -1,4 +1,5 @@
 ---
+import '../core/surfaces.css';
 import type { SimpleIcon } from 'simple-icons';
 
 interface Props {
@@ -6,20 +7,37 @@ interface Props {
   class?: string;
   title?: string;
   decorative?: boolean;
+  tile?: boolean;
 }
 
-const { icon, class: className, title = icon.title, decorative = true } = Astro.props as Props;
+const {
+  icon,
+  class: className,
+  title = icon.title,
+  decorative = true,
+  tile = false,
+} = Astro.props as Props;
 ---
 
-<svg
-  viewBox="0 0 24 24"
-  width="24"
-  height="24"
-  fill="currentColor"
-  class={className}
-  role={decorative ? undefined : 'img'}
-  aria-hidden={decorative ? 'true' : undefined}
-  aria-label={decorative ? undefined : title}
+<!-- Astro adaptation of shadcn/ui ItemMedia's icon variant. -->
+<span
+  data-slot="item-media"
+  data-variant="icon"
+  class:list={[
+    'inline-flex shrink-0 items-center justify-center',
+    tile ? 'brand-tile size-11' : 'size-6',
+    className,
+  ]}
 >
-  <path d={icon.path}></path>
-</svg>
+  <svg
+    viewBox="0 0 24 24"
+    width="100%"
+    height="100%"
+    fill="currentColor"
+    role={decorative ? undefined : 'img'}
+    aria-hidden={decorative ? 'true' : undefined}
+    aria-label={decorative ? undefined : title}
+  >
+    <path d={icon.path}></path>
+  </svg>
+</span>

@@ -1,33 +1,48 @@
-import { memo, type HTMLAttributes } from 'react';
+import './badge.css';
+import type { ComponentProps } from 'react';
+import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const badgeVariants = cva(
-  'inline-flex items-center rounded-[var(--radius-control)] border px-3 py-1 text-xs font-medium transition-colors duration-(--motion-duration-fast) ease-settle focus:outline-none focus:ring-2 focus:ring-ring',
-  {
-    variants: {
-      variant: {
-        default: 'border-transparent bg-primary text-primary-foreground',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground',
-        outline: 'text-foreground',
-        destructive: 'border-transparent bg-destructive text-destructive-foreground',
-      },
+const badgeVariants = cva('site-badge text-xs', {
+  variants: {
+    variant: {
+      default: 'site-badge--default',
+      secondary: 'site-badge--secondary',
+      topic: 'site-badge--topic',
+      outline: 'site-badge--outline',
+      destructive: 'site-badge--destructive',
+      success: 'site-badge--success',
+      warning: 'site-badge--warning',
+      error: 'site-badge--error',
     },
-    defaultVariants: {
-      variant: 'secondary',
-    },
-  }
-);
+  },
+  defaultVariants: { variant: 'secondary' },
+});
 
-export interface BadgeProps
-  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
+export interface BadgeProps extends ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
+  readonly asChild?: boolean;
+}
 
-const BadgeComponent = ({ className, variant, ...props }: BadgeProps) => {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
-};
-
-// Memoize the badge component
-export const Badge = memo(BadgeComponent);
-Badge.displayName = 'Badge';
+export function Badge({
+  className,
+  variant = 'secondary',
+  asChild = false,
+  children,
+  ...props
+}: BadgeProps) {
+  const Comp = asChild ? Slot : 'span';
+  return (
+    <Comp
+      data-slot="badge"
+      data-variant={variant}
+      className={cn(badgeVariants({ variant }), className)}
+      {...props}
+    >
+      {variant === 'topic' && <span aria-hidden="true">#</span>}
+      <Slottable>{children}</Slottable>
+    </Comp>
+  );
+}
 
 export { badgeVariants };
