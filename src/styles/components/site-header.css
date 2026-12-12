@@ -7,20 +7,18 @@
   min-height: var(--nav-height);
   padding-inline: var(--nav-padding-x);
   border-bottom: 1px solid var(--nav-border);
-  background: var(--nav-bg);
-  backdrop-filter: blur(var(--nav-blur));
-  -webkit-backdrop-filter: blur(var(--nav-blur));
+  background-color: var(--nav-bg);
+  background-image: var(--brand-nav-gradient);
+  -webkit-backdrop-filter: var(--brand-nav-filter);
+  backdrop-filter: var(--brand-nav-filter);
   transition:
     background-color var(--motion-duration-normal) var(--motion-ease-standard),
-    border-color var(--motion-duration-normal) var(--motion-ease-standard),
-    backdrop-filter var(--motion-duration-normal) var(--motion-ease-standard);
+    border-color var(--motion-duration-normal) var(--motion-ease-standard);
 }
 
 .site-header[data-scrolled='true'] {
   border-bottom-color: var(--nav-border-scrolled);
-  background: var(--nav-bg-scrolled);
-  backdrop-filter: blur(var(--nav-blur-scrolled));
-  -webkit-backdrop-filter: blur(var(--nav-blur-scrolled));
+  background-color: var(--nav-bg-scrolled);
 }
 
 .site-header__container {

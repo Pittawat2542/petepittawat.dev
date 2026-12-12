@@ -3,9 +3,7 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
 ---
 
 <div class="hero-galaxy" aria-hidden="true">
-  <span class="hero-galaxy__nebula hero-galaxy__nebula--core"></span>
-  <span class="hero-galaxy__nebula hero-galaxy__nebula--cyan"></span>
-  <span class="hero-galaxy__nebula hero-galaxy__nebula--violet"></span>
+  <span class="hero-galaxy__nebula"></span>
   <span class="hero-galaxy__orbit hero-galaxy__orbit--primary"></span>
   <span class="hero-galaxy__orbit hero-galaxy__orbit--secondary"></span>
   <span class="hero-galaxy__orbit hero-galaxy__orbit--tertiary"></span>
@@ -39,47 +37,12 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
   }
 
   .hero-galaxy__nebula {
-    border-radius: 999px;
-    filter: blur(var(--blur, 20px)) saturate(128%);
-    opacity: var(--opacity, 0.55);
-    transition:
-      opacity 420ms var(--motion-ease-decelerate),
-      transform 520ms var(--motion-ease-decelerate),
-      filter 520ms var(--motion-ease-decelerate);
-    animation: hero-nebula-enter 920ms var(--motion-ease-decelerate) backwards;
-  }
-
-  .hero-galaxy__nebula--core {
-    inset: 11%;
-    --blur: 22px;
-    --opacity: 0.35;
-    animation-delay: 90ms;
-    background:
-      radial-gradient(circle at 52% 42%, rgba(125, 211, 252, 0.18), transparent 34%),
-      radial-gradient(circle at 34% 61%, rgba(96, 165, 250, 0.28), transparent 50%),
-      radial-gradient(circle at 70% 36%, rgba(124, 58, 237, 0.22), transparent 48%);
-  }
-
-  .hero-galaxy__nebula--cyan {
-    top: 12%;
-    left: -10%;
-    width: 54%;
-    aspect-ratio: 1;
-    --blur: 24px;
-    --opacity: 0.28;
-    animation-delay: 180ms;
-    background: radial-gradient(circle, rgba(34, 211, 238, 0.48), transparent 64%);
-  }
-
-  .hero-galaxy__nebula--violet {
-    right: -13%;
-    bottom: 2%;
-    width: 58%;
-    aspect-ratio: 1;
-    --blur: 28px;
-    --opacity: 0.24;
-    animation-delay: 230ms;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.44), transparent 66%);
+    inset: 12%;
+    border-radius: 50%;
+    background-image: var(--brand-orbit-glow);
+    filter: var(--brand-orbit-blur);
+    opacity: 0.76;
+    transition: opacity 420ms var(--motion-ease-decelerate);
   }
 
   .hero-galaxy__orbit {
@@ -123,7 +86,7 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
     width: 126%;
     --rotate: 24deg;
     --orbit-opacity: 0.42;
-    border-color: rgba(45, 212, 191, 0.2);
+    border-color: color-mix(in oklab, var(--brand-link-dark) 30%, transparent);
     border-style: dashed;
     --hero-orbit-mask: conic-gradient(
       from -42deg,
@@ -142,7 +105,7 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
     width: 152%;
     --rotate: -38deg;
     --orbit-opacity: 0.28;
-    border-color: rgba(196, 181, 253, 0.22);
+    border-color: color-mix(in oklab, var(--brand-link-dark) 22%, transparent);
     border-style: dashed;
     --hero-orbit-mask: conic-gradient(
       from 112deg,
@@ -225,23 +188,7 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
 
   :global(.hero-avatar:hover) .hero-galaxy__nebula,
   :global(.hero-avatar:focus-within) .hero-galaxy__nebula {
-    opacity: calc(var(--opacity, 0.55) + 0.18);
-    filter: blur(calc(var(--blur, 20px) + 2px)) saturate(148%);
-  }
-
-  :global(.hero-avatar:hover) .hero-galaxy__nebula--core,
-  :global(.hero-avatar:focus-within) .hero-galaxy__nebula--core {
-    transform: scale(1.02) rotate(2deg);
-  }
-
-  :global(.hero-avatar:hover) .hero-galaxy__nebula--cyan,
-  :global(.hero-avatar:focus-within) .hero-galaxy__nebula--cyan {
-    transform: translate3d(-0.35rem, -0.45rem, 0) scale(1.04);
-  }
-
-  :global(.hero-avatar:hover) .hero-galaxy__nebula--violet,
-  :global(.hero-avatar:focus-within) .hero-galaxy__nebula--violet {
-    transform: translate3d(0.4rem, 0.5rem, 0) scale(1.04);
+    opacity: 1;
   }
 
   :global(.hero-avatar:hover) .hero-galaxy__orbit,
@@ -291,19 +238,6 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
       opacity: 1;
       transform: translateZ(0) scale(1);
       filter: saturate(100%);
-    }
-  }
-
-  @keyframes hero-nebula-enter {
-    0% {
-      opacity: 0;
-      transform: scale(0.72);
-      filter: blur(calc(var(--blur, 20px) + 10px)) saturate(70%);
-    }
-    100% {
-      opacity: var(--opacity, 0.55);
-      transform: scale(1);
-      filter: blur(var(--blur, 20px)) saturate(128%);
     }
   }
 
@@ -402,11 +336,6 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
     :global(.hero-avatar:focus-within) .hero-galaxy__comet {
       animation: none;
       opacity: 0;
-    }
-
-    :global(.hero-avatar:hover) .hero-galaxy__nebula,
-    :global(.hero-avatar:focus-within) .hero-galaxy__nebula {
-      transform: none;
     }
 
     :global(.hero-avatar:hover) .hero-galaxy__orbit--primary,

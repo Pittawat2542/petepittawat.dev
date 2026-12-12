@@ -8,11 +8,12 @@ const { variant = 'landing', style } = Astro.props as Props;
 
 <div class="page-backdrop" data-variant={variant} aria-hidden="true" style={style}></div>
 <style>
-  .page-backdrop {
-    position: fixed;
-    inset: 0;
+  .page-backdrop[data-variant='landing'] {
+    position: absolute;
+    inset: 0 calc(50% - 50vw) auto;
+    height: clamp(21rem, 42vw, 36rem);
     z-index: -2;
     pointer-events: none;
-    background: var(--surface-page);
+    background-image: var(--brand-page-glow);
   }
 </style>

@@ -16,6 +16,7 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 ## 2. Calm, Confident Aesthetics
 
 - **Dark editorial surfaces**: use an ink navy canvas, quiet opaque panels, fine dividers, and blue accents. Translucency belongs to navigation; shadows belong to overlays. The homepage portrait, galaxy, and orbit form the signature illustration, with restrained glow and motion.
+- **Depth** comes from Pittawat Blue. Blur a single gradient behind the portrait so the orbit and stars stay sharp. Let a soft tint fade away below landing page introductions. Keep article backgrounds solid and use an opaque header when visitors prefer reduced transparency.
 - **Typography first**: writing is the core product. Favor generous line heights, controlled measure, and high contrast. Decorative elements must never distract from the text.
 - **Ambient motion**: animations signal state change and delight without demanding attention. Respect `prefers-reduced-motion` and avoid gratuitous effects.
 

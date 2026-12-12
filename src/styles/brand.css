@@ -31,6 +31,33 @@
   --brand-hover: var(--brand-primary-variant);
   --brand-link-dark: color-mix(in oklab, var(--pittawat-blue) 44%, white);
 
+  /* Keep the glow behind the artwork and the backdrop blur inside the header. */
+  --brand-orbit-glow: conic-gradient(
+    from 12deg,
+    transparent,
+    var(--brand-link-dark) 13%,
+    var(--brand-primary) 22%,
+    transparent 36%,
+    var(--brand-primary) 54%,
+    var(--brand-link-dark) 61%,
+    var(--brand-primary) 69%,
+    transparent 88%
+  );
+  --brand-orbit-blur: blur(clamp(16px, 2.2vw, 32px));
+  --brand-page-glow: radial-gradient(
+    ellipse 55% 100% at 80% 0%,
+    color-mix(in oklab, var(--brand-primary) 22%, transparent),
+    transparent
+  );
+  --brand-nav-gradient: linear-gradient(
+    110deg,
+    color-mix(in oklab, var(--brand-primary) 12%, transparent),
+    transparent 40%,
+    color-mix(in oklab, var(--brand-primary) 7%, transparent)
+  );
+  --brand-nav-opacity: 100%;
+  --brand-nav-filter: none;
+
   /* Keep the hue of the primary, with less chroma for text and surfaces. */
   --brand-light-canvas: #fff;
   --brand-light-surface: color-mix(in oklab, var(--pittawat-blue) 3.5%, white);
@@ -63,4 +90,22 @@
   --brand-dark-cyan: oklch(from var(--pittawat-cyan) 0.78 0.126 h);
   --brand-dark-gold: oklch(from var(--pittawat-gold) 0.855 0.134 h);
   --brand-dark-rose: oklch(from var(--pittawat-rose) 0.757 0.15 h);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  :root {
+    --brand-nav-opacity: 78%;
+    --brand-nav-filter: blur(14px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root {
+    --brand-nav-opacity: 100%;
+    --brand-nav-filter: none;
+    --brand-nav-gradient: none;
+    --brand-page-glow: none;
+    --brand-orbit-glow: none;
+    --brand-orbit-blur: none;
+  }
 }

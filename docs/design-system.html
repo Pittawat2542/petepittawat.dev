@@ -1016,7 +1016,9 @@
       }
       .frame {
         width: 84%;
-        background: var(--ds-canvas);
+        background:
+          var(--ds-page-glow) top / 100% 68% no-repeat,
+          var(--ds-canvas);
         border: 1px solid var(--ds-border);
         border-radius: 9px;
         color: var(--ds-ink);
@@ -1031,6 +1033,9 @@
       }
       .frame-bar {
         height: 36px;
+        background: var(--ds-nav-gradient), var(--ds-nav-background);
+        -webkit-backdrop-filter: var(--ds-nav-filter);
+        backdrop-filter: var(--ds-nav-filter);
         border-bottom: 1px solid var(--ds-border);
         padding: 0 5%;
       }
@@ -1073,9 +1078,34 @@
         flex: 1;
       }
       .frame-hero {
-        background: var(--ds-selection);
+        position: relative;
+        isolation: isolate;
         padding: 16px 7%;
         margin: 10px auto 18px;
+      }
+      .frame-hero::before,
+      .frame-hero::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 82%;
+        translate: -50% -50%;
+        border-radius: 50%;
+        aspect-ratio: 1;
+      }
+      .frame-hero::before {
+        width: 120px;
+        scale: 0.36;
+        background-image: var(--ds-orbit-glow);
+        filter: var(--ds-orbit-blur);
+        z-index: -1;
+      }
+      .frame-hero::after {
+        width: 30px;
+        background: var(--ds-primary);
+        border: 2px solid var(--ds-canvas);
+        outline: 1px solid var(--ds-link);
+        outline-offset: 4px;
       }
       .frame-hero b {
         background: var(--ds-link);
@@ -2353,7 +2383,10 @@
         <div class="section-head">
           <div>
             <h2>Layout</h2>
-            <p>Keep the reading column narrow and let covers span the page.</p>
+            <p>
+              Keep the reading column narrow and let covers span the page. Fade the blue gradient
+              below the introduction so the reading area stays clear.
+            </p>
           </div>
         </div>
         <div class="box diagram">
@@ -2386,6 +2419,8 @@
             <h2>Shape &amp; depth</h2>
             <p>
               Increase the corner radius with the size of the surface. Reserve shadows for overlays.
+              Blur the blue gradient behind the portrait and the content behind navigation. Keep
+              cards and buttons opaque.
             </p>
           </div>
         </div>
@@ -3089,6 +3124,9 @@
           $('#' + part + '-radius').textContent = radius;
         }
         vars['shadow-overlay'] = token(current ? 'shadow-overlay' : 'overlay-shadow');
+        vars['nav-background'] = token(current ? 'nav-bg' : 'brand-nav-background');
+        for (const name of ['nav-gradient', 'nav-filter', 'page-glow', 'orbit-glow', 'orbit-blur'])
+          vars[name] = token('brand-' + name);
         vars['duration-fast'] = '150ms';
         vars['duration-normal'] = '200ms';
         vars['ease-standard'] = token('motion-ease-standard') || 'cubic-bezier(0.4, 0, 0.2, 1)';
@@ -3136,7 +3174,27 @@
               return '  --ds-' + k + ': ' + v + ';' + (name ? ' /* ' + name + ' */' : '');
             })
             .join('\n') +
-          '\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --ds-duration-fast: 1ms;\n    --ds-duration-normal: 1ms;\n  }\n}\n';
+          `
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root {
+    --ds-nav-background: var(--ds-surface);
+    --ds-nav-gradient: none;
+    --ds-nav-filter: none;
+    --ds-page-glow: none;
+    --ds-orbit-glow: none;
+    --ds-orbit-blur: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 1ms;
+    --ds-duration-normal: 1ms;
+  }
+}
+`;
         track();
       }
 
@@ -3156,6 +3214,9 @@
           };
         }
       }
+      matchMedia(
+        '(prefers-reduced-transparency: reduce), (forced-colors: active)'
+      ).addEventListener('change', refresh);
       $('#theme').onclick = () => {
         dark = !dark;
         try {

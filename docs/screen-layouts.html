@@ -669,6 +669,14 @@
         min-height: 844px;
         font-size: 16px;
       }
+      #mock:has(.landing, .intro) {
+        background-image: var(--brand-page-glow);
+        background-size: 100% 460px;
+        background-repeat: no-repeat;
+      }
+      #mock.small:has(.landing, .intro) {
+        background-size: 100% 280px;
+      }
       #mock .icon {
         width: 1.2em;
         height: 1.2em;
@@ -757,6 +765,9 @@
         padding: 0 66px;
         height: 78px;
         gap: 26px;
+        background: var(--brand-nav-gradient), var(--brand-nav-background);
+        -webkit-backdrop-filter: var(--brand-nav-filter);
+        backdrop-filter: var(--brand-nav-filter);
         border-bottom: 1px solid var(--brand-border);
         justify-content: space-between;
         font-size: 16px;
@@ -888,18 +899,28 @@
         flex: none;
         isolation: isolate;
         border-radius: 50%;
-        box-shadow:
-          0 0 0 2px var(--brand-primary),
-          0 0 0 12px var(--brand-background),
-          0 0 0 13px color-mix(in oklab, var(--brand-link) 40%, transparent),
-          0 0 0 43px var(--brand-selection);
+      }
+      .portrait .glow {
+        position: absolute;
+        inset: -12%;
+        z-index: -2;
+        border-radius: 50%;
+        background-image: var(--brand-orbit-glow);
+        filter: var(--brand-orbit-blur);
+        opacity: 0.52;
+        pointer-events: none;
       }
       .portrait img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
         border-radius: 50%;
         border: 7px solid var(--brand-background);
+        box-shadow:
+          0 0 0 2px var(--brand-primary),
+          0 0 0 12px var(--brand-background),
+          0 0 0 13px color-mix(in oklab, var(--brand-link) 40%, transparent);
       }
       .portrait:before,
       .portrait:after {
@@ -1429,12 +1450,10 @@
         width: 144px;
         height: 144px;
         margin: 20px auto;
-        box-shadow:
-          0 0 0 2px var(--brand-primary),
-          0 0 0 19px var(--brand-selection);
       }
       .small .portrait img {
         border-width: 4px;
+        box-shadow: 0 0 0 2px var(--brand-primary);
       }
       .small .portrait:before {
         inset: -20px;
@@ -2208,7 +2227,7 @@
         const intro = (label, title, copy, art = '') =>
           `<div class="intro"><div><div class="eyebrow">${label}</div><h2>${title}</h2><p>${copy}</p></div>${art}</div>`;
         const plate = name => `<span class="plate">${icon(name)}</span>`;
-        const portrait = `<div class="portrait"><img width="300" height="300" src="../src/assets/images/profile.jpg" alt="Pittawat Taveekitworachai"><i></i><i></i><i></i></div>`;
+        const portrait = `<div class="portrait"><span class="glow" aria-hidden="true"></span><img width="300" height="300" src="../src/assets/images/profile.jpg" alt="Pittawat Taveekitworachai"><i></i><i></i><i></i></div>`;
         const cover = name =>
           `<img class="cover" src="../src/content/blog/${name}/cover.png" alt="" width="640" height="360">`;
         const image = cover('the-common-language-of-knowledge');

@@ -155,8 +155,12 @@
   --site-chrome-padding-x: var(--page-gutter);
   --site-chrome-border: var(--border-subtle);
   --site-chrome-border-strong: var(--border-default);
-  --site-chrome-bg: color-mix(in oklab, var(--color-surface) 68%, transparent);
-  --site-chrome-bg-strong: color-mix(in oklab, var(--color-surface-deep) 82%, transparent);
+  --site-chrome-bg: color-mix(in oklab, var(--color-surface) var(--brand-nav-opacity), transparent);
+  --site-chrome-bg-strong: color-mix(
+    in oklab,
+    var(--color-surface-deep) min(100%, var(--brand-nav-opacity) + 10%),
+    transparent
+  );
   --site-chrome-link-color: var(--text-secondary);
   --site-chrome-link-color-active: var(--text-primary);
   --site-chrome-control-size: var(--control-height);
@@ -167,8 +171,6 @@
   --nav-content-max-width: var(--site-chrome-max-width);
   --nav-padding-x: var(--site-chrome-padding-x);
   --nav-control-size: var(--site-chrome-control-size);
-  --nav-blur: 12px;
-  --nav-blur-scrolled: 12px;
   --nav-border: var(--site-chrome-border);
   --nav-border-scrolled: var(--site-chrome-border-strong);
   --nav-bg: var(--site-chrome-bg);
@@ -206,7 +208,7 @@
   --glass-shadow: transparent;
   --glass-shadow-hover: transparent;
 
-  /* Gradients and ambient fields */
+  /* Gradients */
   --gradient-primary: linear-gradient(
     135deg,
     color-mix(in oklab, var(--color-primary) 18%, transparent) 0%,
@@ -234,22 +236,6 @@
     rgba(255, 255, 255, 0.15) 0%,
     rgba(255, 255, 255, 0.05) 50%,
     rgba(255, 255, 255, 0.15) 100%
-  );
-
-  --ambient-glow-primary: radial-gradient(
-    600px circle at 40% 20%,
-    color-mix(in oklab, var(--color-primary) 16%, transparent),
-    transparent 50%
-  );
-  --ambient-glow-secondary: radial-gradient(
-    800px circle at 80% 10%,
-    color-mix(in oklab, var(--color-accent-primary) 10%, transparent),
-    transparent 50%
-  );
-  --ambient-glow-tertiary: radial-gradient(
-    400px circle at 60% 80%,
-    color-mix(in oklab, var(--color-accent-cyan) 10%, transparent),
-    transparent 60%
   );
 
   --glass-surface-1: var(--surface-card);

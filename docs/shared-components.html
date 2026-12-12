@@ -1546,6 +1546,11 @@
         width: 100%;
         font-size: 0.9em;
       }
+      .new .nav {
+        background: var(--brand-nav-gradient), var(--brand-nav-background);
+        -webkit-backdrop-filter: var(--brand-nav-filter);
+        backdrop-filter: var(--brand-nav-filter);
+      }
       .rule,
       .fade-line,
       .blue-line {
@@ -1721,13 +1726,23 @@
         height: 2.4em;
         stroke-width: 1.4;
       }
-      .patterned {
-        --grid-line: color-mix(in oklab, var(--accent) 16%, transparent);
-        background:
-          linear-gradient(transparent, var(--surface) 65%),
-          repeating-linear-gradient(var(--grid-line) 0 1px, transparent 1px 1em),
-          repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 1em),
-          var(--surface);
+      .new .backdrop,
+      .stage.intro {
+        background: var(--brand-page-glow), var(--brand-background);
+      }
+      .intro .mesh {
+        position: relative;
+        isolation: isolate;
+      }
+      .intro .mesh::before {
+        content: '';
+        position: absolute;
+        inset: -8%;
+        border-radius: 50%;
+        background-image: var(--brand-orbit-glow);
+        filter: var(--brand-orbit-blur);
+        opacity: 0.5;
+        z-index: -1;
       }
       .faded {
         opacity: 0.6;
@@ -2973,8 +2988,8 @@
             A fixed navigation bar centers section links between the home mark and search controls.
           </p>
           <p class="new">
-            Translate navigation labels to match the page and highlight the active section with a
-            blue background.
+            Match the page language and highlight the active section in blue. Blur the page behind
+            the navigation to keep labels clear during scrolling.
           </p>
         </article>
         <article data-source="src/components/ui/core/card.tsx">
@@ -3849,7 +3864,7 @@
               </div>
             </div>
           </div>
-          <div class="stage new" aria-hidden="true">
+          <div class="stage new intro" aria-hidden="true">
             <div class="sample">
               <div class="stack wide">
                 <div class="display">Writing</div>
@@ -3886,7 +3901,7 @@
               </div>
             </div>
           </div>
-          <div class="stage new" aria-hidden="true">
+          <div class="stage new intro" aria-hidden="true">
             <div class="sample">
               <div class="row spread wide">
                 <div class="stack">
@@ -3909,8 +3924,7 @@
             A section badge, title and actions sit over animated beams, gradients and a grid.
           </p>
           <p class="new">
-            Use one static illustration beside the title and give the main action a solid blue
-            button.
+            Place a soft blue glow behind the illustration and keep the action button solid.
           </p>
         </article>
         <article data-source="src/components/layout/core/PageBackdrop.astro">
@@ -3919,7 +3933,7 @@
           </div>
           <div class="stage new" aria-hidden="true">
             <div class="sample">
-              <div class="backdrop patterned"><div class="title">Research</div></div>
+              <div class="backdrop"><div class="title">Research</div></div>
             </div>
           </div>
           <div class="spec">
@@ -3930,8 +3944,8 @@
             A fixed background fills landing and article pages with the same solid color.
           </p>
           <p class="new">
-            Give landing pages a faint blue grid that fades before the text and keep article
-            backgrounds solid.
+            Fade a blue gradient from the top right of landing pages. Keep article backgrounds
+            solid.
           </p>
         </article>
         <article data-source="src/components/layout/core/BaseHead.astro">

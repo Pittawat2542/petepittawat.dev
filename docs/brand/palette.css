@@ -13,6 +13,11 @@
   --brand-focus: var(--brand-link);
   --brand-selection: var(--brand-light-selection);
   --brand-on-selection: var(--brand-link);
+  --brand-nav-background: color-mix(
+    in oklab,
+    var(--brand-background) var(--brand-nav-opacity),
+    transparent
+  );
   --overlay-backdrop: color-mix(in oklab, var(--brand-dark-canvas) 48%, transparent);
   --overlay-shadow: 0 12px 45px color-mix(in oklab, var(--brand-dark-canvas) 19%, transparent);
 
