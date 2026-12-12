@@ -55,14 +55,37 @@ test('search, tag OR, and field AND filters preserve stable sorting', () => {
   state.q = 'unmatched';
   assert.equal(selectListing(items, state).length, 0);
 });
-test('tag routes are filtered before hydration; explicit clearing survives reload', () => {
+test('clearing a topic opens the full blog and stays clear on reload', () => {
   const url = new URL('https://example.com/tags/ai/');
   const state = readListingState(url, ['AI']);
   assert.equal(selectListing(items, state).length, 2);
   state.tags = [];
   const cleared = listingUrl(url, state, true, ['AI']);
-  assert.deepEqual(readListingState(cleared, ['AI']).tags, ['']);
-  assert.equal(selectListing(items, readListingState(cleared, ['AI'])).length, 3);
+  assert.equal(cleared.pathname, '/blog/');
+  assert.equal(cleared.searchParams.has('tag'), false);
+  assert.equal(selectListing(items, readListingState(cleared)).length, 3);
+});
+test('expanding a topic to multiple tags keeps the language, filters, sort and anchor', () => {
+  const url = new URL(
+    'https://example.com/tags/ai/?lang=th&year=2026&q=frontend&sort=oldest#blog-c'
+  );
+  const state = readListingState(url, ['AI']);
+  assert.equal(listingUrl(url, state, true, ['AI']).pathname, '/tags/ai/');
+  state.tags.push('Web');
+  const destination = listingUrl(url, state, true, ['AI']);
+  assert.equal(destination.pathname, '/blog/');
+  assert.equal(destination.hash, '#blog-c');
+  assert.deepEqual(readListingState(destination), state);
+});
+test('legacy links that override a topic load the corresponding blog view', () => {
+  for (const tag of ['', 'Web']) {
+    const url = new URL(`https://example.com/tags/ai/?tag=${tag}&lang=th`);
+    const state = readListingState(url, ['AI']);
+    const destination = listingUrl(url, state, true, ['AI']);
+    assert.equal(destination.pathname, '/blog/');
+    assert.equal(destination.searchParams.get('lang'), 'th');
+    assert.deepEqual(destination.searchParams.getAll('tag'), tag ? ['Web'] : []);
+  }
 });
 test('URL state preserves anchors and unrelated parameters and restores removed filters', () => {
   const url = new URL(

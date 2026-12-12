@@ -1,0 +1,75 @@
+import { SEARCH_OPEN_EVENT } from '@/scripts/openSearch';
+import { requiredElement } from './dom';
+
+export function createDetails(root: HTMLElement) {
+  const dialog = requiredElement<HTMLDialogElement>(root, '[data-listing-dialog]');
+  const content = requiredElement(dialog, '[data-dialog-content]');
+  let active: HTMLElement | null = null;
+  let opener: HTMLElement | null = null;
+  let previousOverflow = '';
+
+  for (const button of root.querySelectorAll('button[data-details-trigger]')) {
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', dialog.id);
+  }
+
+  function open(node: HTMLElement, trigger?: HTMLButtonElement) {
+    const template = node.querySelector<HTMLTemplateElement>('[data-details-template]');
+    if (!template || dialog.open) return;
+    active = node;
+    opener =
+      trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    content.replaceChildren(template.content.cloneNode(true));
+    const title = content.querySelector('h3');
+    if (title) {
+      title.id = `${dialog.id}-title`;
+      dialog.setAttribute('aria-labelledby', title.id);
+    }
+    previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    node.querySelectorAll('button[data-details-trigger]').forEach(button => {
+      button.setAttribute('aria-expanded', 'true');
+    });
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>('[data-close-details]')?.focus();
+  }
+
+  function restore() {
+    // A queued close event must not clear a newly opened deep-linked item.
+    if (!active || dialog.open) return;
+    document.documentElement.style.overflow = previousOverflow;
+    active.querySelectorAll('button[data-details-trigger]').forEach(button => {
+      button.setAttribute('aria-expanded', 'false');
+    });
+    active = null;
+    opener?.focus();
+    opener = null;
+    content.replaceChildren();
+    dialog.removeAttribute('aria-labelledby');
+  }
+
+  function close() {
+    if (dialog.open) dialog.close();
+    restore();
+  }
+
+  // Native buttons provide click, Enter and Space activation. Leave links alone.
+  root.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest<HTMLButtonElement>('button[data-details-trigger]');
+    const node = trigger?.closest<HTMLElement>('[data-listing-item]');
+    if (trigger && node) open(node, trigger);
+  });
+  dialog.addEventListener('close', restore);
+  dialog.addEventListener('click', event => {
+    if (
+      event.target === dialog ||
+      (event.target instanceof Element && event.target.closest('[data-close-details]'))
+    )
+      close();
+  });
+  window.addEventListener(SEARCH_OPEN_EVENT, close);
+  window.addEventListener('pagehide', close);
+  return { open, close };
+}

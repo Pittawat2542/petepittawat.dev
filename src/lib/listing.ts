@@ -40,9 +40,16 @@ export function listingUrl(
     p.delete(key);
   if (state.q.trim()) p.set('q', state.q.trim());
   if (state.sort !== 'newest') p.set('sort', state.sort);
-  // Explicit empty tag overrides a tag route's default after Clear all.
-  for (const tag of state.tags.filter(Boolean).sort()) p.append('tag', tag);
-  if (!state.tags.filter(Boolean).length && initialTags.length) p.set('tag', '');
+  const tags = new Set(state.tags.filter(Boolean));
+  // A topic page's title and introduction describe exactly its original selection.
+  if (
+    blog &&
+    initialTags.length &&
+    (tags.size !== initialTags.length || initialTags.some(tag => !tags.has(tag)))
+  ) {
+    next.pathname = '/blog/';
+  }
+  for (const tag of [...tags].sort()) p.append('tag', tag);
   for (const [key, value] of Object.entries(state.filters))
     if (value && value !== 'all') p.set(key, value);
   if (blog) p.set('lang', state.locale);
