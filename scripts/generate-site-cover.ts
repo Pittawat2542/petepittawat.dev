@@ -19,15 +19,15 @@ function createSiteCoverPrompt() {
   return `Use case: stylized-concept
 Asset type: premium editorial cover for a personal AI researcher and builder website; social sharing image.
 Primary request: create a polished, distinctive wide cover for ${SITE_CONFIG.title}.
-Input images: use the supplied original site logo as an exact brand reference. The local logo is src/assets/images/logo.png; use the vivid cyan-blue background and black monogram from the original cover when that reference is supplied. Preserve the horizontal bar and two downward rounded loops exactly, without reinterpreting the mark as letters.
+Input images: use docs/brand/pete-icon.svg as the exact reference for Browline. Keep the two white Ps on the solid Pittawat Blue (#2C61CE) rounded square.
 Context: ${SITE_CONFIG.description}
 Scene/backdrop: deep midnight navy, consistent with a dark observatory-themed portfolio. A restrained, luminous scientific sculpture on the right: delicate interconnected glass orbits around a small warm core, suggesting reasoning, evaluation, and connected systems. Precise, tactile materials and subtle depth, with generous breathing room. Avoid a busy schematic.
 Style/medium: refined editorial art direction, sophisticated optical glass and brushed metal rendered with realistic light. A memorable single focal object, carefully balanced with elegant typography.
-Composition/framing: landscape 1.905:1, ideally 2400x1260. Left 58% reserved for a clean, highly legible typographic composition, sculpture on the right. Form a compact brand row above the headline: original blue rounded-square logo on the left, PETEPITTAWAT.DEV wordmark beside it, vertically centered. The logo should be roughly 60px square at the final 1200x630 size, clearly recognizable but subordinate to the headline. Keep generous margins and spacing. Crisp at 1200x630 and readable at thumbnail size.
+Composition/framing: landscape 1.905:1, ideally 2400x1260. Left 58% reserved for a clean, highly legible typographic composition, sculpture on the right. Form a compact brand row above the headline: approved Browline icon on the left, lowercase petepittawat.dev wordmark beside it, vertically centered. The logo should be roughly 60px square at the final 1200x630 size, clearly recognizable but subordinate to the headline. Keep generous margins and spacing. Crisp at 1200x630 and readable at thumbnail size.
 Lighting/mood: quiet, thoughtful, confident. Soft cyan rim light, restrained lavender reflections, a small warm amber focal highlight, deep navy negative space. No excessive bloom.
-Text (verbatim): "PETEPITTAWAT.DEV" as a small but readable masthead; "Research. Build.\nUnderstand." as the large editorial headline on three lines; "Language models · Reasoning · AI systems" as a supporting line; "${SITE_CONFIG.author}" as a clear byline.
+Text (verbatim): "petepittawat.dev" as a small but readable masthead; "Research. Build.\nUnderstand." as the large editorial headline on three lines; "Language models · Reasoning · AI systems" as a supporting line; "${SITE_CONFIG.author}" as a clear byline.
 Typography: beautifully typeset ivory editorial serif headline, clean sans serif supporting text, disciplined spacing, aligned left. Accurate spelling and strong hierarchy. Render text sharply and completely inside the safe area.
-Constraints: include exactly the supplied original site logo, no additional logos or text, no fabricated metrics, no watermark, no outer border or rounded corners, no robot, no brain icon, no stock circuit-board wallpaper. Full-bleed opaque background.`;
+Constraints: include exactly the supplied Browline icon, no additional logos or text, no fabricated metrics, no watermark, no outer border or rounded corners, no robot, no brain icon, no stock circuit-board wallpaper. Full-bleed opaque background.`;
 }
 
 async function generate() {

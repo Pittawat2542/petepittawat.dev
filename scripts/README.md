@@ -39,8 +39,7 @@ pnpm generate:site-cover
 ```
 
 Use the printed prompt with the built-in image generation tool, supplying
-`src/assets/images/logo.png` as the brand reference (and the original cover when
-available for its vivid cyan-blue and black colors). Review spelling,
+the [Browline icon](../docs/brand/pete-icon.svg) as the brand reference. Review spelling,
 thumbnail legibility, safe margins, and composition before saving the selected
 image to `public/visual/site/home-cover.png`. Prefer a source at least 1200×630
 in a 1.905:1 aspect ratio; the prompt requests 2400×1260 when available. Save the
@@ -48,7 +47,13 @@ actual prompt beside it as `home-cover.prompt.txt` for future revisions. The
 current cover was generated using the built-in tool, with the original blue logo
 beside the site wordmark, the theme “Research. Build. Understand.”, and a glass
 orbital sculpture on a midnight navy backdrop.
-Builds only export the approved artwork; they do not call an image generation API.
+Builds export the approved artwork locally. The source logo referenced by the
+historical cover prompt is available in Git at `5e544a9:src/assets/images/logo.png`.
+
+### Audit blog covers
+
+Run `pnpm audit:blog-cover` to regenerate the local comparison gallery at
+`.cache/blog-cover-audit/index.html`. Git ignores these generated previews.
 
 For individual content covers, base the visual concept on the article, project,
 paper, or talk rather than its first tag alone. Choose one recognizable subject,
@@ -63,66 +68,11 @@ invalidation, skipping, fallback recovery, and output dimensions.
 
 ## `generate-favicons.sh`
 
-Converts the `public/favicon.svg` file to all necessary favicon formats for comprehensive browser and device support.
+Run `pnpm generate-favicons` with ImageMagick installed to rebuild the browser and app icons in `public/`. The sources are the [Browline icon](../docs/brand/pete-icon.svg) and the [transparent mark](../docs/brand/pete-mark.svg).
 
-### Requirements
-
-- ImageMagick (install with `brew install imagemagick`)
-
-### Usage
-
-```bash
-# Run the script directly
-./scripts/generate-favicons.sh
-
-# Or use the pnpm script
-pnpm generate-favicons
-```
-
-### Generated Files
-
-The script generates the following files in the `public/` directory:
-
-#### Standard Favicons
-
-- `favicon.ico` (multi-size ICO file)
-- `favicon-16x16.png`
-- `favicon-32x32.png`
-
-#### Apple Touch Icons
-
-- `apple-touch-icon.png` (180×180, main Apple touch icon)
-- `apple-touch-icon-precomposed.png` (180×180, precomposed version)
-- Various sizes: 57×57, 60×60, 72×72, 76×76, 114×114, 120×120, 144×144, 152×152
-
-#### Android/Chrome Icons
-
-- `android-chrome-192x192.png`
-- `android-chrome-512x512.png`
-
-#### Microsoft Tile Icons
-
-- `mstile-70x70.png`
-- `mstile-144x144.png`
-- `mstile-150x150.png`
-- `mstile-310x150.png`
-- `mstile-310x310.png`
-
-#### Configuration Files
-
-- `site.webmanifest` (PWA manifest)
-- `browserconfig.xml` (Microsoft tiles configuration)
-
-### Notes
-
-- The script creates a temporary high-resolution PNG from the SVG for better conversion quality
-- All PNG files are generated with transparent backgrounds
-- The script includes comprehensive error checking and colored output
-- Generated files are automatically included in the build process via Astro
-
-### HTML Integration
-
-The generated favicons are automatically included in your HTML via the `BaseHead.astro` component, which contains comprehensive `<link>` and `<meta>` tags for all supported formats.
+- Browsers use `favicon.svg` or the 16, 32, 48 and 64 px images bundled in `favicon.ico`. Safari uses `safari-pinned-tab.svg` as its mask.
+- Apple devices use `apple-touch-icon.png` at 180 px. The manifest references the 192 and 512 px Android icons.
+- `browserconfig.xml` and `BaseHead.astro` reference the Microsoft tiles.
 
 ## `update-dependencies.mjs`
 

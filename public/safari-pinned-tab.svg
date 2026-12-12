@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -39 124 124" fill="#000">
+  <title>PetePittawat</title>
+  <path id="p" fill-rule="evenodd" d="M0 0H64V23C64 37 55 46 42 46S20 37 20 23V14L15 9H0ZM29 9V23C29 32 34 37 42 37S55 32 55 23V9Z"/>
+  <use href="#p" x="60"/>
+</svg>
