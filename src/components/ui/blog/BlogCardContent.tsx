@@ -36,26 +36,25 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
   tone = 'default',
   presentation = 'standard',
 }) => {
-  const titleClassName =
+  const titleClassName = [
+    'type-card-title font-semibold transition-colors duration-200',
+    presentation === 'compact' ? 'line-clamp-3' : '',
     tone === 'editorial'
-      ? presentation === 'compact'
-        ? 'line-clamp-3 text-lg leading-snug font-semibold text-white transition-colors duration-200 group-hover:text-[color:var(--card-accent,var(--accent))] md:text-xl md:leading-tight'
-        : presentation === 'featured'
-          ? 'text-2xl leading-tight font-semibold text-white transition-colors duration-200 group-hover:text-[color:var(--card-accent,var(--accent))] md:text-3xl'
-          : 'text-xl leading-snug font-semibold text-white transition-colors duration-200 group-hover:text-[color:var(--card-accent,var(--accent))] md:text-2xl md:leading-tight'
-      : 'text-xl leading-snug font-semibold tracking-tight text-[color:var(--white)] transition-colors duration-200 group-hover:text-white md:text-2xl md:leading-tight lg:text-3xl';
+      ? 'text-white group-hover:text-[color:var(--card-accent,var(--accent))]'
+      : 'text-[color:var(--white)] group-hover:text-white',
+  ].join(' ');
   const excerptClassName =
     tone === 'editorial'
       ? presentation === 'compact'
-        ? 'line-clamp-2 text-left text-sm leading-6 text-white/66 transition-colors duration-200 group-hover:text-white/82'
-        : 'line-clamp-3 text-left text-sm leading-6 text-white/68 transition-colors duration-200 group-hover:text-white/84 md:text-base md:leading-7'
-      : 'line-clamp-3 text-left text-sm leading-6 text-[color:var(--white)]/78 transition-colors duration-200 group-hover:text-[color:var(--white,#ffffff)]/92 md:text-base md:leading-7';
+        ? 'line-clamp-2 text-left type-body text-white/66 transition-colors duration-200 group-hover:text-white/82'
+        : 'line-clamp-3 text-left type-body text-white/68 transition-colors duration-200 group-hover:text-white/84'
+      : 'line-clamp-3 text-left type-body text-[color:var(--white)]/78 transition-colors duration-200 group-hover:text-[color:var(--white,#ffffff)]/92';
 
   return (
     <div
       className={
         presentation === 'compact'
-          ? 'flex flex-1 flex-col gap-2.5'
+          ? 'flex flex-1 flex-col gap-3'
           : 'flex flex-1 flex-col gap-3 md:gap-4'
       }
     >
@@ -63,8 +62,8 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
         <div
           className={
             tone === 'editorial'
-              ? 'type-caption flex items-center gap-1.5 tracking-[0.15em] text-white/48 uppercase transition-all duration-200 group-hover:text-white/72 md:gap-2 md:text-xs'
-              : 'type-caption flex items-center gap-1.5 tracking-[0.15em] text-white/60 uppercase transition-all duration-200 group-hover:text-white/75 md:gap-2 md:text-xs'
+              ? 'type-caption flex items-center gap-2 tracking-[0.15em] text-white/48 uppercase transition-all duration-200 group-hover:text-white/72 md:gap-2 md:text-xs'
+              : 'type-caption flex items-center gap-2 tracking-[0.15em] text-white/60 uppercase transition-all duration-200 group-hover:text-white/75 md:gap-2 md:text-xs'
           }
         >
           <BlogCardTag
@@ -78,8 +77,10 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
         </div>
       ) : null}
 
-      <div className={presentation === 'compact' ? 'space-y-2.5' : 'space-y-3 md:space-y-4'}>
-        <h3 className={titleClassName}>{title}</h3>
+      <div className={presentation === 'compact' ? 'space-y-3' : 'space-y-3 md:space-y-4'}>
+        <h3 lang={lang} className={titleClassName}>
+          {title}
+        </h3>
 
         <BlogCardMeta
           pubDate={pubDate}
@@ -89,7 +90,9 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
           tone={tone}
         />
 
-        <p className={excerptClassName}>{excerpt}</p>
+        <p lang={lang} className={excerptClassName}>
+          {excerpt}
+        </p>
       </div>
     </div>
   );

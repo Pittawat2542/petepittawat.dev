@@ -18,8 +18,8 @@ const { excerpt } = Astro.props as Props;
     position: relative;
     z-index: 1;
     display: grid;
-    gap: 0.75rem;
-    padding: clamp(1.1rem, 2vw, 1.5rem);
+    gap: var(--space-3);
+    padding: var(--inset-card);
     border-left: 2px solid var(--color-accent-primary);
     background: var(--color-surface-deep);
   }
@@ -41,9 +41,8 @@ const { excerpt } = Astro.props as Props;
 
   .article-brief__copy {
     margin: 0;
-    max-width: 68ch;
     font-size: var(--type-body);
-    line-height: 1.78;
+    line-height: var(--leading-body);
     color: color-mix(in oklab, var(--white) 88%, transparent);
     text-wrap: pretty;
   }
@@ -51,7 +50,7 @@ const { excerpt } = Astro.props as Props;
   @media (max-width: 720px) {
     .article-brief {
       border-radius: 0;
-      padding: 1.1rem;
+      padding: var(--space-4);
     }
   }
 </style>

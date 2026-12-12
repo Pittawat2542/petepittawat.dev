@@ -46,12 +46,12 @@
   }
 
   .blog-card--compact-note .media-card__body {
-    padding-bottom: clamp(0.8rem, 1.15vw, 1rem);
+    padding-bottom: var(--space-4);
   }
 
   .blog-card--compact-note .media-card__footer {
     grid-column: 2;
-    padding-top: 0.55rem;
+    padding-top: var(--space-2);
   }
 }
 

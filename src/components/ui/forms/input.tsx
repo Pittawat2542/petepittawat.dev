@@ -14,17 +14,17 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const sizeMap: Record<InputSize, { wrapper: string; input: string; icon: string }> = {
   sm: {
-    wrapper: 'gap-2 px-3 py-1.5',
-    input: 'text-xs leading-[1.2rem] py-0.5',
+    wrapper: 'gap-2 px-3 py-2',
+    input: 'text-xs leading-[1.2rem] py-1',
     icon: 'h-4 w-4',
   },
   md: {
     wrapper: 'gap-3 px-4 py-2',
-    input: 'text-sm leading-[1.35rem] py-0.5',
+    input: 'text-sm leading-[1.35rem] py-1',
     icon: 'h-[18px] w-[18px]',
   },
   lg: {
-    wrapper: 'gap-3 px-5 py-2.5',
+    wrapper: 'gap-3 px-5 py-3',
     input: 'text-base leading-[1.5rem] py-1',
     icon: 'h-5 w-5',
   },
@@ -76,7 +76,7 @@ const InputComponent = forwardRef<HTMLInputElement, InputProps>(
             !isInteractive && 'pointer-events-none',
             isInteractive &&
               'focus-within:ring-ring/40 cursor-pointer focus-within:ring-2 focus-within:outline-none hover:bg-white/8',
-            position === 'leading' ? 'pr-2.5 pl-2' : 'pr-2 pl-2.5',
+            position === 'leading' ? 'pr-3 pl-2' : 'pr-2 pl-3',
             fieldSize === 'sm'
               ? 'min-h-[1.5rem]'
               : fieldSize === 'lg'

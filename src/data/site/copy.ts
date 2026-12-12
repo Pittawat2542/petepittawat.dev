@@ -57,6 +57,8 @@ export interface SiteCopy {
       readonly title: string;
       readonly intro: string;
       readonly summary: string;
+      readonly researchLink: string;
+      readonly aboutLink: string;
       readonly ctaHeading: string;
       readonly topics: readonly {
         readonly label: string;
@@ -339,6 +341,8 @@ const siteCopyEn: SiteCopy = {
       title: "Hi, I'm Pete",
       intro: 'I study how language models acquire and express behavior.',
       summary: 'I’m a PhD student at NTU Singapore and collaborate with AI Singapore.',
+      researchLink: 'Explore research',
+      aboutLink: 'About me',
       ctaHeading: 'Explore my work',
       topics: [
         { label: 'Reasoning Models', icon: 'brain' },
@@ -611,6 +615,8 @@ const siteCopyTh: SiteCopy = {
       title: 'สวัสดีครับ ผมพีท',
       intro: 'ผมศึกษาว่าโมเดลภาษาเรียนรู้และแสดงพฤติกรรมออกมาอย่างไร',
       summary: 'ผมเรียนปริญญาเอกที่ NTU สิงคโปร์ และทำวิจัยร่วมกับ AI Singapore',
+      researchLink: 'สำรวจงานวิจัย',
+      aboutLink: 'เกี่ยวกับผม',
       ctaHeading: 'สำรวจผลงาน',
       topics: [
         { label: 'Reasoning Models', icon: 'brain' },

@@ -46,15 +46,16 @@ const { pubDate, readingTimeMin, author = 'Pete' } = Astro.props as Props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem 1rem;
-    font-size: var(--type-body-sm);
+    gap: var(--space-3) var(--space-4);
+    font-size: var(--type-meta);
+    line-height: var(--leading-body);
     color: color-mix(in oklab, var(--white) 78%, transparent);
   }
 
   .article-meta__item {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--gap-icon);
   }
 
   .article-meta__icon {
@@ -70,11 +71,5 @@ const { pubDate, readingTimeMin, author = 'Pete' } = Astro.props as Props;
 
   .article-meta__divider {
     opacity: 0.3;
-  }
-
-  @media (max-width: 720px) {
-    .article-meta {
-      font-size: var(--type-control);
-    }
   }
 </style>

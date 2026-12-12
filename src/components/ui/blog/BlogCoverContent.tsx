@@ -52,7 +52,7 @@ export const BlogCoverContent: FC<BlogCoverContentProps> = ({ spec, excerpt, var
         </p>
         <div
           className={cn(
-            'blog-cover-title m-0 leading-[0.98] font-semibold tracking-[-0.035em] text-balance text-white',
+            'blog-cover-title m-0 font-semibold tracking-[-0.035em] text-balance text-white',
             variant === 'hero' ? 'type-page-title' : 'type-card-title'
           )}
         >
@@ -69,7 +69,7 @@ export const BlogCoverContent: FC<BlogCoverContentProps> = ({ spec, excerpt, var
 
     {variant === 'hero' ? (
       <div className="blog-cover-footer relative z-10 flex items-end justify-between gap-4">
-        <div className="type-meta md:type-meta flex items-center gap-2 font-semibold tracking-[0.22em] text-white/76 uppercase">
+        <div className="type-meta flex items-center gap-2 font-semibold tracking-[0.22em] text-white/76 uppercase">
           <span
             className="inline-block h-2 w-2 rounded-full"
             style={{

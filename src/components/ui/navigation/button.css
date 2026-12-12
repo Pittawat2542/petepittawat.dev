@@ -2,11 +2,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--gap-icon);
   min-height: var(--control-height);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
-  padding: 0.625rem 1rem;
+  padding: var(--space-2) var(--space-4);
   font-family: var(--font-body);
   font-size: var(--type-control);
   font-weight: 600;
@@ -53,11 +53,11 @@
   color: var(--destructive-foreground);
 }
 .site-button--sm {
-  padding-inline: 0.75rem;
+  padding-inline: var(--space-3);
 }
 .site-button--lg {
   min-height: 3rem;
-  padding-inline: 1.5rem;
+  padding-inline: var(--space-6);
 }
 .site-button--icon {
   width: var(--control-height);

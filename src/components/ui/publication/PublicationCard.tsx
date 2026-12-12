@@ -62,7 +62,7 @@ const PublicationCardComponent: FC<PublicationCardProps> = ({ item, featured = f
 
         <div className="mt-4 flex flex-1 flex-col gap-4">
           <div className={`min-w-0 space-y-3 ${cardViewportRowClassName ?? ''}`.trim()}>
-            <h3 className="type-featured-card-title md:type-featured-card-title max-w-full leading-[1.03] font-semibold tracking-[-0.045em] text-balance text-white">
+            <h3 className="type-featured-card-title max-w-full font-semibold text-balance text-white">
               {item.url ? (
                 <a
                   href={item.url}
@@ -89,7 +89,7 @@ const PublicationCardComponent: FC<PublicationCardProps> = ({ item, featured = f
           {item.venue ? (
             <CardInfoPanel className={cardViewportRowClassName}>
               <p className="media-card__label">Venue</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/78" title={item.venue}>
+              <p className="type-meta mt-2 text-white/78" title={item.venue}>
                 Published in <span className="font-medium text-white/88">{item.venue}</span>.
               </p>
             </CardInfoPanel>

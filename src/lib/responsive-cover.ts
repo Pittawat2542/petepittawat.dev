@@ -1,6 +1,10 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
+// Match the page shell's 67rem column and responsive gutters in tokens.css.
+export const articleCoverSizes =
+  '(min-width: 75rem) 67rem, (min-width: 68.75rem) calc(100vw - 8rem), (min-width: 48rem) calc(100vw - 4rem), calc(100vw - 2.5rem)';
+
 export interface ResponsiveCover {
   src: string;
   srcSet: string;

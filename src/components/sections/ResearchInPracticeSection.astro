@@ -65,32 +65,32 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
 <style>
   .research-practice {
     display: grid;
-    gap: 2rem;
-    padding-block: 2.5rem;
+    gap: var(--space-8);
+    padding-block: var(--space-10);
     border-block: 1px solid var(--editorial-rule);
   }
   .research-practice__title {
     display: grid;
-    gap: 0.25rem;
-    margin: 1rem 0;
+    gap: var(--space-1);
+    margin: var(--space-4) 0;
     color: var(--text-primary);
     font-family: var(--editorial-serif);
-    font-size: var(--type-section-title-compact);
+    font-size: var(--type-section-title);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: var(--leading-title);
   }
   .research-practice__body {
     max-width: 45ch;
     color: var(--color-canvas-muted);
-    font-size: var(--type-body-sm);
-    line-height: 1.8;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
   }
   .research-practice__link {
     display: inline-flex;
     align-items: center;
-    gap: 1rem;
+    gap: var(--space-4);
     min-height: 2.75rem;
-    margin-top: 0.75rem;
+    margin-top: var(--space-3);
     color: var(--color-accent-primary);
     font-size: var(--type-control);
     text-decoration: none;
@@ -101,13 +101,13 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
   }
   .research-practice__pillars {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--space-6);
   }
   .research-practice__pillar {
     display: grid;
     align-content: start;
-    gap: 0.75rem;
-    padding-top: 1rem;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
     border-top: 1px solid var(--editorial-rule);
   }
   .research-practice__pillar-icon {
@@ -134,7 +134,7 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
   @media (min-width: 1024px) {
     .research-practice {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-      gap: 4rem;
+      gap: var(--space-16);
     }
   }
 </style>

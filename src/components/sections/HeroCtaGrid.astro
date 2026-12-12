@@ -56,7 +56,7 @@ const ctas = copy.cards.map(config => ({
 
 <style>
   .hero-cta {
-    --hero-cta-shell-gap: clamp(1.1rem, 2vw, 1.45rem);
+    --hero-cta-shell-gap: var(--inset-row);
     width: 100%;
   }
 
@@ -70,7 +70,7 @@ const ctas = copy.cards.map(config => ({
 
   .hero-cta__grid {
     display: grid;
-    gap: clamp(1rem, 1.75vw, 1.35rem);
+    gap: var(--inset-row);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -88,7 +88,7 @@ const ctas = copy.cards.map(config => ({
 
   @media (max-width: 767px) {
     .hero-cta__heading-row {
-      margin-bottom: 1rem;
+      margin-bottom: var(--space-4);
     }
   }
 </style>

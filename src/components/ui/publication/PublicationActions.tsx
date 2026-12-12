@@ -54,7 +54,7 @@ const PublicationActionsComponent: FC<PublicationActionsProps> = ({
     `color-mix(in oklab, var(--card-accent) ${intensity}%, transparent)`;
   const chipStyle = { '--card-accent': accent } as CSSProperties;
   const actionClassName =
-    'group/link inline-flex min-w-0 items-center gap-2.5 rounded-[var(--radius-control)] border px-4 py-3 text-sm text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none';
+    'group/link inline-flex min-w-0 items-center gap-3 rounded-[var(--radius-control)] border px-4 py-3 text-sm text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none';
   const actions = [
     ...(item.url
       ? [

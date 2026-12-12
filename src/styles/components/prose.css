@@ -8,16 +8,18 @@
   border: 1px solid color-mix(in oklab, var(--white) 14%, transparent);
 
   border-radius: var(--radius-card);
-  padding-top: 2.2rem;
+  padding-top: var(--space-8);
 }
 .prose code {
   word-break: break-word;
   white-space: pre-wrap;
 }
 .prose :not(pre) > code {
+  display: inline-block;
+  max-inline-size: 100%;
   background: color-mix(in oklab, var(--white) 7%, transparent);
   border: 1px solid color-mix(in oklab, var(--white) 16%, transparent);
-  padding: 0.05rem 0.1rem;
+  padding: 0 0;
   border-radius: var(--radius-control);
 }
 .prose pre code {
@@ -32,18 +34,18 @@
 
 /* Prose callouts */
 .prose .callout {
-  padding: 1rem 1rem 1rem 0.875rem;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3);
   border-radius: var(--radius-card);
   border: 1px solid color-mix(in oklab, var(--white) 14%, transparent);
   background: color-mix(in oklab, var(--white) 6%, transparent);
-  margin: 1rem 0;
+  margin: var(--space-4) 0;
 }
 .prose .callout > .callout-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--gap-icon);
   font-weight: 600;
-  margin-bottom: 0.35rem;
+  margin-bottom: var(--space-1);
 }
 .prose .callout.tip {
   border-color: color-mix(in oklab, var(--color-accent-mint) 55%, transparent);

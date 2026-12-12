@@ -97,8 +97,8 @@ const ProjectLinkButton: FC<ProjectLinkButtonProps> = ({ link, index, tint, comp
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
       className={cn(
-        'group/link inline-flex min-w-0 items-center gap-2.5 rounded-[var(--radius-control)] border px-4 text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none',
-        compact ? 'justify-start py-2.5 text-sm' : 'justify-center py-3 text-sm'
+        'group/link inline-flex min-w-0 items-center gap-3 rounded-[var(--radius-control)] border px-4 text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none',
+        compact ? 'justify-start py-3 text-sm' : 'justify-center py-3 text-sm'
       )}
       style={{
         borderColor: tint(24),
@@ -173,7 +173,7 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
     detailSections.push({
       title: 'Links',
       content: (
-        <div className="grid gap-2.5 sm:grid-cols-2">{renderProjectLinks(links, tint, true)}</div>
+        <div className="grid gap-3 sm:grid-cols-2">{renderProjectLinks(links, tint, true)}</div>
       ),
     });
   }
@@ -220,12 +220,12 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
 
         <div className="mt-4 flex flex-1 flex-col gap-4">
           <div className="space-y-3">
-            <h3 className="type-featured-card-title max-w-full leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-white">
+            <h3 className="type-featured-card-title max-w-full font-semibold text-balance text-white">
               {item.title}
             </h3>
             {item.summary ? (
               <p
-                className="max-w-full text-base leading-[1.72] text-[color:var(--white)]/78 md:text-base"
+                className="type-body max-w-full text-[color:var(--white)]/78"
                 data-card-description
               >
                 {item.summary}
@@ -238,28 +238,28 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
               {item.role ? (
                 <div className="flex items-start gap-3">
                   <span
-                    className="mt-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full"
+                    className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-full"
                     style={{ background: tint(12), color: 'var(--card-accent)' }}
                   >
                     <Star size={13} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="media-card__label">Role</p>
-                    <p className="text-sm leading-relaxed text-white/78">{item.role}</p>
+                    <p className="type-meta text-white/78">{item.role}</p>
                   </div>
                 </div>
               ) : null}
               {item.collaborators ? (
                 <div className="flex items-start gap-3">
                   <span
-                    className="mt-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full"
+                    className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-full"
                     style={{ background: tint(12), color: 'var(--card-accent)' }}
                   >
                     <Users size={13} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="media-card__label">Collaborators</p>
-                    <p className="text-sm leading-relaxed text-white/78">{item.collaborators}</p>
+                    <p className="type-meta text-white/78">{item.collaborators}</p>
                   </div>
                 </div>
               ) : null}

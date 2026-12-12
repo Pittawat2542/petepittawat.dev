@@ -6,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  --spacing: var(--space-1);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -38,7 +39,7 @@
   --radius-sm: calc(var(--radius) - 4px);
 
   --text-xs: var(--type-meta);
-  --text-xs--line-height: var(--leading-control);
+  --text-xs--line-height: var(--leading-body);
   --text-sm: var(--type-control);
   --text-sm--line-height: var(--leading-control);
   --text-base: var(--type-body);
@@ -117,12 +118,12 @@
 
 @utility type-meta {
   font-size: var(--type-meta);
-  line-height: var(--leading-control);
+  line-height: var(--leading-body);
 }
 
 @utility type-eyebrow {
   font-size: var(--type-meta);
-  line-height: var(--leading-control);
+  line-height: var(--leading-body);
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -172,7 +173,7 @@
 @utility type-featured-card-title {
   font-size: var(--type-featured-card-title);
   line-height: var(--leading-title);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 @utility type-section-title {
@@ -183,14 +184,14 @@
 
 @utility type-page-title {
   font-size: var(--type-page-title);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.055em;
+  line-height: var(--leading-title);
+  letter-spacing: -0.035em;
 }
 
 @utility type-home-display {
   font-size: var(--type-home-display);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.045em;
+  line-height: var(--leading-title);
+  letter-spacing: -0.035em;
 }
 
 @utility hover-card {
@@ -342,9 +343,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-icon);
   min-height: var(--control-height);
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
@@ -364,9 +365,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-icon);
   min-height: var(--control-height);
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
@@ -433,7 +434,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    padding: 2px;
+    padding: var(--space-1);
     background: var(--gradient-primary);
     border-radius: inherit;
     mask:
@@ -525,6 +526,8 @@
 
   body {
     font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     margin: 0;
     padding: 0;
     color: var(--text-primary);
@@ -599,9 +602,9 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    margin-bottom: 0.5rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    margin-bottom: var(--space-2);
+    line-height: var(--leading-title);
+    letter-spacing: -0.035em;
   }
 
   strong,
@@ -615,7 +618,7 @@
   }
 
   p {
-    line-height: 1.7;
+    line-height: inherit;
   }
 
   .sr-only {
@@ -642,7 +645,7 @@
     left: 0;
     background: var(--color-primary);
     color: var(--color-primary-foreground);
-    padding: 0.5rem 1rem;
+    padding: var(--space-2) var(--space-4);
     z-index: 100;
     transform: translateY(-100%);
     transition: transform 0.3s ease-in-out;
@@ -999,7 +1002,7 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--space-5);
     min-height: 0;
   }
 
@@ -1013,11 +1016,11 @@
     background: linear-gradient(180deg, rgba(17, 23, 38, 0.72), rgba(12, 19, 34, 0.78));
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    padding: 0.9rem 1.6rem;
+    padding: var(--space-4) var(--space-6);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: var(--space-3);
     /* Use the same timing function for all transitions */
     transition:
       border-color 280ms cubic-bezier(0.22, 0.7, 0.36, 1),
@@ -1064,9 +1067,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    gap: var(--gap-icon);
     border-radius: 9999px;
-    padding: 0.45rem 0.95rem;
+    padding: var(--space-2) var(--space-4);
     font-size: var(--type-control);
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -1103,8 +1106,8 @@
   }
 
   .aurora-chip--pill {
-    padding-block: 0.5rem;
-    padding-inline: 1rem;
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
   }
 
   .aurora-chip--icon {
@@ -1721,7 +1724,7 @@
 
   /* Improve anchor navigation from search: ensure view and highlight */
   :target {
-    scroll-margin-top: 6rem; /* avoid fixed header overlap */
+    scroll-margin-top: calc(var(--nav-height) + var(--space-8)); /* avoid fixed header overlap */
   }
   @keyframes flash-highlight {
     0% {
@@ -1900,13 +1903,13 @@ body.page-theme .glass-section::before {
 .section-eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--space-3);
   margin: 0;
   color: var(--color-canvas-muted);
   font-size: var(--type-meta);
   font-weight: 600;
   letter-spacing: 0.12em;
-  line-height: 1.5;
+  line-height: var(--leading-body);
   text-transform: uppercase;
 }
 .section-eyebrow__dot {
@@ -1925,4 +1928,9 @@ body.page-theme .glass-section::before {
 }
 .aspect-square {
   aspect-ratio: 1 / 1;
+}
+
+/* Thai vowels and tone marks need the font's native spacing across all roles. */
+:lang(th) {
+  letter-spacing: normal !important;
 }

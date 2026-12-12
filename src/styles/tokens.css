@@ -5,19 +5,28 @@
   --font-heading: 'Anuphan', sans-serif;
   --font-body: 'Krub', sans-serif;
   --font-editorial: 'Noto Serif', 'Noto Serif Thai', serif;
+  --space-0: 0px;
   --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-section: clamp(3rem, 6vw, 5rem);
-  --space-stack: clamp(2rem, 4vw, 3rem);
-  --page-intro-top: clamp(0.5rem, 2vw, 1.5rem);
-  --page-intro-bottom: clamp(2.5rem, 5vw, 4rem);
-  --content-width: 72rem;
-  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+  --space-2: calc(2 * var(--space-1));
+  --space-3: calc(3 * var(--space-1));
+  --space-4: calc(4 * var(--space-1));
+  --space-5: calc(5 * var(--space-1));
+  --space-6: calc(6 * var(--space-1));
+  --space-8: calc(8 * var(--space-1));
+  --space-10: calc(10 * var(--space-1));
+  --space-12: calc(12 * var(--space-1));
+  --space-14: calc(14 * var(--space-1));
+  --space-16: calc(16 * var(--space-1));
+  --gap-icon: var(--space-2);
+  --gap-actions: var(--space-3);
+  --inset-card: var(--space-6);
+  --inset-row: var(--space-6);
+  --space-section: var(--space-14);
+  --space-stack: var(--space-8);
+  --page-intro-top: var(--space-6);
+  --page-intro-bottom: var(--space-10);
+  --content-width: 67rem;
+  --page-gutter: var(--space-16);
   --control-height: 2.75rem;
   --radius-control: 0.375rem;
   --radius-card: 0.625rem;
@@ -67,40 +76,31 @@
   /* Typography */
   --type-micro: 0.625rem;
   --type-caption: 0.6875rem;
-  --type-meta: 0.75rem;
+  --type-meta: 1rem;
   --type-control: 0.875rem;
   --type-wordmark: 1.25rem;
   --type-wordmark-compact: 1.0625rem;
-  --type-body-sm: 0.9375rem;
-  --type-body: 1rem;
-  --type-body-lg: 1.125rem;
-  --type-prose: 1.125rem;
-  --type-prose-compact: 1rem;
+  --type-body-sm: var(--type-meta);
+  --type-body: 1.125rem;
+  --type-body-lg: var(--type-body);
+  --type-prose: 1.25rem;
   --type-code: 0.9375rem;
   --type-code-meta: 0.6875rem;
-  --type-card-title: clamp(1.35rem, 1.1rem + 0.75vw, 1.75rem);
-  --type-featured-card-title: clamp(1.6rem, 1.25rem + 1vw, 2rem);
-  --type-card-title-compact: 1.35rem;
-  --type-section-title: clamp(1.75rem, 1.25rem + 1.5vw, 2.25rem);
-  --type-section-title-compact: clamp(1.5rem, 1.2rem + 1vw, 1.85rem);
-  --type-page-title: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
-  --type-page-title-compact: 3rem;
-  --type-home-display: clamp(3.25rem, 2rem + 4vw, 5.5rem);
-  --type-home-display-compact: 3.25rem;
-  --type-home-display-secondary: clamp(1.55rem, 1rem + 2vw, 2.7rem);
-  --type-home-display-secondary-compact: 2.5rem;
-  --type-home-lead: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem);
-  --type-home-lead-compact: 1.25rem;
-
+  --type-card-title: 1.375rem;
+  --type-featured-card-title: var(--type-card-title);
+  --type-section-title: 2rem;
+  --type-page-title: 3.75rem;
+  --type-home-display: 4.3125rem;
+  --type-home-lead: 1.75rem;
   --type-editorial-lead: var(--type-home-lead);
-  --type-article-title: clamp(2rem, 1.25rem + 3vw, 3.75rem);
-  --type-article-title-compact: clamp(1.75rem, 1.2rem + 3vw, 2.5rem);
+  --type-article-title: 2.625rem;
 
   /* Leading */
-  --leading-tight: 1.1;
-  --leading-title: 1.16;
-  --leading-body: 1.7;
-  --leading-prose: 1.88;
+  --leading-tight: var(--leading-title);
+  --leading-title: 1.14;
+  --leading-body: 1.55;
+  --leading-lead: 1.43;
+  --leading-prose: 1.8;
   --leading-control: 1.35;
 
   /* Dark editorial research lab palette */
@@ -167,7 +167,7 @@
   --site-chrome-focus-ring: var(--focus-ring);
 
   /* Navigation */
-  --nav-height: 4rem;
+  --nav-height: var(--space-16);
   --nav-content-max-width: var(--site-chrome-max-width);
   --nav-padding-x: var(--site-chrome-padding-x);
   --nav-control-size: var(--site-chrome-control-size);
@@ -254,8 +254,8 @@
 
   /* Editorial listing and filters */
   --listing-toolbar-radius: var(--editorial-radius);
-  --listing-toolbar-padding: clamp(0.75rem, 1.4vw, 1rem);
-  --listing-toolbar-gap: clamp(0.7rem, 1.5vw, 1rem);
+  --listing-toolbar-padding: var(--space-4);
+  --listing-toolbar-gap: var(--gap-actions);
   --listing-toolbar-surface: var(--color-surface-deep);
   --listing-toolbar-border: var(--border-default);
   --listing-toolbar-shadow: none;
@@ -276,9 +276,9 @@
   --listing-control-focus-ring: var(--focus-ring);
 
   --filter-pane-radius: var(--listing-toolbar-radius);
-  --filter-pane-padding: clamp(0.8rem, 1.5vw, 1.05rem);
-  --filter-pane-gap: clamp(0.7rem, 1.5vw, 1rem);
-  --filter-pane-section-gap: clamp(1.1rem, 2vw, 2rem);
+  --filter-pane-padding: var(--inset-card);
+  --filter-pane-gap: var(--gap-actions);
+  --filter-pane-section-gap: var(--inset-row);
   --filter-pane-year-width: clamp(12.25rem, 18vw, 15.5rem);
   --filter-pane-surface: color-mix(in oklab, var(--color-surface-deep) 80%, transparent);
   --filter-pane-border: color-mix(in oklab, var(--white) 11%, transparent);
@@ -338,10 +338,10 @@
     0 0 9px color-mix(in oklab, var(--accent-2, #fb923c) 30%, transparent),
     0 0 18px color-mix(in oklab, var(--accent-2, #fb923c) 14%, transparent);
 
-  --blog-index-stack-gap: clamp(1.25rem, 2vw, 1.75rem);
+  --blog-index-stack-gap: var(--inset-row);
   --blog-index-featured-min-height: clamp(19rem, 28vw, 23rem);
   --blog-index-featured-media-width: minmax(19rem, 42%);
-  --blog-index-grid-gap: clamp(1.15rem, 2vw, 1.65rem);
+  --blog-index-grid-gap: var(--inset-card);
   --blog-index-grid-min: minmax(min(100%, 19rem), 1fr);
   --blog-index-empty-surface:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012)),
@@ -362,13 +362,42 @@
   --media-card-shadow-hover: none;
   --media-card-focus-ring: var(--focus-ring);
   --media-card-media-aspect: 16 / 7;
-  --media-card-padding: clamp(1.1rem, 2vw, 1.55rem);
-  --media-card-footer-padding-y: clamp(0.8rem, 1.35vw, 1rem);
+  --media-card-padding: var(--inset-card);
+  --media-card-footer-padding-y: var(--space-4);
   --media-card-footer-surface: transparent;
   --media-card-muted: var(--text-muted);
   --media-card-muted-strong: color-mix(in oklab, var(--white) 78%, transparent);
   --media-card-accent-soft: color-mix(in oklab, var(--card-accent, var(--accent)) 12%, transparent);
   --media-card-accent-line: color-mix(in oklab, var(--card-accent, var(--accent)) 30%, transparent);
+}
+
+@media (width < 68.75rem) {
+  :root {
+    --page-gutter: var(--space-8);
+  }
+}
+
+@media (width < 48rem) {
+  :root {
+    --page-gutter: var(--space-5);
+    --nav-height: var(--space-14);
+    --inset-card: var(--space-4);
+    --inset-row: var(--space-5);
+    --space-section: var(--space-8);
+    --space-stack: var(--space-6);
+    --page-intro-top: var(--space-0);
+    --page-intro-bottom: var(--space-6);
+    --type-page-title: 2.5rem;
+    --type-section-title: 1.5rem;
+    --type-card-title: 1.125rem;
+    --type-home-display: 2.4375rem;
+    --type-home-lead: 1.3125rem;
+    --type-article-title: 1.75rem;
+    --type-prose: 1.125rem;
+    --leading-prose: 1.68;
+    --type-body: 1rem;
+    --type-meta: 0.875rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

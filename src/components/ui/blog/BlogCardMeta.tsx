@@ -18,8 +18,8 @@ const BlogCardMetaComponent: FC<BlogCardMetaProps> = ({
   tone = 'default',
 }) => {
   return (
-    <div className="type-meta flex flex-wrap items-center gap-2 text-white/75 transition-colors duration-300 group-hover:text-white/90 lg:text-sm">
-      <div className="inline-flex items-center gap-1.5 tracking-wide uppercase md:gap-2">
+    <div className="type-meta flex flex-wrap items-center gap-2 text-white/75 transition-colors duration-300 group-hover:text-white/90">
+      <div className="inline-flex items-center gap-2 tracking-wide uppercase md:gap-2">
         <Calendar
           size={14}
           className="text-[color:var(--card-accent,var(--accent))]"
@@ -41,7 +41,7 @@ const BlogCardMetaComponent: FC<BlogCardMetaProps> = ({
       ) : null}
       {(languageBadgeLabel ?? (lang === 'th' ? 'TH' : undefined)) && (
         <span
-          className={`type-meta rounded-full px-2 py-0.5 font-semibold ${
+          className={`type-meta rounded-full px-2 py-1 font-semibold ${
             tone === 'editorial'
               ? 'border border-white/10 bg-white/[0.06] text-white/72'
               : 'border border-white/10 bg-white/8 text-white/85'

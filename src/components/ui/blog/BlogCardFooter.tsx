@@ -27,8 +27,8 @@ const BlogCardFooterComponent: FC<BlogCardFooterProps> = ({
       <div
         className={cn(
           tone === 'editorial'
-            ? 'type-meta flex items-center justify-between gap-4 border-t border-white/8 bg-[rgba(8,14,28,0.5)] py-3 text-white/66 backdrop-blur-xl md:py-4 md:text-sm'
-            : 'aurora-card__footer type-meta flex items-center justify-between gap-4 py-3 text-[color:var(--white)]/78 md:py-4 md:text-sm',
+            ? 'type-meta flex items-center justify-between gap-4 border-t border-white/8 bg-[rgba(8,14,28,0.5)] py-3 text-white/66 backdrop-blur-xl md:py-4'
+            : 'aurora-card__footer type-meta flex items-center justify-between gap-4 py-3 text-[color:var(--white)]/78 md:py-4',
           barPadding
         )}
       >

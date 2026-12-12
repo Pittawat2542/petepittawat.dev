@@ -79,6 +79,7 @@ const BlogCover: FC<BlogCoverProps> = ({
         className
       )}
       data-variant={variant}
+      lang={lang}
       data-lang={lang}
       data-render-mode={renderMode}
       data-has-raster-cover={coverImageSrc ? 'true' : 'false'}

@@ -30,9 +30,7 @@ const CardDetailsTemplateComponent: FC<CardDetailsTemplateProps> = ({
       <header className="relative z-10 flex items-start justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-6">
         <div className="min-w-0">
           <span className="media-card__label">{eyebrow}</span>
-          <h3 className="type-card-title mt-2 leading-[1.05] font-semibold tracking-[-0.035em] text-white">
-            {title}
-          </h3>
+          <h3 className="type-card-title mt-2 font-semibold text-white">{title}</h3>
         </div>
         <button
           type="button"

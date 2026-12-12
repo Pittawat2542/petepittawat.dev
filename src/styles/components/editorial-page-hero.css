@@ -3,7 +3,7 @@
   display: grid;
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  gap: var(--space-8);
   padding-block: var(--page-intro-top) var(--page-intro-bottom);
   border-bottom: 1px solid var(--editorial-rule);
 }
@@ -15,14 +15,14 @@
   font-size: var(--type-meta);
   font-weight: 600;
   letter-spacing: 0.12em;
-  line-height: 1.5;
+  line-height: var(--leading-body);
   text-transform: uppercase;
 }
 
 .editorial-page-hero__eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--space-3);
 }
 
 .editorial-page-hero__eyebrow-dot {
@@ -33,12 +33,12 @@
 }
 
 .editorial-page-hero__title {
-  margin: 1rem 0 1.25rem;
+  margin: var(--space-4) 0 var(--space-5);
   color: var(--text-primary);
   font-size: var(--editorial-display);
   font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
+  letter-spacing: -0.035em;
+  line-height: var(--leading-title);
   overflow-wrap: anywhere;
 }
 
@@ -53,19 +53,19 @@
   color: var(--text-secondary);
   font-family: var(--editorial-serif);
   font-size: var(--type-editorial-lead);
-  letter-spacing: -0.02em;
-  line-height: 1.65;
+  letter-spacing: normal;
+  line-height: var(--leading-lead);
   text-wrap: pretty;
 }
 
 .editorial-page-hero__support {
   align-self: end;
-  padding-left: 1.5rem;
+  padding-left: var(--space-6);
   border-left: 1px solid var(--editorial-rule);
 }
 
 .editorial-page-hero__index-label {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   font-size: var(--type-caption);
 }
 
@@ -79,8 +79,8 @@
 .editorial-page-hero :is(.listing-hero-support__item, .blog-hero-support__item) {
   display: flex;
   align-items: baseline;
-  gap: 0.85rem;
-  padding-block: 0.7rem;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
   color: var(--text-secondary);
   font-size: var(--type-control);
   line-height: 1.5;
@@ -97,7 +97,7 @@
 @media (min-width: 900px) {
   .editorial-page-hero--with-index {
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.35fr);
-    gap: clamp(2rem, 5vw, 5rem);
+    gap: var(--space-section);
   }
 }
 
@@ -111,13 +111,7 @@
   .page-stack:has(> .editorial-page-hero) {
     row-gap: var(--space-4);
   }
-  .editorial-page-hero {
-    padding-block: 0.25rem var(--space-6);
-  }
   .editorial-page-hero__title {
     margin-block: var(--space-2) var(--space-3);
-  }
-  .editorial-page-hero__subtitle {
-    line-height: 1.5;
   }
 }

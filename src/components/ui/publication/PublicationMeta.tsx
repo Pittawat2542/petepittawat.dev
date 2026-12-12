@@ -30,7 +30,7 @@ const PublicationMetaComponent: FC<PublicationMetaProps> = ({ item, accent }) =>
 
       {item.venue ? (
         <span
-          className="type-meta inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-1 font-medium"
+          className="type-meta inline-flex max-w-full items-center gap-2 rounded-[var(--radius-control)] px-3 py-1 font-medium"
           style={{
             color: accent,
             background: `linear-gradient(180deg, color-mix(in oklab, ${accent} 12%, transparent), color-mix(in oklab, ${accent} 7%, transparent))`,
@@ -43,7 +43,7 @@ const PublicationMetaComponent: FC<PublicationMetaProps> = ({ item, accent }) =>
       ) : null}
 
       <span
-        className="type-meta inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-1 font-medium"
+        className="type-meta inline-flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-1 font-medium"
         style={{
           color: accent,
           background: `linear-gradient(180deg, color-mix(in oklab, ${accent} 12%, transparent), color-mix(in oklab, ${accent} 7%, transparent))`,

@@ -1,5 +1,5 @@
 ---
-import { responsiveCover } from '@/lib/responsive-cover';
+import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
 import type { CollectionEntry } from 'astro:content';
 import ArticleBrief from '@/components/layout/blog-post/ArticleBrief.astro';
 import ArticleBody from '@/components/layout/blog-post/ArticleBody.astro';
@@ -106,7 +106,7 @@ const schema = generateBlogPostSchema({
         as="image"
         href={optimizedCover?.src}
         imagesrcset={optimizedCover?.srcSet}
-        imagesizes="100vw"
+        imagesizes={articleCoverSizes}
         fetchpriority="high"
       />
     ) : null}
@@ -140,13 +140,8 @@ const schema = generateBlogPostSchema({
 </BaseLayout>
 
 <style>
-  .article-container,
-  .article-related {
-    --article-content-width: 60rem;
-  }
-
   .article-container {
-    padding-bottom: clamp(1.5rem, 2vw + 0.65rem, 3rem);
+    padding-bottom: var(--space-stack);
   }
 
   .article-main {
@@ -154,26 +149,21 @@ const schema = generateBlogPostSchema({
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     row-gap: var(--space-6);
-    inline-size: min(100%, var(--article-content-width));
-    margin: clamp(-1.35rem, -1.8vw, -0.75rem) auto 0;
+    margin-top: var(--space-stack);
   }
 
   .article-related {
-    margin: var(--space-section) auto 0;
-    inline-size: min(100%, var(--article-content-width));
+    margin-top: var(--space-section);
   }
 
-  @media (width > 1320px) {
+  /* 67rem of content plus 14rem for tools, a 1.5rem gap and 1.5rem inset on each side. */
+  @media (min-width: 101rem) {
     .article-main {
-      --article-rail-width: 17rem;
       --article-rail-top: calc(env(safe-area-inset-top, 0px) + var(--nav-height) + var(--space-4));
       inline-size: 100dvw;
       margin-inline: calc(50% - 50dvw);
-      padding-inline: var(--page-gutter);
-      grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, var(--article-content-width))
-        minmax(var(--article-rail-width), 1fr);
+      padding-inline: var(--space-6);
+      grid-template-columns: minmax(0, 1fr) var(--content-width) minmax(0, 1fr);
       gap: var(--space-stack) var(--space-6);
     }
 
@@ -187,7 +177,7 @@ const schema = generateBlogPostSchema({
       grid-row: 1 / span 2;
       position: sticky;
       top: var(--article-rail-top);
-      inline-size: var(--article-rail-width);
+      inline-size: min(100%, 17rem);
       max-block-size: calc(100dvh - var(--article-rail-top) - var(--space-4));
       overflow-y: auto;
       overscroll-behavior: contain;

@@ -12,6 +12,7 @@
 
 /* Search result item & premium active highlights */
 .search-result-item-wrapper {
+  --result-meta-width: 7rem;
   border-left: 3px solid transparent;
   transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
 }
@@ -51,12 +52,13 @@
 .search-highlight {
   background: color-mix(in oklab, var(--color-primary) 24%, transparent);
   color: var(--color-accent-primary);
-  padding-inline: 0.18rem;
+  padding-inline: var(--space-1);
   border-radius: 0.25rem;
   font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .search-result-item-wrapper {
+    --result-meta-width: 7rem;
   }
 }

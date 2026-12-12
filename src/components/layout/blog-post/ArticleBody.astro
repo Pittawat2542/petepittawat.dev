@@ -6,7 +6,7 @@ import '@/styles/components/prose.css';
 <div class="article-body-container">
   <article
     id="post-article"
-    class="article-body prose prose-invert prose-a:text-[color:var(--accent)] prose-img:rounded-xl prose-pre:text-sm prose-code:text-sm prose-code:before:content-[''] prose-code:after:content-[''] prose-h1:text-3xl prose-h2:text-2xl lg:prose-h1:text-4xl lg:prose-h2:text-3xl prose-headings:mt-10 prose-headings:mb-4 prose-headings:scroll-mt-28 md:prose-headings:scroll-mt-32 prose-p:leading-8"
+    class="article-body prose prose-invert prose-a:text-[color:var(--accent)] prose-img:rounded-xl prose-pre:text-sm prose-code:text-sm prose-code:before:content-[''] prose-code:after:content-[''] prose-h1:text-3xl prose-h2:text-2xl lg:prose-h1:text-4xl lg:prose-h2:text-3xl prose-headings:mt-10 prose-headings:mb-4 prose-headings:scroll-mt-28 md:prose-headings:scroll-mt-32"
   >
     <slot />
   </article>
@@ -19,12 +19,11 @@ import '@/styles/components/prose.css';
   }
 
   .article-body {
-    margin: 0 auto;
-    max-width: 72ch;
+    max-width: none;
     font-family: var(--font-body);
     font-size: var(--type-prose);
     line-height: var(--leading-prose);
-    letter-spacing: 0.01em;
+    letter-spacing: normal;
     font-feature-settings: 'kern', 'liga';
     text-rendering: optimizeLegibility;
     text-wrap: pretty;
@@ -39,17 +38,32 @@ import '@/styles/components/prose.css';
     margin-bottom: 0;
   }
 
+  .article-body :global(:is(h1, h2, h3, h4)) {
+    font-family: var(--font-heading);
+    line-height: var(--leading-title);
+    letter-spacing: -0.035em;
+  }
+
+  .article-body :global(h2) {
+    font-size: var(--type-section-title);
+  }
+
+  .article-body :global(h3) {
+    font-size: var(--type-card-title);
+  }
+
   .article-body :global(p) {
+    line-height: var(--leading-prose);
     color: color-mix(in oklab, var(--white) 90%, transparent);
-    margin-top: 1.15em;
-    margin-bottom: 1.15em;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
   }
 
   .article-body :global(ul),
   .article-body :global(ol) {
-    padding-left: 1.45em;
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
+    padding-left: var(--space-8);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
     color: color-mix(in oklab, var(--white) 90%, transparent);
   }
 
@@ -63,21 +77,21 @@ import '@/styles/components/prose.css';
   }
 
   .article-body :global(li + li) {
-    margin-top: 0.55em;
+    margin-top: var(--space-3);
   }
 
   .article-body :global(blockquote) {
     position: relative;
     border-left: 0.2rem solid color-mix(in oklab, var(--accent-blog) 42%, transparent);
-    padding-left: 1.2rem;
-    margin: 2.1em 0;
+    padding-left: var(--space-5);
+    margin: var(--space-10) 0;
     color: color-mix(in oklab, var(--white) 84%, transparent);
     font-size: 1.02em;
     font-style: italic;
     background: linear-gradient(120deg, rgba(18, 27, 49, 0.82), rgba(13, 22, 42, 0.68));
     border-radius: var(--radius-card);
-    padding-block: 1.2rem;
-    padding-right: 1.4rem;
+    padding-block: var(--space-5);
+    padding-right: var(--space-6);
     box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.08);
   }
 
@@ -85,7 +99,7 @@ import '@/styles/components/prose.css';
     content: '“';
     position: absolute;
     font-size: var(--type-page-title);
-    line-height: 1;
+    line-height: var(--leading-title);
     opacity: 0.08;
     left: 0.6rem;
     top: -0.8rem;
@@ -95,7 +109,7 @@ import '@/styles/components/prose.css';
   .article-body :global(hr) {
     border: none;
     height: 1.5px;
-    margin: 3.5rem auto;
+    margin: var(--space-14) auto;
     width: min(60%, 14rem);
     background: linear-gradient(
       90deg,
@@ -108,7 +122,7 @@ import '@/styles/components/prose.css';
   .article-body :global(table) {
     display: block;
     width: 100%;
-    margin: clamp(1.6rem, 2vw, 2rem) 0;
+    margin: var(--space-stack) 0;
     border-collapse: collapse;
     border-radius: 1.1rem;
     overflow-x: auto;
@@ -129,12 +143,13 @@ import '@/styles/components/prose.css';
     text-transform: uppercase;
     letter-spacing: 0.22em;
     font-size: var(--type-meta);
+    line-height: var(--leading-body);
     color: color-mix(in oklab, var(--white) 78%, transparent);
   }
 
   .article-body :global(thead th),
   .article-body :global(tbody td) {
-    padding: 0.95rem 1.1rem;
+    padding: var(--space-4);
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
   }
 
@@ -149,16 +164,15 @@ import '@/styles/components/prose.css';
   .article-body :global(code) {
     background: rgba(26, 38, 68, 0.72);
     color: color-mix(in oklab, var(--white) 97%, transparent);
-    padding: 0.12em 0.42em;
+    padding: var(--space-1) var(--space-2);
     font-size: 0.95em;
     box-shadow: 0 0 0 1px rgba(10, 16, 32, 0.2);
   }
 
   .article-body :global(pre) {
     position: relative;
-    margin: clamp(1.8rem, 2.6vw, 2.8rem) 0;
-    padding: clamp(2.35rem, 2vw + 1.45rem, 2.85rem) clamp(1.55rem, 2.1vw, 1.95rem)
-      clamp(1.8rem, 2vw, 2.15rem);
+    margin: var(--space-stack) 0;
+    padding: var(--space-stack);
     border-radius: var(--radius-card);
     border: 1px solid rgba(148, 163, 184, 0.24);
     background: var(--surface-card);
@@ -180,7 +194,7 @@ import '@/styles/components/prose.css';
     min-width: max-content;
     background: transparent;
     padding: 0;
-    line-height: 1.7;
+    line-height: var(--leading-body);
     font-size: var(--type-body-sm);
     color: color-mix(in oklab, var(--white) 97%, transparent);
     white-space: pre;
@@ -204,7 +218,7 @@ import '@/styles/components/prose.css';
   }
 
   .article-body :global(.mdx-figure) {
-    margin: clamp(1.8rem, 3.4vw, 3.4rem) 0;
+    margin: var(--space-10) 0;
   }
 
   .article-body :global(.mdx-figure img) {
@@ -217,10 +231,10 @@ import '@/styles/components/prose.css';
   }
 
   .article-body :global(.mdx-figure figcaption) {
-    margin-top: 0.8rem;
+    margin-top: var(--space-3);
     color: color-mix(in oklab, var(--white) 62%, transparent);
     font-size: var(--type-body-sm);
-    line-height: 1.55;
+    line-height: var(--leading-body);
     text-align: center;
     text-wrap: pretty;
   }
@@ -231,8 +245,8 @@ import '@/styles/components/prose.css';
     left: clamp(0.95rem, 1.6vw, 1.25rem);
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.75rem;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-control);
     font-size: var(--type-caption);
     letter-spacing: 0.12em;
@@ -257,14 +271,15 @@ import '@/styles/components/prose.css';
     right: clamp(0.9rem, 1.7vw, 1.35rem);
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: var(--space-1);
     min-height: var(--control-height);
-    padding: 0.4rem 0.75rem;
+    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-control);
     border: 1px solid rgba(148, 163, 184, 0.22);
     background: var(--color-surface);
     color: color-mix(in oklab, var(--white) 90%, transparent);
     font-size: var(--type-meta);
+    line-height: var(--leading-body);
     letter-spacing: 0.18em;
     text-transform: uppercase;
     font-weight: 600;
@@ -327,13 +342,9 @@ import '@/styles/components/prose.css';
   }
 
   @media (max-width: 720px) {
-    .article-body {
-      font-size: var(--type-prose-compact);
-    }
-
     .article-body :global(pre) {
-      margin: 1.6rem 0;
-      padding: 2.15rem 1.25rem 1.65rem;
+      margin: var(--space-6) 0;
+      padding: var(--space-8) var(--space-5) var(--space-6);
     }
 
     .article-body :global(pre.has-copy) {
@@ -350,7 +361,7 @@ import '@/styles/components/prose.css';
       top: 0.6rem;
       right: 0.75rem;
       letter-spacing: 0.12em;
-      padding: 0.32rem 0.58rem;
+      padding: var(--space-1) var(--space-2);
     }
 
     .article-body :global(.mdx-figure img) {

@@ -69,14 +69,14 @@
 
 .media-card__badges {
   position: absolute;
-  top: clamp(0.75rem, 1.4vw, 1rem);
-  left: clamp(0.75rem, 1.4vw, 1rem);
+  top: var(--space-4);
+  left: var(--space-4);
   z-index: 5;
   display: flex;
-  max-width: calc(100% - clamp(1.5rem, 2.8vw, 2rem));
+  max-width: calc(100% - 2 * var(--space-4));
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--gap-icon);
   pointer-events: none;
 }
 
@@ -116,6 +116,7 @@
 
 .media-card__label {
   font-size: var(--type-meta);
+  line-height: var(--leading-body);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -126,7 +127,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--gap-icon);
   width: 100%;
   min-height: var(--control-height);
   border-radius: var(--radius-control);
@@ -157,9 +158,9 @@
 .media-card__action-row {
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: clamp(0.55rem, 1vw, 0.8rem);
-  margin-block: -0.25rem;
-  padding-block: 0.25rem;
+  gap: var(--space-3);
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
 }
 
 .media-card__action-row > [data-card-overflow-item],
@@ -175,12 +176,10 @@
 
 .blog-card--featured-essay {
   --media-card-media-aspect: 16 / 6.4;
-  --media-card-padding: clamp(1.25rem, 2.35vw, 1.85rem);
 }
 
 .blog-card--compact-note {
   --media-card-media-aspect: 16 / 6.8;
-  --media-card-padding: clamp(1rem, 1.65vw, 1.3rem);
 }
 
 .blog-card__footer--editorial-note {
@@ -210,12 +209,8 @@
 }
 
 /* Titles stay readable when the archive is arranged in columns. */
-.media-card:not(.media-card--featured) h3 {
-  font-size: var(--type-card-title-compact);
-  line-height: 1.45;
-  letter-spacing: -0.02em;
-}
-.media-card--featured h3 {
-  line-height: 1.25;
-  letter-spacing: -0.03em;
+.media-card h3 {
+  font-size: var(--type-card-title);
+  line-height: var(--leading-title);
+  letter-spacing: -0.035em;
 }

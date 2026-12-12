@@ -21,9 +21,9 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--gap-icon);
   border-radius: var(--listing-control-radius);
-  padding: 0.6rem 1rem;
+  padding: var(--space-2) var(--space-4);
   font-size: var(--type-control);
   font-weight: 650;
   transition:
@@ -64,7 +64,7 @@
   justify-content: center;
   border-radius: 999px;
   background: var(--page-accent, var(--accent));
-  padding-inline: 0.375rem;
+  padding-inline: var(--space-2);
   color: var(--black);
   font-size: var(--type-micro);
   font-weight: 800;
@@ -74,6 +74,7 @@
 .editorial-control-label {
   color: var(--filter-pane-label);
   font-size: var(--type-meta);
+  line-height: var(--leading-body);
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;

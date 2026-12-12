@@ -27,7 +27,7 @@ const SearchTriggersComponent: FC<SearchTriggersProps> = ({ hideTriggers = false
         >
           <SearchIcon size={16} className="opacity-80" />
           <span className="opacity-90">Search</span>
-          <span className="ml-2 hidden items-center gap-1 rounded-md border border-white/10 px-1.5 py-0.5 text-xs text-white/70 lg:inline-flex">
+          <span className="ml-2 hidden items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-xs text-white/70 lg:inline-flex">
             <Command size={12} />K
           </span>
         </button>

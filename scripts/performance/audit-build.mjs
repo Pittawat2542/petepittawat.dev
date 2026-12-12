@@ -146,8 +146,11 @@ for (const route of ['', ...articleRoutes]) {
     if (sizes.startsWith('auto'))
       assert(attribute(tag, 'loading') === 'lazy', 'Automatic image sizes require lazy loading');
     if (route && attribute(tag, 'loading') === 'eager') {
-      assert(sizes === '100vw', 'Article heroes must use their full viewport width');
-      assert(html.includes('imagesizes="100vw"'), 'Article preload must match hero sizing');
+      assert(
+        sizes.startsWith('(min-width: 75rem) 67rem,'),
+        'Article covers must use the page column'
+      );
+      assert(html.includes(`imagesizes="${sizes}"`), 'Article preload must match hero sizing');
     }
   }
 }

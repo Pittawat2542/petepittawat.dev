@@ -6,11 +6,11 @@
   min-height: var(--listing-control-height);
   align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: var(--gap-icon);
   border: 1px solid var(--filter-pane-control-border);
   border-radius: var(--listing-control-radius);
   background: var(--filter-pane-control-surface);
-  padding: 0.38rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   color: var(--filter-pane-control-text);
   font-size: var(--type-control);
   font-weight: 650;
@@ -48,7 +48,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.2rem;
+  padding: var(--space-1);
   color: var(--filter-pane-control-muted);
   border-radius: 999px;
   cursor: pointer;
@@ -66,7 +66,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--gap-icon);
   flex: 1 1 0%;
   min-width: 0;
 }
@@ -74,16 +74,16 @@
 .editorial-tag-combobox__chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--space-1);
   background: color-mix(in oklab, var(--page-accent, var(--accent)) 12%, rgba(255, 255, 255, 0.05));
   border: 1px solid
     color-mix(in oklab, var(--page-accent, var(--accent)) 30%, rgba(255, 255, 255, 0.12));
   border-radius: var(--radius-control);
-  padding: 0.15rem 0.45rem;
+  padding: var(--space-1) var(--space-2);
   color: var(--white);
   font-size: var(--type-meta);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: var(--leading-body);
 }
 
 .editorial-tag-combobox__chip-remove {
@@ -91,7 +91,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  padding: 0.1rem;
+  padding: 0;
   color: var(--filter-pane-control-muted);
   cursor: pointer;
   transition:
@@ -112,7 +112,7 @@
   color: var(--white);
   font-size: var(--type-control);
   outline: none;
-  padding-block: 0.15rem;
+  padding-block: var(--space-1);
 }
 
 .editorial-tag-combobox__input::placeholder {
@@ -125,12 +125,13 @@
 
 .editorial-tag-menu {
   width: min(24rem, calc(100vw - 2rem));
-  padding: 0.75rem;
+  padding: var(--space-3);
 }
 
 .editorial-tag-menu__label {
   color: var(--filter-pane-label-strong);
   font-size: var(--type-meta);
+  line-height: var(--leading-body);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -139,11 +140,11 @@
   display: flex;
   min-height: 2.55rem;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--gap-icon);
   border: 1px solid var(--filter-pane-control-border);
   border-radius: var(--listing-control-radius);
   background: rgba(10, 23, 44, 0.72);
-  padding-inline: 0.75rem;
+  padding-inline: var(--space-3);
   color: var(--filter-pane-control-muted);
 }
 
@@ -177,21 +178,21 @@
 }
 
 .editorial-tag-menu__separator {
-  margin-block: 0.65rem;
+  margin-block: var(--space-3);
   background: var(--filter-pane-divider);
 }
 
 .editorial-tag-menu__items {
   display: grid;
   max-height: min(18rem, 48vh);
-  gap: 0.2rem;
+  gap: var(--space-1);
   overflow-y: auto;
-  padding-right: 0.15rem;
+  padding-right: var(--space-1);
 }
 
 .editorial-tag-menu__item {
   min-height: 2.25rem;
-  gap: 0.6rem;
+  gap: var(--gap-icon);
 }
 
 .editorial-tag-menu__item-label {
@@ -208,14 +209,14 @@
   justify-content: center;
   border-radius: 999px;
   background: var(--filter-chip-count-surface);
-  padding: 0.12rem 0.42rem;
+  padding: 0 var(--space-2);
   color: var(--filter-chip-count-text);
   font-size: var(--type-micro);
   font-weight: 700;
 }
 
 .editorial-tag-menu__empty {
-  padding: 0.7rem 0.55rem;
+  padding: var(--space-3) var(--space-2);
   color: var(--filter-pane-control-muted);
   font-size: var(--type-control);
 }
@@ -223,6 +224,6 @@
 .editorial-selected-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.65rem;
+  gap: var(--gap-icon);
+  margin-top: var(--space-3);
 }

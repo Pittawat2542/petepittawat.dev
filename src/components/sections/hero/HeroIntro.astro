@@ -1,4 +1,6 @@
 ---
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import type { SiteCopy } from '@/data/site/copy';
 import HeroTopicList from '@/components/sections/hero/HeroTopicList.astro';
 import { displayName, getIntroVariant } from '@/components/sections/hero/hero-data';
@@ -42,6 +44,16 @@ const introVariant = getIntroVariant(copy.intro);
       <p class="hero-summary">{copy.summary}</p>
     </div>
 
+    <div class="hero-actions">
+      <a class={buttonVariants()} href="/research">
+        {copy.researchLink}
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class={buttonVariants({ variant: 'secondary' })} href="/about">
+        {copy.aboutLink}
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    </div>
     <HeroTopicList topics={copy.topics} />
   </div>
 </div>
@@ -49,35 +61,47 @@ const introVariant = getIntroVariant(copy.intro);
 <style>
   .hero-copy {
     width: 100%;
+    container-type: inline-size;
     text-align: left;
   }
   .hero-copy__inner,
   .hero-statement {
     display: grid;
-    gap: 1.35rem;
+    gap: var(--space-5);
   }
   .hero-eyebrow {
     margin: 0;
     color: var(--color-canvas-muted);
     font-size: var(--type-meta);
+    line-height: var(--leading-body);
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
   .hero-name {
     display: grid;
-    gap: 0.45rem;
+    gap: 0;
     margin: 0;
     color: var(--text-primary);
     font-weight: 700;
-    letter-spacing: -0.055em;
-    line-height: 1.08;
+    line-height: 1.03;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-actions);
+  }
+  .hero-actions a {
+    padding-inline: var(--space-3);
+  }
+  .hero-name span {
+    letter-spacing: -0.035em;
   }
   .hero-name__given {
     font-size: var(--type-home-display);
   }
   .hero-name__family {
-    font-size: var(--type-home-display-secondary);
+    font-size: min(var(--type-home-display), 13.5cqi);
     overflow-wrap: anywhere;
   }
   .hero-lead {
@@ -85,7 +109,7 @@ const introVariant = getIntroVariant(copy.intro);
     color: var(--text-secondary);
     font-family: var(--editorial-serif);
     font-size: var(--type-editorial-lead);
-    line-height: 1.65;
+    line-height: var(--leading-lead);
     text-wrap: pretty;
   }
   .hero-lead span {
@@ -97,6 +121,6 @@ const introVariant = getIntroVariant(copy.intro);
     margin: 0;
     color: var(--color-canvas-muted);
     font-size: var(--type-body);
-    line-height: 1.8;
+    line-height: var(--leading-body);
   }
 </style>

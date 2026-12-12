@@ -118,11 +118,11 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
         <div className="grid gap-3 sm:grid-cols-3">
           <CardInfoPanel className="px-3 py-3">
             <p className="media-card__label">Date</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/78">{formattedDate}</p>
+            <p className="type-meta mt-2 text-white/78">{formattedDate}</p>
           </CardInfoPanel>
           <CardInfoPanel className="px-3 py-3">
             <p className="media-card__label">Mode</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/78">{modeLabel}</p>
+            <p className="type-meta mt-2 text-white/78">{modeLabel}</p>
           </CardInfoPanel>
           <CardInfoPanel className="px-3 py-3">
             <p className="media-card__label">Audience</p>
@@ -131,14 +131,14 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
                 href={item.audienceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex text-sm leading-relaxed text-[color:var(--card-accent)]/88 transition-colors hover:text-[color:var(--card-accent)]"
+                className="type-meta mt-2 inline-flex text-[color:var(--card-accent)]/88 transition-colors hover:text-[color:var(--card-accent)]"
               >
                 {item.audience}
               </a>
             ) : item.audience ? (
-              <p className="mt-2 text-sm leading-relaxed text-white/78">{item.audience}</p>
+              <p className="type-meta mt-2 text-white/78">{item.audience}</p>
             ) : (
-              <p className="mt-2 text-sm leading-relaxed text-white/60">
+              <p className="type-meta mt-2 text-white/60">
                 Audience details were not attached to this event listing.
               </p>
             )}
@@ -156,7 +156,7 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
     detailSections.push({
       title: 'Resources',
       content: (
-        <div className="grid gap-2.5 sm:grid-cols-2">{renderTalkResources(resources, tint)}</div>
+        <div className="grid gap-3 sm:grid-cols-2">{renderTalkResources(resources, tint)}</div>
       ),
     });
   }
@@ -215,7 +215,7 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
 
         <div className="mt-4 flex flex-1 flex-col gap-4">
           <div className={cn('min-w-0 space-y-3', cardViewportRowClassName)}>
-            <h3 className="type-featured-card-title md:type-featured-card-title max-w-full leading-[1.05] font-semibold tracking-[-0.045em] text-balance text-white">
+            <h3 className="type-featured-card-title max-w-full font-semibold text-balance text-white">
               {item.title}
             </h3>
           </div>
@@ -223,7 +223,7 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
           <CardInfoPanel className={cardViewportRowClassName}>
             <div className="flex items-start gap-3">
               <span
-                className="mt-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full"
+                className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-full"
                 style={{ background: tint(12), color: 'var(--card-accent)' }}
               >
                 <Users size={13} aria-hidden="true" />
@@ -235,17 +235,17 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
                     href={item.audienceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex text-sm leading-relaxed text-[color:var(--card-accent)]/88 transition-colors hover:text-[color:var(--card-accent)]"
+                    className="type-meta mt-2 inline-flex text-[color:var(--card-accent)]/88 transition-colors hover:text-[color:var(--card-accent)]"
                     data-card-description
                   >
                     {item.audience}
                   </a>
                 ) : item.audience ? (
-                  <p className="mt-2 text-sm leading-relaxed text-white/78" data-card-description>
+                  <p className="type-body mt-2 text-white/78" data-card-description>
                     {item.audience}
                   </p>
                 ) : (
-                  <p className="mt-2 text-sm leading-relaxed text-white/60" data-card-description>
+                  <p className="type-body mt-2 text-white/60" data-card-description>
                     Audience details were not attached to this event listing.
                   </p>
                 )}

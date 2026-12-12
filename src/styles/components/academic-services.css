@@ -1,9 +1,9 @@
 .academic-services {
-  padding-top: 2rem;
+  padding-top: var(--space-8);
   border-top: 1px solid var(--editorial-rule);
 }
 .academic-services header {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-8);
 }
 .academic-services h2 {
   font-weight: 600;
@@ -13,9 +13,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-3);
   min-height: 4.5rem;
-  padding-block: 1rem;
+  padding-block: var(--space-4);
   border-bottom: 1px solid var(--editorial-rule);
   text-decoration: none;
 }

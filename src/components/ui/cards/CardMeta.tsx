@@ -58,7 +58,7 @@ const CardMetaChipComponent: FC<CardMetaChipProps> = ({
 }) => (
   <span
     className={cn(
-      'type-meta inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] border px-3 py-1 font-medium text-[color:var(--card-accent)] uppercase',
+      'type-meta inline-flex max-w-full shrink-0 items-center gap-2 rounded-[var(--radius-control)] border px-3 py-1 font-medium text-[color:var(--card-accent)] uppercase',
       className
     )}
     style={{

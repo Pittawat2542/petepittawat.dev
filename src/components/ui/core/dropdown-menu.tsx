@@ -24,7 +24,7 @@ const DropdownMenuSubTrigger = forwardRef<
   <DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      'glass-menu-item group shape-squircle-sm flex cursor-pointer items-center rounded-[1.1rem] px-2 py-1.5 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none',
+      'glass-menu-item group shape-squircle-sm flex cursor-pointer items-center rounded-[1.1rem] px-2 py-2 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none',
       inset && 'pl-8',
       className
     )}
@@ -104,7 +104,7 @@ const DropdownMenuItem = forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      'glass-menu-item shape-squircle-sm relative cursor-pointer rounded-[1.1rem] px-2 py-1.5 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none',
+      'glass-menu-item shape-squircle-sm relative cursor-pointer rounded-[1.1rem] px-2 py-2 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none',
       inset && 'pl-8',
       className
     )}
@@ -120,7 +120,7 @@ const DropdownMenuCheckboxItem = forwardRef<
   <DropdownMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      'glass-menu-item shape-squircle-sm relative flex cursor-pointer items-center rounded-[1.1rem] py-1.5 pr-2 pl-8 text-sm text-[color:var(--white,#FFFFFF)]/85 outline-none select-none',
+      'glass-menu-item shape-squircle-sm relative flex cursor-pointer items-center rounded-[1.1rem] py-2 pr-2 pl-8 text-sm text-[color:var(--white,#FFFFFF)]/85 outline-none select-none',
       className
     )}
     checked={checked ?? false}
@@ -159,7 +159,7 @@ const DropdownMenuLabel = forwardRef<
 >(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
-    className={cn('px-2 py-1.5 text-sm font-semibold', inset && 'pl-8', className)}
+    className={cn('px-2 py-2 text-sm font-semibold', inset && 'pl-8', className)}
     {...props}
   />
 ));

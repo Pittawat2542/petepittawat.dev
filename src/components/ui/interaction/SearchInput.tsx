@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 const SIZE_CONFIG = {
   sm: {
-    wrapper: 'gap-2 px-3 py-1.5',
+    wrapper: 'gap-2 px-3 py-2',
     input: 'text-xs leading-5',
     icon: 14,
     button: 'h-11 w-11 shrink-0',
@@ -20,7 +20,7 @@ const SIZE_CONFIG = {
     iconWrapper: 'min-h-[1.75rem] w-[2.25rem]',
   },
   lg: {
-    wrapper: 'gap-2 px-3 py-2.5 sm:gap-3 sm:px-5',
+    wrapper: 'gap-2 px-3 py-3 sm:gap-3 sm:px-5',
     input: 'text-base leading-[1.5rem]',
     icon: 18,
     button: 'h-11 w-11 shrink-0',

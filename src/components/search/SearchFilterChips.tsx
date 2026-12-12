@@ -18,7 +18,7 @@ const SearchFilterChipsComponent: FC<SearchFilterChipsProps> = ({
   const allSelected = activeTypes.size === SEARCH_TYPE_META.length;
 
   return (
-    <div className="mt-3 flex flex-wrap gap-1.5">
+    <div className="mt-3 flex flex-wrap gap-2">
       <button className="search-type-chip" aria-pressed={allSelected} onClick={onSelectAll}>
         All
       </button>

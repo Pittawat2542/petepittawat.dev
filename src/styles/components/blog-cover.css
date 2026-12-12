@@ -7,17 +7,17 @@
 
 .blog-cover-root[data-variant='card'] .blog-cover-content {
   justify-content: flex-start;
-  gap: clamp(0.75rem, 3cqi, 1rem);
+  gap: var(--space-3);
 }
 
 .blog-cover-root[data-variant='card'] .blog-cover-body {
   margin-top: auto;
   max-inline-size: min(78%, 22rem);
-  gap: 0.8rem;
+  gap: var(--space-3);
 }
 
 .blog-cover-root[data-variant='card'] .blog-cover-heading {
-  gap: clamp(0.45rem, 2cqi, 0.7rem);
+  gap: var(--gap-icon);
 }
 
 .blog-cover-root[data-variant='card'] .blog-cover-title {
@@ -26,21 +26,17 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
-  font-size: var(--type-card-title-compact);
-  line-height: 1.06;
-}
-
-.blog-cover-root[data-variant='card'][data-lang='th'] .blog-cover-title {
-  line-height: 1.12;
+  font-size: var(--type-card-title);
+  line-height: var(--leading-title);
 }
 
 .blog-cover-root[data-variant='hero'] .blog-cover-content {
-  gap: clamp(1rem, 3.2cqi, 1.4rem);
+  gap: var(--inset-row);
 }
 
 .blog-cover-root[data-variant='hero'] .blog-cover-body {
   max-inline-size: min(68cqi, 36rem);
-  gap: clamp(0.9rem, 2.2cqi, 1.35rem);
+  gap: var(--space-4);
 }
 
 .blog-cover-root[data-variant='hero'] .blog-cover-title {
@@ -51,10 +47,10 @@
   line-clamp: 4;
   max-inline-size: 18ch;
   font-size: var(--type-section-title);
+  line-height: var(--leading-title);
 }
 
 .blog-cover-root[data-variant='hero'][data-lang='th'] .blog-cover-title {
-  line-height: 1.08;
   max-inline-size: 14ch;
 }
 
@@ -73,8 +69,8 @@
 
 @container (max-width: 540px) {
   .blog-cover-root[data-variant='hero'] .blog-cover-content {
-    padding-inline: 1rem;
-    padding-block: 1rem;
+    padding-inline: var(--space-4);
+    padding-block: var(--space-4);
   }
 
   .blog-cover-root[data-variant='hero'] .blog-cover-body {
@@ -101,8 +97,8 @@
 
 @container (max-width: 460px) {
   .blog-cover-root[data-variant='card'] .blog-cover-content {
-    padding-inline: 0.95rem;
-    padding-block: 0.95rem;
+    padding-inline: var(--space-4);
+    padding-block: var(--space-4);
   }
 
   .blog-cover-root[data-variant='card'] .blog-cover-body {
@@ -119,12 +115,12 @@
   }
 
   .blog-cover-root[data-variant='card'] .blog-cover-chips {
-    gap: 0.35rem;
+    gap: var(--space-1);
   }
 
   .blog-cover-root[data-variant='card'] .blog-cover-chips span {
-    padding-inline: 0.7rem;
-    padding-block: 0.3rem;
+    padding-inline: var(--space-3);
+    padding-block: var(--space-1);
     font-size: var(--type-micro);
   }
 }

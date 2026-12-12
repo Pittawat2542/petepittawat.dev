@@ -59,17 +59,17 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
               <a
                 href={getHref(item)}
                 className={cn(
-                  'grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 px-4 pt-3 pb-1.5 transition-colors sm:grid-cols-[7rem_minmax(0,1fr)_auto]',
+                  'grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 px-4 pt-3 pb-2 transition-colors sm:grid-cols-[var(--result-meta-width)_minmax(0,1fr)_auto]',
                   'focus-visible:ring-ring/40 focus-visible:ring-2 focus-visible:outline-none'
                 )}
                 onClick={() => {
                   onItemClick(item);
                 }}
               >
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   <div
                     className={cn(
-                      'rounded-md border border-white/10 p-1.5',
+                      'rounded-md border border-white/10 p-2',
                       typeAccentClasses(item.type)
                     )}
                   >
@@ -91,7 +91,10 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
                   )}
                 </div>
                 <div className="col-span-full row-start-2 min-w-0 sm:col-span-1 sm:row-start-auto">
-                  <h3 className="line-clamp-2 text-base leading-snug font-semibold text-white sm:text-sm">
+                  <h3
+                    lang={item.locale}
+                    className="type-card-title line-clamp-2 font-semibold text-white"
+                  >
                     {highlightTitle(item.title, item.__titlePositions)}
                   </h3>
                   {item.description && (
@@ -119,7 +122,7 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
             </div>
             {item.tags && item.tags.length > 0 && (
               <div
-                className="mt-1 flex flex-wrap gap-1.5 px-4 pb-3 sm:ml-[7.75rem]"
+                className="mt-1 flex flex-wrap gap-2 px-4 pb-3 sm:ml-[calc(var(--result-meta-width)+var(--space-3))]"
                 role="gridcell"
               >
                 {item.tags.slice(0, 5).map(tag => {

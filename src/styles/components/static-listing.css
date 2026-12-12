@@ -19,7 +19,7 @@
   margin: 0;
   max-height: min(60vh, 30rem);
   overflow-y: auto;
-  padding: 0.35rem;
+  padding: var(--space-1);
   border: 1px solid var(--filter-pane-control-border);
   border-radius: var(--radius-card);
   background: var(--surface-overlay);
@@ -32,9 +32,9 @@
   min-height: var(--control-height);
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-3);
   border-radius: var(--radius-control);
-  padding: 0.6rem 0.85rem;
+  padding: var(--space-2) var(--space-3);
   text-align: left;
   font-size: var(--type-control);
 }
@@ -50,10 +50,11 @@
   min-height: var(--control-height);
   border: 1px solid var(--filter-chip-border-hover);
   border-radius: var(--filter-chip-radius);
-  padding: 0.35rem 0.75rem;
+  padding: var(--space-1) var(--space-3);
   background: var(--filter-chip-selected-surface);
   color: var(--white);
   font-size: var(--type-meta);
+  line-height: var(--leading-body);
 }
 .static-listing-dialog {
   position: fixed;
@@ -79,8 +80,8 @@
   contain-intrinsic-block-size: auto 36rem;
 }
 [data-static-listing] .blog-index__grid > [data-listing-item] {
-  margin: -0.85rem;
-  padding: 0.85rem;
+  margin: calc(-1 * var(--space-3));
+  padding: var(--space-3);
 }
 [data-static-listing] .blog-index__featured .blog-card h3 {
   font-size: var(--type-featured-card-title);
@@ -99,6 +100,7 @@
 [data-static-listing] [data-locale-status] {
   color: var(--white);
   font-size: var(--type-meta);
+  line-height: var(--leading-body);
 }
 [data-static-listing] [data-locale-status] button {
   text-decoration: underline;
@@ -116,7 +118,7 @@
 
 @media (max-width: 639px) {
   [data-listing-toolbar] > div:first-child {
-    gap: 0.65rem;
+    gap: var(--space-3);
   }
 
   [data-listing-toolbar] .static-toolbar-tools {
@@ -126,7 +128,7 @@
   }
 
   [data-listing-content] {
-    margin-top: 0.75rem;
+    margin-top: var(--space-3);
   }
 }
 

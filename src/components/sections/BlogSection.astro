@@ -82,8 +82,8 @@ const getReadingTimeMin = (post: BlogPost | undefined) =>
 
 <style>
   .latest-writing {
-    --latest-writing-gap: clamp(1rem, 2.2vw, 1.75rem);
-    padding-top: clamp(0.25rem, 1vw, 0.75rem);
+    --latest-writing-gap: var(--inset-row);
+    padding-top: var(--space-2);
   }
 
   .latest-writing__header {
@@ -91,8 +91,8 @@ const getReadingTimeMin = (post: BlogPost | undefined) =>
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
-    gap: clamp(1.4rem, 4vw, 3rem);
-    margin-bottom: clamp(2.1rem, 4.2vw, 3.4rem);
+    gap: var(--space-8);
+    margin-bottom: var(--space-10);
   }
 
   .latest-writing__intro {
@@ -101,7 +101,7 @@ const getReadingTimeMin = (post: BlogPost | undefined) =>
   }
 
   .latest-writing__eyebrow {
-    margin-bottom: clamp(1rem, 1.6vw, 1.25rem);
+    margin-bottom: var(--inset-row);
   }
 
   .latest-writing__title {
@@ -110,17 +110,17 @@ const getReadingTimeMin = (post: BlogPost | undefined) =>
     overflow-wrap: normal;
     font-size: var(--type-section-title);
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    letter-spacing: -0.035em;
+    line-height: var(--leading-title);
     text-wrap: balance;
   }
 
   .latest-writing__description {
     max-width: 62rem;
-    margin: clamp(1.2rem, 2vw, 1.55rem) 0 0;
+    margin: var(--inset-row) 0 0;
     color: color-mix(in oklab, var(--white) 66%, transparent);
     font-size: var(--type-body-lg);
-    line-height: 1.68;
+    line-height: var(--leading-body);
   }
 
   :global(.latest-writing__button) {
@@ -183,8 +183,6 @@ const getReadingTimeMin = (post: BlogPost | undefined) =>
 
     .latest-writing__title {
       max-width: 100%;
-      font-size: var(--type-featured-card-title);
-      line-height: 1.03;
     }
 
     :global(.latest-writing__button) {

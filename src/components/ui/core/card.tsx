@@ -14,18 +14,18 @@ CardComponent.displayName = 'Card';
 
 const CardHeaderComponent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('flex flex-col space-y-1.5 p-6', className)} {...props} />
+    <div
+      ref={ref}
+      className={cn('flex flex-col space-y-2 p-[var(--inset-card)]', className)}
+      {...props}
+    />
   )
 );
 CardHeaderComponent.displayName = 'CardHeader';
 
 const CardTitleComponent = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3
-      ref={ref}
-      className={cn('text-2xl leading-none font-semibold tracking-tight', className)}
-      {...props}
-    />
+    <h3 ref={ref} className={cn('type-card-title font-semibold', className)} {...props} />
   )
 );
 CardTitleComponent.displayName = 'CardTitle';
@@ -40,14 +40,18 @@ CardDescriptionComponent.displayName = 'CardDescription';
 
 const CardContentComponent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('p-6 pt-0', className)} {...props} />
+    <div ref={ref} className={cn('p-[var(--inset-card)] pt-0', className)} {...props} />
   )
 );
 CardContentComponent.displayName = 'CardContent';
 
 const CardFooterComponent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('flex items-center p-6 pt-0', className)} {...props} />
+    <div
+      ref={ref}
+      className={cn('flex items-center p-[var(--inset-card)] pt-0', className)}
+      {...props}
+    />
   )
 );
 CardFooterComponent.displayName = 'CardFooter';

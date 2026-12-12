@@ -162,7 +162,7 @@ const setupReaderPane = () => {
   if (!pane) return;
 
   // Keep the desktop preference separate so opening the rail never expands a long inline list.
-  const wide = window.matchMedia('(width > 1320px)');
+  const wide = window.matchMedia('(min-width: 101rem)');
   const storageKey = () => (wide.matches ? 'blog-reader-pane-open' : 'blog-reader-inline-open');
   const restore = () => {
     const preference = readReaderPaneState(storageKey());

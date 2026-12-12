@@ -65,7 +65,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
               <span className="truncate">#{tag.name}</span>
               <span
                 className={cn(
-                  'type-micro rounded px-1.5 py-0.5 font-mono font-semibold tracking-normal',
+                  'type-micro rounded px-2 py-1 font-mono font-semibold tracking-normal',
                   isMatched ? 'bg-accent/20 text-accent' : 'text-muted-foreground bg-white/10'
                 )}
               >

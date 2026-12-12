@@ -5,8 +5,8 @@ import HeroAspectOrbit from '@/components/sections/hero/HeroAspectOrbit.astro';
 import HeroGalaxy from '@/components/sections/hero/HeroGalaxy.astro';
 ---
 
-<div class="relative flex w-full max-w-[22rem] flex-col items-center self-center py-12 md:col-start-2 md:row-start-1 md:mt-8 md:ml-auto md:max-w-[27rem] md:justify-self-center md:py-2 lg:mt-10">
-  <div class="hero-avatar group relative mx-auto w-full max-w-[15.5rem] overflow-visible md:mx-0 md:max-w-[20.8rem]">
+<div class="relative order-first flex w-full max-w-[22rem] flex-col items-center self-center py-5 md:order-none md:col-start-2 md:row-start-1 md:max-w-[27rem] md:justify-self-center md:py-2">
+  <div class="hero-avatar group relative mx-auto w-full max-w-[9rem] overflow-visible md:mx-0 md:max-w-[20.8rem]">
     <HeroGalaxy />
     <HeroAspectOrbit />
     <Image
@@ -16,8 +16,8 @@ import HeroGalaxy from '@/components/sections/hero/HeroGalaxy.astro';
       fetchpriority="high"
       decoding="async"
       widths={[224, 384, 448, 640]}
-      sizes="(min-width: 768px) 20.8rem, 15.5rem"
-      class="hero-avatar__image avatar-round no-cv relative mx-auto w-full max-w-[15.5rem] object-cover ring-2 ring-[color:var(--white)]/15 transition-all duration-300 ease-out will-change-transform group-hover:ring-[color:var(--accent)]/60 md:mx-0 md:max-w-[20.8rem]"
+      sizes="(min-width: 768px) 20.8rem, 9rem"
+      class="hero-avatar__image avatar-round no-cv relative mx-auto w-full max-w-[9rem] object-cover ring-2 ring-[color:var(--white)]/15 transition-all duration-300 ease-out will-change-transform group-hover:ring-[color:var(--accent)]/60 md:mx-0 md:max-w-[20.8rem]"
     />
   </div>
 </div>
@@ -28,7 +28,7 @@ import HeroGalaxy from '@/components/sections/hero/HeroGalaxy.astro';
 
 <style>
   .hero-avatar {
-    --orbit-radius-limit: min(8.8rem, 38vw);
+    --orbit-radius-limit: min(5.5rem, 28vw);
     width: 100%;
     isolation: isolate;
   }

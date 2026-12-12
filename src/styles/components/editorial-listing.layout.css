@@ -7,7 +7,7 @@
   width: 100%;
   flex-direction: column;
   gap: var(--blog-index-stack-gap);
-  padding-block: 0.25rem 0.5rem;
+  padding-block: var(--space-1) var(--space-2);
 }
 
 .blog-index__featured,
@@ -31,7 +31,7 @@
   border: 1px solid var(--blog-index-empty-border);
   border-radius: var(--listing-toolbar-radius);
   background: var(--blog-index-empty-surface);
-  padding: clamp(1.15rem, 2vw, 1.5rem);
+  padding: var(--inset-card);
   color: var(--listing-toolbar-muted-strong);
   box-shadow: var(--listing-toolbar-shadow);
 }
@@ -39,15 +39,15 @@
 .blog-index__empty-title {
   margin: 0;
   color: var(--white);
-  font-size: var(--type-card-title-compact);
+  font-size: var(--type-card-title);
   font-weight: 700;
   line-height: var(--leading-title);
 }
 
 .blog-index__empty-copy {
-  margin: 0.35rem 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--listing-toolbar-muted);
-  font-size: var(--type-body-sm);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
 }
 
@@ -56,7 +56,7 @@
   width: 100%;
   flex-direction: column;
   gap: var(--blog-index-stack-gap);
-  padding-block: 0.25rem 0.5rem;
+  padding-block: var(--space-1) var(--space-2);
 }
 
 .editorial-listing__featured,
@@ -67,8 +67,8 @@
 }
 
 .editorial-listing__item {
-  margin: -0.85rem;
-  padding: 0.85rem;
+  margin: calc(-1 * var(--space-3));
+  padding: var(--space-3);
 }
 
 .editorial-listing__featured {
@@ -85,7 +85,7 @@
   border: 1px solid var(--blog-index-empty-border);
   border-radius: var(--listing-toolbar-radius);
   background: var(--blog-index-empty-surface);
-  padding: clamp(1.15rem, 2vw, 1.5rem);
+  padding: var(--inset-card);
   color: var(--listing-toolbar-muted-strong);
   box-shadow: var(--listing-toolbar-shadow);
 }
@@ -93,14 +93,14 @@
 .editorial-listing__empty-title {
   margin: 0;
   color: var(--white);
-  font-size: var(--type-card-title-compact);
+  font-size: var(--type-card-title);
   font-weight: 700;
   line-height: var(--leading-title);
 }
 
 .editorial-listing__empty-copy {
-  margin: 0.35rem 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--listing-toolbar-muted);
-  font-size: var(--type-body-sm);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
 }
