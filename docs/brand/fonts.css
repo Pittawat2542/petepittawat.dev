@@ -1,0 +1,8 @@
+/* Local faces for the preview pages. The family stacks come from the site's tokens.css. */
+@import '../../node_modules/@fontsource/anuphan/600.css';
+@import '../../node_modules/@fontsource/anuphan/700.css';
+@import '../../node_modules/@fontsource/krub/400.css';
+@import '../../node_modules/@fontsource/krub/500.css';
+@import '../../node_modules/@fontsource/krub/600.css';
+@import '../../node_modules/@fontsource/noto-serif/400.css';
+@import '../../node_modules/@fontsource/noto-serif-thai/400.css';

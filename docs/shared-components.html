@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#2c61ce" />
     <title>Shared components · petepittawat.dev</title>
     <link rel="icon" href="brand/pete-icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../src/styles/brand.css" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
     <link rel="stylesheet" href="brand/palette.css" />
     <style>
       /* Library frame */
@@ -1062,6 +1063,22 @@
         -webkit-user-select: none;
         user-select: none;
       }
+      .new .sample,
+      .new .sample kbd {
+        font-family: var(--font-body);
+      }
+      .new :is(.title, .balanced, .display, .nav) {
+        font-family: var(--font-heading);
+      }
+      .new .display {
+        letter-spacing: -0.035em;
+      }
+      .new .sample :lang(th) {
+        letter-spacing: normal;
+      }
+      .new .serif {
+        font-family: var(--font-editorial);
+      }
       .current .sample {
         --surface: #0b1425;
         --soft: #142039;
@@ -1520,6 +1537,7 @@
         flex: none;
       }
       .new .mark + strong {
+        font-family: system-ui, sans-serif;
         font-weight: 500;
         letter-spacing: -0.02em;
       }

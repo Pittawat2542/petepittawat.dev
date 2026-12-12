@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#2c61ce" />
     <title>Screen layouts · petepittawat.dev</title>
     <link rel="icon" href="brand/pete-icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../src/styles/brand.css" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
     <link rel="stylesheet" href="brand/palette.css" />
     <style>
       * {
@@ -656,6 +657,7 @@
       #mock {
         background: var(--brand-background);
         color: var(--brand-on-background);
+        font-family: var(--font-body);
         font-size: 18px;
         line-height: 1.55;
         width: 1200px;
@@ -674,8 +676,9 @@
       #mock h2,
       #mock h3,
       #mock h4 {
+        font-family: var(--font-heading);
         line-height: 1.14;
-        letter-spacing: -0.038em;
+        letter-spacing: -0.035em;
       }
       #mock h2 {
         font-size: 60px;
@@ -760,6 +763,7 @@
       }
       #mock .wordmark {
         gap: 11px;
+        font-family: system-ui, sans-serif;
         font-size: 20px;
         color: var(--brand-on-background);
         letter-spacing: -0.02em;
@@ -768,6 +772,11 @@
       .site-mark {
         width: 38px;
         height: 38px;
+      }
+      .nav-items,
+      .menu,
+      .sheet-top {
+        font-family: var(--font-heading);
       }
       .nav-items {
         gap: 2px;
@@ -821,7 +830,6 @@
       }
       #mock .landing h2 {
         font-size: 69px;
-        letter-spacing: -0.052em;
         line-height: 1.03;
       }
       #mock .landing em {
@@ -831,9 +839,7 @@
       #mock .lead-copy,
       .intro p,
       .brief p {
-        font:
-          28px/1.43 Georgia,
-          serif;
+        font: 28px/1.43 var(--font-editorial);
         letter-spacing: -0.012em;
       }
       #mock .landing .lead-copy {
@@ -1236,8 +1242,10 @@
       .brief p {
         font-size: 22px;
       }
+      #mock:lang(th) :is(h2, h3, h4, small, .brief p) {
+        letter-spacing: normal;
+      }
       #mock:lang(th) .brief p {
-        font-family: inherit;
         line-height: 1.65;
       }
       .prose {
