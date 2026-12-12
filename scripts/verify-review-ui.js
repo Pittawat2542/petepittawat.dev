@@ -1,5 +1,4 @@
-// Run against the built site with playwright-cli run-code --filename scripts/verify-review-ui.js.
-async function verifyReviewUi(page) {
+export default async function verifyReviewUi(page) {
   const origin = new URL(page.url()).origin;
   const failures = [];
   const matchesDestination = href => {
@@ -116,6 +115,7 @@ async function verifyReviewUi(page) {
     const links = page.locator('#mobile-menu a');
     const focused = locator => locator.evaluate(el => document.activeElement === el);
     await toggle.press('Enter');
+    await page.locator('#mobile-menu a:focus').waitFor();
     assert(await focused(links.first()), 'first link does not receive focus');
     await page.keyboard.press('Shift+Tab');
     assert(await focused(toggle), 'reverse tab did not reach toggle');
@@ -131,11 +131,13 @@ async function verifyReviewUi(page) {
       'Escape did not return focus'
     );
     await toggle.click();
+    await page.locator('#mobile-menu a:focus').waitFor();
     await page.keyboard.press('Control+k');
     await page.getByRole('dialog', { name: 'Site Search' }).waitFor();
     assert((await toggle.getAttribute('aria-expanded')) === 'false', 'search left the menu open');
     await page.keyboard.press('Escape');
     await toggle.click();
+    await page.locator('#mobile-menu a:focus').waitFor();
     await page.setViewportSize({ width: 960, height: 844 });
     await page.waitForFunction(
       () =>

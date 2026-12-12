@@ -1,6 +1,4 @@
-// Run with: playwright-cli run-code --filename scripts/verify-static-ui.js
-// Start the local site first; this check uses the current page's origin.
-async function verifyStaticUi(page) {
+export default async function verifyStaticUi(page) {
   const origin = new URL(page.url()).origin;
   const failures = [];
   async function check(name, run) {
@@ -18,17 +16,17 @@ async function verifyStaticUi(page) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(`${origin}/blog/the-common-language-of-knowledge/`);
     await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
-    await page.waitForTimeout(150);
-    const scale = await page
-      .locator('[data-reading-progress]')
-      .evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a);
-    assert(scale > 0 && scale < 1, 'visible reading progress does not follow scroll position');
+    await page.waitForFunction(() => {
+      const bar = document.querySelector('[data-reading-progress]');
+      const scale = new DOMMatrix(getComputedStyle(bar).transform).a;
+      return scale > 0 && scale < 1;
+    });
   });
   await check('scroll controls work without React hydration', async () => {
     await page.goto(`${origin}/blog/the-common-language-of-knowledge/`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
-    await page.waitForTimeout(250);
+    await page.locator('[data-scroll-top][data-visible="true"]').waitFor();
     const button = page.locator('[data-scroll-top]');
     assert(
       (await button.getAttribute('data-visible')) === 'true',
@@ -43,13 +41,14 @@ async function verifyStaticUi(page) {
       extra.dataset['testExtraHeight'] = '';
       document.querySelector('main').append(extra);
     });
-    await page.waitForTimeout(250);
-    assert(
-      Number(await progress.getAttribute('aria-valuenow')) < before,
-      'progress ignores document-height changes'
-    );
+    await page.waitForFunction(previous => {
+      const value = Number(
+        document.querySelector('[data-reading-progress]').getAttribute('aria-valuenow')
+      );
+      return value > 0 && value < previous;
+    }, before);
     await button.click();
-    await page.waitForTimeout(100);
+    await page.locator('[data-scroll-top][data-visible="false"]').waitFor({ state: 'attached' });
     assert(
       (await page.evaluate(() => window.scrollY)) === 0,
       'reduced-motion back-to-top is not immediate'
@@ -61,31 +60,35 @@ async function verifyStaticUi(page) {
   });
   await check('featured transitions honor card-provided overflow limits', async () => {
     await page.goto(`${origin}/projects/`);
-    const title = await page.evaluate(() => {
+    const { title, total } = await page.evaluate(() => {
       const item = [...document.querySelectorAll('[data-grid-list] [data-listing-item]')].find(
         node => JSON.parse(node.dataset['meta']).tags.length >= 4
       );
       const row = item.querySelector('[data-adaptive-overflow]');
       row.dataset['overflowMax'] = '2';
       row.dataset['overflowFeaturedMax'] = '3';
-      return JSON.parse(item.dataset['meta']).title;
+      const { title, tags } = JSON.parse(item.dataset['meta']);
+      return { title, total: tags.length };
     });
     await page.locator('[data-listing-query] input').fill(title);
-    await page.waitForTimeout(100);
+    await page
+      .locator('[data-featured-list]')
+      .getByRole('heading', { name: title, exact: true })
+      .waitFor();
     const row = page.locator('[data-featured-list] [data-adaptive-overflow]');
     assert(
       (await row.locator('[data-card-overflow-item]:visible').count()) === 2,
       'featured limit is hard-coded instead of read from the card'
     );
     assert(
-      (await row.locator('[data-card-overflow-more]').innerText()) === '+2 more',
+      (await row.locator('[data-card-overflow-more]').innerText()) === '+' + (total - 2) + ' more',
       'featured overflow count is wrong'
     );
     await page.locator('[data-listing-query] input').fill('');
-    await page.waitForTimeout(100);
     const demoted = page
       .locator('[data-grid-list] [data-listing-item]')
       .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await demoted.waitFor();
     assert(
       (await demoted
         .locator('[data-adaptive-overflow] [data-card-overflow-item]:visible')
@@ -155,16 +158,14 @@ async function verifyStaticUi(page) {
       });
       assert(canceled === false, 'resource link was intercepted by the dialog controller');
       assert(!(await dialog.evaluate(el => el.open)), 'resource link opened details');
-      if (route !== 'projects') {
-        const card = page.locator('[data-featured-list] .media-card');
-        await card.focus();
-        await card.press('Space');
-        assert(
-          await dialog.evaluate(el => el.open),
-          'card keyboard activation did not open details'
-        );
-        await page.keyboard.press('Escape');
-      }
+      const card = page.locator('[data-featured-list] .media-card');
+      assert(!(await card.getAttribute('role')), 'interactive resources nested inside a button');
+      assert(!(await card.locator('a[data-details-trigger]').count()), 'resource opens a dialog');
+      const details = card.getByRole('button', { name: /^View details/i });
+      assert(await details.isVisible(), 'missing explicit details button');
+      await details.press('Space');
+      assert(await dialog.evaluate(el => el.open), 'Space did not open details');
+      await page.keyboard.press('Escape');
     });
   }
   await check('publication deep links open the correct item', async () => {
@@ -188,8 +189,7 @@ async function verifyStaticUi(page) {
     await page.goto(`${origin}/projects/`);
     const input = page.locator('[data-listing-query] input');
     await input.fill('zzzz-unmatched');
-    await page.waitForTimeout(50);
-    assert(await page.locator('[data-listing-empty]').isVisible(), 'empty state is missing');
+    await page.locator('[data-listing-empty]').waitFor();
     assert(
       new URL(page.url()).searchParams.get('q') === 'zzzz-unmatched',
       'query is missing from URL'
@@ -208,8 +208,6 @@ async function verifyStaticUi(page) {
       'oldest sorting is incorrect'
     );
     const tagTrigger = page.locator('[data-menu-trigger="listing-tag-menu"]');
-    await tagTrigger.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(100);
     await tagTrigger.click();
     await page.locator('[data-tag]').first().click();
     assert(new URL(page.url()).searchParams.has('tag'), 'selected tag was not written to the URL');
@@ -225,7 +223,9 @@ async function verifyStaticUi(page) {
       'tag route defaults are not applied'
     );
     await page.locator('[data-clear-all]:visible').first().click();
+    await page.waitForURL(url => url.pathname === '/blog/', { timeout: 3000 });
     await page.reload();
+    assert((await page.locator('h1').innerText()) === 'Blog', 'cleared archive still claims a tag');
     assert(
       (await page.locator('[data-listing-item]:not([hidden])').count()) > tags.length,
       'cleared tag route resets on reload'
@@ -262,14 +262,20 @@ async function verifyStaticUi(page) {
     );
     const title = await page.locator('[data-grid-list] [data-listing-item] h3').first().innerText();
     await page.locator('[data-listing-query] input').fill(title);
-    await page.waitForTimeout(50);
+    await page
+      .locator('[data-featured-list]')
+      .getByRole('heading', { name: title, exact: true })
+      .waitFor();
     assert(
       (await page.locator('[data-featured-list] .blog-card--featured-essay').count()) === 1,
       'filtered blog card was not promoted'
     );
 
     await page.locator('[data-listing-query] input').fill('');
-    await page.waitForTimeout(50);
+    await page
+      .locator('[data-grid-list]')
+      .getByRole('heading', { name: title, exact: true })
+      .waitFor();
     assert(
       (await page.locator('[data-grid-list] .blog-card--featured-essay').count()) === 0,
       'demoted blog card retains featured styling'

@@ -1,0 +1,267 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { after, before, test } from 'node:test';
+import { preview } from 'astro';
+import { chromium } from 'playwright';
+import verifyReviewUi from './verify-review-ui.js';
+import verifyStaticUi from './verify-static-ui.js';
+
+let server, browser, origin;
+before(async () => {
+  server = await preview({
+    outDir: process.env.BUILD_DIR ?? 'dist',
+    server: { host: '127.0.0.1', port: 0 },
+    logLevel: 'silent',
+  });
+  origin = 'http://127.0.0.1:' + server.port;
+  browser = await chromium.launch(
+    existsSync(chromium.executablePath()) ? {} : { channel: 'chrome' }
+  );
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+async function open(t, path, width = 1440, options = {}) {
+  const page = await browser.newPage({
+    baseURL: origin,
+    viewport: { width, height: 844 },
+    reducedMotion: 'reduce',
+    ...options,
+  });
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+
+async function search(page, query) {
+  await page.getByRole('button', { name: 'Open search' }).click();
+  const input = page.getByRole('combobox', { name: 'Universal search' });
+  await input.fill(query);
+  return input;
+}
+
+test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
+test('search, focus trapping and mobile archive layout', async t =>
+  verifyReviewUi(await open(t, '/')));
+
+test('archive page selections open a complete listing with mouse or keyboard', async t => {
+  const page = await open(t, '/');
+  for (const title of ['Publications', 'Projects', 'Talks']) {
+    const input = await search(page, title);
+    const first = page.getByRole('row').first().getByRole('link');
+    await first.waitFor();
+    const path = '/' + title.toLowerCase();
+    assert.equal(await first.getAttribute('href'), path);
+    if (title === 'Projects') await first.click();
+    else await input.press('Enter');
+    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === path && !url.search);
+    await page.locator('[data-static-listing][data-initialized]').waitFor();
+    assert.equal(await page.locator('[data-listing-item][hidden]').count(), 0);
+  }
+});
+
+test('bare hashtag suggests tags without selecting unrelated articles', async t => {
+  const page = await open(t, '/');
+  await search(page, '#');
+  await page.getByRole('dialog').getByRole('status').filter({ hasText: /tags/ }).waitFor();
+  assert.ok(await page.getByRole('button', { name: /^#AI\b/i }).count());
+  assert.equal(await page.getByRole('row').count(), 0);
+});
+
+test('exact page names outrank fuzzy matches in Thai archives', async t => {
+  const page = await open(t, '/blog/?lang=th', 390);
+  await page.locator('[data-featured-list] [href^="/th/blog/"]').waitFor();
+  await search(page, 'Talks');
+  assert.equal(
+    await page.getByRole('row').first().getByRole('link').getAttribute('href'),
+    '/talks'
+  );
+});
+
+test('opening search from a filter closes the menu and restores its trigger', async t => {
+  const page = await open(t, '/projects/');
+  await page.locator('[data-toggle-filters]').click();
+  const trigger = page.locator('[data-menu-trigger="listing-tag-menu"]');
+  await trigger.click();
+  await page.locator('#listing-tag-menu input:focus').waitFor();
+  await page.keyboard.press('Control+k');
+  await page.getByRole('dialog', { name: 'Site Search' }).waitFor();
+  assert.equal(await page.locator('[data-menu]:popover-open').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.locator('[data-menu-trigger="listing-tag-menu"]:focus').waitFor();
+});
+
+test('Thai archive search uses Thai results and readable phone titles', async t => {
+  const page = await open(t, '/blog/?lang=th', 390);
+  await page.locator('[data-featured-list] [href^="/th/blog/"]').waitFor();
+  await search(page, 'Flutter');
+  const row = page.getByRole('row').first();
+  assert.match(await row.getByRole('link').getAttribute('href'), /^\/th\/blog\//);
+  const heading = await row.getByRole('heading').boundingBox();
+  assert.ok(heading.width > 300, 'title should have most of the row');
+  const date = await row.getByText(/^\d{4}-\d\d-\d\d$/).boundingBox();
+  assert.ok(date.height < 25 && date.y < heading.y, 'date should fit one line above title');
+});
+
+test('research and search lead to original articles and local permalinks remain useful', async t => {
+  const page = await open(t, '/research/');
+  const url = 'https://opentyphoon.ai/blog/en/agentic-workflows-principles';
+  assert.equal(await page.locator('.research-map-theme__start[href="' + url + '"]').count(), 1);
+  await search(page, 'Mastering Agentic Workflows');
+  assert.equal(await page.getByRole('row').first().getByRole('link').getAttribute('href'), url);
+  for (const prefix of ['', '/th']) {
+    await page.goto(prefix + '/blog/agentic-workflows/');
+    assert.equal(await page.locator('#post-article a').first().getAttribute('href'), url);
+  }
+});
+
+test('keyboard users can see focus on a blog card', async t => {
+  const page = await open(t, '/blog/');
+  const card = page.locator('a.blog-card').first();
+  for (let i = 0; i < 30 && !(await card.evaluate(el => el.matches(':focus-visible'))); i++) {
+    await page.keyboard.press('Tab');
+  }
+  assert.ok(
+    await card.evaluate(el => {
+      const style = getComputedStyle(el);
+      return (
+        el.matches(':focus-visible') &&
+        ((style.outlineStyle !== 'none' && style.outlineColor !== 'rgba(0, 0, 0, 0)') ||
+          style.boxShadow !== 'none')
+      );
+    })
+  );
+});
+
+for (const width of [390, 768, 1280, 1440]) {
+  test('article layout, language and reading order at ' + width + 'px', async t => {
+    const page = await open(t, '/blog/flutter-whats-new-in-1-20/', width);
+    const rail = page.locator('.article-rail-sidebar');
+    const pane = rail.locator('details');
+    const language = rail.locator('a[data-locale=th]');
+    assert.ok(await language.isVisible());
+    const box = await rail.boundingBox();
+    const brief = await page.locator('.article-brief').boundingBox();
+    if (width < 1440) {
+      assert.ok(Math.abs(box.width - brief.width) < 1, 'reader controls should span the column');
+      assert.ok(!(await pane.evaluate(el => el.open)), 'long contents should start collapsed');
+      assert.ok(
+        await rail.evaluate(el =>
+          Boolean(
+            el.compareDocumentPosition(document.querySelector('#post-article')) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          )
+        )
+      );
+      await pane.locator('summary').press('Enter');
+      assert.ok(await rail.locator('.toc-link').first().isVisible());
+    } else {
+      assert.ok(box.x > brief.x + brief.width, 'rail overlaps the summary');
+      await page.evaluate(() => window.scrollTo({ top: 1600, behavior: 'instant' }));
+      const position = await rail.boundingBox();
+      assert.ok(position.y >= 63 && position.y < 150, 'tools should stay below header');
+    }
+    await language.click();
+    await page.waitForURL('**/th/blog/flutter-whats-new-in-1-20/');
+    if (width < 960) await page.getByRole('button', { name: 'Open menu' }).click();
+    assert.equal(
+      await page.locator('header a[aria-current]:visible').getAttribute('href'),
+      '/blog'
+    );
+  });
+}
+
+test('mobile navigation works without scripting', async t => {
+  const page = await open(t, '/tags/ai/', 390, { javaScriptEnabled: false });
+  assert.equal(
+    await page.locator('[data-listing-toolbar]:visible, .search-trigger:visible').count(),
+    0
+  );
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const links = page.locator('header a:visible');
+  const paths = await links.evaluateAll(nodes => nodes.map(link => link.pathname));
+  for (const path of ['/blog', '/projects', '/research', '/publications', '/talks', '/about'])
+    assert.ok(paths.includes(path), path + ' unreachable');
+  assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog');
+  await page.getByRole('link', { name: 'Blog', exact: true }).click();
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/blog');
+  await page.goto('/series/');
+  await page.getByRole('button', { name: 'Open menu' }).press('Enter');
+  assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog');
+});
+
+test('collection summaries, tags and overflow actions fit above the next card section', async t => {
+  const page = await open(t, '/projects/', 390);
+  for (const path of ['/projects/', '/publications/', '/talks/']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.locator('[data-listing-item] .media-card__body').count());
+    for (const width of [390, 768, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      const clipped = await page
+        .locator('[data-listing-item] .media-card__body')
+        .evaluateAll(bodies =>
+          bodies
+            .filter(body => {
+              const box = body.getBoundingClientRect();
+              const children = body.querySelectorAll(
+                '[data-card-description], [data-card-overflow-item], button'
+              );
+              return [...children].some(child => {
+                const rect = child.getBoundingClientRect();
+                return (
+                  rect.height > 0 &&
+                  (rect.bottom > box.bottom + 1 ||
+                    rect.right > box.right + 1 ||
+                    child.scrollHeight > child.clientHeight + 1)
+                );
+              });
+            })
+            .map(body => body.querySelector('h3').textContent)
+        );
+      assert.deepEqual(clipped, [], path + ' at ' + width + 'px');
+      if (width === 390) {
+        const card = page.locator('[data-featured-list] .media-card');
+        const media = await card.locator('.media-card__media').boundingBox();
+        const tags = await card.locator('[data-adaptive-overflow]').last().boundingBox();
+        assert.ok(media.y > tags.y + tags.height, path + ' tags touch the image');
+      }
+    }
+  }
+});
+
+test('mobile projects expose the whole summary on the card and in details', async t => {
+  const page = await open(t, '/projects/', 390);
+  const card = page.locator('[data-featured-list] .project-card');
+  const summary = card.locator('[data-card-description]');
+  assert.ok(await summary.evaluate(el => el.scrollHeight <= el.clientHeight + 1));
+  await card.getByRole('button', { name: /^View details/ }).click();
+  const dialog = page.getByRole('dialog');
+  assert.ok((await dialog.innerText()).includes(await summary.innerText()));
+});
+
+test('reduced motion leaves the portrait visible and its orbit still', async t => {
+  const page = await open(t, '/', 768);
+  assert.ok(await page.locator('.hero-avatar__image').isVisible());
+  assert.ok(
+    await page
+      .locator('.hero-aspect-star')
+      .evaluateAll(stars => stars.length > 0 && stars.every(el => el.getAnimations().length === 0))
+  );
+});
+
+test('an individual search result retains its title filter and anchor', async t => {
+  const page = await open(t, '/');
+  await search(page, 'Typhoon-Si Med-Thinking 4B');
+  const link = page.locator('[role="row"] a[href^="/projects?"]').first();
+  const url = new URL(await link.getAttribute('href'), origin);
+  assert.equal(url.searchParams.get('q'), 'Typhoon-Si Med-Thinking 4B');
+  assert.match(url.hash, /^#project-typhoon-si-med-thinking-4b-/);
+  await link.click();
+  await page.waitForURL(url.href);
+  assert.ok(await page.locator(url.hash).isVisible());
+});
