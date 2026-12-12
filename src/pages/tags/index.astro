@@ -1,4 +1,5 @@
 ---
+import TopicSort from '@/components/listing/TopicSort';
 import { Badge } from '@/components/ui/core/badge';
 import { getCollection } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
@@ -29,13 +30,10 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
     <p>
       {tags.length} topics across {posts.length} posts
     </p>
-    <label for="topic-sort">
-      Sort by
-      <select id="topic-sort">
-        <option value="name">Name</option>
-        <option value="count">Most posts</option>
-      </select>
-    </label>
+    <div class="topic-sort">
+      <label for="topic-sort">Sort by</label>
+      <TopicSort client:load />
+    </div>
   </div>
   <ul class="topic-directory" data-topic-directory>
     {tags.map(([name, count]) => (
@@ -54,23 +52,3 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
     ))}
   </ul>
 </PageWithHero>
-
-<script>
-  const list = document.querySelector<HTMLUListElement>('[data-topic-directory]');
-  const select = document.querySelector<HTMLSelectElement>('#topic-sort');
-  if (list && select) {
-    const sortTopics = () => {
-      const items = [...list.querySelectorAll<HTMLLIElement>('li')];
-      items.sort((a, b) => {
-        const nameOrder = (a.dataset['name'] ?? '').localeCompare(b.dataset['name'] ?? '');
-        return select.value === 'count'
-          ? Number(b.dataset['count']) - Number(a.dataset['count']) || nameOrder
-          : nameOrder;
-      });
-      list.append(...items);
-    };
-    select.value = new URL(location.href).searchParams.get('sort') === 'count' ? 'count' : 'name';
-    sortTopics();
-    select.addEventListener('change', sortTopics);
-  }
-</script>

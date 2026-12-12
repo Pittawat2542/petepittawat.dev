@@ -1,24 +1,46 @@
-import { badgeVariants } from '@/components/ui/core/badgeVariants';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
-import {
-  listingOptions,
-  listingTagCounts,
-  type ListingItem,
-  type ListingState,
-} from '@/lib/listing';
+import type { ListingItem, ListingState } from '@/lib/listing';
 import { requiredData, requiredElement } from './dom';
-import { createMenus } from './menus';
 
-export function createFilters(root: HTMLElement, state: ListingState, render: () => void) {
+export function createFilters(
+  root: HTMLElement,
+  state: ListingState,
+  render: () => void,
+  getItems: () => ListingItem[],
+  blog: boolean
+) {
   const input = requiredElement<HTMLInputElement>(root, '[data-listing-query] input');
-  let tagQuery = '';
+  const panel = requiredElement(root, '[data-filter-panel]');
   let expanded = false;
   let pendingFrame = 0;
-  const { closeMenus } = createMenus(root, (key, value) => {
-    if (key === 'sort') state.sort = value;
-    else state.filters[key] = value;
-    render();
-  });
+  let refresh: (() => void) | undefined;
+  let loading = false;
+
+  // Keep the archive static until the first request for interactive filters.
+  async function openFilters() {
+    if (loading || refresh) return;
+    loading = true;
+    panel.setAttribute('aria-busy', 'true');
+    panel.textContent = 'Loading filters…';
+    try {
+      const { mountFilters } = await import('@/components/listing/ListingFilters');
+      refresh = mountFilters(
+        panel,
+        JSON.parse(requiredData(panel, 'fields')),
+        blog,
+        state,
+        getItems,
+        render
+      );
+      refresh();
+    } catch (error) {
+      panel.textContent = 'Filters could not load. Close and reopen Filters to retry.';
+      console.error(error);
+    } finally {
+      loading = false;
+      panel.removeAttribute('aria-busy');
+    }
+  }
 
   function syncControls() {
     if (input.value !== state.q) input.value = state.q;
@@ -49,72 +71,7 @@ export function createFilters(root: HTMLElement, state: ListingState, render: ()
     const badge = requiredElement<HTMLElement>(root, '[data-active-count]');
     badge.hidden = !active.length;
     badge.textContent = String(active.length);
-    const tagLabel = requiredElement<HTMLElement>(root, '[data-tag-label]');
-    tagLabel.textContent = tags.join(', ') || 'Search tags';
-    for (const select of root.querySelectorAll<HTMLElement>('[data-select]')) {
-      const key = requiredData(select, 'select');
-      const currentFilter = state.filters[key] ?? '';
-      const value = key === 'sort' ? state.sort : currentFilter.length ? currentFilter : 'all';
-      const options = Array.from(select.querySelectorAll<HTMLElement>('[data-value]'));
-      for (const option of options)
-        option.setAttribute('aria-selected', String(option.dataset['value'] === value));
-      requiredElement<HTMLElement>(select, '[data-select-label]').textContent =
-        (options.find(option => option.dataset['value'] === value) ?? options[0])?.textContent ??
-        '';
-    }
-    for (const button of root.querySelectorAll<HTMLElement>('[data-tag]')) {
-      button.setAttribute('aria-checked', String(tags.includes(requiredData(button, 'tag'))));
-      button.hidden = !requiredData(button, 'tag').toLowerCase().includes(tagQuery.toLowerCase());
-    }
-    requiredElement<HTMLElement>(root, '[data-no-tags]').hidden = Boolean(
-      root.querySelector('[data-tag]:not([hidden])')
-    );
-  }
-
-  function rebuildOptions(items: ListingItem[]) {
-    const keys = Array.from(root.querySelectorAll<HTMLElement>('[data-select]'))
-      .map(select => requiredData(select, 'select'))
-      .filter(key => key !== 'sort');
-    for (const [key, values] of Object.entries(listingOptions(items, keys))) {
-      const menu = requiredElement<HTMLElement>(root, `[data-filter-key="${key}"]`);
-      const first = menu.firstElementChild?.cloneNode(true);
-      if (!first) continue;
-      menu.replaceChildren(
-        first,
-        ...values.map(value => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.role = 'option';
-          button.tabIndex = -1;
-          button.dataset['value'] = value;
-          button.className = 'static-listing-option';
-          button.textContent = value;
-          return button;
-        })
-      );
-    }
-    const counts = listingTagCounts(items);
-    const holder = requiredElement<HTMLElement>(root, '[data-tag-options]');
-    holder.replaceChildren(
-      ...Object.keys(counts)
-        .sort((a, b) => a.localeCompare(b))
-        .map(tag => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.role = 'menuitemcheckbox';
-          button.tabIndex = -1;
-          button.dataset['tag'] = tag;
-          button.className = 'editorial-tag-menu__item static-listing-option';
-          const label = document.createElement('span');
-          label.className = 'editorial-tag-menu__item-label';
-          label.textContent = tag;
-          const count = document.createElement('span');
-          count.className = badgeVariants({ className: 'tabular-nums' });
-          count.textContent = String(counts[tag]);
-          button.append(label, count);
-          return button;
-        })
-    );
+    if (expanded) refresh?.();
   }
 
   function scheduleRender() {
@@ -131,17 +88,14 @@ export function createFilters(root: HTMLElement, state: ListingState, render: ()
       state.q = target.value;
       scheduleRender();
     }
-    if (target.matches('[data-tag-query]')) {
-      tagQuery = target.value;
-      syncControls();
-    }
   });
   root.addEventListener('click', event => {
     const target = event.target as Element;
     const button = target.closest<HTMLElement>('button');
     if (button?.matches('[data-toggle-filters]')) {
       expanded = !expanded;
-      requiredElement<HTMLElement>(root, '[data-filter-panel]').hidden = !expanded;
+      panel.hidden = !expanded;
+      if (expanded) void openFilters();
       button.setAttribute('aria-expanded', String(expanded));
       syncControls();
       return;
@@ -172,18 +126,10 @@ export function createFilters(root: HTMLElement, state: ListingState, render: ()
       render();
       return;
     }
-    if (button?.dataset['tag']) {
-      const tag = button.dataset['tag'];
-      state.tags = state.tags.includes(tag)
-        ? state.tags.filter(t => t !== tag)
-        : [...state.tags.filter(Boolean), tag];
-      render();
-      return;
-    }
   });
 
   window.addEventListener('pagehide', () => {
     if (pendingFrame) cancelAnimationFrame(pendingFrame);
   });
-  return { syncControls, rebuildOptions, closeMenus };
+  return { syncControls };
 }

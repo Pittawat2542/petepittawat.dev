@@ -282,14 +282,6 @@
   --listing-toolbar-muted-strong: color-mix(in oklab, var(--white) 74%, transparent);
 
   --listing-control-radius: var(--editorial-control-radius);
-  --listing-control-height: var(--control-height);
-  --listing-control-surface: var(--color-surface);
-  --listing-control-surface-hover: var(--color-surface-raised);
-  --listing-control-border: color-mix(in oklab, var(--white) 14%, transparent);
-  --listing-control-border-hover: color-mix(in oklab, var(--white) 24%, transparent);
-  --listing-control-text: color-mix(in oklab, var(--white) 88%, transparent);
-  --listing-control-muted: color-mix(in oklab, var(--white) 64%, transparent);
-  --listing-control-placeholder: var(--text-muted);
   --listing-control-shadow: none;
   --listing-control-shadow-hover: none;
   --listing-control-focus-ring: var(--focus-ring);
@@ -298,7 +290,6 @@
   --filter-pane-padding: var(--inset-card);
   --filter-pane-gap: var(--gap-actions);
   --filter-pane-section-gap: var(--inset-row);
-  --filter-pane-year-width: clamp(12.25rem, 18vw, 15.5rem);
   --filter-pane-surface: var(--panel-background);
   --filter-pane-border: color-mix(in oklab, var(--white) 11%, transparent);
   --filter-pane-divider: color-mix(in oklab, var(--white) 12%, transparent);
@@ -310,27 +301,9 @@
     var(--color-surface) var(--brand-nav-opacity),
     transparent
   );
-  --filter-pane-control-surface-hover: color-mix(
-    in oklab,
-    var(--color-surface-raised) var(--brand-nav-opacity),
-    transparent
-  );
   --filter-pane-control-border: var(--border-default);
-  --filter-pane-control-border-hover: var(--border-strong);
   --filter-pane-control-text: color-mix(in oklab, var(--white) 88%, transparent);
   --filter-pane-control-muted: var(--text-muted);
-  --filter-chip-height: var(--control-height);
-  --filter-chip-radius: var(--editorial-control-radius);
-  --filter-chip-surface: var(--surface-card);
-  --filter-chip-surface-hover: var(--surface-card-hover);
-  --filter-chip-border: color-mix(in oklab, var(--white) 10%, transparent);
-  --filter-chip-border-hover: color-mix(in oklab, var(--white) 18%, transparent);
-  --filter-chip-text: var(--text-secondary);
-  --filter-chip-selected-surface: var(--surface-selected);
-  --filter-chip-selected-primary-surface: var(--surface-selected);
-  --filter-chip-selected-primary-shadow: none;
-  --filter-chip-count-surface: rgba(255, 255, 255, 0.08);
-  --filter-chip-count-text: color-mix(in oklab, var(--white) 78%, transparent);
 
   /* Blog and article index hero */
   --blog-hero-radius: clamp(1.9rem, 4vw, 2.7rem);

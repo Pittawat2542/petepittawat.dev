@@ -75,26 +75,6 @@
     translate: 0;
   }
 
-  .selector--editorial {
-    scale: 1;
-    transition:
-      scale var(--motion-duration-normal) var(--motion-spring-default),
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      background-color var(--motion-duration-fast) var(--motion-spring-settle),
-      color var(--motion-duration-fast) var(--motion-spring-settle),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .selector--editorial:active:not(:focus-visible) {
-    scale: 0.98;
-    transition-duration: var(--motion-duration-press);
-  }
-
-  .selector__chevron--editorial {
-    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
   .editorial-filter-panel__body,
   .timeline-details[open] > ol {
     animation: editorial-content-enter var(--motion-duration-fast) var(--motion-ease-decelerate);

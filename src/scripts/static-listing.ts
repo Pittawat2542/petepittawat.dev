@@ -30,14 +30,12 @@ function initListing(root: HTMLElement) {
 
   const state = readLocation();
   let results = readResults(root, content);
-  const filters = createFilters(toolbar, state, render);
+  const filters = createFilters(toolbar, state, render, () => results.items, blog);
   const details = blog ? undefined : createDetails(root);
   const language = blog
     ? createLocaleController(root, content, state, swapped => {
         if (swapped) {
-          filters.closeMenus();
           results = readResults(root, content);
-          filters.rebuildOptions(results.items);
         }
         if (render() && swapped) revealHash();
       })

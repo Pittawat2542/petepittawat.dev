@@ -10,10 +10,6 @@
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   }
 
-  .editorial-filter-group .selector--editorial {
-    min-inline-size: 0;
-  }
-
   .editorial-filter-groups + .editorial-filter-group--tags {
     border-inline-start: 1px solid var(--filter-pane-divider);
     padding-inline-start: var(--filter-pane-section-gap);

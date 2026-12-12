@@ -8,46 +8,6 @@
 [data-static-listing] [hidden] {
   display: none !important;
 }
-.static-select {
-  position: relative;
-  min-width: 0;
-}
-.static-listing-menu {
-  position: fixed;
-  inset: auto;
-  z-index: 100;
-  margin: 0;
-  max-height: min(60vh, 30rem);
-  overflow-y: auto;
-  padding: var(--space-1);
-  border: 1px solid var(--filter-pane-control-border);
-  border-radius: var(--radius-card);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  color: var(--white);
-  box-shadow: var(--shadow-overlay);
-}
-.static-listing-option {
-  display: flex;
-  width: 100%;
-  min-height: var(--control-height);
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  border-radius: var(--radius-control);
-  padding: var(--space-2) var(--space-3);
-  text-align: left;
-  font-size: var(--type-control);
-}
-.static-listing-option:is(:hover, :focus-visible, [aria-selected='true'], [aria-checked='true']) {
-  outline: none;
-  background: var(--surface-selected);
-}
-.static-listing-option:focus-visible {
-  outline: 2px solid var(--color-accent-primary);
-  outline-offset: -2px;
-}
 .static-listing-dialog {
   position: fixed;
   inset: 0;
@@ -130,7 +90,6 @@
 
 /* Native top-layer controls stay interruptible while entering and leaving. */
 @media (prefers-reduced-motion: no-preference) {
-  .static-listing-menu,
   .static-listing-dialog {
     --panel-time: var(--motion-duration-fast);
     --panel-curve: var(--motion-spring-settle);
@@ -138,15 +97,6 @@
       opacity var(--motion-duration-fast) var(--motion-spring-settle),
       scale var(--panel-time) var(--panel-curve);
     transition-behavior: allow-discrete;
-  }
-
-  .static-listing-menu {
-    transform-origin: top left;
-  }
-
-  .static-listing-menu:popover-open {
-    --panel-curve: var(--motion-spring-default);
-    --panel-time: var(--motion-duration-normal);
   }
 
   .static-listing-dialog[open] {
@@ -158,7 +108,6 @@
   }
 
   @supports (transition-behavior: allow-discrete) {
-    .static-listing-menu,
     .static-listing-dialog {
       transition-property: opacity, scale, display, overlay;
     }
@@ -169,25 +118,17 @@
     }
   }
 
-  .static-listing-menu:not(:popover-open),
   .static-listing-dialog:not([open]),
   .static-listing-dialog:not([open])::backdrop {
     pointer-events: none;
     opacity: 0;
   }
 
-  .static-listing-menu:not(:popover-open) {
-    scale: 0.94;
-  }
   .static-listing-dialog:not([open]) {
     scale: 0.985;
   }
 
   @starting-style {
-    .static-listing-menu:popover-open {
-      opacity: 0;
-      scale: 0.94;
-    }
     .static-listing-dialog[open] {
       opacity: 0;
       scale: 0.985;

@@ -33,13 +33,9 @@
 
 .editorial-filter-group__heading {
   display: flex;
-  min-block-size: 1.45rem;
+  min-block-size: 2rem;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   margin-block-end: var(--space-2);
-}
-
-.editorial-filter-chip-list {
-  gap: var(--space-2) var(--space-2);
 }

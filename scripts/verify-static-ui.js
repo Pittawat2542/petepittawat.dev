@@ -198,8 +198,8 @@ export default async function verifyStaticUi(page) {
     assert((await input.inputValue()) === 'zzzz-unmatched', 'URL query was not restored');
     await page.locator('[data-clear-query]').click();
     await page.locator('[data-toggle-filters]').click();
-    await page.locator('[data-menu-trigger="listing-menu-sort"]').click();
-    await page.locator('[data-filter-key="sort"] [data-value="oldest"]').click();
+    await page.getByRole('combobox', { name: 'Sort results' }).click();
+    await page.getByRole('option', { name: 'Oldest' }).click();
     const dates = await page
       .locator('[data-listing-item]:not([hidden])')
       .evaluateAll(nodes => nodes.map(node => JSON.parse(node.dataset['meta']).date));
@@ -207,9 +207,9 @@ export default async function verifyStaticUi(page) {
       dates.every((date, i) => !i || date >= dates[i - 1]),
       'oldest sorting is incorrect'
     );
-    const tagTrigger = page.locator('[data-menu-trigger="listing-tag-menu"]');
+    const tagTrigger = page.getByRole('combobox', { name: 'Search tags' });
     await tagTrigger.click();
-    await page.locator('[data-tag]').first().click();
+    await page.getByRole('option').first().click();
     assert(new URL(page.url()).searchParams.has('tag'), 'selected tag was not written to the URL');
     await page.keyboard.press('Escape');
     await page.locator('[data-clear-all]:visible').first().click();

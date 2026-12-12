@@ -11,18 +11,11 @@
 .directory-toolbar p {
   margin: 0;
 }
-.directory-toolbar label {
+.topic-sort {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: var(--space-3);
-}
-.directory-toolbar select {
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
-  border: 1px solid var(--editorial-rule);
-  border-radius: var(--editorial-control-radius);
-  background: var(--color-surface-deep);
-  color: var(--text-primary);
 }
 .topic-directory {
   display: grid;
@@ -64,7 +57,7 @@
 .topic-directory a:hover .topic-directory__name {
   color: var(--color-accent-primary);
 }
-:is(.topic-directory a, .directory-toolbar select, .series-directory a):focus-visible {
+:is(.topic-directory a, .series-directory a):focus-visible {
   outline: 2px solid var(--color-accent-primary);
   outline-offset: 5px;
 }

@@ -52,12 +52,7 @@ test('site actions use one approved Button variant', async t => {
       const controls = document.querySelectorAll('button, [role="button"], a.site-button');
       return [...controls]
         .filter(el => {
-          if (
-            el.matches(
-              '[data-menu-trigger], [role="option"], [role="menuitemcheckbox"], .language-switcher__option'
-            )
-          )
-            return false;
+          if (el.matches('[role="combobox"], .language-switcher__option')) return false;
           return (
             !el.classList.contains('site-button') ||
             ['primary', 'outline', 'subtle'].filter(name =>
@@ -364,7 +359,7 @@ test('exact page names outrank fuzzy matches in Thai archives', async t => {
 
 test('archive, tag and universal search share the approved field', async t => {
   const page = await open(t, '/projects/');
-  async function checkField(selector, height) {
+  async function checkField(selector, height, placeholderOpacity = '0') {
     const field = page.locator(selector + ' .glass-input');
     const input = field.locator('input');
     await input.hover();
@@ -381,15 +376,15 @@ test('archive, tag and universal search share the approved field', async t => {
           getComputedStyle(el.querySelector('input'), '::placeholder').opacity,
         ];
       }),
-      [height, border, 'none', 'none', '0']
+      [height, border, 'none', 'none', placeholderOpacity]
     );
     assert.ok(await field.evaluate(el => parseFloat(getComputedStyle(el).paddingInlineStart) > 0));
     assert.match(await field.evaluate(el => getComputedStyle(el).backdropFilter), /blur\(/);
   }
   await checkField('[data-listing-query]', 46);
   await page.locator('[data-toggle-filters]').click();
-  await page.locator('[data-menu-trigger="listing-tag-menu"]').click();
-  await checkField('#listing-tag-menu', 38);
+  await page.getByRole('combobox', { name: 'Search tags' }).click();
+  await checkField('.editorial-filter-group--tags', 46, '1');
   await page.keyboard.press('Escape');
   const query = await search(page, '#');
   await checkField('[role="dialog"]', 54);
@@ -399,17 +394,43 @@ test('archive, tag and universal search share the approved field', async t => {
   assert.ok(await query.evaluate(el => el === document.activeElement));
 });
 
+test('archive tags use the searchable multi-select and restore choices from the URL', async t => {
+  const page = await open(t, '/projects/', 390);
+  const toggle = page.getByRole('button', { name: 'Toggle filters' });
+  const tags = page.getByRole('combobox', { name: 'Search tags' });
+  await toggle.click();
+  await tags.click();
+  const list = page.getByRole('listbox', { name: 'Search tags' });
+  const labels = await list.locator('[data-option-label]').allTextContents();
+  assert.ok(labels.length > 2);
+  await tags.fill(labels[0]);
+  await tags.press('Enter');
+  await list.getByRole('option').nth(1).click();
+  assert.equal(await list.locator('[aria-selected=true] .choice-mark').count(), 2);
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('tag'), labels.slice(0, 2).sort());
+  await tags.press('Escape');
+  const chips = page.locator('.choice-chip');
+  assert.deepEqual(await chips.allTextContents(), labels.slice(0, 2));
+  await page.reload();
+  await toggle.click();
+  await tags.waitFor();
+  assert.deepEqual(await chips.allTextContents(), labels.slice(0, 2));
+  await page.getByRole('button', { name: 'Clear tags' }).click();
+  assert.equal(await chips.count(), 0);
+  assert.ok(!new URL(page.url()).searchParams.has('tag'));
+});
+
 test('opening search from a filter closes the menu and restores its trigger', async t => {
   const page = await open(t, '/projects/');
   await page.locator('[data-toggle-filters]').click();
-  const trigger = page.locator('[data-menu-trigger="listing-tag-menu"]');
+  const trigger = page.getByRole('combobox', { name: 'Search tags' });
   await trigger.click();
-  await page.locator('#listing-tag-menu input:focus').waitFor();
+  await page.locator('#listing-tags:focus').waitFor();
   await page.keyboard.press('Control+k');
   await page.getByRole('dialog', { name: 'Site Search' }).waitFor();
-  assert.equal(await page.locator('[data-menu]:popover-open').count(), 0);
+  assert.equal(await page.locator('.choice-panel:popover-open').count(), 0);
   await page.keyboard.press('Escape');
-  await page.locator('[data-menu-trigger="listing-tag-menu"]:focus').waitFor();
+  await page.locator('#listing-tags:focus').waitFor();
 });
 
 test('Thai archive search uses Thai results and readable phone titles', async t => {
@@ -806,12 +827,20 @@ test('archive controls use the shared springs and respect motion changes', async
         .transform !== 'none'
   );
   await page.locator('[data-toggle-filters]').click();
-  const sort = page.locator('[data-menu-trigger="listing-menu-sort"]');
+  const sort = page.getByRole('combobox', { name: 'Sort results' });
+  await sort.waitFor();
+  const rebuilt = page.locator(
+    '.editorial-filter-groups .editorial-filter-group:not(:first-child) [role="option"]'
+  );
+  assert.ok((await rebuilt.count()) > 1);
+  assert.equal(await rebuilt.locator('.choice-text + svg').count(), await rebuilt.count());
   await sort.click();
-  await page.locator('#listing-menu-sort:popover-open').waitFor();
-  assert.deepEqual(await timing('.selector__chevron--editorial'), spring);
-  await page.locator('[data-menu-trigger="listing-menu-sort"][aria-expanded=true]').waitFor();
-  const chevron = sort.locator('.selector__chevron--editorial');
+  await page.getByRole('listbox', { name: 'Sort results' }).waitFor();
+  assert.ok(await sort.evaluate(el => el === document.activeElement));
+  assert.equal(await sort.getAttribute('aria-activedescendant'), null);
+  assert.equal((await timing('#listing-sort > svg'))[0], '0.18s');
+  assert.equal(await sort.getAttribute('aria-expanded'), 'true');
+  const chevron = sort.locator(':scope > svg');
   const transform = await chevron.evaluate(async el => {
     await Promise.allSettled(el.getAnimations().map(animation => animation.finished));
     return getComputedStyle(el).transform;
@@ -820,7 +849,7 @@ test('archive controls use the shared springs and respect motion changes', async
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await sort.click();
-  const menu = page.locator('#listing-menu-sort:popover-open');
+  const menu = page.getByRole('listbox', { name: 'Sort results' });
   await menu.waitFor();
   assert.equal(await menu.evaluate(el => el.getAnimations().length), 0);
   assert.equal(await menu.evaluate(el => getComputedStyle(el).opacity), '1');
@@ -845,4 +874,30 @@ test('detail dialogs restore focus and survive reopening during exit', async t =
     .locator('[data-listing-dialog] [data-dialog-content]:empty')
     .waitFor({ state: 'attached' });
   assert.ok(await trigger.evaluate(el => el === document.activeElement));
+});
+
+test('Select sorts topics and marks the active listing option', async t => {
+  const page = await open(t, '/tags/', 390);
+  await page.getByRole('combobox', { name: 'Sort by', exact: true }).click();
+  await page.getByRole('option', { name: 'Most posts' }).click();
+  const counts = await page
+    .locator('[data-topic-directory] li')
+    .evaluateAll(items => items.map(item => Number(item.dataset.count)));
+  assert.ok(counts.length > 1);
+  assert.deepEqual(
+    counts,
+    counts.toSorted((a, b) => b - a)
+  );
+  await page.goto(origin + '/projects/');
+  await page.locator('[data-toggle-filters]').click();
+  const trigger = page.getByRole('combobox', { name: 'Sort results' });
+  await trigger.press('ArrowDown');
+  const options = page.getByRole('listbox', { name: 'Sort results' });
+  await options.locator('[aria-selected=true][data-active=true]').waitFor();
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await trigger.click();
+  await options.getByRole('option', { name: 'Oldest', selected: true }).locator('svg').waitFor();
+  assert.equal(await options.locator('svg:visible').count(), 1);
 });
