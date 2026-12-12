@@ -451,3 +451,63 @@ for (const width of [390, 1200]) {
     }
   });
 }
+
+test('approved corners, panel backgrounds and navigation icons', async t => {
+  const page = await open(t, '/blog/');
+  const control = page.locator('#open-search-desktop');
+  const card = page.locator('.media-card:visible').first();
+  await control.click();
+  const dialog = page.locator('.search-modal');
+  await dialog.waitFor();
+  for (const [element, radius] of [
+    [control, 10],
+    [card, 18],
+    [dialog, 22],
+  ]) {
+    const style = await element.evaluate(node => {
+      const css = getComputedStyle(node);
+      return {
+        radius: css.borderTopLeftRadius,
+        squircle:
+          !CSS.supports('corner-shape', 'squircle') ||
+          ['squircle', 'superellipse(2)'].includes(css.cornerShape),
+        gradient: css.backgroundImage.includes('linear-gradient'),
+        blur: css.backdropFilter,
+      };
+    });
+    assert.equal(style.radius, radius + 'px');
+    assert.ok(style.squircle);
+    assert.equal(style.gradient, element !== control);
+    assert.equal(style.blur, element === control ? 'none' : 'blur(14px)');
+  }
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  for (const [path, icon] of Object.entries({
+    blog: 'book-open',
+    projects: 'boxes',
+    research: 'brain-circuit',
+    publications: 'graduation-cap',
+    talks: 'mic',
+  })) {
+    const link = page.locator(`#mobile-menu a[href="/${path}"]`);
+    assert.ok(await link.locator(`svg.lucide-${icon}[aria-hidden="true"]`).isVisible(), path);
+    assert.ok((await link.innerText()).trim());
+  }
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const element of [card, page.locator('#mobile-menu')]) {
+    assert.equal(await element.evaluate(node => getComputedStyle(node).backdropFilter), 'none');
+  }
+});
+
+test('homepage cards align their headings and actions across the row', async t => {
+  const page = await open(t, '/', 1200);
+  for (const part of ['title', 'description', 'link']) {
+    const tops = await page
+      .locator('.hero-cta-card__' + part)
+      .evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+    assert.equal(tops.length, 3);
+    assert.equal(new Set(tops).size, 1, part);
+  }
+});
