@@ -18,9 +18,8 @@ const year = new Date().getFullYear();
   <div class="site-footer__container">
     <div class="site-footer__main">
       <section class="site-footer__brand" aria-label={siteCopy.footer.siteSummaryLabel}>
-        <SiteLogo showTitle class="site-footer__logo" />
+        <SiteLogo />
       </section>
-      <div class="site-footer__spacer" aria-hidden="true"></div>
       <nav class="site-footer__socials" aria-label={siteCopy.footer.externalProfilesLabel}>
         {socialLinks.map(link => (
           <FooterSocialLink {...link} />
@@ -63,48 +62,11 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__brand {
-    --site-logo-bg: linear-gradient(
-      160deg,
-      color-mix(
-        in oklab,
-        var(--page-accent, var(--accent, #6ac1ff)) 24%,
-        rgba(255, 255, 255, 0.16)
-      ),
-      rgba(14, 22, 38, 0.92)
-    );
-    --site-logo-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 28px -22px rgba(0, 0, 0, 0.72);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1.25rem;
     min-width: 0;
-  }
-
-  .site-footer__brand .site-footer__logo {
-    padding: 0;
-    color: var(--site-chrome-link-color-active);
-  }
-
-  .site-footer__brand .site-logo__title {
-    font-family: var(--font-heading);
-    font-size: var(--type-body-sm);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .site-footer__summary {
-    margin: 0;
-    max-width: 42rem;
-    font-size: var(--type-body);
-    line-height: 1.6;
-    color: color-mix(in oklab, var(--white, #f9fafb) 66%, transparent);
-  }
-
-  .site-footer__spacer {
-    display: none;
   }
 
   .site-footer__socials {
@@ -150,8 +112,7 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__social-link:focus-visible,
-  .site-footer__webring-link:focus-visible,
-  .site-footer__brand .site-footer__logo:focus-visible {
+  .site-footer__webring-link:focus-visible {
     box-shadow: var(--site-chrome-focus-ring);
   }
 
@@ -229,10 +190,6 @@ const year = new Date().getFullYear();
   @media (max-width: 767px) {
     .site-footer__main {
       gap: 1.5rem;
-    }
-
-    .site-footer__summary {
-      max-width: 36rem;
     }
 
     .site-footer__bottom-inner {

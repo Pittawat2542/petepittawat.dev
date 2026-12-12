@@ -48,6 +48,76 @@ test('listing interactions and scroll controls', async t => verifyStaticUi(await
 test('search, focus trapping and mobile archive layout', async t =>
   verifyReviewUi(await open(t, '/')));
 
+test('Browline links work without JavaScript and use Pittawat Blue', async t => {
+  const page = await open(t, '/blog/', 1024, { javaScriptEnabled: false });
+  for (const region of ['header', 'footer']) {
+    const link = page.locator(region + ' a.site-logo-link');
+    assert.equal(await link.getAttribute('href'), '/');
+    const mark = link.locator('svg.site-logo');
+    assert.ok(await mark.isVisible());
+    assert.equal(await mark.locator('.letter path:visible').count(), 2);
+    const fill = await mark.locator('rect').evaluate(tile => getComputedStyle(tile).fill);
+    assert.equal(fill, 'rgb(44, 97, 206)');
+  }
+  assert.equal(await page.locator('footer .site-logo__title').innerText(), 'petepittawat.dev');
+  await page.locator('header a.site-logo-link').press('Enter');
+  await page.waitForURL('/');
+});
+
+test('the two Ps spring back to the approved Browline mark after hover', async t => {
+  const page = await open(t, '/', 1280, { reducedMotion: 'no-preference' });
+  const logo = page.locator('header svg.site-logo');
+  const pose = () =>
+    logo.locator('.letter').evaluateAll(letters =>
+      letters.map(letter => {
+        const { rotate, translate, scale } = getComputedStyle(letter);
+        return [rotate, translate, scale];
+      })
+    );
+  const original = await pose();
+  await logo.hover();
+  const angles = await logo.evaluate(svg => {
+    const motion = svg.getAnimations({ subtree: true });
+    for (const animation of motion) {
+      animation.pause();
+      animation.currentTime = 100;
+    }
+    return [...svg.querySelectorAll('.letter')].map(letter => getComputedStyle(letter).rotate);
+  });
+  assert.deepEqual(angles, ['-90deg', '-90deg']);
+  await page.mouse.move(0, 0);
+  await logo.evaluate(svg => {
+    for (const animation of svg.getAnimations({ subtree: true })) animation.finish();
+  });
+  assert.deepEqual(await pose(), original);
+});
+
+test('primary fills and dark-surface links keep readable contrast', async t => {
+  const page = await open(t, '/');
+  const [primary, foreground, link, canvas] = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    // Resolve OKLCH and color-mix to sRGB before measuring luminance.
+    const ctx = document.createElement('canvas').getContext('2d');
+    return ['primary', 'primary-foreground', 'accent-primary', 'canvas'].map(role => {
+      const value = style.getPropertyValue('--color-' + role);
+      if (!CSS.supports('color', value)) throw new Error('Invalid color for ' + role);
+      ctx.fillStyle = value;
+      ctx.fillRect(0, 0, 1, 1);
+      return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    });
+  });
+  function luminance(rgb) {
+    const [r, g, b] = rgb
+      .map(channel => channel / 255)
+      .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  assert.deepEqual(primary, [44, 97, 206]);
+  assert.deepEqual(foreground, [255, 255, 255]);
+  assert.ok((luminance(foreground) + 0.05) / (luminance(primary) + 0.05) >= 4.5);
+  assert.ok((luminance(link) + 0.05) / (luminance(canvas) + 0.05) >= 4.5);
+});
+
 test('archive page selections open a complete listing with mouse or keyboard', async t => {
   const page = await open(t, '/');
   for (const title of ['Publications', 'Projects', 'Talks']) {
@@ -244,8 +314,11 @@ test('mobile projects expose the whole summary on the card and in details', asyn
   assert.ok((await dialog.innerText()).includes(await summary.innerText()));
 });
 
-test('reduced motion leaves the portrait visible and its orbit still', async t => {
+test('reduced motion keeps the logo and portrait orbit still', async t => {
   const page = await open(t, '/', 768);
+  const mark = page.locator('header svg.site-logo');
+  await mark.hover();
+  assert.equal(await mark.evaluate(svg => svg.getAnimations({ subtree: true }).length), 0);
   assert.ok(await page.locator('.hero-avatar__image').isVisible());
   assert.ok(
     await page

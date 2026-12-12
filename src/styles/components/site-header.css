@@ -29,7 +29,7 @@
 
 .site-header__nav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   min-height: var(--nav-height);
   gap: clamp(0.75rem, 2vw, 1.5rem);
@@ -49,114 +49,6 @@
 .site-header__actions {
   justify-content: flex-end;
   gap: 0.35rem;
-}
-
-.site-header__brand-link {
-  --site-logo-title-width: 13.6rem;
-  --site-logo-radius: var(--radius-control);
-  --site-logo-bg: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--page-accent, var(--accent, #6ac1ff)) 24%, rgba(255, 255, 255, 0.16)),
-    rgba(14, 22, 38, 0.92)
-  );
-  --site-logo-shadow: none;
-  --site-logo-hover-radius: var(--nav-logo-expanded-radius, 0.62rem);
-  --site-logo-hover-bg: linear-gradient(
-    145deg,
-    color-mix(in oklab, var(--nav-logo-expanded-blue, #6aa8ff) 88%, rgba(255, 255, 255, 0.3)),
-    color-mix(in oklab, var(--nav-logo-expanded-blue, #6aa8ff) 66%, rgba(8, 16, 31, 0.92))
-  );
-  --site-logo-hover-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 16px 28px -22px
-      color-mix(in oklab, var(--nav-logo-expanded-blue, #6aa8ff) 70%, rgba(3, 8, 20, 0.9));
-  padding: 0;
-  border-radius: var(--radius-control);
-  color: var(--nav-link-color-active);
-}
-
-.site-header__brand-link .site-logo {
-  width: var(--nav-logo-size);
-  height: var(--nav-logo-size);
-  transition:
-    border-radius 260ms var(--motion-ease-decelerate),
-    background 220ms var(--motion-ease-standard),
-    box-shadow 220ms var(--motion-ease-standard),
-    transform 220ms var(--motion-ease-standard);
-}
-
-.site-header__brand-link .site-logo__glow,
-.site-header__brand-link .site-logo__field,
-.site-header__brand-link .site-logo__halo,
-.site-header__brand-link .site-logo__trail,
-.site-header__brand-link .site-logo__flare,
-.site-header__brand-link .site-logo__orbit,
-.site-header__brand-link .site-logo__spark {
-  opacity: 0;
-}
-
-.site-header__brand-link .site-logo__mark {
-  width: 1.38rem;
-  height: 1.38rem;
-}
-
-.site-header__brand-link .site-logo__title {
-  max-width: none;
-  font-family: var(--font-heading);
-  font-size: var(--type-body-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: color-mix(in oklab, var(--white, #f9fafb) 92%, transparent);
-}
-
-.site-header__brand-link.site-logo-link--reveal-title {
-  gap: 0;
-}
-
-.site-header__brand-link.site-logo-link--reveal-title .site-logo__title {
-  max-width: 0;
-  margin-left: 0;
-  opacity: 0;
-  overflow: hidden;
-  clip-path: inset(0 100% 0 0);
-  transform: translateX(-0.2rem);
-  transition:
-    max-width 260ms var(--motion-ease-decelerate),
-    margin-left 260ms var(--motion-ease-decelerate),
-    opacity 160ms ease,
-    clip-path 300ms var(--motion-ease-decelerate),
-    transform 260ms var(--motion-ease-decelerate);
-}
-
-.site-header__brand-link.site-logo-link--reveal-title .site-logo__title-text {
-  transform: translateX(-0.55rem);
-  transition:
-    transform 300ms var(--motion-ease-decelerate),
-    color 180ms ease;
-}
-
-.site-header__brand-link.site-logo-link--reveal-title:hover .site-logo__title,
-.site-header__brand-link.site-logo-link--reveal-title:focus-visible .site-logo__title {
-  max-width: var(--site-logo-title-width);
-  margin-left: 0.78rem;
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-  transform: translateX(0);
-}
-
-.site-header__brand-link.site-logo-link--reveal-title:hover .site-logo__title-text,
-.site-header__brand-link.site-logo-link--reveal-title:focus-visible .site-logo__title-text {
-  transform: translateX(0);
-  color: color-mix(in oklab, var(--nav-logo-expanded-blue, #6aa8ff) 86%, var(--white, #f9fafb) 18%);
-}
-
-.site-header__brand-link:hover .site-logo__orbit,
-.site-header__brand-link:focus-visible .site-logo__orbit,
-.site-header__brand-link:hover .site-logo__spark,
-.site-header__brand-link:focus-visible .site-logo__spark {
-  animation: none;
 }
 
 .site-nav__links {
@@ -334,10 +226,7 @@
   .site-nav__link,
   .site-nav__link::after,
   .site-header__actions .search-trigger,
-  .site-header__actions .menu-toggle,
-  .site-header__brand-link .site-logo,
-  .site-header__brand-link .site-logo__title,
-  .site-header__brand-link .site-logo__title-text {
+  .site-header__actions .menu-toggle {
     transition: none !important;
     transform: none !important;
   }
