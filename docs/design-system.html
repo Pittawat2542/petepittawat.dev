@@ -9,14 +9,15 @@
     <link rel="stylesheet" href="../src/styles/tokens.css" />
     <link rel="stylesheet" href="brand/fonts.css" />
     <link rel="stylesheet" href="brand/palette.css" />
+    <link rel="stylesheet" href="brand/spacing.css" />
     <style>
       /* Library frame */
       :root {
         color-scheme: light;
         --shadow: 0 1px 3px rgb(21 39 77 / 4%);
         --side: clamp(235px, 18.7vw, 274px);
-        --gutter: clamp(32px, 4vw, 74px);
-        --gap: clamp(16px, 1.5vw, 26px);
+        --gutter: var(--ds-padding-12);
+        --gap: var(--ds-space-5);
         --bar: 76px;
         font:
           16px/1.5 -apple-system,
@@ -97,7 +98,7 @@
       }
       button {
         justify-content: center;
-        gap: 8px;
+        gap: var(--ds-space-2);
         font-weight: 550;
         border-radius: 8px;
         transition:
@@ -119,7 +120,7 @@
       kbd {
         border: 1px solid var(--line);
         border-radius: 5px;
-        padding: 2px 5px;
+        padding: var(--ds-padding-1);
         white-space: nowrap;
         font:
           500 12px/1.25 -apple-system,
@@ -144,7 +145,7 @@
         top: -120px;
         left: 10px;
         z-index: 10;
-        padding: 12px;
+        padding: var(--ds-padding-3);
         background: var(--bg);
       }
       .skip:focus {
@@ -188,8 +189,8 @@
       }
       .brand {
         flex: none;
-        gap: 12px;
-        margin: 33px 9% 36px;
+        gap: var(--ds-space-3);
+        margin: var(--ds-margin-8) var(--ds-margin-6);
       }
       .brand > svg {
         width: 35px;
@@ -218,7 +219,7 @@
 
       :root {
         --bar: 74px;
-        --gap: clamp(14px, 1.4vw, 22px);
+        --gap: var(--ds-space-4);
       }
       .row,
       .section-head,
@@ -234,10 +235,10 @@
       .section-head,
       .cap {
         justify-content: space-between;
-        gap: 12px;
+        gap: var(--ds-space-3);
       }
       #rail {
-        padding: 0 6.4% 22px;
+        padding: 0 var(--ds-padding-4) var(--ds-padding-6);
         display: flex;
         flex-direction: column;
         overflow: auto;
@@ -245,13 +246,13 @@
       }
       #rail a {
         color: var(--text);
-        padding: 0 13px;
+        padding: 0 var(--ds-padding-3);
         min-height: 42px;
         border-radius: 8px;
-        gap: 12px;
+        gap: var(--ds-space-3);
         font-weight: 500;
         font-size: 14px;
-        margin-bottom: 2px;
+        margin-bottom: var(--ds-margin-1);
       }
       #rail a span,
       .source .icon:last-child {
@@ -286,18 +287,18 @@
         letter-spacing: 0.1em;
         text-transform: uppercase;
         border-top: 1px solid var(--line);
-        padding: 26px 12px 9px;
-        margin: 20px 0 4px;
+        padding: var(--ds-padding-6) var(--ds-padding-3) var(--ds-padding-2);
+        margin: var(--ds-margin-5) 0 var(--ds-margin-1);
       }
       #sections {
-        margin-bottom: 24px;
+        margin-bottom: var(--ds-margin-6);
       }
       #rail .source {
         margin-top: auto;
       }
       main {
         margin-left: var(--side);
-        padding: 0 var(--gutter) 45px;
+        padding: 0 var(--gutter) var(--ds-padding-12);
         max-width: 1470px;
         outline: 0;
       }
@@ -306,7 +307,7 @@
         display: flex;
         align-items: center;
         min-height: clamp(150px, 12vw, 190px);
-        padding-top: 18px;
+        padding-top: var(--ds-padding-4);
       }
       h1 {
         font-size: clamp(35px, 3.16vw, 54px);
@@ -320,7 +321,7 @@
         line-height: 1.5;
       }
       header p {
-        margin-top: 10px;
+        margin-top: var(--ds-margin-2);
         font-size: 16px;
         color: var(--muted);
       }
@@ -340,25 +341,25 @@
         background: var(--bg);
         border-bottom: 1px solid var(--line);
         justify-content: flex-start;
-        gap: 16px;
+        gap: var(--ds-space-4);
       }
       .end {
         margin-left: auto;
       }
       .segment {
-        padding: 4px;
+        padding: var(--ds-padding-1);
         border-radius: 11px;
         background: var(--neutral);
-        gap: 2px;
+        gap: var(--ds-space-1);
       }
       .segment button,
       .outline,
       .primary {
         min-height: 36px;
         font-size: 14px;
-        padding: 0 16px;
+        padding: 0 var(--ds-padding-4);
         letter-spacing: -0.01em;
-        gap: 7px;
+        gap: var(--ds-space-2);
         color: var(--text);
       }
       .segment .icon {
@@ -382,7 +383,7 @@
       .device {
         background: transparent;
         border: 1px solid var(--line);
-        padding: 3px;
+        padding: var(--ds-padding-1);
       }
       .small button[aria-pressed='true'],
       .device button[aria-pressed='true'] {
@@ -392,7 +393,7 @@
       }
       .small button {
         min-height: 30px;
-        padding: 0 11px;
+        padding: 0 var(--ds-padding-3);
         font-size: 13px;
       }
       .outline,
@@ -400,7 +401,7 @@
         border: 1px solid var(--line);
         height: 42px;
         border-radius: 10px;
-        padding: 0 14px;
+        padding: 0 var(--ds-padding-4);
       }
       .primary {
         background: var(--fill);
@@ -412,14 +413,14 @@
         color: var(--brand-on-primary-variant);
       }
       section {
-        padding-top: 38px;
+        padding-top: var(--ds-padding-10);
         scroll-margin-top: var(--bar);
       }
       main :is(a, button, pre):not(.toolbar *) {
-        scroll-margin-top: calc(var(--bar) + 12px);
+        scroll-margin-top: calc(var(--bar) + var(--ds-space-3));
       }
       section + section {
-        padding-top: 52px;
+        padding-top: var(--ds-padding-12);
       }
       h2 {
         font-size: clamp(24px, 2vw, 31px);
@@ -427,13 +428,13 @@
         font-weight: 660;
       }
       .section-head {
-        margin-bottom: 22px;
+        margin-bottom: var(--ds-margin-6);
         align-items: flex-start;
       }
       .section-head p,
       .motion p,
       #export p {
-        margin-top: 6px;
+        margin-top: var(--ds-margin-1);
         font-size: 14px;
       }
       .box,
@@ -454,7 +455,7 @@
       .milestone {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--ds-space-2);
         color: var(--blue);
         font-size: 14px;
         font-weight: 600;
@@ -468,7 +469,7 @@
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 6px 16px;
+        gap: var(--ds-space-2) var(--ds-space-4);
       }
       .logo-pair {
         display: grid;
@@ -480,7 +481,7 @@
         display: grid;
         place-items: center;
         position: relative;
-        padding-bottom: 16px;
+        padding-bottom: var(--ds-padding-4);
       }
       .construction {
         background: radial-gradient(var(--dot) 0.7px, transparent 1px) center / 16px 16px;
@@ -528,7 +529,7 @@
         left: 12px;
         bottom: 8px;
         min-height: 36px;
-        padding-inline: 10px;
+        padding-inline: var(--ds-padding-2);
         color: var(--blue);
         background: var(--card);
         font-size: 13px;
@@ -562,7 +563,7 @@
         position: absolute;
         inset: auto 22px 16px;
         font-size: 15px;
-        gap: 10px;
+        gap: var(--ds-space-2);
       }
       #pete-blue code {
         margin-left: auto;
@@ -576,11 +577,11 @@
       .logo-samples :is(strong, div, span, a) {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: var(--ds-space-2);
       }
       .logo-samples {
         justify-content: space-between;
-        padding: 20px 24px;
+        padding: var(--ds-padding-5) var(--ds-padding-6);
         border-top: 1px solid var(--line);
         background: var(--ds-canvas);
         color: var(--ds-ink);
@@ -597,7 +598,7 @@
       }
       .phone .logo-samples strong {
         font-size: 17px;
-        gap: 8px;
+        gap: var(--ds-space-2);
       }
       .phone .logo-samples strong svg {
         width: 31px;
@@ -608,12 +609,12 @@
           12px ui-monospace,
           monospace;
         color: var(--text);
-        gap: 24px;
+        gap: var(--ds-space-6);
       }
       .logo-samples a {
         color: var(--blue);
         font-weight: 550;
-        gap: 7px;
+        gap: var(--ds-space-2);
       }
       .logo-samples a:hover {
         background: var(--selection);
@@ -621,19 +622,19 @@
       }
       @media (max-width: 1180px) {
         .logo-samples {
-          padding: 16px;
+          padding: var(--ds-padding-4);
         }
         .logo-samples .icon-sizes {
-          gap: 14px;
+          gap: var(--ds-space-3);
         }
         .logo-samples a {
-          padding: 0 10px;
+          padding: 0 var(--ds-padding-2);
         }
       }
       @media (max-width: 1000px) {
         .logo-samples .icon-sizes span {
           flex-direction: column;
-          gap: 5px;
+          gap: var(--ds-space-1);
         }
         .logo-samples .icon-sizes {
           align-items: end;
@@ -660,14 +661,14 @@
         }
         .logo-samples {
           justify-content: center;
-          gap: 18px;
+          gap: var(--ds-space-4);
         }
         .logo-files {
           width: 100%;
           justify-content: center;
         }
         .logo-samples .icon-sizes {
-          gap: 22px;
+          gap: var(--ds-space-6);
         }
       }
       @media (max-width: 460px) {
@@ -701,7 +702,7 @@
         border-radius: 0;
         cursor: copy;
         justify-content: space-between;
-        padding: 0 16px;
+        padding: 0 var(--ds-padding-4);
         text-align: left;
         outline-offset: -4px;
       }
@@ -723,7 +724,7 @@
         display: block;
         font-weight: 600;
         letter-spacing: -0.02em;
-        margin-bottom: 4px;
+        margin-bottom: var(--ds-margin-1);
       }
       .color-fill .icon {
         width: 16px;
@@ -737,7 +738,7 @@
       .color-text span {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--ds-space-2);
       }
       .color-text span::before {
         content: '';
@@ -754,7 +755,7 @@
       }
       @container (width < 280px) {
         .color-pair button {
-          padding-inline: 12px;
+          padding-inline: var(--ds-padding-3);
         }
         .rgb .color-text span::before {
           display: none;
@@ -775,7 +776,7 @@
           display: grid;
           grid-template-columns: 1fr auto;
           gap: 0;
-          padding-block: 7px;
+          padding-block: var(--ds-padding-2);
         }
         .color-text span {
           display: contents;
@@ -793,13 +794,13 @@
       }
       #series summary {
         color: var(--blue);
-        padding-block: 10px;
+        padding-block: var(--ds-padding-2);
         font-size: 14px;
         font-weight: 600;
         cursor: pointer;
       }
       #series p {
-        margin-bottom: 14px;
+        margin-bottom: var(--ds-margin-3);
         font-size: 14px;
       }
       #accent {
@@ -861,16 +862,16 @@
       .swatches b,
       .swatches code {
         display: block;
-        padding-inline: 15px;
+        padding-inline: var(--ds-padding-4);
       }
       .swatches b {
-        margin-top: 12px;
+        margin-top: var(--ds-margin-3);
         font-size: 15px;
         font-weight: 600;
         letter-spacing: -0.02em;
       }
       .swatches code {
-        margin: 3px 0 14px;
+        margin: var(--ds-margin-1) 0 var(--ds-margin-3);
         font-size: 13px;
         color: var(--text);
       }
@@ -887,7 +888,7 @@
       }
       .rgb .swatches code {
         font-size: 12px;
-        padding-right: 5px;
+        padding-right: var(--ds-padding-1);
       }
       .rgb #neutral .icon {
         display: none;
@@ -898,13 +899,13 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       #contrast {
-        padding: 18px 0;
+        padding: var(--ds-padding-4) 0;
       }
       #contrast > div {
         display: flex;
         align-items: center;
-        gap: 13px;
-        padding: 0 clamp(14px, 1.6vw, 26px);
+        gap: var(--ds-space-3);
+        padding: 0 var(--ds-padding-4);
       }
       #contrast > div + div {
         border-left: 1px solid var(--line);
@@ -935,9 +936,9 @@
       #type > div,
       .space-row {
         display: grid;
-        gap: 20px;
+        gap: var(--ds-space-5);
         align-items: center;
-        padding: 22px 26px;
+        padding: var(--ds-padding-6);
         grid-template-columns: 140px 1fr auto;
       }
       #type > div + div,
@@ -957,7 +958,7 @@
         display: block;
         color: var(--text);
         font-size: 13px;
-        margin-top: 2px;
+        margin-top: var(--ds-margin-1);
       }
       #type .specimen {
         overflow-wrap: anywhere;
@@ -974,9 +975,9 @@
         font-weight: 400;
       }
       .related {
-        gap: 20px;
+        gap: var(--ds-space-5);
         flex-wrap: wrap;
-        margin-top: 14px;
+        margin-top: var(--ds-margin-3);
       }
       .related a,
       footer a {
@@ -990,17 +991,55 @@
         height: 15px;
       }
       .space-row {
-        padding-block: 14px;
+        padding-block: var(--ds-padding-4);
         grid-template-columns: 140px 1fr 80px;
       }
       .space-row i {
         height: 14px;
         border-radius: 3px;
         background: var(--fill);
-        width: var(--scale);
+        width: var(--space-size);
       }
       .space-row code {
         text-align: right;
+      }
+      #box-spacing {
+        margin-top: var(--ds-margin-6);
+      }
+      #box-spacing p {
+        margin: var(--ds-margin-2) 0 var(--ds-margin-4);
+        font-size: 14px;
+      }
+      #box-spacing table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+      }
+      #box-spacing :is(th, td) {
+        padding: var(--ds-padding-3) var(--table-pad, var(--ds-padding-4));
+      }
+      #box-spacing tr + tr,
+      #box-spacing tbody {
+        border-top: 1px solid var(--line);
+      }
+      #box-spacing tr > :last-child {
+        text-align: right;
+      }
+      .space-sample {
+        display: flex;
+        width: max-content;
+        background: color-mix(in srgb, var(--fill) 18%, transparent);
+      }
+      .space-sample i {
+        border: 1px solid var(--ink);
+      }
+      .space-sample i::before {
+        content: '';
+        display: block;
+        width: 12px;
+        height: 16px;
+        background: var(--fill);
       }
       .diagram {
         display: grid;
@@ -1024,21 +1063,21 @@
         border-radius: 9px;
         color: var(--ds-ink);
         overflow: hidden;
-        margin: 24px 0;
+        margin: var(--ds-margin-6) 0;
       }
       .frame-bar,
       .measure {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: var(--ds-space-2);
       }
       .frame-bar {
-        height: 36px;
+        height: calc(var(--ds-nav-height) / 2);
         background: var(--ds-nav-gradient), var(--ds-nav-background);
         -webkit-backdrop-filter: var(--ds-nav-filter);
         backdrop-filter: var(--ds-nav-filter);
         border-bottom: 1px solid var(--ds-border);
-        padding: 0 5%;
+        padding: 0 var(--ds-padding-4);
       }
       .frame-bar :is(svg, img) {
         width: 16px;
@@ -1062,7 +1101,7 @@
         width: var(--column);
         margin: auto;
         border-inline: 1px dashed var(--ds-link);
-        padding: 8px 0 20px;
+        padding: var(--ds-padding-2) 0 var(--ds-padding-5);
       }
       .measure {
         color: var(--ds-link);
@@ -1081,8 +1120,8 @@
       .frame-hero {
         position: relative;
         isolation: isolate;
-        padding: 16px 7%;
-        margin: 10px auto 18px;
+        padding: var(--ds-padding-4);
+        margin: var(--ds-margin-2) auto var(--ds-margin-4);
       }
       .frame-hero::before,
       .frame-hero::after {
@@ -1115,11 +1154,9 @@
       }
       .frame-hero b + b {
         width: 38%;
-        margin-top: 8px;
+        margin-top: var(--ds-margin-2);
       }
       .frame-prose {
-        margin: auto;
-        width: 74%;
         background: repeating-linear-gradient(var(--ds-border) 0 4px, transparent 4px 10px);
         height: 45px;
       }
@@ -1130,12 +1167,11 @@
         display: none;
       }
       .phone .frame-prose {
-        width: 94%;
         height: 75px;
       }
       dl {
         margin: 0;
-        padding: 18px 28px;
+        padding: var(--ds-padding-4) var(--ds-padding-6);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -1144,8 +1180,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 0;
-        gap: 6px;
+        padding: var(--ds-padding-3) 0;
+        gap: var(--ds-space-2);
       }
       dl > div + div {
         border-top: 1px solid var(--line);
@@ -1160,7 +1196,7 @@
       }
       .cap {
         border-top: 1px solid var(--line);
-        padding: 16px;
+        padding: var(--ds-padding-4);
       }
       .example,
       .live {
@@ -1170,7 +1206,7 @@
         font-family: var(--font-heading);
       }
       .example {
-        gap: 10px;
+        gap: var(--ds-space-2);
         color: var(--ds-on-surface);
         background: var(--ds-surface);
         font-size: 14px;
@@ -1181,7 +1217,7 @@
         color: var(--ds-on-primary);
         font-weight: 600;
         border-radius: var(--ds-radius-control);
-        padding: 12px 14px;
+        padding: var(--ds-padding-3) var(--ds-padding-4);
         min-height: 44px;
       }
       .miniature {
@@ -1189,7 +1225,7 @@
         flex-wrap: wrap;
         border: 1px solid var(--ds-border);
         border-radius: var(--ds-radius-card);
-        padding: 18px;
+        padding: var(--ds-padding-4);
       }
       .miniature span {
         width: 100%;
@@ -1209,14 +1245,14 @@
       .glyphs {
         display: grid;
         grid-template-columns: repeat(8, 1fr);
-        padding: 26px 4px;
-        gap: 6px;
+        padding: var(--ds-padding-6) var(--ds-padding-1);
+        gap: var(--ds-space-2);
         color: var(--text);
       }
       .glyphs > div {
         display: grid;
         justify-items: center;
-        gap: 9px;
+        gap: var(--ds-space-2);
         font-size: 13px;
       }
       .glyphs .icon {
@@ -1226,21 +1262,21 @@
         stroke-width: 1.85;
       }
       .live {
-        padding: 24px 28px 12px;
+        padding: var(--ds-padding-6) var(--ds-padding-6) var(--ds-padding-3);
         background: var(--ds-background);
         color: var(--ds-on-background);
       }
       #filters {
         display: flex;
-        gap: 10px;
+        gap: var(--ds-space-2);
         flex-wrap: wrap;
-        margin-bottom: 22px;
+        margin-bottom: var(--ds-margin-6);
       }
       #filters button {
         min-height: 44px;
         border-radius: var(--ds-radius-control);
         border: 1px solid var(--ds-border);
-        padding: 8px 16px;
+        padding: var(--ds-padding-2) var(--ds-padding-4);
         background: var(--ds-surface);
         font-size: 15px;
       }
@@ -1260,9 +1296,9 @@
       .example-results a {
         color: inherit;
         display: flex;
-        gap: 12px;
+        gap: var(--ds-space-3);
         align-items: center;
-        padding: 16px 0;
+        padding: var(--ds-padding-4) 0;
         border-color: var(--ds-border);
         font-size: 15px;
         overflow-wrap: anywhere;
@@ -1278,21 +1314,21 @@
         transform: translateX(3px);
       }
       .motion {
-        margin-top: 18px;
-        padding: 24px 28px;
+        margin-top: var(--ds-margin-4);
+        padding: var(--ds-padding-6);
         display: grid;
-        gap: 18px;
+        gap: var(--ds-space-4);
         align-items: center;
         grid-template-columns: 1fr auto;
       }
       .tracks {
         grid-column: 1/-1;
         display: grid;
-        gap: 10px;
+        gap: var(--ds-space-2);
       }
       .tracks > div {
         display: flex;
-        gap: 20px;
+        gap: var(--ds-space-5);
         align-items: center;
       }
       .tracks span {
@@ -1326,8 +1362,8 @@
       }
       footer {
         border-top: 1px solid var(--line);
-        margin-top: 48px;
-        padding-top: 24px;
+        margin-top: var(--ds-margin-12);
+        padding-top: var(--ds-padding-6);
         font-size: 14px;
       }
       footer a {
@@ -1339,7 +1375,7 @@
         border: 1px solid var(--line);
         border-radius: 18px;
         width: min(94vw, 590px);
-        padding: 24px;
+        padding: var(--ds-padding-6);
         box-shadow: var(--overlay-shadow);
       }
       dialog::backdrop {
@@ -1349,12 +1385,12 @@
         font-size: 23px;
       }
       #export pre {
-        margin: 20px 0;
+        margin: var(--ds-margin-5) 0;
         max-height: 50dvh;
         font-size: 14px;
         background: var(--stage);
         border: 1px solid var(--line);
-        padding: 16px;
+        padding: var(--ds-padding-4);
         border-radius: 12px;
         overflow: auto;
         line-height: 1.65;
@@ -1364,7 +1400,7 @@
         inset: auto 0 24px;
         margin: 0 auto;
         border: 0;
-        padding: 11px 20px;
+        padding: var(--ds-padding-3) var(--ds-padding-5);
         max-width: 94vw;
         background: var(--ink);
         color: var(--bg);
@@ -1387,21 +1423,21 @@
         flex-direction: column;
       }
       #drawer .row {
-        padding: 18px 6.4%;
+        padding: var(--ds-padding-4);
       }
 
       @media (max-width: 1180px) {
         :root {
           --side: 224px;
-          --gutter: 30px;
+          --gutter: var(--ds-padding-8);
         }
         .brand {
-          margin-inline: 7%;
-          gap: 8px;
+          margin-inline: var(--ds-margin-4);
+          gap: var(--ds-space-2);
         }
         .swatches b,
         .swatches code {
-          padding-inline: 10px;
+          padding-inline: var(--ds-padding-2);
         }
         #neutral .icon,
         .rgb #accent .icon {
@@ -1414,12 +1450,12 @@
           display: none;
         }
         .segment button {
-          padding-inline: 10px;
+          padding-inline: var(--ds-padding-2);
         }
         #type > div {
           grid-template-columns: 106px 1fr auto;
-          padding: 19px;
-          gap: 12px;
+          padding: var(--ds-padding-5);
+          gap: var(--ds-space-3);
         }
       }
       @media (max-width: 900px) {
@@ -1430,7 +1466,7 @@
           border-bottom: 1px solid var(--line);
         }
         .brand {
-          margin: 14px var(--gutter);
+          margin: var(--ds-margin-3) var(--gutter);
         }
         .brand .mobile {
           display: flex !important;
@@ -1453,20 +1489,20 @@
       }
       @media (max-width: 740px) {
         :root {
-          --gutter: 18px;
+          --gutter: var(--ds-padding-4);
           --bar: 62px;
-          --gap: 12px;
+          --gap: var(--ds-space-3);
         }
         h1 {
           font-size: 30px;
         }
         header {
           min-height: 105px;
-          padding-top: 12px;
+          padding-top: var(--ds-padding-3);
         }
         header p {
           font-size: 14px;
-          margin-top: 6px;
+          margin-top: var(--ds-margin-1);
           max-width: 60vw;
         }
         .drawing {
@@ -1475,14 +1511,14 @@
         }
         .toolbar,
         .end {
-          gap: 6px;
+          gap: var(--ds-space-2);
         }
         #tokens span,
         .segment button[data-version] .icon {
           display: none;
         }
         .segment button {
-          padding: 0 9px;
+          padding: 0 var(--ds-padding-2);
           font-size: 13px;
         }
         .end button {
@@ -1491,16 +1527,16 @@
         }
         .small button {
           min-height: 30px;
-          padding-inline: 9px;
+          padding-inline: var(--ds-padding-2);
         }
         .section-head {
-          margin-bottom: 16px;
+          margin-bottom: var(--ds-margin-4);
         }
         section {
-          padding-top: 26px;
+          padding-top: var(--ds-padding-6);
         }
         section + section {
-          padding-top: 42px;
+          padding-top: var(--ds-padding-10);
         }
         .swatches .icon {
           display: none;
@@ -1510,10 +1546,10 @@
         }
         #contrast {
           grid-template-columns: 1fr;
-          padding: 4px 16px;
+          padding: var(--ds-padding-1) var(--ds-padding-4);
         }
         #contrast > div {
-          padding: 12px 0;
+          padding: var(--ds-padding-3) 0;
         }
         #contrast > div + div {
           border-left: 0;
@@ -1523,7 +1559,7 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex: 1;
         }
         #contrast b {
@@ -1533,26 +1569,29 @@
         }
         #type > div {
           grid-template-columns: 1fr auto;
-          padding: 16px;
+          padding: var(--ds-padding-4);
         }
         #type small {
           display: inline;
-          margin-left: 8px;
+          margin-left: var(--ds-margin-2);
         }
         #type .specimen {
           grid-column: 1/-1;
           grid-row: 2;
         }
         .related {
-          gap: 9px 16px;
+          gap: var(--ds-space-2) var(--ds-space-4);
         }
         .related a {
           font-size: 13px;
         }
+        #box-spacing {
+          --table-pad: var(--ds-padding-1);
+        }
         .space-row {
           grid-template-columns: 96px 1fr 52px;
-          padding: 14px;
-          gap: 10px;
+          padding: var(--ds-padding-4);
+          gap: var(--ds-space-2);
         }
         .space-row b {
           font-size: 14px;
@@ -1562,26 +1601,26 @@
           grid-template-columns: 1fr;
         }
         dl {
-          padding: 10px 18px;
+          padding: var(--ds-padding-2) var(--ds-padding-4);
         }
         .shapes .stage {
           min-height: 145px;
         }
         .glyphs {
           grid-template-columns: repeat(4, 1fr);
-          row-gap: 22px;
+          row-gap: var(--ds-space-6);
         }
         .motion,
         .live {
-          padding: 18px;
+          padding: var(--ds-padding-4);
         }
         #filters {
-          gap: 6px;
+          gap: var(--ds-space-2);
         }
         #filters button {
-          padding: 6px 10px;
+          padding: var(--ds-padding-1) var(--ds-padding-2);
           font-size: 14px;
-          gap: 5px;
+          gap: var(--ds-space-1);
         }
         #filters button .icon {
           width: 15px;
@@ -1607,11 +1646,11 @@
           display: block;
         }
         .swatches b {
-          margin-top: 9px;
+          margin-top: var(--ds-margin-2);
           font-size: 14px;
         }
         .swatches code {
-          margin: 1px 0 10px;
+          margin: var(--ds-margin-1) 0 var(--ds-margin-2);
           font-size: 12px;
         }
         .swatches .icon {
@@ -1631,51 +1670,51 @@
           width: 52%;
         }
         .section-head p {
-          margin-right: -90px;
-          margin-top: 14px;
+          margin-right: calc(-1 * var(--ds-margin-16) - var(--ds-margin-6));
+          margin-top: var(--ds-margin-3);
         }
         .section-head:not(:has(.segment)) p {
           margin-right: 0;
-          margin-top: 7px;
+          margin-top: var(--ds-margin-2);
         }
         #typography .section-head p {
-          margin-right: -110px;
+          margin-right: calc(-1 * var(--ds-margin-16) - var(--ds-margin-12));
         }
         #type small {
           display: block;
-          margin: 2px 0 0;
+          margin: var(--ds-margin-1) 0 0;
         }
         .small {
           flex-shrink: 0;
         }
         #export {
-          padding: 16px;
+          padding: var(--ds-padding-4);
         }
         #export .row:last-child button {
-          padding: 0 8px;
+          padding: 0 var(--ds-padding-2);
           font-size: 13px;
         }
         .device button {
-          padding: 0 8px;
+          padding: 0 var(--ds-padding-2);
         }
       }
       @media (max-width: 395px) {
         :root {
-          --gutter: 13px;
-          --gap: 9px;
+          --gutter: var(--ds-padding-3);
+          --gap: var(--ds-space-2);
         }
         h1 {
           font-size: 25px;
         }
         .toolbar,
         .end {
-          gap: 3px;
+          gap: var(--ds-space-1);
         }
         .segment button {
-          padding-inline: 7px;
+          padding-inline: var(--ds-padding-2);
         }
         .device button {
-          padding-inline: 6px;
+          padding-inline: var(--ds-padding-1);
         }
         .end button {
           width: 33px;
@@ -1683,11 +1722,11 @@
         }
         #filters button {
           font-size: 13px;
-          padding-inline: 7px;
+          padding-inline: var(--ds-padding-2);
         }
         .swatches b,
         .swatches code {
-          padding-inline: 8px;
+          padding-inline: var(--ds-padding-2);
         }
         #contrast strong {
           font-size: 13px;
@@ -1698,7 +1737,7 @@
       }
       @media (max-width: 355px) {
         .segment button {
-          padding-inline: 5px;
+          padding-inline: var(--ds-padding-1);
           font-size: 12px;
         }
         .end button {
@@ -2378,18 +2417,51 @@
       <section id="spacing">
         <div class="section-head">
           <div>
-            <h2>Spacing</h2>
+            <div class="type-title">
+              <h2>Spacing</h2>
+              <span class="milestone" id="spacing-milestone">
+                <svg class="icon" aria-hidden="true"><use href="#i-Pin" /></svg>
+                Pinned 04 · Approved
+              </span>
+            </div>
             <p id="space-info"></p>
           </div>
         </div>
         <div class="box" id="spaces"></div>
+        <div id="box-spacing">
+          <h3 id="box-spacing-title">Margin and padding</h3>
+          <p>
+            Margin adds space outside the border. Padding adds space inside it. Both use the same
+            steps on mobile and desktop. For step 4, use <code>--ds-margin-4</code> or
+            <code>--ds-padding-4</code>.
+          </p>
+          <div class="box">
+            <table aria-labelledby="box-spacing-title">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>Margin</th>
+                  <th>Padding</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
       </section>
       <section id="layout">
         <div class="section-head">
           <div>
-            <h2>Layout</h2>
+            <div class="type-title">
+              <h2>Layout</h2>
+              <span class="milestone" id="layout-milestone">
+                <svg class="icon" aria-hidden="true"><use href="#i-Pin" /></svg>
+                Pinned 05 · Approved
+              </span>
+            </div>
             <p>
-              Keep the reading column narrow and let covers span the page. Fade the blue gradient
+              Align covers, summaries and article text with the page column. Fade the blue gradient
               below the introduction so the reading area stays clear.
             </p>
           </div>
@@ -2687,6 +2759,22 @@
       const probe = document.createElement('span');
       probe.style.cssText = 'position:fixed;visibility:hidden;left:0;top:0;pointer-events:none;';
       document.body.append(probe);
+      // Resolve the site's media queries at the selected frame width.
+      function tokenFrame(width) {
+        const reference = document.createElement('iframe');
+        reference.width = width;
+        reference.setAttribute('aria-hidden', 'true');
+        reference.tabIndex = -1;
+        reference.style.cssText =
+          'position:fixed;visibility:hidden;inset:0;border:0;height:1px;pointer-events:none';
+        reference.srcdoc = '<!doctype html><link rel="stylesheet" href="../src/styles/tokens.css">';
+        reference.onload = () => {
+          if (state.version === 'current') refresh();
+        };
+        document.body.append(reference);
+        return reference;
+      }
+      const references = { desktop: tokenFrame(1200), mobile: tokenFrame(390) };
       const css = getComputedStyle(root);
       const token = key => css.getPropertyValue('--' + key).trim();
       const context = document
@@ -2946,16 +3034,13 @@
         for (const [name, value] of Object.entries(state))
           for (const b of all('[data-' + name + ']'))
             b.setAttribute('aria-pressed', String(b.dataset[name] === value));
-        // Evaluate fluid site tokens at the chosen reference width, independent of the documentation viewport.
+        const siteStyles = getComputedStyle(references[state.size].contentDocument.documentElement);
+        const siteToken = key => siteStyles.getPropertyValue('--' + key).trim() || token(key);
         function px(key) {
-          probe.style.fontSize = token(key).replace(
-            /([0-9.]+)vw/g,
-            (_, n) => (Number(n) * width) / 100 + 'px'
-          );
+          probe.style.fontSize = current ? siteToken(key) : token(key);
           return Math.round(parseFloat(getComputedStyle(probe).fontSize) * 100) / 100;
         }
-        const size = (key, desktop, phone, compact = false) =>
-          current ? px(key + (compact && mobile ? '-compact' : '')) : mobile ? phone : desktop;
+        const size = (key, desktop, phone) => (current ? px(key) : mobile ? phone : desktop);
         const colors = palette(current);
         $('#pete-blue code').textContent = format(primary);
         $('#pete-blue').setAttribute('aria-label', 'Copy Pittawat Blue ' + format(primary));
@@ -2978,40 +3063,40 @@
             'Page title',
             'Research',
             'งานวิจัย',
-            size('type-page-title', 60, 40, true),
-            current ? 1.1 : 1.14,
+            size('type-page-title', 60, 40),
+            current ? Number(siteToken('leading-title')) : 1.14,
           ],
           [
             'section-title',
             'Section',
             'Latest writing',
             'บทความล่าสุด',
-            size('type-section-title', 32, 24, true),
-            current ? 1.16 : 1.14,
+            size('type-section-title', 32, 24),
+            current ? Number(siteToken('leading-title')) : 1.14,
           ],
           [
             'card-title',
             'Card title',
             'Reasoning models',
             'โมเดลที่ใช้เหตุผล',
-            size('type-card-title', 22, 18, true),
-            current ? 1.16 : 1.14,
+            size('type-card-title', 22, 18),
+            current ? Number(siteToken('leading-title')) : 1.14,
           ],
           [
             'lead',
             'Lead',
             'How do models learn?',
             'โมเดลเรียนรู้ได้อย่างไร',
-            size('type-home-lead', 28, 21, true),
-            1.43,
+            size('type-home-lead', 28, 21),
+            current ? Number(siteToken('leading-lead')) : 1.43,
           ],
           [
             'prose',
             'Article',
             'The common language of knowledge',
             'เมื่อ AI กลายเป็นภาษากลางของความรู้',
-            size('type-prose', 20, 18, true),
-            current ? 1.88 : mobile ? 1.68 : 1.8,
+            size('type-prose', 20, 18),
+            current ? Number(siteToken('leading-prose')) : mobile ? 1.68 : 1.8,
           ],
           [
             'body',
@@ -3019,7 +3104,7 @@
             'I study how language models acquire and express behavior.',
             'ผมศึกษาว่าโมเดลภาษาเรียนรู้และแสดงพฤติกรรมอย่างไร',
             size('type-body', 18, 16),
-            current ? 1.7 : 1.55,
+            current ? Number(siteToken('leading-body')) : 1.55,
           ],
           [
             'meta',
@@ -3027,10 +3112,10 @@
             '6 min read · English',
             'อ่าน 6 นาที · ภาษาไทย',
             size('type-meta', 16, 14),
-            current ? 1.35 : 1.55,
+            current ? Number(siteToken('leading-body')) : 1.55,
           ],
         ];
-        $('#type-milestone').hidden = current;
+        for (const id of ['type', 'spacing', 'layout']) $('#' + id + '-milestone').hidden = current;
         $('#type-info').textContent = width + 'px frame · Font size / line height';
         $('#type').replaceChildren(
           ...type.map(([key, title, en, th, sz, lh]) => {
@@ -3064,32 +3149,50 @@
           })
         );
         $('#reading-link').dataset.screen = thai ? 'thai' : 'article';
+        const unit = px('space-1');
+        $('#box-spacing').hidden = current;
+        if (!current) {
+          $('#box-spacing tbody').innerHTML = token('spacing-steps')
+            .split(/\s+/)
+            .map(step => {
+              const value = px('ds-space-' + step) + 'px';
+              vars['space-' + step] = value;
+              vars['margin-' + step] = value;
+              vars['padding-' + step] = value;
+              return `<tr>
+                <th scope="row">${step}</th>
+                <td><span class="space-sample"><i style="margin-inline-start:var(--ds-margin-${step})"></i></span></td>
+                <td><span class="space-sample"><i style="padding-inline-start:var(--ds-padding-${step})"></i></span></td>
+                <td><code>${value}</code></td>
+              </tr>`;
+            })
+            .join('');
+        }
         const spaces = current
-          ? ['1', '2', '3', '4', '6', '8', '12', 'section'].map(n => [
+          ? [...token('spacing-steps').split(/\s+/), 'section'].map(n => [
               n === 'section' ? 'Section gap' : 'Space ' + n,
               px('space-' + n),
               'space-' + n,
             ])
           : [
-              ['Icon gap', mobile ? 7 : 11, 'gap-icon'],
-              ['Action gap', mobile ? 8 : 13, 'gap-actions'],
-              ['Card inset', mobile ? 18 : 24, 'inset-card'],
-              ['Row inset', mobile ? 19 : 26, 'inset-row'],
-              ['Section gap', mobile ? 34 : 58, 'gap-section'],
-            ];
+              ['Icon gap', 'gap-icon'],
+              ['Action gap', 'gap-actions'],
+              ['Card inset', 'inset-card'],
+              ['Row inset', 'inset-row'],
+              ['Section gap', 'gap-section'],
+            ].map(([name, key]) => [name, px('preview-' + key), key]);
         $('#space-info').textContent = current
-          ? 'The site uses a 4px base unit and a fluid section gap.'
-          : 'Common gaps and padding in the ' + (mobile ? 'mobile' : 'desktop') + ' mockups.';
-        const max = Math.max(...spaces.map(s => s[1]));
+          ? 'The site uses a ' + unit + 'px base unit and a responsive section gap.'
+          : 'Gaps and insets use ' + unit + 'px steps. Insets and section gaps grow on desktop.';
         $('#spaces').innerHTML = spaces
           .map(([name, n, key]) => {
             vars[key] = n + 'px';
             return (
               '<div class="space-row"><b>' +
               name +
-              '</b><i style="--scale:' +
-              (n / max) * 100 +
-              '%"></i><code>' +
+              '</b><i style="--space-size:' +
+              n +
+              'px"></i><code>' +
               n +
               'px</code></div>'
             );
@@ -3097,26 +3200,21 @@
           .join('');
         const column = current
           ? Math.min(px('content-width'), width - 2 * px('page-gutter'))
-          : mobile
-            ? 348
-            : 1060;
-        const nav = size('nav-height', 78, 65);
-        const measure = current ? '72ch' : '780px';
+          : width - 2 * px('preview-page-gutter');
+        const nav = px(current ? 'nav-height' : 'preview-nav-height');
         const gutter = (width - column) / 2;
         Object.assign(vars, {
           'content-width': column + 'px',
           'page-gutter': gutter + 'px',
-          'reading-max': measure,
           'nav-height': nav + 'px',
         });
         $('.frame').style.setProperty('--column', (100 * column) / width + '%');
         $('#measure').textContent = column + 'px';
         $('#dimensions').innerHTML = [
           ['Frame', width + 'px'],
-          ['Content', column + 'px'],
+          ['Page and article', column + 'px'],
           ['Side gutters', gutter + 'px'],
           ['Navigation', nav + 'px'],
-          ['Reading max', measure],
         ]
           .map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>')
           .join('');

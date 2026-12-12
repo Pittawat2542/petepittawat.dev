@@ -96,3 +96,23 @@ Each column shows the font size and unitless line height at the selected frame w
 | Metadata      | 16px / 1.55      | 14px / 1.55    |
 
 The previews load the [fonts](fonts.css) locally. Select Redesign in the design system to export the approved family stacks, sizes and line heights for either frame.
+
+## 04 · Spacing
+
+Approved on 12 December 2026. Use the [spacing scale](../design-system.html#spacing) for gaps, margins and padding. Multiply the 4px base by 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14 or 16. Icons use an 8px gap and action groups use 12px.
+
+| Role        | Desktop (1200px) | Mobile (390px) |
+| ----------- | ---------------- | -------------- |
+| Card inset  | 24px             | 16px           |
+| Row inset   | 24px             | 20px           |
+| Section gap | 56px             | 32px           |
+
+## 05 · Layout
+
+Approved on 12 December 2026. Align navigation, article covers, summaries, body text, related posts and footer to the [same column](../design-system.html#layout). Place the table of contents beside the column at 101rem and above and before the article text on smaller screens.
+
+| Role              | Desktop (1200px) | Mobile (390px) |
+| ----------------- | ---------------- | -------------- |
+| Content           | 1072px           | 350px          |
+| Side gutters      | 64px             | 20px           |
+| Navigation height | 64px             | 56px           |

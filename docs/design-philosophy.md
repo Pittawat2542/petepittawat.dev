@@ -10,6 +10,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [03 · Typography](brand/README.md#03--typography) was approved on 12 December 2026. Use Anuphan, Krub and the Noto Serif families with the [Redesign sizes and line heights](design-system.html#typography) for English and Thai.
 
+[04 · Spacing](brand/README.md#04--spacing) and [05 · Layout](brand/README.md#05--layout) were approved on 12 December 2026. Use the 4px scale and share the page column across navigation, main content and footer.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”
@@ -60,7 +62,7 @@ This philosophy is a living artifact. Revisit it whenever we introduce a new sur
 
 - `src/styles/brand.css` derives colors from Pittawat Blue. `src/styles/tokens.css` owns semantic surfaces, typography, spacing, shape, focus and motion. Tailwind and legacy aliases derive from these tokens.
 - Use Anuphan for headings, Krub for body text and controls, and Noto Serif / Noto Serif Thai for editorial introductions. Use semantic `--type-*` sizes, including fluid page and article titles. Article code/math may scale in `em` with its prose; fixed artwork keeps its own canvas typography.
-- Page content shares a 72rem maximum width and responsive gutters. Use `page-stack` between page regions and `page-section` between homepage sections. Article reading columns and full-width cover artwork remain purpose-specific.
+- Page content, including article covers, summaries, body text and related posts, shares a 67rem maximum width and responsive gutters. Use `page-stack` between page regions and `page-section` between homepage sections.
 - Controls use 6px corners, cards 10px, dialogs 16px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
 - Selected controls use a blue-tinted surface and border. Keyboard focus uses a separate blue ring. Ordinary content cards have no elevation or lift; actionable arrows may shift slightly.
 - Feedback transitions use the shared 150–200ms durations. The signature illustration may use slower orbital motion; reduced-motion mode retains its complete static composition and accessible labels.
