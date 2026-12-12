@@ -207,16 +207,39 @@ test('keyboard users can see focus on a blog card', async t => {
   );
 });
 
-for (const width of [390, 768, 1280, 1440]) {
+async function checkArticleColumns(page) {
+  const column = await page.locator('.site-header__container').boundingBox();
+  for (const selector of [
+    '.article-hero',
+    '.article-hero__background',
+    '.article-hero__content',
+    '.article-brief',
+    '#post-article',
+    '#post-article > p:first-of-type',
+    '.article-related-list',
+  ]) {
+    const box = await page.locator(selector).boundingBox();
+    assert.equal(box.x, column.x, selector + ' left edge');
+    assert.equal(box.width, column.width, selector + ' width');
+  }
+  assert.ok(
+    await page.locator('#post-article').evaluate(el => el.scrollWidth <= el.clientWidth),
+    'article content extends into the gutter'
+  );
+}
+
+for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
   test('article layout, language and reading order at ' + width + 'px', async t => {
     const page = await open(t, '/blog/flutter-whats-new-in-1-20/', width);
     const rail = page.locator('.article-rail-sidebar');
     const pane = rail.locator('details');
     const language = rail.locator('a[data-locale=th]');
     assert.ok(await language.isVisible());
+    await checkArticleColumns(page);
     const box = await rail.boundingBox();
     const brief = await page.locator('.article-brief').boundingBox();
-    if (width < 1440) {
+    if (width < 1616) {
+      assert.equal(box.x, brief.x, 'reader controls should align with the summary');
       assert.ok(Math.abs(box.width - brief.width) < 1, 'reader controls should span the column');
       assert.ok(!(await pane.evaluate(el => el.open)), 'long contents should start collapsed');
       assert.ok(
@@ -231,12 +254,15 @@ for (const width of [390, 768, 1280, 1440]) {
       assert.ok(await rail.locator('.toc-link').first().isVisible());
     } else {
       assert.ok(box.x > brief.x + brief.width, 'rail overlaps the summary');
+      assert.ok(box.x + box.width <= width, 'rail extends outside the viewport');
+      assert.ok(await rail.evaluate(el => el.scrollWidth <= el.clientWidth), 'rail overflows');
       await page.evaluate(() => window.scrollTo({ top: 1600, behavior: 'instant' }));
       const position = await rail.boundingBox();
       assert.ok(position.y >= 63 && position.y < 150, 'tools should stay below header');
     }
     await language.click();
     await page.waitForURL('**/th/blog/flutter-whats-new-in-1-20/');
+    await checkArticleColumns(page);
     if (width < 960) await page.getByRole('button', { name: 'Open menu' }).click();
     assert.equal(
       await page.locator('header a[aria-current]:visible').getAttribute('href'),
@@ -338,3 +364,90 @@ test('an individual search result retains its title filter and anchor', async t 
   await page.waitForURL(url.href);
   assert.ok(await page.locator(url.hash).isVisible());
 });
+
+for (const width of [390, 1200]) {
+  test('approved layout and typography at ' + width + 'px', async t => {
+    const mobile = width === 390;
+    const page = await open(t, '/', width);
+    const gutter = mobile ? 20 : 64;
+    const column = width - 2 * gutter;
+    async function checkType(selector, family, size, leading) {
+      const style = await page
+        .locator(selector)
+        .first()
+        .evaluate(el => {
+          const css = getComputedStyle(el);
+          return [css.fontFamily, parseFloat(css.fontSize), parseFloat(css.lineHeight)];
+        });
+      assert.ok(style[0].includes(family), selector);
+      assert.equal(style[1], size, selector);
+      assert.ok(Math.abs(style[2] - size * leading) < 0.01, selector + ' line height');
+    }
+    for (const selector of [
+      '.site-header__container',
+      'main > section:first-of-type',
+      '.site-footer__main',
+    ]) {
+      const box = await page.locator(selector).boundingBox();
+      assert.equal(box.x, gutter, selector);
+      assert.equal(box.width, column, selector);
+    }
+    const header = await page.locator('.site-header').boundingBox();
+    assert.equal(header.height, mobile ? 56 : 64);
+    if (mobile) {
+      const toggle = page.getByRole('button', { name: 'Open menu' });
+      assert.equal((await toggle.boundingBox()).height, 44);
+      await toggle.click();
+      assert.equal((await page.locator('#mobile-menu').boundingBox()).y, header.y + header.height);
+      await page.keyboard.press('Escape');
+    }
+    await checkType('.hero-lead', 'Noto Serif', mobile ? 21 : 28, 1.43);
+    await checkType('.hero-summary', 'Krub', mobile ? 16 : 18, 1.55);
+    await checkType('.hero-topic', 'Krub', mobile ? 14 : 16, 1.55);
+    await checkType('#latest-writing-title', 'Anuphan', mobile ? 24 : 32, 1.14);
+    assert.equal(
+      await page.locator('.hero-actions').evaluate(el => getComputedStyle(el).gap),
+      '12px'
+    );
+    assert.equal(
+      await page
+        .locator('.hero-actions a')
+        .first()
+        .evaluate(el => getComputedStyle(el).gap),
+      '8px'
+    );
+    assert.equal(
+      await page
+        .locator('.page-section')
+        .first()
+        .evaluate(el => getComputedStyle(el).marginTop),
+      mobile ? '32px' : '56px'
+    );
+
+    await page.goto('/projects/');
+    await checkType('.editorial-page-hero__title', 'Anuphan', mobile ? 40 : 60, 1.14);
+    await checkType('[data-featured-list] h3', 'Anuphan', mobile ? 18 : 22, 1.14);
+    assert.equal(
+      await page
+        .locator('.media-card__body')
+        .first()
+        .evaluate(el => getComputedStyle(el).paddingLeft),
+      mobile ? '16px' : '24px'
+    );
+
+    for (const locale of ['', '/th']) {
+      await page.goto(locale + '/blog/agentic-workflows/');
+      await checkType('#post-article p', 'Krub', mobile ? 18 : 20, mobile ? 1.68 : 1.8);
+      assert.equal((await page.locator('#post-article').boundingBox()).width, column);
+      if (locale) {
+        assert.equal(
+          await page
+            .locator('.article-hero__title')
+            .first()
+            .evaluate(el => getComputedStyle(el).letterSpacing),
+          'normal'
+        );
+      }
+    }
+  });
+}
