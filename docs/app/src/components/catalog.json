@@ -1,0 +1,983 @@
+[
+  {
+    "id": "Button",
+    "title": "Button",
+    "category": "Core UI",
+    "source": "src/components/ui/navigation/Button.tsx",
+    "before": "Six button variants share a rectangular shape, with similar treatments for secondary and outline actions.",
+    "after": "Use Primary for the main action, Outline for a visible alternative and Subtle for a quieter action that gains a tint on hover.",
+    "reference": "Button"
+  },
+  {
+    "id": "Badge",
+    "title": "Badge",
+    "category": "Core UI",
+    "source": "src/components/ui/core/badge.tsx",
+    "before": "Compact labels use the same rounded corners in solid, outlined and destructive variants.",
+    "after": "Use Subtle for everyday labels, Primary for emphasis and Outline for a clear edge. Add a status tone when the label communicates an outcome.",
+    "reference": "Badge"
+  },
+  {
+    "id": "BlogCard",
+    "title": "BlogCard",
+    "category": "Cards",
+    "source": "src/components/ui/cards/BlogCard.tsx",
+    "before": "The whole card links to a post and shows its cover, language, excerpt and date.",
+    "after": "Put the headline first, group the language and date below it and mark external articles with an arrow."
+  },
+  {
+    "id": "SearchInput",
+    "title": "SearchInput",
+    "category": "Forms",
+    "source": "src/components/ui/interaction/SearchInput.tsx",
+    "before": "The search icon changes to a tag for hashtag queries and a clear button appears while typing.",
+    "after": "Keep the icon and text aligned as the mode changes. Show the shortcut in the empty field."
+  },
+  {
+    "id": "Switch",
+    "title": "Switch",
+    "category": "Forms",
+    "source": "src/components/ui/forms/switch.tsx",
+    "before": "A dark thumb slides between a muted track and a light blue one.",
+    "after": "Use a contrasting thumb and a check or cross to make both states clear without color."
+  },
+  {
+    "id": "Tooltip",
+    "title": "Tooltip",
+    "category": "Core UI",
+    "source": "src/components/ui/core/tooltip.tsx",
+    "before": "Hovering or focusing a trigger reveals a dark, single-line hint above or below it.",
+    "after": "Use top or bottom on Tooltip. TooltipContent also supports left and right. Escape dismisses the hint.",
+    "reference": "Tooltip"
+  },
+  {
+    "id": "Callout",
+    "title": "Callout",
+    "category": "Articles & MDX",
+    "source": "src/components/content/Callout.tsx",
+    "before": "A colored border and optional title icon distinguish notes, tips, warnings and information.",
+    "after": "Pair each icon with a visible type label and move the accent to the left edge."
+  },
+  {
+    "id": "AuthorChipCloud",
+    "title": "AuthorChipCloud",
+    "category": "Publications",
+    "source": "src/components/ui/publication/AuthorList.tsx",
+    "before": "The publication dialog wraps all author chips and tints Pittawat’s name.",
+    "after": "List authors in publication order with aligned initials so readers can scan long names on phones."
+  },
+  {
+    "id": "DropdownMenu",
+    "title": "DropdownMenu",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A Radix menu opens a floating list of commands and settings.",
+    "after": "Group related commands, align icons and separate settings from navigation with a labeled rule."
+  },
+  {
+    "id": "BlogLanguageSwitcher",
+    "title": "BlogLanguageSwitcher",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogLanguageSwitcher.tsx",
+    "before": "The toolbar and reading rail show active, available and unavailable translations.",
+    "after": "Label the choices “English” and “ไทย” and mark the active edition with a check."
+  },
+  {
+    "id": "ProjectCard",
+    "title": "ProjectCard",
+    "category": "Cards",
+    "source": "src/components/ui/cards/ProjectCard.tsx",
+    "before": "Projects combine artwork, summary, contributor roles, topic tags and resource links.",
+    "after": "Highlight the project outcome under its name and give the main resource a blue action."
+  },
+  {
+    "id": "Input",
+    "title": "Input",
+    "category": "Forms",
+    "source": "src/components/ui/forms/input.tsx",
+    "before": "Three field sizes support leading and trailing icons on separate tinted backgrounds.",
+    "after": "Remove the icon backgrounds and show validation with an icon and text beneath the field."
+  },
+  {
+    "id": "Header",
+    "title": "Header",
+    "category": "Navigation",
+    "source": "src/components/layout/core/Header.astro",
+    "before": "A fixed navigation bar centers section links between the home mark and search controls.",
+    "after": "Match the page language and highlight the active section in blue. Blur the page behind the navigation to keep labels clear during scrolling."
+  },
+  {
+    "id": "Card",
+    "title": "Card",
+    "category": "Cards",
+    "source": "src/components/ui/core/card.tsx",
+    "before": "A plain bordered panel holds optional header, content and footer slots.",
+    "after": "Give the title and body a common inset and use a thin rule to separate actions."
+  },
+  {
+    "id": "PublicationCard",
+    "title": "PublicationCard",
+    "category": "Publications",
+    "source": "src/components/ui/publication/PublicationCard.tsx",
+    "before": "Artwork, type, year, authors, venue, tags and links surround the paper title.",
+    "after": "Lead with the citation, place venue and year together and offer one clear paper link."
+  },
+  {
+    "id": "Dialog",
+    "title": "Dialog",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "A Radix dialog presents a centered panel above the current page.",
+    "after": "Keep the title and close control visible while the body scrolls. Anchor the main action below it."
+  },
+  {
+    "id": "ReadingProgressBar",
+    "title": "ReadingProgressBar",
+    "category": "Navigation",
+    "source": "src/components/layout/core/ReadingProgressBar.astro",
+    "before": "A thin blue line along the top tracks scrolling across the entire page.",
+    "after": "Track only the article body so the bar reaches completion before suggested reading and footer links."
+  },
+  {
+    "id": "Figure",
+    "title": "Figure",
+    "category": "Articles & MDX",
+    "source": "src/components/mdx/Figure.tsx",
+    "before": "A responsive image sits above an optional centered caption in the article.",
+    "after": "Left-align the caption, add a figure number and offer a full-size view for detailed diagrams."
+  },
+  {
+    "id": "Textarea",
+    "title": "Textarea",
+    "category": "Forms",
+    "source": "src/components/ui/forms/textarea.tsx",
+    "before": "A rounded multiline field offers automatic growth and a pointer-following highlight.",
+    "after": "Use the same corners as single-line fields and display a character count when there’s a limit."
+  },
+  {
+    "id": "SearchModal",
+    "title": "SearchModal",
+    "category": "Search",
+    "source": "src/components/layout/SearchModal.tsx",
+    "before": "The search dialog combines suggestions, type filters, keyboard navigation and results across the site.",
+    "after": "Group matches by content type and give the active result a blue edge and Enter indicator."
+  },
+  {
+    "id": "SiteLogo",
+    "title": "SiteLogo",
+    "category": "Navigation",
+    "source": "src/components/header/SiteLogo.astro",
+    "before": "The home link pairs an orbital mark with an optional title that can appear on focus.",
+    "after": "On hover, one P splits into two. Both turn clockwise to form the glasses beside the lowercase wordmark."
+  },
+  {
+    "id": "TalkCard",
+    "title": "TalkCard",
+    "category": "Cards",
+    "source": "src/components/ui/cards/TalkCard.tsx",
+    "before": "Each talk shows its date, format, audience, tags and available resources.",
+    "after": "Group event details under the title and lead with “Watch” when a recording exists."
+  },
+  {
+    "id": "ArticleBrief",
+    "title": "ArticleBrief",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog-post/ArticleBrief.astro",
+    "before": "A blue rule and a short uppercase heading introduce the article excerpt.",
+    "after": "Use a localized Summary label and set the excerpt in larger serif type."
+  },
+  {
+    "id": "Label",
+    "title": "Label",
+    "category": "Forms",
+    "source": "src/components/ui/forms/label.tsx",
+    "before": "A medium-weight text label dims when its associated field is disabled.",
+    "after": "Reserve a right-aligned slot for optional status so the field name stays easy to scan."
+  },
+  {
+    "id": "MobileMenu",
+    "title": "MobileMenu",
+    "category": "Navigation",
+    "source": "src/components/header/MobileMenu.astro",
+    "before": "A menu button opens a vertical list of section links with icons and an active underline.",
+    "after": "Highlight the current row with a blue tint and a checkmark beside its label."
+  },
+  {
+    "id": "Separator",
+    "title": "Separator",
+    "category": "Core UI",
+    "source": "src/components/ui/core/separator.tsx",
+    "before": "A one-pixel rule separates neighboring items horizontally or vertically.",
+    "after": "Use horizontal rules between groups and vertical rules between inline items. Pair two decorative rules with text for a labeled divider.",
+    "reference": "Separator"
+  },
+  {
+    "id": "BrandIcon",
+    "title": "BrandIcon",
+    "category": "Core UI",
+    "source": "src/components/ui/icons/BrandIcon.tsx",
+    "before": "A single-color SVG defaults to 24px and uses the surrounding text color.",
+    "after": "Use Small beside text, Default for standalone marks and Large for emphasis. A tile adds space around the mark without changing its size.",
+    "reference": "ItemMedia"
+  },
+  {
+    "id": "SearchButton",
+    "title": "SearchButton",
+    "category": "Navigation",
+    "source": "src/components/header/SearchButton.astro",
+    "before": "The header shows a magnifying glass and puts the desktop shortcut in a tooltip.",
+    "after": "Show a Search label and shortcut on desktop, keeping a single large icon button on phones."
+  },
+  {
+    "id": "Footer",
+    "title": "Footer",
+    "category": "Navigation",
+    "source": "src/components/layout/core/Footer.astro",
+    "before": "The footer centers the site identity and profile links above copyright and webring details.",
+    "after": "Group research profiles separately from social links and align both groups beside the site name."
+  },
+  {
+    "id": "FooterSocialLink",
+    "title": "FooterSocialLink",
+    "category": "Navigation",
+    "source": "src/components/layout/core/FooterSocialLink.astro",
+    "before": "Profile links show brand icons on phones and add text labels on larger screens.",
+    "after": "Keep the service name visible on phones and use a consistent arrow for external destinations."
+  },
+  {
+    "id": "FooterWebringLink",
+    "title": "FooterWebringLink",
+    "category": "Navigation",
+    "source": "src/components/layout/core/FooterWebringLink.astro",
+    "before": "A remote logo, label and external link icon lead to the software webring.",
+    "after": "Pair a ring icon with a label that identifies the Thai developer community."
+  },
+  {
+    "id": "ScrollTop",
+    "title": "ScrollTop",
+    "category": "Navigation",
+    "source": "src/components/layout/blog/ScrollTop.astro",
+    "before": "A floating up arrow appears after the reader scrolls down 200 pixels.",
+    "after": "Add a Top label beside the arrow and move keyboard focus to the main heading on return."
+  },
+  {
+    "id": "BaseLayout",
+    "title": "BaseLayout",
+    "category": "Layout",
+    "source": "src/layouts/BaseLayout.astro",
+    "before": "The shared page frame includes a skip link, navigation, main content, footer and scroll controls.",
+    "after": "Add a second skip link so keyboard users can jump directly to the footer and profile links."
+  },
+  {
+    "id": "Container",
+    "title": "Container",
+    "category": "Layout",
+    "source": "src/components/ui/core/Container.astro",
+    "before": "A centered section fills the available width up to the site’s 72rem limit.",
+    "after": "Use the same 67rem column and responsive gutters for page and article content."
+  },
+  {
+    "id": "GlassCard",
+    "title": "GlassCard",
+    "category": "Layout",
+    "source": "src/components/ui/core/GlassCard.astro",
+    "before": "An opaque panel offers four surface variants with the same inner spacing.",
+    "after": "Use a blue gradient and backdrop blur on cards. Add a blue edge to featured content."
+  },
+  {
+    "id": "PageWithHero",
+    "title": "PageWithHero",
+    "category": "Layout",
+    "source": "src/layouts/PageWithHero.astro",
+    "before": "A common introduction labeled Field notes precedes the page content and optional full-width section.",
+    "after": "Use a section-specific label and add a jump link to the first content block."
+  },
+  {
+    "id": "EditorialPageHero",
+    "title": "EditorialPageHero",
+    "category": "Layout",
+    "source": "src/components/layout/core/EditorialPageHero.astro",
+    "before": "The page title and serif introduction sit beside an optional collection index on wide screens.",
+    "after": "Turn index entries into section links and offer a compact disclosure on narrow screens."
+  },
+  {
+    "id": "ThemedPageHero",
+    "title": "ThemedPageHero",
+    "category": "Layout",
+    "source": "src/components/layout/core/ThemedPageHero.astro",
+    "before": "A section badge, title and actions sit over animated beams, gradients and a grid.",
+    "after": "Place a soft blue glow behind the illustration and keep the action button solid."
+  },
+  {
+    "id": "PageBackdrop",
+    "title": "PageBackdrop",
+    "category": "Layout",
+    "source": "src/components/layout/core/PageBackdrop.astro",
+    "before": "A fixed background fills landing and article pages with the same solid color.",
+    "after": "Fade a blue gradient from the top right of landing pages. Keep article backgrounds solid."
+  },
+  {
+    "id": "BaseHead",
+    "title": "BaseHead",
+    "category": "Layout",
+    "source": "src/components/layout/core/BaseHead.astro",
+    "before": "The document head loads fonts and styles and supplies page metadata for search and social previews.",
+    "after": "Give shared links a localized preview image with the page title, site mark and a bright blue rule."
+  },
+  {
+    "id": "RevealController",
+    "title": "RevealController",
+    "category": "Layout",
+    "source": "src/components/common/RevealController.astro",
+    "before": "Sections fade and slide into place once as they enter the viewport.",
+    "after": "Keep text still and fade in only the section rule, skipping animation for reduced motion."
+  },
+  {
+    "id": "MediaContentCard",
+    "title": "MediaContentCard",
+    "category": "Cards",
+    "source": "src/components/ui/cards/MediaContentCard.tsx",
+    "before": "A shared shell arranges artwork, optional badges, body content and footer actions.",
+    "after": "Give the headline more room with a compact thumbnail and align actions below a single rule."
+  },
+  {
+    "id": "CardHeader",
+    "title": "CardHeader",
+    "category": "Cards",
+    "source": "src/components/ui/core/card.tsx",
+    "before": "The header stacks the title and description with equal padding on each side.",
+    "after": "Align a topic icon with the title and tuck the description directly under the title."
+  },
+  {
+    "id": "CardTitle",
+    "title": "CardTitle",
+    "category": "Cards",
+    "source": "src/components/ui/core/card.tsx",
+    "before": "A semibold third-level heading uses a single large type size.",
+    "after": "Scale the title with the card width and balance long lines to avoid a stranded word."
+  },
+  {
+    "id": "CardDescription",
+    "title": "CardDescription",
+    "category": "Cards",
+    "source": "src/components/ui/core/card.tsx",
+    "before": "A small paragraph uses the muted foreground color below the title.",
+    "after": "Increase line spacing and constrain the summary width to keep the next action easy to find."
+  },
+  {
+    "id": "CardContent",
+    "title": "CardContent",
+    "category": "Cards",
+    "source": "src/components/ui/core/card.tsx",
+    "before": "The content area supplies side and bottom padding and leaves spacing above to its neighbor.",
+    "after": "Give related rows a shared inset and use a steady vertical gap between them."
+  },
+  {
+    "id": "CardFooter",
+    "title": "CardFooter",
+    "category": "Cards",
+    "source": "src/components/ui/core/card.tsx",
+    "before": "The footer arranges arbitrary actions horizontally underneath the content.",
+    "after": "Separate metadata from actions with flexible space and let actions wrap as a group."
+  },
+  {
+    "id": "CardDetailsTemplate",
+    "title": "CardDetailsTemplate",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardDetailsTemplate.tsx",
+    "before": "Project and talk dialogs pair a fixed title bar with scrolling sections.",
+    "after": "Bring resource links into a persistent footer so they remain available below long descriptions."
+  },
+  {
+    "id": "CardVisualPanel",
+    "title": "CardVisualPanel",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardVisualPanel.tsx",
+    "before": "Decorative artwork sits over a gradient grid that remains visible if the image fails.",
+    "after": "Give each collection a distinct icon and reuse that icon if the artwork fails to load."
+  },
+  {
+    "id": "CardInfoPanel",
+    "title": "CardInfoPanel",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardPanels.tsx",
+    "before": "A faint vertical rule groups supporting facts such as venue, audience or collaborators.",
+    "after": "Align labels and values in two columns, stacking each pair on small screens."
+  },
+  {
+    "id": "CardKicker",
+    "title": "CardKicker",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardMeta.tsx",
+    "before": "A glowing dot precedes a small uppercase label above the card title.",
+    "after": "Pair a blue category icon with a sentence-case label so readers can distinguish content types."
+  },
+  {
+    "id": "CardMetaChip",
+    "title": "CardMetaChip",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardMeta.tsx",
+    "before": "An outlined chip displays an uppercase metadata value with an optional icon.",
+    "after": "Set the value in sentence case on a muted background with a blue icon."
+  },
+  {
+    "id": "CardMetaRow",
+    "title": "CardMetaRow",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardMeta.tsx",
+    "before": "A flexible row wraps groups of metadata chips as space runs out.",
+    "after": "Lead with the content type and separate supporting details with centered dots."
+  },
+  {
+    "id": "CardDivider",
+    "title": "CardDivider",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardPanels.tsx",
+    "before": "A thin accent line fades to transparent across the card.",
+    "after": "Use a continuous hairline aligned with the text so sections stay distinct across the full width."
+  },
+  {
+    "id": "CardTagList",
+    "title": "CardTagList",
+    "category": "Cards",
+    "source": "src/components/ui/cards/CardTagList.tsx",
+    "before": "Tags wrap or show a limited set with a button for hidden items.",
+    "after": "Use quiet topic labels and name the hidden items explicitly, such as “3 more tags”."
+  },
+  {
+    "id": "MeasuredOverflowRow",
+    "title": "MeasuredOverflowRow",
+    "category": "Cards",
+    "source": "src/components/ui/cards/MeasuredOverflowRow.tsx",
+    "before": "The row limits visible items and places the hidden count inline or at the edge.",
+    "after": "Keep the count at the right edge and let keyboard users expand the remaining items in place."
+  },
+  {
+    "id": "DialogTrigger",
+    "title": "DialogTrigger",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "The opening control takes its appearance from the supplied button or link.",
+    "after": "Add a consistent panel icon to distinguish an in-page preview from a link to another page."
+  },
+  {
+    "id": "DialogContent",
+    "title": "DialogContent",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "A centered panel limits its height to 90% of the viewport and leaves scrolling to its children.",
+    "after": "Make the body scroll independently with a visible edge between it and the fixed actions."
+  },
+  {
+    "id": "DialogHeader",
+    "title": "DialogHeader",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "The title and description switch from centered to left-aligned on wider screens.",
+    "after": "Align the heading to the leading edge at every width and reserve room for the close control."
+  },
+  {
+    "id": "DialogTitle",
+    "title": "DialogTitle",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "The dialog title uses a compact semibold heading with tight line spacing.",
+    "after": "Add a small content-type label above a balanced title with room for two lines."
+  },
+  {
+    "id": "DialogDescription",
+    "title": "DialogDescription",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "Muted body text supplies extra context for the dialog title.",
+    "after": "Start with what the reader can do and give the instructions a short line length."
+  },
+  {
+    "id": "DialogClose",
+    "title": "DialogClose",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dialog.tsx",
+    "before": "The close primitive delegates its shape and label to the calling component.",
+    "after": "Use a consistent 44px close target with a visible Escape hint when a keyboard is available."
+  },
+  {
+    "id": "DropdownMenuTrigger",
+    "title": "DropdownMenuTrigger",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "The caller provides a button to toggle the menu.",
+    "after": "Display the selected option in the trigger and rotate the chevron while the menu is open."
+  },
+  {
+    "id": "DropdownMenuContent",
+    "title": "DropdownMenuContent",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "The menu floats below the trigger with a height limit and optional collision handling.",
+    "after": "Match the trigger’s minimum width and flip above it automatically near the bottom edge."
+  },
+  {
+    "id": "DropdownMenuItem",
+    "title": "DropdownMenuItem",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A compact rounded row places its label next to optional content.",
+    "after": "Pair a leading icon with a full-width highlight on hover and keyboard focus."
+  },
+  {
+    "id": "DropdownMenuCheckboxItem",
+    "title": "DropdownMenuCheckboxItem",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A checkmark appears in the leading gutter only when an option is selected.",
+    "after": "Keep a visible checkbox for every item so readers can tell that multiple selections are possible."
+  },
+  {
+    "id": "DropdownMenuRadioItem",
+    "title": "DropdownMenuRadioItem",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A single-choice item uses a custom row without a built-in selection indicator.",
+    "after": "Use a filled radio indicator and a tinted row to identify the active choice."
+  },
+  {
+    "id": "DropdownMenuLabel",
+    "title": "DropdownMenuLabel",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A small semibold label can share the inset used by the items below it.",
+    "after": "Give each group a short uppercase heading aligned with its item labels."
+  },
+  {
+    "id": "DropdownMenuSeparator",
+    "title": "DropdownMenuSeparator",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A fine inset border divides groups of commands.",
+    "after": "Increase vertical spacing at group boundaries and align the rule with the menu’s text."
+  },
+  {
+    "id": "DropdownMenuShortcut",
+    "title": "DropdownMenuShortcut",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "Compact text with wide letter spacing sits at the far edge of the row.",
+    "after": "Place each key in a small keycap and right-align shortcuts across the menu."
+  },
+  {
+    "id": "DropdownMenuGroup",
+    "title": "DropdownMenuGroup",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "Related items share a group without a default visual treatment.",
+    "after": "Give each group a descriptive heading and align commands in a common icon column."
+  },
+  {
+    "id": "DropdownMenuPortal",
+    "title": "DropdownMenuPortal",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "The menu renders outside its parent container so nearby elements won’t clip it.",
+    "after": "Keep the menu visually connected to its trigger with a short gap and a matching focus border."
+  },
+  {
+    "id": "DropdownMenuSub",
+    "title": "DropdownMenuSub",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A submenu associates a parent item with a nested set of choices.",
+    "after": "Keep the parent highlighted while its submenu is open and show the current choice in the child panel."
+  },
+  {
+    "id": "DropdownMenuSubTrigger",
+    "title": "DropdownMenuSubTrigger",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A right-facing chevron indicates a row that opens more choices.",
+    "after": "Show the current value between the row name and chevron so the setting is visible before opening."
+  },
+  {
+    "id": "DropdownMenuSubContent",
+    "title": "DropdownMenuSubContent",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A narrow nested panel holds another set of menu items.",
+    "after": "On small screens, show the choices in the parent panel with a labeled back row."
+  },
+  {
+    "id": "DropdownMenuRadioGroup",
+    "title": "DropdownMenuRadioGroup",
+    "category": "Overlays",
+    "source": "src/components/ui/core/dropdown-menu.tsx",
+    "before": "A radio group manages a single choice among several menu items.",
+    "after": "Label the group with its purpose and keep all radio indicators in one column."
+  },
+  {
+    "id": "SearchHeader",
+    "title": "SearchHeader",
+    "category": "Search",
+    "source": "src/components/search/SearchHeader.tsx",
+    "before": "The search field and close button sit above type filters and recent queries.",
+    "after": "Keep the field and close button fixed, then collapse filters into a counted menu on phones."
+  },
+  {
+    "id": "SearchFilterChips",
+    "title": "SearchFilterChips",
+    "category": "Search",
+    "source": "src/components/search/SearchFilterChips.tsx",
+    "before": "Buttons show counts for five content types and let readers select multiple types or all.",
+    "after": "Add a checkmark to selected types and align counts using equal-width digits."
+  },
+  {
+    "id": "SearchResultList",
+    "title": "SearchResultList",
+    "category": "Search",
+    "source": "src/components/search/SearchResultList.tsx",
+    "before": "Result rows combine highlighted titles, descriptions, type badges, dates, language cues and clickable tags.",
+    "after": "Lead with the title and move type, language and date to one quieter line beneath it."
+  },
+  {
+    "id": "SearchSuggestions",
+    "title": "SearchSuggestions",
+    "category": "Search",
+    "source": "src/components/search/SearchSuggestions.tsx",
+    "before": "A compass illustration and a cluster of page links welcome readers before they type.",
+    "after": "Replace the introductory paragraph with a short list of destinations, each with a recognizable section icon."
+  },
+  {
+    "id": "RecentSearches",
+    "title": "RecentSearches",
+    "category": "Search",
+    "source": "src/components/search/RecentSearches.tsx",
+    "before": "Recent queries appear as reusable buttons with one control to clear the entire history.",
+    "after": "Give each query a separate remove button and keep Clear all beside the heading."
+  },
+  {
+    "id": "SearchFooter",
+    "title": "SearchFooter",
+    "category": "Search",
+    "source": "src/components/search/SearchFooter.tsx",
+    "before": "Keyboard hints share the footer with a result count and an optional Show more button.",
+    "after": "Group the count with Show more and shorten keyboard hints to Move, Open and Close."
+  },
+  {
+    "id": "SearchTagSuggestions",
+    "title": "SearchTagSuggestions",
+    "category": "Search",
+    "source": "src/components/search/SearchTagSuggestions.tsx",
+    "before": "Queries beginning with a hash show matching tag buttons and their result counts.",
+    "after": "Highlight the matching letters within each tag and right-align counts in a single list."
+  },
+  {
+    "id": "SearchEmptyState",
+    "title": "SearchEmptyState",
+    "category": "Search",
+    "source": "src/components/search/SearchEmptyState.tsx",
+    "before": "An inbox icon, general advice and suggested page links appear when no results match.",
+    "after": "Echo the search term and offer to clear active filters while keeping the query."
+  },
+  {
+    "id": "SearchSkeleton",
+    "title": "SearchSkeleton",
+    "category": "Search",
+    "source": "src/components/search/SearchSkeleton.tsx",
+    "before": "Six pulsing rows with two placeholder bars each stand in for search results.",
+    "after": "Match the icon, title and metadata positions of loaded rows and announce loading once."
+  },
+  {
+    "id": "SearchDialogContent",
+    "title": "SearchDialogContent",
+    "category": "Search",
+    "source": "src/components/search/SearchDialogContent.tsx",
+    "before": "The dialog provides a screen reader title, navigation instructions and focus restoration on close.",
+    "after": "Make the Site search heading visible and place a short keyboard hint directly beneath it."
+  },
+  {
+    "id": "SearchTriggers",
+    "title": "SearchTriggers",
+    "category": "Search",
+    "source": "src/components/search/SearchTriggers.tsx",
+    "before": "A desktop button includes a shortcut on large screens. The mobile trigger shows only the search icon.",
+    "after": "Match the header search button and display the keyboard shortcut for the current platform."
+  },
+  {
+    "id": "BlogCover",
+    "title": "BlogCover",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCover.tsx",
+    "before": "Hero and card covers use supplied images or generated graphics with optional text.",
+    "after": "Reserve a consistent title area across image and generated covers, including long Thai headlines."
+  },
+  {
+    "id": "BlogCardImage",
+    "title": "BlogCardImage",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCardImage.tsx",
+    "before": "The card selects a responsive cover and prioritizes loading the featured image.",
+    "after": "Use a stable crop with a defined focal point that survives the compact layout."
+  },
+  {
+    "id": "BlogCardContent",
+    "title": "BlogCardContent",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCardContent.tsx",
+    "before": "The title, metadata and excerpt change size across featured, standard and compact cards.",
+    "after": "Keep the headline and summary together, then place date and reading time on one line."
+  },
+  {
+    "id": "BlogCardTag",
+    "title": "BlogCardTag",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCardTag.tsx",
+    "before": "A badge shows the series title and position or the first topic.",
+    "after": "Separate the series name from a blue “2 of 5” counter for faster scanning."
+  },
+  {
+    "id": "BlogCardFooter",
+    "title": "BlogCardFooter",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCardFooter.tsx",
+    "before": "A year and “Continue reading” label flank a footer with a circular arrow.",
+    "after": "Use the reading time beside a short blue “Read” link with a directional arrow."
+  },
+  {
+    "id": "BlogCardMeta",
+    "title": "BlogCardMeta",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCardMeta.tsx",
+    "before": "A calendar precedes an English date, optional reading time and language badge.",
+    "after": "Localize dates and reading times for English and Thai, with one compact edition label."
+  },
+  {
+    "id": "BlogCardOverlays",
+    "title": "BlogCardOverlays",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCardOverlays.tsx",
+    "before": "Three decorative gradient layers tint the card and add a halo.",
+    "after": "Use one dark gradient behind the labels to protect text contrast and preserve image color."
+  },
+  {
+    "id": "BlogCoverBackground",
+    "title": "BlogCoverBackground",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCoverBackground.tsx",
+    "before": "Layered gradients and a tilted grid form the background of generated covers.",
+    "after": "Use the secondary background with a blue highlight near the illustration."
+  },
+  {
+    "id": "BlogCoverContent",
+    "title": "BlogCoverContent",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCoverContent.tsx",
+    "before": "Cover text combines topic, language, headline and optional date, excerpt and site signature.",
+    "after": "Combine topic and language above the headline, then show the date once below it."
+  },
+  {
+    "id": "BlogCoverDecorations",
+    "title": "BlogCoverDecorations",
+    "category": "Blog",
+    "source": "src/components/ui/blog/BlogCoverDecorations.tsx",
+    "before": "Each generated cover uses a repeatable arrangement of SVG shapes based on its theme.",
+    "after": "Cluster fine blue lines at one edge so the title can wrap without crossing the artwork."
+  },
+  {
+    "id": "ArticleHero",
+    "title": "ArticleHero",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog-post/ArticleHero.astro",
+    "before": "The title, return link, metadata and tags sit over a full-width cover.",
+    "after": "Give the title the secondary background and place the artwork alongside it on wide screens."
+  },
+  {
+    "id": "ArticleBody",
+    "title": "ArticleBody",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog-post/ArticleBody.astro",
+    "before": "The article wrapper styles headings, paragraphs, code samples, links and images for long reading.",
+    "after": "Give each section heading a copyable link that appears on pointer hover or keyboard focus."
+  },
+  {
+    "id": "ArticleMeta",
+    "title": "ArticleMeta",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog-post/ArticleMeta.astro",
+    "before": "Icons and centered dots separate the publication date, author and optional reading time.",
+    "after": "Start with the byline, follow with the localized date and reserve the clock icon for reading time."
+  },
+  {
+    "id": "ArticleRail",
+    "title": "ArticleRail",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog-post/ArticleRail.astro",
+    "before": "Language options and a collapsible contents list sit beside the article on wide screens.",
+    "after": "On phones, place the language switcher and a Contents button in one compact row."
+  },
+  {
+    "id": "ArticleTagList",
+    "title": "ArticleTagList",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog-post/ArticleTagList.astro",
+    "before": "Each hashtag links to a filtered archive from the article header.",
+    "after": "Show two topic links and let readers expand the remaining tags with a numbered button."
+  },
+  {
+    "id": "Toc",
+    "title": "Toc",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog/Toc.astro",
+    "before": "A collapsible list tracks the current section and indents links to subheadings.",
+    "after": "Number the main sections and show the current heading in the collapsed summary."
+  },
+  {
+    "id": "Series",
+    "title": "Series",
+    "category": "Articles & MDX",
+    "source": "src/components/layout/blog/Series.astro",
+    "before": "A progress bar, previous and next links, and an expandable index guide readers through a series.",
+    "after": "Name the next article directly on its link and mark each installment on a segmented progress bar."
+  },
+  {
+    "id": "Prose",
+    "title": "Prose",
+    "category": "Articles & MDX",
+    "source": "src/components/content/Prose.tsx",
+    "before": "A dark typography preset lets text span the full width of its parent.",
+    "after": "Let paragraphs, tables and figures use the full article width."
+  },
+  {
+    "id": "FormattedDate",
+    "title": "FormattedDate",
+    "category": "Articles & MDX",
+    "source": "src/components/content/FormattedDate.tsx",
+    "before": "The date uses an abbreviated US format regardless of the article language.",
+    "after": "Match the month and year format to the article language while preserving the machine-readable date."
+  },
+  {
+    "id": "RelatedPosts",
+    "title": "RelatedPosts",
+    "category": "Articles & MDX",
+    "source": "src/components/content/RelatedPosts.tsx",
+    "before": "Cards suggest more reading and highlight the next installment when a series takes priority.",
+    "after": "Lead with one complete recommendation and list the other titles as compact links with reading times."
+  },
+  {
+    "id": "Latex",
+    "title": "Latex",
+    "category": "Articles & MDX",
+    "source": "src/components/content/Latex.astro",
+    "before": "KaTeX renders formulas inline or centered on their own line.",
+    "after": "Give long equations a scrollable row with a numbered anchor for linking directly to the formula."
+  },
+  {
+    "id": "CodeSandbox",
+    "title": "CodeSandbox",
+    "category": "Articles & MDX",
+    "source": "src/components/mdx/CodeSandbox.astro",
+    "before": "A lazy-loading frame embeds a dark CodeSandbox preview inside an article.",
+    "after": "Show a named example with a Run button and a separate link to open the editor."
+  },
+  {
+    "id": "YouTube",
+    "title": "YouTube",
+    "category": "Articles & MDX",
+    "source": "src/components/mdx/YouTube.tsx",
+    "before": "A widescreen frame embeds YouTube videos using the privacy-enhanced player.",
+    "after": "Show a poster, title and play button, then load the video when the reader presses play."
+  },
+  {
+    "id": "BlogPost",
+    "title": "BlogPost",
+    "category": "Articles & MDX",
+    "source": "src/layouts/BlogPost.astro",
+    "before": "The article layout combines a cover, summary, reader tools, body and further reading.",
+    "after": "Keep the body aligned with the cover when reader tools move between the top and the side."
+  },
+  {
+    "id": "BlogPostPage",
+    "title": "BlogPostPage",
+    "category": "Articles & MDX",
+    "source": "src/components/pages/BlogPostPage.astro",
+    "before": "The page assembles a localized article, optional original source link and related reading.",
+    "after": "Place the external source just below the title and language. Show reading times for on-site posts."
+  },
+  {
+    "id": "ListingToolbar",
+    "title": "ListingToolbar",
+    "category": "Listings",
+    "source": "src/components/listing/ListingToolbar.tsx",
+    "before": "A search field and result count sit above collapsible sorting, tag and category controls.",
+    "after": "Keep sorting beside search and show applied filters as removable chips directly below the field."
+  },
+  {
+    "id": "ListingShell",
+    "title": "ListingShell",
+    "category": "Listings",
+    "source": "src/components/listing/ListingShell.astro",
+    "before": "The shared archive frame contains controls, results, an empty message and an item details dialog.",
+    "after": "Place a Reset filters button directly beneath the empty message so readers can recover in one step."
+  },
+  {
+    "id": "CollectionListing",
+    "title": "CollectionListing",
+    "category": "Listings",
+    "source": "src/components/listing/CollectionListing.astro",
+    "before": "Projects, talks and publications share a featured item and a grid with collection-specific filters.",
+    "after": "Offer a compact list view with aligned dates for comparing projects, talks or papers."
+  },
+  {
+    "id": "BlogListing",
+    "title": "BlogListing",
+    "category": "Listings",
+    "source": "src/components/listing/BlogListing.astro",
+    "before": "The archive starts in English and can load Thai posts while supporting preset tag filters.",
+    "after": "Put the selected language and active topic beside the matching post count above the archive."
+  },
+  {
+    "id": "BlogListingContent",
+    "title": "BlogListingContent",
+    "category": "Listings",
+    "source": "src/components/listing/BlogListingContent.astro",
+    "before": "The first matching blog post leads a grid of the remaining articles.",
+    "after": "Pair the lead story with a wide cover and group the remaining posts under year headings."
+  },
+  {
+    "id": "PublicationActions",
+    "title": "PublicationActions",
+    "category": "Publications",
+    "source": "src/components/ui/publication/PublicationActions.tsx",
+    "before": "The paper and related resources share outlined buttons with icons and overflow handling.",
+    "after": "Make “Read paper” the primary action and group code, data and video links beside it."
+  },
+  {
+    "id": "PublicationMeta",
+    "title": "PublicationMeta",
+    "category": "Publications",
+    "source": "src/components/ui/publication/PublicationMeta.tsx",
+    "before": "Type, venue and year appear in three similarly styled accent chips.",
+    "after": "Highlight the venue, align the year alongside it and retain one badge for publication type."
+  },
+  {
+    "id": "AuthorList",
+    "title": "AuthorList",
+    "category": "Publications",
+    "source": "src/components/ui/publication/AuthorList.tsx",
+    "before": "A comma-separated byline emphasizes Pittawat’s name in bold and preserves author order.",
+    "after": "Keep full names together when wrapping and emphasize Pittawat with blue semibold text."
+  },
+  {
+    "id": "AuthorChipList",
+    "title": "AuthorChipList",
+    "category": "Publications",
+    "source": "src/components/ui/publication/AuthorList.tsx",
+    "before": "A compact row highlights Pittawat and can open the remaining authors in a dialog.",
+    "after": "Label the overflow button “3 more authors” and reveal names inline in publication order."
+  },
+  {
+    "id": "PublicationDetailsTemplate",
+    "title": "PublicationDetailsTemplate",
+    "category": "Publications",
+    "source": "src/components/ui/publication/PublicationDetailsTemplate.tsx",
+    "before": "The dialog shows authors, metadata, tags and an abstract above a resource bar.",
+    "after": "Place the abstract directly below the citation and add a “Copy citation” action beside the paper."
+  }
+]

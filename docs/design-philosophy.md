@@ -4,19 +4,19 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 ## Pinned decisions
 
-[01 · Browline and Pittawat Blue](brand/README.md) was approved on 12 December 2026. Use the [two-P glasses](design-system.html#logo) and solid `#2C61CE` for this site.
+[01 · Browline and Pittawat Blue](/philosophy/decisions/) was approved on 12 December 2026. Use the [two-P glasses](/foundations/logo/) and solid `#2C61CE` for this site.
 
-[02 · Semantic colors](brand/README.md#02--semantic-colors) was approved on 12 December 2026 for both redesign themes. Use Pittawat Blue as the base for primary actions. The [approved palette](design-system.html#colors) pairs each fill with its text color and defines status colors, surfaces, borders and topic accents.
+[02 · Semantic colors](/philosophy/decisions/#02--semantic-colors) was approved on 12 December 2026 for both redesign themes. Use Pittawat Blue as the base for primary actions. The [approved palette](/foundations/colors/) pairs each fill with its text color and defines status colors, surfaces, borders and topic accents.
 
-[03 · Typography](brand/README.md#03--typography) was approved on 12 December 2026. Use Anuphan, Krub and the Noto Serif families with the [Redesign sizes and line heights](design-system.html#typography) for English and Thai.
+[03 · Typography](/philosophy/decisions/#03--typography) was approved on 12 December 2026. Use Anuphan, Krub and the Noto Serif families with the [Redesign sizes and line heights](/foundations/typography/) for English and Thai.
 
-[04 · Spacing](brand/README.md#04--spacing) and [05 · Layout](brand/README.md#05--layout) were approved on 12 December 2026. Use the 4px scale and share the page column across navigation, main content and footer.
+[04 · Spacing](/philosophy/decisions/#04--spacing) and [05 · Layout](/philosophy/decisions/#05--layout) were approved on 12 December 2026. Use the 4px scale and share the page column across navigation, main content and footer.
 
-[06 · Corner radius](brand/README.md#06--corner-radius) and [07 · Iconography](brand/README.md#07--iconography) were approved on 12 December 2026. Use squircle corners on rectangular components and Lucide outlines for interface icons.
+[06 · Corner radius](/philosophy/decisions/#06--corner-radius) and [07 · Iconography](/philosophy/decisions/#07--iconography) were approved on 12 December 2026. Use squircle corners on rectangular components and Lucide outlines for interface icons.
 
-[08 · Button](brand/README.md#08--button) was approved on 12 December 2026. Use the [shared Button](shared-components.html#item=Button) for actions across the site, including links styled as buttons.
+[08 · Button](/philosophy/decisions/#08--button) was approved on 12 December 2026. Use the [shared Button](/components/Button/) for actions across the site, including links styled as buttons.
 
-[09 · Badge](brand/README.md#09--badge), [10 · Tooltip](brand/README.md#10--tooltip), [11 · Separator](brand/README.md#11--separator) and [12 · BrandIcon](brand/README.md#12--brandicon) were approved on 12 December 2026. Use these shared components for static labels, supplementary hints, group boundaries and brand marks across the site.
+[09 · Badge](/philosophy/decisions/#09--badge), [10 · Tooltip](/philosophy/decisions/#10--tooltip), [11 · Separator](/philosophy/decisions/#11--separator) and [12 · BrandIcon](/philosophy/decisions/#12--brandicon) were approved on 12 December 2026. Use these shared components for static labels, supplementary hints, group boundaries and brand marks across the site.
 
 ## 1. Purposeful Storytelling
 
@@ -25,7 +25,7 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 ## 2. Calm, Confident Aesthetics
 
-- **Dark editorial surfaces**: use an ink navy canvas, subtly tinted panels, fine dividers, and blue accents. Use the blue gradient and backdrop blur on navigation, cards, menus and dialogs. Reserve shadows for overlays. The homepage portrait, galaxy, and orbit form the signature illustration, with restrained glow and motion.
+- **Dark editorial surfaces**: use an ink navy canvas, subtly tinted panels, fine dividers, and blue accents. Use the blue gradient and backdrop blur on navigation, cards, menus and dialogs. Reserve shadows for overlays. The [homepage](/screens/home/) portrait, galaxy, and orbit form the signature illustration, with restrained glow and motion.
 - **Depth** comes from Pittawat Blue. Blur a single gradient behind the portrait so the orbit and stars stay sharp. Let a soft tint fade away below landing page introductions. Keep article backgrounds solid and use an opaque header when visitors prefer reduced transparency.
 - **Typography first**: writing is the core product. Favor generous line heights, controlled measure, and high contrast. Decorative elements must never distract from the text.
 - **Ambient motion**: animations signal state change and delight without demanding attention. Respect `prefers-reduced-motion` and avoid gratuitous effects.
@@ -71,5 +71,5 @@ This philosophy is a living artifact. Revisit it whenever we introduce a new sur
 - Page content, including article covers, summaries, body text and related posts, shares a 67rem maximum width and responsive gutters. Use `page-stack` between page regions and `page-section` between homepage sections.
 - Controls use 10px squircle corners, cards and menus 18px, dialogs 22px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
 - Selected controls use a blue-tinted surface and border. Keyboard focus uses a separate blue ring. Ordinary content cards have no elevation or lift; actionable arrows may shift slightly.
-- Use the default spring (240ms) for movement, settle (150ms) for color and exits, and accent (360ms) for occasional brand gestures. Focus and reading progress follow input immediately. See the [motion catalog](design-system.html#motion). The signature illustration may use slower orbital motion; reduced-motion mode retains its complete static composition and accessible labels.
+- Use the default spring (240ms) for movement, settle (150ms) for color and exits, and accent (360ms) for occasional brand gestures. Focus and reading progress follow input immediately. See the [motion catalog](/foundations/motion/). The signature illustration may use slower orbital motion; reduced-motion mode retains its complete static composition and accessible labels.
 - Preserve the bilingual reading experience, static HTML, deferred search, native listing dialogs and build performance budgets when refining the design.

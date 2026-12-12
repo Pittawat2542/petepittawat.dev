@@ -7,6 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "docs:dev": "astro dev --root docs/app",
+    "docs:build": "astro build --root docs/app",
+    "docs:preview": "astro preview --root docs/app --port 4323",
+    "docs:test": "pnpm docs:build && node --test scripts/test-design-library.mjs",
     "start": "astro dev",
     "prebuild": "node --run generate:content-images",
     "build": "astro check && astro build && node scripts/performance/audit-build.mjs",

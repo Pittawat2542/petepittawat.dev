@@ -52,6 +52,8 @@ export default [
   {
     ignores: [
       'dist/',
+      'docs/app/dist/',
+      'docs/app/.astro/',
       '.astro/',
       'node_modules/',
       'public/',
@@ -68,7 +70,7 @@ export default [
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        project: './tsconfig.json',
+        project: ['./tsconfig.json', './docs/app/tsconfig.json'],
         tsconfigRootDir: import.meta.dirname,
         ecmaVersion: 'latest',
         sourceType: 'module',

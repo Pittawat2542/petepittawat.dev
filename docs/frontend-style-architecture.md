@@ -262,7 +262,7 @@ If the same class of issue continues to slip through, escalate to automation-fir
 ## Related Project Artifacts
 
 - Debt inventory and cleanup plan: [frontend-style-debt-audit.md](./frontend-style-debt-audit.md)
-- Design principles: [design-philosophy.md](./design-philosophy.md)
+- [Design Library](./app/README.md) and [design philosophy source](./design-philosophy.md)
 
 ## Editorial component contracts
 

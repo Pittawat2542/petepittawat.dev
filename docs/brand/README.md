@@ -4,7 +4,7 @@
 
 Approved on 12 December 2026. This is the starting point for future work on petepittawat.dev.
 
-**Browline** uses the two Ps in PetePittawat. Each P turns 90° clockwise. The stems meet to form the bridge. Use the [transparent mark](pete-mark.svg) or [square icon](pete-icon.svg) with the lowercase wordmark `petepittawat.dev` at weight 500.
+**Browline** uses the two Ps in PetePittawat. Each P turns 90° clockwise. The stems meet to form the bridge. Use the [transparent mark](/assets/brand/pete-mark.svg) or [square icon](/assets/brand/pete-icon.svg) with the lowercase wordmark `petepittawat.dev` at weight 500.
 
 **Pittawat Blue** is the solid color `#2C61CE` (RGB 44, 97, 206), previously called Light Mix. Use it on the logo tile and as the base of the primary button gradient in both themes. Pair it with white lettering.
 
@@ -15,11 +15,11 @@ Approved on 12 December 2026. This is the starting point for future work on pete
 | Links and focus | `--pittawat-blue` / `--brand-link-dark`              | #2C61CE | #9FBBEE |
 | Selection       | `--brand-light-selection` / `--brand-dark-selection` | #E9EFFC | #19315F |
 
-The [palette](../../src/styles/brand.css) mixes the primary with white or black in OKLab for interaction states. Text, borders and surfaces retain its hue at lower chroma.
+The [palette](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/styles/brand.css) mixes the primary with white or black in OKLab for interaction states. Text, borders and surfaces retain its hue at lower chroma.
 
-**Motion** starts with one upright P. It splits into two, then both turn clockwise and settle together at the bridge. The [shared spring](../../src/scripts/browline.js) plays once on hover or keyboard focus and takes 880 ms. The complete glasses are visible at rest, with reduced motion and without JavaScript.
+**Motion** starts with one upright P. It splits into two, then both turn clockwise and settle together at the bridge. The [shared spring](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/scripts/browline.js) plays once on hover or keyboard focus and takes 880 ms. The complete glasses are visible at rest, with reduced motion and without JavaScript.
 
-Run `pnpm generate-favicons` to regenerate browser and app icons from the approved SVGs. The [original screen captures](../screen-layouts.html) and [previous design notes](https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/docs/petepittawat.md) document the site before this decision.
+Run `pnpm generate-favicons` to regenerate browser and app icons from the approved SVGs. The [original screen captures](/screens/) and [previous design notes](https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/docs/petepittawat.md) document the site before this decision.
 
 ## 02 · Semantic colors
 
@@ -27,7 +27,7 @@ Approved on 12 December 2026 for the light and dark redesign. Use these roles ac
 
 ### Redesign color roles
 
-Choose a role in the [design system](../design-system.html#colors). Each fill has a matching text color and a measured contrast ratio. In the CSS export, pair `--ds-secondary` with `--ds-on-secondary`, for example.
+Choose a role in the [design system](/foundations/colors/). Each fill has a matching text color and a measured contrast ratio. In the CSS export, pair `--ds-secondary` with `--ds-on-secondary`, for example.
 
 Primary actions use Pittawat Blue. Secondary actions keep its hue and lightness with half the chroma. Both use a darker variant for hover or pressed states. Actions and status fills use white text (`#FFFFFF`) in both themes. Always include a label with status colors.
 
@@ -53,9 +53,9 @@ Backgrounds and text share Blue’s hue. The three backgrounds use the same ink 
 | Muted                | Captions and metadata        | #5E697E | #A2B2D0 |
 | Border               | Dividers and subtle outlines | #DCE2EC | #2A3851 |
 
-The [shared components](../shared-components.html#item=Button) and [screen layouts](../screen-layouts.html#screen=home&layout=new) both use the [preview palette](palette.css). Selected rows and filters use `--brand-selection` with `--brand-on-selection`.
+The [shared components](/components/Button/) and [screen layouts](/screens/home/?mode=new) both use the [preview palette](/assets/brand/palette.css). Selected rows and filters use `--brand-selection` with `--brand-on-selection`.
 
-For a [status badge](../shared-components.html#item=Badge), pair the role’s text and tint tokens, such as `--success-text` and `--success-wash`. The tint mixes 9% of the text color into the page background. The redesign CSS export includes these pairs with the `--ds-` prefix.
+For a [status badge](/components/Badge/), pair the role’s text and tint tokens, such as `--success-text` and `--success-wash`. The tint mixes 9% of the text color into the page background. The redesign CSS export includes these pairs with the `--ds-` prefix.
 
 | Role      | Light text | Light tint | Dark text | Dark tint |
 | --------- | ---------- | ---------- | --------- | --------- |
@@ -77,11 +77,11 @@ The named colors start at Pittawat Blue’s OKLCH lightness. Each uses a differe
 | Pittawat Gold   | `--pittawat-gold`   | #836413 | #F7C85E |
 | Pittawat Rose   | `--pittawat-rose`   | #AD2E7A | #F486C0 |
 
-The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where Pittawat Amber maps to `--color-accent-warm`.
+The [preview palette](/assets/brand/palette.css) maps the shared [brand colors](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/styles/tokens.css), where Pittawat Amber maps to `--color-accent-warm`.
 
 ## 03 · Typography
 
-Approved on 12 December 2026. Keep the site’s [font families](../../src/styles/tokens.css) and use the [Redesign type scale](../design-system.html#typography) for both English and Thai. Set headings in Anuphan, body text and controls in Krub, and introductions in Noto Serif or Noto Serif Thai. Keep Thai letter spacing at its natural width.
+Approved on 12 December 2026. Keep the site’s [font families](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/styles/tokens.css) and use the [Redesign type scale](/foundations/typography/) for both English and Thai. Set headings in Anuphan, body text and controls in Krub, and introductions in Noto Serif or Noto Serif Thai. Keep Thai letter spacing at its natural width.
 
 Each column shows the font size and unitless line height at the selected frame width.
 
@@ -95,11 +95,11 @@ Each column shows the font size and unitless line height at the selected frame w
 | Body          | 18px / 1.55      | 16px / 1.55    |
 | Metadata      | 16px / 1.55      | 14px / 1.55    |
 
-The previews load the [fonts](fonts.css) locally. Select Redesign in the design system to export the approved family stacks, sizes and line heights for either frame.
+The previews load the [fonts](/assets/brand/fonts.css) locally. Select Redesign in the design system to export the approved family stacks, sizes and line heights for either frame.
 
 ## 04 · Spacing
 
-Approved on 12 December 2026. Use the [spacing scale](../design-system.html#spacing) for gaps, margins and padding. Multiply the 4px base by 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14 or 16. Icons use an 8px gap and action groups use 12px.
+Approved on 12 December 2026. Use the [spacing scale](/foundations/spacing/) for gaps, margins and padding. Multiply the 4px base by 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14 or 16. Icons use an 8px gap and action groups use 12px.
 
 | Role        | Desktop (1200px) | Mobile (390px) |
 | ----------- | ---------------- | -------------- |
@@ -109,7 +109,7 @@ Approved on 12 December 2026. Use the [spacing scale](../design-system.html#spac
 
 ## 05 · Layout
 
-Approved on 12 December 2026. Align navigation, article covers, summaries, body text, related posts and footer to the [same column](../design-system.html#layout). Place the table of contents beside the column at 101rem and above and before the article text on smaller screens.
+Approved on 12 December 2026. Align navigation, article covers, summaries, body text, related posts and footer to the [same column](/foundations/layout/). Place the table of contents beside the column at 101rem and above and before the article text on smaller screens.
 
 | Role              | Desktop (1200px) | Mobile (390px) |
 | ----------------- | ---------------- | -------------- |
@@ -119,13 +119,13 @@ Approved on 12 December 2026. Align navigation, article covers, summaries, body 
 
 ## 06 · Corner radius
 
-Approved on 12 December 2026. Use [squircle corners](../design-system.html#shape) on rectangular components. Set the radius to 10px for controls, 18px for cards and menus, and 22px for dialogs at the default text size. Keep portraits, orbit artwork and dots round. Browsers without CSS squircle support use the same radii with round corners.
+Approved on 12 December 2026. Use [squircle corners](/foundations/shape/) on rectangular components. Set the radius to 10px for controls, 18px for cards and menus, and 22px for dialogs at the default text size. Keep portraits, orbit artwork and dots round. Browsers without CSS squircle support use the same radii with round corners.
 
 Use the Pittawat Blue gradient and 14px backdrop blur on navigation, cards, menus and dialogs. Keep actions, fields and reading backgrounds solid. Reserve shadows for overlays. Use opaque surfaces when blur is unavailable and remove the gradient and blur in reduced transparency and forced colors modes.
 
 ## 07 · Iconography
 
-Approved on 12 December 2026. Pair [Lucide outline icons](../design-system.html#icons) with text. Hide decorative icons from assistive technology and give icon-only controls an accessible name.
+Approved on 12 December 2026. Pair [Lucide outline icons](/foundations/icons/) with text. Hide decorative icons from assistive technology and give icon-only controls an accessible name.
 
 | Meaning      | Lucide icon   |
 | ------------ | ------------- |
@@ -140,26 +140,26 @@ Approved on 12 December 2026. Pair [Lucide outline icons](../design-system.html#
 
 ## 08 · Button
 
-Approved on 12 December 2026. The [Button library](../shared-components.html#item=Button) shows all three sizes and five states.
+Approved on 12 December 2026. The [Button library](/components/Button/) shows all three sizes and five states.
 
 - **Primary** (`default`) highlights the main action with white text on the translucent blue gradient.
 - **Outline** gives a secondary action a clear edge, such as View details.
 - **Subtle** keeps frequent tools like Search and Close quiet until hover or focus.
 
-Use [Button](../../src/components/ui/navigation/Button.tsx) in React and [buttonVariants](../../src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep Button sizing in [button.css](../../src/components/ui/navigation/button.css) and the shared primary fill and Button states in [actions.css](../../src/components/ui/core/actions.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.
+Use [Button](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/Button.tsx) in React and [buttonVariants](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep Button sizing in [button.css](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/button.css) and the shared primary fill and Button states in [actions.css](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/core/actions.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.
 
 ## 09 · Badge
 
-Approved on 12 December 2026. Use [Badge](../shared-components.html#item=Badge) for static metadata, counts and statuses. Subtle is the default. Primary adds emphasis and Outline adds an edge. Pair success, warning and error tones with descriptive text. Keep navigation and actions in links and buttons.
+Approved on 12 December 2026. Use [Badge](/components/Badge/) for static metadata, counts and statuses. Subtle is the default. Primary adds emphasis and Outline adds an edge. Pair success, warning and error tones with descriptive text. Keep navigation and actions in links and buttons.
 
 ## 10 · Tooltip
 
-Approved on 12 December 2026. Use [Tooltip](../shared-components.html#item=Tooltip) for supplementary hints on hover and keyboard focus. Give the trigger its own accessible name. Escape dismisses the hint.
+Approved on 12 December 2026. Use [Tooltip](/components/Tooltip/) for supplementary hints on hover and keyboard focus. Give the trigger its own accessible name. Escape dismisses the hint.
 
 ## 11 · Separator
 
-Approved on 12 December 2026. Use [Separator](../shared-components.html#item=Separator) between groups. Use a horizontal rule in a stack and a vertical rule in a row. Keep it decorative unless the boundary conveys meaning.
+Approved on 12 December 2026. Use [Separator](/components/Separator/) between groups. Use a horizontal rule in a stack and a vertical rule in a row. Keep it decorative unless the boundary conveys meaning.
 
 ## 12 · BrandIcon
 
-Approved on 12 December 2026. Use [BrandIcon](../shared-components.html#item=BrandIcon) for brand marks. Small, default and large marks measure 16, 24 and 32px. Optional tiles measure 32, 44 and 56px. Hide marks beside visible labels from assistive technology and name standalone marks.
+Approved on 12 December 2026. Use [BrandIcon](/components/BrandIcon/) for brand marks. Small, default and large marks measure 16, 24 and 32px. Optional tiles measure 32, 44 and 56px. Hide marks beside visible labels from assistive technology and name standalone marks.

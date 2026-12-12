@@ -1,0 +1,95 @@
+---
+import { catalog, keys, collections, type Entry, type Collection } from '../catalog';
+import {
+  Content as Philosophy,
+  getHeadings as philosophyHeadings,
+} from '../../../design-philosophy.md';
+import { Content as Decisions, getHeadings as decisionHeadings } from '../../../brand/README.md';
+import Library from '../Library';
+import icons from '../icons.svg?raw';
+import '../base.css';
+import '../components/samples.css';
+import '../library.css';
+export function getStaticPaths() {
+  return [undefined, ...keys, 'philosophy/decisions', ...catalog.map(e => e.kind + '/' + e.id)].map(
+    route => ({ params: { route } })
+  );
+}
+const [kind, id] = (Astro.params.route ?? '').split('/') as [Collection | '', string?];
+const entry = catalog.find(e => e.kind === kind && e.id === id);
+const decisions = id === 'decisions';
+const headings = [
+  ...philosophyHeadings().map(h => ({ ...h, page: '' })),
+  ...decisionHeadings().map(h => ({ ...h, page: 'decisions/' })),
+].filter(h => h.depth === 2);
+const guide: Entry[] = headings.map(h => ({
+  kind: 'philosophy',
+  id: h.page + '#' + h.slug,
+  title: h.text,
+  category: h.page ? 'Decisions' : 'Principles',
+  description: '',
+}));
+const title =
+  entry?.title ?? (decisions ? 'Design decisions' : kind ? collections[kind] : 'Overview');
+const samples: Record<string, string> = {};
+if (kind === 'components') {
+  const files = import.meta.glob('../components/samples/*.html', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }) as Record<string, string>;
+  for (const item of entry ? [entry] : catalog.filter(e => e.kind === 'components')) {
+    const source = files['../components/samples/' + item.id + '.html'];
+    if (!source) throw new Error('Missing sample ' + item.id);
+    samples[item.id] = source;
+  }
+}
+const Article = decisions ? Decisions : Philosophy;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Design Library</title>
+    <link rel="icon" href="/assets/brand/pete-icon.svg" />
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          'dark',
+          localStorage.getItem('pete.library.dark') === 'true'
+        );
+      } catch {}
+    </script>
+  </head>
+  <body>
+    {kind === 'components' && (
+      <>
+        <Fragment set:html={icons} />
+        <script is:inline src="/assets/src/scripts/browline.js"></script>
+        <script is:inline src="/assets/brand/identity.js"></script>
+      </>
+    )}
+    <Library client:load kind={kind} entry={entry} guide={guide} samples={samples}>
+      {kind === 'philosophy' && (
+        <div class="editorial">
+          <aside>
+            <a href="/philosophy/">Design philosophy</a>
+            <a href="/philosophy/decisions/">Approved decisions</a>
+            <nav aria-label="On this page">
+              {headings
+                .filter(h => Boolean(h.page) === decisions)
+                .map(h => (
+                  <a href={'#' + h.slug}>{h.text}</a>
+                ))}
+            </nav>
+          </aside>
+          <article>
+            <Article />
+          </article>
+        </div>
+      )}
+    </Library>
+  </body>
+</html>

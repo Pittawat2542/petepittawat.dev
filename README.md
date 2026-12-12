@@ -119,6 +119,10 @@ pnpm preview
 | `pnpm clean`             | Clean build artifacts and dependencies         |
 | `pnpm generate-favicons` | Generate favicon variants                      |
 
+### Design Library
+
+Run `pnpm docs:dev` and open the [local Design Library](http://127.0.0.1:4322/). Browse the design philosophy, approved decisions, foundations, components and screens. See the [contributor guide](docs/app/README.md) for editing and testing instructions.
+
 ## Frontend Workflow
 
 Frontend changes in this repository require rendered verification, not only static checks.

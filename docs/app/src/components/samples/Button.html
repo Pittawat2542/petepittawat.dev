@@ -1,0 +1,98 @@
+<div class="stage current" aria-hidden="true">
+  <div class="sample">
+    <div class="stack center">
+      <div class="row">
+        <span class="btn">Continue</span><span class="btn secondary">Cancel</span>
+      </div>
+      <span class="btn"
+        >Download CV <svg class="icon" aria-hidden="true"><use href="#i-Download" /></svg
+      ></span>
+    </div>
+  </div>
+</div>
+<div class="stage new" aria-hidden="true">
+  <div class="sample variants">
+    <div class="button-set">
+      <span class="site-button site-button--primary">Primary</span>
+      <span class="site-button site-button--outline">Outline</span>
+      <span class="site-button site-button--subtle">Subtle</span>
+    </div>
+  </div>
+</div>
+
+<template class="glass-settings">
+  <label class="glass-control"
+    >Primary transparency
+    <input
+      type="range"
+      min="0"
+      max="60"
+      value="32"
+      step="1"
+      aria-label="Primary button transparency"
+    />
+    <output>32%</output>
+  </label>
+</template>
+<template class="examples">
+  <section class="button-examples">
+    <h3>Homepage actions</h3>
+    <div class="examples-row">
+      <span class="site-button site-button--primary">Explore research</span>
+      <span class="site-button site-button--outline">About me</span>
+      <span class="site-button site-button--subtle"
+        >Browse all essays <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg
+      ></span>
+    </div>
+    <h3>Button sizes</h3>
+    <div class="examples-row">
+      <div class="examples-row">
+        <span class="site-button site-button--primary site-button--sm">Small</span>
+        <span
+          class="site-button site-button--primary site-button--sm"
+          data-single-child
+          role="img"
+          aria-label="Search"
+          ><svg class="icon" aria-hidden="true"><use href="#i-Search" /></svg
+        ></span>
+      </div>
+      <div class="examples-row">
+        <span class="site-button site-button--primary">Default</span>
+        <span
+          class="site-button site-button--primary"
+          data-single-child
+          role="img"
+          aria-label="Search"
+          ><svg class="icon" aria-hidden="true"><use href="#i-Search" /></svg
+        ></span>
+      </div>
+      <div class="examples-row">
+        <span class="site-button site-button--primary site-button--lg">Large</span>
+        <span
+          class="site-button site-button--primary site-button--lg"
+          data-single-child
+          role="img"
+          aria-label="Search"
+          ><svg class="icon" aria-hidden="true"><use href="#i-Search" /></svg
+        ></span>
+      </div>
+    </div>
+    <p>
+      Use the same size for a label or a single icon. Give icon-only buttons an accessible name,
+      such as <code>aria-label="Search"</code>.
+    </p>
+    <h3>Links and states</h3>
+    <div class="examples-row">
+      <span class="site-button site-button--primary"
+        ><svg class="icon" aria-hidden="true"><use href="#i-FileDown" /></svg> CV · PDF · 2 MB</span
+      >
+      <span class="site-button site-button--outline"
+        >External <svg class="icon" aria-hidden="true"><use href="#i-ExternalLink" /></svg
+      ></span>
+      <span class="site-button site-button--subtle"
+        >Continue <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg
+      ></span>
+      <button class="site-button site-button--primary" disabled>Disabled</button>
+    </div>
+  </section></template
+>

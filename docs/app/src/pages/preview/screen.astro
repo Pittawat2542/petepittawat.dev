@@ -1,0 +1,33 @@
+---
+import '../../base.css';
+import '../../screens/screen.css';
+import icons from '../../icons.svg?raw';
+---
+
+<html lang="en">
+  <head>
+    <link rel="icon" href="/assets/brand/pete-icon.svg" />
+    <meta charset="utf-8" />
+    <title>Redesign preview</title>
+  </head>
+  <body>
+    <Fragment set:html={icons} />
+    <div id="mock"></div>
+    <script is:inline src="/assets/src/scripts/browline.js"></script>
+    <script is:inline src="/assets/brand/identity.js"></script>
+    <script>
+      import { mockup } from '../../screens/mockup.js';
+      import { screens } from '../../screens/catalog';
+      const query = new URLSearchParams(location.search);
+      const id = screens.find(s => s.id === query.get('id'))?.id ?? 'home';
+      document.documentElement.classList.toggle('dark', query.has('dark'));
+      const root = document.querySelector('#mock')!;
+      root.classList.toggle('small', query.get('device') === 'mobile' || id === 'menu');
+      root.setAttribute('lang', id === 'thai' ? 'th' : 'en');
+      root.innerHTML = mockup(id, screens, Reflect.get(window, 'peteBrand'));
+      declare const browlineMotion: { bindLogo: (trigger: Element | null, mark: Element) => void };
+      for (const mark of root.querySelectorAll('.site-mark'))
+        browlineMotion.bindLogo(mark.parentElement, mark);
+    </script>
+  </body>
+</html>
