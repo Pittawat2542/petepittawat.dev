@@ -163,3 +163,19 @@ Approved on 12 December 2026. Use [Separator](/components/Separator/) between gr
 ## 12 · BrandIcon
 
 Approved on 12 December 2026. Use [BrandIcon](/components/BrandIcon/) for brand marks. Small, default and large marks measure 16, 24 and 32px. Optional tiles measure 32, 44 and 56px. Hide marks beside visible labels from assistive technology and name standalone marks.
+
+## 13 · Input
+
+Approved on 12 December 2026. Use [Input](/components/Input/) for text and search, with optional leading or trailing icons. In tag search, a leading `#` changes the search icon to a tag. Hide the placeholder on focus. Hover brightens the translucent fill and shares one border with focus.
+
+## 14 · Textarea
+
+Approved on 12 December 2026. Use [Textarea](/components/Textarea/) for multiline text. Choose a fixed height or let the field grow with the content. Show a live count when a character limit applies. Share the Input surface and interaction states. Read-only fields ignore pointer interactions and allow keyboard selection.
+
+## 15 · Label
+
+Approved on 12 December 2026. Connect each [Label](/components/Label/) to its field. Leave optional labels plain. Place a raised red asterisk immediately after a required label and a muted lock beside a read-only label.
+
+## 16 · Switch
+
+Approved on 12 December 2026. Use [Switch](/components/Switch/) for binary settings. A squircle thumb slides along a translucent track. A check or cross distinguishes the states. Raise the thumb on hover and mute the colors during a drag. Support click, drag and keyboard activation.

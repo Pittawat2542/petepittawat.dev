@@ -18,6 +18,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [09 · Badge](/philosophy/decisions/#09--badge), [10 · Tooltip](/philosophy/decisions/#10--tooltip), [11 · Separator](/philosophy/decisions/#11--separator) and [12 · BrandIcon](/philosophy/decisions/#12--brandicon) were approved on 12 December 2026. Use these shared components for static labels, supplementary hints, group boundaries and brand marks across the site.
 
+[13 · Input](/philosophy/decisions/#13--input), [14 · Textarea](/philosophy/decisions/#14--textarea), [15 · Label](/philosophy/decisions/#15--label) and [16 · Switch](/philosophy/decisions/#16--switch) were approved on 12 December 2026. Use the shared form controls for text entry, search, field labels and binary settings.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”

@@ -1,0 +1,265 @@
+@import '../../../../src/styles/components/glass-input.css';
+
+@scope (.specimen[data-category='Forms']) {
+  .new .sample :is(.field, .switch) {
+    background: color-mix(
+      in oklab,
+      var(--form-fill, var(--surface)) var(--brand-nav-opacity),
+      transparent
+    );
+    -webkit-backdrop-filter: var(--preview-panel-filter);
+    backdrop-filter: var(--preview-panel-filter);
+  }
+  .new .glass-switch[role='switch'] {
+    --track-width: 3.8em;
+    --track-height: 2em;
+    --thumb-inset: 0.22em;
+    --color-accent-primary: var(--accent);
+    font: inherit;
+  }
+  .new .switch {
+    --form-fill: var(--caption);
+  }
+  .new .switch.on {
+    --form-fill: var(--primary);
+  }
+  .new .field:has([readonly], :disabled) {
+    --form-fill: var(--soft);
+  }
+  .new .demo-field {
+    --color-surface: var(--surface);
+    --text-primary: var(--content);
+    --color-accent-primary: var(--accent);
+  }
+  .new [data-preview='Hover'] .field {
+    --form-fill: var(--field-hover-fill);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .new .demo-field:has(label:hover) .field:has(> :is(input, textarea):read-write) {
+      --form-fill: var(--field-hover-fill);
+    }
+  }
+}
+
+@scope (.form-preview) {
+  .input-modes {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    background: var(--brand-background);
+  }
+  .input-modes .size-picker {
+    justify-content: center;
+  }
+  .state-heading h3 {
+    flex: 1 0 auto;
+  }
+  .reset-demo {
+    color: var(--brand-link);
+    font-size: 14px;
+  }
+  .state-row {
+    gap: 16px;
+    padding-inline: 16px;
+  }
+  .state-cell {
+    width: 100%;
+  }
+  .state-sheet p {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .stage .sample {
+    font-size: 16px;
+  }
+  .state-sheet .sample {
+    font-size: 14px;
+  }
+  [data-size='Small'] {
+    --field-font: 13px;
+    --field-height: 38px;
+  }
+  [data-size='Large'] {
+    --field-font: 16px;
+    --field-height: 54px;
+  }
+  .demo-field {
+    display: grid;
+    gap: 6px;
+    width: min(100%, 340px);
+    min-width: 0;
+    font-size: var(--field-font, 15px);
+  }
+  .demo-field label {
+    font-weight: 600;
+    cursor: text;
+  }
+  .demo-field span {
+    color: var(--caption);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .demo-field .field {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--field-height, 46px);
+    padding: 0 0.8em;
+    gap: 0.55em;
+    cursor: text;
+  }
+  .demo-field input,
+  .demo-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    outline: none;
+    user-select: text;
+  }
+  .demo-field input {
+    line-height: 1.6;
+  }
+  .demo-field input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .demo-field ::placeholder {
+    color: var(--caption);
+    opacity: 1;
+  }
+  .current .demo-field input:focus::placeholder,
+  [data-preview='Focus'] :is(input, textarea)::placeholder {
+    opacity: 0;
+  }
+  .demo-field :where(.field) .lucide {
+    width: 1.2em;
+    height: 1.2em;
+    pointer-events: none;
+    color: var(--caption);
+  }
+  .current .field > .lucide {
+    padding: 5px;
+    box-sizing: content-box;
+    background: var(--soft);
+    border-radius: 5px;
+  }
+  .demo-field button {
+    min-width: 32px;
+    min-height: 32px;
+    display: grid;
+    place-items: center;
+  }
+  .demo-field kbd {
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .demo-field .field:has(textarea) {
+    flex-direction: column;
+    padding-block: 0.7em;
+    align-items: end;
+  }
+  .demo-field textarea {
+    resize: none;
+    line-height: 1.5;
+  }
+  [data-variant='Auto-grow'] textarea {
+    field-sizing: content;
+    min-height: 4.5em;
+    max-height: 12em;
+  }
+  .current .field:has(textarea) {
+    border-radius: 1.75em;
+  }
+  .new .demo-field label,
+  .new .demo-field .lucide,
+  .new .demo-field button {
+    transition: var(--motion-duration-fast) var(--motion-spring-settle);
+    transition-property: border-color, box-shadow, background-color, color;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .current .field:hover:not(:has(:disabled)) {
+      border-color: var(--accent);
+    }
+    .new .demo-field:hover:not(:has(:disabled, [readonly], [aria-invalid='true'])) {
+      &:has(label:hover) .field {
+        border-color: var(--accent);
+        box-shadow: none;
+      }
+      & label,
+      & .field > .lucide:not(.valid, .error) {
+        color: var(--accent);
+      }
+    }
+    .new .demo-field button:hover .lucide {
+      color: inherit;
+    }
+  }
+  /* The reference row also shows the hover state on touch screens. */
+  [data-preview='Hover'] .field,
+  [data-preview='Focus'] .field,
+  .current .field:focus-within {
+    border-color: var(--accent);
+    box-shadow: none;
+  }
+  [data-preview='Hover'] label,
+  [data-preview='Hover'] .field > .lucide:not(.valid, .error) {
+    color: var(--accent);
+  }
+  .sample .switch:focus-visible,
+  [data-preview='Focus'] .glass-switch {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .demo-field:has([readonly]) > * {
+    pointer-events: none;
+  }
+  .demo-field:has(:disabled),
+  .sample .switch:disabled {
+    opacity: 0.55;
+  }
+  .demo-field:has(:disabled) *,
+  .sample .switch:disabled {
+    cursor: not-allowed;
+  }
+  .demo-field .lucide.valid {
+    color: var(--success-text);
+  }
+  .demo-field .error {
+    color: var(--error-text);
+  }
+  .demo-field .field:has([aria-invalid='true']) {
+    border-color: var(--error-text);
+  }
+  .sample .switch {
+    min-height: 0;
+    font-family: inherit;
+  }
+  [data-preview='Hover'] .glass-switch:not(:active) {
+    --thumb-lift: -2px;
+    --thumb-shadow: var(--raised-shadow);
+  }
+  [data-preview='Pressed'] .glass-switch {
+    --thumb-scale: 0.94;
+    --form-fill: var(--grab-color);
+    --thumb-fill: var(--grab-thumb);
+  }
+  @container (max-width: 850px) {
+    .state-sheet:has(.demo-field) .state-row:first-child {
+      display: none;
+    }
+    .state-sheet:has(.demo-field) .state-row {
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    }
+    .state-sheet:has(.demo-field) .state-row b {
+      grid-column: 1/-1;
+    }
+    .state-sheet:has(.demo-field) .state-cell small {
+      display: block;
+    }
+  }
+}

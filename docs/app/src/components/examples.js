@@ -191,6 +191,78 @@ function stateSheet(entry) {
   return sheet;
 }
 
+// Keep the gallery illustration and state matrix static. Only the detail stage is live.
+function bindTooltip(comparison) {
+  const map = find('.stage.new .tip-map', comparison);
+  const stage = map.closest('.stage');
+  const original = find('.site-button', map);
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = original.className;
+  trigger.setAttribute('data-single-child', '');
+  trigger.setAttribute('aria-label', 'Preview tooltip');
+  trigger.setAttribute('aria-describedby', 'preview-tooltip');
+  trigger.append(find('svg', original).cloneNode(true));
+  original.replaceWith(trigger);
+  stage.removeAttribute('aria-hidden');
+  const hints = all('.site-tip', map);
+  const picker = document.createElement('div');
+  picker.className = 'size-picker';
+  picker.setAttribute('role', 'group');
+  picker.setAttribute('aria-label', 'Tooltip placement');
+  find('.state-heading', comparison).append(picker);
+  function select(index) {
+    hints.forEach((hint, i) => {
+      if (i === index) hint.id = 'preview-tooltip';
+      else hint.removeAttribute('id');
+      hint.toggleAttribute('data-selected', i === index);
+      picker.children[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  hints.forEach((hint, index) => {
+    const option = document.createElement('button');
+    option.textContent = hint.textContent;
+    option.onclick = () => select(index);
+    picker.append(option);
+    hint.setAttribute('role', 'tooltip');
+  });
+  select(0);
+  map.classList.add('live-tip');
+  function show() {
+    map.setAttribute('data-open', '');
+  }
+  function hide() {
+    map.removeAttribute('data-open');
+  }
+  function dismiss(event) {
+    if (event.key === 'Escape') hide();
+  }
+  trigger.onfocus = show;
+  trigger.onclick = show;
+  trigger.onpointerenter = event => {
+    if (event.pointerType !== 'touch') show();
+  };
+  trigger.onblur = hide;
+  // Leave the hint open while crossing the gap between the button and the text.
+  map.onpointerleave = () => {
+    if (!trigger.matches(':focus-visible')) hide();
+  };
+  document.addEventListener('keydown', dismiss);
+  return () => {
+    document.removeEventListener('keydown', dismiss);
+    trigger.replaceWith(original);
+    stage.setAttribute('aria-hidden', 'true');
+    map.classList.remove('live-tip');
+    map.onpointerleave = null;
+    hide();
+    for (const hint of hints) {
+      hint.removeAttribute('role');
+      hint.removeAttribute('id');
+      hint.removeAttribute('data-selected');
+    }
+  };
+}
+
 export function examples(comparison, name, reference) {
   const entry = { name, el: comparison };
   if (reference) comparison.dataset.shadcn = reference;
@@ -199,6 +271,7 @@ export function examples(comparison, name, reference) {
   comparison.append(extra);
   const sheet = stateSheet(entry);
   if (sheet) extra.append(sheet);
+  const unbindTooltip = name === 'Tooltip' ? bindTooltip(comparison) : undefined;
   const examples = find('template.examples', entry.el);
   if (examples) extra.append(examples.content.cloneNode(true));
   comparison.style.removeProperty('--preview-transparency');
@@ -222,6 +295,7 @@ export function examples(comparison, name, reference) {
   }
 
   return () => {
+    unbindTooltip?.();
     extra.remove();
     find('.glass-control', comparison)?.remove();
   };

@@ -1,3 +1,4 @@
+@import './forms.css';
 @import '../../../../src/components/ui/navigation/button.css';
 @import '../../../../src/components/ui/core/badge.css';
 @import '../../../../src/components/ui/core/surfaces.css';
@@ -872,6 +873,10 @@
     border-radius: 50%;
     box-shadow: var(--shadow);
   }
+  .new .switch:after {
+    border-radius: 30%;
+    corner-shape: squircle;
+  }
   .switch.on {
     justify-content: flex-start;
     background: var(--primary);
@@ -1451,5 +1456,80 @@
   }
   :scope .sample {
     font-size: min(4.25cqw, 17px);
+  }
+}
+
+@scope (.specimen.detail) {
+  .live-tip .site-tip {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--motion-duration-press) ease,
+      visibility var(--motion-duration-press);
+  }
+  .live-tip .top {
+    transform-origin: bottom;
+    --tip-offset: 0 3px;
+  }
+  .live-tip .bottom {
+    transform-origin: top;
+    --tip-offset: 0 -3px;
+  }
+  .live-tip .left {
+    transform-origin: right;
+    --tip-offset: 3px 0;
+  }
+  .live-tip .right {
+    transform-origin: left;
+    --tip-offset: -3px 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-tip .site-tip {
+      scale: 0.96;
+      translate: var(--tip-offset);
+      transition-property: scale, translate, opacity, visibility;
+      transition-timing-function: var(--motion-spring-settle);
+    }
+  }
+  .live-tip[data-open] .site-tip[data-selected] {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    scale: none;
+    transition-duration: var(--motion-duration-fast);
+  }
+  .live-tip:has(.site-button:focus-visible) .site-tip {
+    transition: none;
+  }
+  /* Highlight the specimen under inspection without turning metadata into an action. */
+  @media (hover: hover) and (pointer: fine) {
+    :is(.size-picker, .state-heading, .input-modes) button,
+    .new :is(.site-badge, .brand-icon, .site-rule) {
+      transition: var(--motion-duration-fast) var(--motion-spring-settle);
+      transition-property: background-color, box-shadow, color;
+    }
+    .new .site-badge:hover {
+      box-shadow: 0 0 0 3px color-mix(in oklab, currentColor 12%, var(--wash));
+    }
+    .new .brand-icon:hover {
+      color: var(--accent);
+    }
+    .new :is(.separator-set .row, .state-cell):hover .site-rule {
+      background-color: var(--accent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .new .brand-icon > svg {
+        transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
+      }
+      .new .brand-icon:hover > svg {
+        translate: 0 -1px;
+      }
+      .glass-control input::-webkit-slider-thumb {
+        transition: scale var(--motion-duration-fast) var(--motion-spring-settle);
+      }
+      .glass-control input:hover::-webkit-slider-thumb {
+        scale: 1.1;
+      }
+    }
   }
 }

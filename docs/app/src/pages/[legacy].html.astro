@@ -24,6 +24,7 @@ export function getStaticPaths() {
             : 'foundations';
       const hash = location.hash.slice(1);
       const query = new URLSearchParams(kind === 'foundations' ? '' : hash);
+      if (query.get('item') === 'SearchInput') query.set('input', 'search');
       const id = alias(
         kind === 'foundations' ? hash : (query.get('screen') ?? query.get('item') ?? '')
       );

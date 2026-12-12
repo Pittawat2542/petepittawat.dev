@@ -55,7 +55,7 @@ export const catalog: Entry[] = [
   })),
 ];
 export const alias = (id: string) =>
-  id === 'GlassButton' ? 'Button' : id === 'Chip' ? 'Badge' : id;
+  id === 'SearchInput' ? 'Input' : id === 'GlassButton' ? 'Button' : id === 'Chip' ? 'Badge' : id;
 export const url = (e: Entry) => '/' + e.kind + '/' + (e.kind === 'philosophy' ? e.id : e.id + '/');
 export const matches = (e: Entry, q: string) =>
   [

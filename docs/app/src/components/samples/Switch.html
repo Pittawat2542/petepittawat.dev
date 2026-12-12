@@ -9,11 +9,13 @@
 <div class="stage new" aria-hidden="true">
   <div class="sample">
     <div class="row switches">
-      <div class="switch on">
-        <svg class="icon" aria-hidden="true"><use href="#i-Check" /></svg>
+      <div class="glass-switch" role="switch" data-state="checked" aria-checked="true">
+        <svg aria-hidden="true" fill="none" stroke="currentColor"><use href="#i-Check" /></svg>
+        <span class="switch-thumb"></span>
       </div>
-      <div class="switch">
-        <svg class="icon" aria-hidden="true"><use href="#i-X" /></svg>
+      <div class="glass-switch" role="switch" data-state="unchecked" aria-checked="false">
+        <svg aria-hidden="true" fill="none" stroke="currentColor"><use href="#i-X" /></svg>
+        <span class="switch-thumb"></span>
       </div>
     </div>
   </div>

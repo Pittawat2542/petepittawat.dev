@@ -173,7 +173,7 @@ export const screens = [
     name: 'No matches',
     path: '/',
     summary: 'Keep the query visible and give readers a direct way to try again.',
-    parts: ['SearchEmptyState', 'SearchInput', 'SearchSuggestions'],
+    parts: ['SearchEmptyState', 'Input', 'SearchSuggestions'],
     mobile: 844,
     desktop: 800,
   },
@@ -184,7 +184,7 @@ export const screens = [
     path: '/projects/',
     summary:
       'Keep sorting visible and group the remaining filters into labeled fields above the results.',
-    parts: ['ListingToolbar', 'SearchInput', 'DropdownMenu'],
+    parts: ['ListingToolbar', 'Input', 'DropdownMenu'],
     mobile: 1550,
     desktop: 1210,
   },

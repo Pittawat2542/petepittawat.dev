@@ -26,16 +26,9 @@
     "after": "Put the headline first, group the language and date below it and mark external articles with an arrow."
   },
   {
-    "id": "SearchInput",
-    "title": "SearchInput",
-    "category": "Forms",
-    "source": "src/components/ui/interaction/SearchInput.tsx",
-    "before": "The search icon changes to a tag for hashtag queries and a clear button appears while typing.",
-    "after": "Keep the icon and text aligned as the mode changes. Show the shortcut in the empty field."
-  },
-  {
     "id": "Switch",
     "title": "Switch",
+    "reference": "Switch",
     "category": "Forms",
     "source": "src/components/ui/forms/switch.tsx",
     "before": "A dark thumb slides between a muted track and a light blue one.",
@@ -93,10 +86,11 @@
   {
     "id": "Input",
     "title": "Input",
+    "reference": "Input",
     "category": "Forms",
     "source": "src/components/ui/forms/input.tsx",
-    "before": "Three field sizes support leading and trailing icons on separate tinted backgrounds.",
-    "after": "Remove the icon backgrounds and show validation with an icon and text beneath the field."
+    "before": "Input and SearchInput use separate fields with tinted icon backgrounds.",
+    "after": "Use the same field for text and search. Show validation beneath the field and switch to a tag icon when a query starts with #."
   },
   {
     "id": "Header",
@@ -149,6 +143,7 @@
   {
     "id": "Textarea",
     "title": "Textarea",
+    "reference": "Textarea",
     "category": "Forms",
     "source": "src/components/ui/forms/textarea.tsx",
     "before": "A rounded multiline field offers automatic growth and a pointer-following highlight.",
@@ -189,10 +184,11 @@
   {
     "id": "Label",
     "title": "Label",
+    "reference": "Label",
     "category": "Forms",
     "source": "src/components/ui/forms/label.tsx",
     "before": "A medium-weight text label dims when its associated field is disabled.",
-    "after": "Reserve a right-aligned slot for optional status so the field name stays easy to scan."
+    "after": "Mark required fields with a raised red asterisk immediately after the label. Leave optional labels unmarked."
   },
   {
     "id": "MobileMenu",
