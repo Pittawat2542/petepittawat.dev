@@ -511,3 +511,68 @@ test('homepage cards align their headings and actions across the row', async t =
     assert.equal(new Set(tops).size, 1, part);
   }
 });
+
+test('archive controls use the shared springs and respect motion changes', async t => {
+  const page = await open(t, '/blog/?lang=en', 1280, { reducedMotion: 'no-preference' });
+  const timing = (selector, pseudo) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((element, pseudo) => {
+        const style = getComputedStyle(element, pseudo);
+        return [style.transitionDuration, style.transitionTimingFunction];
+      }, pseudo);
+  const spring = await timing('.language-switcher__track', '::before');
+  assert.equal(spring[0], '0.24s');
+  assert.match(spring[1], /^linear\(.*1\.02/);
+  const cover = await timing('.blog-cover-root');
+  assert.equal(cover[0], '0.3s');
+  assert.match(cover[1], /^linear\(/);
+  assert.doesNotMatch(cover[1], /1\.0[1-9]/);
+  await page.locator('[data-locale="th"]').click();
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector('.language-switcher__track'), '::before')
+        .transform !== 'none'
+  );
+  await page.locator('[data-toggle-filters]').click();
+  const sort = page.locator('[data-menu-trigger="listing-menu-sort"]');
+  await sort.click();
+  await page.locator('#listing-menu-sort:popover-open').waitFor();
+  assert.deepEqual(await timing('.selector__chevron--editorial'), spring);
+  await page.locator('[data-menu-trigger="listing-menu-sort"][aria-expanded=true]').waitFor();
+  const chevron = sort.locator('.selector__chevron--editorial');
+  const transform = await chevron.evaluate(async el => {
+    await Promise.allSettled(el.getAnimations().map(animation => animation.finished));
+    return getComputedStyle(el).transform;
+  });
+  assert.match(transform, /^matrix\(-1,/);
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await sort.click();
+  const menu = page.locator('#listing-menu-sort:popover-open');
+  await menu.waitFor();
+  assert.equal(await menu.evaluate(el => el.getAnimations().length), 0);
+  assert.equal(await menu.evaluate(el => getComputedStyle(el).opacity), '1');
+});
+
+test('detail dialogs restore focus and survive reopening during exit', async t => {
+  const page = await open(t, '/projects/', 1280, { reducedMotion: 'no-preference' });
+  const trigger = page.locator('button[data-details-trigger]:visible').first();
+  await trigger.click();
+  const dialog = page.locator('[data-listing-dialog]');
+  assert.equal(
+    await dialog.evaluate(el => getComputedStyle(el).transitionDuration.split(', ')[1]),
+    '0.24s'
+  );
+  await dialog.evaluate(el => el.close());
+  await trigger.focus();
+  await trigger.press('Enter');
+  await dialog.evaluate(el => Promise.allSettled(el.getAnimations().map(a => a.finished)));
+  assert.ok(await dialog.locator('h3').first().isVisible());
+  await page.keyboard.press('Escape');
+  await page
+    .locator('[data-listing-dialog] [data-dialog-content]:empty')
+    .waitFor({ state: 'attached' });
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+});
