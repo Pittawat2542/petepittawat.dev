@@ -27,7 +27,7 @@ const TextareaComponent = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div
         className={cn(
-          'glass-input group w-full overflow-hidden rounded-[1.75rem] px-4 py-3 transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out',
+          'glass-input group w-full overflow-hidden rounded-[1.75rem] px-4 py-3 transition-[transform,box-shadow,border-color,background-color]',
           disabled && 'cursor-not-allowed opacity-70',
           wrapperClassName
         )}

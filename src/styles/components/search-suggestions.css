@@ -14,8 +14,8 @@
   line-height: var(--leading-body);
   font-weight: 500;
   transition:
-    background-color var(--motion-duration-fast) ease-out,
-    border-color var(--motion-duration-fast) ease-out;
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .search-badge:hover {
   background: var(--color-surface-raised);

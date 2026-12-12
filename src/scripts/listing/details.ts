@@ -31,6 +31,7 @@ export function createDetails(root: HTMLElement) {
     node.querySelectorAll('button[data-details-trigger]').forEach(button => {
       button.setAttribute('aria-expanded', 'true');
     });
+    dialog.inert = false;
     dialog.showModal();
     dialog.querySelector<HTMLElement>('[data-close-details]')?.focus();
   }
@@ -45,7 +46,14 @@ export function createDetails(root: HTMLElement) {
     active = null;
     opener?.focus();
     opener = null;
-    content.replaceChildren();
+    // Restore focus immediately. Keep the outgoing panel painted until its CSS exit ends.
+    dialog.inert = true;
+    const outgoing = content.firstChild;
+    void Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)).then(
+      () => {
+        if (!dialog.open && content.firstChild === outgoing) content.replaceChildren();
+      }
+    );
     dialog.removeAttribute('aria-labelledby');
   }
 

@@ -72,7 +72,7 @@ const InputComponent = forwardRef<HTMLInputElement, InputProps>(
         <span
           aria-hidden={isInteractive ? undefined : 'true'}
           className={cn(
-            'relative z-10 inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-white/4 text-[color:var(--white,#FFFFFF)]/80 transition-[background-color,box-shadow] duration-150 ease-out',
+            'ease-settle relative z-10 inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-white/4 text-[color:var(--white,#FFFFFF)]/80 transition-[background-color,box-shadow] duration-(--motion-duration-fast)',
             !isInteractive && 'pointer-events-none',
             isInteractive &&
               'focus-within:ring-ring/40 cursor-pointer focus-within:ring-2 focus-within:outline-none hover:bg-white/8',
@@ -94,7 +94,7 @@ const InputComponent = forwardRef<HTMLInputElement, InputProps>(
         data-size={fieldSize}
         data-disabled={disabled ? 'true' : undefined}
         className={cn(
-          'glass-input group w-full cursor-text overflow-hidden rounded-[var(--radius-control)] transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out',
+          'glass-input group w-full cursor-text overflow-hidden rounded-[var(--radius-control)] transition-[transform,box-shadow,border-color,background-color]',
           sizeClasses.wrapper,
           disabled && 'cursor-not-allowed opacity-70',
           wrapperClassName

@@ -43,8 +43,8 @@
   -webkit-backdrop-filter: var(--panel-filter);
   backdrop-filter: var(--panel-filter);
   transition:
-    border-color var(--motion-duration-fast) ease-out,
-    background-color var(--motion-duration-fast) ease-out;
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle);
   overflow: hidden;
 }
 
@@ -182,8 +182,8 @@
 .article-related-arrow {
   display: inline-flex;
   transition:
-    transform 180ms ease,
-    opacity 180ms ease;
+    transform var(--motion-duration-normal) var(--motion-spring-default),
+    opacity var(--motion-duration-fast) var(--motion-spring-settle);
   opacity: 0.72;
 }
 

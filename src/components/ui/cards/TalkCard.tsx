@@ -52,7 +52,7 @@ const TalkResourceButton: FC<TalkResourceButtonProps> = ({ resource, tint }) => 
   const label = resource.label || '';
   const icon = getTalkResourceKind(label);
   const actionClassName =
-    'group/link inline-flex min-w-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border px-4 py-3 text-[color:var(--card-accent)]/88 transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-[color:var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)]';
+    'group/link inline-flex min-w-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border px-4 py-3 text-[color:var(--card-accent)]/88 transition-[transform,border-color,background-color,color,box-shadow] hover:text-[color:var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)]';
 
   return (
     <a
@@ -79,7 +79,7 @@ const TalkResourceButton: FC<TalkResourceButtonProps> = ({ resource, tint }) => 
         )}
         <span className="min-w-0 wrap-anywhere">{label}</span>
       </span>
-      <span className="shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
+      <span className="shrink-0 transition-transform motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5">
         {isExternal ? (
           <ExternalLink size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
         ) : (
@@ -189,7 +189,7 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
             renderOverflow={hiddenResourceCount => (
               <button
                 type="button"
-                className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
+                className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
                 style={{
                   borderColor: tint(58),
                   background: 'var(--color-surface)',

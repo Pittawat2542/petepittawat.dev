@@ -285,10 +285,10 @@ import '@/styles/components/prose.css';
     font-weight: 600;
     cursor: pointer;
     transition:
-      transform 160ms ease,
-      border-color 160ms ease,
-      background 160ms ease,
-      color 160ms ease;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background var(--motion-duration-fast) var(--motion-spring-settle),
+      color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .article-body :global(.code-copy-button::after) {
@@ -300,8 +300,8 @@ import '@/styles/components/prose.css';
     background: currentColor;
     opacity: 0.6;
     transition:
-      opacity 160ms ease,
-      transform 160ms ease;
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .article-body :global(.code-copy-button:hover) {

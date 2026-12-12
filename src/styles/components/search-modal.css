@@ -35,8 +35,8 @@
   background: var(--color-surface);
   color: var(--text-secondary);
   transition:
-    background-color var(--motion-duration-fast) ease-out,
-    color var(--motion-duration-fast) ease-out;
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .search-modal__close:hover {
   background: var(--color-surface-raised);
@@ -78,7 +78,7 @@
   color: var(--text-secondary);
   font-size: var(--type-meta);
   line-height: var(--leading-body);
-  transition: background-color var(--motion-duration-fast) ease-out;
+  transition: background-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .search-type-chip:hover {
   background: var(--color-surface-raised);

@@ -22,8 +22,8 @@
   background: var(--color-surface);
   color: var(--text-secondary);
   transition:
-    background-color var(--motion-duration-fast) ease-out,
-    border-color var(--motion-duration-fast) ease-out;
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .dialog-close:hover {
   background: var(--color-surface-raised);

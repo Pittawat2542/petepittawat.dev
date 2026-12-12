@@ -18,7 +18,7 @@ const BlogCardMetaComponent: FC<BlogCardMetaProps> = ({
   tone = 'default',
 }) => {
   return (
-    <div className="type-meta flex flex-wrap items-center gap-2 text-white/75 transition-colors duration-300 group-hover:text-white/90">
+    <div className="type-meta ease-settle flex flex-wrap items-center gap-2 text-white/75 transition-colors duration-(--motion-duration-fast) group-hover:text-white/90">
       <div className="inline-flex items-center gap-2 tracking-wide uppercase md:gap-2">
         <Calendar
           size={14}

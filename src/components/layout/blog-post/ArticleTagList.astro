@@ -44,9 +44,9 @@ const { tags } = Astro.props as Props;
     font-weight: 600;
     text-decoration: none;
     transition:
-      transform 160ms ease,
-      border-color 160ms ease,
-      background-color 160ms ease;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background-color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .article-tag-pill:hover {

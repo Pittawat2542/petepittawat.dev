@@ -56,7 +56,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
                 onTagSelect('#' + tag.name);
               }}
               className={cn(
-                'search-badge flex items-center justify-between gap-2 text-left transition-all sm:justify-start',
+                'search-badge flex items-center justify-between gap-2 text-left transition-colors sm:justify-start',
                 isMatched
                   ? 'border-accent/40 bg-accent/10 text-accent font-semibold'
                   : 'border-white/10 bg-white/5 text-white/70'

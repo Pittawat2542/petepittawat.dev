@@ -13,9 +13,10 @@
   line-height: var(--leading-control);
   text-decoration: none;
   transition:
-    color var(--motion-duration-fast) ease-out,
-    background-color var(--motion-duration-fast) ease-out,
-    border-color var(--motion-duration-fast) ease-out;
+    scale var(--motion-duration-normal) var(--motion-spring-default),
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .site-button--primary {
   background: var(--color-primary);
@@ -72,6 +73,12 @@
 .site-button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-button:active:not(:focus-visible, :disabled, [aria-disabled='true']) {
+    scale: 0.98;
+    transition-duration: var(--motion-duration-press);
+  }
 }
 .site-button:disabled,
 .site-button[aria-disabled='true'] {

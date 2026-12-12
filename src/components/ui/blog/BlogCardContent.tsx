@@ -37,7 +37,7 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
   presentation = 'standard',
 }) => {
   const titleClassName = [
-    'type-card-title font-semibold transition-colors duration-200',
+    'type-card-title font-semibold transition-colors duration-(--motion-duration-fast) ease-settle',
     presentation === 'compact' ? 'line-clamp-3' : '',
     tone === 'editorial'
       ? 'text-white group-hover:text-[color:var(--card-accent,var(--accent))]'
@@ -46,9 +46,9 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
   const excerptClassName =
     tone === 'editorial'
       ? presentation === 'compact'
-        ? 'line-clamp-2 text-left type-body text-white/66 transition-colors duration-200 group-hover:text-white/82'
-        : 'line-clamp-3 text-left type-body text-white/68 transition-colors duration-200 group-hover:text-white/84'
-      : 'line-clamp-3 text-left type-body text-[color:var(--white)]/78 transition-colors duration-200 group-hover:text-[color:var(--white,#ffffff)]/92';
+        ? 'line-clamp-2 text-left type-body text-white/66 transition-colors duration-(--motion-duration-fast) ease-settle group-hover:text-white/82'
+        : 'line-clamp-3 text-left type-body text-white/68 transition-colors duration-(--motion-duration-fast) ease-settle group-hover:text-white/84'
+      : 'line-clamp-3 text-left type-body text-[color:var(--white)]/78 transition-colors duration-(--motion-duration-fast) ease-settle group-hover:text-[color:var(--white,#ffffff)]/92';
 
   return (
     <div
@@ -62,8 +62,8 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
         <div
           className={
             tone === 'editorial'
-              ? 'type-caption flex items-center gap-2 tracking-[0.15em] text-white/48 uppercase transition-all duration-200 group-hover:text-white/72 md:gap-2 md:text-xs'
-              : 'type-caption flex items-center gap-2 tracking-[0.15em] text-white/60 uppercase transition-all duration-200 group-hover:text-white/75 md:gap-2 md:text-xs'
+              ? 'type-caption ease-settle flex items-center gap-2 tracking-[0.15em] text-white/48 uppercase transition-colors duration-(--motion-duration-fast) group-hover:text-white/72 md:gap-2 md:text-xs'
+              : 'type-caption ease-settle flex items-center gap-2 tracking-[0.15em] text-white/60 uppercase transition-colors duration-(--motion-duration-fast) group-hover:text-white/75 md:gap-2 md:text-xs'
           }
         >
           <BlogCardTag

@@ -42,7 +42,7 @@
   margin-inline-start: auto;
   width: 1rem;
   height: 1rem;
-  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+  transition: transform var(--motion-duration-normal) var(--motion-spring-default);
 }
 
 .toc-card[open] .toc-summary__chevron {
@@ -97,11 +97,11 @@
   line-height: var(--leading-body);
   text-decoration: none;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    transform var(--motion-duration-normal) var(--motion-spring-default);
 }
 
 .toc-root .toc-link:hover {

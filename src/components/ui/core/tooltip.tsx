@@ -11,8 +11,8 @@ const TooltipComponent: FC<TooltipProps> = ({ content, children, side = 'top' })
   const id = useId();
   const position =
     side === 'top'
-      ? 'bottom-full mb-2 left-1/2 -translate-x-1/2'
-      : 'top-full mt-2 left-1/2 -translate-x-1/2';
+      ? 'bottom-full mb-2 origin-bottom left-1/2 -translate-x-1/2'
+      : 'top-full mt-2 origin-top left-1/2 -translate-x-1/2';
 
   return (
     <span className="group/tt relative inline-flex" aria-describedby={id}>
@@ -24,8 +24,8 @@ const TooltipComponent: FC<TooltipProps> = ({ content, children, side = 'top' })
           'pointer-events-none absolute z-[2000] rounded-md px-2 py-1 text-xs whitespace-nowrap',
           'bg-[color:var(--black)] text-[color:var(--white)] shadow-lg ring-1 ring-[color:var(--white)]/10',
           'saturate-150 backdrop-blur-lg md:backdrop-blur-xl',
-          'opacity-0 transition-opacity duration-150',
-          'group-focus-within/tt:opacity-100 group-hover/tt:opacity-100',
+          'opacity-0 transition-[opacity,scale] duration-(--motion-duration-fast) motion-safe:scale-95',
+          'group-focus-within/tt:opacity-100 group-focus-within/tt:transition-none group-hover/tt:opacity-100 motion-safe:group-focus-within/tt:scale-100 motion-safe:group-hover/tt:scale-100 motion-safe:group-hover/tt:duration-(--motion-duration-normal)',
           position
         )}
       >

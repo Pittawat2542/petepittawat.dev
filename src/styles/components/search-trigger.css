@@ -3,9 +3,9 @@
   overflow: hidden;
   isolation: isolate;
   transition:
-    border-color var(--motion-duration-fast) var(--motion-ease-standard),
-    background-color var(--motion-duration-fast) var(--motion-ease-standard),
-    color var(--motion-duration-fast) var(--motion-ease-standard);
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .search-trigger svg,
@@ -22,7 +22,7 @@
   corner-shape: inherit;
   background: color-mix(in oklab, var(--white, #f9fafb) 6%, transparent);
   opacity: 0;
-  transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);
+  transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .search-trigger--navbar:hover::before,
@@ -35,28 +35,14 @@
   .search-trigger--navbar::before {
     transition: none !important;
   }
-
-  button:hover .lucide-search,
-  a:hover .lucide-search {
-    animation: none !important;
-  }
 }
 
-/* Search trigger icon microinteraction. */
-@keyframes wobble-subtle {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .search-trigger svg {
+    transition: transform var(--motion-duration-fast) var(--motion-spring-default);
   }
-  25% {
-    transform: rotate(-8deg) scale(1.06);
-  }
-  75% {
-    transform: rotate(8deg) scale(1.06);
-  }
-}
 
-button:hover .lucide-search,
-a:hover .lucide-search {
-  animation: wobble-subtle 0.5s ease-in-out;
+  .search-trigger:hover svg {
+    transform: rotate(-6deg);
+  }
 }

@@ -372,7 +372,7 @@
   padding: var(--space-5) var(--space-3);
   color: inherit;
   border-radius: var(--radius-control);
-  transition: background-color var(--motion-duration-fast);
+  transition: background-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .research-map-artifact:first-child .research-map-artifact__link {

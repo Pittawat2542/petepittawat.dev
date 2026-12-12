@@ -7,6 +7,7 @@
 
 @theme {
   --spacing: var(--space-1);
+  --ease-settle: var(--motion-spring-settle);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -58,8 +59,8 @@
   --text-4xl--line-height: var(--leading-tight);
 
   --animate-shake: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-accordion-down: accordion-down var(--motion-duration-normal) var(--motion-spring-settle);
+  --animate-accordion-up: accordion-up var(--motion-duration-fast) var(--motion-spring-settle);
 
   @keyframes shake {
     10%,
@@ -197,7 +198,7 @@
 }
 
 @utility hover-card {
-  transition: border-color var(--motion-duration-fast) ease-out;
+  transition: border-color var(--motion-duration-fast) var(--motion-spring-settle);
   &:hover {
     border-color: var(--border-selected);
   }
@@ -314,8 +315,8 @@
   background: var(--color-surface);
   color: var(--text-primary);
   transition:
-    border-color var(--motion-duration-fast) ease-out,
-    background-color var(--motion-duration-fast) ease-out;
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle);
   &:hover:not(:disabled) {
     border-color: var(--border-strong);
     background: var(--color-surface-raised);
@@ -335,8 +336,8 @@
   border: 1px solid var(--border-default);
   background: var(--color-surface);
   transition:
-    border-color var(--motion-duration-fast) ease-out,
-    box-shadow var(--motion-duration-fast) ease-out;
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   &:hover {
     border-color: var(--border-strong);
   }
@@ -355,8 +356,8 @@
   border: 1px solid var(--border-default);
   background: var(--color-surface);
   transition:
-    border-color var(--motion-duration-fast) ease-out,
-    box-shadow var(--motion-duration-fast) ease-out;
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   &:hover {
     border-color: var(--border-strong);
   }
@@ -380,7 +381,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
-  transition: background-color var(--motion-duration-fast) ease-out;
+  transition: background-color var(--motion-duration-fast) var(--motion-spring-settle);
   &:is(:hover, :focus-visible) {
     background: var(--surface-card-hover);
     color: var(--text-primary);
@@ -402,7 +403,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
-  transition: background-color var(--motion-duration-fast) ease-out;
+  transition: background-color var(--motion-duration-fast) var(--motion-spring-settle);
   &:is(:hover, :focus-visible) {
     background: var(--surface-card-hover);
     color: var(--text-primary);
@@ -480,7 +481,7 @@
     -webkit-mask-composite: xor;
     animation: rotate-border 8s linear infinite;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
   }
   &:hover::before {
     opacity: 1;
@@ -510,43 +511,13 @@
     view-transition-name: root;
   }
 
-  /* Customize the global cross-fade timing slightly */
+  /* Crossfade content without moving the shared navigation. */
   ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: var(--motion-duration-normal);
-    animation-timing-function: var(--motion-ease-standard);
-  }
-
-  /* Optional: subtle content slide-in for the main area */
+  ::view-transition-new(root),
+  ::view-transition-old(page),
   ::view-transition-new(page) {
-    animation-name: vt-page-in;
-    animation-duration: var(--motion-duration-slow);
-    animation-timing-function: var(--motion-ease-emphasized);
-  }
-  ::view-transition-old(page) {
-    animation-name: vt-page-out;
     animation-duration: var(--motion-duration-normal);
-    animation-timing-function: var(--motion-ease-decelerate);
-  }
-  @keyframes vt-page-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px) scale(0.995);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-  @keyframes vt-page-out {
-    from {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(4px) scale(0.997);
-    }
+    animation-timing-function: var(--motion-spring-settle);
   }
 
   /* Keep shared elements layered above page content during transitions */
@@ -587,7 +558,7 @@
   a {
     color: var(--accent);
     text-decoration: none;
-    transition: color 0.2s ease-in-out;
+    transition: color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   /* Ensure hand cursor on interactive controls */
@@ -603,8 +574,8 @@
     background-position: 0 100%;
     background-size: 0% 2px;
     transition:
-      color 120ms ease-out,
-      background-size 140ms ease-out;
+      color var(--motion-duration-fast) var(--motion-spring-settle),
+      background-size var(--motion-duration-fast) var(--motion-spring-settle);
   }
   .link-underline:hover,
   .link-underline:focus-visible {
@@ -681,7 +652,7 @@
     padding: var(--space-2) var(--space-4);
     z-index: 100;
     transform: translateY(-100%);
-    transition: transform 0.3s ease-in-out;
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
     will-change: transform;
   }
 
@@ -711,8 +682,8 @@
     opacity: 0.96;
     transform: translateY(6px);
     transition:
-      opacity 180ms ease-out,
-      transform 180ms ease-out;
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
     will-change: transform, opacity;
   }
   .reveal-visible {
@@ -784,7 +755,7 @@
 
   /* Enhanced micro-interactions */
   .hover-lift {
-    transition: transform 200ms ease-out;
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .hover-lift:hover {
@@ -792,32 +763,36 @@
   }
 
   .hover-scale {
-    transition: transform 200ms ease-out;
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .hover-scale:hover {
-    transform: scale(1.05);
+    transform: scale(1.02);
+  }
+
+  .active-scale {
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .active-scale:active {
-    transform: scale(0.95);
-    transition: transform 100ms ease-out;
+    transform: scale(0.98);
+    transition-duration: var(--motion-duration-press);
   }
 
   /* Filter-specific enhancements */
   .filter-chip-enter {
-    animation: scale-in 200ms ease-out;
+    animation: scale-in var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .filter-chip-exit {
-    animation: scale-in 200ms ease-out reverse;
+    animation: scale-in var(--motion-duration-fast) var(--motion-spring-settle) reverse;
   }
 
   /* Enhanced card microanimations */
   .card-hover-lift {
     transition:
-      transform 220ms cubic-bezier(0.2, 0, 0, 1),
-      box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .card-hover-lift:hover {
@@ -827,8 +802,8 @@
 
   .card-subtle-lift {
     transition:
-      transform 250ms ease-out,
-      box-shadow 250ms ease-out;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .card-subtle-lift:hover {
@@ -867,7 +842,7 @@
 
   /* Blog card specific animations */
   .blog-card {
-    transition: border-color var(--motion-duration-fast) ease-out;
+    transition: border-color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .blog-card:hover {
@@ -896,10 +871,10 @@
     -webkit-backdrop-filter: blur(16px);
     /* Ensure all transitions use the same timing function and duration */
     transition:
-      transform 280ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      box-shadow 280ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      border-color 280ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      background 280ms cubic-bezier(0.22, 0.7, 0.36, 1);
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background var(--motion-duration-fast) var(--motion-spring-settle);
     /* Ensure border is properly clipped during animations */
     will-change: transform, border-color, box-shadow;
     /* Add containment to prevent paint issues */
@@ -959,8 +934,8 @@
     pointer-events: none;
     /* Use the same timing function for all transitions */
     transition:
-      opacity 360ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      transform 360ms cubic-bezier(0.22, 0.7, 0.36, 1);
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
     mix-blend-mode: screen;
     z-index: 1;
     /* Ensure layers are properly clipped during animations */
@@ -999,8 +974,8 @@
     pointer-events: none;
     /* Use the same timing function for all transitions */
     transition:
-      opacity 400ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      transform 420ms cubic-bezier(0.22, 0.7, 0.36, 1);
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
     z-index: 1;
     /* Ensure bubble is clipped within card boundaries */
     clip-path: circle(50% at center);
@@ -1055,9 +1030,9 @@
     gap: var(--space-3);
     /* Use the same timing function for all transitions */
     transition:
-      border-color 280ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      background 280ms cubic-bezier(0.22, 0.7, 0.36, 1),
-      color 280ms cubic-bezier(0.22, 0.7, 0.36, 1);
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background var(--motion-duration-fast) var(--motion-spring-settle),
+      color var(--motion-duration-fast) var(--motion-spring-settle);
     /* Ensure the footer maintains the card shape */
     border-radius: inherit;
     clip-path: inherit;
@@ -1084,7 +1059,7 @@
     opacity: 0;
     transform: translateX(-120%) skewX(-8deg);
     /* Use the same timing function for all transitions */
-    transition: opacity 280ms cubic-bezier(0.22, 0.7, 0.36, 1);
+    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
     pointer-events: none;
   }
 
@@ -1113,11 +1088,11 @@
       color-mix(in oklab, var(--card-accent-resolved) 48%, rgba(255, 255, 255, 0.18));
     box-shadow: 0 12px 26px -18px var(--chip-shadow);
     transition:
-      transform 240ms ease,
-      background 240ms ease,
-      border-color 220ms ease,
-      color 220ms ease,
-      box-shadow 240ms ease;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      background var(--motion-duration-fast) var(--motion-spring-settle),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      color var(--motion-duration-fast) var(--motion-spring-settle),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .aurora-chip:hover,
@@ -1151,7 +1126,7 @@
   }
 
   .aurora-chip--icon svg {
-    transition: transform 220ms ease;
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .aurora-card:hover .aurora-chip--icon svg,
@@ -1166,10 +1141,10 @@
     overflow: hidden;
     isolation: isolate;
     transition:
-      transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
-      box-shadow 320ms ease,
-      border-color 260ms ease,
-      background 320ms ease;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .glass-entry::before,
@@ -1181,8 +1156,8 @@
     opacity: 0;
     pointer-events: none;
     transition:
-      opacity 360ms ease,
-      transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
     z-index: 0;
   }
 
@@ -1225,7 +1200,7 @@
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(circle at 80% -10%, rgba(255, 255, 255, 0.22), transparent 62%);
-    transition: opacity 360ms ease;
+    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
     z-index: 1;
   }
 
@@ -1247,9 +1222,9 @@
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     transition:
-      border-color 260ms ease,
-      background-color 260ms ease,
-      color 200ms ease;
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background-color var(--motion-duration-fast) var(--motion-spring-settle),
+      color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .glass-entry:hover .glass-entry__footer,
@@ -1272,7 +1247,7 @@
     mix-blend-mode: screen;
     opacity: 0;
     transform: translateX(-120%) skewX(-8deg);
-    transition: opacity 220ms ease;
+    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
     pointer-events: none;
   }
 
@@ -1284,8 +1259,8 @@
 
   .glass-entry__footer .arrow-hint {
     transition:
-      transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
-      filter 220ms ease;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      filter var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .glass-entry:hover .glass-entry__footer .arrow-hint,
@@ -1425,9 +1400,9 @@
     stroke-dashoffset: 100;
     opacity: 0;
     transition:
-      stroke-dashoffset 220ms ease-out,
-      opacity 120ms ease-out,
-      stroke 120ms ease-out;
+      stroke-dashoffset var(--motion-duration-fast) var(--motion-spring-settle),
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      stroke var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   /* Hover/focus trace */
@@ -1448,9 +1423,9 @@
     position: relative;
     overflow: hidden;
     transition:
-      transform 200ms ease-out,
-      box-shadow 200ms ease-out,
-      background-color 200ms ease-out;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+      background-color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .btn-ripple::after {
@@ -1459,18 +1434,18 @@
     inset: 0;
     background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1), transparent 50%);
     transform: scale(0);
-    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
     border-radius: inherit;
   }
 
   .btn-ripple:active::after {
     transform: scale(2);
-    transition: transform 150ms ease-out;
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   /* Icon animations */
   .icon-bounce:hover {
-    animation: icon-bounce 420ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: icon-bounce var(--motion-duration-emphasized) var(--motion-spring-accent);
   }
 
   @keyframes icon-bounce {
@@ -1493,8 +1468,8 @@
   .link-glow {
     position: relative;
     transition:
-      transform 200ms ease-out,
-      text-shadow 200ms ease-out;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      text-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .link-glow:hover {
@@ -1506,7 +1481,7 @@
   .stagger-fade-in {
     opacity: 0;
     transform: translateY(20px);
-    animation: fade-slide-up 600ms ease-out forwards;
+    animation: fade-slide-up var(--motion-duration-slow) var(--motion-spring-settle) forwards;
   }
 
   .stagger-fade-in:nth-child(1) {
@@ -1548,7 +1523,8 @@
   .page-enter {
     opacity: 0;
     transform: translateY(30px);
-    animation: page-enter-animation 800ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: page-enter-animation var(--motion-duration-normal) var(--motion-spring-settle)
+      forwards;
   }
 
   @keyframes page-enter-animation {
@@ -1563,8 +1539,8 @@
     opacity: 0.96;
     transform: translateY(8px);
     transition:
-      opacity 220ms ease-out,
-      transform 220ms ease-out;
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .section-reveal.visible {
@@ -1577,8 +1553,8 @@
     opacity: 0.96;
     transform: translateY(6px);
     transition:
-      opacity 180ms ease-out,
-      transform 180ms ease-out;
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
     will-change: transform, opacity;
   }
   .reveal-visible {
@@ -1589,9 +1565,9 @@
   /* Glass morphism hover enhancements */
   .glass-hover-enhance {
     transition:
-      backdrop-filter 300ms cubic-bezier(0.4, 0, 0.2, 1),
-      border-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
-      box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter var(--motion-duration-fast) var(--motion-spring-settle),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .glass-hover-enhance:hover {
@@ -1606,8 +1582,8 @@
   /* Magnetic button effect */
   .btn-magnetic {
     transition:
-      transform 200ms ease-out,
-      box-shadow 200ms ease-out;
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
     transform-style: preserve-3d;
   }
 
@@ -1620,8 +1596,8 @@
     transform: translateY(0);
     box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.2);
     transition:
-      transform 100ms ease-out,
-      box-shadow 100ms ease-out;
+      transform var(--motion-duration-press) var(--motion-spring-settle),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   /* Core Web Vitals optimizations */
@@ -1691,25 +1667,13 @@
       animation-iteration-count: 1 !important;
       background-attachment: initial !important;
       scroll-behavior: auto !important;
-      transition-delay: 0s !important;
-      transition-duration: 0.01ms !important;
+      transition: none !important;
     }
 
     /* Disable ambient background animations */
     body::before,
     body::after {
       animation: none !important;
-    }
-
-    /* Keep essential transitions but reduce duration */
-    .glass-card,
-    .glass-surface,
-    .glass-surface-elevated,
-    .glass-surface-premium,
-    .glass-button {
-      transition:
-        box-shadow 0.01ms ease,
-        border-color 0.01ms ease !important;
     }
 
     .hover-lift:hover,
@@ -1853,8 +1817,8 @@
   display: grid;
   grid-template-rows: 0fr;
   transition:
-    grid-template-rows 280ms ease,
-    opacity 220ms ease;
+    grid-template-rows var(--motion-duration-fast) var(--motion-spring-settle),
+    opacity var(--motion-duration-fast) var(--motion-spring-settle);
   opacity: 0.6;
   overflow: hidden;
 }
@@ -1876,9 +1840,9 @@
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transition:
-    backdrop-filter 200ms ease,
-    box-shadow 200ms ease,
-    border-color 200ms ease;
+    backdrop-filter var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .glass-nav[data-scrolled='true'] {
   -webkit-backdrop-filter: blur(18px);

@@ -34,10 +34,7 @@ const progress = Math.round((currentPart / series.totalParts) * 100);
         Part {currentPart} of {series.totalParts}
       </span>
       <div class="h-2 flex-1 rounded-full bg-[color:var(--white)]/20">
-        <div
-          class="h-2 rounded-full bg-[color:var(--accent)] transition-all duration-300"
-          style={`width: ${progress}%`}
-        ></div>
+        <div class="h-2 rounded-full bg-[color:var(--accent)]" style={`width: ${progress}%`}></div>
       </div>
       <span class="font-medium text-[color:var(--white)]/60">{progress}%</span>
     </div>
@@ -48,7 +45,7 @@ const progress = Math.round((currentPart / series.totalParts) * 100);
     {previousPost ? (
       <a
         href={getBlogPostDestination(previousPost)}
-        class="flex items-center gap-2 rounded-lg bg-[color:var(--accent)]/20 px-4 py-2 text-sm font-medium text-[color:var(--accent)] transition-colors duration-200 hover:bg-[color:var(--accent)]/30"
+        class="flex items-center gap-2 rounded-lg bg-[color:var(--accent)]/20 px-4 py-2 text-sm font-medium text-[color:var(--accent)] transition-colors duration-(--motion-duration-fast) ease-settle hover:bg-[color:var(--accent)]/30"
       >
         <ChevronLeft className="h-4 w-4" />
         Previous
@@ -63,7 +60,7 @@ const progress = Math.round((currentPart / series.totalParts) * 100);
     {nextPost ? (
       <a
         href={getBlogPostDestination(nextPost)}
-        class="flex items-center gap-2 rounded-lg bg-[color:var(--accent)]/20 px-4 py-2 text-sm font-medium text-[color:var(--accent)] transition-colors duration-200 hover:bg-[color:var(--accent)]/30"
+        class="flex items-center gap-2 rounded-lg bg-[color:var(--accent)]/20 px-4 py-2 text-sm font-medium text-[color:var(--accent)] transition-colors duration-(--motion-duration-fast) ease-settle hover:bg-[color:var(--accent)]/30"
       >
         Next
         <ChevronRight className="h-4 w-4" />

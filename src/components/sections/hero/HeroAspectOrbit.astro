@@ -54,7 +54,7 @@ import { orbitAspects } from '@/components/sections/hero/hero-data';
       rotate(var(--orbit-start-inverse));
     animation: hero-aspect-orbit var(--orbit-duration, 8s) ease-in-out infinite alternate;
     animation-delay: var(--orbit-delay, 0ms);
-    transition: filter 320ms ease;
+    transition: filter var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .hero-aspect-star__core {
@@ -64,7 +64,7 @@ import { orbitAspects } from '@/components/sections/hero/hero-data';
     height: 100%;
     place-items: center;
     transform: scale(1);
-    transition: transform 320ms var(--motion-ease-decelerate);
+    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .hero-aspect-star__spark {
@@ -132,8 +132,8 @@ import { orbitAspects } from '@/components/sections/hero/hero-data';
     transform: translate(var(--label-shift-x), var(--label-shift-y)) scale(0.94);
     transform-origin: var(--label-origin-x) var(--label-origin-y);
     transition:
-      opacity 220ms ease,
-      transform 320ms var(--motion-ease-decelerate);
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .hero-aspect-star__label span,

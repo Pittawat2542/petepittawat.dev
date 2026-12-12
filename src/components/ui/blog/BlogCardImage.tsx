@@ -45,8 +45,8 @@ const BlogCardImageComponent: FC<BlogCardImageProps> = ({
       renderMode="background"
       className={
         tone === 'editorial'
-          ? 'rounded-none border-0 shadow-none transition-transform duration-500 ease-out group-hover:scale-[1.02]'
-          : 'rounded-none border-0 shadow-none transition-transform duration-700 ease-out group-hover:scale-[1.025] group-hover:rotate-[0.25deg]'
+          ? 'ease-settle rounded-none border-0 shadow-none transition-transform duration-(--motion-duration-slow) motion-safe:group-hover:scale-[1.02]'
+          : 'ease-settle rounded-none border-0 shadow-none transition-transform duration-(--motion-duration-slow) motion-safe:group-hover:scale-[1.02] motion-safe:group-hover:rotate-[0.25deg]'
       }
     />
   );

@@ -16,11 +16,11 @@
   font-weight: 650;
   box-shadow: var(--listing-control-shadow);
   transition:
-    transform var(--motion-duration-fast) var(--motion-ease-decelerate),
-    border-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    background var(--motion-duration-fast) var(--motion-ease-decelerate),
-    box-shadow var(--motion-duration-fast) var(--motion-ease-decelerate),
-    color var(--motion-duration-fast) var(--motion-ease-decelerate);
+    transform var(--motion-duration-normal) var(--motion-spring-default),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle);
   cursor: text;
 }
 
@@ -53,8 +53,8 @@
   border-radius: var(--radius-control);
   cursor: pointer;
   transition:
-    color var(--motion-duration-fast),
-    background-color var(--motion-duration-fast);
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .editorial-tag-combobox__chevron-btn:hover {
@@ -95,8 +95,8 @@
   color: var(--filter-pane-control-muted);
   cursor: pointer;
   transition:
-    color var(--motion-duration-fast),
-    background-color var(--motion-duration-fast);
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .editorial-tag-combobox__chip-remove:hover {

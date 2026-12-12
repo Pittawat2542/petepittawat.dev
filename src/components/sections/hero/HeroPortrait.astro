@@ -17,7 +17,7 @@ import HeroGalaxy from '@/components/sections/hero/HeroGalaxy.astro';
       decoding="async"
       widths={[224, 384, 448, 640]}
       sizes="(min-width: 768px) 20.8rem, 9rem"
-      class="hero-avatar__image avatar-round no-cv relative mx-auto w-full max-w-[9rem] object-cover ring-2 ring-[color:var(--white)]/15 transition-all duration-300 ease-out will-change-transform group-hover:ring-[color:var(--accent)]/60 md:mx-0 md:max-w-[20.8rem]"
+      class="hero-avatar__image avatar-round no-cv relative mx-auto w-full max-w-[9rem] object-cover ring-2 ring-[color:var(--white)]/15 group-hover:ring-[color:var(--accent)]/60 md:mx-0 md:max-w-[20.8rem]"
     />
   </div>
 </div>
@@ -42,7 +42,7 @@ import HeroGalaxy from '@/components/sections/hero/HeroGalaxy.astro';
   .hero-avatar__image {
     transition-property: transform, box-shadow, filter, border-color;
     transition-duration: var(--motion-duration-normal);
-    transition-timing-function: cubic-bezier(0.2, 0.65, 0.25, 1);
+    transition-timing-function: var(--motion-spring-default);
     animation: hero-avatar-image-enter 760ms var(--motion-ease-decelerate) 140ms backwards;
   }
 

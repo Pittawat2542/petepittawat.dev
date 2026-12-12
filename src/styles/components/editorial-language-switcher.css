@@ -37,12 +37,12 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition:
-    transform var(--motion-duration-fast) var(--motion-ease-decelerate),
-    color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    background-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    border-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    box-shadow var(--motion-duration-fast) var(--motion-ease-decelerate),
-    opacity var(--motion-duration-fast) var(--motion-ease-decelerate);
+    transform var(--motion-duration-normal) var(--motion-spring-default),
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    opacity var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .language-switcher__option--toolbar {
@@ -110,4 +110,29 @@
   .language-switcher__full-label {
     display: inline;
   }
+}
+
+/* The archive switches between two equal-width languages in place. */
+.language-switcher__track--toolbar.language-switcher__track--editorial {
+  position: relative;
+  isolation: isolate;
+}
+.language-switcher__track--toolbar.language-switcher__track--editorial::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--space-1);
+  inset-inline-start: var(--space-1);
+  width: calc((100% - 3 * var(--space-1)) / 2);
+  border: 1px solid var(--border-selected);
+  border-radius: var(--listing-control-radius);
+  background: var(--surface-selected);
+  transition: transform var(--motion-duration-normal) var(--motion-spring-default);
+}
+.language-switcher__track--toolbar:has(> :last-child[aria-current='true'])::before {
+  transform: translateX(calc(100% + var(--space-1)));
+}
+.language-switcher__option--toolbar.language-switcher__option--active-editorial {
+  background: transparent;
+  border-color: transparent;
 }

@@ -32,7 +32,7 @@ const DropdownMenuSubTrigger = forwardRef<
   >
     {children}
     <ChevronRight
-      className="ml-auto h-4 w-4 transition-transform group-hover:translate-x-0.5"
+      className="ml-auto h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5"
       aria-hidden="true"
     />
   </DropdownMenuPrimitive.SubTrigger>

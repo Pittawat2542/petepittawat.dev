@@ -12,8 +12,8 @@
   -webkit-backdrop-filter: var(--brand-nav-filter);
   backdrop-filter: var(--brand-nav-filter);
   transition:
-    background-color var(--motion-duration-normal) var(--motion-ease-standard),
-    border-color var(--motion-duration-normal) var(--motion-ease-standard);
+    background-color var(--motion-duration-normal) var(--motion-spring-settle),
+    border-color var(--motion-duration-normal) var(--motion-spring-settle);
 }
 
 .site-header[data-scrolled='true'] {
@@ -74,8 +74,8 @@
   color: var(--nav-link-color);
   outline: none;
   transition:
-    color var(--motion-duration-fast) var(--motion-ease-standard),
-    background-color var(--motion-duration-fast) var(--motion-ease-standard);
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .site-nav__link::after {
@@ -89,9 +89,8 @@
   opacity: 0;
   transform: scaleX(0.7);
   transition:
-    opacity var(--motion-duration-fast) var(--motion-ease-standard),
-    transform var(--motion-duration-fast) var(--motion-ease-standard),
-    height var(--motion-duration-fast) var(--motion-ease-standard);
+    opacity var(--motion-duration-fast) var(--motion-spring-settle),
+    transform var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .site-nav__link:hover,
@@ -156,9 +155,9 @@
   align-items: center;
   justify-content: center;
   transition:
-    border-color var(--motion-duration-fast) var(--motion-ease-standard),
-    background-color var(--motion-duration-fast) var(--motion-ease-standard),
-    color var(--motion-duration-fast) var(--motion-ease-standard);
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .site-header__actions .menu-toggle__icon span {

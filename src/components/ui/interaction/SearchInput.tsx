@@ -95,7 +95,7 @@ const SearchInputComponent: FC<SearchInputProps> = ({
       {/* Glass container */}
       <div
         className={cn(
-          'group relative flex w-full items-center overflow-hidden rounded-[var(--radius-control)] transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out',
+          'group relative flex w-full items-center overflow-hidden rounded-[var(--radius-control)] transition-[transform,box-shadow,border-color,background-color]',
           isEditorial ? 'search-input__surface--editorial' : 'glass-input',
           sizeConfig.wrapper
         )}
@@ -105,7 +105,7 @@ const SearchInputComponent: FC<SearchInputProps> = ({
         {/* Search icon */}
         <span
           className={cn(
-            'relative z-10 inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] transition-[color,opacity,background-color] duration-150 ease-out',
+            'ease-settle relative z-10 inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] transition-[color,opacity,background-color] duration-(--motion-duration-fast)',
             isEditorial
               ? 'search-input__icon--editorial'
               : 'bg-white/4 text-[color:var(--white,#FFFFFF)]/80',
@@ -158,7 +158,7 @@ const SearchInputComponent: FC<SearchInputProps> = ({
             data-clear-query={staticControls ? '' : undefined}
             hidden={!value}
             className={cn(
-              'focus-visible:ring-ring/50 relative z-10 inline-flex items-center justify-center rounded-[var(--radius-control)] transition-all duration-150 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+              'focus-visible:ring-ring/50 ease-settle relative z-10 inline-flex items-center justify-center rounded-[var(--radius-control)] transition-colors duration-(--motion-duration-fast) focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
               isEditorial
                 ? 'search-input__clear--editorial'
                 : 'bg-white/6 text-[color:var(--white,#FFFFFF)]/70 hover:bg-white/14 hover:text-white focus-visible:ring-offset-[rgba(8,12,22,0.85)]',

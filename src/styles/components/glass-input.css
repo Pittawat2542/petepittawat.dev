@@ -8,8 +8,8 @@
   background: var(--color-surface);
   border: 1px solid var(--border-default);
   transition:
-    border-color var(--motion-duration-fast) ease-out,
-    box-shadow var(--motion-duration-fast) ease-out;
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
 }
 .glass-input:hover {
   border-color: var(--border-strong);

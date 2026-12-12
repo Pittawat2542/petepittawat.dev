@@ -42,7 +42,7 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
     background-image: var(--brand-orbit-glow);
     filter: var(--brand-orbit-blur);
     opacity: 0.76;
-    transition: opacity 420ms var(--motion-ease-decelerate);
+    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   .hero-galaxy__orbit {
@@ -67,10 +67,10 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
     mask-image: var(--hero-orbit-mask);
     transform: translate(-50%, -50%) rotate(var(--rotate, 0deg));
     transition:
-      border-color 360ms ease,
-      box-shadow 360ms ease,
-      opacity 360ms ease,
-      transform 720ms var(--motion-ease-decelerate);
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
     animation: hero-orbit-enter 980ms var(--motion-ease-decelerate) backwards;
   }
 
@@ -140,9 +140,9 @@ import { galaxyComets, galaxyStars } from '@/components/sections/hero/hero-data'
     translate: -50% -50%;
     transform: scale(1);
     transition:
-      opacity 280ms ease var(--delay, 0ms),
-      transform 620ms var(--motion-ease-decelerate) var(--delay, 0ms),
-      filter 320ms ease var(--delay, 0ms);
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default),
+      filter var(--motion-duration-fast) var(--motion-spring-settle);
     animation:
       hero-star-enter 760ms var(--motion-ease-decelerate) calc(var(--delay, 0ms) + 380ms) backwards,
       hero-star-orbit-drift var(--orbit-duration, 12s) ease-in-out calc(var(--delay, 0ms) + 1.2s)

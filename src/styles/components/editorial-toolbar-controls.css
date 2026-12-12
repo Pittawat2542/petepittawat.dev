@@ -27,11 +27,11 @@
   font-size: var(--type-control);
   font-weight: 650;
   transition:
-    transform var(--motion-duration-fast) var(--motion-ease-decelerate),
-    border-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    background-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    box-shadow var(--motion-duration-fast) var(--motion-ease-decelerate),
-    color var(--motion-duration-fast) var(--motion-ease-decelerate);
+    transform var(--motion-duration-normal) var(--motion-spring-default),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .editorial-filter-toggle:hover {
@@ -122,11 +122,11 @@
 .selector--editorial {
   border-radius: var(--listing-control-radius);
   transition:
-    transform var(--motion-duration-fast) var(--motion-ease-decelerate),
-    border-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    background-color var(--motion-duration-fast) var(--motion-ease-decelerate),
-    box-shadow var(--motion-duration-fast) var(--motion-ease-decelerate),
-    color var(--motion-duration-fast) var(--motion-ease-decelerate);
+    transform var(--motion-duration-normal) var(--motion-spring-default),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    color var(--motion-duration-fast) var(--motion-spring-settle);
 }
 
 .selector--editorial:hover {
@@ -137,7 +137,7 @@
 }
 
 .selector--editorial:focus-visible,
-.selector--editorial[data-state='open'] {
+.selector--editorial:is([data-state='open'], [aria-expanded='true']) {
   outline: none;
   border-color: var(--filter-pane-control-border-hover);
   background-color: var(--filter-pane-control-surface-hover);
@@ -145,8 +145,8 @@
   color: var(--white);
 }
 
-.selector--editorial[data-state='open'] .selector__chevron--editorial {
-  transform: translateY(-50%) rotate(180deg) !important;
+.selector--editorial:is([data-state='open'], [aria-expanded='true']) .selector__chevron--editorial {
+  transform: rotate(180deg);
 }
 
 .editorial-filter-group .selector--editorial {

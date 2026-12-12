@@ -97,7 +97,7 @@ const ProjectLinkButton: FC<ProjectLinkButtonProps> = ({ link, index, tint, comp
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
       className={cn(
-        'group/link inline-flex min-w-0 items-center gap-3 rounded-[var(--radius-control)] border px-4 text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none',
+        'group/link inline-flex min-w-0 items-center gap-3 rounded-[var(--radius-control)] border px-4 text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none',
         compact ? 'justify-start py-3 text-sm' : 'justify-center py-3 text-sm'
       )}
       style={{
@@ -109,12 +109,12 @@ const ProjectLinkButton: FC<ProjectLinkButtonProps> = ({ link, index, tint, comp
       <Icon
         size={16}
         aria-hidden="true"
-        className="flex-shrink-0 transition-transform duration-200 group-hover/link:scale-110"
+        className="flex-shrink-0 transition-transform motion-safe:group-hover/link:scale-[1.02]"
       />
       <span className="min-w-0 font-semibold tracking-[0.02em] wrap-anywhere">{link.label}</span>
       <span
         title={isExternal ? 'External link' : 'Internal link'}
-        className="ml-auto inline-flex items-center text-white/40 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
+        className="ml-auto inline-flex items-center text-white/40 transition-transform group-hover/link:text-white motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5"
       >
         {isExternal ? (
           <ExternalLink size={13} aria-hidden="true" />
@@ -151,7 +151,7 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
   const renderLinkOverflow = (hiddenCount: number) => (
     <button
       type="button"
-      className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 text-sm font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
+      className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 text-sm font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
       style={{
         borderColor: tint(58),
         background: 'var(--color-surface)',

@@ -124,9 +124,9 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
     border-bottom: 1px solid color-mix(in oklab, var(--accent-blog) 28%, transparent);
     text-shadow: 0 12px 30px rgba(3, 7, 18, 0.72);
     transition:
-      color 180ms ease,
-      border-color 180ms ease,
-      transform 180ms ease;
+      color var(--motion-duration-fast) var(--motion-spring-settle),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-normal) var(--motion-spring-default);
   }
 
   .article-back:hover {

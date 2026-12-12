@@ -140,3 +140,82 @@
     flex-wrap: wrap;
   }
 }
+
+/* Native top-layer controls stay interruptible while entering and leaving. */
+@media (prefers-reduced-motion: no-preference) {
+  .static-listing-menu,
+  .static-listing-dialog {
+    --panel-time: var(--motion-duration-fast);
+    --panel-curve: var(--motion-spring-settle);
+    transition:
+      opacity var(--motion-duration-fast) var(--motion-spring-settle),
+      scale var(--panel-time) var(--panel-curve);
+    transition-behavior: allow-discrete;
+  }
+
+  .static-listing-menu {
+    transform-origin: top left;
+  }
+
+  .static-listing-menu:popover-open {
+    --panel-curve: var(--motion-spring-default);
+    --panel-time: var(--motion-duration-normal);
+  }
+
+  .static-listing-dialog[open] {
+    --panel-time: var(--motion-duration-normal);
+  }
+
+  .static-listing-dialog::backdrop {
+    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .static-listing-menu,
+    .static-listing-dialog {
+      transition-property: opacity, scale, display, overlay;
+    }
+
+    .static-listing-dialog::backdrop {
+      transition-property: opacity, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .static-listing-menu:not(:popover-open),
+  .static-listing-dialog:not([open]),
+  .static-listing-dialog:not([open])::backdrop {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .static-listing-menu:not(:popover-open) {
+    scale: 0.94;
+  }
+  .static-listing-dialog:not([open]) {
+    scale: 0.985;
+  }
+
+  @starting-style {
+    .static-listing-menu:popover-open {
+      opacity: 0;
+      scale: 0.94;
+    }
+    .static-listing-dialog[open] {
+      opacity: 0;
+      scale: 0.985;
+    }
+    .static-listing-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .static-active-chip {
+    transition: scale var(--motion-duration-normal) var(--motion-spring-default);
+  }
+
+  .static-active-chip:active:not(:focus-visible) {
+    scale: 0.98;
+    transition-duration: var(--motion-duration-press);
+  }
+}
