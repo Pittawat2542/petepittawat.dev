@@ -36,7 +36,7 @@
   --card-foreground: var(--color-canvas-ink);
   --popover: var(--surface-overlay);
   --popover-foreground: var(--color-canvas-ink);
-  --primary: var(--pittawat-blue);
+  --primary: var(--brand-primary);
   --primary-foreground: var(--color-on-accent);
   --secondary: var(--color-surface);
   --secondary-foreground: var(--color-canvas-ink);

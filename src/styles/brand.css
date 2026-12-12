@@ -2,8 +2,33 @@
    Shared by the website and the three design previews. */
 :root {
   --pittawat-blue: #2c61ce;
-  --brand-on-primary: #fff;
-  --brand-hover: color-mix(in oklab, var(--pittawat-blue) 88%, black);
+  /* Match Blue's lightness. Limit chroma where a hue would fall outside sRGB. */
+  --pittawat-mint: oklch(from var(--pittawat-blue) l 0.1 calc(h - 94));
+  --pittawat-violet: oklch(from var(--pittawat-blue) l c calc(h + 34));
+  --pittawat-amber: oklch(from var(--pittawat-blue) l 0.118 calc(h + 158));
+  --pittawat-cyan: oklch(from var(--pittawat-blue) l 0.1 calc(h - 32));
+  --pittawat-gold: oklch(from var(--pittawat-blue) l 0.1 calc(h - 177));
+  --pittawat-rose: oklch(from var(--pittawat-blue) l c calc(h + 86));
+  --pittawat-red: oklch(from var(--pittawat-blue) l c calc(h + 122));
+
+  /* Solid fills and their text stay the same in both themes. */
+  --brand-primary: var(--pittawat-blue);
+  --brand-primary-variant: color-mix(in oklab, var(--brand-primary) 88%, black);
+  --brand-secondary: oklch(from var(--pittawat-blue) l calc(c * 0.5) h);
+  --brand-secondary-variant: color-mix(in oklab, var(--brand-secondary) 88%, black);
+  --brand-error: var(--pittawat-red);
+  --brand-warning: var(--pittawat-amber);
+  --brand-success: var(--pittawat-mint);
+  --brand-on-solid: #fff;
+  --brand-on-primary: var(--brand-on-solid);
+  --brand-on-primary-variant: var(--brand-on-solid);
+  --brand-on-secondary: var(--brand-on-solid);
+  --brand-on-secondary-variant: var(--brand-on-solid);
+  --brand-on-error: var(--brand-on-solid);
+  --brand-on-warning: var(--brand-on-solid);
+  --brand-on-success: var(--brand-on-solid);
+
+  --brand-hover: var(--brand-primary-variant);
   --brand-link-dark: color-mix(in oklab, var(--pittawat-blue) 44%, white);
 
   /* Keep the hue of the primary, with less chroma for text and surfaces. */
@@ -25,14 +50,17 @@
   --brand-dark-ink: color-mix(in oklab, var(--pittawat-blue) 5%, white);
   --brand-dark-selection: color-mix(in oklab, var(--pittawat-blue) 36%, var(--brand-dark-surface));
 
-  /* Topic hues rotate around the same blue. Use a brighter tone on dark surfaces. */
-  --brand-light-mint: oklch(from var(--pittawat-blue) 0.475 0.092 calc(h - 94));
-  --brand-light-violet: oklch(from var(--pittawat-blue) 0.482 0.178 calc(h + 34));
-  --brand-light-amber: oklch(from var(--pittawat-blue) 0.477 0.108 calc(h + 158));
-  --brand-dark-mint: oklch(from var(--pittawat-blue) 0.802 0.127 calc(h - 94));
-  --brand-dark-violet: oklch(from var(--pittawat-blue) 0.78 0.117 calc(h + 34));
-  --brand-dark-amber: oklch(from var(--pittawat-blue) 0.825 0.124 calc(h + 158));
-  --brand-dark-cyan: oklch(from var(--pittawat-blue) 0.78 0.126 calc(h - 32));
-  --brand-dark-gold: oklch(from var(--pittawat-blue) 0.855 0.134 calc(h - 177));
-  --brand-dark-rose: oklch(from var(--pittawat-blue) 0.757 0.15 calc(h + 86));
+  /* Use each Pittawat color directly on light surfaces and lift its tone on navy. */
+  --brand-light-mint: var(--pittawat-mint);
+  --brand-light-violet: var(--pittawat-violet);
+  --brand-light-amber: var(--pittawat-amber);
+  --brand-light-cyan: var(--pittawat-cyan);
+  --brand-light-gold: var(--pittawat-gold);
+  --brand-light-rose: var(--pittawat-rose);
+  --brand-dark-mint: oklch(from var(--pittawat-mint) 0.802 0.127 h);
+  --brand-dark-violet: oklch(from var(--pittawat-violet) 0.78 0.117 h);
+  --brand-dark-amber: oklch(from var(--pittawat-amber) 0.825 0.124 h);
+  --brand-dark-cyan: oklch(from var(--pittawat-cyan) 0.78 0.126 h);
+  --brand-dark-gold: oklch(from var(--pittawat-gold) 0.855 0.134 h);
+  --brand-dark-rose: oklch(from var(--pittawat-rose) 0.757 0.15 h);
 }
