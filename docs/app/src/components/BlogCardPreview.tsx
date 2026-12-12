@@ -30,7 +30,7 @@ const articles = [
     date: ['Dec 8, 2025', '8 ธ.ค. 2568'],
     minutes: undefined,
   },
-];
+] as const;
 
 function Picker({
   name,
@@ -50,7 +50,9 @@ function Picker({
           type="button"
           key={choice}
           aria-pressed={index === value}
-          onClick={() => select(index)}
+          onClick={() => {
+            select(index);
+          }}
         >
           {choice}
         </button>
@@ -68,9 +70,9 @@ export function BlogCardPreview({ dark }: { dark: boolean }) {
   const [external, setExternal] = useState(false);
   const [state, setState] = useState(0);
   const states = ['Rest', 'Hover', 'Focus'];
-  const article = articles[external ? 1 : 0]!;
-  const title = article.title[language]!;
-  const excerpt = article.excerpt[language]!;
+  const article = articles[external ? 1 : 0];
+  const title = article.title[language ? 1 : 0];
+  const excerpt = article.excerpt[language ? 1 : 0];
   const lang = language ? 'th' : 'en';
   const spec = resolveBlogCoverSpec({
     title,
@@ -205,21 +207,35 @@ export function BlogCardPreview({ dark }: { dark: boolean }) {
           />
           <label>
             Tag
-            <select value={tag} disabled={series} onChange={e => setTag(e.target.value)}>
+            <select
+              value={tag}
+              disabled={series}
+              onChange={e => {
+                setTag(e.target.value);
+              }}
+            >
               {Object.keys(tagHues).map(name => (
                 <option key={name}>{name}</option>
               ))}
             </select>
           </label>
           <label>
-            <input type="checkbox" checked={series} onChange={e => setSeries(e.target.checked)} />{' '}
+            <input
+              type="checkbox"
+              checked={series}
+              onChange={e => {
+                setSeries(e.target.checked);
+              }}
+            />{' '}
             Series
           </label>
           <label>
             <input
               type="checkbox"
               checked={external}
-              onChange={e => setExternal(e.target.checked)}
+              onChange={e => {
+                setExternal(e.target.checked);
+              }}
             />{' '}
             External
           </label>

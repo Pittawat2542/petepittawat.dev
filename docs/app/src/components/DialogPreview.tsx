@@ -35,7 +35,9 @@ export function DialogPreview({
       setOpen(true);
     }
     el.addEventListener('click', show);
-    return () => el.removeEventListener('click', show);
+    return () => {
+      el.removeEventListener('click', show);
+    };
   }, [root]);
 
   return (

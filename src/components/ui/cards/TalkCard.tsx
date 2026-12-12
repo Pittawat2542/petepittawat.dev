@@ -8,7 +8,7 @@ export function TalkCard({ item, featured = false }: { item: Talk; featured?: bo
   const date = formatDate(item.date);
   const mode = item.mode.trim() || 'Live';
   const venue = /^on-site\s*:\s*(.+)$/i.exec(mode)?.[1];
-  const location = venue || mode.charAt(0).toUpperCase() + mode.slice(1);
+  const location = venue ?? mode.charAt(0).toUpperCase() + mode.slice(1);
   const LocationIcon = /^(virtual|online)\b/i.test(mode)
     ? Video
     : /^hybrid\b/i.test(mode)

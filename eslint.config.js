@@ -53,6 +53,7 @@ export default [
     ignores: [
       'dist/',
       'docs/app/dist/',
+      'output/playwright/',
       'docs/app/.astro/',
       '.astro/',
       'node_modules/',
