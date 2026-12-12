@@ -3,10 +3,10 @@
   --action-shadow: 0 4px 10px -3px rgb(3 12 35 / 28%), 0 2px 4px -2px rgb(3 12 35 / 20%);
   transition:
     translate var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle),
     scale var(--motion-duration-normal) var(--motion-spring-default),
-    color var(--motion-duration-fast) var(--motion-spring-settle),
-    background-color var(--motion-duration-fast) var(--motion-spring-settle);
+    color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle),
+    background-color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle);
 }
 :is(.site-button--primary, .site-badge--primary) {
   --action-shadow:
@@ -48,7 +48,7 @@
   --action-fill: var(--action-hover-fill, var(--brand-primary));
   --fill-opacity: var(--action-hover-opacity, min(100%, calc(var(--action-opacity) + 26%)));
 }
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .site-button:not([data-preview]) {
     --action-shadow: none;
     --action-lift: 0px;
@@ -70,11 +70,17 @@
     backdrop-filter: none;
   }
 }
+/* The fill settles quickly on exit. Movement and its compensating hit area stay in sync. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .site-button:not(:hover, :active, [data-preview]) {
+    --action-fade: var(--motion-duration-press);
+  }
+}
 /* Keep the full pointer target around the slimmer visible control. */
-:where(a, button).site-button {
+:where(a, button, span).site-button {
   position: relative;
 }
-:is(a, button).site-button::after {
+:is(a, button, span).site-button::after {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
@@ -83,14 +89,14 @@
   transform: translate(-50%, -50%);
 }
 /* Keep the bottom edge clickable while the surface rises. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(a, button).site-button::after {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button, span).site-button::after {
     transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
   }
-  :is(a, button).site-button:hover:not(:active)::after {
+  :is(a, button, span).site-button:hover:not(:active)::after {
     translate: 0 2px;
   }
-  :is(a, button).site-button:active::after {
+  :is(a, button, span).site-button:active::after {
     transition-duration: var(--motion-duration-press);
   }
 }
