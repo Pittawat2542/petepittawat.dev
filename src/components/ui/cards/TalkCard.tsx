@@ -1,3 +1,4 @@
+import { ResourceIcon } from '@/components/ui/icons/ResourceIcon';
 import { Button } from '@/components/ui/navigation/Button';
 import {
   ArrowUpRight,
@@ -61,7 +62,7 @@ function TalkResourceButton({ resource }: { resource: TalkResource }) {
       autoIcon={false}
       aria-label={label}
     >
-      <Icon size={16} aria-hidden="true" />
+      <ResourceIcon href={resource.href} fallback={Icon} />
       <span className="min-w-0 wrap-anywhere">{label}</span>
       {external ? (
         Icon !== ExternalLink && <ExternalLink size={13} aria-hidden="true" />

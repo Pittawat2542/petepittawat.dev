@@ -4,7 +4,7 @@ import { buttonVariants } from '@/components/ui/navigation/Button';
 import type { SiteCopy } from '@/data/site/copy';
 import { Image } from 'astro:assets';
 import { MapPin } from 'lucide-react';
-import BrandIcon from '@/components/ui/icons/BrandIcon.astro';
+import BrandIcon from '@/components/ui/icons/BrandIcon';
 import profileImage from '@/assets/images/profile.jpg';
 import { socialLinks } from '@/components/layout/core/footer-social-links';
 
@@ -80,7 +80,7 @@ const featuredLinks = socialLinks.filter(link =>
           target="_blank"
           rel="noopener noreferrer"
         >
-          <BrandIcon icon={link.brandIcon} size="sm" class="about-hero__social-icon" />
+          <BrandIcon icon={link.brandIcon} size="sm" className="about-hero__social-icon" />
           <span>{link.label}</span>
         </a>
       ))}

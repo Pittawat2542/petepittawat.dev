@@ -1,7 +1,7 @@
 ---
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import { ExternalLink } from 'lucide-react';
-import BrandIcon from '@/components/ui/icons/BrandIcon.astro';
+import BrandIcon from '@/components/ui/icons/BrandIcon';
 import type { FooterSocialLink as FooterSocialLinkData } from './footer-social-links';
 
 interface Props extends FooterSocialLinkData {}
@@ -17,7 +17,7 @@ const { href, label, brandIcon } = Astro.props as Props;
   target="_blank"
   class={buttonVariants({ variant: 'subtle', className: 'site-footer__social-link', size: 'sm' })}
 >
-  <BrandIcon icon={brandIcon} size="sm" class="site-footer__icon" />
+  <BrandIcon icon={brandIcon} size="sm" className="site-footer__icon" />
   <span class="site-footer__social-label">{label}</span>
   <ExternalLink
     className="site-footer__icon site-footer__social-external"

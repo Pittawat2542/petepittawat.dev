@@ -1,3 +1,4 @@
+import { ResourceIcon } from '@/components/ui/icons/ResourceIcon';
 import { Button } from '@/components/ui/navigation/Button';
 import {
   ArrowUpRight,
@@ -94,7 +95,7 @@ function ProjectLinkButton({ link }: { link: ProjectLink }) {
       autoIcon={false}
       aria-label={link.label}
     >
-      <Icon size={16} aria-hidden="true" />
+      <ResourceIcon href={link.href} fallback={Icon} />
       <span className="min-w-0 wrap-anywhere">{link.label}</span>
       {external ? (
         <ExternalLink size={13} aria-hidden="true" />

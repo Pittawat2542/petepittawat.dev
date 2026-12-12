@@ -209,6 +209,25 @@ test('archive counts and code languages use static badges in both article langua
   }
 });
 
+test('resource links keep their labels and use small brand marks across collections', async t => {
+  const page = await open(t, '/projects/');
+  for (const path of ['projects', 'publications', 'talks']) {
+    await page.goto('/' + path + '/');
+    const links = page.locator('main a.site-button').filter({ has: page.locator('.brand-icon') });
+    assert.ok(await links.count(), path);
+    assert.ok(
+      await links.evaluateAll(els =>
+        els.every(
+          el =>
+            el.textContent.trim() &&
+            el.querySelector('.brand-icon[data-size="sm"] svg[aria-hidden="true"]')
+        )
+      ),
+      path
+    );
+  }
+});
+
 test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
 test('search, focus trapping and mobile archive layout', async t =>
   verifyReviewUi(await open(t, '/')));

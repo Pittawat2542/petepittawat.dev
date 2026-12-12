@@ -1,3 +1,4 @@
+import { ResourceIcon } from '@/components/ui/icons/ResourceIcon';
 import { Separator } from '@/components/ui/core/separator';
 import { Button } from '@/components/ui/navigation/Button';
 import './publication-modal.css';
@@ -79,32 +80,20 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span aria-hidden="true" className="publication-modal__chip-icon">
-                    <FileText size={14} aria-hidden="true" />
-                  </span>
+                  <ResourceIcon href={item.url} fallback={FileText} />
                   Paper
                 </Button>
               ) : null}
 
               {item.artifacts?.map(artifact => {
                 const label = artifact.label;
-                const title = /^code$/i.test(label)
-                  ? 'Code'
+                const fallback = /^code$/i.test(label)
+                  ? Code2
                   : /data|dataset/i.test(label)
-                    ? 'Data'
+                    ? Database
                     : /video|talk|presentation/i.test(label)
-                      ? 'Video'
-                      : 'External link';
-
-                const icon = /^code$/i.test(label) ? (
-                  <Code2 size={14} aria-hidden="true" />
-                ) : /data|dataset/i.test(label) ? (
-                  <Database size={14} aria-hidden="true" />
-                ) : /video|talk|presentation/i.test(label) ? (
-                  <Video size={14} aria-hidden="true" />
-                ) : (
-                  <ExternalLink size={14} aria-hidden="true" />
-                );
+                      ? Video
+                      : ExternalLink;
 
                 return (
                   <Button
@@ -116,9 +105,7 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
                     rel="noreferrer"
                     variant="outline"
                   >
-                    <span aria-hidden="true" className="publication-modal__chip-icon" title={title}>
-                      {icon}
-                    </span>
+                    <ResourceIcon href={artifact.href} fallback={fallback} />
                     {label}
                   </Button>
                 );

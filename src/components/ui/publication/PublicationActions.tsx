@@ -1,3 +1,4 @@
+import { ResourceIcon } from '@/components/ui/icons/ResourceIcon';
 import { Button } from '@/components/ui/navigation/Button';
 import {
   ArrowUpRight,
@@ -110,7 +111,7 @@ const PublicationActionsComponent: FC<PublicationActionsProps> = ({
             autoIcon={false}
             aria-label={action.ariaLabel}
           >
-            <Icon size={16} aria-hidden="true" />
+            <ResourceIcon href={action.href} fallback={Icon} />
             <span className="min-w-0 wrap-anywhere">{action.label}</span>
             {action.isExternal ? (
               <ExternalLink size={13} aria-hidden="true" />
