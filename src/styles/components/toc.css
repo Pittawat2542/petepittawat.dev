@@ -74,7 +74,11 @@
   top: 0.52rem;
   bottom: 0.52rem;
   width: 1px;
-  background: linear-gradient(180deg, rgba(96, 165, 250, 0.28), rgba(96, 165, 250, 0.04));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 28%, transparent),
+    color-mix(in oklab, var(--accent) 4%, transparent)
+  );
 }
 
 .toc-root .toc-link {
@@ -101,8 +105,8 @@
 
 .toc-root .toc-link:hover {
   color: color-mix(in oklab, var(--accent-blog) 72%, var(--white) 28%);
-  border-color: rgba(96, 165, 250, 0.18);
-  background: rgba(37, 99, 235, 0.08);
+  border-color: color-mix(in oklab, var(--accent) 18%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 8%, transparent);
 }
 
 .toc-root .toc-link:focus-visible {
@@ -129,12 +133,12 @@
   height: 1.25rem;
   border-radius: var(--radius-control);
   margin-top: 0.16rem;
-  background: rgba(96, 165, 250, 0.12);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
   color: color-mix(in oklab, var(--accent-blog) 70%, var(--white) 20%);
 }
 
 .toc-root .toc-link[aria-current='location'] .toc-icon {
-  background: rgba(96, 165, 250, 0.2);
+  background: color-mix(in oklab, var(--accent) 20%, transparent);
   color: color-mix(in oklab, var(--white) 96%, var(--accent-blog) 18%);
 }
 

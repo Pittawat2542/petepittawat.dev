@@ -76,9 +76,7 @@ const SearchInputComponent: FC<SearchInputProps> = ({
   const sizeConfig = SIZE_CONFIG[size] ?? SIZE_CONFIG.md;
 
   const iconStateClass = isFocused
-    ? isEditorial
-      ? 'text-[color:var(--accent,#6AC1FF)] opacity-100'
-      : 'text-[color:var(--accent,#6AC1FF)] opacity-100'
+    ? 'text-accent opacity-100'
     : isEditorial
       ? 'text-white/60 opacity-90'
       : 'text-[color:var(--white,#FFFFFF)]/80 opacity-70';

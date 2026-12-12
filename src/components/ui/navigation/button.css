@@ -18,11 +18,11 @@
     border-color var(--motion-duration-fast) ease-out;
 }
 .site-button--primary {
-  background: var(--color-accent-primary);
-  color: var(--color-on-accent);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
 }
 .site-button--primary:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--color-accent-primary) 85%, white);
+  background: var(--color-primary-hover);
 }
 .site-button--secondary,
 .site-button--outline {
@@ -49,8 +49,8 @@
   text-decoration: underline;
 }
 .site-button--destructive {
-  background: hsl(var(--destructive));
-  color: hsl(var(--destructive-foreground));
+  background: var(--destructive);
+  color: var(--destructive-foreground);
 }
 .site-button--sm {
   padding-inline: 0.75rem;

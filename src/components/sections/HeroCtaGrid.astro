@@ -19,33 +19,14 @@ const iconMap = {
   mic: Mic,
 } as const;
 
-const ctaTokens = [
-  {
-    accent: '#63a8ff',
-    accentMuted: 'rgba(99, 168, 255, 0.24)',
-    glow: 'rgba(59, 130, 246, 0.34)',
-  },
-  {
-    accent: '#6f83ff',
-    accentMuted: 'rgba(111, 131, 255, 0.2)',
-    glow: 'rgba(99, 102, 241, 0.24)',
-  },
-  {
-    accent: '#a16cff',
-    accentMuted: 'rgba(161, 108, 255, 0.22)',
-    glow: 'rgba(147, 51, 234, 0.24)',
-  },
-] as const;
-
 const formatCtaLabel = (template: string, count: number) =>
   template.replace('{count}', count.toLocaleString('en-US'));
 
-const ctas = copy.cards.map((config, index) => ({
+const ctas = copy.cards.map(config => ({
   ...config,
   count: stats[config.key] ?? 0,
   ctaLabel: formatCtaLabel(config.linkText, stats[config.key] ?? 0),
   Icon: iconMap[config.icon],
-  token: ctaTokens[index] ?? ctaTokens[0],
 }));
 ---
 
@@ -58,7 +39,7 @@ const ctas = copy.cards.map((config, index) => ({
   </div>
 
   <ul class="hero-cta__grid">
-    {ctas.map(({ href, title, description, ctaLabel, Icon, token }) => (
+    {ctas.map(({ href, title, description, ctaLabel, Icon, accentBgColor }) => (
       <li class="hero-cta__item">
         <HeroCtaCard
           href={href}
@@ -66,7 +47,7 @@ const ctas = copy.cards.map((config, index) => ({
           description={description}
           ctaLabel={ctaLabel}
           Icon={Icon}
-          token={token}
+          accent={accentBgColor}
         />
       </li>
     ))}

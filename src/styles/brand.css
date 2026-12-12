@@ -1,0 +1,38 @@
+/* Redesign decision 01 · Browline and Pittawat Blue.
+   Shared by the website and the three design previews. */
+:root {
+  --pittawat-blue: #2c61ce;
+  --brand-on-primary: #fff;
+  --brand-hover: color-mix(in oklab, var(--pittawat-blue) 88%, black);
+  --brand-link-dark: color-mix(in oklab, var(--pittawat-blue) 44%, white);
+
+  /* Keep the hue of the primary, with less chroma for text and surfaces. */
+  --brand-light-canvas: #fff;
+  --brand-light-surface: color-mix(in oklab, var(--pittawat-blue) 3.5%, white);
+  --brand-light-raised: color-mix(in oklab, var(--pittawat-blue) 6%, white);
+  --brand-light-border: oklch(from var(--pittawat-blue) 0.91 0.016 h);
+  --brand-light-muted: oklch(from var(--pittawat-blue) 0.52 0.036 h);
+  --brand-light-body: oklch(from var(--pittawat-blue) 0.438 0.039 h);
+  --brand-light-ink: oklch(from var(--pittawat-blue) 0.246 0.049 h);
+  --brand-light-selection: color-mix(in oklab, var(--pittawat-blue) 10%, white);
+
+  --brand-dark-canvas: oklch(from var(--pittawat-blue) 0.17 0.031 h);
+  --brand-dark-surface: oklch(from var(--pittawat-blue) 0.207 0.037 h);
+  --brand-dark-raised: oklch(from var(--pittawat-blue) 0.263 0.046 h);
+  --brand-dark-border: oklch(from var(--pittawat-blue) 0.34 0.048 h);
+  --brand-dark-muted: oklch(from var(--pittawat-blue) 0.762 0.046 h);
+  --brand-dark-body: oklch(from var(--pittawat-blue) 0.874 0.033 h);
+  --brand-dark-ink: color-mix(in oklab, var(--pittawat-blue) 5%, white);
+  --brand-dark-selection: color-mix(in oklab, var(--pittawat-blue) 36%, var(--brand-dark-surface));
+
+  /* Topic hues rotate around the same blue. Use a brighter tone on dark surfaces. */
+  --brand-light-mint: oklch(from var(--pittawat-blue) 0.475 0.092 calc(h - 94));
+  --brand-light-violet: oklch(from var(--pittawat-blue) 0.482 0.178 calc(h + 34));
+  --brand-light-amber: oklch(from var(--pittawat-blue) 0.477 0.108 calc(h + 158));
+  --brand-dark-mint: oklch(from var(--pittawat-blue) 0.802 0.127 calc(h - 94));
+  --brand-dark-violet: oklch(from var(--pittawat-blue) 0.78 0.117 calc(h + 34));
+  --brand-dark-amber: oklch(from var(--pittawat-blue) 0.825 0.124 calc(h + 158));
+  --brand-dark-cyan: oklch(from var(--pittawat-blue) 0.78 0.126 calc(h - 32));
+  --brand-dark-gold: oklch(from var(--pittawat-blue) 0.855 0.134 calc(h - 177));
+  --brand-dark-rose: oklch(from var(--pittawat-blue) 0.757 0.15 calc(h + 86));
+}

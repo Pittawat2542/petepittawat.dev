@@ -16,7 +16,12 @@ const pillarIcons = {
   network: Network,
 } as const;
 
-const pillarAccents = ['#89b9fa', '#b3a5f5', '#e7ba81', '#83d8c0'] as const;
+const pillarAccents = [
+  'var(--color-accent-primary)',
+  'var(--color-accent-violet)',
+  'var(--color-accent-warm)',
+  'var(--color-accent-mint)',
+] as const;
 
 const pillarItems = copy.pillars.map((pillar, index) => ({
   ...pillar,

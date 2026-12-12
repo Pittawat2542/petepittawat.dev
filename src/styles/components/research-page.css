@@ -113,7 +113,11 @@
   border: 1px solid var(--research-rule);
   border-radius: 12px;
   background:
-    radial-gradient(ellipse at 100% 0, #60a5fa0b, transparent 70%),
+    radial-gradient(
+      ellipse at 100% 0,
+      color-mix(in oklab, var(--accent) 4%, transparent),
+      transparent 70%
+    ),
     color-mix(in oklab, var(--color-surface-deep) 75%, transparent);
 }
 
@@ -136,22 +140,22 @@
 
 .research-index li,
 .research-theme {
-  --theme-color: #89b9fa;
+  --theme-color: var(--color-accent-primary);
 }
 
 .research-index li:nth-child(2),
 .research-theme:nth-of-type(2) {
-  --theme-color: #b3a5f5;
+  --theme-color: var(--color-accent-violet);
 }
 
 .research-index li:nth-child(3),
 .research-theme:nth-of-type(3) {
-  --theme-color: #e7ba81;
+  --theme-color: var(--color-accent-warm);
 }
 
 .research-index li:nth-child(4),
 .research-theme:nth-of-type(4) {
-  --theme-color: #83d8c0;
+  --theme-color: var(--color-accent-mint);
 }
 
 .research-index li {

@@ -3,33 +3,19 @@ import { ArrowRight } from 'lucide-react';
 
 type CtaIcon = (typeof import('lucide-react'))['BookText'];
 
-interface CtaToken {
-  readonly accent: string;
-  readonly accentMuted: string;
-  readonly glow: string;
-}
-
 interface Props {
   readonly href: string;
   readonly title: string;
   readonly description: string;
   readonly ctaLabel: string;
   readonly Icon: CtaIcon;
-  readonly token: CtaToken;
+  readonly accent: string;
 }
 
-const { href, title, description, ctaLabel, Icon, token } = Astro.props as Props;
+const { href, title, description, ctaLabel, Icon, accent } = Astro.props as Props;
 ---
 
-<a
-  href={href}
-  class="hero-cta-card"
-  style={{
-    '--hero-cta-accent': token.accent,
-    '--hero-cta-accent-muted': token.accentMuted,
-    '--hero-cta-glow': token.glow,
-  }}
->
+<a href={href} class="hero-cta-card" style={{ '--hero-cta-accent': accent }}>
   <span class="hero-cta-card__header">
     <span class="hero-cta-card__icon-shell" aria-hidden="true">
       <Icon className="hero-cta-card__icon" aria-hidden="true" />

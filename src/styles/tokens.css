@@ -1,13 +1,7 @@
+@import './brand.css';
+
 :root {
-  /* Foundations. Component and compatibility tokens below derive from these. */
-  --palette-canvas: 222 52% 6.5%;
-  --palette-ink: 220 60% 98%;
-  --palette-panel: 221 49% 8.5%;
-  --palette-surface: 220 48% 12%;
-  --palette-raised: 219 45% 16%;
-  --palette-blue: 213 94% 68%;
-  --palette-muted: 218 22% 70%;
-  --palette-border: 219 24% 27%;
+  /* Foundations */
   --font-heading: 'Anuphan', sans-serif;
   --font-body: 'Krub', sans-serif;
   --font-editorial: 'Noto Serif', 'Noto Serif Thai', serif;
@@ -29,31 +23,31 @@
   --radius-card: 0.625rem;
   --radius-dialog: 1rem;
   --shadow-overlay: 0 24px 80px -24px rgb(0 0 0 / 55%);
-  --surface-overlay: hsl(var(--palette-panel));
-  --surface-selected: color-mix(in oklab, var(--color-accent-primary) 16%, var(--color-surface));
+  --surface-overlay: var(--color-surface-deep);
+  --surface-selected: var(--brand-dark-selection);
   --border-selected: color-mix(in oklab, var(--color-accent-primary) 60%, var(--color-border));
   --color-overlay-backdrop: rgb(2 6 16 / 72%);
-  --color-on-accent: hsl(var(--palette-canvas));
+  --color-on-accent: var(--brand-on-primary);
 
-  /* Tailwind/shadcn compatibility: keep one palette. */
-  --background: var(--palette-canvas);
-  --foreground: var(--palette-ink);
-  --card: var(--palette-panel);
-  --card-foreground: var(--palette-ink);
-  --popover: var(--palette-panel);
-  --popover-foreground: var(--palette-ink);
-  --primary: var(--palette-blue);
-  --primary-foreground: var(--palette-canvas);
-  --secondary: var(--palette-surface);
-  --secondary-foreground: var(--palette-ink);
-  --muted: var(--palette-surface);
-  --muted-foreground: var(--palette-muted);
-  --accent-foreground: var(--palette-canvas);
-  --destructive: 0 64% 42%;
-  --destructive-foreground: var(--palette-ink);
-  --border: var(--palette-border);
-  --input: var(--palette-border);
-  --ring: var(--palette-blue);
+  /* Tailwind and shadcn consume complete colors from the same palette. */
+  --background: var(--color-canvas);
+  --foreground: var(--color-canvas-ink);
+  --card: var(--color-surface-deep);
+  --card-foreground: var(--color-canvas-ink);
+  --popover: var(--surface-overlay);
+  --popover-foreground: var(--color-canvas-ink);
+  --primary: var(--pittawat-blue);
+  --primary-foreground: var(--color-on-accent);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-canvas-ink);
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-canvas-muted);
+  --accent-foreground: var(--color-canvas);
+  --destructive: hsl(0 64% 42%);
+  --destructive-foreground: var(--color-canvas-ink);
+  --border: var(--brand-dark-border);
+  --input: var(--border);
+  --ring: var(--color-accent-primary);
   --radius: var(--radius-card);
 
   /* Motion */
@@ -75,6 +69,8 @@
   --type-caption: 0.6875rem;
   --type-meta: 0.75rem;
   --type-control: 0.875rem;
+  --type-wordmark: 1.25rem;
+  --type-wordmark-compact: 1.0625rem;
   --type-body-sm: 0.9375rem;
   --type-body: 1rem;
   --type-body-lg: 1.125rem;
@@ -108,24 +104,29 @@
   --leading-control: 1.35;
 
   /* Dark editorial research lab palette */
-  --color-canvas: hsl(var(--palette-canvas));
-  --color-canvas-ink: hsl(var(--palette-ink));
-  --color-canvas-muted: hsl(var(--palette-muted));
-  --color-canvas-soft: #d7e0ee;
-  --color-surface-deep: hsl(var(--palette-panel));
-  --color-surface: hsl(var(--palette-surface));
-  --color-surface-raised: hsl(var(--palette-raised));
-  --color-surface-glass: hsl(var(--palette-panel) / 0.88);
-  --color-border-subtle: rgba(215, 224, 238, 0.1);
-  --color-border: rgba(215, 224, 238, 0.16);
-  --color-border-strong: rgba(215, 224, 238, 0.24);
+  --color-canvas: var(--brand-dark-canvas);
+  --color-canvas-ink: var(--brand-dark-ink);
+  --color-canvas-muted: var(--brand-dark-muted);
+  --color-canvas-soft: var(--brand-dark-body);
+  --color-surface-deep: color-mix(in oklab, var(--color-canvas), var(--color-surface));
+  --color-surface: var(--brand-dark-surface);
+  --color-surface-raised: var(--brand-dark-raised);
+  --color-surface-glass: color-mix(in oklab, var(--color-surface-deep) 88%, transparent);
+  --color-border-subtle: color-mix(in oklab, var(--color-border) 65%, transparent);
+  --color-border: var(--border);
+  --color-border-strong: color-mix(in oklab, var(--color-border) 88%, var(--color-canvas-ink));
   --color-shadow: rgba(2, 8, 23, 0.78);
-  --color-accent-primary: hsl(var(--palette-blue));
-  --color-accent-cyan: #38bdf8;
-  --color-accent-mint: #34d399;
-  --color-accent-warm: #fb923c;
-  --color-accent-gold: #facc63;
-  --color-accent-rose: #f472b6;
+  /* Use the signature blue for fills and a lighter blue for links and focus on navy. */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--brand-hover);
+  --color-accent-primary: var(--brand-link-dark);
+  --color-accent-cyan: var(--brand-dark-cyan);
+  --color-accent-mint: var(--brand-dark-mint);
+  --color-accent-warm: var(--brand-dark-amber);
+  --color-accent-violet: var(--brand-dark-violet);
+  --color-accent-gold: var(--brand-dark-gold);
+  --color-accent-rose: var(--brand-dark-rose);
   --surface-page: var(--color-canvas);
   --surface-page-themed: var(--surface-page);
   --surface-panel: var(--color-surface-deep);
@@ -134,7 +135,7 @@
   --surface-card-hover: var(--color-surface);
   --surface-glass: var(--color-surface-glass);
   --text-primary: var(--color-canvas-ink);
-  --text-secondary: color-mix(in oklab, var(--color-canvas-ink) 78%, transparent);
+  --text-secondary: var(--color-canvas-soft);
   --text-muted: var(--color-canvas-muted);
   --text-subtle: color-mix(in oklab, var(--color-canvas-ink) 46%, transparent);
   --border-subtle: var(--color-border-subtle);
@@ -165,7 +166,6 @@
   --nav-height: 4rem;
   --nav-content-max-width: var(--site-chrome-max-width);
   --nav-padding-x: var(--site-chrome-padding-x);
-  --nav-logo-size: var(--control-height);
   --nav-control-size: var(--site-chrome-control-size);
   --nav-blur: 12px;
   --nav-blur-scrolled: 12px;
@@ -176,10 +176,8 @@
   --nav-link-color: var(--site-chrome-link-color);
   --nav-link-color-active: var(--site-chrome-link-color-active);
   --nav-hover-rule: color-mix(in oklab, var(--white, #f9fafb) 42%, transparent);
-  --nav-active-rule: color-mix(in oklab, var(--accent, #60a5fa) 82%, var(--white, #f9fafb) 12%);
+  --nav-active-rule: color-mix(in oklab, var(--accent) 82%, var(--white) 12%);
   --nav-active-rule-height: 3px;
-  --nav-logo-expanded-blue: #6aa8ff;
-  --nav-logo-expanded-radius: var(--radius-control);
   --nav-focus-ring: var(--site-chrome-focus-ring);
 
   /* Shape */
@@ -191,6 +189,9 @@
   /* Legacy color aliases kept for existing components and Tailwind theme mapping. */
   --accent: var(--color-accent-primary);
   --accent-blog: var(--color-accent-primary);
+  --accent-projects: var(--color-accent-cyan);
+  --accent-publications: var(--color-accent-mint);
+  --accent-talks: var(--color-accent-warm);
   --white: var(--color-canvas-ink);
   --black: var(--color-canvas);
   --black-nav: var(--surface-glass);
@@ -208,20 +209,20 @@
   /* Gradients and ambient fields */
   --gradient-primary: linear-gradient(
     135deg,
-    rgba(59, 130, 246, 0.18) 0%,
-    rgba(96, 165, 250, 0.14) 48%,
-    rgba(103, 232, 249, 0.12) 100%
+    color-mix(in oklab, var(--color-primary) 18%, transparent) 0%,
+    color-mix(in oklab, var(--color-accent-primary) 14%, transparent) 48%,
+    color-mix(in oklab, var(--color-accent-cyan) 12%, transparent) 100%
   );
   --gradient-secondary: linear-gradient(
     225deg,
-    rgba(16, 185, 129, 0.12) 0%,
-    rgba(245, 158, 11, 0.12) 100%
+    color-mix(in oklab, var(--color-accent-mint) 12%, transparent) 0%,
+    color-mix(in oklab, var(--color-accent-warm) 12%, transparent) 100%
   );
   --gradient-accent: linear-gradient(
     135deg,
-    rgba(96, 165, 250, 0.24) 0%,
-    rgba(56, 189, 248, 0.18) 55%,
-    rgba(186, 230, 253, 0.14) 100%
+    color-mix(in oklab, var(--color-accent-primary) 24%, transparent) 0%,
+    color-mix(in oklab, var(--color-accent-cyan) 18%, transparent) 55%,
+    color-mix(in oklab, var(--color-canvas-soft) 14%, transparent) 100%
   );
   --gradient-surface: linear-gradient(
     180deg,
@@ -237,17 +238,17 @@
 
   --ambient-glow-primary: radial-gradient(
     600px circle at 40% 20%,
-    rgba(59, 130, 246, 0.16),
+    color-mix(in oklab, var(--color-primary) 16%, transparent),
     transparent 50%
   );
   --ambient-glow-secondary: radial-gradient(
     800px circle at 80% 10%,
-    rgba(125, 211, 252, 0.1),
+    color-mix(in oklab, var(--color-accent-primary) 10%, transparent),
     transparent 50%
   );
   --ambient-glow-tertiary: radial-gradient(
     400px circle at 60% 80%,
-    rgba(56, 189, 248, 0.1),
+    color-mix(in oklab, var(--color-accent-cyan) 10%, transparent),
     transparent 60%
   );
 
