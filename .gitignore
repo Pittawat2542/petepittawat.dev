@@ -1,6 +1,5 @@
-# build output
+# Astro build output and generated types for the site and docs app
 dist/
-# generated types
 .astro/
 *.tsbuildinfo
 /.cache/blog-cover-audit/
@@ -14,7 +13,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
 # environment variables
 .env
 .env.production
@@ -22,8 +20,10 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# jetbrains setting folder
+# Local IDE and agent settings
 .idea/
+/.codex/skills/
+/.gemini/antigravity/skills/
 /.superpowers
 /.pnpm-store
 
