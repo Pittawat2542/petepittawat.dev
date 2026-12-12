@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="brand/fonts.css" />
     <link rel="stylesheet" href="brand/palette.css" />
     <link rel="stylesheet" href="brand/spacing.css" />
+    <link rel="stylesheet" href="brand/motion.css" />
     <style>
       /* Library frame */
       :root {
@@ -102,8 +103,8 @@
         font-weight: 550;
         border-radius: 8px;
         transition:
-          color 0.15s,
-          background-color 0.15s;
+          color var(--motion-duration-fast) var(--motion-spring-settle),
+          background-color var(--motion-duration-fast) var(--motion-spring-settle);
       }
       button:disabled {
         cursor: default;
@@ -432,7 +433,7 @@
         align-items: flex-start;
       }
       .section-head p,
-      .motion p,
+      #motion p,
       #export p {
         margin-top: var(--ds-margin-1);
         font-size: 14px;
@@ -968,8 +969,7 @@
       #type code,
       .space-row code,
       .cap code,
-      dd,
-      .tracks code {
+      dd {
         color: var(--text);
         font-size: 13px;
         font-weight: 400;
@@ -1320,56 +1320,11 @@
       }
       .example-results a .icon:last-child {
         margin-left: auto;
-        transition: transform 0.2s;
+        transition: transform var(--motion-duration-fast) var(--motion-spring-default);
       }
-      .example-results a:hover .icon:last-child {
-        transform: translateX(3px);
-      }
-      .motion {
-        margin-top: var(--ds-margin-4);
-        padding: var(--ds-padding-6);
-        display: grid;
-        gap: var(--ds-space-4);
-        align-items: center;
-        grid-template-columns: 1fr auto;
-      }
-      .tracks {
-        grid-column: 1/-1;
-        display: grid;
-        gap: var(--ds-space-2);
-      }
-      .tracks > div {
-        display: flex;
-        gap: var(--ds-space-5);
-        align-items: center;
-      }
-      .tracks span {
-        flex: 1;
-        height: 8px;
-        border-radius: 8px;
-        background: var(--neutral);
-      }
-      .tracks span:after {
-        content: '';
-        display: block;
-        width: 100%;
-        height: 100%;
-        border-radius: 8px;
-        background: var(--fill);
-        transform-origin: left;
-      }
-      .tracks.play span:after {
-        animation: travel var(--motion-duration-fast, 150ms) var(--motion-ease-standard, ease);
-      }
-      .tracks.play div + div span:after {
-        animation-duration: var(--motion-duration-normal, 200ms);
-      }
-      @keyframes travel {
-        from {
-          transform: scaleX(0);
-        }
-        to {
-          transform: scaleX(1);
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .example-results a:hover .icon:last-child {
+          transform: translateX(3px);
         }
       }
       footer {
@@ -1622,7 +1577,6 @@
           grid-template-columns: repeat(4, 1fr);
           row-gap: var(--ds-space-6);
         }
-        .motion,
         .live {
           padding: var(--ds-padding-4);
         }
@@ -1636,12 +1590,6 @@
         }
         #filters button .icon {
           width: 15px;
-        }
-        .motion {
-          grid-template-columns: 1fr;
-        }
-        .motion button {
-          width: fit-content;
         }
         footer.row {
           align-items: start;
@@ -1768,9 +1716,6 @@
       @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
-        }
-        .tracks.play span:after {
-          animation: none;
         }
       }
       @media print {
@@ -2188,6 +2133,9 @@
           <a href="#interaction"
             ><svg class="icon" aria-hidden="true"><use href="#i-MousePointerClick" /></svg>
             Interaction</a
+          >
+          <a href="#motion"
+            ><svg class="icon" aria-hidden="true"><use href="#i-Sparkles" /></svg> Motion</a
           >
         </nav>
         <a class="source" href="../src/styles/tokens.css"
@@ -2633,22 +2581,6 @@
             ></a>
           </div>
         </div>
-        <div class="motion box">
-          <div>
-            <h3>Motion</h3>
-            <p>
-              Use 150ms for feedback and 200ms for transitions. With reduced motion, show the final
-              state immediately.
-            </p>
-          </div>
-          <button class="outline" id="play">
-            <svg class="icon" aria-hidden="true"><use href="#i-RotateCcw" /></svg> Replay
-          </button>
-          <div class="tracks">
-            <div><code>150ms</code><span></span></div>
-            <div><code>200ms</code><span></span></div>
-          </div>
-        </div>
         <div class="related">
           <a data-item="Chip"
             >Chip <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight" /></svg></a
@@ -2659,6 +2591,48 @@
             >Search results <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight" /></svg
           ></a>
         </div>
+      </section>
+      <section id="motion">
+        <div class="section-head">
+          <div>
+            <h2>Motion</h2>
+            <p>
+              Start with the default spring. Use settle when text needs to stay readable and reserve
+              accent for a single moment of emphasis.
+            </p>
+          </div>
+          <button class="outline" id="slow-motion" aria-pressed="false">¼ speed</button>
+        </div>
+        <div class="box spring-panel">
+          <div class="spring-heading">
+            <h3>Spring comparison</h3>
+            <button class="outline" id="play">
+              <svg class="icon" aria-hidden="true"><use href="#i-RotateCcw" /></svg> Compare
+            </button>
+          </div>
+          <div id="springs"></div>
+          <p>
+            Each dot travels the same distance. The ring marks the far stop. Pair
+            <code>--motion-duration-normal</code> with <code>--motion-spring-default</code> for
+            movement between states.
+          </p>
+        </div>
+        <h3>Interaction catalog</h3>
+        <p>
+          Activate a tile to switch states. Activate it again to reverse. Paired times show the
+          first and second actions. Reduced motion shows the destination immediately.
+        </p>
+        <div id="motion-cases"></div>
+        <h3>When to skip the spring</h3>
+        <p>
+          Move focus, search highlights and keyboard selection immediately. Keep reading progress
+          and dragging in step with input. Spring to the nearest stop on release. Use linear timing
+          for a spinner and show a text status when motion is reduced.
+        </p>
+        <p>
+          Keep the portrait orbit slow and continuous. Freeze it and the
+          <a href="#logo">two-P logo</a> under reduced motion. Never delay access to page content.
+        </p>
       </section>
       <footer class="row">
         <span id="source-note"></span
@@ -3245,9 +3219,12 @@
         vars['nav-background'] = token(current ? 'nav-bg' : 'brand-nav-background');
         for (const name of ['nav-gradient', 'nav-filter', 'page-glow', 'orbit-glow', 'orbit-blur'])
           vars[name] = token('brand-' + name);
-        vars['duration-fast'] = '150ms';
-        vars['duration-normal'] = '200ms';
-        vars['ease-standard'] = token('motion-ease-standard') || 'cubic-bezier(0.4, 0, 0.2, 1)';
+        for (const name of ['press', 'fast', 'normal', 'slow', 'emphasized'])
+          vars['duration-' + name] = token('motion-time-' + name);
+        for (const name of ['settle', 'default', 'accent'])
+          vars['spring-' + name] = token('motion-spring-' + name);
+        vars['ease-standard'] = 'var(--ds-spring-default)';
+        vars['stagger-xs'] = token('motion-time-stagger');
         // Drop redesign-only roles when switching to the current site.
         for (const key of Array.from(root.style)) {
           if (key.startsWith('--ds-') && !Object.hasOwn(vars, key.slice(5)))
@@ -3311,8 +3288,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --ds-duration-press: 1ms;
     --ds-duration-fast: 1ms;
     --ds-duration-normal: 1ms;
+    --ds-duration-slow: 1ms;
+    --ds-duration-emphasized: 1ms;
+    --ds-stagger-xs: 0ms;
   }
 }
 `;
@@ -3363,15 +3344,9 @@
           for (const a of all('[data-kind]')) a.hidden = type !== 'All' && type !== a.dataset.kind;
         };
       }
-      $('#play').onclick = () => {
-        const tracks = $('.tracks');
-        tracks.classList.remove('play');
-        void tracks.offsetWidth;
-        tracks.classList.add('play');
-        if (matchMedia('(prefers-reduced-motion:reduce)').matches) notify('Reduced motion is on');
-      };
       render();
     </script>
+    <script src="brand/motion.js"></script>
   </body>
   <!-- Inline Lucide icons.
 ISC License
