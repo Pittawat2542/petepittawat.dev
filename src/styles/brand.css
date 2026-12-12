@@ -1,5 +1,5 @@
-/* Redesign decision 01 · Browline and Pittawat Blue.
-   Shared by the website and the three design previews. */
+/* Approved colors for the site and the three design previews.
+   01 · Browline and Pittawat Blue. 02 · Semantic colors. See docs/brand/README.md. */
 :root {
   --pittawat-blue: #2c61ce;
   /* Match Blue's lightness. Limit chroma where a hue would fall outside sRGB. */

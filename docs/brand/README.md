@@ -6,7 +6,7 @@ Approved on 12 December 2026. This is the starting point for future work on pete
 
 **Browline** uses the two Ps in PetePittawat. Each P turns 90° clockwise. The stems meet to form the bridge. Use the [transparent mark](pete-mark.svg) or [square icon](pete-icon.svg) with the lowercase wordmark `petepittawat.dev` at weight 500.
 
-**Pittawat Blue** is the solid color `#2C61CE` (RGB 44, 97, 206), previously called Light Mix. Keep the logo tile and primary controls the same blue in both themes. Pair them with white lettering. The secondary palette can evolve as the redesign progresses.
+**Pittawat Blue** is the solid color `#2C61CE` (RGB 44, 97, 206), previously called Light Mix. Keep the logo tile and primary controls the same blue in both themes. Pair them with white lettering.
 
 | Role            | CSS source                                           | Light   | Dark    |
 | --------------- | ---------------------------------------------------- | ------- | ------- |
@@ -21,11 +21,15 @@ The [palette](../../src/styles/brand.css) mixes the primary with white or black 
 
 Run `pnpm generate-favicons` to regenerate browser and app icons from the approved SVGs. The [original screen captures](../screen-layouts.html) and [previous design notes](https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/docs/petepittawat.md) document the site before this decision.
 
-## Redesign color roles
+## 02 · Semantic colors
+
+Approved on 12 December 2026 for the light and dark redesign. Use these roles across shared components and screen layouts. Keep everyday controls, navigation and decorative elements in the Pittawat Blue family.
+
+### Redesign color roles
 
 Choose a role in the [design system](../design-system.html#colors). Each fill has a matching text color and a measured contrast ratio. In the CSS export, pair `--ds-secondary` with `--ds-on-secondary`, for example.
 
-Primary actions use Pittawat Blue. Secondary actions keep its hue and lightness with half the chroma. Both use a darker variant for hover or pressed states. Actions and status fills use white text in both themes. Always include a label with status colors.
+Primary actions use Pittawat Blue. Secondary actions keep its hue and lightness with half the chroma. Both use a darker variant for hover or pressed states. Actions and status fills use white text (`#FFFFFF`) in both themes. Always include a label with status colors.
 
 | Role              | Fill             | Both themes |
 | ----------------- | ---------------- | ----------- |
@@ -53,7 +57,14 @@ The [shared components](../shared-components.html#item=Button) and [screen layou
 
 For a [status badge](../shared-components.html#item=Badge), pair the role’s text and tint tokens, such as `--success-text` and `--success-wash`. The tint mixes 9% of the text color into the page background. The redesign CSS export includes these pairs with the `--ds-` prefix.
 
-## Pittawat color series
+| Role      | Light text | Light tint | Dark text | Dark tint |
+| --------- | ---------- | ---------- | --------- | --------- |
+| Secondary | #4D699D    | #EEF1F6    | #99B8F1   | #121C2D   |
+| Error     | #BA2C31    | #FCEDEB    | #F89A93   | #1A1A27   |
+| Warning   | #99560A    | #F6EFEA    | #FFB26F   | #1A1C25   |
+| Success   | #127B5F    | #EBF3F0    | #5BD8AF   | #0F1E29   |
+
+### Pittawat color series
 
 The named colors start at Pittawat Blue’s OKLCH lightness. Each uses a different hue, with chroma reduced where needed to stay within sRGB. Blue and Red stay fixed as fills. The six colors below also have lighter versions for accent text on navy. Reserve these accents for topics and use the roles above for actions and statuses.
 

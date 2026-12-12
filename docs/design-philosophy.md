@@ -4,7 +4,9 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 ## Pinned decisions
 
-[01 · Browline and Pittawat Blue](brand/README.md) was approved on 12 December 2026. Use the two-P glasses and solid `#2C61CE` for this site. The [design system](design-system.html#logo) shows the approved identity alongside the work in progress.
+[01 · Browline and Pittawat Blue](brand/README.md) was approved on 12 December 2026. Use the [two-P glasses](design-system.html#logo) and solid `#2C61CE` for this site.
+
+[02 · Semantic colors](brand/README.md#02--semantic-colors) was approved on 12 December 2026 for both redesign themes. Use Pittawat Blue for primary actions and Soft Blue (`#4D699D`) for secondary actions. The [approved palette](design-system.html#colors) pairs each fill with its text color and defines status colors, surfaces, borders and topic accents.
 
 [03 · Typography](brand/README.md#03--typography) was approved on 12 December 2026. Use Anuphan, Krub and the Noto Serif families with the [Redesign sizes and line heights](design-system.html#typography) for English and Thai.
 

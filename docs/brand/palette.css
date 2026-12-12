@@ -1,4 +1,4 @@
-/* Theme-dependent roles for all three design previews. Solid fills live in brand.css. */
+/* 02 · Approved light and dark color roles. Solid fills live in brand.css. */
 :root {
   --brand-background: var(--brand-light-canvas);
   --brand-secondary-background: var(--brand-light-raised);
