@@ -49,4 +49,11 @@ const topicItems = topics.map(config => ({
     height: 0.9rem;
     color: var(--color-accent-primary);
   }
+  @media (max-width: 639px) {
+    .hero-topic-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-3);
+    }
+  }
 </style>

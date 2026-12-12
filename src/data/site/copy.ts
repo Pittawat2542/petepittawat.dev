@@ -338,7 +338,7 @@ const siteCopyEn: SiteCopy = {
       kicker: 'Research x Engineering x Design',
       title: "Hi, I'm Pete",
       intro: 'I study how language models acquire and express behavior.',
-      summary: 'Focused on reasoning models, post-training, evaluation, and agentic systems.',
+      summary: 'I’m a PhD student at NTU Singapore and collaborate with AI Singapore.',
       ctaHeading: 'Explore my work',
       topics: [
         { label: 'Reasoning Models', icon: 'brain' },
@@ -429,12 +429,11 @@ const siteCopyEn: SiteCopy = {
     intro: {
       eyebrow: 'Researcher, builder, communicator',
       title: 'About Pete',
-      subtitle:
-        'I work across language models, evaluation, systems-building, and technical communication.',
-      role: 'PhD student @ NTU Singapore',
+      subtitle: 'I study how language models reason and where that reasoning breaks down.',
+      role: 'PhD student at NTU',
       location: 'Singapore',
       summary:
-        'I am a PhD student at Nanyang Technological University in Singapore and collaborate with AI Singapore. I work on making language models more reliable in practice, especially through behavior shaping, reasoning, evaluation, and the engineering work needed to turn research into usable systems.',
+        'I collaborate with AI Singapore and build tools to test how models behave outside the lab. One question I work on is how reliably they answer medical questions.',
       affiliationsLabel: 'Affiliated with',
       affiliations: researchAffiliations,
     },
@@ -442,19 +441,19 @@ const siteCopyEn: SiteCopy = {
       title: 'At a glance',
       items: [
         {
-          label: 'Current role',
-          value: 'PhD student @ NTU Singapore',
-          hint: 'Doctoral research across reasoning models, evaluation, and reliable AI systems.',
+          label: 'Research',
+          value: 'Model behavior',
+          hint: 'I test how training and prompts change the answers a model gives.',
         },
         {
-          label: 'Working style',
-          value: 'Research to systems',
-          hint: 'I like moving between ideas, experiments, implementation, and communication.',
+          label: 'Engineering',
+          value: 'Evaluation tools',
+          hint: 'I build prototypes and datasets that other teams can use to repeat experiments.',
         },
         {
-          label: 'Base',
-          value: 'Singapore',
-          hint: 'Working with regional and international collaborators from Singapore.',
+          label: 'Communication',
+          value: 'Talks and writing',
+          hint: 'I share what worked, what failed, and how to reproduce the results.',
         },
       ],
     },
@@ -611,7 +610,7 @@ const siteCopyTh: SiteCopy = {
       kicker: 'วิจัย x วิศวกรรม x ออกแบบ',
       title: 'สวัสดีครับ ผมพีท',
       intro: 'ผมศึกษาว่าโมเดลภาษาเรียนรู้และแสดงพฤติกรรมออกมาอย่างไร',
-      summary: 'โฟกัสที่โมเดลให้เหตุผล post-training การประเมินผล และระบบ agentic',
+      summary: 'ผมเรียนปริญญาเอกที่ NTU สิงคโปร์ และทำวิจัยร่วมกับ AI Singapore',
       ctaHeading: 'สำรวจผลงาน',
       topics: [
         { label: 'Reasoning Models', icon: 'brain' },
@@ -643,16 +642,14 @@ const siteCopyTh: SiteCopy = {
         },
         {
           title: 'ต่อด้วยผลงานจริง',
-          description:
-            'เชื่อมจาก paper ไปยัง talk โปรเจกต์ และบันทึก โดยไม่ต้องเดาโครงสร้าง archive',
+          description: 'เชื่อมจาก paper ไปยัง talk โปรเจกต์ และบันทึก โดยไม่ต้องเดาโครงสร้าง archive',
         },
       ],
     },
     selectedOutput: {
       eyebrow: 'ผลงานที่เผยแพร่',
       title: 'สิ่งที่ผมเผยแพร่ สร้าง และแบ่งปัน',
-      description:
-        'งานเขียน งานวิจัย และงานบรรยายที่บันทึกว่า พฤติกรรมของโมเดลเปลี่ยนไปอย่างไรเมื่อเจอข้อจำกัดจริง',
+      description: 'งานเขียน งานวิจัย และงานบรรยายที่บันทึกว่า พฤติกรรมของโมเดลเปลี่ยนไปอย่างไรเมื่อเจอข้อจำกัดจริง',
       cards: [
         {
           key: 'posts',
@@ -702,11 +699,11 @@ const siteCopyTh: SiteCopy = {
     intro: {
       eyebrow: 'นักวิจัย นักสร้างระบบ และผู้สื่อสารเชิงเทคนิค',
       title: 'เกี่ยวกับพีท',
-      subtitle: 'ผมทำงานคร่อมระหว่างโมเดลภาษา การประเมินผล การสร้างระบบ และการสื่อสารเชิงเทคนิค',
-      role: 'PhD student @ NTU Singapore',
+      subtitle: 'ผมศึกษาว่าโมเดลภาษาให้เหตุผลอย่างไร และมักพลาดตรงไหน',
+      role: 'นักศึกษาปริญญาเอกที่ NTU',
       location: 'สิงคโปร์',
       summary:
-        'ผมเป็นนักศึกษาปริญญาเอกที่ Nanyang Technological University ประเทศสิงคโปร์ และทำงานวิจัยร่วมกับ AI Singapore ผมทำงานเพื่อให้โมเดลภาษามีความน่าเชื่อถือมากขึ้นในการใช้งานจริง โดยเฉพาะผ่านการกำหนดพฤติกรรมของโมเดล งานด้าน reasoning การประเมินผล และงานวิศวกรรมที่จำเป็นต่อการแปลงงานวิจัยให้กลายเป็นระบบที่ใช้งานได้',
+        'ผมทำวิจัยร่วมกับ AI Singapore และสร้างเครื่องมือทดสอบพฤติกรรมของโมเดลเมื่อใช้งานจริง หนึ่งในคำถามที่ผมศึกษาคือโมเดลตอบคำถามทางการแพทย์ได้อย่างน่าเชื่อถือแค่ไหน',
       affiliationsLabel: 'สังกัด',
       affiliations: researchAffiliations,
     },
@@ -714,19 +711,19 @@ const siteCopyTh: SiteCopy = {
       title: 'ภาพรวมแบบสั้น',
       items: [
         {
-          label: 'บทบาทปัจจุบัน',
-          value: 'PhD student @ NTU Singapore',
-          hint: 'ทำวิจัยระดับปริญญาเอกด้านโมเดลให้เหตุผล การประเมินผล และระบบ AI ที่น่าเชื่อถือ',
+          label: 'งานวิจัย',
+          value: 'พฤติกรรมของโมเดล',
+          hint: 'ผมทดสอบว่าการฝึกโมเดลและการเขียนพรอมต์ส่งผลต่อคำตอบอย่างไร',
         },
         {
-          label: 'สไตล์การทำงาน',
-          value: 'จากงานวิจัยสู่ระบบ',
-          hint: 'ผมชอบขยับไปมาระหว่างไอเดีย การทดลอง การลงมือทำ และการอธิบายให้ชัด',
+          label: 'งานวิศวกรรม',
+          value: 'เครื่องมือประเมินผล',
+          hint: 'ผมสร้างต้นแบบและชุดข้อมูลที่ทีมอื่นนำไปทดลองซ้ำได้',
         },
         {
-          label: 'ฐานการทำงาน',
-          value: 'สิงคโปร์',
-          hint: 'ทำงานร่วมกับพาร์ตเนอร์ทั้งในภูมิภาคและต่างประเทศจากสิงคโปร์',
+          label: 'การสื่อสาร',
+          value: 'งานบรรยายและบทความ',
+          hint: 'ผมเล่าทั้งสิ่งที่ได้ผล สิ่งที่พลาด และวิธีทดลองซ้ำ',
         },
       ],
     },
@@ -800,11 +797,9 @@ const siteCopyTh: SiteCopy = {
       path: '/about',
       title: 'เกี่ยวกับ',
       heroTitle: 'เกี่ยวกับพีท',
-      heroSubtitle:
-        'ผมทำงานคร่อมระหว่างโมเดลภาษา การประเมินผล การสร้างระบบ และการสื่อสารเชิงเทคนิค',
+      heroSubtitle: 'ผมทำงานคร่อมระหว่างโมเดลภาษา การประเมินผล การสร้างระบบ และการสื่อสารเชิงเทคนิค',
       metaDescription: 'ภูมิหลัง ธีมวิจัย การศึกษา และความร่วมมือของ Pittawat Taveekitworachai',
-      searchDescription:
-        'ภูมิหลัง ธีมวิจัย หมุดหมายสำคัญ ความร่วมมือ และบริบทเชิงชีวประวัติที่ละเอียดขึ้น',
+      searchDescription: 'ภูมิหลัง ธีมวิจัย หมุดหมายสำคัญ ความร่วมมือ และบริบทเชิงชีวประวัติที่ละเอียดขึ้น',
     },
     blog: {
       path: '/blog',

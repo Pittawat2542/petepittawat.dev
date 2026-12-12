@@ -1,4 +1,5 @@
 ---
+import type { SiteCopy } from '@/data/site/copy';
 import { Image } from 'astro:assets';
 import { MapPin } from 'lucide-react';
 import BrandIcon from '@/components/ui/icons/BrandIcon.astro';
@@ -6,40 +7,13 @@ import profileImage from '@/assets/images/profile.jpg';
 import { socialLinks } from '@/components/layout/core/footer-social-links';
 
 interface Props {
-  aboutCopy: {
-    intro: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      role: string;
-      location: string;
-      summary: string;
-      affiliationsLabel: string;
-      affiliations: ReadonlyArray<{ label: string; href: string }>;
-    };
-    focusAreas: {
-      items: ReadonlyArray<{
-        title: string;
-      }>;
-    };
-    background: {
-      paragraphs: readonly string[];
-    };
-  };
+  aboutCopy: Pick<SiteCopy['about'], 'intro'>;
 }
 
 const { aboutCopy } = Astro.props as Props;
 const featuredLinks = socialLinks.filter(link =>
   ['LinkedIn', 'GitHub', 'Google Scholar', 'ORCID'].includes(link.label)
 );
-const heroParagraphs = [
-  aboutCopy.intro.summary,
-  aboutCopy.background.paragraphs[1] || aboutCopy.intro.subtitle,
-];
-const heroChips = [
-  ...aboutCopy.focusAreas.items.slice(0, 3).map(item => item?.title),
-  aboutCopy.intro.location,
-].filter(Boolean);
 ---
 
 <section class="about-hero reveal" aria-labelledby="about-hero-title">
@@ -53,9 +27,7 @@ const heroChips = [
     </h1>
     <p class="about-hero__subtitle">{aboutCopy.intro.subtitle}</p>
     <div class="about-hero__summary">
-      {heroParagraphs.map(paragraph => (
-        <p>{paragraph}</p>
-      ))}
+      <p>{aboutCopy.intro.summary}</p>
       <p>
         {aboutCopy.intro.affiliationsLabel}:{' '}
         {aboutCopy.intro.affiliations.map((affiliation, index) => (
@@ -67,11 +39,6 @@ const heroChips = [
           </>
         ))}
       </p>
-    </div>
-    <div class="about-hero__chips" aria-label="Research profile highlights">
-      {heroChips.map(chip => (
-        <span>{chip}</span>
-      ))}
     </div>
   </div>
 
@@ -99,11 +66,6 @@ const heroChips = [
       </div>
     </div>
     <div class="about-hero__profile-rule" aria-hidden="true"></div>
-    <div class="about-hero__profile-note">
-      <span>{aboutCopy.intro.role}</span>
-      <span>Reasoning systems</span>
-      <span>Evaluation</span>
-    </div>
     <div class="about-hero__socials" aria-label="Connect">
       {featuredLinks.map(link => (
         <a

@@ -101,12 +101,23 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 899px) {
   .editorial-page-hero__support {
     display: none;
   }
+}
 
+@media (max-width: 639px) {
+  .page-stack:has(> .editorial-page-hero) {
+    row-gap: var(--space-4);
+  }
   .editorial-page-hero {
-    padding-top: 0.25rem;
+    padding-block: 0.25rem var(--space-6);
+  }
+  .editorial-page-hero__title {
+    margin-block: var(--space-2) var(--space-3);
+  }
+  .editorial-page-hero__subtitle {
+    line-height: 1.5;
   }
 }
