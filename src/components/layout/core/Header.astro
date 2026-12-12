@@ -4,28 +4,17 @@ import SearchButton from '@/components/header/SearchButton.astro';
 import MobileMenu from '@/components/header/MobileMenu.astro';
 import '@/styles/components/site-header.css';
 
-// Normalize current path to work with both `build.format: "file"` (e.g. "/talks.html")
-// and directory-style paths (e.g. "/talks/"). This ensures active nav detection works.
-let current =
-  Astro.url.pathname
-    // Map "/index.html" to root
-    .replace(/\/index\.html$/, '/')
-    // Strip any .html extension (e.g., "/talks.html" -> "/talks")
-    .replace(/\.html$/, '')
-    // Remove any trailing slashes
-    .replace(/\/+$/, '') || '/';
+import { siteCopyEn } from '@/data/site/copy';
 
-const links = [
-  { href: '/blog', label: 'Blog' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/research', label: 'Research' },
-  { href: '/publications', label: 'Publications' },
-  { href: '/talks', label: 'Talks' },
-  { href: '/about', label: 'About' },
-];
-
-const isActive = (href: string) =>
-  current === href || (href !== '/' && current.startsWith(`${href}/`));
+const path = Astro.url.pathname
+  .replace(/\/index\.html$/, '/')
+  .replace(/\.html$/, '')
+  .replace(/^\/th\//, '/');
+const section = path.split('/')[1];
+const activeSection = section === 'tags' || section === 'series' ? 'blog' : section;
+const links = siteCopyEn.nav.links
+  .filter(link => link.key !== 'home')
+  .map(link => ({ ...link, active: link.key === activeSection }));
 ---
 
 <header
@@ -41,33 +30,29 @@ const isActive = (href: string) =>
       </div>
 
       <ul id="nav-list" class="site-nav__links">
-        {links.map(({ href, label }) => {
-          const active = isActive(href);
-          return (
-            <li>
-              <a
-                href={href}
-                aria-label={`Navigate to ${label}`}
-                aria-current={active ? 'page' : undefined}
-                data-active={active ? 'true' : undefined}
-                class:list={['site-nav__link', active && 'site-nav__link--active']}
-              >
-                <span>{label}</span>
-              </a>
-            </li>
-          );
-        })}
+        {links.map(({ href, label, active }) => (
+          <li>
+            <a
+              href={href}
+              aria-label={`Navigate to ${label}`}
+              aria-current={active ? 'page' : undefined}
+              data-active={active ? 'true' : undefined}
+              class:list={['site-nav__link', active && 'site-nav__link--active']}
+            >
+              <span>{label}</span>
+            </a>
+          </li>
+        ))}
       </ul>
 
       <div class="site-header__actions">
         <SearchButton variant="desktop" class="site-header__search" />
         <SearchButton variant="mobile" class="site-header__search site-header__search--mobile" />
-        <MobileMenu currentPath={current} renderPanel={false} />
+        <MobileMenu links={links} />
       </div>
     </nav>
   </div>
 </header>
-<MobileMenu currentPath={current} renderToggle={false} />
 <div id="search-modal-host"></div>
 
 <script is:inline>

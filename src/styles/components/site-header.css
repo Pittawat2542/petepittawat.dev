@@ -255,6 +255,12 @@
   box-shadow: var(--nav-focus-ring);
 }
 
+@media (scripting: none) {
+  .site-header__actions .search-trigger {
+    display: none;
+  }
+}
+
 .site-header__actions .menu-toggle {
   display: inline-flex;
   align-items: center;
@@ -293,6 +299,22 @@
 
   .site-header__actions {
     flex: 0 0 auto;
+  }
+
+  @supports not selector(:popover-open) {
+    .site-header__actions .menu-toggle {
+      display: none;
+    }
+
+    .site-nav__links {
+      display: flex;
+      justify-content: flex-start;
+      overflow-x: auto;
+    }
+
+    .site-header__brand {
+      flex: 0 0 auto;
+    }
   }
 }
 

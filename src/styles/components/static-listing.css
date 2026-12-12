@@ -1,4 +1,10 @@
 /* Static listing enhancements share the existing editorial visual system. */
+@media (scripting: none) {
+  [data-listing-toolbar] {
+    display: none;
+  }
+}
+
 [data-static-listing] [hidden] {
   display: none !important;
 }

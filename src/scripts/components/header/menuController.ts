@@ -9,7 +9,6 @@ export function createMenuController(): MenuController {
   const desktopBreakpoint = window.matchMedia('(min-width: 960px)');
   const menu = document.getElementById('mobile-menu');
   const toggle = document.getElementById('menu-toggle');
-  const sheet = document.getElementById('mobile-menu-sheet');
   const links = Array.from(menu?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? []);
   const inactiveBackground = new Set<HTMLElement>();
   const root = document.documentElement;
@@ -20,6 +19,7 @@ export function createMenuController(): MenuController {
   function close(focusTarget?: HTMLElement | null) {
     if (!isOpen || !menu || !toggle) return;
     isOpen = false;
+    if (menu.matches(':popover-open')) menu.hidePopover();
     inactiveBackground.forEach(element => {
       element.inert = false;
     });
@@ -27,22 +27,21 @@ export function createMenuController(): MenuController {
     root.style.overflow = previousOverflow;
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open menu');
-    toggle.dataset['open'] = 'false';
     focusTarget?.focus({ preventScroll: true });
-    menu.dataset['open'] = 'false';
-    menu.inert = true;
-    menu.setAttribute('aria-hidden', 'true');
-    if (sheet) sheet.dataset['open'] = 'false';
     lastFocusedLink = undefined;
   }
 
   function handleToggle() {
     if (!menu || !toggle) return;
-    if (isOpen) {
-      close(toggle);
+    if (!menu.matches(':popover-open')) {
+      close();
       return;
     }
-    if (desktopBreakpoint.matches) return;
+    if (desktopBreakpoint.matches) {
+      menu.hidePopover();
+      return;
+    }
+    if (isOpen) return;
 
     isOpen = true;
     previousOverflow = root.style.overflow;
@@ -56,11 +55,6 @@ export function createMenuController(): MenuController {
     }
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close menu');
-    toggle.dataset['open'] = 'true';
-    menu.dataset['open'] = 'true';
-    menu.removeAttribute('aria-hidden');
-    menu.inert = false;
-    if (sheet) sheet.dataset['open'] = 'true';
     links[0]?.focus();
   }
 
@@ -101,7 +95,10 @@ export function createMenuController(): MenuController {
 
   return {
     init() {
-      toggle?.addEventListener('click', handleToggle);
+      if (!menu || typeof menu.showPopover !== 'function') return;
+      toggle?.setAttribute('aria-expanded', 'false');
+      menu?.addEventListener('toggle', handleToggle);
+      handleToggle();
       menu?.addEventListener('click', handleNavigation);
       menu?.addEventListener('focusin', handleFocus);
       document.addEventListener('keydown', handleKeydown);
@@ -109,7 +106,7 @@ export function createMenuController(): MenuController {
       window.addEventListener(SEARCH_OPEN_EVENT, handleOpenSearch);
     },
     cleanup() {
-      toggle?.removeEventListener('click', handleToggle);
+      menu?.removeEventListener('toggle', handleToggle);
       menu?.removeEventListener('click', handleNavigation);
       menu?.removeEventListener('focusin', handleFocus);
       document.removeEventListener('keydown', handleKeydown);

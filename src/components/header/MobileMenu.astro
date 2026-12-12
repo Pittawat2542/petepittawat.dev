@@ -1,92 +1,91 @@
 ---
-import { BookOpenText, BrainCircuit, FolderKanban, FileText, Mic, CircleUser } from 'lucide-react';
+import {
+  BookOpenText,
+  BrainCircuit,
+  FolderKanban,
+  FileText,
+  Mic,
+  CircleUser,
+  House,
+} from 'lucide-react';
 
-export interface Props {
-  currentPath: string;
-  class?: string;
-  renderToggle?: boolean;
-  renderPanel?: boolean;
+import type { SiteNavLink } from '@/data/site/copy';
+
+interface Props {
+  links: (SiteNavLink & { active: boolean })[];
 }
 
-const { currentPath, renderToggle = true, renderPanel = true } = Astro.props;
-
-const links = [
-  { href: '/blog', label: 'Blog' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/research', label: 'Research' },
-  { href: '/publications', label: 'Publications' },
-  { href: '/talks', label: 'Talks' },
-  { href: '/about', label: 'About' },
-];
-
-const isActive = (href: string) =>
-  currentPath === href || (href !== '/' && currentPath.startsWith(href + '/'));
+const { links } = Astro.props;
+const icons = {
+  home: House,
+  blog: BookOpenText,
+  projects: FolderKanban,
+  research: BrainCircuit,
+  publications: FileText,
+  talks: Mic,
+  about: CircleUser,
+};
 ---
 
-{renderToggle && (
-  <button
-    id="menu-toggle"
-    type="button"
-    data-open="false"
-    class="menu-toggle min-[960px]:hidden"
-    aria-label="Open menu"
-    aria-controls="mobile-menu"
-    aria-expanded="false"
-  >
-    <span class="menu-toggle__icon" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  </button>
-)}
+<button
+  id="menu-toggle"
+  type="button"
+  class="menu-toggle min-[960px]:hidden"
+  aria-label="Open menu"
+  aria-controls="mobile-menu"
+  popovertarget="mobile-menu"
+>
+  <span class="menu-toggle__icon" aria-hidden="true">
+    <span />
+    <span />
+    <span />
+  </span>
+</button>
 
-{renderPanel && (
-  <div
-    id="mobile-menu"
-    data-open="false"
-    aria-hidden="true"
-    inert
-    class="min-[960px]:hidden"
-    style="top: calc(env(safe-area-inset-top) + var(--nav-height));"
-  >
-    <div id="mobile-menu-sheet" data-open="false" class="mx-auto w-full">
-      <nav class="mobile-menu-panel" aria-label="Mobile primary navigation">
-        <ul class="mobile-menu-panel__list">
-          {links.map(({ href, label }) => (
+<div
+  id="mobile-menu"
+  popover="auto"
+  class="min-[960px]:hidden"
+  style="top: calc(env(safe-area-inset-top) + var(--nav-height));"
+>
+  <div id="mobile-menu-sheet" class="mx-auto w-full">
+    <div class="mobile-menu-panel">
+      <ul class="mobile-menu-panel__list">
+        {links.map(({ href, label, key, active }) => {
+          const Icon = icons[key];
+          return (
             <li>
               <a
                 href={href}
-                class={`mobile-menu-link ${isActive(href) ? 'mobile-menu-link--active' : ''}`}
-                data-active={isActive(href) ? 'true' : undefined}
-                aria-current={isActive(href) ? 'page' : undefined}
+                class={`mobile-menu-link ${active ? 'mobile-menu-link--active' : ''}`}
+                data-active={active ? 'true' : undefined}
+                aria-current={active ? 'page' : undefined}
               >
                 <span class="mobile-menu-link__icon" aria-hidden="true">
-                  {label === 'Blog' && <BookOpenText className="h-5 w-5" aria-hidden="true" />}
-                  {label === 'Projects' && <FolderKanban className="h-5 w-5" aria-hidden="true" />}
-                  {label === 'Research' && <BrainCircuit className="h-5 w-5" aria-hidden="true" />}
-                  {label === 'Publications' && <FileText className="h-5 w-5" aria-hidden="true" />}
-                  {label === 'Talks' && <Mic className="h-5 w-5" aria-hidden="true" />}
-                  {label === 'About' && <CircleUser className="h-5 w-5" aria-hidden="true" />}
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
 
                 <span class="mobile-menu-link__label">{label}</span>
               </a>
             </li>
-          ))}
-        </ul>
-      </nav>
+          );
+        })}
+      </ul>
     </div>
   </div>
-)}
+</div>
 
 <style>
   #mobile-menu {
     position: fixed;
     inset-inline: 0;
     bottom: 0;
-    z-index: 40;
-    display: flex;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: none;
     justify-content: center;
     min-height: calc(100dvh - (env(safe-area-inset-top) + var(--nav-height)));
     opacity: 0;
@@ -255,34 +254,42 @@ const isActive = (href: string) =>
     bottom: 0;
   }
 
-  .menu-toggle[data-open='true'] .menu-toggle__icon span:nth-child(1) {
+  .menu-toggle:has(+ #mobile-menu:popover-open) .menu-toggle__icon span:nth-child(1) {
     top: 50%;
     transform: translateY(-50%) rotate(45deg);
   }
 
-  .menu-toggle[data-open='true'] .menu-toggle__icon span:nth-child(2) {
+  .menu-toggle:has(+ #mobile-menu:popover-open) .menu-toggle__icon span:nth-child(2) {
     opacity: 0;
     transform: scaleX(0.4);
   }
 
-  .menu-toggle[data-open='true'] .menu-toggle__icon span:nth-child(3) {
+  .menu-toggle:has(+ #mobile-menu:popover-open) .menu-toggle__icon span:nth-child(3) {
     top: 50%;
     bottom: auto;
     transform: translateY(-50%) rotate(-45deg);
   }
 
-  #mobile-menu[data-open='true'] {
+  #mobile-menu:popover-open {
+    display: flex;
     opacity: 1;
     pointer-events: auto;
   }
 
-  #mobile-menu-sheet[data-open='true'] {
+  #mobile-menu:popover-open #mobile-menu-sheet {
     opacity: 1;
     transform: translateY(0);
   }
 
+  @starting-style {
+    #mobile-menu:popover-open #mobile-menu-sheet {
+      opacity: 0;
+      transform: translateY(-0.35rem);
+    }
+  }
+
   @media (min-width: 960px) {
-    #mobile-menu {
+    #mobile-menu:popover-open {
       display: none;
     }
   }
@@ -294,11 +301,8 @@ const isActive = (href: string) =>
       transition: none !important;
     }
 
-    .menu-toggle__icon span,
-    .menu-toggle[data-open='true'] .menu-toggle__icon span {
-      transition-duration: 0s;
-      transform: none !important;
-      opacity: 1 !important;
+    .menu-toggle__icon span {
+      transition: none;
     }
 
     #mobile-menu-sheet {
