@@ -45,7 +45,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
         </h3>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+      <div className="flex flex-wrap gap-3">
         {tags.map(tag => {
           const cleanQuery = query.startsWith('#') ? query.slice(1).trim() : query.trim();
           const isMatched = cleanQuery && tag.name.toLowerCase().includes(cleanQuery.toLowerCase());
@@ -60,7 +60,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
               variant={isMatched ? 'outline' : 'subtle'}
               className="min-w-0 wrap-anywhere"
             >
-              <span className="truncate">#{tag.name}</span>
+              <span className="min-w-0 text-left">#{tag.name}</span>
               <Badge className="shrink-0 tabular-nums">{tag.count}</Badge>
             </Button>
           );

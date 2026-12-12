@@ -12,7 +12,7 @@ interface PublicationMetaProps {
 }
 
 const PublicationMetaComponent: FC<PublicationMetaProps> = ({ item, accent }) => {
-  const badgeProps = { className: 'type-meta', style: { color: accent } };
+  const badgeProps = { style: { color: accent } };
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
       {item.type && (

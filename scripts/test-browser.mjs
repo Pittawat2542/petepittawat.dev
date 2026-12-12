@@ -159,6 +159,11 @@ test('article tags are navigable links and card badges are static labels', async
   await page.goto('/projects/');
   const label = page.locator('.media-card__body span.site-badge').first();
   assert.equal(await label.evaluate(el => el.tabIndex), -1);
+  const spacing = await label.evaluate(el => {
+    const style = getComputedStyle(el);
+    return [parseFloat(style.paddingInlineStart), parseFloat(style.paddingBlockStart)];
+  });
+  assert.ok(spacing[0] > spacing[1] && spacing[1] > 0, 'badge padding survives the page reset');
   await label.hover();
   assert.deepEqual((await label.evaluate(feedback)).slice(0, 2), ['none', 'none']);
   await page.goto('/about/');

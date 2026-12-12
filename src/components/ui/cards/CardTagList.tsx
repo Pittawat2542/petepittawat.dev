@@ -32,7 +32,7 @@ const CardTagListComponent: FC<CardTagListProps> = ({
   if (!tags?.length) return null;
 
   const renderTag = (tag: string) => (
-    <Badge className={cn('type-meta', tone === 'accent' && 'text-[color:var(--card-accent)]')}>
+    <Badge className={cn(tone === 'accent' && 'text-[color:var(--card-accent)]')}>
       <span className="min-w-0 wrap-anywhere">{tag}</span>
     </Badge>
   );

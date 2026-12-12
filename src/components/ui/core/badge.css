@@ -1,5 +1,8 @@
 @import './actions.css';
 
+/* Astro can emit this stylesheet before Tailwind's reset on listing pages. */
+@layer properties, theme, base, components, utilities;
+
 @layer components {
   .site-badge[hidden] {
     display: none;
@@ -17,6 +20,7 @@
     border-radius: calc(var(--radius-control) * 0.8);
     corner-shape: var(--corner-shape);
     line-height: var(--leading-control);
+    font-size: var(--type-control);
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--text-secondary);

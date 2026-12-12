@@ -81,7 +81,7 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
                   </Badge>
                   {(item.locale === 'th' ||
                     (item.isFallback && item.availableLocales.length > 1)) && (
-                    <Badge className="type-meta">{item.locale.toUpperCase()}</Badge>
+                    <Badge>{item.locale.toUpperCase()}</Badge>
                   )}
                   {item.date && (
                     <time className="text-muted-foreground text-xs whitespace-nowrap tabular-nums">

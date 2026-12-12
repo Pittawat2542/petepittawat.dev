@@ -57,10 +57,7 @@ const CardMetaChipComponent: FC<CardMetaChipProps> = ({
   className,
   title,
 }) => (
-  <Badge
-    className={cn('type-meta text-[color:var(--card-accent)] uppercase', className)}
-    title={title}
-  >
+  <Badge className={cn('text-[color:var(--card-accent)] uppercase', className)} title={title}>
     {Icon ? <Icon size={12} aria-hidden="true" className="shrink-0" /> : null}
     <span className="min-w-0 leading-tight wrap-anywhere">{children}</span>
   </Badge>

@@ -47,7 +47,7 @@ function renderAuthorChip(author: ReturnType<typeof renderAuthorsBold>[number]) 
   return (
     <Badge
       data-publication-author-chip
-      className={cn('type-meta', author.isOwner && 'text-[color:var(--card-accent)]')}
+      className={cn(author.isOwner && 'text-[color:var(--card-accent)]')}
       title={author.name}
     >
       <span className="min-w-0 wrap-anywhere">{author.name}</span>

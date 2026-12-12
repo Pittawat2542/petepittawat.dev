@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 
-export const badgeVariants = cva('site-badge text-xs', {
+export const badgeVariants = cva('site-badge', {
   variants: {
     variant: {
       primary: 'site-badge--primary',
