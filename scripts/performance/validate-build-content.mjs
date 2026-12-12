@@ -1,20 +1,49 @@
 import assert from 'node:assert/strict';
 import { SaxesParser } from 'saxes';
+import sanitizeHtml from 'sanitize-html';
 
 const contentNamespace = 'http://purl.org/rss/1.0/modules/content/';
 const archiveRoutes = { project: 'projects', publication: 'publications', talk: 'talks' };
+
+function validateRssItem({ link, content }, site) {
+  assert(
+    /^https?:\/\//.test(link) && URL.canParse(link),
+    'RSS item requires an absolute article link'
+  );
+  assert(content.startsWith('<'), `Missing rendered RSS content for ${link}`);
+  assert.doesNotMatch(
+    content.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ''),
+    /<(?:Figure|Callout|Latex)\b|^import .+ from ['"]/m,
+    `Raw MDX in ${link}`
+  );
+  let linksToOriginal = false;
+  const text = sanitizeHtml(content, {
+    allowedTags: [],
+    onOpenTag(tag, { href, src }) {
+      assert(!['script', 'style'].includes(tag), `Unsafe RSS markup in ${link}`);
+      if (tag === 'img') assert(/^https?:\/\//.test(src), `Invalid image in ${link}`);
+      if (tag === 'a' && href) {
+        assert(/^(?:https?:\/\/|mailto:|tel:)/.test(href), `Invalid anchor in ${link}`);
+        if (href === link) linksToOriginal = true;
+      }
+    },
+  });
+  assert(text.trim(), `Empty RSS article for ${link}`);
+  if (new URL(link).origin !== new URL(site).origin)
+    assert(linksToOriginal, `Missing original link in external RSS excerpt for ${link}`);
+}
 
 export function validateRss(xml) {
   const parser = new SaxesParser({ xmlns: true });
   const stack = [];
   let language;
+  let site;
   let item;
   let itemCount = 0;
-  let articleCount = 0;
   parser.on('opentag', tag => {
     stack.push({ name: tag.name, uri: tag.uri, local: tag.local, text: '' });
     if (stack.map(element => element.name).join('/') === 'rss/channel/item') {
-      item = { link: '', article: false };
+      item = { link: '', content: '' };
     }
   });
   const appendText = text => {
@@ -29,22 +58,22 @@ export function validateRss(xml) {
     if (path === 'rss/channel' && element.name === 'language') {
       language = element.text.trim();
     }
+    if (path === 'rss/channel' && element.name === 'link') site = element.text.trim();
     if (item && path === 'rss/channel/item') {
       if (element.name === 'link') item.link = element.text.trim();
       if (element.uri === contentNamespace && element.local === 'encoded') {
-        item.article = Boolean(element.text.trim());
+        item.content = element.text.trim();
       }
     }
     if (item && path === 'rss/channel' && element.name === 'item') {
-      assert(/^https?:\/\//.test(item.link), 'RSS item requires an absolute article link');
+      validateRssItem(item, site);
       itemCount++;
-      if (item.article) articleCount++;
       item = undefined;
     }
   });
   parser.write(xml).close();
   assert.equal(language, 'en', 'RSS channel language');
-  assert(itemCount > 0 && articleCount > 0, 'RSS requires items and namespaced article content');
+  assert(itemCount > 0, 'RSS requires items');
 }
 
 export function validateSearchAnchors(items, routeHtml) {

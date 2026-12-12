@@ -1,22 +1,27 @@
-import { SITE_CONFIG } from '@/lib/constants';
-import { getCollection } from 'astro:content';
+import { URL } from 'node:url';
+import { getContainerRenderer as mdxRenderer } from '@astrojs/mdx/container-renderer';
+import { getContainerRenderer as reactRenderer } from '@astrojs/react/container-renderer';
 import rss from '@astrojs/rss';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { loadRenderers } from 'astro:container';
+import { getCollection, render } from 'astro:content';
+import { SITE_CONFIG } from '@/lib/constants';
+import { externalFeedHtml, feedArticleHtml } from '@/lib/feed-html';
 import {
-  getBlogPostPath,
+  getBlogPostDestination,
   getPreferredBlogPosts,
   groupBlogPostsByTranslation,
 } from '@/lib/blog-translations';
 
 export async function GET(context) {
+  const renderers = await loadRenderers([mdxRenderer(), reactRenderer()]);
+  const container = await AstroContainer.create({ renderers });
   const posts = getPreferredBlogPosts(
     groupBlogPostsByTranslation(await getCollection('blog')),
     'en'
   ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-  return rss({
-    title: SITE_CONFIG.title,
-    description: SITE_CONFIG.description,
-    site: context.site,
-    items: posts.map(post => {
+  const items = await Promise.all(
+    posts.map(async post => {
       let title = post.data.title;
       let description = post.data.excerpt;
 
@@ -32,16 +37,32 @@ export async function GET(context) {
         categories.push(`series:${post.data.seriesSlug}`);
       }
 
+      const url = new URL(getBlogPostDestination(post), context.site);
+      let content;
+      if (post.data.externalUrl) {
+        content = externalFeedHtml(description, url);
+      } else {
+        const { Content } = await render(post);
+        const html = await container.renderToString(Content, {
+          request: new globalThis.Request(url),
+        });
+        content = feedArticleHtml(html, url);
+      }
       return {
         title,
         description,
         pubDate: post.data.pubDate,
-        link: post.data.externalUrl ?? getBlogPostPath(post),
+        link: url.href,
         categories,
-        // Enrich feed with full content (Markdown/MDX body)
-        content: post.body,
+        content,
       };
-    }),
+    })
+  );
+  return rss({
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    site: context.site,
+    items,
     customData: '<language>en</language>',
   });
 }
