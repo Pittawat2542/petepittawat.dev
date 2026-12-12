@@ -463,6 +463,12 @@
         width: 17px;
         height: 17px;
       }
+      .type-title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
       .logo-pair {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1602,7 +1608,7 @@
           margin-top: 7px;
         }
         #typography .section-head p {
-          margin-right: -122px;
+          margin-right: -110px;
         }
         #type small {
           display: block;
@@ -1870,6 +1876,9 @@
         <circle cx="18" cy="3" r="0.5" fill="currentColor"></circle>
         <circle cx="20" cy="21" r="0.5" fill="currentColor"></circle>
         <circle cx="20" cy="8" r="0.5" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="i-Pin" viewBox="0 0 24 24">
+        <path d="M12 17v5M6 3h12M8 3v7l-3 4v2h14v-2l-3-4V3" />
       </symbol>
       <symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
       <symbol id="i-CodeXml" viewBox="0 0 24 24">
@@ -2307,7 +2316,13 @@
       <section id="typography">
         <div class="section-head">
           <div>
-            <h2>Typography</h2>
+            <div class="type-title">
+              <h2>Typography</h2>
+              <span class="milestone" id="type-milestone">
+                <svg class="icon" aria-hidden="true"><use href="#i-Pin" /></svg>
+                Pinned 03 · Approved
+              </span>
+            </div>
             <p id="type-info"></p>
           </div>
           <div class="segment small" role="group" aria-label="Sample language">
@@ -2974,6 +2989,7 @@
             current ? 1.35 : 1.55,
           ],
         ];
+        $('#type-milestone').hidden = current;
         $('#type-info').textContent = width + 'px frame · Font size / line height';
         $('#type').replaceChildren(
           ...type.map(([key, title, en, th, sz, lh]) => {

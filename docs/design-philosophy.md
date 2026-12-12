@@ -6,6 +6,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [01 · Browline and Pittawat Blue](brand/README.md) was approved on 12 December 2026. Use the two-P glasses and solid `#2C61CE` for this site. The [design system](design-system.html#logo) shows the approved identity alongside the work in progress.
 
+[03 · Typography](brand/README.md#03--typography) was approved on 12 December 2026. Use Anuphan, Krub and the Noto Serif families with the [Redesign sizes and line heights](design-system.html#typography) for English and Thai.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”

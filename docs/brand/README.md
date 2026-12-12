@@ -67,3 +67,21 @@ The named colors start at Pittawat Blue’s OKLCH lightness. Each uses a differe
 | Pittawat Rose   | `--pittawat-rose`   | #AD2E7A | #F486C0 |
 
 The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where secondary controls use a neutral surface and Pittawat Amber maps to `--color-accent-warm`.
+
+## 03 · Typography
+
+Approved on 12 December 2026. Keep the site’s [font families](../../src/styles/tokens.css) and use the [Redesign type scale](../design-system.html#typography) for both English and Thai. Set headings in Anuphan, body text and controls in Krub, and introductions in Noto Serif or Noto Serif Thai. Keep Thai letter spacing at its natural width.
+
+Each column shows the font size and unitless line height at the selected frame width.
+
+| Role          | Desktop (1200px) | Mobile (390px) |
+| ------------- | ---------------- | -------------- |
+| Page title    | 60px / 1.14      | 40px / 1.14    |
+| Section title | 32px / 1.14      | 24px / 1.14    |
+| Card title    | 22px / 1.14      | 18px / 1.14    |
+| Lead          | 28px / 1.43      | 21px / 1.43    |
+| Article       | 20px / 1.8       | 18px / 1.68    |
+| Body          | 18px / 1.55      | 16px / 1.55    |
+| Metadata      | 16px / 1.55      | 14px / 1.55    |
+
+The previews load the [fonts](fonts.css) locally. Select Redesign in the design system to export the approved family stacks, sizes and line heights for either frame.
