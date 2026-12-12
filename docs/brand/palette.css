@@ -1,0 +1,50 @@
+/* Design library roles. The same tokens drive components, layouts and exports. */
+:root {
+  --ink: var(--brand-light-ink);
+  --body: var(--brand-light-body);
+  --muted: var(--brand-light-muted);
+  --line: var(--brand-light-border);
+  --ground: var(--brand-light-surface);
+  --paper: var(--brand-light-canvas);
+  --neutral: var(--brand-light-raised);
+  --selection: var(--brand-light-selection);
+  --blue: var(--pittawat-blue);
+  --mint: var(--brand-light-mint);
+  --violet: var(--brand-light-violet);
+  --amber: var(--brand-light-amber);
+
+  --solid: var(--pittawat-blue);
+  --fill: var(--pittawat-blue);
+  --text: var(--body);
+  --sub: var(--muted);
+  --rule: var(--line);
+  --dot: var(--line);
+  --pale: var(--selection);
+  --soft: var(--neutral);
+  --bg: var(--paper);
+  --rail: var(--ground);
+  --card: var(--paper);
+  --stage: var(--ground);
+  --field: var(--paper);
+  --mint-wash: color-mix(in oklab, var(--mint) 9%, var(--paper));
+  --violet-wash: color-mix(in oklab, var(--violet) 9%, var(--paper));
+  --amber-wash: color-mix(in oklab, var(--amber) 9%, var(--paper));
+}
+
+:root.dark {
+  --ink: var(--brand-dark-ink);
+  --body: var(--brand-dark-body);
+  --muted: var(--brand-dark-muted);
+  --line: var(--brand-dark-border);
+  --ground: var(--brand-dark-surface);
+  --paper: var(--brand-dark-canvas);
+  --neutral: var(--brand-dark-raised);
+  --selection: var(--brand-dark-selection);
+  --blue: var(--brand-link-dark);
+  --mint: var(--brand-dark-mint);
+  --violet: var(--brand-dark-violet);
+  --amber: var(--brand-dark-amber);
+  --card: var(--ground);
+  --stage: var(--paper);
+  --field: var(--ground);
+}

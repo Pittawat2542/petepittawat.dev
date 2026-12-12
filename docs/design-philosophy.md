@@ -2,6 +2,10 @@
 
 This site is the public front‑door for Pittawat Taveekitworachai’s work. Every experience choice should reinforce clarity, responsiveness, and a sense of craft. The following principles calibrate future changes, whether we are tuning existing flows or designing new surfaces.
 
+## Pinned decisions
+
+[01 · Browline and Pittawat Blue](brand/README.md) was approved on 12 December 2026. Use the two-P glasses and solid `#2C61CE` for this site. The [design system](design-system.html#logo) shows the approved identity alongside the work in progress.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”
@@ -49,7 +53,7 @@ This philosophy is a living artifact. Revisit it whenever we introduce a new sur
 
 ## Shared visual system
 
-- `src/styles/tokens.css` owns palette channels, semantic surfaces, typography, spacing, shape, focus and motion. Tailwind and legacy aliases derive from these tokens.
+- `src/styles/brand.css` derives colors from Pittawat Blue. `src/styles/tokens.css` owns semantic surfaces, typography, spacing, shape, focus and motion. Tailwind and legacy aliases derive from these tokens.
 - Use Anuphan for headings, Krub for body text and controls, and Noto Serif / Noto Serif Thai for editorial introductions. Use semantic `--type-*` sizes, including fluid page and article titles. Article code/math may scale in `em` with its prose; fixed artwork keeps its own canvas typography.
 - Page content shares a 72rem maximum width and responsive gutters. Use `page-stack` between page regions and `page-section` between homepage sections. Article reading columns and full-width cover artwork remain purpose-specific.
 - Controls use 6px corners, cards 10px, dialogs 16px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
