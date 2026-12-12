@@ -28,12 +28,12 @@ What changed:
 - hero visuals live with `src/components/layout/blog-post/ArticleHero.astro`
 - rail visuals live with `src/components/layout/blog-post/ArticleRail.astro`
 - prose and code-block visuals live with `src/components/layout/blog-post/ArticleBody.astro`
-- the shared card surface lives in `src/styles/components/article-surface.css`
+- article panels use `src/components/ui/cards/Card.tsx` and the shared `src/styles/components/card-surface.css`
 
 Remaining review target:
 
 - keep the layout from regaining child component visuals
-- keep `article-surface.css` limited to the shared surface shell only
+- keep article layout rules local and reuse `BlogCard` for suggested reading
 - verify rendered parity for long posts with TOC, code blocks, tables, related posts, and language switching
 
 ### First cleanup tranche paired files
