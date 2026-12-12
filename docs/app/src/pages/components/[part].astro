@@ -1,0 +1,22 @@
+---
+import { componentParents } from '../../catalog';
+export function getStaticPaths() {
+  return Array.from(componentParents, ([part, parent]) => ({
+    params: { part },
+    props: { parent },
+  }));
+}
+const target = '/components/' + Astro.props.parent + '/';
+---
+
+<html lang="en">
+  <head>
+    <title>{Astro.params.part} · Design Library</title>
+    <script define:vars={{ target, part: Astro.params.part }}>
+      location.replace(target + location.search + '#' + part);
+    </script>
+  </head>
+  <body>
+    <a href={target + '#' + Astro.params.part}>Open {Astro.params.part}</a>
+  </body>
+</html>

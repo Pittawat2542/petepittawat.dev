@@ -65,7 +65,79 @@
     "category": "Overlays",
     "source": "src/components/ui/core/dropdown-menu.tsx",
     "before": "A Radix menu opens a floating list of commands and settings.",
-    "after": "Group related commands, align icons and separate settings from navigation with a labeled rule."
+    "after": "Group related commands, align icons and separate settings from navigation with a labeled rule.",
+    "subcomponents": [
+      {
+        "id": "DropdownMenuTrigger",
+        "before": "The caller provides a button to toggle the menu.",
+        "after": "Display the selected option in the trigger and rotate the chevron while the menu is open."
+      },
+      {
+        "id": "DropdownMenuContent",
+        "before": "The menu floats below the trigger with a height limit and optional collision handling.",
+        "after": "Match the trigger’s minimum width and flip above it automatically near the bottom edge."
+      },
+      {
+        "id": "DropdownMenuItem",
+        "before": "A compact rounded row places its label next to optional content.",
+        "after": "Pair a leading icon with a full-width highlight on hover and keyboard focus."
+      },
+      {
+        "id": "DropdownMenuCheckboxItem",
+        "before": "A checkmark appears in the leading gutter only when an option is selected.",
+        "after": "Keep a visible checkbox for every item so readers can tell that multiple selections are possible."
+      },
+      {
+        "id": "DropdownMenuRadioItem",
+        "before": "A single-choice item uses a custom row without a built-in selection indicator.",
+        "after": "Use the same checkmark as Select and tint the active row."
+      },
+      {
+        "id": "DropdownMenuLabel",
+        "before": "A small semibold label can share the inset used by the items below it.",
+        "after": "Give each group a short uppercase heading aligned with its item labels."
+      },
+      {
+        "id": "DropdownMenuSeparator",
+        "before": "A fine inset border divides groups of commands.",
+        "after": "Increase vertical spacing at group boundaries and align the rule with the menu’s text."
+      },
+      {
+        "id": "DropdownMenuShortcut",
+        "before": "Compact text with wide letter spacing sits at the far edge of the row.",
+        "after": "Place each key in a small keycap and right-align shortcuts across the menu."
+      },
+      {
+        "id": "DropdownMenuGroup",
+        "before": "Related items share a group without a default visual treatment.",
+        "after": "Give each group a descriptive heading and align commands in a common icon column."
+      },
+      {
+        "id": "DropdownMenuPortal",
+        "before": "The menu renders outside its parent container so nearby elements won’t clip it.",
+        "after": "Keep the menu visually connected to its trigger with a short gap and a matching focus border."
+      },
+      {
+        "id": "DropdownMenuSub",
+        "before": "A submenu associates a parent item with a nested set of choices.",
+        "after": "Keep the parent highlighted while its submenu is open and show the current choice in the child panel."
+      },
+      {
+        "id": "DropdownMenuSubTrigger",
+        "before": "A right-facing chevron indicates a row that opens more choices.",
+        "after": "Show the current value between the row name and chevron so the setting is visible before opening."
+      },
+      {
+        "id": "DropdownMenuSubContent",
+        "before": "A narrow nested panel holds another set of menu items.",
+        "after": "On small screens, show the choices in the parent panel with a labeled back row."
+      },
+      {
+        "id": "DropdownMenuRadioGroup",
+        "before": "A radio group manages a single choice among several menu items.",
+        "after": "Label the group with its purpose and align the checkmarks with other menu choices."
+      }
+    ]
   },
   {
     "id": "BlogLanguageSwitcher",
@@ -91,6 +163,33 @@
     "source": "src/components/ui/forms/input.tsx",
     "before": "Input and SearchInput use separate fields with tinted icon backgrounds.",
     "after": "Use the same field for text and search. Show validation beneath the field and switch to a tag icon when a query starts with #."
+  },
+  {
+    "id": "Combobox",
+    "title": "Combobox",
+    "category": "Forms",
+    "before": "A search field accepts free text without offering choices.",
+    "after": "Filter SelectItem choices by typing into Input, then select one or more results."
+  },
+  {
+    "id": "Select",
+    "title": "Select",
+    "category": "Forms",
+    "source": "src/pages/tags/index.astro",
+    "before": "Topics uses a native sort field.",
+    "after": "Open the list to choose one or more values. Use DropdownMenu for actions such as saving or copying a link.",
+    "subcomponents": [
+      {
+        "id": "SelectItemGroup",
+        "before": "A flat list gives every option the same prominence.",
+        "after": "SelectItemGroup labels related choices like a native optgroup. Nest a Select to open a submenu and return the chosen value to the parent."
+      },
+      {
+        "id": "SelectItem",
+        "before": "Topics uses a plain option for each sort order.",
+        "after": "Use one SelectItem per choice. Give it a stable value and a readable label. Set the selection on Select, using an array for multiple choices."
+      }
+    ]
   },
   {
     "id": "Header",
@@ -122,7 +221,39 @@
     "category": "Overlays",
     "source": "src/components/ui/core/dialog.tsx",
     "before": "A Radix dialog presents a centered panel above the current page.",
-    "after": "Keep the title and close control visible while the body scrolls. Anchor the main action below it."
+    "after": "Keep the title and close control visible while the body scrolls. Anchor the main action below it.",
+    "subcomponents": [
+      {
+        "id": "DialogTrigger",
+        "before": "The opening control takes its appearance from the supplied button or link.",
+        "after": "Add a consistent panel icon to distinguish an in-page preview from a link to another page."
+      },
+      {
+        "id": "DialogContent",
+        "before": "A centered panel limits its height to 90% of the viewport and leaves scrolling to its children.",
+        "after": "Make the body scroll independently with a visible edge between it and the fixed actions."
+      },
+      {
+        "id": "DialogHeader",
+        "before": "The title and description switch from centered to left-aligned on wider screens.",
+        "after": "Align the heading to the leading edge at every width and reserve room for the close control."
+      },
+      {
+        "id": "DialogTitle",
+        "before": "The dialog title uses a compact semibold heading with tight line spacing.",
+        "after": "Add a small content-type label above a balanced title with room for two lines."
+      },
+      {
+        "id": "DialogDescription",
+        "before": "Muted body text supplies extra context for the dialog title.",
+        "after": "Start with what the reader can do and give the instructions a short line length."
+      },
+      {
+        "id": "DialogClose",
+        "before": "The close primitive delegates its shape and label to the calling component.",
+        "after": "Use a consistent 44px close target with a visible Escape hint when a keyboard is available."
+      }
+    ]
   },
   {
     "id": "ReadingProgressBar",
@@ -447,166 +578,6 @@
     "source": "src/components/ui/cards/MeasuredOverflowRow.tsx",
     "before": "The row limits visible items and places the hidden count inline or at the edge.",
     "after": "Keep the count at the right edge and let keyboard users expand the remaining items in place."
-  },
-  {
-    "id": "DialogTrigger",
-    "title": "DialogTrigger",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dialog.tsx",
-    "before": "The opening control takes its appearance from the supplied button or link.",
-    "after": "Add a consistent panel icon to distinguish an in-page preview from a link to another page."
-  },
-  {
-    "id": "DialogContent",
-    "title": "DialogContent",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dialog.tsx",
-    "before": "A centered panel limits its height to 90% of the viewport and leaves scrolling to its children.",
-    "after": "Make the body scroll independently with a visible edge between it and the fixed actions."
-  },
-  {
-    "id": "DialogHeader",
-    "title": "DialogHeader",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dialog.tsx",
-    "before": "The title and description switch from centered to left-aligned on wider screens.",
-    "after": "Align the heading to the leading edge at every width and reserve room for the close control."
-  },
-  {
-    "id": "DialogTitle",
-    "title": "DialogTitle",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dialog.tsx",
-    "before": "The dialog title uses a compact semibold heading with tight line spacing.",
-    "after": "Add a small content-type label above a balanced title with room for two lines."
-  },
-  {
-    "id": "DialogDescription",
-    "title": "DialogDescription",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dialog.tsx",
-    "before": "Muted body text supplies extra context for the dialog title.",
-    "after": "Start with what the reader can do and give the instructions a short line length."
-  },
-  {
-    "id": "DialogClose",
-    "title": "DialogClose",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dialog.tsx",
-    "before": "The close primitive delegates its shape and label to the calling component.",
-    "after": "Use a consistent 44px close target with a visible Escape hint when a keyboard is available."
-  },
-  {
-    "id": "DropdownMenuTrigger",
-    "title": "DropdownMenuTrigger",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "The caller provides a button to toggle the menu.",
-    "after": "Display the selected option in the trigger and rotate the chevron while the menu is open."
-  },
-  {
-    "id": "DropdownMenuContent",
-    "title": "DropdownMenuContent",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "The menu floats below the trigger with a height limit and optional collision handling.",
-    "after": "Match the trigger’s minimum width and flip above it automatically near the bottom edge."
-  },
-  {
-    "id": "DropdownMenuItem",
-    "title": "DropdownMenuItem",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A compact rounded row places its label next to optional content.",
-    "after": "Pair a leading icon with a full-width highlight on hover and keyboard focus."
-  },
-  {
-    "id": "DropdownMenuCheckboxItem",
-    "title": "DropdownMenuCheckboxItem",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A checkmark appears in the leading gutter only when an option is selected.",
-    "after": "Keep a visible checkbox for every item so readers can tell that multiple selections are possible."
-  },
-  {
-    "id": "DropdownMenuRadioItem",
-    "title": "DropdownMenuRadioItem",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A single-choice item uses a custom row without a built-in selection indicator.",
-    "after": "Use a filled radio indicator and a tinted row to identify the active choice."
-  },
-  {
-    "id": "DropdownMenuLabel",
-    "title": "DropdownMenuLabel",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A small semibold label can share the inset used by the items below it.",
-    "after": "Give each group a short uppercase heading aligned with its item labels."
-  },
-  {
-    "id": "DropdownMenuSeparator",
-    "title": "DropdownMenuSeparator",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A fine inset border divides groups of commands.",
-    "after": "Increase vertical spacing at group boundaries and align the rule with the menu’s text."
-  },
-  {
-    "id": "DropdownMenuShortcut",
-    "title": "DropdownMenuShortcut",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "Compact text with wide letter spacing sits at the far edge of the row.",
-    "after": "Place each key in a small keycap and right-align shortcuts across the menu."
-  },
-  {
-    "id": "DropdownMenuGroup",
-    "title": "DropdownMenuGroup",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "Related items share a group without a default visual treatment.",
-    "after": "Give each group a descriptive heading and align commands in a common icon column."
-  },
-  {
-    "id": "DropdownMenuPortal",
-    "title": "DropdownMenuPortal",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "The menu renders outside its parent container so nearby elements won’t clip it.",
-    "after": "Keep the menu visually connected to its trigger with a short gap and a matching focus border."
-  },
-  {
-    "id": "DropdownMenuSub",
-    "title": "DropdownMenuSub",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A submenu associates a parent item with a nested set of choices.",
-    "after": "Keep the parent highlighted while its submenu is open and show the current choice in the child panel."
-  },
-  {
-    "id": "DropdownMenuSubTrigger",
-    "title": "DropdownMenuSubTrigger",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A right-facing chevron indicates a row that opens more choices.",
-    "after": "Show the current value between the row name and chevron so the setting is visible before opening."
-  },
-  {
-    "id": "DropdownMenuSubContent",
-    "title": "DropdownMenuSubContent",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A narrow nested panel holds another set of menu items.",
-    "after": "On small screens, show the choices in the parent panel with a labeled back row."
-  },
-  {
-    "id": "DropdownMenuRadioGroup",
-    "title": "DropdownMenuRadioGroup",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A radio group manages a single choice among several menu items.",
-    "after": "Label the group with its purpose and keep all radio indicators in one column."
   },
   {
     "id": "SearchHeader",

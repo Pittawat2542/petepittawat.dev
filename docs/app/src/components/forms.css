@@ -23,7 +23,7 @@
   .new .switch.on {
     --form-fill: var(--primary);
   }
-  .new .field:has([readonly], :disabled) {
+  .new .field:has(> :where(input, textarea, select, .choice-trigger):is([readonly], :disabled)) {
     --form-fill: var(--soft);
   }
   .new .demo-field {
@@ -95,7 +95,7 @@
     font-weight: 600;
     cursor: text;
   }
-  .demo-field span {
+  .demo-field > span:not(.field) {
     color: var(--caption);
     font-size: 13px;
     font-weight: 500;
@@ -148,7 +148,7 @@
     background: var(--soft);
     border-radius: 5px;
   }
-  .demo-field button {
+  .demo-field button:not(.choice-trigger) {
     min-width: 32px;
     min-height: 32px;
     display: grid;
@@ -177,15 +177,22 @@
   }
   .new .demo-field label,
   .new .demo-field .lucide,
-  .new .demo-field button {
+  .new .demo-field button:not(.choice-trigger) {
     transition: var(--motion-duration-fast) var(--motion-spring-settle);
     transition-property: border-color, box-shadow, background-color, color;
   }
   @media (hover: hover) and (pointer: fine) {
-    .current .field:hover:not(:has(:disabled)) {
+    .current .field:hover:has(> :where(input, textarea, select, .choice-trigger):enabled) {
       border-color: var(--accent);
     }
-    .new .demo-field:hover:not(:has(:disabled, [readonly], [aria-invalid='true'])) {
+    .new
+      .demo-field:hover:has(
+        .field
+          > :where(input, textarea, select, .choice-trigger):enabled:not(
+            [readonly],
+            [aria-invalid='true']
+          )
+      ) {
       &:has(label:hover) .field {
         border-color: var(--accent);
         box-shadow: none;
@@ -215,14 +222,18 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-  .demo-field:has([readonly]) > * {
+  .demo-field:has(.field > :where(input, textarea)[readonly]) > * {
     pointer-events: none;
   }
-  .demo-field:has(:disabled),
+  /* The shared control already dims itself. Apply opacity only once. */
+  .demo-field:has(.field > :where(input, textarea, select, .choice-trigger):disabled) .glass-input {
+    opacity: 1;
+  }
+  .demo-field:has(.field > :where(input, textarea, select, .choice-trigger):disabled),
   .sample .switch:disabled {
     opacity: 0.55;
   }
-  .demo-field:has(:disabled) *,
+  .demo-field:has(.field > :where(input, textarea, select, .choice-trigger):disabled) *,
   .sample .switch:disabled {
     cursor: not-allowed;
   }
@@ -232,7 +243,7 @@
   .demo-field .error {
     color: var(--error-text);
   }
-  .demo-field .field:has([aria-invalid='true']) {
+  .demo-field .field:has(> :where(input, textarea, select, .choice-trigger)[aria-invalid='true']) {
     border-color: var(--error-text);
   }
   .sample .switch {
@@ -262,4 +273,62 @@
       display: block;
     }
   }
+}
+
+.form-preview .demo-field .field.glass-select {
+  padding: 0;
+  cursor: pointer;
+}
+.form-preview .demo-field .field.glass-select:has(> .choice-trigger:disabled) {
+  cursor: not-allowed;
+}
+
+.item-states {
+  --color-surface: var(--brand-surface);
+  --color-accent-primary: var(--brand-link);
+  --text-primary: var(--brand-on-surface);
+  --border-default: var(--brand-border);
+  --muted-foreground: var(--brand-muted);
+  padding: 20px;
+  font-size: 15px;
+  background: var(--brand-background);
+}
+.item-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.item-heading h3 {
+  margin: 0;
+}
+.item-heading button {
+  color: var(--brand-link);
+}
+.item-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px;
+}
+.item-lists > div > span,
+.item-lists > div > label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.item-lists [data-example='hover'] {
+  background: color-mix(in oklab, currentColor 8%, transparent);
+}
+.item-lists [data-example='focus'] {
+  outline: 2px solid var(--brand-link);
+  outline-offset: -2px;
+}
+.item-states p {
+  margin: 14px 0 0;
+  color: var(--brand-body);
+}
+
+#select-groups {
+  scroll-margin-top: 100px;
 }

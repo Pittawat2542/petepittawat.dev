@@ -179,3 +179,11 @@ Approved on 12 December 2026. Connect each [Label](/components/Label/) to its fi
 ## 16 · Switch
 
 Approved on 12 December 2026. Use [Switch](/components/Switch/) for binary settings. A squircle thumb slides along a translucent track. A check or cross distinguishes the states. Raise the thumb on hover and mute the colors during a drag. Support click, drag and keyboard activation.
+
+## 17 · Select
+
+Approved on 12 December 2026. Compose [Select](/components/Select/) with SelectItem for fixed choices. Group related choices with SelectItemGroup. Nest a labelled Select for a submenu that opens beside its parent row or uses a Back button on narrow screens. Keep focus on the trigger when opening. Use a checkmark for single selection and squircles for multiple selection. Join adjacent selected backgrounds and round only the outer corners.
+
+## 18 · Combobox
+
+Approved on 12 December 2026. Use [Combobox](/components/Combobox/) for searchable choices. Reuse the Select item states, keyboard navigation and grouped choices. Show selected values with their icons when collapsed. Keep the list open while selecting multiple values.

@@ -204,7 +204,7 @@ function Browser({
         event.shiftKey ||
         document.querySelector('dialog[open]') ||
         (event.target instanceof Element &&
-          event.target.closest('input,select,textarea,[contenteditable]'))
+          event.target.closest('input,select,textarea,.choice,[contenteditable]'))
       )
         return;
       const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
@@ -278,6 +278,37 @@ function Browser({
               </a>
             )}
           </p>
+        )}
+        {entry.subcomponents && (
+          <section className="component-parts">
+            <h2>Composition and examples</h2>
+            {entry.id === 'DropdownMenu' && (
+              <p>
+                For choices, use <a href="/components/Select/">Select</a> or a searchable{' '}
+                <a href="/components/Combobox/">Combobox</a>.
+              </p>
+            )}
+            {entry.subcomponents.map(part => (
+              <details key={part.id} open={entry.id === 'Select' ? true : undefined}>
+                <summary>{part.id}</summary>
+                <div id={part.id}>
+                  <Preview
+                    entry={{
+                      kind: 'components',
+                      category: entry.category,
+                      id: part.id,
+                      title: part.id,
+                      before: part.before,
+                      description: part.after,
+                    }}
+                    state={state}
+                    detail
+                    sample={samples[part.id]}
+                  />
+                </div>
+              </details>
+            ))}
+          </section>
         )}
         {others.length > 0 && (
           <>

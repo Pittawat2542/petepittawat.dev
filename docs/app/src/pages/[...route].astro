@@ -38,7 +38,9 @@ if (kind === 'components') {
     import: 'default',
     eager: true,
   }) as Record<string, string>;
-  for (const item of entry ? [entry] : catalog.filter(e => e.kind === 'components')) {
+  for (const item of entry
+    ? [entry, ...(entry.subcomponents ?? [])]
+    : catalog.filter(e => e.kind === 'components')) {
     const source = files['../components/samples/' + item.id + '.html'];
     if (!source) throw new Error('Missing sample ' + item.id);
     samples[item.id] = source;

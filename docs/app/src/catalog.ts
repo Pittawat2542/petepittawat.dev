@@ -30,6 +30,7 @@ export type Entry = {
   reference?: string;
   before?: string;
   parts?: string[];
+  subcomponents?: { id: string; before: string; after: string }[];
   path?: string;
   desktop?: number;
   mobile?: number;
@@ -54,8 +55,12 @@ export const catalog: Entry[] = [
     description: summary,
   })),
 ];
+export const componentParents = new Map(
+  components.flatMap(c => c.subcomponents?.map(part => [part.id, c.id] as const) ?? [])
+);
 export const alias = (id: string) =>
-  id === 'SearchInput' ? 'Input' : id === 'GlassButton' ? 'Button' : id === 'Chip' ? 'Badge' : id;
+  componentParents.get(id) ??
+  (id === 'SearchInput' ? 'Input' : id === 'GlassButton' ? 'Button' : id === 'Chip' ? 'Badge' : id);
 export const url = (e: Entry) => '/' + e.kind + '/' + (e.kind === 'philosophy' ? e.id : e.id + '/');
 export const matches = (e: Entry, q: string) =>
   [
@@ -68,6 +73,7 @@ export const matches = (e: Entry, q: string) =>
     e.source,
     e.path,
     e.parts?.join(' '),
+    e.subcomponents?.map(part => part.id).join(' '),
   ]
     .join(' ')
     .toLowerCase()

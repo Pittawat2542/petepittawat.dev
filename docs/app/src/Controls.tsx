@@ -1,3 +1,4 @@
+import { Select, SelectItem } from '../../../src/components/ui/forms/select';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Bookmark,
@@ -84,7 +85,11 @@ function SearchBox({ guide }: { guide: Entry[] }) {
     <div
       className="searchbox"
       onKeyDown={e => {
-        if (e.target instanceof HTMLSelectElement || e.nativeEvent.isComposing) return;
+        if (
+          (e.target instanceof Element && e.target.closest('.choice')) ||
+          e.nativeEvent.isComposing
+        )
+          return;
         const links = [...e.currentTarget.querySelectorAll('a')];
         const i = links.findIndex(link => link === e.target);
         if (e.key === 'Enter' && e.target instanceof HTMLInputElement) links[0]?.click();
@@ -105,20 +110,19 @@ function SearchBox({ guide }: { guide: Entry[] }) {
             setQ(e.target.value);
           }}
         />
-        <select
+        <Select
+          wrapperClassName="library-select"
           aria-label="Collection"
           value={filter}
-          onChange={e => {
-            setFilter(e.target.value);
-          }}
+          onValueChange={setFilter}
         >
-          <option value="">All</option>
+          <SelectItem value="">All</SelectItem>
           {keys.map(k => (
-            <option value={k} key={k}>
+            <SelectItem value={k} key={k}>
               {collections[k]}
-            </option>
+            </SelectItem>
           ))}
-        </select>
+        </Select>
       </div>
       <div className="results">
         {keys.map(k => {
@@ -259,18 +263,21 @@ export function Toolbar({
   const controls = (
     <>
       {!entry && (
-        <select
+        <Select
+          wrapperClassName="library-select"
           aria-label="Category"
           value={params.get('category') ?? ''}
-          onChange={e => {
-            update('category', e.target.value);
+          onValueChange={(value: string) => {
+            update('category', value);
           }}
         >
-          <option value="">All categories</option>
+          <SelectItem value="">All categories</SelectItem>
           {groups.map(g => (
-            <option key={g}>{g}</option>
+            <SelectItem value={g} key={g}>
+              {g}
+            </SelectItem>
           ))}
-        </select>
+        </Select>
       )}
       {kind !== 'components' &&
         entry?.id !== 'menu' &&

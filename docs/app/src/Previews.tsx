@@ -1,7 +1,13 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ArrowRight, Bookmark, Check, MousePointer2, Search, Star } from 'lucide-react';
+import { componentParents } from './catalog';
 import { examples, bindMark } from './components/examples.js';
-import { FormPreview, isFormPreview } from './components/FormPreview';
+import {
+  FormPreview,
+  isFormPreview,
+  SelectItemStates,
+  SelectGroupExamples,
+} from './components/FormPreview';
 import { comparable } from './Controls';
 import type { Entry } from './catalog';
 import type { Library } from './state';
@@ -110,7 +116,7 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
         <FormPreview key={entry.id} name={entry.id} library={state} />
       ) : (
         <div
-          id={detail ? 'comparison' : undefined}
+          id={detail && !componentParents.has(entry.id) ? 'comparison' : undefined}
           className="stages"
           ref={root}
           dangerouslySetInnerHTML={{ __html: sample ?? '' }}
@@ -210,6 +216,8 @@ export function Preview(props: Props) {
             ))}
           </div>
           <ComponentPreview {...props} />
+          {detail && e.id === 'SelectItemGroup' && mode !== 'current' && <SelectGroupExamples />}
+          {detail && e.id === 'SelectItem' && mode !== 'current' && <SelectItemStates />}
           {detail && (
             <div className="pair notes">
               {versions.map(v => (

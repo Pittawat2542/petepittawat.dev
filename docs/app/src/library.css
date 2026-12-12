@@ -590,7 +590,7 @@ dialog .line {
   min-width: 0;
   background: var(--brand-background);
 }
-.preview small:not(.specimen *) {
+.preview small:not(.specimen *, .choice-text *) {
   display: block;
   background: var(--brand-surface);
   padding: 9px 16px;
@@ -917,4 +917,36 @@ dialog .line {
   .mast {
     background: var(--brand-background);
   }
+}
+
+.component-parts details {
+  border-bottom: 1px solid var(--brand-border);
+}
+.component-parts summary {
+  padding-block: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.component-parts details > div {
+  scroll-margin-top: 8rem;
+  margin-bottom: 1rem;
+}
+
+.glass-select.library-select {
+  --color-surface: var(--brand-surface);
+  --text-primary: var(--brand-on-surface);
+  --color-accent-primary: var(--brand-link);
+  --border-default: var(--line);
+  --field-height: 42px;
+  width: auto;
+  max-width: 100%;
+  font: 500 15px/1.4 var(--font-body);
+}
+
+.choice-search.glass-input > input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
 }

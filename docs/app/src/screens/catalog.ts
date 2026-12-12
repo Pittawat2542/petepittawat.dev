@@ -80,7 +80,7 @@ export const screens = [
     path: '/tags/',
     summary:
       'Surface popular subjects first and line up post counts to make the index easier to scan.',
-    parts: ['Badge', 'Separator'],
+    parts: ['Badge', 'Separator', 'Select'],
     mobile: 2707,
     desktop: 1512,
   },
@@ -184,7 +184,7 @@ export const screens = [
     path: '/projects/',
     summary:
       'Keep sorting visible and group the remaining filters into labeled fields above the results.',
-    parts: ['ListingToolbar', 'Input', 'DropdownMenu'],
+    parts: ['ListingToolbar', 'Input', 'Select'],
     mobile: 1550,
     desktop: 1210,
   },
