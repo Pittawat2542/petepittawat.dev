@@ -581,7 +581,7 @@
   /* Prevent horizontal scroll at the root without creating nested scroll containers */
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Generic links */

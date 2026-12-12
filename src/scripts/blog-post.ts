@@ -3,9 +3,6 @@
  * Handles code block copy buttons and language detection
  */
 
-// Add copy buttons to code blocks within the article
-const READER_PANE_STORAGE_KEY = 'blog-reader-pane-open';
-
 function getAttribute(el: Element | null, key: string) {
   return el?.getAttribute(key) ?? '';
 }
@@ -161,23 +158,20 @@ function writeReaderPaneState(storageKey: string, isOpen: boolean) {
 }
 
 const setupReaderPane = () => {
-  document.querySelectorAll('[data-reader-pane]').forEach(pane => {
-    if (!(pane instanceof HTMLDetailsElement)) {
-      return;
-    }
+  const pane = document.querySelector<HTMLDetailsElement>('[data-reader-pane]');
+  if (!pane) return;
 
-    const storageKey = pane.dataset['storageKey'] ?? READER_PANE_STORAGE_KEY;
-    const storedState = readReaderPaneState(storageKey);
-
-    if (storedState === 'false') {
-      pane.removeAttribute('open');
-    } else if (storedState === 'true') {
-      pane.setAttribute('open', '');
-    }
-
-    pane.addEventListener('toggle', () => {
-      writeReaderPaneState(storageKey, pane.open);
-    });
+  // Keep the desktop preference separate so opening the rail never expands a long inline list.
+  const wide = window.matchMedia('(width > 1320px)');
+  const storageKey = () => (wide.matches ? 'blog-reader-pane-open' : 'blog-reader-inline-open');
+  const restore = () => {
+    const preference = readReaderPaneState(storageKey());
+    pane.open = preference === null ? wide.matches : preference === 'true';
+  };
+  restore();
+  wide.addEventListener('change', restore);
+  pane.addEventListener('toggle', () => {
+    writeReaderPaneState(storageKey(), pane.open);
   });
 };
 

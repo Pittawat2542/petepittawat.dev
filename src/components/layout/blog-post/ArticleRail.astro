@@ -1,5 +1,4 @@
 ---
-import { ChevronDown } from 'lucide-react';
 import Toc from '@/components/layout/blog/Toc.astro';
 import BlogLanguageSwitcher from '@/components/ui/blog/BlogLanguageSwitcher';
 import { languages } from '@/i18n/ui';
@@ -15,244 +14,48 @@ const { languageHelperText, languageState } = Astro.props as Props;
 ---
 
 <aside class="article-rail-sidebar" aria-label="Reader tools">
-  <details
-    class="article-reader-pane"
-    data-reader-pane
-    data-storage-key="blog-reader-pane-open"
-    open
-  >
-    <summary class="article-reader-pane__summary">
-      <span class="article-reader-pane__heading">
-        <span class="article-reader-pane__eyebrow">Read</span>
-        <span class="article-reader-pane__title">Language + contents</span>
-      </span>
-      <span class="article-reader-pane__toggle" aria-hidden="true">
-        <ChevronDown className="article-reader-pane__chevron" aria-hidden="true" />
-      </span>
-    </summary>
+  <BlogLanguageSwitcher
+    ariaLabel="Select reading language"
+    variant="rail"
+    tone="editorial"
+    helperText={languageHelperText}
+    options={[
+      {
+        locale: 'en',
+        label: languages.en,
+        shortLabel: 'EN',
+        href: languageState.availability.en.href,
+        available: languageState.availability.en.available,
+        isActive: languageState.availability.en.isCurrent,
+        screenReaderLabel: languageState.availability.en.available
+          ? 'Read this post in English'
+          : 'English translation unavailable',
+      },
+      {
+        locale: 'th',
+        label: languages.th,
+        shortLabel: 'TH',
+        href: languageState.availability.th.href,
+        available: languageState.availability.th.available,
+        isActive: languageState.availability.th.isCurrent,
+        screenReaderLabel: languageState.availability.th.available
+          ? 'Read this post in Thai'
+          : 'Thai translation unavailable',
+      },
+    ]}
+  />
 
-    <div class="article-reader-pane__content">
-      <BlogLanguageSwitcher
-        ariaLabel="Select reading language"
-        variant="rail"
-        tone="editorial"
-        helperText={languageHelperText}
-        options={[
-          {
-            locale: 'en',
-            label: languages.en,
-            shortLabel: 'EN',
-            href: languageState.availability.en.href,
-            available: languageState.availability.en.available,
-            isActive: languageState.availability.en.isCurrent,
-            screenReaderLabel: languageState.availability.en.available
-              ? 'Read this post in English'
-              : 'English translation unavailable',
-          },
-          {
-            locale: 'th',
-            label: languages.th,
-            shortLabel: 'TH',
-            href: languageState.availability.th.href,
-            available: languageState.availability.th.available,
-            isActive: languageState.availability.th.isCurrent,
-            screenReaderLabel: languageState.availability.th.available
-              ? 'Read this post in Thai'
-              : 'Thai translation unavailable',
-          },
-        ]}
-      />
-
-      <Toc
-        title="Contents"
-        selector="#post-article"
-        levels={[2, 3]}
-        collapsed={false}
-        variant="embedded"
-      />
-    </div>
-  </details>
+  <Toc title="Contents" selector="#post-article" levels={[2, 3]} />
 </aside>
 
 <style>
   .article-rail-sidebar {
-    width: min(100%, var(--article-rail-width, 17rem));
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: var(
-      --article-rail-sticky-top,
-      calc(env(safe-area-inset-top, 0px) + var(--nav-height, 3.35rem))
-    );
-    z-index: 10;
-    align-self: start;
-    height: max-content;
-    overflow: visible;
-  }
-
-  .article-reader-pane {
+    position: relative;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    max-block-size: calc(
-      100dvh -
-        var(
-          --article-rail-sticky-top,
-          calc(env(safe-area-inset-top, 0px) + var(--nav-height, 3.35rem))
-        ) -
-        var(--article-rail-bottom-gap, 1rem)
-    );
+    min-inline-size: 0;
+    gap: var(--space-3);
+    padding: var(--space-2);
     border-radius: var(--editorial-radius);
-    border: 1px solid color-mix(in oklab, var(--white) 8%, transparent);
     background: var(--color-surface-deep);
-    box-shadow: none;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    overflow: hidden;
-  }
-
-  .article-reader-pane__summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.9rem;
-    padding: 1rem 1rem 0.9rem;
-    list-style: none;
-    cursor: pointer;
-    color: color-mix(in oklab, var(--white) 88%, transparent);
-    transition:
-      background-color 180ms ease,
-      color 180ms ease;
-  }
-
-  .article-reader-pane__summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .article-reader-pane__summary::marker {
-    content: '';
-  }
-
-  .article-reader-pane__summary:hover {
-    background: color-mix(in oklab, var(--white) 4%, transparent);
-    color: var(--white);
-  }
-
-  .article-reader-pane__summary:focus-visible {
-    outline: none;
-    box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--accent-blog) 48%, transparent),
-      0 0 0 3px color-mix(in oklab, var(--accent-blog) 18%, transparent);
-  }
-
-  .article-reader-pane__heading {
-    display: grid;
-    min-width: 0;
-    gap: 0.26rem;
-  }
-
-  .article-reader-pane__eyebrow {
-    color: color-mix(in oklab, var(--accent-blog) 78%, var(--white) 18%);
-    font-size: var(--type-caption);
-    font-weight: 760;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .article-reader-pane__title {
-    min-width: 0;
-    color: var(--white);
-    font-size: var(--type-body-sm);
-    font-weight: 720;
-    line-height: 1.24;
-    text-wrap: balance;
-  }
-
-  .article-reader-pane__toggle {
-    display: inline-flex;
-    width: var(--control-height);
-    height: var(--control-height);
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-control);
-    border: 1px solid rgba(96, 165, 250, 0.18);
-    background: rgba(37, 99, 235, 0.08);
-    color: color-mix(in oklab, var(--white) 66%, transparent);
-  }
-
-  .article-reader-pane__chevron {
-    width: 1rem;
-    height: 1rem;
-    transition:
-      transform 220ms ease,
-      color 220ms ease;
-  }
-
-  .article-reader-pane[open] .article-reader-pane__chevron {
-    transform: rotate(180deg);
-    color: color-mix(in oklab, var(--accent-blog) 72%, white 18%);
-  }
-
-  .article-reader-pane__content {
-    display: grid;
-    min-block-size: 0;
-    gap: 1.15rem;
-    padding: 0 1rem 1rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
-    scrollbar-width: thin;
-  }
-
-  .article-reader-pane__content::-webkit-scrollbar {
-    width: 0.45rem;
-  }
-
-  .article-reader-pane__content::-webkit-scrollbar-thumb {
-    border-radius: var(--radius-control);
-    background: rgba(148, 163, 184, 0.28);
-  }
-
-  .article-reader-pane__content :global(.language-switcher--editorial) {
-    padding-top: 0.1rem;
-  }
-
-  @media (max-width: 1024px) {
-    .article-rail-sidebar {
-      width: 100%;
-      position: static;
-      max-height: none;
-      overflow: visible;
-    }
-
-    .article-reader-pane {
-      max-block-size: none;
-    }
-
-    .article-reader-pane__content {
-      overflow: visible;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .article-reader-pane {
-      border-radius: var(--editorial-radius);
-    }
-
-    .article-reader-pane__summary {
-      padding: 0.9rem;
-    }
-
-    .article-reader-pane__content {
-      padding: 0 0.9rem 0.9rem;
-      gap: 1rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .article-reader-pane__summary,
-    .article-reader-pane__chevron {
-      transition: none !important;
-    }
   }
 </style>

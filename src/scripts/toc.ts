@@ -50,7 +50,6 @@ export function initToc(navEl: HTMLElement) {
     // Ignore parsing errors and default to [2, 3]
   }
 
-  const openByDefault = ds['open'] === 'true';
   const article = document.querySelector(rootSelector) ?? document.querySelector('article');
   const details = navEl.querySelector('details');
   const list = navEl.querySelector('.toc-list');
@@ -60,17 +59,9 @@ export function initToc(navEl: HTMLElement) {
     return;
   }
 
-  if (details) {
-    if (openByDefault) {
-      details.setAttribute('open', '');
-    } else {
-      details.removeAttribute('open');
-    }
-  }
-
   const selector = levels.map(level => `h${level}`).join(',');
   const headingElements = Array.from(article.querySelectorAll(selector)).filter(
-    heading => heading instanceof HTMLHeadingElement
+    heading => heading instanceof HTMLHeadingElement && heading.textContent.trim()
   );
   const items = buildTocItems(
     headingElements.map(heading => ({
@@ -80,14 +71,11 @@ export function initToc(navEl: HTMLElement) {
     }))
   );
 
-  if (!items.length) {
-    navEl.style.display = 'none';
-    return;
-  }
+  navEl.hidden = !items.length;
+  if (!items.length) return;
 
-  navEl.style.removeProperty('display');
   if (count instanceof HTMLElement) {
-    count.textContent = `${items.length} sections`;
+    count.textContent = `${items.length} ${items.length === 1 ? 'section' : 'sections'}`;
   }
 
   list.innerHTML = '';

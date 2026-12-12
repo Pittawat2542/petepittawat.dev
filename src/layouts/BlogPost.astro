@@ -126,14 +126,11 @@ const schema = generateBlogPostSchema({
     />
 
     <div class="article-main">
-      <div class="article-body-column">
-        <ArticleBrief excerpt={excerpt} />
-        <ArticleBody>
-          <slot />
-        </ArticleBody>
-      </div>
-
+      <ArticleBrief excerpt={excerpt} />
       <ArticleRail languageState={languageState} languageHelperText={languageHelperText} />
+      <ArticleBody>
+        <slot />
+      </ArticleBody>
     </div>
   </div>
 
@@ -146,119 +143,55 @@ const schema = generateBlogPostSchema({
   .article-container,
   .article-related {
     --article-content-width: 60rem;
-    --article-rail-width: 17rem;
-    --article-main-gap: clamp(1rem, 1.7vw, 1.5rem);
-    --article-side-gutter: clamp(1rem, 3vw, 3.5rem);
-    --article-rail-sticky-top: calc(env(safe-area-inset-top, 0px) + var(--nav-height, 3.35rem));
-    --article-rail-bottom-gap: clamp(0.75rem, 2vh, 1.25rem);
   }
 
   .article-container {
-    position: relative;
-    margin: 0 auto;
-    max-width: none;
-    padding: 0 0 clamp(1.5rem, 2vw + 0.65rem, 3rem);
+    padding-bottom: clamp(1.5rem, 2vw + 0.65rem, 3rem);
   }
 
   .article-main {
-    margin-top: clamp(-1.35rem, -1.8vw, -0.8rem);
     display: grid;
-    grid-template-columns:
-      minmax(var(--article-side-gutter), 1fr)
-      minmax(0, var(--article-content-width))
-      minmax(var(--article-rail-width), 1fr);
-    gap: var(--article-main-gap);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    inline-size: 100dvw;
-    margin-inline: calc(50% - 50dvw);
-  }
-
-  .article-body-column {
-    grid-column: 2;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(2rem, 3vw, 3rem);
-    max-inline-size: var(--article-content-width);
-    width: 100%;
-    justify-self: stretch;
-  }
-
-  .article-main :global(.article-rail-sidebar) {
-    grid-column: 3;
-    justify-self: end;
-    margin-right: var(--article-side-gutter);
+    row-gap: var(--space-6);
+    inline-size: min(100%, var(--article-content-width));
+    margin: clamp(-1.35rem, -1.8vw, -0.75rem) auto 0;
   }
 
   .article-related {
-    margin: clamp(3rem, 4vw, 4.25rem) auto 0;
+    margin: var(--space-section) auto 0;
     inline-size: min(100%, var(--article-content-width));
-    max-width: var(--article-content-width);
   }
 
-  @media (max-width: 1320px) {
+  @media (width > 1320px) {
     .article-main {
-      inline-size: min(100%, var(--article-content-width));
-      margin-inline: auto;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
+      --article-rail-width: 17rem;
+      --article-rail-top: calc(env(safe-area-inset-top, 0px) + var(--nav-height) + var(--space-4));
+      inline-size: 100dvw;
+      margin-inline: calc(50% - 50dvw);
+      padding-inline: var(--page-gutter);
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, var(--article-content-width))
+        minmax(var(--article-rail-width), 1fr);
+      gap: var(--space-stack) var(--space-6);
     }
 
-    .article-body-column {
-      display: contents;
-    }
-
-    .article-body-column :global(.article-brief) {
-      order: 1;
+    .article-main :global(.article-brief),
+    .article-main :global(.article-body-container) {
+      grid-column: 2;
     }
 
     .article-main :global(.article-rail-sidebar) {
-      grid-column: auto;
-      justify-self: stretch;
-      margin-right: 0;
-      order: 2;
-    }
-
-    .article-body-column :global(.article-body-container) {
-      order: 3;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .article-main {
-      inline-size: min(100%, var(--article-content-width));
-      margin-inline: auto;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
-    }
-
-    .article-body-column {
-      display: contents;
-    }
-
-    .article-body-column :global(.article-brief) {
-      order: 1;
-    }
-
-    .article-main :global(.article-rail-sidebar) {
-      grid-column: auto;
-      justify-self: stretch;
-      margin-right: 0;
-      order: 2;
-    }
-
-    .article-body-column :global(.article-body-container) {
-      order: 3;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .article-main {
-      margin-top: clamp(-0.75rem, -2vw, -0.35rem);
-    }
-
-    .article-container {
-      margin-top: 0;
-      padding: 0 0 2.2rem;
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: var(--article-rail-top);
+      inline-size: var(--article-rail-width);
+      max-block-size: calc(100dvh - var(--article-rail-top) - var(--space-4));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
     }
   }
 </style>
