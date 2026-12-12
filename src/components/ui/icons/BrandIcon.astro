@@ -3,7 +3,8 @@ import '../core/surfaces.css';
 import type { SimpleIcon } from 'simple-icons';
 
 interface Props {
-  icon: SimpleIcon;
+  icon: Pick<SimpleIcon, 'path' | 'title'>;
+  size?: 'sm' | 'default' | 'lg';
   class?: string;
   title?: string;
   decorative?: boolean;
@@ -15,6 +16,7 @@ const {
   class: className,
   title = icon.title,
   decorative = true,
+  size = 'default',
   tile = false,
 } = Astro.props as Props;
 ---
@@ -23,11 +25,8 @@ const {
 <span
   data-slot="item-media"
   data-variant="icon"
-  class:list={[
-    'inline-flex shrink-0 items-center justify-center',
-    tile ? 'brand-tile size-11' : 'size-6',
-    className,
-  ]}
+  data-size={size}
+  class:list={['brand-icon', tile && 'brand-tile', className]}
 >
   <svg
     viewBox="0 0 24 24"

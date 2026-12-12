@@ -16,6 +16,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [08 · Button](brand/README.md#08--button) was approved on 12 December 2026. Use the [shared Button](shared-components.html#item=Button) for actions across the site, including links styled as buttons.
 
+[09 · Badge](brand/README.md#09--badge), [10 · Tooltip](brand/README.md#10--tooltip), [11 · Separator](brand/README.md#11--separator) and [12 · BrandIcon](brand/README.md#12--brandicon) were approved on 12 December 2026. Use these shared components for static labels, supplementary hints, group boundaries and brand marks across the site.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”

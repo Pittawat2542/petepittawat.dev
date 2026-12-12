@@ -25,17 +25,16 @@
     border: 1px solid color-mix(in oklab, var(--brand-secondary) 65%, currentColor);
     color: var(--text-primary);
   }
-  .site-badge--topic {
-    color: var(--color-accent-primary);
-    gap: 0.18em;
-  }
   .site-badge--error {
+    --badge-solid: var(--brand-error);
     color: var(--error-text, var(--brand-dark-rose));
   }
   .site-badge--success {
+    --badge-solid: var(--brand-success);
     color: var(--success-text, var(--brand-dark-mint));
   }
   .site-badge--warning {
+    --badge-solid: var(--brand-warning);
     color: var(--warning-text, var(--brand-dark-amber));
   }
   .site-badge:is(.site-badge--success, .site-badge--warning, .site-badge--error)::before {
@@ -46,22 +45,6 @@
     border-radius: 50%;
     corner-shape: round;
     background: currentColor;
-  }
-  .site-badge:is(a, button) {
-    cursor: pointer;
-    text-decoration: none;
-    min-height: 2rem;
-  }
-  .site-badge[data-preview='hover'] {
-    --badge-tint: 18%;
-  }
-  @media (hover: hover) {
-    .site-badge:is(a, button):hover:not(:active, :disabled, [aria-disabled='true']) {
-      --badge-tint: 18%;
-    }
-  }
-  .site-badge:is(a:active, button:active, [data-preview='pressed']) {
-    --badge-tint: 26%;
   }
   @media (prefers-reduced-transparency: reduce) {
     .site-badge {

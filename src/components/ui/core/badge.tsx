@@ -1,6 +1,5 @@
 import './badge.css';
 import type { ComponentProps } from 'react';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
@@ -9,38 +8,29 @@ const badgeVariants = cva('site-badge text-xs', {
     variant: {
       primary: 'site-badge--primary',
       subtle: 'site-badge--subtle',
-      topic: 'site-badge--topic',
       outline: 'site-badge--outline',
+    },
+    tone: {
+      neutral: '',
       success: 'site-badge--success',
       warning: 'site-badge--warning',
       error: 'site-badge--error',
     },
   },
-  defaultVariants: { variant: 'subtle' },
+  defaultVariants: { variant: 'subtle', tone: 'neutral' },
 });
 
-export interface BadgeProps extends ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
-  readonly asChild?: boolean;
-}
+export type BadgeProps = ComponentProps<'span'> & VariantProps<typeof badgeVariants>;
 
-export function Badge({
-  className,
-  variant = 'subtle',
-  asChild = false,
-  children,
-  ...props
-}: BadgeProps) {
-  const Comp = asChild ? Slot : 'span';
+export function Badge({ className, variant = 'subtle', tone = 'neutral', ...props }: BadgeProps) {
   return (
-    <Comp
+    <span
       data-slot="badge"
       data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      data-tone={tone}
+      className={cn(badgeVariants({ variant, tone }), className)}
       {...props}
-    >
-      {variant === 'topic' && <span aria-hidden="true">#</span>}
-      <Slottable>{children}</Slottable>
-    </Comp>
+    />
   );
 }
 

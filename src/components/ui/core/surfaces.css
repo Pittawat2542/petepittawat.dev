@@ -1,3 +1,26 @@
+/* The size always describes the mark. A tile adds space around it. */
+.brand-icon {
+  --mark-size: 1.5rem;
+  --tile-size: 2.75rem;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+.brand-icon[data-size='sm'] {
+  --mark-size: 1rem;
+  --tile-size: 2rem;
+}
+.brand-icon[data-size='lg'] {
+  --mark-size: 2rem;
+  --tile-size: 3.5rem;
+}
+.brand-icon > svg {
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+
 /* Flat at rest. The parent action owns pointer and keyboard feedback. */
 .brand-tile {
   color: var(--text-primary);
@@ -9,16 +32,11 @@
     ),
     color-mix(in oklab, currentColor 8%, transparent);
   backdrop-filter: var(--brand-nav-filter);
-  display: inline-grid;
-  place-items: center;
+  width: var(--tile-size);
+  height: var(--tile-size);
   border-radius: var(--radius-control);
   corner-shape: var(--corner-shape);
 }
-.brand-tile svg {
-  width: 55%;
-  height: 55%;
-}
-
 .site-tip {
   --tip-fill: color-mix(
     in oklab,

@@ -136,11 +136,11 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
   assert.notEqual(hover.fill, rest.fill);
 });
 
-test('linked topics lift while static card badges stay flat', async t => {
+test('article tags are navigable links and card badges are static labels', async t => {
   const page = await open(t, '/blog/flutter-whats-new-in-1-20/', 1280, {
     reducedMotion: 'no-preference',
   });
-  const linked = page.locator('.article-tags-inline a.site-badge--topic').first();
+  const linked = page.locator('.article-tags-inline a.site-button--subtle').first();
   async function feedback(el) {
     await Promise.all(el.getAnimations().map(animation => animation.finished));
     const style = getComputedStyle(el);
@@ -152,23 +152,43 @@ test('linked topics lift while static card badges stay flat', async t => {
   assert.equal(hover[0], '0px -2px');
   assert.notEqual(hover[1], 'none');
   assert.notEqual(hover[2], rest[2]);
-  await page.mouse.down();
-  const pressed = await linked.evaluate(feedback);
-  assert.equal(pressed[0], 'none');
-  assert.notEqual(pressed[2], hover[2]);
-  await page.mouse.move(1, 1);
-  await page.mouse.up();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await linked.hover();
-  assert.equal((await linked.evaluate(feedback))[0], 'none');
+  const destination = await linked.getAttribute('href');
+  assert.match(destination, /^\/tags\//);
+  await linked.press('Enter');
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === destination);
   await page.goto('/projects/');
   const label = page.locator('.media-card__body span.site-badge').first();
+  assert.equal(await label.evaluate(el => el.tabIndex), -1);
   await label.hover();
   assert.deepEqual((await label.evaluate(feedback)).slice(0, 2), ['none', 'none']);
   await page.goto('/about/');
   const rule = page.locator('.site-rule').first();
   assert.equal((await rule.boundingBox()).height, 1);
   assert.equal(await rule.getAttribute('role'), 'none');
+});
+
+test('About and footer social links use small decorative brand marks', async t => {
+  const page = await open(t, '/about/');
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const selector of ['.about-hero__social-link', '.site-footer__social-link']) {
+      const links = page.locator(selector);
+      assert.ok(await links.count());
+      assert.ok(
+        await links.evaluateAll(items =>
+          items.every(link => {
+            const mark = link.querySelector(
+              '.brand-icon[data-size="sm"] > svg[aria-hidden="true"]'
+            );
+            if (!mark) return false;
+            const { width, height } = mark.getBoundingClientRect();
+            return width === 16 && height === 16;
+          })
+        ),
+        selector
+      );
+    }
+  }
 });
 
 test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));

@@ -1,5 +1,5 @@
 ---
-import { badgeVariants } from '@/components/ui/core/badge';
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import { slugifyTag } from '@/lib/slug';
 
 interface Props {
@@ -13,7 +13,10 @@ const { tags } = Astro.props as Props;
   <ul class="article-tags-inline">
     {tags.map(tag => (
       <li>
-        <a href={`/tags/${slugifyTag(tag)}`} class={badgeVariants({ variant: 'topic' })}>
+        <a
+          href={`/tags/${slugifyTag(tag)}`}
+          class={buttonVariants({ variant: 'subtle', size: 'sm' })}
+        >
           #{tag}
         </a>
       </li>

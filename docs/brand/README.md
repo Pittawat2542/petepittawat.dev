@@ -146,4 +146,20 @@ Approved on 12 December 2026. The [Button library](../shared-components.html#ite
 - **Outline** gives a secondary action a clear edge, such as View details.
 - **Subtle** keeps frequent tools like Search and Close quiet until hover or focus.
 
-Use [Button](../../src/components/ui/navigation/Button.tsx) in React and [buttonVariants](../../src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep Button sizing in [button.css](../../src/components/ui/navigation/button.css) and shared interaction states in [actions.css](../../src/components/ui/core/actions.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.
+Use [Button](../../src/components/ui/navigation/Button.tsx) in React and [buttonVariants](../../src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep Button sizing in [button.css](../../src/components/ui/navigation/button.css) and the shared primary fill and Button states in [actions.css](../../src/components/ui/core/actions.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.
+
+## 09 · Badge
+
+Approved on 12 December 2026. Use [Badge](../shared-components.html#item=Badge) for static metadata, counts and statuses. Subtle is the default. Primary adds emphasis and Outline adds an edge. Pair success, warning and error tones with descriptive text. Keep navigation and actions in links and buttons.
+
+## 10 · Tooltip
+
+Approved on 12 December 2026. Use [Tooltip](../shared-components.html#item=Tooltip) for supplementary hints on hover and keyboard focus. Give the trigger its own accessible name. Escape dismisses the hint.
+
+## 11 · Separator
+
+Approved on 12 December 2026. Use [Separator](../shared-components.html#item=Separator) between groups. Use a horizontal rule in a stack and a vertical rule in a row. Keep it decorative unless the boundary conveys meaning.
+
+## 12 · BrandIcon
+
+Approved on 12 December 2026. Use [BrandIcon](../shared-components.html#item=BrandIcon) for brand marks. Small, default and large marks measure 16, 24 and 32px. Optional tiles measure 32, 44 and 56px. Hide marks beside visible labels from assistive technology and name standalone marks.

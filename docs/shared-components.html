@@ -1382,19 +1382,6 @@
         --button-height: 2.57em;
         font-size: inherit;
       }
-      .variants .brand-tile {
-        width: 3.3em;
-        height: 3.3em;
-        border-radius: 0.85em;
-      }
-      .state-cell .brand-tile {
-        width: 44px;
-        height: 44px;
-      }
-      :is(.variants, .state-cell) .brand-tile .icon {
-        width: 52%;
-        height: 52%;
-      }
       :root:not(.dark) :is(.variants, .state-sheet) .site-badge {
         --success-text: color-mix(in oklab, var(--brand-success) 84%, black);
         --error-text: color-mix(in oklab, var(--brand-error) 86%, black);
@@ -1518,7 +1505,7 @@
       .state-cell small {
         display: none;
       }
-      .state-cell :is(.site-button, .site-badge) {
+      .state-cell .site-button {
         pointer-events: none;
         transition: none;
       }
@@ -1754,9 +1741,6 @@
       .brand-set .stack {
         justify-content: end;
         white-space: nowrap;
-      }
-      .brand-set .stack:last-child .brand-tile {
-        font-size: 1.35em;
       }
       .btn {
         width: fit-content;
@@ -3242,12 +3226,9 @@
                   ><span class="site-badge site-badge--outline">Outline</span>
                 </div>
                 <div class="row">
-                  <span class="site-badge site-badge--topic"># Topic</span>
-                </div>
-                <div class="row">
-                  <span class="site-badge site-badge--success">Published</span
-                  ><span class="site-badge site-badge--warning">Draft</span
-                  ><span class="site-badge site-badge--error">Failed</span>
+                  <span class="site-badge site-badge--subtle site-badge--success">Published</span
+                  ><span class="site-badge site-badge--subtle site-badge--warning">Draft</span
+                  ><span class="site-badge site-badge--subtle site-badge--error">Failed</span>
                 </div>
               </div>
             </div>
@@ -3261,8 +3242,8 @@
             Compact labels use the same rounded corners in solid, outlined and destructive variants.
           </p>
           <p class="new">
-            Use Subtle for everyday labels, Primary for emphasis and Outline for a clear edge. Topic
-            adds a hash. Each status pairs a dot with text.
+            Use Subtle for everyday labels, Primary for emphasis and Outline for a clear edge. Add a
+            status tone when the label communicates an outcome.
           </p>
         </article>
         <article data-source="src/components/ui/cards/BlogCard.tsx">
@@ -4153,20 +4134,22 @@
             <div class="sample variants">
               <div class="brand-set">
                 <div class="stack center">
-                  <span class="brand-tile"
-                    ><svg class="icon" aria-hidden="true"><use href="#i-siGithub" /></svg></span
-                  >Decorative
+                  <span class="brand-icon brand-tile" data-size="sm"
+                    ><svg fill="currentColor" aria-hidden="true">
+                      <use href="#i-siGithub" /></svg></span
+                  >Small
                 </div>
                 <div class="stack center">
-                  <span class="brand-tile"
-                    ><svg class="icon" aria-hidden="true"><use href="#i-siOrcid" /></svg></span
-                  >Named
+                  <span class="brand-icon brand-tile" data-size="default"
+                    ><svg fill="currentColor" aria-hidden="true">
+                      <use href="#i-siOrcid" /></svg></span
+                  >Default
                 </div>
                 <div class="stack center">
-                  <span class="brand-tile"
-                    ><svg class="icon" aria-hidden="true">
+                  <span class="brand-icon brand-tile" data-size="lg"
+                    ><svg fill="currentColor" aria-hidden="true">
                       <use href="#i-siGooglescholar" /></svg></span
-                  >Custom size
+                  >Large
                 </div>
               </div>
             </div>
@@ -4180,9 +4163,8 @@
             A single-color SVG defaults to 24px and uses the surrounding text color.
           </p>
           <p class="new">
-            Decorative icons accompany visible text. Standalone icons use the brand name or a custom
-            title as their accessible label. Use the optional tile for a standalone mark and a plain
-            icon inside a labeled control.
+            Use Small beside text, Default for standalone marks and Large for emphasis. A tile adds
+            space around the mark without changing its size.
           </p>
         </article>
         <article data-source="src/components/header/SearchButton.astro">
@@ -7516,10 +7498,10 @@
         if (variants) {
           const hint = {
             Button: 'Approved · 3 sizes',
-            Badge: '7 variants · 5 states',
-            Tooltip: '4 states',
-            Separator: '3 treatments',
-            BrandIcon: '3 sizes',
+            Badge: 'Approved · 3 variants · 4 tones',
+            Tooltip: 'Approved · 4 states',
+            Separator: 'Approved · 3 treatments',
+            BrandIcon: 'Approved · 3 sizes',
           }[name];
           if (hint) find('.spec span', el).append(' · ' + hint);
         }
@@ -7681,7 +7663,7 @@
             const cell = document.createElement('div');
             cell.className = 'state-cell';
             if (states.length) {
-              const control = example.matches('.site-button, .site-badge')
+              const control = example.matches('.site-button')
                 ? example
                 : find('.site-button', example);
               if (control)
@@ -7761,14 +7743,24 @@
           }
           resize('Default');
         } else if (entry.name === 'Badge') {
-          title.textContent = 'Badge states';
+          title.textContent = 'Badge variants and tones · Approved';
           note.textContent =
-            'Static labels stay flat. Linked badges lift on hover, deepen on press and show a blue ring on keyboard focus.';
-          const badges = all('.badge-set .site-badge', entry.el);
-          const names = ['Primary', 'Subtle', 'Outline', 'Topic', 'Success', 'Warning', 'Error'];
-          render(states, names, variant => badges[names.indexOf(variant)].cloneNode(true));
+            'Badges are static labels. Subtle with a neutral tone is the default. Use links for navigation and buttons for actions.';
+          const labels = {
+            Neutral: 'Research',
+            Success: 'Published',
+            Warning: 'Draft',
+            Error: 'Failed',
+          };
+          render(Object.keys(labels), ['Primary', 'Subtle', 'Outline'], (variant, tone) => {
+            const badge = document.createElement('span');
+            badge.className = 'site-badge site-badge--' + variant.toLowerCase();
+            if (tone !== 'Neutral') badge.classList.add('site-badge--' + tone.toLowerCase());
+            badge.textContent = labels[tone];
+            return badge;
+          });
         } else if (entry.name === 'Tooltip') {
-          title.textContent = 'Tooltip states';
+          title.textContent = 'Tooltip states · Approved';
           note.textContent =
             'Hover or focus opens the hint. Escape dismisses it while focus stays on the trigger.';
           render(
@@ -7790,7 +7782,7 @@
             }
           );
         } else if (entry.name === 'Separator') {
-          title.textContent = 'Separator treatments';
+          title.textContent = 'Separator treatments · Approved';
           note.textContent =
             'Decorative rules are hidden from assistive technology. Semantic separators announce a boundary. A label sits between two decorative rules.';
           render(
@@ -7812,23 +7804,15 @@
             }
           );
         } else if (entry.name === 'BrandIcon') {
-          title.textContent = 'Brand icon sizes and surfaces';
+          title.textContent = 'Brand icon sizes · Approved';
           note.textContent =
-            'Use a plain mark next to text and a tile for a standalone mark. Only named icons announce the brand.';
-          const icons = all('.brand-set svg', entry.el);
-          const brands = ['GitHub', 'ORCID', 'Google Scholar'];
-          render(['16 px', '24 px', '32 px', 'Tile'], brands, (brand, size) => {
-            const icon = icons[brands.indexOf(brand)].cloneNode(true);
-            if (size !== 'Tile') icon.style.width = icon.style.height = size.replace(' ', '');
-            icon.removeAttribute('aria-hidden');
-            icon.setAttribute('role', 'img');
-            icon.setAttribute('aria-label', brand);
-            if (size === 'Tile') {
-              const tile = document.createElement('span');
-              tile.className = 'brand-tile';
-              tile.append(icon);
-              return tile;
-            }
+            'The default mark is 24px. Small, default and large tiles measure 32, 44 and 56px. Name standalone icons and hide decorative marks from assistive technology.';
+          const sizes = { 'Small · 16px': 'sm', 'Default · 24px': 'default', 'Large · 32px': 'lg' };
+          const sample = find('.brand-set .brand-icon', entry.el);
+          render(Object.keys(sizes), ['Plain', 'Tile'], (surface, size) => {
+            const icon = sample.cloneNode(true);
+            icon.dataset.size = sizes[size];
+            icon.classList.toggle('brand-tile', surface === 'Tile');
             return icon;
           });
         } else return null;
