@@ -1,10 +1,10 @@
 ---
+import Card from '@/components/ui/cards/Card';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
 import BlogCover from '@/components/ui/blog/BlogCover';
 import ArticleMeta from './ArticleMeta.astro';
 import ArticleTagList from './ArticleTagList.astro';
-import '@/styles/components/article-surface.css';
 import type { ImageMetadata } from 'astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -25,8 +25,9 @@ const t = useTranslations(lang);
 const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefined;
 ---
 
-<section
-  class="article-hero article-surface"
+<Card
+  padding="none"
+  className="article-hero"
   data-lang={lang}
   data-has-cover={coverImage ? 'true' : 'false'}
 >
@@ -69,10 +70,12 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
       {tags.length ? <ArticleTagList tags={tags} /> : null}
     </div>
   </div>
-</section>
+</Card>
 
 <style>
   .article-hero {
+    overflow: hidden;
+    isolation: isolate;
     border: 0;
   }
 
@@ -84,6 +87,7 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
   }
 
   .article-hero__background {
+    overflow: clip;
     z-index: 0;
   }
 

@@ -3,11 +3,34 @@
   --blog-card-cover-width: 50%;
 }
 
-@media (min-width: 720px) {
-  .blog-card--compact-note {
-    --card-fade: to right;
-    --card-art-inset: 0 -2rem 0 0;
-  }
+/* The heading and badge share a row. Metadata spans the full width below. */
+.blog-card__compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(42%);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.blog-card__compact > .site-badge {
+  grid-area: 1 / 2;
+  justify-self: end;
+}
+
+.blog-card__compact > :is(h3, strong) {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+}
+
+.blog-card__compact > :not(.site-badge, h3, strong) {
+  grid-column: 1 / -1;
+}
+
+.blog-card--compact-note .media-card__body {
+  padding: var(--space-4);
+}
+
+.blog-card--compact-note .media-card__footer {
+  padding: var(--space-3) var(--space-4);
 }
 
 @media (min-width: 1024px) {
@@ -40,6 +63,7 @@
 
 .blog-card__footer {
   display: flex;
+  min-height: 1.6em;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3);
@@ -50,6 +74,20 @@
   align-items: center;
   flex-wrap: nowrap;
   gap: 0.75rem;
+}
+
+@media (max-width: 22rem) {
+  .blog-card--compact-note .media-card__footer {
+    padding-inline: var(--space-3);
+  }
+
+  .blog-card__compact-row {
+    gap: var(--space-2);
+  }
+
+  .blog-card__compact-row .blog-card__detail {
+    gap: var(--space-1);
+  }
 }
 
 /* Measure the space left after the date and reading time, independent of card width. */

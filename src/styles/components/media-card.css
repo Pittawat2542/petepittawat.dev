@@ -80,10 +80,6 @@
   --media-card-media-aspect: 16 / 6.4;
 }
 
-.blog-card--compact-note {
-  --media-card-media-aspect: 16 / 6.8;
-}
-
 .blog-card__footer--editorial-note {
   border-top-color: color-mix(in oklab, var(--white) 7%, transparent);
   background:

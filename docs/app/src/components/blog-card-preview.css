@@ -92,28 +92,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  /* The heading and badge share a row. Metadata spans the full width below. */
-  .blog-card__compact {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) fit-content(42%);
-    align-items: start;
-    gap: var(--space-3);
-  }
-
-  .blog-card__compact > .site-badge {
-    grid-area: 1 / 2;
-    justify-self: end;
-  }
-
-  .blog-card__compact > strong {
-    grid-area: 1 / 1;
-    overflow-wrap: anywhere;
-  }
-
-  .blog-card__compact > :not(.site-badge, strong) {
-    grid-column: 1 / -1;
-  }
-
   .blog-option-meta,
   .blog-option-end,
   .blog-option-copy b {

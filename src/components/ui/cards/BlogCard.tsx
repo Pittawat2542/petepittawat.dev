@@ -23,6 +23,7 @@ interface BlogCardProps {
   readonly presentation?: 'standard' | 'featured' | 'compact';
   readonly listingMeta?: ListingItem;
   readonly seriesInfo?: SeriesInfo | undefined;
+  readonly nextInSeries?: boolean;
   readonly hidden?: boolean;
   readonly className?: string;
   readonly style?: CSSProperties;
@@ -35,6 +36,7 @@ export function BlogCard({
   style,
   listingMeta,
   seriesInfo,
+  nextInSeries,
   hidden,
 }: BlogCardProps) {
   const featured = presentation === 'featured';
@@ -79,22 +81,26 @@ export function BlogCard({
     </span>
   );
 
-  const badge =
-    seriesInfo?.isPartOfSeries && seriesInfo.seriesTitle ? (
-      <Badge>
-        <BookOpen size={12} className="shrink-0" aria-hidden="true" />
-        {seriesInfo.seriesTitle}
-        {seriesInfo.totalParts > 0 && (
-          <span>
-            ({seriesInfo.partNumber}/{seriesInfo.totalParts})
-          </span>
-        )}
-      </Badge>
-    ) : tags?.[0] ? (
-      <Tag tag={tags[0]} />
-    ) : (
-      <Badge>Article</Badge>
-    );
+  const badge = nextInSeries ? (
+    <Badge>
+      <BookOpen size={12} aria-hidden="true" />
+      {lang === 'th' ? 'ตอนถัดไป' : 'Next in series'}
+    </Badge>
+  ) : seriesInfo?.isPartOfSeries && seriesInfo.seriesTitle ? (
+    <Badge>
+      <BookOpen size={12} className="shrink-0" aria-hidden="true" />
+      {seriesInfo.seriesTitle}
+      {seriesInfo.totalParts > 0 && (
+        <span>
+          ({seriesInfo.partNumber}/{seriesInfo.totalParts})
+        </span>
+      )}
+    </Badge>
+  ) : tags?.[0] ? (
+    <Tag tag={tags[0]} />
+  ) : (
+    <Badge>Article</Badge>
+  );
 
   return (
     <li
@@ -125,11 +131,13 @@ export function BlogCard({
         rel={externalUrl ? 'noopener noreferrer' : undefined}
         aria-label={`Read ${externalUrl ? 'external ' : ''}blog post: ${title}`}
         media={
-          <div className="card-art">
-            <CardCover spec={blogCardSpec(getBlogTranslationKey(post))} priority={featured} />
-          </div>
+          !compact && (
+            <div className="card-art">
+              <CardCover spec={blogCardSpec(getBlogTranslationKey(post))} priority={featured} />
+            </div>
+          )
         }
-        mediaBadges={badge}
+        mediaBadges={compact ? undefined : badge}
         footerClassName={presentation === 'standard' ? undefined : featuredClasses.blogFooter}
         footer={
           <div
@@ -150,19 +158,26 @@ export function BlogCard({
           </div>
         }
       >
-        <div className={cn('blog-card__copy space-y-3', !compact && 'md:space-y-4')}>
+        <div
+          className={cn(
+            'blog-card__copy',
+            compact ? 'blog-card__compact' : 'space-y-3 md:space-y-4'
+          )}
+        >
           <h3
             lang={lang}
             className={cn('type-card-title font-semibold text-white', compact && 'line-clamp-3')}
           >
             {title}
           </h3>
-          {!compact && date}
-          <div className="blog-card__excerpt type-body text-left text-white/68">
-            <p lang={lang} className={compact ? 'line-clamp-2' : 'line-clamp-3'}>
-              {excerpt}
-            </p>
-          </div>
+          {compact ? badge : date}
+          {!compact && (
+            <div className="blog-card__excerpt type-body text-left text-white/68">
+              <p lang={lang} className="line-clamp-3">
+                {excerpt}
+              </p>
+            </div>
+          )}
         </div>
       </Card>
     </li>
