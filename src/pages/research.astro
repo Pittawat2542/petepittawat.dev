@@ -1,4 +1,5 @@
 ---
+import { Badge } from '@/components/ui/core/badge';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import '@/styles/components/research-page.css';
 
@@ -169,10 +170,10 @@ const archiveLinks = [
                   <a class="research-map-artifact__link" href={artifact.href}>
                     <span class="research-map-artifact__body">
                       <span class="research-map-artifact__details">
-                        <span class="research-map-artifact__type">
-                          <Icon className="research-map-artifact__type-icon" aria-hidden="true" />
+                        <Badge className="text-[color:var(--theme-color)]">
+                          <Icon size={14} aria-hidden="true" />
                           {artifactLabels[artifact.type]}
-                        </span>
+                        </Badge>
                         <span class="research-map-artifact__meta">{artifact.meta}</span>
                       </span>
                       <span class="research-map-artifact__title">{artifact.title}</span>

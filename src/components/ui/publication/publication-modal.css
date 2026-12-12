@@ -97,8 +97,6 @@
   flex: 0 0 auto;
   display: grid;
   gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-default);
 }
 
 .publication-modal__resource-bar h4 {

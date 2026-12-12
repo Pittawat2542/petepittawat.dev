@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import { ChevronDown, Filter, Search, Calendar } from 'lucide-react';
 import SearchInput from '@/components/ui/interaction/SearchInput';
@@ -109,13 +110,14 @@ export default function ListingToolbar({
           >
             <Filter size={17} />
             Filters
-            <span
-              className="editorial-filter-toggle__badge"
+            <Badge
+              variant="primary"
+              className="tabular-nums"
               data-active-count
               hidden={!initialTags.length}
             >
               {initialTags.length}
-            </span>
+            </Badge>
           </Button>
         </div>
         <div className="static-toolbar-tools grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
@@ -268,7 +270,7 @@ export default function ListingToolbar({
                     tabIndex={-1}
                   >
                     <span className="editorial-tag-menu__item-label">{tag}</span>
-                    <span className="editorial-tag-menu__item-count">{counts[tag]}</span>
+                    <Badge className="tabular-nums">{counts[tag]}</Badge>
                   </button>
                 ))}
             </div>

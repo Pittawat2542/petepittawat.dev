@@ -28,21 +28,6 @@
   box-shadow: var(--listing-control-shadow-hover), var(--listing-control-focus-ring);
 }
 
-.editorial-filter-toggle__badge {
-  display: inline-flex;
-  min-width: 1.35rem;
-  height: 1.35rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-control);
-  background: var(--page-accent, var(--accent));
-  padding-inline: var(--space-2);
-  color: var(--black);
-  font-size: var(--type-micro);
-  font-weight: 800;
-  line-height: 1;
-}
-
 .editorial-control-label {
   color: var(--filter-pane-label);
   font-size: var(--type-meta);

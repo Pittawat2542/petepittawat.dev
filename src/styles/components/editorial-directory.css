@@ -54,12 +54,6 @@
   color: var(--color-accent-primary);
   margin-right: var(--space-2);
 }
-.topic-directory__count {
-  color: var(--color-canvas-muted);
-  font-size: var(--type-meta);
-  line-height: var(--leading-body);
-  white-space: nowrap;
-}
 .topic-directory svg,
 .series-directory svg {
   width: 1rem;

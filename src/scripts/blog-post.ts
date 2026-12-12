@@ -1,3 +1,4 @@
+import { badgeVariants } from '@/components/ui/core/badgeVariants';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 /**
  * Blog post interactive functionality
@@ -129,7 +130,7 @@ const setupCopyButtons = () => {
       pre.classList.add('has-lang');
       const langLabel = detectLanguage(pre, code);
       const badge = document.createElement('span');
-      badge.className = 'code-lang-badge';
+      badge.className = badgeVariants({ className: 'code-lang-badge uppercase' });
       badge.textContent = langLabel;
       pre.appendChild(badge);
     }

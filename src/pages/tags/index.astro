@@ -1,4 +1,5 @@
 ---
+import { Badge } from '@/components/ui/core/badge';
 import { getCollection } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
@@ -44,9 +45,9 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
             <span aria-hidden="true">#</span>
             {name}
           </span>
-          <span class="topic-directory__count">
-            {count} {count === 1 ? 'post' : 'posts'}
-          </span>
+          <Badge className="whitespace-nowrap tabular-nums">
+            {`${count} ${count === 1 ? 'post' : 'posts'}`}
+          </Badge>
           <ArrowRight aria-hidden="true" />
         </a>
       </li>

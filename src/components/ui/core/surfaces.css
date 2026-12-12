@@ -69,7 +69,7 @@
   fill: var(--tip-fill);
 }
 
-.site-rule {
+:is(.site-rule, .article-body hr) {
   --rule-direction: to right;
   --rule-ink: color-mix(in oklab, var(--text-secondary) 30%, transparent);
   background: linear-gradient(
@@ -88,7 +88,7 @@
     background: var(--color-surface-raised);
     backdrop-filter: none;
   }
-  .site-rule {
+  :is(.site-rule, .article-body hr) {
     background: color-mix(in oklab, var(--text-secondary) 30%, var(--color-canvas));
   }
   .site-tip {
@@ -100,7 +100,7 @@
   :is(.brand-tile, .site-tip) {
     outline: 1px solid ButtonText;
   }
-  .site-rule {
+  :is(.site-rule, .article-body hr) {
     background: CanvasText;
   }
 }

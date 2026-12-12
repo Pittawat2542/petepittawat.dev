@@ -1,3 +1,4 @@
+import { Separator } from '@/components/ui/core/separator';
 import { Button } from '@/components/ui/navigation/Button';
 import { Dialog } from '@/components/ui/core/dialog';
 import type { FC } from 'react';
@@ -94,6 +95,7 @@ const SearchModalComponent: FC<SearchModalProps> = ({
             onSelectFromRecent={setQueryFromRecent}
             onClearRecent={clearRecent}
           />
+          <Separator />
           <div className="search-modal__content" role="presentation">
             {failed ? (
               <p role="alert" className="p-6 text-white">
@@ -130,14 +132,17 @@ const SearchModalComponent: FC<SearchModalProps> = ({
             )}
           </div>
           {loaded && (
-            <SearchFooter
-              resultCount={hasQuery ? filtered.length : 0}
-              visibleCount={visibleResults.length}
-              {...(hasMore && { onShowMore: showMore })}
-              hasQuery={hasQuery}
-              isTagSearch={isTagSearch}
-              tagCount={tagSuggestions.length}
-            />
+            <>
+              <Separator />
+              <SearchFooter
+                resultCount={hasQuery ? filtered.length : 0}
+                visibleCount={visibleResults.length}
+                {...(hasMore && { onShowMore: showMore })}
+                hasQuery={hasQuery}
+                isTagSearch={isTagSearch}
+                tagCount={tagSuggestions.length}
+              />
+            </>
           )}
         </SearchDialogContent>
       )}

@@ -1,3 +1,4 @@
+import { Separator } from '@/components/ui/core/separator';
 import { Button } from '@/components/ui/navigation/Button';
 import { BlogCardOverlays } from '@/components/ui/blog/BlogCardOverlays';
 import '@/styles/components/media-card.css';
@@ -69,6 +70,7 @@ export default function MediaContentCard({
       <div className={cn('media-card__body', bodyClassName)}>{children}</div>
       {footer || detailsTitle ? (
         <div className={cn('media-card__footer', footerClassName)}>
+          <Separator className="absolute inset-x-0 top-0" />
           {detailsTitle && (
             <Button
               variant="outline"

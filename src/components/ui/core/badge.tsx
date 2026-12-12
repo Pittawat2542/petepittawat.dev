@@ -1,24 +1,8 @@
 import './badge.css';
 import type { ComponentProps } from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { badgeVariants } from './badgeVariants';
+import type { VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-
-const badgeVariants = cva('site-badge text-xs', {
-  variants: {
-    variant: {
-      primary: 'site-badge--primary',
-      subtle: 'site-badge--subtle',
-      outline: 'site-badge--outline',
-    },
-    tone: {
-      neutral: '',
-      success: 'site-badge--success',
-      warning: 'site-badge--warning',
-      error: 'site-badge--error',
-    },
-  },
-  defaultVariants: { variant: 'subtle', tone: 'neutral' },
-});
 
 export type BadgeProps = ComponentProps<'span'> & VariantProps<typeof badgeVariants>;
 

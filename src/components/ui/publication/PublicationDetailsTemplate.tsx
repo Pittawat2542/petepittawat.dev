@@ -1,3 +1,4 @@
+import { Separator } from '@/components/ui/core/separator';
 import { Button } from '@/components/ui/navigation/Button';
 import './publication-modal.css';
 import '@/styles/components/dialog-surface.css';
@@ -38,7 +39,6 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
             variant="subtle"
             type="button"
             data-close-details
-
             aria-label="Close details"
             title="Close"
           >
@@ -68,6 +68,7 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
 
         {hasResources ? (
           <footer className="publication-modal__resource-bar" aria-label="Publication resources">
+            <Separator />
             <h4>Resources</h4>
             <div className="publication-modal__resources">
               {item.url ? (

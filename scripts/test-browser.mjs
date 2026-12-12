@@ -191,6 +191,19 @@ test('About and footer social links use small decorative brand marks', async t =
   }
 });
 
+test('archive counts and code languages use static badges in both article languages', async t => {
+  const page = await open(t, '/tags/', 390);
+  const counts = await page.locator('.topic-directory .site-badge').allTextContents();
+  assert.ok(counts.length && counts.every(count => /^\d+ posts?$/.test(count)));
+  for (const prefix of ['', '/th']) {
+    await page.goto(prefix + '/blog/js-event-bubbling-capture/');
+    const label = page.locator('pre .code-lang-badge.site-badge').first();
+    await label.waitFor({ state: 'attached' });
+    assert.ok((await label.textContent()).trim());
+    assert.equal(await label.evaluate(el => el.tabIndex), -1);
+  }
+});
+
 test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
 test('search, focus trapping and mobile archive layout', async t =>
   verifyReviewUi(await open(t, '/')));

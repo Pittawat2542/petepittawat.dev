@@ -1,3 +1,4 @@
+import { badgeVariants } from '@/components/ui/core/badgeVariants';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   listingOptions,
@@ -108,7 +109,7 @@ export function createFilters(root: HTMLElement, state: ListingState, render: ()
           label.className = 'editorial-tag-menu__item-label';
           label.textContent = tag;
           const count = document.createElement('span');
-          count.className = 'editorial-tag-menu__item-count';
+          count.className = badgeVariants({ className: 'tabular-nums' });
           count.textContent = String(counts[tag]);
           button.append(label, count);
           return button;

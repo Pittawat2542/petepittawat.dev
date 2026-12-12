@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
@@ -41,7 +42,7 @@ const SearchFilterChipsComponent: FC<SearchFilterChipsProps> = ({
           aria-pressed={activeTypes.has(key)}
         >
           <Icon size={12} /> {label}
-          <span className="opacity-70">{counts.get(key) ?? 0}</span>
+          <Badge className="tabular-nums">{counts.get(key) ?? 0}</Badge>
         </Button>
       ))}
     </div>

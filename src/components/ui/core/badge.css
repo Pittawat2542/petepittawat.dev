@@ -1,6 +1,9 @@
 @import './actions.css';
 
 @layer components {
+  .site-badge[hidden] {
+    display: none;
+  }
   .site-badge {
     --badge-tint: 10%;
     --badge-base: transparent;

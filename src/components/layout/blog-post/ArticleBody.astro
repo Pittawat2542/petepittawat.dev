@@ -1,4 +1,6 @@
 ---
+import '@/components/ui/core/badge.css';
+import '@/components/ui/core/surfaces.css';
 import '@/styles/components/article-surface.css';
 import '@/styles/components/prose.css';
 ---
@@ -108,15 +110,9 @@ import '@/styles/components/prose.css';
 
   .article-body :global(hr) {
     border: none;
-    height: 1.5px;
+    height: 1px;
     margin: var(--space-14) auto;
     width: min(60%, 14rem);
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in oklab, var(--accent-blog) 40%, transparent) 15% 85%,
-      transparent
-    );
   }
 
   .article-body :global(table) {
@@ -243,28 +239,7 @@ import '@/styles/components/prose.css';
     position: absolute;
     top: clamp(0.75rem, 1vw, 0.95rem);
     left: clamp(0.95rem, 1.6vw, 1.25rem);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-control);
-    font-size: var(--type-caption);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: color-mix(in oklab, var(--white) 90%, transparent);
-    background: var(--color-surface);
-    border: 1px solid rgba(129, 140, 248, 0.35);
   }
-
-  .article-body :global(.code-lang-badge)::before {
-    content: '';
-    width: 0.35rem;
-    height: 0.35rem;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: 0.75;
-  }
-
   .article-body :global(.code-copy-button) {
     position: absolute;
     top: clamp(0.75rem, 1vw, 0.95rem);
@@ -289,7 +264,6 @@ import '@/styles/components/prose.css';
     .article-body :global(.code-lang-badge) {
       top: 0.6rem;
       left: 0.7rem;
-      letter-spacing: 0.22em;
     }
 
     .article-body :global(.code-copy-button) {

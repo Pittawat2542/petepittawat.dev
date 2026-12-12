@@ -279,12 +279,6 @@
   font-weight: 600;
 }
 
-.about-page .journey-card__header span {
-  color: var(--color-accent-primary);
-  font-size: var(--type-meta);
-  line-height: var(--leading-body);
-}
-
 .about-page .timeline-details {
   padding-block: var(--space-4);
   border-block: 1px solid var(--editorial-rule);

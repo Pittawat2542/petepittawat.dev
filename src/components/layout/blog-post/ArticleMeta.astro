@@ -1,4 +1,5 @@
 ---
+import { Separator } from '@/components/ui/core/separator';
 import { Calendar, CircleUser, Clock3 } from 'lucide-react';
 import FormattedDate from '@/components/content/FormattedDate';
 
@@ -19,9 +20,7 @@ const { pubDate, readingTimeMin, author = 'Pete' } = Astro.props as Props;
       <FormattedDate date={pubDate} />
     </span>
   </div>
-  <div class="article-meta__divider" aria-hidden="true">
-    ·
-  </div>
+  <Separator orientation="vertical" className="article-meta__divider" />
   <div class="article-meta__item">
     <span class="sr-only">Author</span>
     <CircleUser className="article-meta__icon" aria-hidden="true" />
@@ -29,9 +28,7 @@ const { pubDate, readingTimeMin, author = 'Pete' } = Astro.props as Props;
   </div>
   {typeof readingTimeMin === 'number' ? (
     <>
-      <div class="article-meta__divider" aria-hidden="true">
-        ·
-      </div>
+      <Separator orientation="vertical" className="article-meta__divider" />
       <div class="article-meta__item">
         <span class="sr-only">Reading time</span>
         <Clock3 className="article-meta__icon" aria-hidden="true" />
@@ -69,7 +66,7 @@ const { pubDate, readingTimeMin, author = 'Pete' } = Astro.props as Props;
     color: color-mix(in oklab, var(--white) 92%, transparent);
   }
 
-  .article-meta__divider {
-    opacity: 0.3;
+  .article-meta :global(.article-meta__divider) {
+    height: 1rem;
   }
 </style>

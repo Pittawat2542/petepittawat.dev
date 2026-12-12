@@ -37,7 +37,7 @@ const SearchHeaderComponent: FC<SearchHeaderProps> = ({
   onClearRecent,
 }) => {
   return (
-    <div className="border-border border-b p-4 md:p-5 lg:p-6">
+    <div className="p-4 md:p-5 lg:p-6">
       <div className="flex items-center gap-3">
         <div className="flex-1">
           <SearchInput

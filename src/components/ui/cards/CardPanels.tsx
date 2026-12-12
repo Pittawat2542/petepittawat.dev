@@ -20,21 +20,7 @@ const CardInfoPanelComponent: FC<CardInfoPanelProps> = ({ children, className, s
   </div>
 );
 
-interface CardDividerProps {
-  readonly className?: string | undefined;
-}
-
-const CardDividerComponent: FC<CardDividerProps> = ({ className }) => (
-  <div
-    className={cn('h-px w-full', className)}
-    style={{
-      background: `linear-gradient(90deg, ${getCardAccentTint(32)}, transparent 85%)`,
-    }}
-  />
-);
-
 export const CardInfoPanel = memo(CardInfoPanelComponent);
-export const CardDivider = memo(CardDividerComponent);
+export { Separator as CardDivider } from '@/components/ui/core/separator';
 
 CardInfoPanel.displayName = 'CardInfoPanel';
-CardDivider.displayName = 'CardDivider';

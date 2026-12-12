@@ -203,18 +203,6 @@
   white-space: nowrap;
 }
 
-.editorial-tag-menu__item-count {
-  display: inline-flex;
-  min-width: 1.35rem;
-  justify-content: center;
-  border-radius: var(--radius-control);
-  background: var(--filter-chip-count-surface);
-  padding: 0 var(--space-2);
-  color: var(--filter-chip-count-text);
-  font-size: var(--type-micro);
-  font-weight: 700;
-}
-
 .editorial-tag-menu__empty {
   padding: var(--space-3) var(--space-2);
   color: var(--filter-pane-control-muted);

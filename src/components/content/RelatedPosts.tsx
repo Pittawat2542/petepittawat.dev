@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/core/badge';
 import '@/styles/components/related-posts.css';
 import { memo, type FC } from 'react';
 import type { BlogPost } from '@/types';
@@ -52,7 +53,7 @@ const RelatedPostsComponent: FC<RelatedPostsProps> = ({ suggestions }) => {
                   <span className="article-related-meta-row">
                     <span className="article-related-meta-group">
                       {primaryTag ? (
-                        <span className="article-related-chip">#{primaryTag}</span>
+                        <Badge className="text-[color:var(--accent-blog)]">#{primaryTag}</Badge>
                       ) : null}
                       {dateIso ? (
                         <time className="article-related-date" dateTime={dateIso}>

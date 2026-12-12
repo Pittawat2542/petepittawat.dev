@@ -1,4 +1,5 @@
 ---
+import { Badge } from '@/components/ui/core/badge';
 import { Milestone } from 'lucide-react';
 import GlassCard from '@/components/ui/core/GlassCard.astro';
 import type { AboutTimelineItem } from '@/lib/content';
@@ -55,7 +56,7 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
           <div>
             <div class="journey-card__header">
               <p>{entry.title}</p>
-              <span>{entry.period}</span>
+              <Badge className="text-[color:var(--color-accent-primary)]">{entry.period}</Badge>
             </div>
             <p class="journey-card__summary">{entry.summary}</p>
           </div>

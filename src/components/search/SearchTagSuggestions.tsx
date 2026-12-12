@@ -1,8 +1,8 @@
+import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
 import { Tag } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 interface TagSuggestion {
   readonly name: string;
@@ -37,7 +37,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
   }
 
   return (
-    <div className="flex flex-col border-b border-white/5 bg-white/[0.01] px-6 py-8">
+    <div className="flex flex-col bg-white/[0.01] px-6 py-8">
       <div className="text-muted-foreground mb-4 flex items-center gap-2">
         <Tag size={14} className="animate-pulse-subtle" />
         <h3 className="type-micro font-bold tracking-wider uppercase">
@@ -61,14 +61,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
               className="min-w-0 wrap-anywhere"
             >
               <span className="truncate">#{tag.name}</span>
-              <span
-                className={cn(
-                  'type-micro rounded px-2 py-1 font-mono font-semibold tracking-normal',
-                  isMatched ? 'bg-accent/20 text-accent' : 'text-muted-foreground bg-white/10'
-                )}
-              >
-                {tag.count}
-              </span>
+              <Badge className="shrink-0 tabular-nums">{tag.count}</Badge>
             </Button>
           );
         })}

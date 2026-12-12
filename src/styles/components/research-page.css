@@ -17,8 +17,7 @@
 .research-eyebrow,
 .research-index__heading,
 .research-map-theme__kicker,
-.research-map-theme__start-label,
-.research-map-artifact__type {
+.research-map-theme__start-label {
   font-size: var(--type-meta);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -375,14 +374,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-4);
-}
-
-.research-map-artifact__type {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-icon);
-  color: var(--theme-color);
-  font-size: var(--type-caption);
 }
 
 .research-map-artifact__meta {

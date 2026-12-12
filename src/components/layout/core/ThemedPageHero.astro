@@ -1,4 +1,5 @@
 ---
+import { Badge } from '@/components/ui/core/badge';
 import '@/styles/components/themed-page-hero.css';
 
 import type { CSSProperties } from 'react';
@@ -36,10 +37,7 @@ const sectionLabel = formatPageLabel(page) || 'Overview';
   </div>
   <div class="themed-hero__shine" aria-hidden="true"></div>
   <div class="themed-hero__inner">
-    <span class="themed-hero__badge">
-      <span class="themed-hero__badge-dot"></span>
-      {sectionLabel}
-    </span>
+    <Badge className="uppercase">{sectionLabel}</Badge>
     <h1 class="themed-hero__title">{title}</h1>
     {subtitle ? <p class="themed-hero__subtitle">{subtitle}</p> : null}
     <div class="themed-hero__actions">

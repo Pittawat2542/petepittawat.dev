@@ -32,12 +32,6 @@
   font-weight: 600;
 }
 
-.toc-summary__count {
-  font-size: var(--type-meta);
-  line-height: var(--leading-body);
-  color: var(--text-muted);
-}
-
 .toc-summary__chevron {
   margin-inline-start: auto;
   width: 1rem;

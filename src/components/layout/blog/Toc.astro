@@ -1,4 +1,5 @@
 ---
+import { Badge } from '@/components/ui/core/badge';
 import '@/styles/components/toc.css';
 
 import { ChevronDown, List } from 'lucide-react';
@@ -23,7 +24,7 @@ const { title = 'Contents', selector = 'article', levels = [2, 3] } = Astro.prop
     <summary class="toc-summary">
       <List size={16} aria-hidden="true" />
       <span class="toc-summary__label">{title}</span>
-      <span class="toc-summary__count"></span>
+      <Badge className="toc-summary__count" />
       <ChevronDown className="toc-summary__chevron" aria-hidden="true" />
     </summary>
     <ul class="toc-list"></ul>

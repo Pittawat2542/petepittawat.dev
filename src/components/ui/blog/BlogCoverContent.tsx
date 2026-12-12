@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/core/badge';
 import type { FC } from 'react';
 import { SITE_CONFIG } from '@/lib/constants';
 import type { BlogCoverSpec } from '@/lib/blog-cover';
@@ -9,35 +10,16 @@ interface BlogCoverContentProps {
   readonly variant: 'hero' | 'card';
 }
 
-const CoverChip: FC<{ label: string; subtle?: boolean | undefined }> = ({ label, subtle }) => (
-  <span
-    className={cn(
-      'type-micro inline-flex items-center rounded-[var(--radius-control)] border px-3 py-1 font-semibold tracking-[0.16em] uppercase',
-      subtle
-        ? 'border-white/12 bg-white/8 text-white/72'
-        : 'text-[color:var(--blog-cover-accent-contrast)]'
-    )}
-    style={
-      subtle
-        ? undefined
-        : {
-            borderColor: 'var(--blog-cover-chip-border)',
-            background: 'var(--blog-cover-chip-bg)',
-          }
-    }
-  >
-    {label}
-  </span>
-);
-
 export const BlogCoverContent: FC<BlogCoverContentProps> = ({ spec, excerpt, variant }) => (
   <div className="blog-cover-content relative z-10 flex h-full w-full flex-col justify-between px-5 py-5 md:px-6 md:py-6 lg:px-8 lg:py-8">
     <div className="blog-cover-chips flex flex-wrap items-center gap-2">
-      {spec.primaryTag ? <CoverChip label={spec.primaryTag.toUpperCase()} /> : null}
-      <CoverChip label={spec.localeLabel} subtle />
-      {variant === 'hero' && spec.publishedLabel ? (
-        <CoverChip label={spec.publishedLabel} subtle />
-      ) : null}
+      {spec.primaryTag && (
+        <Badge className="text-[color:var(--blog-cover-accent-contrast)] uppercase">
+          {spec.primaryTag}
+        </Badge>
+      )}
+      <Badge>{spec.localeLabel}</Badge>
+      {variant === 'hero' && spec.publishedLabel && <Badge>{spec.publishedLabel}</Badge>}
     </div>
 
     <div className="blog-cover-body relative z-10 flex flex-col">

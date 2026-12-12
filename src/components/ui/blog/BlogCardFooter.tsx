@@ -1,3 +1,4 @@
+import { Separator } from '@/components/ui/core/separator';
 import { ArrowUpRight } from 'lucide-react';
 import { memo, type FC } from 'react';
 import { cn } from '@/lib/utils';
@@ -17,17 +18,11 @@ const BlogCardFooterComponent: FC<BlogCardFooterProps> = ({
 
   return (
     <div className="relative mt-auto">
-      <div
-        className={
-          tone === 'editorial'
-            ? 'pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/16 to-transparent opacity-100'
-            : 'ease-settle pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--card-accent,rgba(255,255,255,0.4))]/45 to-transparent opacity-35 transition-opacity duration-(--motion-duration-fast) group-hover:opacity-80'
-        }
-      />
+      <Separator />
       <div
         className={cn(
           tone === 'editorial'
-            ? 'type-meta flex items-center justify-between gap-4 border-t border-white/8 bg-[rgba(8,14,28,0.5)] py-3 text-white/66 backdrop-blur-xl md:py-4'
+            ? 'type-meta flex items-center justify-between gap-4 bg-[rgba(8,14,28,0.5)] py-3 text-white/66 backdrop-blur-xl md:py-4'
             : 'aurora-card__footer type-meta flex items-center justify-between gap-4 py-3 text-[color:var(--white)]/78 md:py-4',
           barPadding
         )}
