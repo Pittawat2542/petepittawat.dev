@@ -14,6 +14,7 @@ import '@fontsource/krub/600.css';
 import '@fontsource/noto-serif/400.css';
 import '@fontsource/noto-serif-thai/400.css';
 import { SITE_CONFIG } from '@/lib/constants';
+import { getAuthorProfiles } from '@/lib/blog-post-schema';
 
 interface Props {
   title: string;
@@ -24,7 +25,6 @@ interface Props {
   type?: 'website' | 'article' | undefined;
   publishedTime?: string | undefined;
   tags?: string[] | undefined;
-  wordCount?: number | undefined;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -37,7 +37,6 @@ const {
   type = 'website',
   publishedTime,
   tags = [],
-  wordCount,
 } = Astro.props as Props;
 
 const hreflangLinks = alternateLanguages.length
@@ -57,9 +56,11 @@ const hreflangLinks = alternateLanguages.length
 const xDefaultHref =
   hreflangLinks.find(link => link.lang === 'en')?.href ?? canonicalURL.toString();
 
-const structuredData: Record<string, unknown> = {
+// Article pages provide their own BlogPosting through the layout's head slot.
+const websiteSchema = {
   '@context': 'https://schema.org',
-  '@type': type === 'article' ? 'BlogPosting' : 'WebSite',
+  '@type': 'WebSite',
+  name: SITE_CONFIG.title,
   headline: title,
   description,
   url: canonicalURL.toString(),
@@ -67,12 +68,8 @@ const structuredData: Record<string, unknown> = {
   author: {
     '@type': 'Person',
     name: SITE_CONFIG.author,
-    url: SITE_CONFIG.url,
-    sameAs: [
-      'https://twitter.com/petepittawat',
-      'https://github.com/petepittawat',
-      'https://linkedin.com/in/petepittawat',
-    ],
+    url: new URL('/about', Astro.site ?? Astro.url).href,
+    sameAs: getAuthorProfiles(import.meta.env.PUBLIC_TWITTER_HANDLE),
   },
   publisher: {
     '@type': 'Person',
@@ -80,31 +77,6 @@ const structuredData: Record<string, unknown> = {
     url: SITE_CONFIG.url,
   },
 };
-
-if (type === 'article') {
-  if (publishedTime) {
-    structuredData['datePublished'] = publishedTime;
-    structuredData['dateModified'] = publishedTime;
-  }
-  if (tags.length > 0) {
-    structuredData['keywords'] = tags.join(', ');
-  }
-  structuredData['articleSection'] = 'Technology';
-  if (typeof wordCount === 'number' && wordCount > 0) {
-    structuredData['wordCount'] = wordCount;
-  }
-}
-
-if (type === 'website') {
-  structuredData['name'] = SITE_CONFIG.title;
-  structuredData['potentialAction'] = {
-    '@type': 'SearchAction',
-    target: `${SITE_CONFIG.url}/search?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  };
-}
-
-const structuredDataJson = JSON.stringify(structuredData);
 ---
 
 <!-- Global Metadata -->
@@ -209,7 +181,9 @@ const structuredDataJson = JSON.stringify(structuredData);
 )}
 
 <!-- Structured Data (JSON-LD) -->
-<script type="application/ld+json" is:inline set:html={structuredDataJson} />
+{type === 'website' && (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
+)}
 <!-- Service worker: runtime caching tuned for GitHub Pages -->
 <script is:inline>
   (function () {

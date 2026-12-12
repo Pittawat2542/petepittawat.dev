@@ -5,6 +5,14 @@
 import { getBlogOgImagePath } from './blog-cover/index.ts';
 import { getBlogPostPath, type BlogTranslationLocale } from './blog-translations.ts';
 import { SITE_CONFIG } from './constants.ts';
+import { socialLinks } from '../components/layout/core/footer-social-links.ts';
+
+export function getAuthorProfiles(twitterHandle?: string) {
+  const profiles = socialLinks.map(link => link.href);
+  const handle = twitterHandle?.trim().replace(/^@/, '');
+  if (handle) profiles.push(`https://twitter.com/${handle}`);
+  return profiles;
+}
 
 interface BlogPostSchemaParams {
   title: string;
@@ -103,12 +111,7 @@ export function computeBlogPostMetadata(params: {
 
   const coverOrientation = 'landscape';
 
-  const authorSameAs: string[] = [];
-  if (twitterHandle) {
-    const handle = twitterHandle.startsWith('@') ? twitterHandle.slice(1) : twitterHandle;
-    authorSameAs.push(`https://twitter.com/${handle}`);
-  }
-  authorSameAs.push(authorUrl);
+  const authorSameAs = getAuthorProfiles(twitterHandle);
 
   const maxTagsToShow = 6;
   const visibleTags = tags.slice(0, maxTagsToShow);

@@ -106,9 +106,35 @@ assert((await readdir(join(root, 'og'))).length > 0);
 assert((await readFile(join(root, 'CNAME'), 'utf8')).trim() === 'petepittawat.dev');
 const originalCovers = coverReport.reduce((total, cover) => total + cover.original, 0);
 const optimizedCovers = coverReport.reduce((total, cover) => total + cover.optimized, 0);
-// Cover sizing must stay valid on the homepage and full-bleed article heroes too.
-for (const route of ['', 'blog/the-common-language-of-knowledge']) {
+// Read the actual routes so translated and external-only permalinks are checked too.
+const articleRoutes = [];
+for (const base of ['blog', 'th/blog']) {
+  const entries = await readdir(join(root, base), { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.isDirectory()) articleRoutes.push(`${base}/${entry.name}`);
+  }
+}
+assert(articleRoutes.length > 0, 'Missing article pages');
+let siteAuthor;
+for (const route of ['', ...articleRoutes]) {
   const html = await readFile(join(root, route, 'index.html'), 'utf8');
+  const schemas = [
+    ...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+  ].map(match => JSON.parse(match[1]));
+  const type = route ? 'BlogPosting' : 'WebSite';
+  const entries = schemas.filter(entry => entry['@type'] === type);
+  assert.equal(entries.length, 1, `/${route} requires a single ${type}`);
+  assert.notEqual(
+    entries[0].potentialAction?.['@type'],
+    'SearchAction',
+    'No public search page exists'
+  );
+  if (route) {
+    assert.deepEqual(entries[0].author, siteAuthor, `/${route} author must match site author`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(entries[0].url, canonical, `/${route} schema URL differs from canonical`);
+    assert.equal(entries[0].mainEntityOfPage, canonical, `/${route} has a different main entity`);
+  } else siteAuthor = entries[0].author;
   for (const match of html.matchAll(/<img\b[^>]*>/g)) {
     const tag = match[0];
     if (!attribute(tag, 'src')?.includes('/cover.')) continue;
@@ -129,6 +155,7 @@ console.log(
   JSON.stringify(
     {
       routes: report,
+      checkedArticlePages: articleRoutes.length,
       checkedSearchAnchors,
       largestCoverDownloadReductionPercent: +(
         100 -

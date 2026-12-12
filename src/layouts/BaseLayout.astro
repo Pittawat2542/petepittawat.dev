@@ -17,7 +17,6 @@ const {
   type,
   publishedTime,
   tags,
-  wordCount,
   page,
   themeVariables = {},
 } = Astro.props as {
@@ -29,7 +28,6 @@ const {
   type?: 'website' | 'article';
   publishedTime?: string;
   tags?: string[];
-  wordCount?: number;
   page?: string;
   themeVariables?: Record<string, string>;
 };
@@ -58,7 +56,6 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
       type={type || undefined}
       publishedTime={publishedTime || undefined}
       tags={tags || undefined}
-      wordCount={wordCount}
       lang={lang}
       alternateLanguages={alternateLanguages}
     />
