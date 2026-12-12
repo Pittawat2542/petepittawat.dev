@@ -7,17 +7,16 @@ import { cn } from '@/lib/utils';
 const badgeVariants = cva('site-badge text-xs', {
   variants: {
     variant: {
-      default: 'site-badge--default',
-      secondary: 'site-badge--secondary',
+      primary: 'site-badge--primary',
+      subtle: 'site-badge--subtle',
       topic: 'site-badge--topic',
       outline: 'site-badge--outline',
-      destructive: 'site-badge--destructive',
       success: 'site-badge--success',
       warning: 'site-badge--warning',
       error: 'site-badge--error',
     },
   },
-  defaultVariants: { variant: 'secondary' },
+  defaultVariants: { variant: 'subtle' },
 });
 
 export interface BadgeProps extends ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
@@ -26,7 +25,7 @@ export interface BadgeProps extends ComponentProps<'span'>, VariantProps<typeof 
 
 export function Badge({
   className,
-  variant = 'secondary',
+  variant = 'subtle',
   asChild = false,
   children,
   ...props

@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/core/badge';
 import type { CSSProperties, FC } from 'react';
 import { memo, useMemo } from 'react';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
@@ -163,19 +164,14 @@ const BlogCardComponent: FC<BlogCardProps> = ({
               partNumber={partNumber}
               totalParts={totalParts}
               fallbackTag={fallbackTag}
-              tone="editorial"
             />
-            {!isCompact ? (
-              <span className="type-caption inline-flex rounded-[var(--radius-control)] border border-white/12 bg-slate-950/42 px-3 py-1 font-semibold tracking-[0.14em] text-white/76 uppercase backdrop-blur-md md:px-3 md:text-xs">
-                {languageLabel}
-              </span>
-            ) : null}
-            {post.data.externalUrl ? (
-              <span className="type-caption inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/12 bg-slate-950/48 px-3 py-1 font-semibold text-white/82 backdrop-blur-md md:px-3 md:text-xs">
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            {!isCompact && <Badge className="uppercase">{languageLabel}</Badge>}
+            {post.data.externalUrl && (
+              <Badge>
+                <ExternalLink size={12} aria-hidden="true" />
                 External
-              </span>
-            ) : null}
+              </Badge>
+            )}
           </>
         }
         footer={

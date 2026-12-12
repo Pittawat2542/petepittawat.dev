@@ -1,5 +1,6 @@
+import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
-import type { CSSProperties, FC } from 'react';
+import type { FC } from 'react';
 import { memo } from 'react';
 import { MeasuredOverflowRow } from '@/components/ui/cards/CardAtoms';
 import { cn } from '@/lib/utils';
@@ -42,30 +43,15 @@ export const AuthorList = memo(AuthorListComponent, (prevProps, nextProps) => {
   return prevProps.authors === nextProps.authors;
 });
 
-function getAuthorChipStyle(author: ReturnType<typeof renderAuthorsBold>[number]) {
-  return {
-    borderColor: author.isOwner
-      ? 'color-mix(in oklab, var(--card-accent) 42%, transparent)'
-      : 'color-mix(in oklab, var(--white) 12%, transparent)',
-    background: author.isOwner
-      ? 'linear-gradient(180deg, color-mix(in oklab, var(--card-accent) 13%, transparent), color-mix(in oklab, var(--card-accent) 6%, transparent))'
-      : 'color-mix(in oklab, var(--white) 5%, transparent)',
-  } as CSSProperties;
-}
-
 function renderAuthorChip(author: ReturnType<typeof renderAuthorsBold>[number]) {
   return (
-    <span
+    <Badge
       data-publication-author-chip
-      className={cn(
-        'type-meta inline-flex max-w-full min-w-0 items-center rounded-[var(--radius-control)] border px-3 py-2 font-medium',
-        author.isOwner ? 'text-[color:var(--card-accent)]' : 'text-white/72'
-      )}
-      style={getAuthorChipStyle(author)}
+      className={cn('type-meta', author.isOwner && 'text-[color:var(--card-accent)]')}
       title={author.name}
     >
       <span className="min-w-0 wrap-anywhere">{author.name}</span>
-    </span>
+    </Badge>
   );
 }
 

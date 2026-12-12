@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/core/badge';
 import { memo, type ElementType, type FC, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { getCardAccentTint } from './cardTone';
@@ -56,20 +57,13 @@ const CardMetaChipComponent: FC<CardMetaChipProps> = ({
   className,
   title,
 }) => (
-  <span
-    className={cn(
-      'type-meta inline-flex max-w-full shrink-0 items-center gap-2 rounded-[var(--radius-control)] border px-3 py-1 font-medium text-[color:var(--card-accent)] uppercase',
-      className
-    )}
-    style={{
-      borderColor: getCardAccentTint(28),
-      background: 'var(--color-surface)',
-    }}
+  <Badge
+    className={cn('type-meta text-[color:var(--card-accent)] uppercase', className)}
     title={title}
   >
     {Icon ? <Icon size={12} aria-hidden="true" className="shrink-0" /> : null}
     <span className="min-w-0 leading-tight wrap-anywhere">{children}</span>
-  </span>
+  </Badge>
 );
 
 export const CardMetaRow = memo(CardMetaRowComponent);

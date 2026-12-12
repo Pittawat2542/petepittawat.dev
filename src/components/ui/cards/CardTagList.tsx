@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/navigation/Button';
 import { memo, type FC } from 'react';
 import { Badge } from '@/components/ui/core/badge';
 import { cn } from '@/lib/utils';
-import { getCardAccentTint } from './cardTone';
 import { MeasuredOverflowRow } from './MeasuredOverflowRow';
 
 interface CardTagListProps {
@@ -32,26 +31,8 @@ const CardTagListComponent: FC<CardTagListProps> = ({
 }) => {
   if (!tags?.length) return null;
 
-  const mutedStyle =
-    tone === 'muted'
-      ? {
-          borderColor: getCardAccentTint(20),
-          background: getCardAccentTint(6),
-        }
-      : {
-          borderColor: 'color-mix(in oklab, var(--card-accent) 20%, transparent)',
-          color: 'color-mix(in oklab, var(--card-accent) 74%, white)',
-          background: 'color-mix(in oklab, var(--card-accent) 8%, rgba(15,23,42,0.3))',
-        };
   const renderTag = (tag: string) => (
-    <Badge
-      className={cn(
-        'type-meta max-w-full min-w-0 rounded-[var(--radius-control)] border px-3 py-1 font-medium',
-        tone === 'muted' && 'text-white/70'
-      )}
-      variant="outline"
-      style={mutedStyle}
-    >
+    <Badge className={cn('type-meta', tone === 'accent' && 'text-[color:var(--card-accent)]')}>
       <span className="min-w-0 wrap-anywhere">{tag}</span>
     </Badge>
   );

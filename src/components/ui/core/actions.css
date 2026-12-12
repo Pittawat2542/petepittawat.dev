@@ -1,0 +1,137 @@
+/* Only actionable labels share Button feedback. The catalog freezes states with data-preview. */
+:is(.site-button, .site-badge:where(a, button, [data-preview])) {
+  --action-shadow: 0 4px 10px -3px rgb(3 12 35 / 28%), 0 2px 4px -2px rgb(3 12 35 / 20%);
+  transition:
+    translate var(--motion-duration-fast) var(--motion-spring-settle),
+    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
+    scale var(--motion-duration-normal) var(--motion-spring-default),
+    color var(--motion-duration-fast) var(--motion-spring-settle),
+    background-color var(--motion-duration-fast) var(--motion-spring-settle);
+}
+:is(.site-button--primary, .site-badge--primary) {
+  --action-shadow:
+    0 6px 16px -5px color-mix(in srgb, var(--brand-primary) 65%, transparent),
+    0 2px 4px -2px rgb(3 12 35 / 30%);
+  --action-opacity: calc(100% - var(--button-transparency, 32%));
+  --action-fill: var(--brand-primary-variant);
+  --action-azure: oklch(from var(--brand-primary) l c calc(h - 16));
+  --action-indigo: oklch(from var(--brand-primary) calc(l - 0.08) c calc(h + 23));
+  --rest-opacity: min(100%, calc(var(--action-opacity) + 12%));
+  --fill-opacity: var(--rest-opacity);
+  color: var(--brand-on-primary);
+  background-color: var(--action-fill);
+  /* Echo the landing page's off-center glow without highlighting the edge. */
+  background-image:
+    radial-gradient(
+      ellipse 65% 145% at 80% 0%,
+      color-mix(in srgb, var(--action-azure) 86%, transparent),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 62% 150% at 4% 100%,
+      color-mix(in srgb, var(--action-indigo) 90%, transparent),
+      transparent
+    );
+}
+:is(.site-button, .site-badge:where(a, button, [data-preview])):is(
+    :hover,
+    [data-preview='hover']
+  ):not(:active, :disabled, [aria-disabled='true']) {
+  box-shadow: var(--action-shadow);
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 var(--action-lift, -2px);
+  }
+}
+:is(.site-button--primary, .site-badge--primary:where(a, button, [data-preview])):is(
+    :hover,
+    [data-preview='hover']
+  ):not(:active, :disabled, [aria-disabled='true']) {
+  --action-fill: var(--action-hover-fill, var(--brand-primary));
+  --fill-opacity: var(--action-hover-opacity, min(100%, calc(var(--action-opacity) + 26%)));
+}
+@media (hover: none) {
+  :is(.site-button, .site-badge:where(a, button, [data-preview])):not([data-preview]) {
+    --action-shadow: none;
+    --action-lift: 0px;
+    --action-hover-fill: var(--brand-primary-variant);
+    --action-hover-opacity: var(--rest-opacity);
+  }
+}
+@supports (backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    :is(.site-button--primary, .site-badge--primary) {
+      background-color: color-mix(in srgb, var(--action-fill) var(--fill-opacity), transparent);
+      backdrop-filter: blur(9px) saturate(165%) brightness(48%);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is(.site-button--primary, .site-badge--primary) {
+    background-image: none;
+    backdrop-filter: none;
+  }
+}
+/* Keep the full pointer target around the slimmer visible control. */
+:where(a, button):is(.site-button, .site-badge) {
+  position: relative;
+}
+:is(a, button):is(.site-button, .site-badge)::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, var(--control-height));
+  height: max(100%, var(--control-height));
+  transform: translate(-50%, -50%);
+}
+/* Keep the bottom edge clickable while the surface rises. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):is(.site-button, .site-badge)::after {
+    transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+  :is(a, button):is(.site-button, .site-badge):hover:not(:active)::after {
+    translate: 0 2px;
+  }
+  :is(a, button):is(.site-button, .site-badge):active::after {
+    transition-duration: var(--motion-duration-press);
+  }
+}
+:is(.site-button, .site-badge:where(a, button, [data-preview])):is(
+  :focus-visible,
+  [data-preview='focus']
+) {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+:is(.site-button, .site-badge:where(a, button, [data-preview])):is(
+    :active,
+    [data-preview='pressed']
+  ):not(:disabled, [aria-disabled='true']) {
+  transition-duration: var(--motion-duration-press);
+  &:not(:is(.site-button--primary, .site-badge--primary)) {
+    filter: brightness(0.9);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.97;
+  }
+}
+:is(.site-button--primary, .site-badge--primary:where(a, button, [data-preview])):is(
+    :active,
+    [data-preview='pressed']
+  ):not(:disabled, [aria-disabled='true']) {
+  /* Darken the entire gradient without dimming the label. */
+  box-shadow: inset 0 0 0 var(--button-height, 2rem) rgb(4 15 53 / 32%);
+}
+:is(.site-button, .site-badge:where(a, button, [data-preview])):is(
+  :disabled,
+  [aria-disabled='true'],
+  [data-preview='disabled']
+) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .site-button {
+    outline: 1px solid ButtonText;
+  }
+}

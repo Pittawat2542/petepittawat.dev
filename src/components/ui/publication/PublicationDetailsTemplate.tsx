@@ -54,9 +54,7 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
             {item.tags?.length ? (
               <div className="publication-modal__tags">
                 {item.tags.map(tag => (
-                  <Badge key={tag} className="max-w-full text-xs wrap-anywhere" variant="outline">
-                    {tag}
-                  </Badge>
+                  <Badge key={tag}>{tag}</Badge>
                 ))}
               </div>
             ) : null}

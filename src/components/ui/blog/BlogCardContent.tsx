@@ -72,7 +72,6 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
             partNumber={partNumber}
             totalParts={totalParts}
             fallbackTag={fallbackTag}
-            tone={tone}
           />
         </div>
       ) : null}
@@ -87,7 +86,6 @@ const BlogCardContentComponent: FC<BlogCardContentProps> = ({
           lang={lang}
           readingTimeMin={readingTimeMin}
           languageBadgeLabel={languageBadgeLabel}
-          tone={tone}
         />
 
         <p lang={lang} className={excerptClassName}>

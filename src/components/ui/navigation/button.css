@@ -1,9 +1,8 @@
+@import '../core/actions.css';
 .site-button[hidden] {
   display: none;
 }
 .site-button {
-  --button-shadow: 0 4px 10px -3px rgb(3 12 35 / 28%), 0 2px 4px -2px rgb(3 12 35 / 20%);
-  background: transparent;
   corner-shape: var(--corner-shape);
   display: inline-flex;
   cursor: pointer;
@@ -22,74 +21,10 @@
   line-height: var(--leading-control);
   letter-spacing: -0.012em;
   text-decoration: none;
-  transition:
-    translate var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
-    scale var(--motion-duration-normal) var(--motion-spring-default),
-    color var(--motion-duration-fast) var(--motion-spring-settle),
-    background-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
-/* The library uses data-preview to freeze the same interaction states. */
-.site-button--primary {
-  --button-shadow:
-    0 6px 16px -5px color-mix(in srgb, var(--brand-primary) 65%, transparent),
-    0 2px 4px -2px rgb(3 12 35 / 30%);
-  --button-opacity: calc(100% - var(--button-transparency, 32%));
-  --button-fill: var(--brand-primary-variant);
-  --button-azure: oklch(from var(--brand-primary) l c calc(h - 16));
-  --button-indigo: oklch(from var(--brand-primary) calc(l - 0.08) c calc(h + 23));
-  --rest-opacity: min(100%, calc(var(--button-opacity) + 12%));
-  --fill-opacity: var(--rest-opacity);
-  color: var(--brand-on-primary);
-  background-color: var(--button-fill);
-  /* Echo the landing page's off-center glow without highlighting the edge. */
-  background-image:
-    radial-gradient(
-      ellipse 65% 145% at 80% 0%,
-      color-mix(in srgb, var(--button-azure) 86%, transparent),
-      transparent 85%
-    ),
-    radial-gradient(
-      ellipse 62% 150% at 4% 100%,
-      color-mix(in srgb, var(--button-indigo) 90%, transparent),
-      transparent
-    );
-}
-.site-button:is(:hover, [data-preview='hover']):not(:active, :disabled, [aria-disabled='true']) {
-  box-shadow: var(--button-shadow);
-  @media (prefers-reduced-motion: no-preference) {
-    translate: 0 var(--button-lift, -2px);
-  }
-}
-.site-button--primary:is(:hover, [data-preview='hover']):not(
-    :active,
-    :disabled,
-    [aria-disabled='true']
-  ) {
-  --button-fill: var(--button-hover-fill, var(--brand-primary));
-  --fill-opacity: var(--button-hover-opacity, min(100%, calc(var(--button-opacity) + 26%)));
-}
-@media (hover: none) {
-  .site-button:not([data-preview]) {
-    --button-shadow: none;
-    --button-lift: 0px;
-    --button-hover-fill: var(--brand-primary-variant);
-    --button-hover-opacity: var(--rest-opacity);
-  }
-}
-@supports (backdrop-filter: blur(1px)) {
-  @media not (prefers-reduced-transparency: reduce) {
-    .site-button--primary {
-      background-color: color-mix(in srgb, var(--button-fill) var(--fill-opacity), transparent);
-      backdrop-filter: blur(9px) saturate(165%) brightness(48%);
-    }
-  }
-}
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .site-button--primary {
-    background-image: none;
-    backdrop-filter: none;
-  }
+.site-button--outline,
+.site-button--subtle {
+  background: transparent;
 }
 .site-button--outline {
   color: var(--text-primary);
@@ -106,30 +41,6 @@
   ):not(:disabled, [aria-disabled='true']) {
   color: var(--text-primary);
   background-color: color-mix(in oklab, currentColor 10%, transparent);
-}
-/* Keep the full pointer target around the slimmer visible control. */
-:where(a, button).site-button {
-  position: relative;
-}
-:is(a, button).site-button::after {
-  content: '';
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: max(100%, var(--control-height));
-  height: max(100%, var(--control-height));
-  transform: translate(-50%, -50%);
-}
-/* Keep the bottom edge clickable while the surface rises. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(a, button).site-button::after {
-    transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-  :is(a, button).site-button:hover:not(:active)::after {
-    translate: 0 2px;
-  }
-  :is(a, button).site-button:active::after {
-    transition-duration: var(--motion-duration-press);
-  }
 }
 .site-button--sm {
   --button-height: 2rem;
@@ -148,25 +59,4 @@
 .site-button[data-single-child] > svg:only-child {
   width: 50%;
   height: 50%;
-}
-.site-button:is(:focus-visible, [data-preview='focus']) {
-  outline: 2px solid var(--color-accent-primary);
-  outline-offset: 3px;
-}
-.site-button:is(:active, [data-preview='pressed']):not(:disabled, [aria-disabled='true']) {
-  transition-duration: var(--motion-duration-press);
-  &:not(.site-button--primary) {
-    filter: brightness(0.9);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    scale: 0.97;
-  }
-}
-.site-button--primary:is(:active, [data-preview='pressed']):not(:disabled, [aria-disabled='true']) {
-  /* Darken the entire gradient without dimming the label. */
-  box-shadow: inset 0 0 0 var(--button-height) rgb(4 15 53 / 32%);
-}
-.site-button:is(:disabled, [aria-disabled='true'], [data-preview='disabled']) {
-  opacity: 0.5;
-  pointer-events: none;
 }

@@ -269,7 +269,9 @@ If the same class of issue continues to slip through, escalate to automation-fir
 - Prefer semantic surfaces (`--surface-card`, `--surface-overlay`, `--surface-selected`) and shared radii (`--radius-control`, `--radius-card`, `--radius-dialog`) over per-component palettes or arbitrary rounding.
 - Use the default `Button` for the primary action, `variant="outline"` for a visible alternative and `variant="subtle"` for quieter actions. Use ordinary anchors for inline links. Pass `href` for navigation styled as a button. Download and external links get automatic icons. Set `autoIcon={false}` when supplying your own icon as a child.
 - Button sizes are `sm`, `default` and `lg`. A single SVG icon renders square at the selected height. Supply an accessible name, for example `<Button size="sm" aria-label="Search"><Search /></Button>`.
-- Use `Badge` for labels and `<Badge variant="topic">` for hash-prefixed tags.
+- Use `Badge` for labels. Subtle is the default. Use `primary` for emphasis, `outline` for an edge, `topic` for a hash, and `success`, `warning` or `error` with meaningful status text. Use `asChild` with a link for navigable tags. Only interactive badges share Button feedback in `core/actions.css`.
+- Use `Separator` for a quiet break between groups. Set `decorative={false}` for a semantic boundary. Use `Tooltip` for short supplementary hints and name the trigger independently.
+- Use plain `BrandIcon` beside text, or `tile` for standalone marks. Give meaningful icons an accessible name with `decorative={false}`.
 - The compatibility `GlassCard` renders a quiet opaque card.
 - React dialogs and native listing dialogs share the same overlay palette. Publication dialog internals live with `PublicationModal`; global CSS must not style search or publication internals.
 - `BaseLayout` owns content width, gutters and top clearance. `Container` adds no second gutter. Component-owned introduction spacing uses `--page-intro-top` and `--page-intro-bottom`.

@@ -109,12 +109,6 @@
   font-size: var(--type-control);
 }
 
-.about-page .about-hero__profile-rule {
-  height: 1px;
-  margin-block: var(--space-5);
-  background: var(--editorial-rule);
-}
-
 .about-page .about-hero__socials {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));

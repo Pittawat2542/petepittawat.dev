@@ -1,4 +1,5 @@
 ---
+import { Separator } from '@/components/ui/core/separator';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import type { SiteCopy } from '@/data/site/copy';
 import { Image } from 'astro:assets';
@@ -66,7 +67,7 @@ const featuredLinks = socialLinks.filter(link =>
         </p>
       </div>
     </div>
-    <div class="about-hero__profile-rule" aria-hidden="true"></div>
+    <Separator className="my-5" />
     <div class="about-hero__socials" aria-label="Connect">
       {featuredLinks.map(link => (
         <a

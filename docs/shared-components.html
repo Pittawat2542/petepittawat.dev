@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="brand/spacing.css" />
     <link rel="stylesheet" href="../src/components/ui/navigation/button.css" />
     <link rel="stylesheet" href="../src/components/ui/core/badge.css" />
+    <link rel="stylesheet" href="../src/components/ui/core/surfaces.css" />
     <style>
       /* Library frame */
       :root {
@@ -1386,7 +1387,11 @@
         height: 3.3em;
         border-radius: 0.85em;
       }
-      .variants .brand-tile .icon {
+      .state-cell .brand-tile {
+        width: 44px;
+        height: 44px;
+      }
+      :is(.variants, .state-cell) .brand-tile .icon {
         width: 52%;
         height: 52%;
       }
@@ -1709,7 +1714,7 @@
         position: absolute;
         width: 0.65em;
         height: 0.65em;
-        background: inherit;
+        background: var(--tip-fill);
         transform: translate(-50%, -50%) rotate(45deg);
       }
       .tip-map .top::after {
@@ -3232,13 +3237,12 @@
             <div class="sample variants">
               <div class="badge-set">
                 <div class="row">
-                  <span class="site-badge site-badge--default">Default</span
-                  ><span class="site-badge site-badge--secondary">Secondary</span
+                  <span class="site-badge site-badge--primary">Primary</span
+                  ><span class="site-badge site-badge--subtle">Subtle</span
                   ><span class="site-badge site-badge--outline">Outline</span>
                 </div>
                 <div class="row">
-                  <span class="site-badge site-badge--destructive">Destructive</span
-                  ><span class="site-badge site-badge--topic"># Topic</span>
+                  <span class="site-badge site-badge--topic"># Topic</span>
                 </div>
                 <div class="row">
                   <span class="site-badge site-badge--success">Published</span
@@ -3257,8 +3261,8 @@
             Compact labels use the same rounded corners in solid, outlined and destructive variants.
           </p>
           <p class="new">
-            Secondary is the default style. Topic adds a hash. The last row shows status treatments
-            with a dot and a label.
+            Use Subtle for everyday labels, Primary for emphasis and Outline for a clear edge. Topic
+            adds a hash. Each status pairs a dot with text.
           </p>
         </article>
         <article data-source="src/components/ui/cards/BlogCard.tsx">
@@ -7512,7 +7516,7 @@
         if (variants) {
           const hint = {
             Button: 'Approved · 3 sizes',
-            Badge: '5 states',
+            Badge: '7 variants · 5 states',
             Tooltip: '4 states',
             Separator: '3 treatments',
             BrandIcon: '3 sizes',
@@ -7759,9 +7763,9 @@
         } else if (entry.name === 'Badge') {
           title.textContent = 'Badge states';
           note.textContent =
-            'Use the rest column for static labels. Interactive states apply when a badge wraps a button or link. Success, warning and error include a status dot.';
+            'Static labels stay flat. Linked badges lift on hover, deepen on press and show a blue ring on keyboard focus.';
           const badges = all('.badge-set .site-badge', entry.el);
-          const names = badges.map(b => b.textContent.replace('# ', ''));
+          const names = ['Primary', 'Subtle', 'Outline', 'Topic', 'Success', 'Warning', 'Error'];
           render(states, names, variant => badges[names.indexOf(variant)].cloneNode(true));
         } else if (entry.name === 'Tooltip') {
           title.textContent = 'Tooltip states';
@@ -7808,17 +7812,23 @@
             }
           );
         } else if (entry.name === 'BrandIcon') {
-          title.textContent = 'Brand icon sizes';
+          title.textContent = 'Brand icon sizes and surfaces';
           note.textContent =
-            'Decorative and named icons look the same. Only named icons announce the brand. The default size is 24 px.';
+            'Use a plain mark next to text and a tile for a standalone mark. Only named icons announce the brand.';
           const icons = all('.brand-set svg', entry.el);
           const brands = ['GitHub', 'ORCID', 'Google Scholar'];
-          render(['16 px', '24 px', '32 px'], brands, (brand, size) => {
+          render(['16 px', '24 px', '32 px', 'Tile'], brands, (brand, size) => {
             const icon = icons[brands.indexOf(brand)].cloneNode(true);
-            icon.style.width = icon.style.height = size.replace(' ', '');
+            if (size !== 'Tile') icon.style.width = icon.style.height = size.replace(' ', '');
             icon.removeAttribute('aria-hidden');
             icon.setAttribute('role', 'img');
             icon.setAttribute('aria-label', brand);
+            if (size === 'Tile') {
+              const tile = document.createElement('span');
+              tile.className = 'brand-tile';
+              tile.append(icon);
+              return tile;
+            }
             return icon;
           });
         } else return null;

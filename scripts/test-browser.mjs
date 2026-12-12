@@ -136,6 +136,41 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
   assert.notEqual(hover.fill, rest.fill);
 });
 
+test('linked topics lift while static card badges stay flat', async t => {
+  const page = await open(t, '/blog/flutter-whats-new-in-1-20/', 1280, {
+    reducedMotion: 'no-preference',
+  });
+  const linked = page.locator('.article-tags-inline a.site-badge--topic').first();
+  async function feedback(el) {
+    await Promise.all(el.getAnimations().map(animation => animation.finished));
+    const style = getComputedStyle(el);
+    return [style.translate, style.boxShadow, style.backgroundColor];
+  }
+  const rest = await linked.evaluate(feedback);
+  await linked.hover();
+  const hover = await linked.evaluate(feedback);
+  assert.equal(hover[0], '0px -2px');
+  assert.notEqual(hover[1], 'none');
+  assert.notEqual(hover[2], rest[2]);
+  await page.mouse.down();
+  const pressed = await linked.evaluate(feedback);
+  assert.equal(pressed[0], 'none');
+  assert.notEqual(pressed[2], hover[2]);
+  await page.mouse.move(1, 1);
+  await page.mouse.up();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await linked.hover();
+  assert.equal((await linked.evaluate(feedback))[0], 'none');
+  await page.goto('/projects/');
+  const label = page.locator('.media-card__body span.site-badge').first();
+  await label.hover();
+  assert.deepEqual((await label.evaluate(feedback)).slice(0, 2), ['none', 'none']);
+  await page.goto('/about/');
+  const rule = page.locator('.site-rule').first();
+  assert.equal((await rule.boundingBox()).height, 1);
+  assert.equal(await rule.getAttribute('role'), 'none');
+});
+
 test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
 test('search, focus trapping and mobile archive layout', async t =>
   verifyReviewUi(await open(t, '/')));

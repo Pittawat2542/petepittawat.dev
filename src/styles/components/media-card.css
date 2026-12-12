@@ -195,3 +195,10 @@
   line-height: var(--leading-title);
   letter-spacing: -0.035em;
 }
+
+/* Keep media labels readable over light and dark covers. */
+.media-card__badges .site-badge {
+  color: var(--brand-dark-ink);
+  background: color-mix(in srgb, var(--brand-dark-canvas) var(--brand-nav-opacity), transparent);
+  backdrop-filter: var(--brand-nav-filter);
+}

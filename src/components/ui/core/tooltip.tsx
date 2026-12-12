@@ -15,7 +15,7 @@ export const TooltipTrigger = TooltipPrimitive.Trigger;
 export function TooltipContent({
   children,
   className,
-  sideOffset = 4,
+  sideOffset = 6,
   ...props
 }: ComponentProps<typeof TooltipPrimitive.Content>) {
   return (
@@ -39,7 +39,7 @@ export function TooltipContent({
 
 type TooltipProps = ComponentProps<typeof TooltipPrimitive.Root> & {
   content?: ReactNode;
-  side?: 'top' | 'bottom';
+  side?: ComponentProps<typeof TooltipPrimitive.Content>['side'];
 };
 
 export function Tooltip({ content, children, side = 'top', ...props }: TooltipProps) {
