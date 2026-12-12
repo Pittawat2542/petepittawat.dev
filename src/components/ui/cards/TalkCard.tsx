@@ -9,7 +9,6 @@ import {
   Video,
 } from 'lucide-react';
 import { memo, type FC, type ReactNode } from 'react';
-import '@/styles/components/talk-card.css';
 import { cn, getAccentColorVar } from '@/lib/utils';
 import { formatDate } from '@/lib';
 import type { Talk, TalkResource } from '@/types';
@@ -78,7 +77,7 @@ const TalkResourceButton: FC<TalkResourceButtonProps> = ({ resource, tint }) => 
         ) : (
           <ExternalLink size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
         )}
-        <span className="min-w-0 truncate whitespace-nowrap">{label}</span>
+        <span className="min-w-0 wrap-anywhere">{label}</span>
       </span>
       <span className="shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
         {isExternal ? (
@@ -118,21 +117,15 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
       content: (
         <div className="grid gap-3 sm:grid-cols-3">
           <CardInfoPanel className="px-3 py-3">
-            <p className="type-micro font-semibold tracking-[0.24em] text-white/42 uppercase">
-              Date
-            </p>
+            <p className="media-card__label">Date</p>
             <p className="mt-2 text-sm leading-relaxed text-white/78">{formattedDate}</p>
           </CardInfoPanel>
           <CardInfoPanel className="px-3 py-3">
-            <p className="type-micro font-semibold tracking-[0.24em] text-white/42 uppercase">
-              Mode
-            </p>
+            <p className="media-card__label">Mode</p>
             <p className="mt-2 text-sm leading-relaxed text-white/78">{modeLabel}</p>
           </CardInfoPanel>
           <CardInfoPanel className="px-3 py-3">
-            <p className="type-micro font-semibold tracking-[0.24em] text-white/42 uppercase">
-              Audience
-            </p>
+            <p className="media-card__label">Audience</p>
             {item.audienceUrl && item.audience ? (
               <a
                 href={item.audienceUrl}
@@ -172,15 +165,8 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
     <MediaContentCard
       accent={accent}
       featured={featured}
-      className={cn(
-        'talk-card h-full cursor-pointer hover:border-[color:var(--card-accent)]/30 focus-visible:border-[color:var(--card-accent)]/38 focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgba(5,10,20,0.94)] focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0',
-        !hasResources && 'talk-card--no-resources'
-      )}
-      role="button"
-      tabIndex={0}
-      data-details-trigger
-      aria-haspopup="dialog"
-      aria-expanded={false}
+      className="talk-card"
+      detailsTitle={item.title}
       media={
         <CardVisualPanel
           spec={visualSpec}
@@ -195,7 +181,7 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
             maxVisible={2}
             minVisible={1}
             viewportSafe={featured}
-            className="media-card__action-row talk-card__actions type-caption text-white/80 md:text-xs"
+            className="media-card__action-row text-sm"
             itemClassName="media-card__action-item"
             overflowClassName="media-card__action-item media-card__action-item--more"
             getKey={resource => resource.href}
@@ -243,9 +229,7 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
                 <Users size={13} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="type-micro font-semibold tracking-[0.24em] text-white/42 uppercase">
-                  Audience
-                </p>
+                <p className="media-card__label">Audience</p>
                 {item.audienceUrl && item.audience ? (
                   <a
                     href={item.audienceUrl}
@@ -288,7 +272,6 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
         accent={accent}
         eyebrow="Talk details"
         title={item.title}
-        description="Event context, visible tags, and linked talk resources."
         sections={detailSections}
       />
     </MediaContentCard>

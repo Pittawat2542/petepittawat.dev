@@ -124,7 +124,7 @@ const PublicationActionsComponent: FC<PublicationActionsProps> = ({
               aria-hidden="true"
               className="flex-shrink-0 transition-transform duration-200 group-hover/link:scale-110"
             />
-            <span className="min-w-0 truncate font-semibold tracking-[0.02em] whitespace-nowrap">
+            <span className="min-w-0 font-semibold tracking-[0.02em] wrap-anywhere">
               {action.label}
             </span>
             <span

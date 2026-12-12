@@ -33,7 +33,7 @@ const placeholder =
         data-listing-item
         data-featured={entries[0] === entry ? 'true' : 'false'}
         data-meta={JSON.stringify(entry.meta)}
-        class="editorial-listing__item target-highlight h-full"
+        class="editorial-listing__item target-highlight"
       >
         {entry.kind === 'projects' ? (
           <ProjectCard item={entry.item} featured />
@@ -52,7 +52,7 @@ const placeholder =
         data-listing-item
         data-featured={entries[0] === entry ? 'true' : 'false'}
         data-meta={JSON.stringify(entry.meta)}
-        class="editorial-listing__item target-highlight h-full"
+        class="editorial-listing__item target-highlight"
       >
         {entry.kind === 'projects' ? (
           <ProjectCard item={entry.item} />

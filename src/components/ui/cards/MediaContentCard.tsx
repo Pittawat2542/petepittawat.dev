@@ -1,6 +1,7 @@
 import { BlogCardOverlays } from '@/components/ui/blog/BlogCardOverlays';
 import '@/styles/components/media-card.css';
 import { cn, createAccentStyle } from '@/lib/utils';
+import { ArrowRight } from 'lucide-react';
 import { featuredClasses } from './cardPresentation';
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'react';
 
@@ -9,6 +10,7 @@ interface MediaContentCardProps extends HTMLAttributes<HTMLElement> {
   readonly media: ReactNode;
   readonly mediaBadges?: ReactNode | undefined;
   readonly footer?: ReactNode | undefined;
+  readonly detailsTitle?: string;
   readonly featured?: boolean | undefined;
   readonly as?: ElementType | undefined;
   readonly bodyClassName?: string | undefined;
@@ -27,6 +29,7 @@ export default function MediaContentCard({
   media,
   mediaBadges,
   footer,
+  detailsTitle,
   featured = false,
   as,
   className,
@@ -47,7 +50,12 @@ export default function MediaContentCard({
   return (
     <Component
       {...rest}
-      className={cn('media-card group', featured && featuredClasses.card, className)}
+      className={cn(
+        'media-card',
+        as === 'a' && 'group',
+        featured && featuredClasses.card,
+        className
+      )}
       style={cardStyle}
     >
       {overlayIntensity === 'default' && (
@@ -58,7 +66,21 @@ export default function MediaContentCard({
         {mediaBadges ? <div className="media-card__badges">{mediaBadges}</div> : null}
       </div>
       <div className={cn('media-card__body', bodyClassName)}>{children}</div>
-      {footer ? <div className={cn('media-card__footer', footerClassName)}>{footer}</div> : null}
+      {footer || detailsTitle ? (
+        <div className={cn('media-card__footer', footerClassName)}>
+          {detailsTitle && (
+            <button
+              type="button"
+              className="media-card__details"
+              data-details-trigger
+              aria-label={`View details for ${detailsTitle}`}
+            >
+              View details <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          )}
+          {footer}
+        </div>
+      ) : null}
     </Component>
   );
 }

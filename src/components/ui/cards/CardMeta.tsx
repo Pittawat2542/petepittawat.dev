@@ -58,7 +58,7 @@ const CardMetaChipComponent: FC<CardMetaChipProps> = ({
 }) => (
   <span
     className={cn(
-      'type-caption inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] border px-3 py-1 font-medium text-[color:var(--card-accent)]/76 uppercase md:text-xs',
+      'type-meta inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] border px-3 py-1 font-medium text-[color:var(--card-accent)] uppercase',
       className
     )}
     style={{
@@ -68,7 +68,7 @@ const CardMetaChipComponent: FC<CardMetaChipProps> = ({
     title={title}
   >
     {Icon ? <Icon size={12} aria-hidden="true" className="shrink-0" /> : null}
-    <span className="min-w-0 truncate leading-tight">{children}</span>
+    <span className="min-w-0 leading-tight wrap-anywhere">{children}</span>
   </span>
 );
 

@@ -45,13 +45,13 @@ const CardTagListComponent: FC<CardTagListProps> = ({
   const renderTag = (tag: string) => (
     <Badge
       className={cn(
-        'type-caption max-w-[min(18rem,100%)] min-w-0 overflow-hidden rounded-[var(--radius-control)] border px-3 py-1 font-medium md:text-xs',
+        'type-meta max-w-full min-w-0 rounded-[var(--radius-control)] border px-3 py-1 font-medium',
         tone === 'muted' && 'text-white/70'
       )}
       variant="outline"
       style={mutedStyle}
     >
-      <span className="block max-w-full min-w-0 truncate">{tag}</span>
+      <span className="min-w-0 wrap-anywhere">{tag}</span>
     </Badge>
   );
   const renderOverflow = (hiddenCount: number) =>
@@ -96,7 +96,9 @@ const CardTagListComponent: FC<CardTagListProps> = ({
       className={cn('flex flex-wrap gap-2', viewportSafe && 'max-w-[calc(100vw-5rem)]', className)}
     >
       {tags.map(tag => (
-        <span key={tag}>{renderTag(tag)}</span>
+        <div key={tag} className="max-w-full min-w-0">
+          {renderTag(tag)}
+        </div>
       ))}
     </div>
   );

@@ -13,7 +13,6 @@ import {
   Users,
 } from 'lucide-react';
 import { memo, type FC, type ReactNode } from 'react';
-import '@/styles/components/project-card.css';
 import { cn, getAccentColorVar } from '@/lib/utils';
 import { resolveCardVisualSpec, toProjectCardVisualInput } from '@/lib/card-visual';
 import type { Project, ProjectLink } from '@/types';
@@ -112,7 +111,7 @@ const ProjectLinkButton: FC<ProjectLinkButtonProps> = ({ link, index, tint, comp
         aria-hidden="true"
         className="flex-shrink-0 transition-transform duration-200 group-hover/link:scale-110"
       />
-      <span className="truncate font-semibold tracking-[0.02em]">{link.label}</span>
+      <span className="min-w-0 font-semibold tracking-[0.02em] wrap-anywhere">{link.label}</span>
       <span
         title={isExternal ? 'External link' : 'Internal link'}
         className="ml-auto inline-flex items-center text-white/40 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
@@ -149,7 +148,6 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
   const tint = (intensity: number) =>
     `color-mix(in oklab, var(--card-accent) ${intensity}%, transparent)`;
   const links = item.links ?? [];
-  const hasHiddenMetadata = links.length > 1 || item.tags.length > 1;
   const renderLinkOverflow = (hiddenCount: number) => (
     <button
       type="button"
@@ -184,7 +182,8 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
     <MediaContentCard
       accent={accentColor}
       featured={featured}
-      className="project-card h-full"
+      className="project-card"
+      detailsTitle={item.title}
       media={
         <CardVisualPanel
           spec={visualSpec}
@@ -198,7 +197,7 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
             items={links}
             maxVisible={2}
             minVisible={1}
-            className="media-card__action-row project-card__actions"
+            className="media-card__action-row"
             itemClassName="media-card__action-item"
             overflowClassName="media-card__action-item media-card__action-item--more"
             getKey={(link, idx) => `${link.href}-${idx}`}
@@ -245,9 +244,7 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
                     <Star size={13} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="type-micro font-semibold tracking-[0.24em] text-white/42 uppercase">
-                      Role
-                    </p>
+                    <p className="media-card__label">Role</p>
                     <p className="text-sm leading-relaxed text-white/78">{item.role}</p>
                   </div>
                 </div>
@@ -261,9 +258,7 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
                     <Users size={13} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="type-micro font-semibold tracking-[0.24em] text-white/42 uppercase">
-                      Collaborators
-                    </p>
+                    <p className="media-card__label">Collaborators</p>
                     <p className="text-sm leading-relaxed text-white/78">{item.collaborators}</p>
                   </div>
                 </div>
@@ -285,15 +280,13 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
         </div>
       </div>
 
-      {hasHiddenMetadata ? (
-        <CardDetailsTemplate
-          accent={accentColor}
-          eyebrow="Project details"
-          title={item.title}
-          description="All visible tags and linked project resources."
-          sections={detailSections}
-        />
-      ) : null}
+      <CardDetailsTemplate
+        accent={accentColor}
+        eyebrow="Project details"
+        title={item.title}
+        description={item.summary}
+        sections={detailSections}
+      />
     </MediaContentCard>
   );
 };

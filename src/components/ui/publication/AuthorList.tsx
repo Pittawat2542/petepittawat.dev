@@ -57,13 +57,13 @@ function renderAuthorChip(author: ReturnType<typeof renderAuthorsBold>[number]) 
     <span
       data-publication-author-chip
       className={cn(
-        'type-caption inline-flex max-w-[min(24rem,100%)] min-w-0 items-center overflow-hidden rounded-[var(--radius-control)] border px-3 py-1.5 font-medium md:text-xs',
+        'type-meta inline-flex max-w-full min-w-0 items-center rounded-[var(--radius-control)] border px-3 py-1.5 font-medium',
         author.isOwner ? 'text-[color:var(--card-accent)]' : 'text-white/72'
       )}
       style={getAuthorChipStyle(author)}
       title={author.name}
     >
-      <span className="block max-w-full min-w-0 truncate">{author.name}</span>
+      <span className="min-w-0 wrap-anywhere">{author.name}</span>
     </span>
   );
 }

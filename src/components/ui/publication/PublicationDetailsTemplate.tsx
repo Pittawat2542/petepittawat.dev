@@ -24,8 +24,6 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
 
   return (
     <template data-details-template>
-      <h2 className="sr-only">Publication Details</h2>
-      <p className="sr-only">Full details and resources for the selected publication.</p>
       <div
         className="dialog-surface publication-modal flex max-h-[86vh] flex-col"
         style={{ '--card-accent': accent } as CSSProperties}
@@ -54,7 +52,7 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
             {item.tags?.length ? (
               <div className="publication-modal__tags">
                 {item.tags.map(tag => (
-                  <Badge key={tag} className="text-xs" variant="outline">
+                  <Badge key={tag} className="max-w-full text-xs wrap-anywhere" variant="outline">
                     {tag}
                   </Badge>
                 ))}

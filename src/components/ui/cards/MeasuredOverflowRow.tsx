@@ -52,7 +52,7 @@ function MeasuredOverflowRowComponent<TItem>({
   const visibleItems = items.slice(0, capacity);
   const hiddenCount = Math.max(0, items.length - visibleCount);
   const itemWrapperClassName = isPinned
-    ? 'inline-flex min-w-0 max-w-full shrink overflow-hidden'
+    ? 'inline-flex min-w-0 max-w-full'
     : 'inline-flex min-w-0 shrink-0';
   const overflowWrapperClassName = isPinned
     ? 'inline-flex min-w-0 shrink-0 justify-self-end'
@@ -61,25 +61,25 @@ function MeasuredOverflowRowComponent<TItem>({
   if (!items.length) return null;
 
   const renderedItems = visibleItems.map((item, index) => (
-    <span
+    <div
       key={getKey(item, index)}
       data-card-overflow-item
       hidden={index >= visibleCount}
       className={cn(itemWrapperClassName, itemClassName)}
     >
       {renderItem(item, index)}
-    </span>
+    </div>
   ));
 
   const renderedOverflow =
     hiddenCount > 0 || featuredMaxVisible !== undefined ? (
-      <span
+      <div
         data-card-overflow-more
         hidden={!hiddenCount}
         className={cn(overflowWrapperClassName, overflowClassName)}
       >
         {renderOverflow(hiddenCount)}
-      </span>
+      </div>
     ) : null;
 
   if (isPinned) {
@@ -94,7 +94,7 @@ function MeasuredOverflowRowComponent<TItem>({
         data-overflow-featured-max={featuredMaxVisible}
         data-overflow-label={overflowLabel}
         className={cn(
-          'relative grid w-full max-w-full min-w-0 items-center overflow-hidden',
+          'relative grid w-full max-w-full min-w-0 items-center',
           pinnedGridClassName,
           viewportSafe && 'max-w-[calc(100vw-5rem)]',
           className
@@ -102,7 +102,7 @@ function MeasuredOverflowRowComponent<TItem>({
       >
         <div
           data-card-overflow-track
-          className="flex max-w-full min-w-0 flex-nowrap items-center gap-2 overflow-hidden"
+          className="flex max-w-full min-w-0 flex-wrap items-center gap-2"
         >
           {renderedItems}
         </div>
@@ -114,7 +114,7 @@ function MeasuredOverflowRowComponent<TItem>({
   return (
     <div
       className={cn(
-        'relative flex w-full max-w-full min-w-0 flex-nowrap items-center gap-2 overflow-hidden',
+        'relative flex w-full max-w-full min-w-0 flex-nowrap items-center gap-2',
         viewportSafe && 'max-w-[calc(100vw-5rem)]',
         className
       )}

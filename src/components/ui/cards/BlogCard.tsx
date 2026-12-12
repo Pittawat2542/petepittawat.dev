@@ -9,7 +9,7 @@ import { getBlogCoverCssVariables, resolveBlogCoverSpec } from '@/lib/blog-cover
 import {
   getBlogExclusiveLocaleLabel,
   getBlogPostRouteSlug,
-  getBlogPostPath,
+  getBlogPostDestination,
   type BlogPostLanguageState,
 } from '@/lib/blog-translations';
 import type { BlogPost } from '@/types';
@@ -105,7 +105,7 @@ const BlogCardComponent: FC<BlogCardProps> = ({
     : post.data.lang === 'th'
       ? 'Thai edition'
       : 'English edition';
-  const href = post.data.externalUrl ?? getBlogPostPath(post);
+  const href = getBlogPostDestination(post);
   const ctaLabel = resolvedPresentation === 'standard' ? 'Continue reading' : 'Read essay';
 
   return (
@@ -187,10 +187,7 @@ const BlogCardComponent: FC<BlogCardProps> = ({
             )}
           >
             {resolvedPresentation === 'standard' || listingMeta ? (
-              <span
-                data-card-year
-                className="type-micro font-semibold tracking-[0.28em] text-white/42 uppercase transition-colors duration-200 group-hover:text-white/68 md:text-xs"
-              >
+              <span data-card-year className="media-card__label">
                 {post.data.pubDate.toLocaleDateString('en-us', { year: 'numeric' })}
               </span>
             ) : null}
