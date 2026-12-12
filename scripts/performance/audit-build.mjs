@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { blogCardSources } from '../validate-cover-assets.ts';
+import { getCardVisualPath } from '../../src/lib/card-visual/index.ts';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
@@ -61,22 +63,28 @@ for (const route of routes) {
   assert(cssBytes <= 268394, `${route}: initial CSS grew beyond the baseline`);
 
   if (route === 'blog') {
-    for (const tag of html.matchAll(/<img\b[^>]*>/g)) {
-      const src = attribute(tag[0], 'src');
-      if (!src?.includes('/cover.')) continue;
-      assert(src.endsWith('.webp'), 'Blog cards must use WebP covers');
-      assert(attribute(tag[0], 'srcSet') ?? attribute(tag[0], 'srcset'), 'Blog covers need srcset');
-      assert(attribute(tag[0], 'sizes'), 'Blog covers need sizes');
+    const originals = new Map(
+      (await blogCardSources()).map(({ spec, source }) => [spec.imagePath, { spec, source }])
+    );
+    for (const [picture] of html.matchAll(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)) {
+      const image = picture.match(/<img\b[^>]*>/)?.[0] ?? '';
+      const src = attribute(image, 'src');
+      if (!src?.startsWith('/visual/cards/blog/')) continue;
+      const entry = originals.get(src);
+      assert(entry, `Unknown blog card ${src}`);
+      const light = getCardVisualPath(entry.spec, 'light');
+      assert(picture.includes(light), `Missing light cover for ${src}`);
       assert(
-        attribute(tag[0], 'width') && attribute(tag[0], 'height'),
+        attribute(image, 'width') && attribute(image, 'height'),
         'Blog covers need dimensions'
       );
-      const originalStem = src.replace(/_[^/_]+\.webp$/, '.png');
-      const original = await stat(join(root, originalStem));
-      const optimized = await stat(join(root, src));
-      assert(optimized.size <= original.size * 0.3, `${src}: cover reduction is below 70%`);
-      coverReport.push({ original: original.size, optimized: optimized.size });
+      const original = await stat(entry.source);
+      const variants = await Promise.all([src, light].map(file => stat(join(root, file))));
+      const largest = Math.max(...variants.map(file => file.size));
+      assert(largest <= original.size * 0.3, `${src}: cover reduction is below 70%`);
+      coverReport.push({ original: original.size, optimized: largest });
     }
+    assert(coverReport.length > 0, 'Missing blog listing covers');
     const fragmentUrl = attribute(
       html.match(/<section\b[^>]*data-static-listing[^>]*>/)?.[0] ?? '',
       'data-locale-url'

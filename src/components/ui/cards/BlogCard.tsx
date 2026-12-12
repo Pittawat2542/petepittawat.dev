@@ -4,18 +4,19 @@ import { memo, useMemo } from 'react';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 
 import { BlogCardContent } from '@/components/ui/blog/BlogCardContent';
-import { BlogCardImage } from '@/components/ui/blog/BlogCardImage';
+import CardVisualPanel from './CardVisualPanel';
+import { blogCardSpec } from '@/lib/card-visual';
 import { BlogCardTag } from '@/components/ui/blog/BlogCardTag';
 import { getBlogCoverCssVariables, resolveBlogCoverSpec } from '@/lib/blog-cover';
 import {
   getBlogExclusiveLocaleLabel,
+  getBlogTranslationKey,
   getBlogPostRouteSlug,
   getBlogPostDestination,
   type BlogPostLanguageState,
 } from '@/lib/blog-translations';
 import type { BlogPost } from '@/types';
 import type { ListingItem, SeriesInfo } from '@/lib/listing';
-import type { ResponsiveCover } from '@/lib/responsive-cover';
 import { cn } from '@/lib/utils';
 import { useBlogCardSeries } from '@/lib/useBlogCardSeries';
 import MediaContentCard from './MediaContentCard';
@@ -27,7 +28,6 @@ import { featuredClasses } from './cardPresentation';
 interface BlogCardProps {
   readonly listingMeta?: ListingItem | undefined;
   readonly seriesInfo?: SeriesInfo | undefined;
-  readonly cover?: ResponsiveCover | undefined;
   readonly hidden?: boolean | undefined;
   /** The blog post data to display */
   readonly post: { id: string; collection: 'blog'; data: BlogPost['data'] };
@@ -73,10 +73,8 @@ const BlogCardComponent: FC<BlogCardProps> = ({
   languageState,
   className,
   style,
-  tone = 'default',
   listingMeta,
   seriesInfo,
-  cover,
   hidden,
 }) => {
   const resolvedPresentation = presentation ?? (featured ? 'featured' : 'standard');
@@ -138,10 +136,9 @@ const BlogCardComponent: FC<BlogCardProps> = ({
         rel={post.data.externalUrl ? 'noopener noreferrer' : undefined}
         aria-label={`Read ${post.data.externalUrl ? 'external ' : ''}blog post: ${post.data.title}`}
         media={
-          <BlogCardImage
-            post={post}
-            tone={tone}
-            cover={cover}
+          <CardVisualPanel
+            spec={blogCardSpec(getBlogTranslationKey(post))}
+            className="mb-0 [aspect-ratio:auto] h-full rounded-none border-0 shadow-none"
             priority={featured || isEditorialFeature}
           />
         }

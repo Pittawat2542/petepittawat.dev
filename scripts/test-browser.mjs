@@ -838,6 +838,27 @@ test('homepage cards align their headings and actions across the row', async t =
   }
 });
 
+test('Generated card covers follow live color scheme changes without JavaScript', async t => {
+  const page = await open(t, '/projects/', 1280, { javaScriptEnabled: false, colorScheme: 'dark' });
+  for (const collection of ['projects', 'publications', 'talks', 'blog']) {
+    if (collection !== 'projects') await page.goto('/' + collection + '/');
+    const image = page.locator('[data-featured-list] .card-cover img').first();
+    const original = await image.getAttribute('src');
+    const box = await image.boundingBox();
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme });
+      const path = colorScheme === 'light' ? original.replace(/\.webp$/, '.light.webp') : original;
+      await t.waitFor(async () => {
+        const loaded = await image.evaluate(img =>
+          img.complete && img.naturalWidth === 1200 ? img.currentSrc : ''
+        );
+        assert.ok(loaded.endsWith(path), `Expected ${path}, got ${loaded}`);
+      });
+      assert.deepEqual(await image.boundingBox(), box);
+    }
+  }
+});
+
 test('archive controls use the shared springs and respect motion changes', async t => {
   const page = await open(t, '/blog/?lang=en', 1280, { reducedMotion: 'no-preference' });
   const timing = (selector, pseudo) =>
@@ -851,7 +872,7 @@ test('archive controls use the shared springs and respect motion changes', async
   const spring = await timing('.language-switcher__track', '::before');
   assert.equal(spring[0], '0.24s');
   assert.match(spring[1], /^linear\(.*1\.02/);
-  const cover = await timing('.blog-cover-root');
+  const cover = await timing('.blog-card .card-cover img');
   assert.equal(cover[0], '0.3s');
   assert.match(cover[1], /^linear\(/);
   assert.doesNotMatch(cover[1], /1\.0[1-9]/);

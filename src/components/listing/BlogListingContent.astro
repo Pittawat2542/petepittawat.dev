@@ -25,7 +25,6 @@ const featured = entries.find(entry => entry.meta.id === featuredId);
       tone="editorial"
       languageState={featured.state}
       seriesInfo={featured.series}
-      cover={featured.cover}
       listingMeta={featured.meta}
     />
   )}
@@ -39,7 +38,6 @@ const featured = entries.find(entry => entry.meta.id === featuredId);
         tone="editorial"
         languageState={entry.state}
         seriesInfo={entry.series}
-        cover={entry.cover}
         listingMeta={entry.meta}
         hidden={!visibleIds.has(entry.meta.id)}
       />
