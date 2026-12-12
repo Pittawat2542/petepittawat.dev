@@ -1,18 +1,17 @@
 import '../../../styles/components/glass-input.css';
 import './label.css';
-import { forwardRef, memo, type LabelHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 import { LockKeyhole } from 'lucide-react';
 import { cn } from '../../../lib/utils';
 
-export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
+export interface LabelProps extends ComponentProps<'label'> {
   readonly required?: boolean;
   readonly readOnly?: boolean;
 }
 
-const LabelComponent = forwardRef<HTMLLabelElement, LabelProps>(
-  ({ className, children, required, readOnly, onClick, ...props }, ref) => (
+export function Label({ className, children, required, readOnly, onClick, ...props }: LabelProps) {
+  return (
     <label
-      ref={ref}
       className={cn(
         'form-label text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
         className
@@ -34,10 +33,5 @@ const LabelComponent = forwardRef<HTMLLabelElement, LabelProps>(
       )}
       {readOnly && <LockKeyhole className="readonly-mark" aria-hidden="true" />}
     </label>
-  )
-);
-LabelComponent.displayName = 'LabelComponent';
-
-// Memoize the label component
-export const Label = memo(LabelComponent);
-Label.displayName = 'Label';
+  );
+}
