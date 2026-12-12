@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import { setStoredBlogLocalePreference } from '@/lib/blog-locale-preference';
 import type { ListingState } from '@/lib/listing';
 import { requiredData, requiredElement } from './dom';
@@ -56,6 +57,7 @@ export function createLocaleController(
       status.textContent = 'Could not load this language. ';
       const retry = document.createElement('button');
       retry.type = 'button';
+      retry.className = buttonVariants({ variant: 'outline', size: 'sm' });
       retry.textContent = 'Retry';
       retry.addEventListener('click', () => {
         void select(next);

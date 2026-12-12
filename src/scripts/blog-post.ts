@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 /**
  * Blog post interactive functionality
  * Handles code block copy buttons and language detection
@@ -95,7 +96,11 @@ const setupCopyButtons = () => {
     }
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'code-copy-button';
+    btn.className = buttonVariants({
+      variant: 'outline',
+      size: 'sm',
+      className: 'code-copy-button',
+    });
     btn.ariaLabel = 'Copy code to clipboard';
     btn.textContent = 'Copy';
     btn.addEventListener('click', async () => {

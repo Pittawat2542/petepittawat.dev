@@ -6,13 +6,15 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [01 · Browline and Pittawat Blue](brand/README.md) was approved on 12 December 2026. Use the [two-P glasses](design-system.html#logo) and solid `#2C61CE` for this site.
 
-[02 · Semantic colors](brand/README.md#02--semantic-colors) was approved on 12 December 2026 for both redesign themes. Use Pittawat Blue for primary actions and Soft Blue (`#4D699D`) for secondary actions. The [approved palette](design-system.html#colors) pairs each fill with its text color and defines status colors, surfaces, borders and topic accents.
+[02 · Semantic colors](brand/README.md#02--semantic-colors) was approved on 12 December 2026 for both redesign themes. Use Pittawat Blue as the base for primary actions. The [approved palette](design-system.html#colors) pairs each fill with its text color and defines status colors, surfaces, borders and topic accents.
 
 [03 · Typography](brand/README.md#03--typography) was approved on 12 December 2026. Use Anuphan, Krub and the Noto Serif families with the [Redesign sizes and line heights](design-system.html#typography) for English and Thai.
 
 [04 · Spacing](brand/README.md#04--spacing) and [05 · Layout](brand/README.md#05--layout) were approved on 12 December 2026. Use the 4px scale and share the page column across navigation, main content and footer.
 
 [06 · Corner radius](brand/README.md#06--corner-radius) and [07 · Iconography](brand/README.md#07--iconography) were approved on 12 December 2026. Use squircle corners on rectangular components and Lucide outlines for interface icons.
+
+[08 · Button](brand/README.md#08--button) was approved on 12 December 2026. Use the [shared Button](shared-components.html#item=Button) for actions across the site, including links styled as buttons.
 
 ## 1. Purposeful Storytelling
 

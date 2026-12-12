@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
 import BlogCover from '@/components/ui/blog/BlogCover';
 import ArticleMeta from './ArticleMeta.astro';
@@ -52,7 +53,11 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
   </div>
 
   <div class="article-hero__content">
-    <a href="/blog" class="article-back" aria-label={t('allPosts')}>
+    <a
+      href="/blog"
+      class={buttonVariants({ variant: 'subtle', className: 'article-back', size: 'sm' })}
+      aria-label={t('allPosts')}
+    >
       <span class="article-back__icon" aria-hidden="true">
         ←
       </span>
@@ -109,32 +114,9 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
   }
 
   .article-back {
-    display: inline-flex;
-    align-items: center;
     justify-self: start;
-    gap: var(--gap-icon);
     margin-bottom: var(--space-2);
-    padding: var(--space-1) 0;
-    color: color-mix(in oklab, var(--white) 82%, transparent);
-    font-size: var(--type-control);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-bottom: 1px solid color-mix(in oklab, var(--accent-blog) 28%, transparent);
-    text-shadow: 0 12px 30px rgba(3, 7, 18, 0.72);
-    transition:
-      color var(--motion-duration-fast) var(--motion-spring-settle),
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      transform var(--motion-duration-normal) var(--motion-spring-default);
   }
-
-  .article-back:hover {
-    transform: translateX(-2px);
-    color: color-mix(in oklab, var(--accent-blog) 80%, var(--white) 30%);
-    border-color: color-mix(in oklab, var(--accent-blog) 55%, transparent);
-  }
-
   .article-back__icon {
     font-size: var(--type-body);
   }
@@ -189,16 +171,6 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
 
     .article-hero__meta-row {
       gap: var(--space-3);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .article-back {
-      transition-duration: 0.01ms;
-    }
-
-    .article-back:hover {
-      transform: none;
     }
   }
 </style>

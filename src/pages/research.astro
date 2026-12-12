@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import '@/styles/components/research-page.css';
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -86,7 +87,7 @@ const archiveLinks = [
           <br /> more reliable in practice.
         </p>
         <p class="research-hero__description">{pageCopy.heroSubtitle}</p>
-        <a href="#research-directions" class="research-hero__cta">
+        <a href="#research-directions" class={buttonVariants({ className: 'research-hero__cta' })}>
           Explore the work <ArrowRight aria-hidden="true" />
         </a>
       </div>
@@ -192,7 +193,7 @@ const archiveLinks = [
         <h2>The ideas continue in the writing.</h2>
         <p>Field notes, experiments, and lessons from building with language models.</p>
       </div>
-      <a href="/blog">
+      <a href="/blog" class={buttonVariants({ variant: 'outline' })}>
         Read the field notes <ArrowRight aria-hidden="true" />
       </a>
     </aside>

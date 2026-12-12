@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import Container from '@/components/ui/core/Container.astro';
 import type { SiteCopy } from '@/data/site/copy';
 import { Activity, ArrowRight, BrainCircuit, ChartColumn, Network } from 'lucide-react';
@@ -42,7 +43,10 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
         <span class="research-practice__title-accent">{copy.titleAccent}</span>
       </h2>
       <p class="research-practice__body">{copy.body}</p>
-      <a class="research-practice__link" href={copy.ctaHref}>
+      <a
+        class={buttonVariants({ variant: 'subtle', className: 'research-practice__link' })}
+        href={copy.ctaHref}
+      >
         <span>{copy.ctaLabel}</span>
         <ArrowRight className="research-practice__link-icon" aria-hidden="true" />
       </a>
@@ -86,14 +90,7 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
     line-height: var(--leading-body);
   }
   .research-practice__link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-4);
-    min-height: 2.75rem;
     margin-top: var(--space-3);
-    color: var(--color-accent-primary);
-    font-size: var(--type-control);
-    text-decoration: none;
   }
   .research-practice__link-icon {
     width: 1rem;

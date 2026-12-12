@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import type { SeriesNavigation } from '@/lib/series';
 import { ChevronLeft, ChevronRight, BookOpen, List } from 'lucide-react';
 import { getBlogPostDestination } from '@/lib/blog-translations';
@@ -45,31 +46,31 @@ const progress = Math.round((currentPart / series.totalParts) * 100);
     {previousPost ? (
       <a
         href={getBlogPostDestination(previousPost)}
-        class="flex items-center gap-2 rounded-lg bg-[color:var(--accent)]/20 px-4 py-2 text-sm font-medium text-[color:var(--accent)] transition-colors duration-(--motion-duration-fast) ease-settle hover:bg-[color:var(--accent)]/30"
+        class={buttonVariants({ variant: 'outline', size: 'sm' })}
       >
         <ChevronLeft className="h-4 w-4" />
         Previous
       </a>
     ) : (
-      <div class="flex cursor-not-allowed items-center gap-2 rounded-lg bg-[color:var(--white)]/10 px-4 py-2 text-sm font-medium text-[color:var(--white)]/40">
+      <button type="button" disabled class={buttonVariants({ variant: 'outline', size: 'sm' })}>
         <ChevronLeft className="h-4 w-4" />
         Previous
-      </div>
+      </button>
     )}
 
     {nextPost ? (
       <a
         href={getBlogPostDestination(nextPost)}
-        class="flex items-center gap-2 rounded-lg bg-[color:var(--accent)]/20 px-4 py-2 text-sm font-medium text-[color:var(--accent)] transition-colors duration-(--motion-duration-fast) ease-settle hover:bg-[color:var(--accent)]/30"
+        class={buttonVariants({ variant: 'outline', size: 'sm' })}
       >
         Next
         <ChevronRight className="h-4 w-4" />
       </a>
     ) : (
-      <div class="flex cursor-not-allowed items-center gap-2 rounded-lg bg-[color:var(--white)]/10 px-4 py-2 text-sm font-medium text-[color:var(--white)]/40">
+      <button type="button" disabled class={buttonVariants({ variant: 'outline', size: 'sm' })}>
         Next
         <ChevronRight className="h-4 w-4" />
-      </div>
+      </button>
     )}
   </div>
 

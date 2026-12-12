@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import { Dialog } from '@/components/ui/core/dialog';
 import type { FC } from 'react';
 import { SearchDialogContent } from '@/components/search/SearchDialogContent';
@@ -97,9 +98,9 @@ const SearchModalComponent: FC<SearchModalProps> = ({
             {failed ? (
               <p role="alert" className="p-6 text-white">
                 Search could not load.{' '}
-                <button type="button" onClick={retry} className="underline">
+                <Button type="button" onClick={retry} variant="subtle" size="sm">
                   Retry
-                </button>
+                </Button>
               </p>
             ) : (
               !loaded && <SearchSkeleton />

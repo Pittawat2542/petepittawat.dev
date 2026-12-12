@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   listingOptions,
   listingTagCounts,
@@ -36,7 +37,7 @@ export function createFilters(root: HTMLElement, state: ListingState, render: ()
       ...active.map(({ key, value }) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'static-active-chip';
+        button.className = buttonVariants({ variant: 'outline', size: 'sm' });
         button.dataset['removeKey'] = key;
         button.dataset['removeValue'] = value;
         button.textContent = `${key === 'tag' ? '' : `${key}: `}${value} ×`;

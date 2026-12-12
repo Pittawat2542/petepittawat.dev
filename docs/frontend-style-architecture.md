@@ -267,7 +267,10 @@ If the same class of issue continues to slip through, escalate to automation-fir
 ## Editorial component contracts
 
 - Prefer semantic surfaces (`--surface-card`, `--surface-overlay`, `--surface-selected`) and shared radii (`--radius-control`, `--radius-card`, `--radius-dialog`) over per-component palettes or arbitrary rounding.
-- `Button` and the compatibility `GlassButton` share `button.css`. The compatibility `GlassCard` renders a quiet opaque card. Their existing props remain available.
+- Use the default `Button` for the primary action, `variant="outline"` for a visible alternative and `variant="subtle"` for quieter actions. Use ordinary anchors for inline links. Pass `href` for navigation styled as a button. Download and external links get automatic icons. Set `autoIcon={false}` when supplying your own icon as a child.
+- Button sizes are `sm`, `default` and `lg`. A single SVG icon renders square at the selected height. Supply an accessible name, for example `<Button size="sm" aria-label="Search"><Search /></Button>`.
+- Use `Badge` for labels and `<Badge variant="topic">` for hash-prefixed tags.
+- The compatibility `GlassCard` renders a quiet opaque card.
 - React dialogs and native listing dialogs share the same overlay palette. Publication dialog internals live with `PublicationModal`; global CSS must not style search or publication internals.
 - `BaseLayout` owns content width, gutters and top clearance. `Container` adds no second gutter. Component-owned introduction spacing uses `--page-intro-top` and `--page-intro-bottom`.
 - `src/styles/typography.architecture.test.ts` checks runtime Astro, React and CSS for independent numeric font sizes. Fixed-canvas content/assets and article-relative `em` sizes are deliberate exceptions.

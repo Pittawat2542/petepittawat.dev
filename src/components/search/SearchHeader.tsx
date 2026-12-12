@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import type { SearchItemType } from './types';
 
 import { X } from 'lucide-react';
@@ -48,9 +49,10 @@ const SearchHeaderComponent: FC<SearchHeaderProps> = ({
             size="lg"
           />
         </div>
-        <DialogClose className="search-modal__close" aria-label="Close search" title="Close (Esc)">
-          <span className="sr-only">Close</span>
-          <X size={16} />
+        <DialogClose asChild>
+          <Button type="button" variant="subtle" aria-label="Close search" title="Close (Esc)">
+            <X size={16} aria-hidden="true" />
+          </Button>
         </DialogClose>
       </div>
 

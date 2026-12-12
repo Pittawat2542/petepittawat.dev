@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import { Clock } from 'lucide-react';
 import type { FC } from 'react';
 import { memo } from 'react';
@@ -12,29 +13,34 @@ const RecentSearchesComponent: FC<RecentSearchesProps> = ({ recent, onSelect, on
   if (recent.length === 0) return null;
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2">
+    <div className="mt-3 flex flex-wrap items-center gap-3">
       <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
         <Clock size={12} /> Recent:
       </span>
       {recent.map(entry => (
-        <button
+        <Button
+          type="button"
+          size="sm"
           key={entry}
-          className="shape-squircle-sm rounded-[1.1rem] border border-white/10 px-3 py-1 text-xs transition-colors hover:bg-white/5"
+          variant="outline"
+          className="min-w-0 wrap-anywhere"
           onClick={() => {
             onSelect(entry);
           }}
           aria-label={`Use recent search ${entry}`}
         >
           {entry}
-        </button>
+        </Button>
       ))}
-      <button
-        className="text-muted-foreground hover:text-foreground type-caption ml-1 underline decoration-dotted transition-colors"
+      <Button
+        type="button"
+        size="sm"
+        variant="subtle"
         onClick={onClear}
         aria-label="Clear recent searches"
       >
         Clear
-      </button>
+      </Button>
     </div>
   );
 };

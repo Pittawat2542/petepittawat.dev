@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 /**
  * Search functionality management for header
  */
@@ -32,8 +33,9 @@ export function createSearchController(): SearchController {
           host.replaceChildren();
           const retry = document.createElement('button');
           retry.textContent = 'Search could not load. Retry';
-          retry.className =
-            'fixed top-20 right-6 z-50 rounded-xl border border-white/15 bg-slate-950 px-4 py-3 text-sm text-white shadow-xl';
+          retry.className = buttonVariants({ className: 'top-20 right-6 z-50' });
+          retry.style.position = 'fixed';
+          retry.type = 'button';
           retry.addEventListener('click', () => {
             // WebKit can retain a failed module in its module map. A fresh
             // document also recovers stale chunk URLs after a static deployment.

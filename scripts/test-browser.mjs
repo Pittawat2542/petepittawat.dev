@@ -44,6 +44,98 @@ async function search(page, query) {
   return input;
 }
 
+test('site actions use one approved Button variant', async t => {
+  const page = await open(t, '/');
+  async function checkButtons() {
+    const exceptions = await page.evaluate(() => {
+      // Menu controls and segmented language options have their own interaction patterns.
+      const controls = document.querySelectorAll('button, [role="button"], a.site-button');
+      return [...controls]
+        .filter(el => {
+          if (
+            el.matches(
+              '[data-menu-trigger], [role="option"], [role="menuitemcheckbox"], .language-switcher__option'
+            )
+          )
+            return false;
+          return (
+            !el.classList.contains('site-button') ||
+            ['primary', 'outline', 'subtle'].filter(name =>
+              el.classList.contains('site-button--' + name)
+            ).length !== 1
+          );
+        })
+        .map(el => el.outerHTML.slice(0, 160));
+    });
+    assert.deepEqual(exceptions, [], page.url());
+  }
+  await checkButtons();
+  await search(page, '#');
+  await page
+    .getByRole('button', { name: /^#AI\b/i })
+    .first()
+    .waitFor();
+  await checkButtons();
+  for (const route of [
+    'blog',
+    'projects',
+    'publications',
+    'talks',
+    'research',
+    'series',
+    'about',
+    '404.html',
+  ]) {
+    await page.goto('/' + route);
+    await checkButtons();
+  }
+});
+
+test('buttons lift on hover and settle on press while respecting reduced motion', async t => {
+  const page = await open(t, '/', 1280, { reducedMotion: 'no-preference' });
+  const primary = page.locator('.hero-actions .site-button--primary');
+  async function state(button) {
+    return button.evaluate(async el => {
+      await Promise.all(el.getAnimations().map(animation => animation.finished));
+      const style = getComputedStyle(el);
+      return {
+        y: el.getBoundingClientRect().y,
+        fill: style.backgroundColor,
+        shadow: style.boxShadow,
+        color: style.color,
+      };
+    });
+  }
+  for (const button of [
+    primary,
+    page.locator('.hero-actions .site-button--outline'),
+    page.locator('#open-search-desktop'),
+  ]) {
+    const rest = await state(button);
+    await button.hover();
+    const hover = await state(button);
+    assert.equal(hover.y, rest.y - 2);
+    assert.notEqual(hover.shadow, 'none');
+    await page.mouse.down();
+    const pressed = await state(button);
+    assert.ok(pressed.y >= rest.y);
+    if (button === primary) {
+      assert.notEqual(hover.fill, rest.fill);
+      assert.match(pressed.shadow, /inset/);
+      assert.equal(pressed.color, rest.color);
+    }
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const rest = await state(primary);
+  await primary.hover();
+  const hover = await state(primary);
+  assert.equal(hover.y, rest.y);
+  assert.notEqual(hover.shadow, 'none');
+  assert.notEqual(hover.fill, rest.fill);
+});
+
 test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
 test('search, focus trapping and mobile archive layout', async t =>
   verifyReviewUi(await open(t, '/')));
@@ -309,11 +401,15 @@ test('collection summaries, tags and overflow actions fit above the next card se
               );
               return [...children].some(child => {
                 const rect = child.getBoundingClientRect();
+                // The invisible pointer target extends past the button and adds to scrollHeight.
+                const content = document.createRange();
+                content.selectNodeContents(child);
+                const clipped = child.matches('.site-button')
+                  ? content.getBoundingClientRect().bottom > rect.bottom + 1
+                  : child.scrollHeight > child.clientHeight + 1;
                 return (
                   rect.height > 0 &&
-                  (rect.bottom > box.bottom + 1 ||
-                    rect.right > box.right + 1 ||
-                    child.scrollHeight > child.clientHeight + 1)
+                  (rect.bottom > box.bottom + 1 || rect.right > box.right + 1 || clipped)
                 );
               });
             })
@@ -396,7 +492,26 @@ for (const width of [390, 1200]) {
     assert.equal(header.height, mobile ? 56 : 64);
     if (mobile) {
       const toggle = page.getByRole('button', { name: 'Open menu' });
-      assert.equal((await toggle.boundingBox()).height, 44);
+      for (const action of [toggle, page.getByRole('button', { name: 'Open search' })]) {
+        const { width, height } = await action.boundingBox();
+        assert.deepEqual([width, height], [36, 36]);
+        assert.ok(
+          await action.evaluate(el => {
+            const rect = el.getBoundingClientRect();
+            return [-21, 21].every(dx =>
+              [-21, 21].every(dy =>
+                el.contains(
+                  document.elementFromPoint(
+                    rect.x + rect.width / 2 + dx,
+                    rect.y + rect.height / 2 + dy
+                  )
+                )
+              )
+            );
+          }),
+          '44px pointer target around each header icon'
+        );
+      }
       await toggle.click();
       assert.equal((await page.locator('#mobile-menu').boundingBox()).y, header.y + header.height);
       await page.keyboard.press('Escape');

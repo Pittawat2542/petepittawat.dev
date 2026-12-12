@@ -1,6 +1,5 @@
 /* Editorial toolbar controls: filter toggle, search input, and selector. */
 
-.editorial-filter-toggle,
 .selector--editorial,
 .search-input__surface--editorial,
 .language-switcher__track--editorial {
@@ -9,46 +8,19 @@
   box-shadow: var(--listing-control-shadow);
 }
 
-.editorial-filter-toggle,
 .selector--editorial {
   min-height: var(--listing-control-height);
   color: var(--filter-pane-control-text);
 }
 
 .editorial-filter-toggle {
-  display: inline-flex;
   width: 100%;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gap-icon);
-  border-radius: var(--listing-control-radius);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--type-control);
-  font-weight: 650;
-  transition:
-    transform var(--motion-duration-normal) var(--motion-spring-default),
-    border-color var(--motion-duration-fast) var(--motion-spring-settle),
-    background-color var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
-    color var(--motion-duration-fast) var(--motion-spring-settle);
+  align-self: center;
 }
-
-.editorial-filter-toggle:hover {
-  border-color: var(--filter-pane-control-border-hover);
-  background: var(--filter-pane-control-surface-hover);
-  box-shadow: var(--listing-control-shadow-hover);
-  color: var(--white);
-}
-
 .editorial-filter-toggle[aria-expanded='true'] {
-  border-color: var(--filter-pane-control-border-hover);
-  background: var(--filter-pane-control-surface-hover);
-  border-color: var(--border-selected);
-  color: var(--white);
+  background-color: var(--surface-selected);
 }
-
-.editorial-filter-toggle:focus-visible,
 .selector--editorial:focus-visible,
 .search-input__surface--editorial:focus-within,
 .language-switcher__option:focus-visible {
@@ -107,16 +79,6 @@
 
 .search-input__field--editorial::placeholder {
   color: var(--listing-control-placeholder);
-}
-
-.search-input__clear--editorial {
-  background: color-mix(in oklab, var(--white) 6%, transparent);
-  color: var(--filter-pane-control-muted);
-}
-
-.search-input__clear--editorial:hover {
-  background: color-mix(in oklab, var(--white) 12%, transparent);
-  color: var(--white);
 }
 
 .selector--editorial {

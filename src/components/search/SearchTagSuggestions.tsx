@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
 import { Tag } from 'lucide-react';
@@ -44,23 +45,20 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
         </h3>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
         {tags.map(tag => {
           const cleanQuery = query.startsWith('#') ? query.slice(1).trim() : query.trim();
           const isMatched = cleanQuery && tag.name.toLowerCase().includes(cleanQuery.toLowerCase());
           return (
-            <button
+            <Button
+              size="sm"
               key={tag.name}
               type="button"
               onClick={() => {
                 onTagSelect('#' + tag.name);
               }}
-              className={cn(
-                'search-badge flex items-center justify-between gap-2 text-left transition-colors sm:justify-start',
-                isMatched
-                  ? 'border-accent/40 bg-accent/10 text-accent font-semibold'
-                  : 'border-white/10 bg-white/5 text-white/70'
-              )}
+              variant={isMatched ? 'outline' : 'subtle'}
+              className="min-w-0 wrap-anywhere"
             >
               <span className="truncate">#{tag.name}</span>
               <span
@@ -71,7 +69,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
               >
                 {tag.count}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>

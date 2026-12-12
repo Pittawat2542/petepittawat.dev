@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import type { CSSProperties, FC } from 'react';
 import { memo } from 'react';
 import { MeasuredOverflowRow } from '@/components/ui/cards/CardAtoms';
@@ -82,18 +83,16 @@ const AuthorChipListComponent: FC<AuthorChipListProps> = ({
     renderAuthorChip(author);
   const renderOverflow = (hiddenCount: number) =>
     detailsTrigger ? (
-      <button
+      <Button
         type="button"
-        className="type-caption min-h-11 rounded-[var(--radius-control)] border px-4 py-2 font-semibold whitespace-nowrap text-[color:var(--card-accent)] transition-[border-color,background-color,color,transform,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none md:text-xs"
-        style={{
-          borderColor: 'color-mix(in oklab, var(--card-accent) 58%, transparent)',
-          background: 'var(--color-surface)',
-        }}
+        variant="subtle"
+        size="sm"
+        className="whitespace-nowrap"
         data-details-trigger
         aria-label={`${overflowLabel}: ${hiddenCount} more`}
       >
         +{hiddenCount} more
-      </button>
+      </Button>
     ) : null;
 
   if (!authorData.length) return null;

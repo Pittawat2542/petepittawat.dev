@@ -1,5 +1,1 @@
-/**
- * Navigation components
- */
-export { Button } from './Button';
-export { default as GlassButton } from './GlassButton';
+export { Button, buttonVariants, type ButtonProps } from './Button';

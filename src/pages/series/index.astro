@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import { getCollection } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
 import '@/styles/components/editorial-directory.css';
@@ -39,7 +40,10 @@ allSeries.sort((a, b) => {
 >
   <div class="directory-toolbar">
     <p>{allSeries.length} series in the archive</p>
-    <a class="series-directory__link" href="/blog">
+    <a
+      class={buttonVariants({ variant: 'subtle', className: 'series-directory__link', size: 'sm' })}
+      href="/blog"
+    >
       All posts <ArrowRight aria-hidden="true" />
     </a>
   </div>
@@ -80,7 +84,14 @@ allSeries.sort((a, b) => {
               ))}
             </ol>
             {firstPost && (
-              <a class="series-directory__link" href={getBlogPostDestination(firstPost)}>
+              <a
+                class={buttonVariants({
+                  variant: 'subtle',
+                  className: 'series-directory__link',
+                  size: 'sm',
+                })}
+                href={getBlogPostDestination(firstPost)}
+              >
                 Start reading <ArrowRight aria-hidden="true" />
               </a>
             )}
@@ -91,7 +102,14 @@ allSeries.sort((a, b) => {
       <article>
         <h2>More threads to follow, soon.</h2>
         <p>In the meantime, explore individual essays, tutorials, and field notes.</p>
-        <a class="series-directory__link" href="/blog">
+        <a
+          class={buttonVariants({
+            variant: 'subtle',
+            className: 'series-directory__link',
+            size: 'sm',
+          })}
+          href="/blog"
+        >
           Browse the writing <ArrowRight aria-hidden="true" />
         </a>
       </article>

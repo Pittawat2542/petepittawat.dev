@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import {
   ArrowUpRight,
   BookOpen,
@@ -13,7 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { memo, type FC, type ReactNode } from 'react';
-import { cn, getAccentColorVar } from '@/lib/utils';
+import { getAccentColorVar } from '@/lib/utils';
 import { resolveCardVisualSpec, toProjectCardVisualInput } from '@/lib/card-visual';
 import type { Project, ProjectLink } from '@/types';
 import CardVisualPanel from './CardVisualPanel';
@@ -79,67 +80,29 @@ interface ProjectCardProps {
   readonly featured?: boolean;
 }
 
-interface ProjectLinkButtonProps {
-  readonly link: ProjectLink;
-  readonly index: number;
-  readonly tint: (intensity: number) => string;
-  readonly compact?: boolean;
-}
-
-const ProjectLinkButton: FC<ProjectLinkButtonProps> = ({ link, index, tint, compact = false }) => {
-  const isExternal = !link.href.startsWith('/');
+function ProjectLinkButton({ link }: { link: ProjectLink }) {
   const Icon = getLinkIcon(link.label);
-
+  const external = !link.href.startsWith('/');
   return (
-    <a
-      key={`${link.href}-${index}`}
+    <Button
+      variant="outline"
+      size="sm"
+      className="min-w-0"
       href={link.href}
-      target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}
-      className={cn(
-        'group/link inline-flex min-w-0 items-center gap-3 rounded-[var(--radius-control)] border px-4 text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none',
-        compact ? 'justify-start py-3 text-sm' : 'justify-center py-3 text-sm'
-      )}
-      style={{
-        borderColor: tint(24),
-        background: 'var(--color-surface)',
-      }}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      autoIcon={false}
       aria-label={link.label}
     >
-      <Icon
-        size={16}
-        aria-hidden="true"
-        className="flex-shrink-0 transition-transform motion-safe:group-hover/link:scale-[1.02]"
-      />
-      <span className="min-w-0 font-semibold tracking-[0.02em] wrap-anywhere">{link.label}</span>
-      <span
-        title={isExternal ? 'External link' : 'Internal link'}
-        className="ml-auto inline-flex items-center text-white/40 transition-transform group-hover/link:text-white motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5"
-      >
-        {isExternal ? (
-          <ExternalLink size={13} aria-hidden="true" />
-        ) : (
-          <ArrowUpRight size={13} aria-hidden="true" />
-        )}
-      </span>
-    </a>
+      <Icon size={16} aria-hidden="true" />
+      <span className="min-w-0 wrap-anywhere">{link.label}</span>
+      {external ? (
+        <ExternalLink size={13} aria-hidden="true" />
+      ) : (
+        <ArrowUpRight size={13} aria-hidden="true" />
+      )}
+    </Button>
   );
-};
-
-function renderProjectLinks(
-  links: readonly ProjectLink[],
-  tint: (intensity: number) => string,
-  compact = false
-) {
-  return links.map((link, idx) => (
-    <ProjectLinkButton
-      key={`${link.href}-${idx}`}
-      link={link}
-      index={idx}
-      tint={tint}
-      compact={compact}
-    />
-  ));
 }
 
 const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) => {
@@ -149,18 +112,16 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
     `color-mix(in oklab, var(--card-accent) ${intensity}%, transparent)`;
   const links = item.links ?? [];
   const renderLinkOverflow = (hiddenCount: number) => (
-    <button
+    <Button
       type="button"
-      className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 text-sm font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
-      style={{
-        borderColor: tint(58),
-        background: 'var(--color-surface)',
-      }}
+      variant="subtle"
+      size="sm"
+      className="whitespace-nowrap"
       data-details-trigger
       aria-label={`Show all metadata for ${item.title}`}
     >
       +{hiddenCount} more
-    </button>
+    </Button>
   );
   const detailSections: { title: string; content: ReactNode }[] = [
     {
@@ -173,7 +134,11 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
     detailSections.push({
       title: 'Links',
       content: (
-        <div className="grid gap-3 sm:grid-cols-2">{renderProjectLinks(links, tint, true)}</div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {links.map((link, i) => (
+            <ProjectLinkButton key={`${link.href}-${i}`} link={link} />
+          ))}
+        </div>
       ),
     });
   }
@@ -201,7 +166,7 @@ const ProjectCardComponent: FC<ProjectCardProps> = ({ item, featured = false }) 
             itemClassName="media-card__action-item"
             overflowClassName="media-card__action-item media-card__action-item--more"
             getKey={(link, idx) => `${link.href}-${idx}`}
-            renderItem={(link, idx) => <ProjectLinkButton link={link} index={idx} tint={tint} />}
+            renderItem={link => <ProjectLinkButton link={link} />}
             renderOverflow={renderLinkOverflow}
           />
         ) : null

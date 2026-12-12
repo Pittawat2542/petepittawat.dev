@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import {
   ArrowUpRight,
   Calendar,
@@ -42,61 +43,33 @@ function getTalkResourceKind(label: string) {
   return 'link';
 }
 
-interface TalkResourceButtonProps {
-  readonly resource: TalkResource;
-  readonly tint: (intensity: number) => string;
-}
-
-const TalkResourceButton: FC<TalkResourceButtonProps> = ({ resource, tint }) => {
-  const isExternal = /^https?:\/\//i.test(resource.href);
-  const label = resource.label || '';
-  const icon = getTalkResourceKind(label);
-  const actionClassName =
-    'group/link inline-flex min-w-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border px-4 py-3 text-[color:var(--card-accent)]/88 transition-[transform,border-color,background-color,color,box-shadow] hover:text-[color:var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)]';
-
+function TalkResourceButton({ resource }: { resource: TalkResource }) {
+  const external = /^https?:\/\//i.test(resource.href);
+  const label = resource.label || 'Resource';
+  const Icon = { slides: FileText, video: Video, code: Code2, link: ExternalLink }[
+    getTalkResourceKind(label)
+  ];
   return (
-    <a
+    <Button
+      variant="outline"
+      size="sm"
+      className="min-w-0"
       href={resource.href}
-      {...(resource.download ? { download: '' } : {})}
-      target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}
-      className={actionClassName}
-      style={{
-        borderColor: tint(48),
-        background: 'var(--color-surface)',
-      }}
+      download={resource.download ? '' : undefined}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      autoIcon={false}
       aria-label={label}
     >
-      <span className="inline-flex min-w-0 items-center gap-2 leading-snug font-medium tracking-[0.01em]">
-        {icon === 'slides' ? (
-          <FileText size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
-        ) : icon === 'video' ? (
-          <Video size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
-        ) : icon === 'code' ? (
-          <Code2 size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
-        ) : (
-          <ExternalLink size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
-        )}
-        <span className="min-w-0 wrap-anywhere">{label}</span>
-      </span>
-      <span className="shrink-0 transition-transform motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5">
-        {isExternal ? (
-          <ExternalLink size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
-        ) : (
-          <ArrowUpRight size={14} aria-hidden="true" className="text-[color:var(--card-accent)]" />
-        )}
-      </span>
-    </a>
+      <Icon size={16} aria-hidden="true" />
+      <span className="min-w-0 wrap-anywhere">{label}</span>
+      {external ? (
+        Icon !== ExternalLink && <ExternalLink size={13} aria-hidden="true" />
+      ) : (
+        <ArrowUpRight size={13} aria-hidden="true" />
+      )}
+    </Button>
   );
-};
-
-function renderTalkResources(
-  resources: readonly TalkResource[],
-  tint: (intensity: number) => string
-) {
-  return resources.map(resource => (
-    <TalkResourceButton key={resource.href} resource={resource} tint={tint} />
-  ));
 }
 
 const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
@@ -156,7 +129,11 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
     detailSections.push({
       title: 'Resources',
       content: (
-        <div className="grid gap-3 sm:grid-cols-2">{renderTalkResources(resources, tint)}</div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {resources.map(resource => (
+            <TalkResourceButton key={resource.href} resource={resource} />
+          ))}
+        </div>
       ),
     });
   }
@@ -185,20 +162,18 @@ const TalkCardComponent: FC<TalkCardProps> = ({ item, featured = false }) => {
             itemClassName="media-card__action-item"
             overflowClassName="media-card__action-item media-card__action-item--more"
             getKey={resource => resource.href}
-            renderItem={resource => <TalkResourceButton resource={resource} tint={tint} />}
+            renderItem={resource => <TalkResourceButton resource={resource} />}
             renderOverflow={hiddenResourceCount => (
-              <button
+              <Button
                 type="button"
-                className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
-                style={{
-                  borderColor: tint(58),
-                  background: 'var(--color-surface)',
-                }}
+                variant="subtle"
+                size="sm"
+                className="whitespace-nowrap"
                 data-details-trigger
                 aria-label={`Show all resources for ${item.title}`}
               >
                 +{hiddenResourceCount} more
-              </button>
+              </Button>
             )}
           />
         ) : null

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import { memo, type FC } from 'react';
 import { Badge } from '@/components/ui/core/badge';
 import { cn } from '@/lib/utils';
@@ -56,20 +57,16 @@ const CardTagListComponent: FC<CardTagListProps> = ({
   );
   const renderOverflow = (hiddenCount: number) =>
     detailsTrigger ? (
-      <button
+      <Button
         type="button"
-        className={cn(
-          'type-caption min-h-11 rounded-[var(--radius-control)] border px-4 py-1 font-semibold whitespace-nowrap text-[color:var(--card-accent)] transition-[border-color,background-color,color,transform,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none md:text-xs'
-        )}
-        style={{
-          borderColor: getCardAccentTint(58),
-          background: 'var(--color-surface)',
-        }}
+        variant="subtle"
+        size="sm"
+        className="whitespace-nowrap"
         data-details-trigger
         aria-label={`${overflowLabel}: ${hiddenCount} more`}
       >
         +{hiddenCount} more
-      </button>
+      </Button>
     ) : null;
 
   if (typeof maxVisible === 'number' && detailsTrigger) {

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
 import { Inbox } from 'lucide-react';
@@ -25,11 +26,11 @@ const SearchEmptyStateComponent: FC<SearchEmptyStateProps> = ({ suggestions }) =
       </p>
 
       {suggestions.length > 0 && (
-        <div className="grid w-full max-w-sm grid-cols-3 gap-2 sm:flex sm:max-w-xl sm:flex-wrap sm:justify-center">
+        <div className="flex w-full max-w-xl flex-wrap justify-center gap-3">
           {suggestions.map(suggestion => (
-            <a key={suggestion.id} href={suggestion.localizedUrl} className="search-badge">
+            <Button size="sm" variant="outline" key={suggestion.id} href={suggestion.localizedUrl}>
               {suggestion.title}
-            </a>
+            </Button>
           ))}
         </div>
       )}

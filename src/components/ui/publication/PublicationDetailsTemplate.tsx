@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import './publication-modal.css';
 import '@/styles/components/dialog-surface.css';
 import { Code2, Database, ExternalLink, FileText, Video, X } from 'lucide-react';
@@ -33,16 +34,17 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
             <span className="publication-modal__eyebrow">Publication</span>
             <h3>{item.title}</h3>
           </div>
-          <button
+          <Button
+            variant="subtle"
             type="button"
             data-close-details
-            className="publication-modal__close dialog-close"
+
             aria-label="Close details"
             title="Close"
           >
             <span className="sr-only">Close</span>
             <X size={16} aria-hidden="true" />
-          </button>
+          </Button>
         </header>
 
         <div className="publication-modal__scroll" role="document">
@@ -71,17 +73,18 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
             <h4>Resources</h4>
             <div className="publication-modal__resources">
               {item.url ? (
-                <a
+                <Button
+                  autoIcon={false}
+                  size="sm"
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="publication-modal__chip"
                 >
                   <span aria-hidden="true" className="publication-modal__chip-icon">
                     <FileText size={14} aria-hidden="true" />
                   </span>
                   Paper
-                </a>
+                </Button>
               ) : null}
 
               {item.artifacts?.map(artifact => {
@@ -105,18 +108,20 @@ const PublicationDetailsTemplateComponent: FC<PublicationDetailsTemplateProps> =
                 );
 
                 return (
-                  <a
+                  <Button
+                    autoIcon={false}
+                    size="sm"
                     key={artifact.href}
                     href={artifact.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="publication-modal__chip"
+                    variant="outline"
                   >
                     <span aria-hidden="true" className="publication-modal__chip-icon" title={title}>
                       {icon}
                     </span>
                     {label}
-                  </a>
+                  </Button>
                 );
               })}
             </div>

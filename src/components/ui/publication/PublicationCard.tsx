@@ -44,7 +44,6 @@ const PublicationCardComponent: FC<PublicationCardProps> = ({ item, featured = f
           <PublicationActions
             item={item}
             dedupedArtifacts={dedupedArtifacts}
-            accent={accent}
             maxVisible={2}
             viewportSafe={featured}
             detailsTrigger

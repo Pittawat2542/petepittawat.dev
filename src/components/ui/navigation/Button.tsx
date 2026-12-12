@@ -1,49 +1,66 @@
 import './button.css';
-import { forwardRef, memo, type ButtonHTMLAttributes } from 'react';
+import { isValidElement, type ComponentProps, type ReactNode } from 'react';
+import { Download, ExternalLink } from 'lucide-react';
 import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { buttonVariants } from './buttonVariants';
+import type { VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const buttonVariants = cva('site-button', {
-  variants: {
-    variant: {
-      default: 'site-button--primary',
-      secondary: 'site-button--secondary',
-      outline: 'site-button--outline',
-      ghost: 'site-button--ghost',
-      link: 'site-button--link',
-      destructive: 'site-button--destructive',
-    },
-    size: {
-      default: '',
-      sm: 'site-button--sm',
-      lg: 'site-button--lg',
-      icon: 'site-button--icon',
-    },
-  },
-  defaultVariants: {
-    variant: 'default',
-    size: 'default',
-  },
-});
+type LinkProps = ComponentProps<'a'> & {
+  href: string;
+  autoIcon?: boolean;
+  asChild?: never;
+};
 
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
-  readonly asChild?: boolean;
+export type ButtonProps = VariantProps<typeof buttonVariants> &
+  (LinkProps | (ComponentProps<'button'> & { href?: never; asChild?: boolean }));
+
+function linkIcon({ href, download, target }: LinkProps) {
+  if (
+    download === true ||
+    typeof download === 'string' ||
+    /\.(pdf|zip|dmg|pkg|exe|apk|ipa|csv|xlsx?)(?:[?#]|$)/i.test(href)
+  ) {
+    return 'download';
+  }
+  if (target === '_blank' || /^(https?:)?\/\//i.test(href)) return 'external';
+  return undefined;
 }
 
-const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
+export function Button({
+  className,
+  variant = 'default',
+  size = 'default',
+  ...props
+}: ButtonProps) {
+  // CSS :only-child ignores text nodes. Check the content before testing for a sole SVG.
+  const content =
+    props.asChild && isValidElement<{ children?: ReactNode }>(props.children)
+      ? props.children.props.children
+      : props.children;
+  const shared = {
+    'data-single-child': content == null || isValidElement(content) || undefined,
+    'data-slot': 'button',
+    'data-variant': variant,
+    'data-size': size,
+    className: cn(buttonVariants({ variant, size, className })),
+  };
+
+  if (props.href !== undefined) {
+    const { autoIcon = true, children, ...link } = props;
+    const icon = autoIcon ? linkIcon(props) : undefined;
     return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+      <a {...shared} {...link}>
+        {icon === 'download' && <Download aria-hidden="true" className="size-4" />}
+        {children}
+        {icon === 'external' && <ExternalLink aria-hidden="true" className="size-4" />}
+      </a>
     );
   }
-);
-ButtonComponent.displayName = 'ButtonComponent';
 
-// Memoize the button component
-export const Button = memo(ButtonComponent);
-Button.displayName = 'Button';
+  const { asChild, ...button } = props;
+  const Comp = asChild ? Slot : 'button';
+  return <Comp {...shared} {...button} />;
+}
 
 export { buttonVariants };

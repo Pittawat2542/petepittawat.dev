@@ -269,78 +269,13 @@ import '@/styles/components/prose.css';
     position: absolute;
     top: clamp(0.75rem, 1vw, 0.95rem);
     right: clamp(0.9rem, 1.7vw, 1.35rem);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    min-height: var(--control-height);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-control);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: var(--color-surface);
-    color: color-mix(in oklab, var(--white) 90%, transparent);
-    font-size: var(--type-meta);
-    line-height: var(--leading-body);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      background var(--motion-duration-fast) var(--motion-spring-settle),
-      color var(--motion-duration-fast) var(--motion-spring-settle);
   }
-
-  .article-body :global(.code-copy-button::after) {
-    content: '';
-    width: 0.8rem;
-    height: 0.8rem;
-    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><path d="M2 12h20"/></svg>')
-      center / contain no-repeat;
-    background: currentColor;
-    opacity: 0.6;
-    transition:
-      opacity var(--motion-duration-fast) var(--motion-spring-settle),
-      transform var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
-  .article-body :global(.code-copy-button:hover) {
-    border-color: var(--border-strong);
-    background: var(--color-surface-raised);
-    color: color-mix(in oklab, var(--white) 96%, transparent);
-  }
-
-  .article-body :global(.code-copy-button:hover::after) {
-    opacity: 0.9;
-    transform: translateX(1px);
-  }
-
   .article-body :global(.code-copy-button[data-state='copied']) {
-    border-color: rgba(45, 212, 191, 0.55);
-    background: rgba(16, 185, 129, 0.25);
-    color: color-mix(in oklab, var(--white) 98%, transparent);
+    color: var(--color-accent-mint);
   }
-
-  .article-body :global(.code-copy-button[data-state='copied']::after) {
-    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>')
-      center / contain no-repeat;
-    opacity: 1;
-    transform: translateX(0);
-  }
-
   .article-body :global(.code-copy-button[data-state='error']) {
-    border-color: rgba(248, 113, 113, 0.6);
-    background: rgba(248, 113, 113, 0.2);
-    color: color-mix(in oklab, var(--white) 96%, transparent);
+    color: var(--color-accent-rose);
   }
-
-  .article-body :global(.code-copy-button[data-state='error']::after) {
-    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>')
-      center / contain no-repeat;
-    opacity: 0.9;
-    transform: translateX(0);
-  }
-
   @media (max-width: 720px) {
     .article-body :global(pre) {
       margin: var(--space-6) 0;
@@ -360,8 +295,6 @@ import '@/styles/components/prose.css';
     .article-body :global(.code-copy-button) {
       top: 0.6rem;
       right: 0.75rem;
-      letter-spacing: 0.12em;
-      padding: var(--space-1) var(--space-2);
     }
   }
 </style>

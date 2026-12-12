@@ -75,7 +75,7 @@
     translate: 0;
   }
 
-  :is(.editorial-filter-toggle, .selector--editorial, .search-input__clear--editorial) {
+  .selector--editorial {
     scale: 1;
     transition:
       scale var(--motion-duration-normal) var(--motion-spring-default),
@@ -86,9 +86,7 @@
       box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
-  :is(.editorial-filter-toggle, .selector--editorial, .search-input__clear--editorial):active:not(
-      :focus-visible
-    ) {
+  .selector--editorial:active:not(:focus-visible) {
     scale: 0.98;
     transition-duration: var(--motion-duration-press);
   }

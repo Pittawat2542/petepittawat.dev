@@ -126,30 +126,10 @@
 }
 
 .media-card__details {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-icon);
   width: 100%;
-  min-height: var(--control-height);
-  border-radius: var(--radius-control);
-  color: var(--color-accent-primary);
-  font-size: var(--type-control);
-  font-weight: 600;
 }
-
 .media-card__details:not(:last-child) {
   margin-bottom: var(--space-2);
-}
-
-.media-card__details:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.media-card__details:focus-visible {
-  outline: 2px solid transparent;
-  box-shadow: var(--focus-ring);
 }
 
 [data-static-listing]:not([data-initialized])
@@ -173,7 +153,6 @@
 
 .media-card__action-row :is(a, button) {
   width: 100%;
-  min-height: 3.25rem;
 }
 
 .blog-card--featured-essay {

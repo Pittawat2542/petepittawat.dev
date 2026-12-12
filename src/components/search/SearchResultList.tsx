@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import { forwardRef } from 'react';
 import { searchResultId, searchResultsId } from './hooks/useSearchNavigation';
 import { Badge } from '@/components/ui/core/badge';
@@ -122,7 +123,7 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
             </div>
             {item.tags && item.tags.length > 0 && (
               <div
-                className="mt-1 flex flex-wrap gap-2 px-4 pb-3 sm:ml-[calc(var(--result-meta-width)+var(--space-3))]"
+                className="mt-1 flex flex-wrap gap-3 px-4 pb-3 sm:ml-[calc(var(--result-meta-width)+var(--space-3))]"
                 role="gridcell"
               >
                 {item.tags.slice(0, 5).map(tag => {
@@ -130,7 +131,8 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
                   const isMatched =
                     cleanQuery && tag.toLowerCase().includes(cleanQuery.toLowerCase());
                   return (
-                    <button
+                    <Button
+                      size="sm"
                       key={tag}
                       type="button"
                       onClick={e => {
@@ -138,15 +140,11 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
                         e.stopPropagation();
                         onTagClick?.(tag);
                       }}
-                      className={cn(
-                        'type-meta rounded border px-2 py-1 transition-colors',
-                        isMatched
-                          ? 'border-accent/40 bg-accent/10 text-accent font-semibold'
-                          : 'text-muted-foreground/80 border-white/5 bg-white/[0.02] hover:border-white/20 hover:bg-white/5 hover:text-white'
-                      )}
+                      variant={isMatched ? 'outline' : 'subtle'}
+                      className="min-w-0 wrap-anywhere"
                     >
                       #{tag}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

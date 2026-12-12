@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import '@/styles/components/glass-input.css';
 
 import { Search, X, Tag } from 'lucide-react';
@@ -9,21 +10,18 @@ const SIZE_CONFIG = {
     wrapper: 'gap-2 px-3 py-2',
     input: 'text-xs leading-5',
     icon: 14,
-    button: 'h-11 w-11 shrink-0',
     iconWrapper: 'min-h-[1.5rem] w-[2rem]',
   },
   md: {
     wrapper: 'gap-3 px-4 py-2',
     input: 'text-sm leading-[1.35rem]',
     icon: 16,
-    button: 'h-11 w-11 shrink-0',
     iconWrapper: 'min-h-[1.75rem] w-[2.25rem]',
   },
   lg: {
     wrapper: 'gap-2 px-3 py-3 sm:gap-3 sm:px-5',
     input: 'text-base leading-[1.5rem]',
     icon: 18,
-    button: 'h-11 w-11 shrink-0',
     iconWrapper: 'min-h-[2rem] w-[2.4rem]',
   },
 } as const;
@@ -152,23 +150,19 @@ const SearchInputComponent: FC<SearchInputProps> = ({
 
         {/* Clear button */}
         {(value || staticControls) && (
-          <button
+          <Button
             type="button"
+            variant="subtle"
+            size="sm"
             onClick={clearValue}
             data-clear-query={staticControls ? '' : undefined}
             hidden={!value}
-            className={cn(
-              'focus-visible:ring-ring/50 ease-settle relative z-10 inline-flex items-center justify-center rounded-[var(--radius-control)] transition-colors duration-(--motion-duration-fast) focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-              isEditorial
-                ? 'search-input__clear--editorial'
-                : 'bg-white/6 text-[color:var(--white,#FFFFFF)]/70 hover:bg-white/14 hover:text-white focus-visible:ring-offset-[rgba(8,12,22,0.85)]',
-              sizeConfig.button
-            )}
+            className="z-10"
             aria-label="Clear search"
             title="Clear search"
           >
             <X size={sizeConfig.icon - 2} />
-          </button>
+          </Button>
         )}
       </div>
     </label>

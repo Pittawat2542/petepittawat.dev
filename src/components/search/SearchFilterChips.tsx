@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
 import { SEARCH_TYPE_META, type SearchItemType } from './types';
@@ -18,13 +19,21 @@ const SearchFilterChipsComponent: FC<SearchFilterChipsProps> = ({
   const allSelected = activeTypes.size === SEARCH_TYPE_META.length;
 
   return (
-    <div className="mt-3 flex flex-wrap gap-2">
-      <button className="search-type-chip" aria-pressed={allSelected} onClick={onSelectAll}>
+    <div className="mt-3 flex flex-wrap gap-3">
+      <Button
+        size="sm"
+        variant="subtle"
+        className="search-type-chip"
+        aria-pressed={allSelected}
+        onClick={onSelectAll}
+      >
         All
-      </button>
+      </Button>
       {SEARCH_TYPE_META.map(({ key, label, Icon }) => (
-        <button
+        <Button
+          size="sm"
           key={key}
+          variant="subtle"
           className="search-type-chip"
           onClick={() => {
             onToggle(key);
@@ -33,7 +42,7 @@ const SearchFilterChipsComponent: FC<SearchFilterChipsProps> = ({
         >
           <Icon size={12} /> {label}
           <span className="opacity-70">{counts.get(key) ?? 0}</span>
-        </button>
+        </Button>
       ))}
     </div>
   );

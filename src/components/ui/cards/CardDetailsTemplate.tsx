@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import '@/styles/components/dialog-surface.css';
 import { X } from 'lucide-react';
 import { memo, type CSSProperties, type FC, type ReactNode } from 'react';
@@ -32,15 +33,16 @@ const CardDetailsTemplateComponent: FC<CardDetailsTemplateProps> = ({
           <span className="media-card__label">{eyebrow}</span>
           <h3 className="type-card-title mt-2 font-semibold text-white">{title}</h3>
         </div>
-        <button
+        <Button
+          variant="subtle"
           type="button"
           data-close-details
-          className="dialog-close"
+
           aria-label="Close details"
           title="Close"
         >
           <X size={16} aria-hidden="true" />
-        </button>
+        </Button>
       </header>
 
       <div className="relative z-10 grid gap-5 overflow-y-auto px-5 py-5 sm:px-6">

@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import { CircleUser, House } from 'lucide-react';
 import { contentIcons } from '@/lib/content-icons';
 
@@ -23,12 +24,13 @@ const icons = {
 <button
   id="menu-toggle"
   type="button"
-  class="menu-toggle min-[960px]:hidden"
+  data-single-child
+  class={buttonVariants({ variant: 'subtle', className: 'menu-toggle' })}
   aria-label="Open menu"
   aria-controls="mobile-menu"
   popovertarget="mobile-menu"
 >
-  <span class="menu-toggle__icon" aria-hidden="true">
+  <span class="menu-toggle__icon" data-button-icon aria-hidden="true">
     <span />
     <span />
     <span />

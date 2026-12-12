@@ -6,12 +6,12 @@ Approved on 12 December 2026. This is the starting point for future work on pete
 
 **Browline** uses the two Ps in PetePittawat. Each P turns 90° clockwise. The stems meet to form the bridge. Use the [transparent mark](pete-mark.svg) or [square icon](pete-icon.svg) with the lowercase wordmark `petepittawat.dev` at weight 500.
 
-**Pittawat Blue** is the solid color `#2C61CE` (RGB 44, 97, 206), previously called Light Mix. Keep the logo tile and primary controls the same blue in both themes. Pair them with white lettering.
+**Pittawat Blue** is the solid color `#2C61CE` (RGB 44, 97, 206), previously called Light Mix. Use it on the logo tile and as the base of the primary button gradient in both themes. Pair it with white lettering.
 
 | Role            | CSS source                                           | Light   | Dark    |
 | --------------- | ---------------------------------------------------- | ------- | ------- |
 | Primary         | `--pittawat-blue`                                    | #2C61CE | #2C61CE |
-| Button hover    | `--brand-hover`                                      | #2351AE | #2351AE |
+| Brand hover     | `--brand-hover`                                      | #2351AE | #2351AE |
 | Links and focus | `--pittawat-blue` / `--brand-link-dark`              | #2C61CE | #9FBBEE |
 | Selection       | `--brand-light-selection` / `--brand-dark-selection` | #E9EFFC | #19315F |
 
@@ -77,7 +77,7 @@ The named colors start at Pittawat Blue’s OKLCH lightness. Each uses a differe
 | Pittawat Gold   | `--pittawat-gold`   | #836413 | #F7C85E |
 | Pittawat Rose   | `--pittawat-rose`   | #AD2E7A | #F486C0 |
 
-The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where secondary buttons use Soft Blue and Pittawat Amber maps to `--color-accent-warm`.
+The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where Pittawat Amber maps to `--color-accent-warm`.
 
 ## 03 · Typography
 
@@ -137,3 +137,13 @@ Approved on 12 December 2026. Pair [Lucide outline icons](../design-system.html#
 | Search       | Search        |
 | Filter       | Filter        |
 | Save         | Bookmark      |
+
+## 08 · Button
+
+Approved on 12 December 2026. The [Button library](../shared-components.html#item=Button) shows all three sizes and five states.
+
+- **Primary** (`default`) highlights the main action with white text on the translucent blue gradient.
+- **Outline** gives a secondary action a clear edge, such as View details.
+- **Subtle** keeps frequent tools like Search and Close quiet until hover or focus.
+
+Use [Button](../../src/components/ui/navigation/Button.tsx) in React and [buttonVariants](../../src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep appearance in [button.css](../../src/components/ui/navigation/button.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.

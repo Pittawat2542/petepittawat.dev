@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="brand/fonts.css" />
     <link rel="stylesheet" href="brand/palette.css" />
     <link rel="stylesheet" href="brand/spacing.css" />
+    <link rel="stylesheet" href="../src/components/ui/navigation/button.css" />
+    <link rel="stylesheet" href="../src/components/ui/core/badge.css" />
     <style>
       /* Library frame */
       :root {
@@ -1313,6 +1315,444 @@
         color: var(--text);
         line-height: 1.6;
       }
+      /* Core UI variant sheets */
+      .variants,
+      .state-sheet,
+      .button-examples {
+        --color-accent-primary: var(--brand-link);
+        --color-canvas: var(--brand-background);
+        --color-surface: var(--brand-surface);
+        --color-surface-raised: var(--brand-secondary-background);
+        --text-primary: var(--brand-on-surface);
+        --text-secondary: var(--brand-body);
+      }
+      article[data-shadcn] {
+        border: 0;
+        background: var(--brand-surface);
+        box-shadow:
+          0 2px 5px rgb(14 23 40 / 5%),
+          0 10px 30px rgb(14 23 40 / 6%);
+        border-radius: var(--radius-card);
+      }
+      article[data-shadcn]:hover {
+        box-shadow:
+          0 4px 12px rgb(14 23 40 / 9%),
+          0 12px 36px rgb(14 23 40 / 9%);
+      }
+      .stage.new:has(.variants),
+      #comparison .stage.new:has(.variants) {
+        background:
+          radial-gradient(
+            ellipse 92% 115% at 105% -12%,
+            color-mix(in oklab, var(--pittawat-violet) 14%, transparent),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 78% 118% at -8% 102%,
+            color-mix(in oklab, var(--brand-primary) 14%, transparent),
+            transparent
+          ),
+          linear-gradient(
+            120deg,
+            color-mix(in oklab, var(--pittawat-amber) 5%, var(--brand-background)),
+            var(--brand-surface)
+          );
+        border: 0;
+      }
+      .stage.new:has(.variants) {
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+      }
+      .dark .stage.new:has(.variants) {
+        background:
+          radial-gradient(
+            ellipse 92% 115% at 105% -12%,
+            color-mix(in oklab, var(--pittawat-violet) 27%, transparent),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 78% 118% at -8% 102%,
+            color-mix(in oklab, var(--brand-primary) 26%, transparent),
+            transparent
+          ),
+          var(--brand-dark-raised);
+      }
+
+      .variants .tip-map .site-button {
+        --button-height: 2.57em;
+        font-size: inherit;
+      }
+      .variants .brand-tile {
+        width: 3.3em;
+        height: 3.3em;
+        border-radius: 0.85em;
+      }
+      .variants .brand-tile .icon {
+        width: 52%;
+        height: 52%;
+      }
+      :root:not(.dark) :is(.variants, .state-sheet) .site-badge {
+        --success-text: color-mix(in oklab, var(--brand-success) 84%, black);
+        --error-text: color-mix(in oklab, var(--brand-error) 86%, black);
+        --warning-text: color-mix(in oklab, var(--brand-warning) 84%, black);
+        --color-accent-primary: var(--brand-primary-variant);
+      }
+      .variants .site-badge {
+        font-size: 0.88em;
+      }
+      .state-sheet .site-badge {
+        font-size: 13px;
+      }
+      .variants .site-tip,
+      .state-sheet .site-tip {
+        position: relative;
+        padding: 0.55em 1em;
+        font-size: 0.92em;
+      }
+      .site-rule {
+        height: 1px;
+        width: 100%;
+      }
+      @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        .stage.new:has(.variants),
+        #comparison .stage.new:has(.variants),
+        .dark .stage.new:has(.variants) {
+          background: var(--brand-secondary-background);
+        }
+      }
+      .state-sheet {
+        grid-column: 1 / -1;
+        min-width: 0;
+        container-type: inline-size;
+      }
+      .state-heading,
+      .size-picker {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .state-heading {
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      #comparison .state-heading h3 {
+        margin: 0;
+      }
+      .icon-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        margin-right: 8px;
+        min-height: 34px;
+        font-size: 13px;
+        font-weight: 550;
+        cursor: pointer;
+        accent-color: var(--brand-link);
+      }
+      .size-picker {
+        padding: 4px;
+        box-shadow: inset 0 1px 3px rgb(0 0 0 / 8%);
+        background: var(--brand-secondary-background);
+        border-radius: 10px;
+      }
+      .size-picker button {
+        color: var(--brand-body);
+        font-size: 13px;
+        font-weight: 550;
+        min-height: 34px;
+        padding: 0 10px;
+        border-radius: 7px;
+      }
+      .size-picker button[aria-pressed='true'] {
+        background: var(--brand-background);
+        color: var(--brand-link);
+        box-shadow: 0 1px 4px rgb(0 0 0 / 13%);
+      }
+      .size-picker button:hover {
+        text-decoration: underline;
+      }
+      .state-sheet .sample {
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        box-shadow: 0 5px 24px rgb(14 23 40 / 7%);
+        border-radius: var(--radius-card);
+        background: var(--brand-background);
+      }
+      .state-row {
+        display: grid;
+        grid-template-columns: 112px repeat(var(--columns), minmax(0, 1fr));
+        align-items: center;
+        padding: 14px 8px;
+      }
+      .state-row:nth-child(odd) {
+        background: color-mix(in oklab, var(--brand-secondary-background) 48%, transparent);
+      }
+      .state-row:first-child {
+        background: var(--brand-secondary-background);
+        border-radius: 11px 11px 0 0;
+        padding-block: 10px;
+      }
+      .state-row b {
+        padding-left: 8px;
+        font-size: 13px;
+      }
+      .state-cell {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .state-row:first-child,
+      .state-cell small {
+        color: var(--brand-body);
+        font-size: 13px;
+        font-weight: 550;
+      }
+      .state-cell small {
+        display: none;
+      }
+      .state-cell :is(.site-button, .site-badge) {
+        pointer-events: none;
+        transition: none;
+      }
+      .state-cell .tip-map {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        gap: 10px;
+        min-height: 80px;
+      }
+      .state-cell .tip-map:has(.top, .bottom) {
+        flex-direction: column;
+      }
+      .state-cell .tip-map .site-tip {
+        font-size: 12px;
+      }
+      .state-cell .site-rule {
+        width: 80%;
+        height: 1px;
+      }
+      .state-cell .vertical {
+        height: 28px;
+        width: 1px;
+      }
+      .state-cell .row {
+        width: 90%;
+        justify-content: center;
+      }
+      .state-cell .icon {
+        color: inherit;
+      }
+      @container (max-width: 730px) {
+        .state-row:first-child {
+          display: none;
+        }
+        .state-row:nth-child(2) {
+          border-top: 0;
+        }
+        .state-row {
+          grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+          gap: 16px 4px;
+          padding: 16px 8px;
+        }
+        .state-row b {
+          grid-column: 1/-1;
+          color: var(--brand-link);
+        }
+        .state-cell small {
+          display: block;
+        }
+      }
+      /* Soft bands make it possible to see the backdrop through the button fill. */
+      :is(#items, #comparison) .stage.new:has(.button-set) {
+        background:
+          radial-gradient(
+            ellipse 92% 138% at -16% -30%,
+            transparent 64%,
+            color-mix(in oklab, var(--brand-primary) 33%, transparent) 64.5%,
+            transparent 86%
+          ),
+          radial-gradient(
+            ellipse 95% 127% at 106% 110%,
+            transparent 66%,
+            color-mix(in oklab, var(--pittawat-violet) 26%, transparent) 66.5%,
+            transparent 92%
+          ),
+          linear-gradient(
+            122deg,
+            color-mix(in oklab, var(--pittawat-cyan) 22%, var(--brand-background)),
+            var(--brand-surface) 48%,
+            color-mix(in oklab, var(--pittawat-rose) 22%, var(--brand-background))
+          );
+      }
+      :root:not(.dark) .button-set {
+        --color-accent-primary: var(--brand-primary-variant);
+      }
+      .glass-control {
+        display: grid;
+        grid-template-columns: auto minmax(50px, 1fr) 4ch;
+        gap: 12px;
+        margin-top: 12px;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      .glass-control input {
+        width: 100%;
+        min-width: 0;
+        height: 32px;
+        cursor: pointer;
+        appearance: none;
+        border-radius: var(--radius-control);
+        background: linear-gradient(
+            to right,
+            var(--brand-link) var(--progress),
+            var(--brand-border) var(--progress)
+          )
+          center / 100% 4px no-repeat;
+      }
+      .glass-control input::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--brand-link);
+        box-shadow:
+          0 0 0 2px var(--brand-background),
+          0 2px 5px rgb(0 0 0 / 24%);
+      }
+      .glass-control input::-moz-range-thumb {
+        background: var(--brand-link);
+        border: 2px solid var(--brand-background);
+      }
+      .glass-control input::-moz-range-track {
+        background: transparent;
+      }
+      .glass-control output {
+        color: var(--brand-link);
+        text-align: right;
+      }
+      #comparison .site-button {
+        --button-transparency: var(--preview-transparency, 32%);
+      }
+      @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        .glass-control {
+          display: none;
+        }
+        #comparison .site-button {
+          --button-transparency: 0%;
+        }
+        :is(#items, #comparison) .stage.new:has(.button-set) {
+          background: var(--brand-secondary-background);
+        }
+      }
+      .button-set {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65em;
+        font-size: min(3.5cqw, 15px);
+      }
+      .button-set .site-button {
+        font-size: inherit;
+        min-height: 2.57em;
+        padding: 0.28em 1.18em;
+        border-radius: var(--corner);
+      }
+      .button-examples {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--brand-border);
+        padding-top: var(--ds-padding-5);
+      }
+      .examples-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--ds-space-3);
+      }
+      .button-examples > * + h3 {
+        margin-top: var(--ds-margin-5);
+      }
+      .examples-row .icon {
+        width: 1.1em;
+        height: 1.1em;
+      }
+      .badge-set,
+      .separator-set {
+        display: grid;
+        gap: 0.85em;
+        font-size: min(3.95cqw, 16px);
+      }
+      .variants .row {
+        justify-content: center;
+        gap: 0.6em;
+      }
+      .tip-map {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        place-items: center;
+        gap: 1em 0.6em;
+        font-size: min(4cqw, 14px);
+      }
+
+      .tip-map .top,
+      .tip-map .bottom {
+        grid-column: 2;
+      }
+      .tip-map .left {
+        grid-column: 1;
+      }
+      .tip-map .site-tip::after {
+        content: '';
+        position: absolute;
+        width: 0.65em;
+        height: 0.65em;
+        background: inherit;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      .tip-map .top::after {
+        left: 50%;
+        top: 100%;
+      }
+      .tip-map .bottom::after {
+        left: 50%;
+        top: 0;
+      }
+      .tip-map .left::after {
+        left: 100%;
+        top: 50%;
+      }
+      .tip-map .right::after {
+        left: 0;
+        top: 50%;
+      }
+      .separator-set {
+        width: 90%;
+        gap: 1.5em;
+        color: var(--caption);
+      }
+
+      .separator-set .vertical {
+        height: 1.6em;
+        width: 1px;
+        margin-inline: 0.5em;
+      }
+      .brand-set {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1em;
+        font-size: min(3.65cqw, 14px);
+        color: var(--text);
+      }
+      .brand-set .stack {
+        justify-content: end;
+        white-space: nowrap;
+      }
+      .brand-set .stack:last-child .brand-tile {
+        font-size: 1.35em;
+      }
       .btn {
         width: fit-content;
         min-height: 3.12em;
@@ -1530,26 +1970,6 @@
       .current .tip {
         color: white;
         background: #000;
-      }
-      .tip-stack {
-        gap: var(--ds-space-4);
-        :where(.current) & {
-          gap: 1em;
-        }
-      }
-      .tip-stack .btn {
-        font-size: 0.9em;
-      }
-      .tip-stack .tip:after {
-        content: '';
-        position: absolute;
-        width: 0.78em;
-        height: 0.78em;
-        bottom: -0.3em;
-        left: calc(50% - 0.39em);
-        background: inherit;
-        transform: rotate(45deg);
-        border-radius: 0.12em;
       }
       .infobox {
         background: var(--success-wash);
@@ -2557,7 +2977,7 @@
         <nav aria-label="Library">
           <button aria-pressed="true" data-group="All">
             <svg class="icon" aria-hidden="true"><use href="#i-LayoutGrid" /></svg> All components
-            <span>124</span>
+            <span>122</span>
           </button>
           <a class="layouts" href="screen-layouts.html">
             <svg class="icon" aria-hidden="true"><use href="#i-PanelsTopLeft" /></svg>
@@ -2573,7 +2993,7 @@
           <h2>Categories</h2>
           <button data-group="Core UI" aria-pressed="false">
             <svg class="icon" aria-hidden="true"><use href="#i-Shapes" /></svg> Core UI
-            <span>7</span>
+            <span>5</span>
           </button>
           <button data-group="Forms" aria-pressed="false">
             <svg class="icon" aria-hidden="true"><use href="#i-TextCursorInput" /></svg> Forms
@@ -2639,7 +3059,7 @@
       <header>
         <div>
           <h1>Shared components</h1>
-          <p id="count" role="status">124 components across 11 categories</p>
+          <p id="count" role="status">122 components across 11 categories</p>
         </div>
         <svg aria-hidden="true" viewBox="0 0 500 174" class="drawing"><use href="#drawing" /></svg>
       </header>
@@ -2682,24 +3102,107 @@
         </p></noscript
       >
       <div id="items">
-        <article data-source="src/components/ui/navigation/Button.tsx">
+        <article data-source="src/components/ui/navigation/Button.tsx" data-shadcn="Button">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
-              <div class="row">
-                <span class="btn">Continue</span><span class="btn secondary">Cancel</span>
+              <div class="stack center">
+                <div class="row">
+                  <span class="btn">Continue</span><span class="btn secondary">Cancel</span>
+                </div>
+                <span class="btn"
+                  >Download CV <svg class="icon" aria-hidden="true"><use href="#i-Download" /></svg
+                ></span>
               </div>
             </div>
           </div>
           <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <div class="row">
-                <span class="btn"
-                  >Continue
-                  <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg></span
-                ><span class="btn secondary">Cancel</span>
+            <div class="sample variants">
+              <div class="button-set">
+                <span class="site-button site-button--primary">Primary</span>
+                <span class="site-button site-button--outline">Outline</span>
+                <span class="site-button site-button--subtle">Subtle</span>
               </div>
             </div>
           </div>
+
+          <template class="glass-settings">
+            <label class="glass-control"
+              >Primary transparency
+              <input
+                type="range"
+                min="0"
+                max="60"
+                value="32"
+                step="1"
+                aria-label="Primary button transparency"
+              />
+              <output>32%</output>
+            </label>
+          </template>
+          <template class="examples">
+            <section class="button-examples">
+              <h3>Homepage actions</h3>
+              <div class="examples-row">
+                <span class="site-button site-button--primary">Explore research</span>
+                <span class="site-button site-button--outline">About me</span>
+                <span class="site-button site-button--subtle"
+                  >Browse all essays
+                  <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg
+                ></span>
+              </div>
+              <h3>Button sizes</h3>
+              <div class="examples-row">
+                <div class="examples-row">
+                  <span class="site-button site-button--primary site-button--sm">Small</span>
+                  <span
+                    class="site-button site-button--primary site-button--sm"
+                    data-single-child
+                    role="img"
+                    aria-label="Search"
+                    ><svg class="icon" aria-hidden="true"><use href="#i-Search" /></svg
+                  ></span>
+                </div>
+                <div class="examples-row">
+                  <span class="site-button site-button--primary">Default</span>
+                  <span
+                    class="site-button site-button--primary"
+                    data-single-child
+                    role="img"
+                    aria-label="Search"
+                    ><svg class="icon" aria-hidden="true"><use href="#i-Search" /></svg
+                  ></span>
+                </div>
+                <div class="examples-row">
+                  <span class="site-button site-button--primary site-button--lg">Large</span>
+                  <span
+                    class="site-button site-button--primary site-button--lg"
+                    data-single-child
+                    role="img"
+                    aria-label="Search"
+                    ><svg class="icon" aria-hidden="true"><use href="#i-Search" /></svg
+                  ></span>
+                </div>
+              </div>
+              <p>
+                Use the same size for a label or a single icon. Give icon-only buttons an accessible
+                name, such as <code>aria-label="Search"</code>.
+              </p>
+              <h3>Links and states</h3>
+              <div class="examples-row">
+                <span class="site-button site-button--primary"
+                  ><svg class="icon" aria-hidden="true"><use href="#i-FileDown" /></svg> CV · PDF ·
+                  2 MB</span
+                >
+                <span class="site-button site-button--outline"
+                  >External <svg class="icon" aria-hidden="true"><use href="#i-ExternalLink" /></svg
+                ></span>
+                <span class="site-button site-button--subtle"
+                  >Continue <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg
+                ></span>
+                <button class="site-button site-button--primary" disabled>Disabled</button>
+              </div>
+            </section></template
+          >
           <div class="spec">
             <h2 translate="no">Button</h2>
             <span>Core UI</span>
@@ -2709,28 +3212,43 @@
             outline actions.
           </p>
           <p class="new">
-            Use Pittawat Blue for primary actions and a softer blue for secondary actions. Hover
-            over either button to see its darker variant.
+            Use Primary for the main action, Outline for a visible alternative and Subtle for a
+            quieter action that gains a tint on hover.
           </p>
         </article>
-        <article data-source="src/components/ui/core/badge.tsx">
+        <article data-source="src/components/ui/core/badge.tsx" data-shadcn="Badge">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
-              <div class="row">
-                <span class="tag tint">Published</span><span class="tag">Draft</span
-                ><span class="tag">New</span>
+              <div class="stack center">
+                <div class="row">
+                  <span class="tag tint">Published</span><span class="tag">Draft</span
+                  ><span class="tag">New</span>
+                </div>
+                <div class="row"><span class="tag">AI</span><span class="tag">Research</span></div>
               </div>
             </div>
           </div>
           <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <div class="row">
-                <span class="tag status success"><i></i>Published</span
-                ><span class="tag status warning"><i></i>Draft</span
-                ><span class="tag status error"><i></i>Failed</span>
+            <div class="sample variants">
+              <div class="badge-set">
+                <div class="row">
+                  <span class="site-badge site-badge--default">Default</span
+                  ><span class="site-badge site-badge--secondary">Secondary</span
+                  ><span class="site-badge site-badge--outline">Outline</span>
+                </div>
+                <div class="row">
+                  <span class="site-badge site-badge--destructive">Destructive</span
+                  ><span class="site-badge site-badge--topic"># Topic</span>
+                </div>
+                <div class="row">
+                  <span class="site-badge site-badge--success">Published</span
+                  ><span class="site-badge site-badge--warning">Draft</span
+                  ><span class="site-badge site-badge--error">Failed</span>
+                </div>
               </div>
             </div>
           </div>
+
           <div class="spec">
             <h2 translate="no">Badge</h2>
             <span>Core UI</span>
@@ -2739,7 +3257,8 @@
             Compact labels use the same rounded corners in solid, outlined and destructive variants.
           </p>
           <p class="new">
-            Pair success, warning and error colors with a dot and a clear status label.
+            Secondary is the default style. Topic adds a hash. The last row shows status treatments
+            with a dot and a label.
           </p>
         </article>
         <article data-source="src/components/ui/cards/BlogCard.tsx">
@@ -2846,7 +3365,7 @@
             Use a contrasting thumb and a check or cross to make both states clear without color.
           </p>
         </article>
-        <article data-source="src/components/ui/core/tooltip.tsx">
+        <article data-source="src/components/ui/core/tooltip.tsx" data-shadcn="Tooltip">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
               <div class="stack center">
@@ -2856,15 +3375,21 @@
             </div>
           </div>
           <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <div class="stack center tip-stack">
-                <div class="tip">Copy link</div>
-                <span class="btn secondary square"
+            <div class="sample variants">
+              <div class="tip-map">
+                <span class="site-tip top">Top</span><span class="site-tip left">Left</span>
+                <span
+                  class="site-button site-button--outline"
+                  data-single-child
+                  role="img"
+                  aria-label="Copy"
                   ><svg class="icon" aria-hidden="true"><use href="#i-Copy" /></svg
                 ></span>
+                <span class="site-tip right">Right</span><span class="site-tip bottom">Bottom</span>
               </div>
             </div>
           </div>
+
           <div class="spec">
             <h2 translate="no">Tooltip</h2>
             <span>Core UI</span>
@@ -2873,7 +3398,8 @@
             Hovering or focusing a trigger reveals a dark, single-line hint above or below it.
           </p>
           <p class="new">
-            Add a pointer toward the trigger, allow wrapping and dismiss the hint on Escape.
+            Use top or bottom on Tooltip. TooltipContent also supports left and right. Escape
+            dismisses the hint.
           </p>
         </article>
         <article data-source="src/components/content/Callout.tsx">
@@ -3219,29 +3745,6 @@
             Lead with the citation, place venue and year together and offer one clear paper link.
           </p>
         </article>
-        <article data-source="src/components/ui/core/Chip.tsx">
-          <div class="stage current" aria-hidden="true">
-            <div class="sample">
-              <div class="row"><span class="tag">AI</span><span class="tag">Research</span></div>
-            </div>
-          </div>
-          <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <div class="row">
-                <span class="tag tint"># AI</span><span class="tag"># Research</span
-                ><span class="tag"># NLP</span>
-              </div>
-            </div>
-          </div>
-          <div class="spec">
-            <h2 translate="no">Chip</h2>
-            <span>Core UI</span>
-          </div>
-          <p class="current">
-            Small rectangular chips label content in primary, secondary or default colors.
-          </p>
-          <p class="new">Use a leading hash to distinguish topic tags from status badges.</p>
-        </article>
         <article data-source="src/components/ui/core/dialog.tsx">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
@@ -3522,33 +4025,6 @@
           </p>
           <p class="new">Use a localized Summary label and set the excerpt in larger serif type.</p>
         </article>
-        <article data-source="src/components/ui/navigation/GlassButton.tsx">
-          <div class="stage current" aria-hidden="true">
-            <div class="sample">
-              <span class="btn"
-                >Download CV <svg class="icon" aria-hidden="true"><use href="#i-Download" /></svg
-              ></span>
-            </div>
-          </div>
-          <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <span class="btn"
-                ><svg class="icon" aria-hidden="true"><use href="#i-FileDown" /></svg> CV
-                <span>PDF · 2 MB</span></span
-              >
-            </div>
-          </div>
-          <div class="spec">
-            <h2 translate="no">GlassButton</h2>
-            <span>Core UI</span>
-          </div>
-          <p class="current">
-            A button or link can choose a download or external icon automatically.
-          </p>
-          <p class="new">
-            Place the file icon before the label and show the file type and size alongside it.
-          </p>
-        </article>
         <article data-source="src/components/ui/forms/label.tsx">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
@@ -3622,21 +4098,31 @@
             Highlight the current row with a blue tint and a checkmark beside its label.
           </p>
         </article>
-        <article data-source="src/components/ui/core/separator.tsx">
+        <article data-source="src/components/ui/core/separator.tsx" data-shadcn="Separator">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
               <div class="wide"><div class="rule"></div></div>
             </div>
           </div>
           <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <div class="row wide">
-                <div class="rule"></div>
-                <small>or</small>
-                <div class="rule"></div>
+            <div class="sample variants">
+              <div class="separator-set">
+                <div class="row">
+                  <span class="site-rule"></span>Horizontal<span class="site-rule"></span>
+                </div>
+                <div class="row">
+                  Before<span
+                    class="site-rule vertical"
+                    data-orientation="vertical"
+                    role="separator"
+                    aria-orientation="vertical"
+                  ></span
+                  >After
+                </div>
               </div>
             </div>
           </div>
+
           <div class="spec">
             <h2 translate="no">Separator</h2>
             <span>Core UI</span>
@@ -3645,10 +4131,11 @@
             A one-pixel rule separates neighboring items horizontally or vertically.
           </p>
           <p class="new">
-            Leave space for an optional label in the rule to explain what the next group contains.
+            Use horizontal rules between groups and vertical rules between inline items. Pair two
+            decorative rules with text for a labeled divider.
           </p>
         </article>
-        <article data-source="src/components/ui/icons/BrandIcon.astro">
+        <article data-source="src/components/ui/icons/BrandIcon.astro" data-shadcn="ItemMedia">
           <div class="stage current" aria-hidden="true">
             <div class="sample">
               <div class="row brands">
@@ -3659,20 +4146,28 @@
             </div>
           </div>
           <div class="stage new" aria-hidden="true">
-            <div class="sample">
-              <div class="row brands">
-                <div class="iconbox">
-                  <svg class="icon" aria-hidden="true"><use href="#i-siGithub" /></svg>
+            <div class="sample variants">
+              <div class="brand-set">
+                <div class="stack center">
+                  <span class="brand-tile"
+                    ><svg class="icon" aria-hidden="true"><use href="#i-siGithub" /></svg></span
+                  >Decorative
                 </div>
-                <div class="iconbox">
-                  <svg class="icon" aria-hidden="true"><use href="#i-siOrcid" /></svg>
+                <div class="stack center">
+                  <span class="brand-tile"
+                    ><svg class="icon" aria-hidden="true"><use href="#i-siOrcid" /></svg></span
+                  >Named
                 </div>
-                <div class="iconbox">
-                  <svg class="icon" aria-hidden="true"><use href="#i-siGooglescholar" /></svg>
+                <div class="stack center">
+                  <span class="brand-tile"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-siGooglescholar" /></svg></span
+                  >Custom size
                 </div>
               </div>
             </div>
           </div>
+
           <div class="spec">
             <h2 translate="no">BrandIcon</h2>
             <span>Core UI</span>
@@ -3681,8 +4176,9 @@
             A single-color SVG defaults to 24px and uses the surrounding text color.
           </p>
           <p class="new">
-            Center each mark in an equal square so different silhouettes share the same visual
-            weight.
+            Decorative icons accompany visible text. Standalone icons use the brand name or a custom
+            title as their accessible label. Use the optional tile for a standalone mark and a plain
+            icon inside a labeled control.
           </p>
         </article>
         <article data-source="src/components/header/SearchButton.astro">
@@ -6915,8 +7411,8 @@
         </button>
       </div>
       <p>
-        This catalog covers <b>124 components and named parts in 94 source files</b> across
-        <code>src/components</code> and <code>src/layouts</code> at
+        This catalog covers <b>122 components and named parts in 92 source files</b> across
+        <code>src/components</code> and <code>src/layouts</code>. The original source links point to
         <a
           href="https://github.com/Pittawat2542/petepittawat.dev/tree/5e544a93ef9eba87d9d67643e84f32c63bbf6f81"
           target="_blank"
@@ -6937,9 +7433,9 @@
       </p>
       <h3>How to compare</h3>
       <p>
-        Open any item to compare both versions. The illustrations use sample content and simplify
-        the source UI. The light and dark themes let you review the proposals against different
-        backgrounds.
+        Search by component or variant name. Open an item to compare both versions. The
+        illustrations use sample content and simplify the source UI. The light and dark themes let
+        you review the proposals against different backgrounds.
       </p>
       <p>
         Use <kbd>←</kbd> <kbd>→</kbd> to browse comparisons, <kbd>Esc</kbd> to close and
@@ -6963,6 +7459,7 @@
         ><code translate="no"></code>
         <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight" /></svg
       ></a>
+      <a class="source" id="shadcn" target="_blank" rel="noreferrer" hidden></a>
       <div id="comparison" aria-live="polite"></div>
       <footer>
         <button id="prev">
@@ -6988,7 +7485,7 @@
       const find = (selector, root = document) => root.querySelector(selector);
       const all = (selector, root = document) => [...root.querySelectorAll(selector)];
       const list = find('#items');
-      const search = find('input');
+      const search = find('input[type=search]');
       const drawer = find('#drawer');
       const detail = find('#detail');
       const info = find('#info');
@@ -7011,7 +7508,26 @@
         if (icon) browlineMotion.bindLogo(inspect, icon);
         const save = find('.save', el);
         inspect.setAttribute('aria-label', 'Compare ' + name);
-        const index = [name, name.replace(/([a-z])([A-Z])/g, '$1 $2'), category, path]
+        const variants = find('.variants', el)?.textContent ?? '';
+        if (variants) {
+          const hint = {
+            Button: 'Approved · 3 sizes',
+            Badge: '5 states',
+            Tooltip: '4 states',
+            Separator: '3 treatments',
+            BrandIcon: '3 sizes',
+          }[name];
+          if (hint) find('.spec span', el).append(' · ' + hint);
+        }
+        const examples = find('template.examples', el)?.content.textContent ?? '';
+        const index = [
+          variants,
+          examples,
+          name,
+          name.replace(/([a-z])([A-Z])/g, '$1 $2'),
+          category,
+          path,
+        ]
           .join(' ')
           .toLowerCase();
         return { el, name, category, index, path, save, inspect };
@@ -7022,10 +7538,17 @@
       let view = params.get('view') === 'list' ? 'list' : 'grid';
       let matches = [];
       let selected;
+      function componentName(name) {
+        if (name === 'GlassButton') return 'Button';
+        if (name === 'Chip') return 'Badge';
+        return name;
+      }
       let saved = new Set();
       let dark = false;
       try {
-        const items = JSON.parse(localStorage.getItem('pete.library.saved') || '[]');
+        const items = JSON.parse(localStorage.getItem('pete.library.saved') || '[]').map(
+          componentName
+        );
         saved = new Set(entries.filter(e => items.includes(e.name)).map(e => e.name));
         dark = localStorage.getItem('pete.library.dark') === 'true';
       } catch {
@@ -7131,17 +7654,195 @@
           }
         } else if (selected) mark(find('.save', detail), entry);
       }
+      function stateSheet(entry) {
+        if (!entry.el.dataset.shadcn) return null;
+        const sheet = document.createElement('section');
+        sheet.className = 'state-sheet new';
+        const heading = document.createElement('div');
+        heading.className = 'state-heading';
+        const title = document.createElement('h3');
+        heading.append(title);
+        const grid = document.createElement('div');
+        grid.className = 'sample';
+        const note = document.createElement('p');
+        sheet.append(heading, grid, note);
+
+        function row(label, cells, states = []) {
+          const line = document.createElement('div');
+          line.className = 'state-row';
+          const name = document.createElement('b');
+          name.textContent = label;
+          line.append(name);
+          cells.forEach((example, i) => {
+            const cell = document.createElement('div');
+            cell.className = 'state-cell';
+            if (states.length) {
+              const control = example.matches('.site-button, .site-badge')
+                ? example
+                : find('.site-button', example);
+              if (control)
+                control.dataset.preview =
+                  { Escape: 'focus', Closed: 'rest' }[states[i]] ?? states[i].toLowerCase();
+              cell.setAttribute('role', 'group');
+              cell.setAttribute('aria-label', label + ', ' + states[i]);
+              const caption = document.createElement('small');
+              caption.setAttribute('aria-hidden', 'true');
+              caption.textContent = states[i];
+              cell.append(caption);
+            }
+            cell.append(example);
+            line.append(cell);
+          });
+          grid.append(line);
+        }
+
+        function render(columns, variants, draw) {
+          grid.replaceChildren();
+          grid.style.setProperty('--columns', columns.length);
+          row('Variant', columns);
+          variants.forEach(variant =>
+            row(
+              variant,
+              columns.map(state => draw(variant, state)),
+              columns
+            )
+          );
+        }
+
+        const states = ['Rest', 'Hover', 'Focus', 'Pressed', 'Disabled'];
+        if (entry.name === 'Button') {
+          title.textContent = 'Button states · Approved';
+          note.textContent =
+            'Pinned 12 December 2026. Hover lifts the button. Pressing lowers and darkens it. Keyboard focus adds a blue ring.';
+          const picker = document.createElement('div');
+          picker.className = 'size-picker';
+          picker.setAttribute('role', 'group');
+          picker.setAttribute('aria-label', 'Button size');
+          const toggle = document.createElement('label');
+          toggle.className = 'icon-toggle';
+          const iconOnly = document.createElement('input');
+          iconOnly.type = 'checkbox';
+          toggle.append(iconOnly, 'Icon only');
+          heading.append(toggle, picker);
+          const buttons = all('.button-set .site-button', entry.el);
+          const sizes = { Small: 'sm', Default: 'default', Large: 'lg' };
+          const icon = find('[data-single-child] svg', find('template.examples', entry.el).content);
+          let currentSize = 'Default';
+          iconOnly.onchange = () => resize(currentSize);
+          function resize(size) {
+            currentSize = size;
+            for (const option of picker.children)
+              option.setAttribute('aria-pressed', String(option.textContent === size));
+            render(
+              states,
+              buttons.map(b => b.textContent),
+              variant => {
+                const example = buttons.find(b => b.textContent === variant).cloneNode(true);
+                if (size !== 'Default') example.classList.add('site-button--' + sizes[size]);
+                if (iconOnly.checked) {
+                  example.setAttribute('data-single-child', '');
+                  example.setAttribute('role', 'img');
+                  example.setAttribute('aria-label', 'Search');
+                  example.replaceChildren(icon.cloneNode(true));
+                } else example.textContent = 'Save';
+                return example;
+              }
+            );
+          }
+          for (const size of Object.keys(sizes)) {
+            const option = document.createElement('button');
+            option.textContent = size;
+            option.onclick = () => resize(size);
+            picker.append(option);
+          }
+          resize('Default');
+        } else if (entry.name === 'Badge') {
+          title.textContent = 'Badge states';
+          note.textContent =
+            'Use the rest column for static labels. Interactive states apply when a badge wraps a button or link. Success, warning and error include a status dot.';
+          const badges = all('.badge-set .site-badge', entry.el);
+          const names = badges.map(b => b.textContent.replace('# ', ''));
+          render(states, names, variant => badges[names.indexOf(variant)].cloneNode(true));
+        } else if (entry.name === 'Tooltip') {
+          title.textContent = 'Tooltip states';
+          note.textContent =
+            'Hover or focus opens the hint. Escape dismisses it while focus stays on the trigger.';
+          render(
+            ['Closed', 'Hover', 'Focus', 'Escape'],
+            ['Top', 'Right', 'Bottom', 'Left'],
+            (side, state) => {
+              const map = document.createElement('div');
+              map.className = 'tip-map';
+              const trigger = find('.tip-map .site-button', entry.el).cloneNode(true);
+
+              map.append(trigger);
+              if (state === 'Hover' || state === 'Focus') {
+                const hint = find('.tip-map .' + side.toLowerCase(), entry.el).cloneNode(true);
+                hint.textContent = 'Copy';
+                if (side === 'Top' || side === 'Left') map.prepend(hint);
+                else map.append(hint);
+              }
+              return map;
+            }
+          );
+        } else if (entry.name === 'Separator') {
+          title.textContent = 'Separator treatments';
+          note.textContent =
+            'Decorative rules are hidden from assistive technology. Semantic separators announce a boundary. A label sits between two decorative rules.';
+          render(
+            ['Decorative', 'Semantic', 'Labeled'],
+            ['Horizontal', 'Vertical'],
+            (variant, state) => {
+              const rule = document.createElement('span');
+              rule.className = 'site-rule ' + variant.toLowerCase();
+              rule.dataset.orientation = variant.toLowerCase();
+              if (state === 'Semantic') {
+                rule.setAttribute('role', 'separator');
+                rule.setAttribute('aria-orientation', variant.toLowerCase());
+              }
+              if (state !== 'Labeled') return rule;
+              const group = document.createElement('div');
+              group.className = variant === 'Vertical' ? 'stack center' : 'row';
+              group.append(rule, 'or', rule.cloneNode(true));
+              return group;
+            }
+          );
+        } else if (entry.name === 'BrandIcon') {
+          title.textContent = 'Brand icon sizes';
+          note.textContent =
+            'Decorative and named icons look the same. Only named icons announce the brand. The default size is 24 px.';
+          const icons = all('.brand-set svg', entry.el);
+          const brands = ['GitHub', 'ORCID', 'Google Scholar'];
+          render(['16 px', '24 px', '32 px'], brands, (brand, size) => {
+            const icon = icons[brands.indexOf(brand)].cloneNode(true);
+            icon.style.width = icon.style.height = size.replace(' ', '');
+            icon.removeAttribute('aria-hidden');
+            icon.setAttribute('role', 'img');
+            icon.setAttribute('aria-label', brand);
+            return icon;
+          });
+        } else return null;
+        return sheet;
+      }
       function compare(entry) {
         selected = entry;
         const index = matches.indexOf(entry);
         find('#selected').textContent = entry.name;
         find('.category', detail).textContent = entry.category;
         mark(find('.save', detail), entry);
-        const link = find('.source');
+        const link = find('.source', detail);
         link.href =
           'https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/' +
           entry.path;
         find('code', link).textContent = entry.path;
+        const base = entry.el.dataset.shadcn;
+        const reference = find('#shadcn');
+        reference.hidden = !base;
+        if (base) {
+          const slug = base === 'ItemMedia' ? 'item' : base.toLowerCase();
+          reference.href = 'https://ui.shadcn.com/docs/components/radix/' + slug;
+          reference.textContent = 'Based on shadcn/ui ' + base + ' ↗';
+        }
         const panels = ['current', 'new'].map(type => {
           const panel = document.createElement('section');
           const heading = document.createElement('h3');
@@ -7152,14 +7853,36 @@
             caption.textContent = '(illustration)';
             heading.append(caption);
           }
-          panel.append(
-            heading,
-            find('.stage.' + type, entry.el).cloneNode(true),
-            find('p.' + type, entry.el).cloneNode(true)
-          );
+          const stage = find('.stage.' + type, entry.el).cloneNode(true);
+          if (find('.variants', stage)) stage.removeAttribute('aria-hidden');
+          panel.append(heading, stage, find('p.' + type, entry.el).cloneNode(true));
           return panel;
         });
-        find('#comparison').replaceChildren(...panels);
+        const sheet = stateSheet(entry);
+        if (sheet) panels.push(sheet);
+        const examples = find('template.examples', entry.el);
+        if (examples) panels.push(examples.content.cloneNode(true));
+        const comparison = find('#comparison');
+        comparison.replaceChildren(...panels);
+        comparison.style.removeProperty('--preview-transparency');
+        const settings = find('template.glass-settings', entry.el);
+        if (settings && CSS.supports('backdrop-filter', 'blur(1px)')) {
+          const controls = settings.content.cloneNode(true);
+          const slider = find('input', controls);
+          const output = find('output', controls);
+          slider.oninput = () => {
+            const value = slider.value + '%';
+            output.value = value;
+            slider.style.setProperty(
+              '--progress',
+              (slider.valueAsNumber / Number(slider.max)) * 100 + '%'
+            );
+            slider.setAttribute('aria-valuetext', value);
+            comparison.style.setProperty('--preview-transparency', value);
+          };
+          slider.oninput();
+          find('.stage.new', comparison).after(controls);
+        }
         const icon = find('#comparison .new .mark');
         if (icon) browlineMotion.bindLogo(icon.parentElement, icon);
         find('#position').textContent = index + 1 + ' of ' + matches.length;
@@ -7237,6 +7960,7 @@
       smallScreen.addEventListener('change', positionRail);
       document.addEventListener('keydown', e => {
         if (detail.open) {
+          if (e.target.matches('input[type=range]')) return;
           if (e.key === 'ArrowRight') step(1);
           if (e.key === 'ArrowLeft') step(-1);
           return;
@@ -7257,7 +7981,7 @@
       setTheme();
       search.value = params.get('q') ?? '';
       update();
-      const initial = matches.find(e => e.name === params.get('item'));
+      const initial = matches.find(e => e.name === componentName(params.get('item')));
       if (initial) compare(initial);
     </script>
   </body>

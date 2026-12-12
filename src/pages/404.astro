@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditorialPageHero from '@/components/layout/core/EditorialPageHero.astro';
 import Container from '@/components/ui/core/Container.astro';
@@ -20,10 +21,10 @@ const destinations = [
       subtitle="This page is missing. There is still plenty to explore."
     />
     <nav class="recovery-actions" aria-label="Find your way">
-      <a href="/">
+      <a href="/" class={buttonVariants()}>
         Go to homepage <ArrowRight aria-hidden="true" />
       </a>
-      <button id="open-search" type="button">
+      <button class={buttonVariants({ variant: 'outline' })} id="open-search" type="button">
         <Search aria-hidden="true" /> Search the site
       </button>
     </nav>
@@ -63,24 +64,10 @@ const destinations = [
     gap: var(--space-4);
     margin-block: var(--space-8) var(--space-12);
   }
-  .recovery-actions :is(a, button) {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--editorial-rule);
-    border-radius: var(--editorial-control-radius);
-    color: var(--text-primary);
-    font-size: var(--type-control);
-    text-decoration: none;
-    cursor: pointer;
+  .recovery-actions :global(svg) {
+    width: 1rem;
+    height: 1rem;
   }
-  .recovery-actions :is(a, button):hover {
-    background: var(--surface-card-hover);
-    border-color: var(--border-strong);
-  }
-  .recovery-actions svg,
   .recovery-links svg {
     width: 1rem;
     height: 1rem;
@@ -114,7 +101,7 @@ const destinations = [
     font-size: var(--type-control);
     line-height: 1.75;
   }
-  :is(.recovery-links a, .recovery-actions a, .recovery-actions button):focus-visible {
+  .recovery-links a:focus-visible {
     outline: 2px solid var(--color-accent-primary);
     outline-offset: 4px;
   }

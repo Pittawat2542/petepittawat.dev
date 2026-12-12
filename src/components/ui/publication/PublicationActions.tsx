@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import {
   ArrowUpRight,
   BookOpen,
@@ -9,7 +10,7 @@ import {
   Video,
 } from 'lucide-react';
 import { memo } from 'react';
-import type { CSSProperties, FC } from 'react';
+import type { FC } from 'react';
 
 import { MeasuredOverflowRow } from '@/components/ui/cards/CardAtoms';
 import type { Publication } from '@/types';
@@ -17,7 +18,7 @@ import type { Publication } from '@/types';
 interface PublicationActionsProps {
   readonly item: Publication;
   readonly dedupedArtifacts: NonNullable<Publication['artifacts']>;
-  readonly accent: string;
+
   readonly maxVisible?: number;
   readonly detailsTrigger?: boolean;
   readonly viewportSafe?: boolean;
@@ -45,16 +46,11 @@ function getPublicationActionIcon(label: string) {
 const PublicationActionsComponent: FC<PublicationActionsProps> = ({
   item,
   dedupedArtifacts,
-  accent,
+
   maxVisible,
   detailsTrigger,
   viewportSafe,
 }) => {
-  const tint = (intensity: number) =>
-    `color-mix(in oklab, var(--card-accent) ${intensity}%, transparent)`;
-  const chipStyle = { '--card-accent': accent } as CSSProperties;
-  const actionClassName =
-    'group/link inline-flex min-w-0 items-center gap-3 rounded-[var(--radius-control)] border px-4 py-3 text-sm text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none';
   const actions = [
     ...(item.url
       ? [
@@ -77,19 +73,16 @@ const PublicationActionsComponent: FC<PublicationActionsProps> = ({
   ];
   const renderOverflow = (hiddenActionCount: number) =>
     detailsTrigger ? (
-      <button
+      <Button
         type="button"
-        className="group/link inline-flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-4 py-3 text-sm font-bold whitespace-nowrap text-[color:var(--card-accent)] transition-[transform,border-color,background-color,color,box-shadow] hover:text-white focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent-primary)] focus-visible:outline-none"
-        style={{
-          ...chipStyle,
-          borderColor: tint(58),
-          background: 'var(--color-surface)',
-        }}
+        variant="subtle"
+        size="sm"
+        className="whitespace-nowrap"
         data-details-trigger
         aria-label={`Show ${hiddenActionCount} more publication resources`}
       >
         +{hiddenActionCount} more
-      </button>
+      </Button>
     ) : null;
 
   return (
@@ -106,38 +99,25 @@ const PublicationActionsComponent: FC<PublicationActionsProps> = ({
         const Icon = getPublicationActionIcon(action.label);
 
         return (
-          <a
+          <Button
             key={action.key}
             href={action.href}
+            variant={action.href === item.url ? 'default' : 'outline'}
+            size="sm"
+            className="min-w-0"
             target={action.isExternal ? '_blank' : undefined}
             rel={action.isExternal ? 'noopener noreferrer' : undefined}
-            className={actionClassName}
-            style={{
-              ...chipStyle,
-              borderColor: tint(24),
-              background: 'var(--color-surface)',
-            }}
+            autoIcon={false}
             aria-label={action.ariaLabel}
           >
-            <Icon
-              size={16}
-              aria-hidden="true"
-              className="flex-shrink-0 transition-transform motion-safe:group-hover/link:scale-[1.02]"
-            />
-            <span className="min-w-0 font-semibold tracking-[0.02em] wrap-anywhere">
-              {action.label}
-            </span>
-            <span
-              title={action.isExternal ? 'External link' : 'Internal link'}
-              className="ml-auto inline-flex items-center text-white/40 transition-transform group-hover/link:text-white motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5"
-            >
-              {action.isExternal ? (
-                <ExternalLink size={13} aria-hidden="true" />
-              ) : (
-                <ArrowUpRight size={13} aria-hidden="true" />
-              )}
-            </span>
-          </a>
+            <Icon size={16} aria-hidden="true" />
+            <span className="min-w-0 wrap-anywhere">{action.label}</span>
+            {action.isExternal ? (
+              <ExternalLink size={13} aria-hidden="true" />
+            ) : (
+              <ArrowUpRight size={13} aria-hidden="true" />
+            )}
+          </Button>
         );
       }}
       renderOverflow={renderOverflow}
@@ -150,7 +130,6 @@ export const PublicationActions = memo(PublicationActionsComponent, (prevProps, 
   return (
     prevProps.item === nextProps.item &&
     prevProps.dedupedArtifacts === nextProps.dedupedArtifacts &&
-    prevProps.accent === nextProps.accent &&
     prevProps.maxVisible === nextProps.maxVisible &&
     prevProps.detailsTrigger === nextProps.detailsTrigger &&
     prevProps.viewportSafe === nextProps.viewportSafe

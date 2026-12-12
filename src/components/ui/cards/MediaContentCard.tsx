@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import { BlogCardOverlays } from '@/components/ui/blog/BlogCardOverlays';
 import '@/styles/components/media-card.css';
 import { cn, createAccentStyle } from '@/lib/utils';
@@ -69,14 +70,15 @@ export default function MediaContentCard({
       {footer || detailsTitle ? (
         <div className={cn('media-card__footer', footerClassName)}>
           {detailsTitle && (
-            <button
+            <Button
+              variant="outline"
               type="button"
               className="media-card__details"
               data-details-trigger
               aria-label={`View details for ${detailsTitle}`}
             >
               View details <ArrowRight size={16} aria-hidden="true" />
-            </button>
+            </Button>
           )}
           {footer}
         </div>

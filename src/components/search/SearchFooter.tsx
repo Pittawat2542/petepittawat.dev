@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
 import { CornerDownLeft, ArrowUp, ArrowDown } from 'lucide-react';
@@ -51,9 +52,9 @@ const SearchFooterComponent: FC<SearchFooterProps> = ({
       </div>
       <div className="flex items-center gap-3">
         {onShowMore && (
-          <button type="button" className="search-type-chip min-h-11" onClick={onShowMore}>
+          <Button type="button" variant="outline" size="sm" onClick={onShowMore}>
             Show more
-          </button>
+          </Button>
         )}
         <span role="status" className="text-muted-foreground font-mono font-medium tabular-nums">
           {hasQuery &&

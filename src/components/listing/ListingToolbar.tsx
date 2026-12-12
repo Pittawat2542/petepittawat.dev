@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/navigation/Button';
 import { ChevronDown, Filter, Search, Calendar } from 'lucide-react';
 import SearchInput from '@/components/ui/interaction/SearchInput';
 import BlogLanguageSwitcher from '@/components/ui/blog/BlogLanguageSwitcher';
@@ -97,8 +98,9 @@ export default function ListingToolbar({
               staticControls
             />
           </div>
-          <button
+          <Button
             type="button"
+            variant="outline"
             className="editorial-filter-toggle"
             aria-expanded="false"
             aria-controls="listing-filters"
@@ -114,7 +116,7 @@ export default function ListingToolbar({
             >
               {initialTags.length}
             </span>
-          </button>
+          </Button>
         </div>
         <div className="static-toolbar-tools grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
           {blog && (
@@ -154,22 +156,23 @@ export default function ListingToolbar({
       <div data-active-filters hidden={!initialTags.length} className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <span className="editorial-control-label">Active filters</span>
-          <button type="button" data-clear-all className="text-xs text-white/60">
+          <Button type="button" variant="subtle" size="sm" data-clear-all>
             Clear all
-          </button>
+          </Button>
         </div>
-        <div data-active-chips className="flex flex-wrap gap-2">
+        <div data-active-chips className="flex flex-wrap gap-3">
           {initialTags.map(tag => (
-            <button
+            <Button
               key={tag}
               type="button"
               data-remove-key="tag"
               data-remove-value={tag}
-              className="static-active-chip"
+              variant="outline"
+              size="sm"
               aria-label={`Remove tag ${tag}`}
             >
               {tag} ×
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -194,9 +197,9 @@ export default function ListingToolbar({
                   {key.slice(1)}
                 </span>
                 {index === 0 && (
-                  <button type="button" data-clear-all className="editorial-filter-clear">
+                  <Button type="button" variant="subtle" size="sm" data-clear-all>
                     Clear all
-                  </button>
+                  </Button>
                 )}
               </div>
               {select(key, `Filter by ${key}`, [
@@ -212,9 +215,9 @@ export default function ListingToolbar({
         <div className="editorial-filter-group editorial-filter-group--tags">
           <div className="editorial-filter-group__heading">
             <span className="editorial-control-label">Tags</span>
-            <button type="button" data-clear-tags className="text-xs text-white/60">
+            <Button type="button" variant="subtle" size="sm" data-clear-tags>
               Clear tags
-            </button>
+            </Button>
           </div>
           <button
             type="button"

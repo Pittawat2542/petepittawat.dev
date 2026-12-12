@@ -27,16 +27,6 @@
   font-size: var(--type-body);
   line-height: var(--leading-body);
 }
-.research-map-teaser__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 2.75rem;
-  color: var(--color-accent-primary);
-  font-size: var(--type-control);
-  font-weight: 600;
-  text-decoration: none;
-}
 .research-map-teaser__link svg {
   width: 1rem;
   height: 1rem;

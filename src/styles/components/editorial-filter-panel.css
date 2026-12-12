@@ -40,15 +40,6 @@
   margin-block-end: var(--space-2);
 }
 
-.editorial-filter-clear {
-  color: var(--filter-pane-control-muted);
-  font-size: var(--type-caption);
-}
-
-.editorial-filter-clear:hover {
-  color: var(--white);
-}
-
 .editorial-filter-chip-list {
   gap: var(--space-2) var(--space-2);
 }
