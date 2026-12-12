@@ -2,7 +2,7 @@ import '@/styles/components/related-posts.css';
 import { memo, type FC } from 'react';
 import type { BlogPost } from '@/types';
 import type { SuggestedReadingResult } from '@/lib/blog-recommendations';
-import { getBlogPostPath } from '@/lib/blog-translations';
+import { getBlogPostDestination } from '@/lib/blog-translations';
 import FormattedDate from './FormattedDate';
 
 interface RelatedPostsProps {
@@ -32,7 +32,11 @@ const RelatedPostsComponent: FC<RelatedPostsProps> = ({ suggestions }) => {
                 ? String(dateValue)
                 : undefined;
           const isPrimarySeriesCard = isSeriesLed && index === 0;
-          const cueLabel = isPrimarySeriesCard ? 'Continue' : 'Read article';
+          const cueLabel = p.data.externalUrl
+            ? 'Read original'
+            : isPrimarySeriesCard
+              ? 'Continue'
+              : 'Read article';
 
           return (
             <li
@@ -40,7 +44,7 @@ const RelatedPostsComponent: FC<RelatedPostsProps> = ({ suggestions }) => {
               className={`article-related-card ${isPrimarySeriesCard ? 'article-related-card--primary' : 'article-related-card--secondary'}`}
             >
               <a
-                href={getBlogPostPath(p)}
+                href={getBlogPostDestination(p)}
                 className="article-related-link"
                 aria-label={`${cueLabel}: ${p.data.title}`}
               >

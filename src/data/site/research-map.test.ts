@@ -15,6 +15,36 @@ import {
 
 const REPO_ROOT = process.cwd();
 
+test('external research starting points lead to the original article', () => {
+  const [theme] = resolveResearchThemeArtifacts(
+    RESEARCH_THEMES.filter(t => t.id === 'agentic-systems'),
+    {
+      blogPosts: [
+        {
+          data: {
+            slug: 'agentic-workflows-en',
+            routeSlug: 'agentic-workflows',
+            lang: 'en',
+            externalUrl: 'https://example.com/writing/workflows',
+            title: 'Workflows',
+            excerpt: 'Workflows for agents',
+            tags: ['AI'],
+            pubDate: new Date('2025-12-08'),
+          },
+        },
+      ],
+      projects,
+      publications,
+      talks,
+    }
+  );
+  assert.equal(theme?.startHere?.href, 'https://example.com/writing/workflows');
+  assert.equal(
+    theme?.artifacts.find(item => item.type === 'blog')?.href,
+    'https://example.com/writing/workflows'
+  );
+});
+
 test('research map exposes the canonical four homepage research pillars', () => {
   assert.deepEqual(
     RESEARCH_THEMES.map(theme => theme.id),

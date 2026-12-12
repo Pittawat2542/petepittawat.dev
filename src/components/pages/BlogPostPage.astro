@@ -5,6 +5,7 @@ import BlogPost from '@/layouts/BlogPost.astro';
 import { getSuggestedReading } from '@/lib/blog-recommendations';
 import {
   getBlogPostLanguageState,
+  getBlogPostDestination,
   getBlogPostPath,
   getPreferredBlogPosts,
   getBlogPostRouteSlug,
@@ -18,7 +19,7 @@ interface Props {
 
 const { post } = Astro.props as Props;
 const { Content } = await render(post);
-const { readingTimeMin } = estimateReadingMetrics(post.body || '');
+const metrics = post.data.externalUrl ? {} : estimateReadingMetrics(post.body ?? '');
 
 const all = (await getCollection('blog')) as CollectionEntry<'blog'>[];
 const groupedPosts = groupBlogPostsByTranslation(all);
@@ -36,10 +37,19 @@ const alternateLanguages = languageState.alternate
   {...post.data}
   slug={getBlogPostRouteSlug(post)}
   lang={post.data.lang}
-  readingTimeMin={readingTimeMin}
+  {...metrics}
   languageState={languageState}
   alternateLanguages={alternateLanguages}
 >
+  {post.data.externalUrl && (
+    <p>
+      <a href={getBlogPostDestination(post)}>
+        {post.data.lang === 'th' ? 'อ่านบทความฉบับเต็มที่' : 'Read the original article on'}{' '}
+        {new URL(post.data.externalUrl).hostname}
+        <span aria-hidden="true"> ↗</span>
+      </a>
+    </p>
+  )}
   <Content />
 
   <Fragment slot="after">

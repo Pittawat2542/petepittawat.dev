@@ -5,7 +5,7 @@ import '@/styles/components/editorial-directory.css';
 import FormattedDate from '@/components/content/FormattedDate';
 import { SITE_CONFIG } from '@/lib/constants';
 import {
-  getBlogPostPath,
+  getBlogPostDestination,
   getPreferredBlogPosts,
   groupBlogPostsByTranslation,
 } from '@/lib/blog-translations';
@@ -68,7 +68,7 @@ allSeries.sort((a, b) => {
             <ol>
               {series.posts.map((post, index) => (
                 <li>
-                  <a href={getBlogPostPath(post)}>
+                  <a href={getBlogPostDestination(post)}>
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     <div>
                       <h3>{post.data.title}</h3>
@@ -80,7 +80,7 @@ allSeries.sort((a, b) => {
               ))}
             </ol>
             {firstPost && (
-              <a class="series-directory__link" href={getBlogPostPath(firstPost)}>
+              <a class="series-directory__link" href={getBlogPostDestination(firstPost)}>
                 Start reading <ArrowRight aria-hidden="true" />
               </a>
             )}

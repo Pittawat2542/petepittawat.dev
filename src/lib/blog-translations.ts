@@ -8,6 +8,7 @@ export type BlogTranslationPostLike = {
     routeSlug?: string | undefined;
     lang: BlogTranslationLocale;
     translationId?: string | undefined;
+    externalUrl?: string | undefined;
   };
 };
 
@@ -148,4 +149,9 @@ export function getBlogPostRouteSlug(post: Pick<BlogTranslationPostLike, 'data'>
 export function getBlogPostPath(post: Pick<BlogTranslationPostLike, 'data'>) {
   const publicSlug = getBlogPostRouteSlug(post);
   return post.data.lang === 'th' ? `/th/blog/${publicSlug}/` : `/blog/${publicSlug}/`;
+}
+
+/** Discovery links lead to the publisher. Canonical and language links keep their local paths. */
+export function getBlogPostDestination(post: Pick<BlogTranslationPostLike, 'data'>) {
+  return post.data.externalUrl ?? getBlogPostPath(post);
 }

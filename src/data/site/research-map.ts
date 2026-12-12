@@ -1,11 +1,8 @@
-import { getBlogPostPath } from '../../lib/blog-translations.ts';
+import { getBlogPostDestination } from '../../lib/blog-translations.ts';
 import { slugify } from '../../lib/slug.ts';
 
 export type ResearchThemeId =
-  | 'behavior-shaping'
-  | 'evaluation'
-  | 'reasoning-models'
-  | 'agentic-systems';
+  'behavior-shaping' | 'evaluation' | 'reasoning-models' | 'agentic-systems';
 
 export type ResearchArtifactType = 'blog' | 'project' | 'publication' | 'talk';
 
@@ -56,13 +53,13 @@ interface ResearchBlogPost {
   readonly id?: string;
   readonly slug?: string;
   readonly data?: {
-    readonly slug?: string | undefined;
+    readonly slug: string;
     readonly routeSlug?: string | undefined;
     readonly title: string;
     readonly excerpt: string;
     readonly tags: readonly string[];
     readonly pubDate: Date;
-    readonly lang?: 'en' | 'th' | undefined;
+    readonly lang: 'en' | 'th';
     readonly externalUrl?: string | undefined;
   };
   readonly title?: string | undefined;
@@ -305,7 +302,7 @@ function resolveBlogArtifact(
     return {
       type: 'blog',
       title: post.data.title,
-      href: getBlogPostPath(post as Parameters<typeof getBlogPostPath>[0]),
+      href: getBlogPostDestination({ data: post.data }),
       description: post.data.excerpt,
       meta: 'Blog post',
       tags: post.data.tags,
@@ -353,7 +350,7 @@ function resolvePublicationArtifact(
   return {
     type: 'publication',
     title: publication.title,
-    href: `/publications#pub-${slugify(publication.title)}-${publication.year}`,
+    href: `/publications#publication-${slugify(publication.title)}-${publication.year}`,
     description: publication.abstract ?? publication.venue,
     meta: `${publication.year} · ${publication.type} · ${publication.venue}`,
     tags: publication.tags,

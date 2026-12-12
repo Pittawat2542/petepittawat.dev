@@ -211,7 +211,7 @@ Key เป็นหนึ่งใน optional attribute ที่เราจ�
 - **`ValueKey`** เป็น Key ที่เรียบง่ายที่สุด เหมาะสำหรับใช้เวลาที่เรามั่นใจว่าค่าที่ส่งมาให้ของใน List นั้น ๆ Unique
 - **`ObjectKey`** หาก Value ของเรามาเป็น Object ที่อาจจะมี attribute ซ้ำกัน ในกรณีนี้เราสามารถสร้าง Key โดยการยัด Object ทั้งก้อนลงไปได้เลย
 - **`UniqueKey`** ถ้าหากเราไม่มั่นใจว่าเราจะได้ Value ที่มีความ Unique ตลอดไปมั้ย เราสามารถใช้เจ้า UniqueKey ซึ่งจะการันตีความ Unique ให้เราได้ ข้อควรระวัง คือ หาก เราสร้าง `UniqueKey` ใน build method ทุก ๆ ครั้งที่ build ค่าของ `UniqueKey` ของ Widget ตัวเดิมจะเปลี่ยนไป! ดังนั้นหากต้องการค่าเดิมเสมอสำหรับ Widget ตัวเดิม เราควรสร้าง `UniqueKey` นอก build method นั่นเอง
-- **`PageStorageKey`** เป็น Key ที่มีความพิเศษ เพราะ Key ตัวนี้มักจะถูกใช้กับ List เพื่อจดจำค่าตำแหน่งการ Scroll ของผู้ใช้ สามารถอ่านเพิ่มเติมเกี่ยวกับเรื่องนี้ได้ที่ [Flutter: จดจำตำแหน่งการ Scroll ใน ListView ด้วย PageStorageKey](/blog/flutter-save-scroll-position-listview/)
+- **`PageStorageKey`** เป็น Key ที่มีความพิเศษ เพราะ Key ตัวนี้มักจะถูกใช้กับ List เพื่อจดจำค่าตำแหน่งการ Scroll ของผู้ใช้ สามารถอ่านเพิ่มเติมเกี่ยวกับเรื่องนี้ได้ที่ [Flutter: จดจำตำแหน่งการ Scroll ใน ListView ด้วย PageStorageKey](/th/blog/flutter-save-scroll-position-listview/)
 - **`GlobalKeys`** เป็นอีกหนึ่ง Key ที่ค่อนข้างพิเศษ เพราะ Key ตัวนี้จะทำให้ State นั้นผูกกับ Widget ของเรา ไม่ว่าเราจะย้าย Widget นั้นไปอยู่ตรงไหนในแอป! ซึ่งเราอาจนำมาประยุกต์ใช้ในกรณีที่เราต้องการ Global variable ได้เช่นกัน
 
 ---
