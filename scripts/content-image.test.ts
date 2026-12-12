@@ -10,6 +10,8 @@ import sharp from 'sharp';
 
 import {
   createCardVisualHash,
+  getCardVisualPath,
+  renderCardVisualSvg,
   resolveCardVisualSpec,
   toProjectCardVisualInput,
 } from '../src/lib/card-visual/index.ts';
@@ -36,7 +38,7 @@ test('vector covers are downsampled to the required dimensions', async () => {
   assert.equal(metadata.format, 'webp');
 });
 
-test('card generator refreshes changed PNGs, skips unchanged inputs, and restores the fallback', async () => {
+test('card generator uses abstract SVGs even with legacy PNGs and caches unchanged artwork', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'cover-generator-'));
   const project = { title: 'Cover Test', tags: ['AI'], year: 2026 };
   const spec = resolveCardVisualSpec(toProjectCardVisualInput(project));
@@ -67,12 +69,25 @@ test('card generator refreshes changed PNGs, skips unchanged inputs, and restore
     await run();
     const firstManifest = await readManifest();
     const firstImage = await fs.readFile(outputPath);
+    const lightPath = path.join(root, 'public', getCardVisualPath(spec, 'light'));
+    const lightImage = await fs.readFile(lightPath);
+    assert.notDeepEqual(lightImage, firstImage);
+    assert.deepEqual(
+      lightImage,
+      await renderCoverWebp(Buffer.from(renderCardVisualSvg(spec, 'light')), true)
+    );
     const dimensions = await sharp(firstImage).metadata();
     assert.equal(dimensions.width, 1200);
     assert.equal(dimensions.height, 630);
 
+    await execFileAsync(process.execPath, [script.pathname, '--export-svg'], { cwd: root });
+    const preview = path.join(root, 'output/card-visuals/projects', spec.slug + '.svg');
+    assert.equal(await fs.readFile(preview, 'utf8'), renderCardVisualSvg(spec));
+    assert.deepEqual(await readManifest(), firstManifest);
+    assert.deepEqual(await fs.readFile(outputPath), firstImage);
+
     const skipped = await run();
-    assert.match(skipped.stdout, /0 generated, 1 skipped/);
+    assert.match(skipped.stdout, /0 generated, 2 skipped/);
     assert.deepEqual(await readManifest(), firstManifest);
 
     // Older exports keep their bytes and timestamps while gaining source tracking.
@@ -84,7 +99,7 @@ test('card generator refreshes changed PNGs, skips unchanged inputs, and restore
       })
     );
     const migrated = await run();
-    assert.match(migrated.stdout, /0 generated, 1 skipped/);
+    assert.match(migrated.stdout, /1 generated, 1 skipped/);
     const migratedManifest = await readManifest();
     assert.equal(migratedManifest[spec.manifestKey].generatedAt, legacyDate);
     assert.ok(migratedManifest[spec.manifestKey].inputHash);
@@ -93,33 +108,31 @@ test('card generator refreshes changed PNGs, skips unchanged inputs, and restore
     // An export-version change alone is optional; --refresh explicitly opts in.
     migratedManifest[spec.manifestKey].hash = 'older-export-settings';
     await fs.writeFile(manifestPath, JSON.stringify(migratedManifest));
-    assert.match((await run()).stdout, /0 generated, 1 skipped/);
+    assert.match((await run()).stdout, /0 generated, 2 skipped/);
     const refreshed = await execFileAsync(process.execPath, [script.pathname, '--refresh'], {
       cwd: root,
     });
-    assert.match(refreshed.stdout, /1 generated, 0 skipped/);
+    assert.match(refreshed.stdout, /2 generated, 0 skipped/);
     assert.equal(
       (await readManifest())[spec.manifestKey].hash,
       firstManifest[spec.manifestKey].hash
     );
 
     await writeSource('#b7492f');
-    await run();
-    assert.notEqual(
-      (await readManifest())[spec.manifestKey].hash,
-      firstManifest[spec.manifestKey].hash
-    );
-    assert.notDeepEqual(await fs.readFile(outputPath), firstImage);
-
+    assert.match((await run()).stdout, /0 generated, 2 skipped/);
+    assert.deepEqual(await fs.readFile(outputPath), firstImage);
     await fs.rm(sourcePath);
-    await run();
-    const fallbackImage = await fs.readFile(outputPath);
-    assert.notDeepEqual(fallbackImage, firstImage);
-    const fallbackSkipped = await run();
-    assert.match(fallbackSkipped.stdout, /0 generated, 1 skipped/);
+    assert.match((await run()).stdout, /0 generated, 2 skipped/);
+    await fs.rm(lightPath);
+    assert.match((await run()).stdout, /1 generated, 1 skipped/);
+    assert.deepEqual(await fs.readFile(lightPath), lightImage);
     await fs.rm(outputPath);
-    await run();
-    assert.deepEqual(await fs.readFile(outputPath), fallbackImage);
+    assert.match((await run()).stdout, /1 generated, 1 skipped/);
+    assert.deepEqual(await fs.readFile(outputPath), firstImage);
+    assert.deepEqual(
+      firstImage,
+      await renderCoverWebp(Buffer.from(renderCardVisualSvg(spec)), true)
+    );
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }

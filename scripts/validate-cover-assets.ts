@@ -6,6 +6,9 @@ import sharp from 'sharp';
 
 import { getBlogOgImagePath, type BlogCoverLocale } from '../src/lib/blog-cover/index.ts';
 import {
+  blogCardSpec,
+  cardVisualModes,
+  getCardVisualPath,
   resolveCardVisualSpec,
   toProjectCardVisualInput,
   toPublicationCardVisualInput,
@@ -21,6 +24,7 @@ const TALKS_FILE = path.join(ROOT, 'src', 'content', 'talks', 'talks.json');
 
 export type BlogFrontmatter = {
   title: string;
+  translationKey: string;
   lang: BlogCoverLocale;
   routeSlug: string;
   coverImage: string;
@@ -102,6 +106,20 @@ async function validateBlogCoverReferences() {
   }
 }
 
+export async function blogCardSources() {
+  const sources = new Map<string, string>();
+  for await (const file of fs.glob('src/content/blog/**/*.{md,mdx}', { cwd: ROOT })) {
+    const post = extractBlogFrontmatter(await fs.readFile(path.join(ROOT, file), 'utf8'));
+    if (!post) throw new Error(`Missing blog cover metadata in ${file}`);
+    const source = path.resolve(ROOT, path.dirname(file), post.coverImage);
+    if (!sources.has(post.translationKey) || post.lang === 'en')
+      sources.set(post.translationKey, source);
+  }
+  return [...sources.keys()]
+    .sort()
+    .map(key => ({ spec: blogCardSpec(key), source: sources.get(key) }));
+}
+
 async function validateCardVisualReferences() {
   const [projects, publications, talks] = await Promise.all([
     readJsonArray<ProjectJson>(PROJECTS_FILE),
@@ -110,19 +128,22 @@ async function validateCardVisualReferences() {
   ]);
 
   const specs = [
+    ...(await blogCardSources()).map(entry => entry.spec),
     ...projects.map(item => resolveCardVisualSpec(toProjectCardVisualInput(item))),
     ...publications.map(item => resolveCardVisualSpec(toPublicationCardVisualInput(item))),
     ...talks.map(item => resolveCardVisualSpec(toTalkCardVisualInput(item))),
   ];
 
   for (const spec of specs) {
-    const imagePath = path.join(PUBLIC_DIR, spec.imagePath.replace(/^\//, ''));
-    await assertImageDimensions(
-      imagePath,
-      1200,
-      630,
-      `Card visual invalid for ${spec.collection}:${spec.slug}`
-    );
+    for (const mode of cardVisualModes) {
+      const imagePath = path.join(PUBLIC_DIR, getCardVisualPath(spec, mode));
+      await assertImageDimensions(
+        imagePath,
+        1200,
+        630,
+        `Card visual invalid for ${spec.manifestKey} (${mode})`
+      );
+    }
   }
 }
 
@@ -159,6 +180,8 @@ export function extractBlogFrontmatter(content: string): BlogFrontmatter | undef
 
   return {
     title,
+    translationKey:
+      readScalar(frontmatter, 'translationId') ?? readScalar(frontmatter, 'slug') ?? routeSlug,
     lang,
     routeSlug,
     coverImage,

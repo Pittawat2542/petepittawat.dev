@@ -1,5 +1,9 @@
+import { Buffer } from 'node:buffer';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import process from 'node:process';
+
+import { blogCardSources } from './validate-cover-assets.ts';
 
 import {
   createContentImageHash,
@@ -8,6 +12,8 @@ import {
 } from './content-image.ts';
 
 import {
+  cardVisualModes,
+  getCardVisualPath,
   createCardVisualHash,
   renderCardVisualSvg,
   resolveCardVisualSpec,
@@ -56,35 +62,57 @@ async function generate() {
   ]);
 
   const specs = [
+    ...(await blogCardSources()).map(entry => entry.spec),
     ...projects.map(item => resolveCardVisualSpec(toProjectCardVisualInput(item))),
     ...publications.map(item => resolveCardVisualSpec(toPublicationCardVisualInput(item))),
     ...talks.map(item => resolveCardVisualSpec(toTalkCardVisualInput(item))),
   ];
 
+  const variants = specs.flatMap(spec =>
+    cardVisualModes.map(mode => ({
+      spec,
+      mode,
+      imagePath: getCardVisualPath(spec, mode),
+      key: mode === 'dark' ? spec.manifestKey : spec.manifestKey + ':light',
+    }))
+  );
+
+  // Preview all artwork without changing published images or cache entries.
+  if (process.argv.includes('--export-svg')) {
+    const directory = path.join(ROOT, 'output', 'card-visuals');
+    for (const { spec, mode, imagePath } of variants) {
+      const folder = path.join(directory, spec.collection);
+      await fs.mkdir(folder, { recursive: true });
+      await fs.writeFile(
+        path.join(folder, path.basename(imagePath, '.webp') + '.svg'),
+        renderCardVisualSvg(spec, mode)
+      );
+    }
+    console.log(`Exported ${variants.length} SVGs to ${directory}`);
+    return;
+  }
+
   const updatedManifest: CardVisualManifest = {};
   let generatedCount = 0;
   let skippedCount = 0;
 
-  for (const spec of specs) {
-    const outPath = path.join(PUBLIC_DIR, spec.imagePath.replace(/^\//, ''));
-    const sourcePngPath = outPath.replace(/\.webp$/, '.png');
-    const hasSourcePng = await exists(sourcePngPath);
-    const source = hasSourcePng
-      ? await fs.readFile(sourcePngPath)
-      : Buffer.from(renderCardVisualSvg(spec));
+  for (const { spec, mode, imagePath, key } of variants) {
+    const outPath = path.join(PUBLIC_DIR, imagePath.replace(/^\//, ''));
+    const source = Buffer.from(renderCardVisualSvg(spec, mode));
     const hash = createContentImageHash(source, createCardVisualHash(spec));
     const inputHash = createContentImageInputHash(source, createCardVisualHash(spec));
     const fileExists = await exists(outPath);
-    const previous = manifest[spec.manifestKey];
+    const previous = manifest[key];
     const unchangedInput = previous?.inputHash
       ? previous.inputHash === inputHash
-      : previous?.hash === createCardVisualHash(spec) || previous?.hash === hash;
+      : (mode === 'dark' && previous?.hash === createCardVisualHash(spec)) ||
+        previous?.hash === hash;
     const isStale = !fileExists || !unchangedInput || process.argv.includes('--refresh');
-    const previousGeneratedAt = manifest[spec.manifestKey]?.generatedAt;
+    const previousGeneratedAt = manifest[key]?.generatedAt;
 
     if (isStale) {
       await fs.mkdir(path.dirname(outPath), { recursive: true });
-      await fs.writeFile(outPath, await renderCoverWebp(source, !hasSourcePng));
+      await fs.writeFile(outPath, await renderCoverWebp(source, true));
       generatedCount += 1;
       console.log(`Card visual generated: ${path.relative(ROOT, outPath)}`);
     } else {
@@ -92,7 +120,7 @@ async function generate() {
       console.log(`Card visual skipped: ${path.relative(ROOT, outPath)}`);
     }
 
-    updatedManifest[spec.manifestKey] = {
+    updatedManifest[key] = {
       hash: !isStale && previous ? previous.hash : hash,
       inputHash,
       generatedAt: !isStale && previousGeneratedAt ? previousGeneratedAt : new Date().toISOString(),

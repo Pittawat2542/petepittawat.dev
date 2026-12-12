@@ -1,517 +1,1632 @@
 {
+  "blog:3x3-the-life-changing-concepts": {
+    "hash": "8152bc63cb3540e4bb3d78c12cb648a519a098c6aea2dfd6c7eeceb87575d31e",
+    "inputHash": "0bf4f37ef1ce457dc3ac0e76b592d74afe2c8e2af027401bae227b50c91183b1",
+    "generatedAt": "2026-12-12T17:52:50.024Z"
+  },
+  "blog:3x3-the-life-changing-concepts:light": {
+    "hash": "fe382439fd689d46dca97c08f1c4f575e23d74c99011a0320685336cbbbf28ee",
+    "inputHash": "a9a9d7d50c3fac40f741b51bc3317fe5cbdd4407ba061de67539e8f45127d1cd",
+    "generatedAt": "2026-12-12T17:52:50.162Z"
+  },
+  "blog:agentic-workflows": {
+    "hash": "c925023e9610d9b8058d24c87affdfee61ff2fdd613a8b89d12c3b9f9abc6096",
+    "inputHash": "c32f84f7ba6fe9a06af8afa2a869f8a892697ee0f5a18fceb260b74ec3f7d564",
+    "generatedAt": "2026-12-12T17:52:50.294Z"
+  },
+  "blog:agentic-workflows:light": {
+    "hash": "3bb2b8386109cd9158a0609e27dc7d43d510c772b0d49fe5ab4c6bbd056a56ba",
+    "inputHash": "27d6cc4f531787229df120433d49e5606bcc5f9e765e23c7174c8db8a4d47d77",
+    "generatedAt": "2026-12-12T17:52:50.425Z"
+  },
+  "blog:ai-collaborator": {
+    "hash": "72d3cd05c62cd409c6cbee945ce24509ca2448a3c0afa75be309ccf27c07d204",
+    "inputHash": "7406984f12fdd528c7e6008dc30700e11972467aa6ef820183a50c0ea56b8a5e",
+    "generatedAt": "2026-12-12T17:52:50.555Z"
+  },
+  "blog:ai-collaborator:light": {
+    "hash": "9b90b660618ebc6cee5c720d782ce0c8cf27bed439f393649770ca983a0dfc99",
+    "inputHash": "70ff4bac9afc058a88931c0f071a0562aaf7b3c8c4bf70472b49440dc252feb8",
+    "generatedAt": "2026-12-12T17:52:50.684Z"
+  },
+  "blog:basic-principles-to-write-good-code": {
+    "hash": "d27830832349ded7849a7681ee40e18bff14ec551d021004159a83421b962d13",
+    "inputHash": "40c9bfd375e0b259366b553b9fec9b450b2cb821ec04f1e706de4a584b883ed5",
+    "generatedAt": "2026-12-12T17:52:50.837Z"
+  },
+  "blog:basic-principles-to-write-good-code:light": {
+    "hash": "1adf876400c346f8c6c2ab3a047c299cc06d23acb625c3fd37655818ba162de2",
+    "inputHash": "f07722b47377ea366ee5f05148b4d0f8a65f61b4f6b0bdd30d6d7827e6e97898",
+    "generatedAt": "2026-12-12T17:52:50.997Z"
+  },
+  "blog:casting-vs-coercing": {
+    "hash": "bfe95464ce0cd69ef009dbcd87e395f2877660424fb9b05130eadd570622fb0e",
+    "inputHash": "3a676c63b9e704d69af3173f3b64853ce52c253bbd5681723cec9ebd0d52a362",
+    "generatedAt": "2026-12-12T17:52:51.167Z"
+  },
+  "blog:casting-vs-coercing:light": {
+    "hash": "6a4fe8eb4358362328e9188df77aa57a22969c24a5cb04ff92e852d043cbce45",
+    "inputHash": "7e8925262a8288e43ce92959b050f6f245665fc0ad72fac76fbae1839e0c1876",
+    "generatedAt": "2026-12-12T17:52:51.326Z"
+  },
+  "blog:clustering": {
+    "hash": "c885e496bf7ca25ac540ef7bf3500f5bb549dd63ec276e5720aadb2e9f2b349c",
+    "inputHash": "7de27081422cdd40a956469e1b1bfbc2ee865df4f08bf9778869e5cf760a141e",
+    "generatedAt": "2026-12-12T17:52:51.477Z"
+  },
+  "blog:clustering:light": {
+    "hash": "c82f76b8a171690e79bcc2b758b664247b1f4139eb5332fa9abb876fddec9b76",
+    "inputHash": "fc023a750bd5da510282427465f03c5ae361e5bc207fe1432c059c2ccb329560",
+    "generatedAt": "2026-12-12T17:52:51.630Z"
+  },
+  "blog:dart-cascade-notation": {
+    "hash": "33b1b3d60277904ef5886829943d1a3574bc0d7d887700cd93e0338b0854697f",
+    "inputHash": "771781107bd1badbcd387f0d1a31f06d7dada9753bc704e87d0116404f19a65a",
+    "generatedAt": "2026-12-12T17:52:51.809Z"
+  },
+  "blog:dart-cascade-notation:light": {
+    "hash": "19f48b8eeff6692ace744feaa7bde892a604917dfafb6c76248ed6bdfb8a7d69",
+    "inputHash": "365fe09b54af6cf9b33852f38befbf21853f07a9955bc54825c5cc9e904938a7",
+    "generatedAt": "2026-12-12T17:52:51.991Z"
+  },
+  "blog:dart-exception-vs-error": {
+    "hash": "fe80a41b38ebd552a1502a07d823ad3ffd91faf2a33b37ad0eb719ff1c217a51",
+    "inputHash": "36a841d77c36f635bff65efadf8a1845a5a33d4b927c3baf7720500a3fea2329",
+    "generatedAt": "2026-12-12T17:52:52.143Z"
+  },
+  "blog:dart-exception-vs-error:light": {
+    "hash": "c84d1328b09bcd451efa7e8dc47f1ae7d3086fa8d2f4e4e458ff29143e0980b0",
+    "inputHash": "fa7b9fde0e4d06a5eaf3d8b1e451ae562d905feab3ec56544ca252bec83047e3",
+    "generatedAt": "2026-12-12T17:52:52.309Z"
+  },
+  "blog:dart-extension-methods": {
+    "hash": "e564e3fb80d0ada08ea2275d4f97de8f89cf1fa4bdfe7acab97cb26388e67a23",
+    "inputHash": "949240de957c4aa41a9660f3e001005b4beccbc4144483448085a8ce99ac84a6",
+    "generatedAt": "2026-12-12T17:52:52.456Z"
+  },
+  "blog:dart-extension-methods:light": {
+    "hash": "17a6db9987ae51122b6263676dc5b1c37bb4420ee1af59a4cbb494a6578b0e73",
+    "inputHash": "2e5f091db88edfe8cc244cdc0d92df5b528eb78c404f66e23ec8b955f803d9c5",
+    "generatedAt": "2026-12-12T17:52:52.682Z"
+  },
+  "blog:dart-sound-null-safety": {
+    "hash": "0316ae416ec0ab0b27d6cff332c1e408baa068ebc05ad855460f61ccbfb53640",
+    "inputHash": "2c34cffe6d6b325dcf4fc28633744fe0ead933188dbda243447924b036e3a4c2",
+    "generatedAt": "2026-12-12T17:52:52.929Z"
+  },
+  "blog:dart-sound-null-safety:light": {
+    "hash": "6e9b4f5cadec336112edd33a631bf31b143eaf2b6f5d2db2fbe7f1ab954f4777",
+    "inputHash": "54c7d0cdfadf5076b1c7e576483bace5a0a7bd17fda47b1249b28dc0ba097a81",
+    "generatedAt": "2026-12-12T17:52:53.082Z"
+  },
+  "blog:dart-write-better-code-with-analysis-option-file": {
+    "hash": "f89e4950a1773da1299a4a233bed2bffc770e755d67672d27774f2284c85d6cd",
+    "inputHash": "0ac05897bdc783e931c25ea843fea23b90530795bc3367c4189cec8879f6eddc",
+    "generatedAt": "2026-12-12T17:52:53.233Z"
+  },
+  "blog:dart-write-better-code-with-analysis-option-file:light": {
+    "hash": "892a11bf9b546afae6da3f060bf96261dcb3167acd88971a139850c22cc7b439",
+    "inputHash": "c2b6c38e3d1dfcdab337143c204fe5260f987e045579df94329e058cb103119c",
+    "generatedAt": "2026-12-12T17:52:53.382Z"
+  },
+  "blog:dogfooding": {
+    "hash": "85caecf936de019262a628f2bc64675f5c004c2ae17846a0630bc6667541c8fb",
+    "inputHash": "82cfab8c96fa0b259d1cf443e7dcc42aa636a5f5ab8e4c69fc346927ae4b2bca",
+    "generatedAt": "2026-12-12T17:52:53.522Z"
+  },
+  "blog:dogfooding:light": {
+    "hash": "17c69ff4fce2ee73def04db4ab400a7f2d98267a22dabf9e2311e47bf0bc427e",
+    "inputHash": "5989a79be7a65a557c55e24c666173141655b71c5de04ede892cb26d660c5e76",
+    "generatedAt": "2026-12-12T17:52:53.663Z"
+  },
+  "blog:flutter-app-sizing-tool": {
+    "hash": "31e9a3b64b86ee8793f32e0e6ad268669a20f6016323ab5fcb3f6a85dee70c48",
+    "inputHash": "dfe103a684927194ff3915928b0b7f3fe50718ec2cff2a43c63b03f7f2c094da",
+    "generatedAt": "2026-12-12T17:52:53.817Z"
+  },
+  "blog:flutter-app-sizing-tool:light": {
+    "hash": "9677e7774d78b05bff16a4ca1415dc21857bfcbf114799b59827ec4a40b34be5",
+    "inputHash": "bae42251126ee29c8e873ae27183e874ad8c6d0b5a0b917ab834d76f841e723e",
+    "generatedAt": "2026-12-12T17:52:53.978Z"
+  },
+  "blog:flutter-bloc-flutter-bloc-v5": {
+    "hash": "8d3b46704e8894595008160abd45a7cae6278586b18612fd0eaf0ae0bf69d9dc",
+    "inputHash": "bc4fb40a640e62bdb4e6ae22a9b1c6b7399c1f638f8cf7828e52401bb46ec766",
+    "generatedAt": "2026-12-12T17:52:54.123Z"
+  },
+  "blog:flutter-bloc-flutter-bloc-v5:light": {
+    "hash": "e17b57d216bf189bf4cd4c0ebca2aba07818537f11a7fb7d96dc524915b6267f",
+    "inputHash": "fd8bc3e25c433443cb1e8b69baafed06cba3853bb933a651e2380773e76d64be",
+    "generatedAt": "2026-12-12T17:52:54.265Z"
+  },
+  "blog:flutter-bloc-flutter-bloc-v6": {
+    "hash": "213b33fbaee5ad314cbda1031979965034f02989951fc79d8e940ebcc50ef3eb",
+    "inputHash": "f794b22f7f9f9fdf74bc29109da7d2755a575779ed6ba85d9bc6f3d4ebf25cfe",
+    "generatedAt": "2026-12-12T17:52:54.426Z"
+  },
+  "blog:flutter-bloc-flutter-bloc-v6:light": {
+    "hash": "f704a3673e9f2d38f7fcd76b6cdc442af1346d39c8858f4f77422dd45ee8783a",
+    "inputHash": "bede64ebe23e1d432250cedf915b91fab7bb0c7e4ade2eba8c62c38fbc3e9a30",
+    "generatedAt": "2026-12-12T17:52:54.578Z"
+  },
+  "blog:flutter-buildcontext-deep-dive": {
+    "hash": "a686c51ab21e17ee87ead61b6a64d67330c7afe8c91bfdf2aeaaeaaeb729b0a6",
+    "inputHash": "1a34fef83d90db1955762655a9237d052cbb4f58412c42740976f326088dcbeb",
+    "generatedAt": "2026-12-12T17:52:54.727Z"
+  },
+  "blog:flutter-buildcontext-deep-dive:light": {
+    "hash": "c180b768c3e4a9b1119839ee1ff366289b8928e844c961554aeb5beeb919bfd7",
+    "inputHash": "94b4157427860aa6e3b21a406e0c08cd3e7f382368078e4283446ff28525acc7",
+    "generatedAt": "2026-12-12T17:52:54.877Z"
+  },
+  "blog:flutter-built-value-deserializing-failed-due-to-bad-state-no-element": {
+    "hash": "ac6029a4115d1a4b798b951af1b6e32ab1244f4873211c1fa7a62de53161e24d",
+    "inputHash": "2c21bd53c55499fc9aaee9429366c40bfef94a64dcea73de683f29bfba275680",
+    "generatedAt": "2026-12-12T17:52:55.010Z"
+  },
+  "blog:flutter-built-value-deserializing-failed-due-to-bad-state-no-element:light": {
+    "hash": "e72fdc887f635bec64c939bcf22dcf680845605ef14fcdc0b577f7bc35c9fa64",
+    "inputHash": "957d0bff99851bddd14be8e654caade6bd5d3cef1466de8a370f6894e92b972b",
+    "generatedAt": "2026-12-12T17:52:55.142Z"
+  },
+  "blog:flutter-built-value-deserializing-failed-due-to-interal-linked-hashed-map": {
+    "hash": "6ad18a1d245b5faa0127a4dc64956fb0ff6a828b9e4ea720c5f6a545b9f70974",
+    "inputHash": "1ce336014a0d9ba449d30ac6f044ebbaee94e27d2e07eccc1616b7bf188e78a0",
+    "generatedAt": "2026-12-12T17:52:55.295Z"
+  },
+  "blog:flutter-built-value-deserializing-failed-due-to-interal-linked-hashed-map:light": {
+    "hash": "2dd25c3ea72b7f9201ed63f79ac4c0d48455927f0a2f027f30de1b713d386033",
+    "inputHash": "f765864dd8c007055f5246fe64f4fde754c7b8f6705bb001e652d5f57dc2179d",
+    "generatedAt": "2026-12-12T17:52:55.449Z"
+  },
+  "blog:flutter-built-value-unknown-type-on-deserialization-need-either-specifiedtype-or-discriminator-field": {
+    "hash": "b870ccd560ed21c0ac238b0855593370ca8019297294cb49f8bad097c24b2396",
+    "inputHash": "260aca3f68c221a4900e89f646c8bf34813f4654494b07e693e5578d0299e76e",
+    "generatedAt": "2026-12-12T17:52:55.577Z"
+  },
+  "blog:flutter-built-value-unknown-type-on-deserialization-need-either-specifiedtype-or-discriminator-field:light": {
+    "hash": "3cf17c1295af1c425484268bf9b0f58169ef3b7ab28ae36ad0c5444d7133cccc",
+    "inputHash": "a8aef4e2d20704df739397606ed3f354d4e2afbae1fc52d1a9e9fb3f8d7ef78c",
+    "generatedAt": "2026-12-12T17:52:55.707Z"
+  },
+  "blog:flutter-const-vs-final": {
+    "hash": "be78c4ac662e5813f2fa0beb756a09168afacdce57956f044010f5ed33d01a9d",
+    "inputHash": "ca2e45cd868baefe810778d48bebd17ecf00dc1dc3846f962154be1252351d07",
+    "generatedAt": "2026-12-12T17:52:55.835Z"
+  },
+  "blog:flutter-const-vs-final:light": {
+    "hash": "ad4573ffb7cf6ff1b0e267ec5db4239923d27760493170f6a21cf978153e5329",
+    "inputHash": "418c02717a7fd10e84b5738c00345720d4e0697821da5b065d480e58fcede681",
+    "generatedAt": "2026-12-12T17:52:55.967Z"
+  },
+  "blog:flutter-dark-mode": {
+    "hash": "f92c9de9c068ac13f83738d22104be536fd8ca1fd0e65c44b8fff51760a77647",
+    "inputHash": "3bfffe89e9035dab2de189f30054a402e93a0ac058ad59e39ff752bf1a391668",
+    "generatedAt": "2026-12-12T17:52:56.115Z"
+  },
+  "blog:flutter-dark-mode:light": {
+    "hash": "f02f047d79fe5b7f7adf2f8a7819ff4f14955be916f5336bfffc6e2a42eb81f5",
+    "inputHash": "499fa938706804f48a879dc46f4cb28889aae1fd86be975fead7570efd9c2a78",
+    "generatedAt": "2026-12-12T17:52:56.264Z"
+  },
+  "blog:flutter-engage-2021-prediction": {
+    "hash": "dda199c1962d9840fdaf10ff35c5c7d149d02867ef07b71b66f16fb3064b05bf",
+    "inputHash": "f0336a1e56362465a2875d33ca4a3eeb7be2f7f58aadcfef5cafb0f6f0422720",
+    "generatedAt": "2026-12-12T17:52:56.397Z"
+  },
+  "blog:flutter-engage-2021-prediction:light": {
+    "hash": "cc4ef67f2ca9d129a32366d31db047a818a34d12baf43cf04ecd45fadaf42f6d",
+    "inputHash": "17fe1d16505adb3c7cfe36abe82ff5216e7d7a51f2c9fc63c586b2253cfbde14",
+    "generatedAt": "2026-12-12T17:52:56.529Z"
+  },
+  "blog:flutter-extract-as-a-widget-vs-extract-as-a-method": {
+    "hash": "c6066f2a090278b1501f634426aaacb7b4e15a6136c3cbea5be910dfe4de4f37",
+    "inputHash": "61a45968ec37a97e7f27517df0054a0705fe10f5e53400edb83c6a08a18a099e",
+    "generatedAt": "2026-12-12T17:52:56.677Z"
+  },
+  "blog:flutter-extract-as-a-widget-vs-extract-as-a-method:light": {
+    "hash": "daa76647ac2d625671e9246cba989b56cda4dcf72baa02f2518e67a03b51e687",
+    "inputHash": "d30225474055b12cf43c6a66f9390cf89e17596ac0daa7a7bc2c7a6ef26940ab",
+    "generatedAt": "2026-12-12T17:52:56.829Z"
+  },
+  "blog:flutter-flexible-vs-expanded": {
+    "hash": "d3a363e53c06d8f5399258f65605a3b2e0beb51a0483cce38e03fb11c6205182",
+    "inputHash": "ff961c18611c891c87e2edca6ed3a9f9f0827bfd9353526eb7b7e65316e7c676",
+    "generatedAt": "2026-12-12T17:52:56.972Z"
+  },
+  "blog:flutter-flexible-vs-expanded:light": {
+    "hash": "6f65fc3ee7ee93e8d5eb9ec812278256db5082ccb689be7c972d25de7ff83b33",
+    "inputHash": "646eeb97b5f6887e3f71aceb175124576b658a181464e912e35c65d54b2cbd54",
+    "generatedAt": "2026-12-12T17:52:57.115Z"
+  },
+  "blog:flutter-hot-reload-vs-hot-restart-vs-full-restart": {
+    "hash": "70faea7813d8ab351363f220b2a2b94d627cfd5cf43cbfda0a416d66b2d91013",
+    "inputHash": "84b12d9050ec5546a3d6a9f9e0950fa1a24a6f82aa765e00c32f75ddcf934d29",
+    "generatedAt": "2026-12-12T17:52:57.250Z"
+  },
+  "blog:flutter-hot-reload-vs-hot-restart-vs-full-restart:light": {
+    "hash": "0416c13b3e5614edc8196e31ddfecbe4bd3ee11f405f9318db8529a6ee2e4c21",
+    "inputHash": "1419683b07bdec27fc1892f581be2e13e798e40d27747d222bb879884493a61b",
+    "generatedAt": "2026-12-12T17:52:57.384Z"
+  },
+  "blog:flutter-inkwell": {
+    "hash": "3c885a17d90ebc120df74cf5e9a3090ed4a9751ba73a6fa3e5d799a16f7d039e",
+    "inputHash": "7dbf48b8264abe3839e01ea6a37c96dfe30e4647771640623122143c52efab19",
+    "generatedAt": "2026-12-12T17:52:57.519Z"
+  },
+  "blog:flutter-inkwell:light": {
+    "hash": "b8ccdf6ad7f506c7e7bfcd1643b1c5ab4338141a651e496dd34e5784ac71b0ca",
+    "inputHash": "eeae7ff3bc091a357f28a9d4d2cbc4f41de27335016d05ac5e8065dfb6052dc6",
+    "generatedAt": "2026-12-12T17:52:57.664Z"
+  },
+  "blog:flutter-interactiveviewer": {
+    "hash": "074d352d1bfdb82a75d3b872c4597a4719cccffdf13d2acccebb77c6773bab67",
+    "inputHash": "656dfeba6fff92c05cc984b273586ee574c066192da683400c983e7db58cac50",
+    "generatedAt": "2026-12-12T17:52:57.799Z"
+  },
+  "blog:flutter-interactiveviewer:light": {
+    "hash": "1cdc14141e767242bf644af440223686cd189543a70dd3ff6727e13f73ed95c4",
+    "inputHash": "7f15b2bef1e4d3ec6ce4dfbabea0ede2b7985c6830ab0fcd6943d6f8947b53bd",
+    "generatedAt": "2026-12-12T17:52:57.932Z"
+  },
+  "blog:flutter-ios14": {
+    "hash": "fd61fcfed8fd6114a777604fff388171677080808f764a6260eae1f17591ade4",
+    "inputHash": "1b5fdd634e7f0c1a4377e1ca29501c73d149580229dd53ffe14593075c218d8e",
+    "generatedAt": "2026-12-12T17:52:58.084Z"
+  },
+  "blog:flutter-ios14:light": {
+    "hash": "74f44ff70fdfe9124669737f649203ac1ba65df44340d7c084afa4583facc122",
+    "inputHash": "f92fb0fd0ed50cd69ce38bd57aa7929635faee632b9d3a4e63febb6694e492b5",
+    "generatedAt": "2026-12-12T17:52:58.236Z"
+  },
+  "blog:flutter-key": {
+    "hash": "bb13076c2a288acc1298efdc02a3b0f5365f5b3be7e27524ec22833c6db64724",
+    "inputHash": "0a6538c9ce4e6ac7be53481e5d5eb5a41b8b0711d15dbc2d4f657db7f61b50fa",
+    "generatedAt": "2026-12-12T17:52:58.382Z"
+  },
+  "blog:flutter-key:light": {
+    "hash": "4951f9562a56041a87f9e144f5ba1e06b66860e07732377d2e1f910b1545d21b",
+    "inputHash": "4ae2da986603a4d10ec9efd1ca9165c741a0b4f8923f65e86fd61632e84b87f3",
+    "generatedAt": "2026-12-12T17:52:58.529Z"
+  },
+  "blog:flutter-package-vs-plugin": {
+    "hash": "8b9aad2d9b64cbc3d2353aa1e02886804deed2764321ed7e34439a999e76c1bc",
+    "inputHash": "f6e1c876409845b82c3eca75a08159161b70286376ce7273e2d47bade871871f",
+    "generatedAt": "2026-12-12T17:52:58.663Z"
+  },
+  "blog:flutter-package-vs-plugin:light": {
+    "hash": "2f0797e0834432b66421b40450309347ea7c95c88776d802df851d73eff440f9",
+    "inputHash": "9728127adfd4c7e896a9a55adbb818c9d79b8ace40709ffe9ff5813d87e07b30",
+    "generatedAt": "2026-12-12T17:52:58.796Z"
+  },
+  "blog:flutter-pull-to-refresh-list-view": {
+    "hash": "4b584a8fef008a36d19f93102c61b0a891f8d05de0286ce14a1ea73f8b13d5e4",
+    "inputHash": "1ce19bfc3ca247891388f3570ba9a0a94fdd03907e82c1343ef8c2f8cd84bee3",
+    "generatedAt": "2026-12-12T17:52:58.940Z"
+  },
+  "blog:flutter-pull-to-refresh-list-view:light": {
+    "hash": "9ab9eede61e56be794a6b1e3ace375a8ae585490738d80daeee4a714aa607325",
+    "inputHash": "9cabd893d4fe7d0b0bb89fa765fc5c46fae005eb8bbe406d58c4cbb3bf237a76",
+    "generatedAt": "2026-12-12T17:52:59.085Z"
+  },
+  "blog:flutter-runzoneguarded": {
+    "hash": "8a1d5f2aa7c45dbc4151a72fd9050f5dcf7e47f573595be9db4aaf66e6b857ae",
+    "inputHash": "13bf86fdf10ff8fddbc0c4ba7241dd792a17f6c05e10893d9dfe2f405c8a6c8e",
+    "generatedAt": "2026-12-12T17:52:59.232Z"
+  },
+  "blog:flutter-runzoneguarded:light": {
+    "hash": "a8cd24b71aef72f5f2d50c9a7f3f3289a2d2230fd3b8b183a9fc352baeb030be",
+    "inputHash": "4b6d16c35ce9dea131c737456b9f610af282a0e18172c1b91616f17e75fee14e",
+    "generatedAt": "2026-12-12T17:52:59.381Z"
+  },
+  "blog:flutter-save-scroll-position-listview": {
+    "hash": "d685a5bf92b1b87e81c5edfdc68145b31e77dd468394782de0012b434a02a942",
+    "inputHash": "748d85b67354a84ececa9cf17c89a4c1d66e691bea79a66db52f2868878c46e5",
+    "generatedAt": "2026-12-12T17:52:59.534Z"
+  },
+  "blog:flutter-save-scroll-position-listview:light": {
+    "hash": "7a6258a225ba6d6c282b837fce21487e73fb96f4f1e97893b28dbae4c841c4b2",
+    "inputHash": "c026494225bb316e41222cb626ebb073e4fa902e2992968c164f3039974ee86f",
+    "generatedAt": "2026-12-12T17:52:59.686Z"
+  },
+  "blog:flutter-semantics": {
+    "hash": "0377775aac11799a5d1639c0a75f4743d8f187291adb4e2615d8643a95260b95",
+    "inputHash": "88c08bf3f38acdd82c9a22be97592577c2241f2fc7926678a8e02d4162b00068",
+    "generatedAt": "2026-12-12T17:52:59.828Z"
+  },
+  "blog:flutter-semantics:light": {
+    "hash": "a0660585c2e9031b87a8812f755777d9792edb6884e33fddd1c12017c0ebe590",
+    "inputHash": "89b69b56cf7d57c40a9b4618d1976cfa0a69f8b93033acfb41f2f0d6098f3eae",
+    "generatedAt": "2026-12-12T17:52:59.972Z"
+  },
+  "blog:flutter-textfield-vs-textformfield": {
+    "hash": "0e778cbc9610e4cd937bb06ed20baa4adc103658752ccc6de2f2b5e3b6f802ad",
+    "inputHash": "85fa7565464385c344b8914eb82d1f9123b2f259ba58b924e14d860080bce2e6",
+    "generatedAt": "2026-12-12T17:53:00.117Z"
+  },
+  "blog:flutter-textfield-vs-textformfield:light": {
+    "hash": "5acf9efada33a1775c8eac632cc0dfc486fe5aded8a0909fa647887ba4b1b20f",
+    "inputHash": "8b62a415d971e2d38ac6fb6fc3daf08f51c3ae17279fb237e4756a7732fdd920",
+    "generatedAt": "2026-12-12T17:53:00.260Z"
+  },
+  "blog:flutter-triage-label": {
+    "hash": "71d508cbec6af00661f1d959c468df1a1347b0905c59e2280c62b07c179fb1b8",
+    "inputHash": "2d1e1588f9c3e5cebcda723fe94376ae1ea90a897f4755c5d5731bb69b28726f",
+    "generatedAt": "2026-12-12T17:53:00.394Z"
+  },
+  "blog:flutter-triage-label:light": {
+    "hash": "cd8e273fcd40993fc2d9fb3c45cb165a0fc85a1b5d206f86d71b70d22254620c",
+    "inputHash": "2eb6396e7577390e594966538dbde22433e52f91eadc08c2428a0b30ca4114d8",
+    "generatedAt": "2026-12-12T17:53:00.527Z"
+  },
+  "blog:flutter-version-number": {
+    "hash": "fedc4c07e6bc8f395421599baf7a1d832b8f055c8348b1ff699006a42e9ea53e",
+    "inputHash": "7a9f7775ba7e12b115598ea32e57865ccf0fdeba16f23c08e498f9d568e1efe0",
+    "generatedAt": "2026-12-12T17:53:00.661Z"
+  },
+  "blog:flutter-version-number:light": {
+    "hash": "971232e9b15d2a833460b061c44a6be57e3175802bb25d5c5c5797a54810de76",
+    "inputHash": "bc25a6da5affd2948fc52c83e103a83037b9870de708192291e4a0e4743d8547",
+    "generatedAt": "2026-12-12T17:53:00.795Z"
+  },
+  "blog:flutter-whats-new-in-1-17": {
+    "hash": "d5349a629891b80b21a7ddc3707f137e787a36ed59a42894049de33603e18127",
+    "inputHash": "dd9bd628afc63f376997b5fdd5393847ebf8eea49a68d8b127cfc24328d6d8af",
+    "generatedAt": "2026-12-12T17:53:00.947Z"
+  },
+  "blog:flutter-whats-new-in-1-17:light": {
+    "hash": "ea1ac4d31cb792227353cc7de0bc82690219e5f500d6000d8249f35b0660f07d",
+    "inputHash": "3ee9491463508d77abe044b2984590946e6186fdec475dbf8918793430d9c0e6",
+    "generatedAt": "2026-12-12T17:53:01.102Z"
+  },
+  "blog:flutter-whats-new-in-1-20": {
+    "hash": "9b063410c1eedc223c1290bf5665904fe9f041db030b7d99bc9118e3fcf13c93",
+    "inputHash": "8b223550d59b013f2f63dab9465b5a1b781596d7e1c8a5c677bf72818786a50c",
+    "generatedAt": "2026-12-12T17:53:01.251Z"
+  },
+  "blog:flutter-whats-new-in-1-20:light": {
+    "hash": "a79ac66bce0288ce2b154c010bd9e69393c617ceaa7754b89ebe94b059d7a395",
+    "inputHash": "0d338a865539370676c48b1061affa405c09d4440dff48ef94e9191f2fc75cff",
+    "generatedAt": "2026-12-12T17:53:01.402Z"
+  },
+  "blog:future-of-flutter-may-2021": {
+    "hash": "bb0d34271c8ed93a088518ba992e43ff1c8c12a68cedfb139f7613f5b7d1b934",
+    "inputHash": "01aa4e6b6f54f34a585c98a046d75808b0966d369228cec7f29cc5062977ca30",
+    "generatedAt": "2026-12-12T17:53:01.549Z"
+  },
+  "blog:future-of-flutter-may-2021:light": {
+    "hash": "e5ccbbb0fd0b0e75721e42e200f457cdd833b23721129dc986ff34f3e749fb64",
+    "inputHash": "304ec394c7ce1c8d864f639072fc264a68f89e1d371185224ff0c486f894eb12",
+    "generatedAt": "2026-12-12T17:53:01.696Z"
+  },
+  "blog:how-to-split-large-csv-file-pandas": {
+    "hash": "bdd496fd74ba5d939fbf639bc7a02dad8dd68ddb917cc554e1c9cd708b618ec7",
+    "inputHash": "eccca7e8d34c7f5f7eca9b8c22c1b8223e0a18f915d39cb22d084c8f42f88f05",
+    "generatedAt": "2026-12-12T17:53:01.831Z"
+  },
+  "blog:how-to-split-large-csv-file-pandas:light": {
+    "hash": "b0bd1a5bb6069dce54bb4039bd5de5612ded4dcb0b873277e3ec122f66a27771",
+    "inputHash": "c5c4b328ca58e20c49ab98d5563f7d16c962ae6ef1e1510533023aeb27845b30",
+    "generatedAt": "2026-12-12T17:53:01.971Z"
+  },
+  "blog:html-wbr": {
+    "hash": "3aa2c4f89c07748c975a6b795a3c2edb6368be686ecd6d66c2604d87d2a45a7b",
+    "inputHash": "bb2e644e8f01cbb7ca150278a25826e632314d82e4aa3a343e64cbe221f50ef5",
+    "generatedAt": "2026-12-12T17:53:02.128Z"
+  },
+  "blog:html-wbr:light": {
+    "hash": "f0b02eab5a062149afd4381193cb0e8feb094d286584154ac74d258f39ac3dfc",
+    "inputHash": "ce70ca5cb6496e7d9623c2e2808a94579bb066fe5abb164211dacdb2ca25d464",
+    "generatedAt": "2026-12-12T17:53:02.277Z"
+  },
+  "blog:jit-compiler-vs-aot-compiler": {
+    "hash": "3ec2c6d8eef6218f7bb3bb49c9da9720939903483cabe39a5ac48749bbf36292",
+    "inputHash": "3459835061f95ed06cdc9db68b0f10027767cc6120d131cc16afc50bab45d1bb",
+    "generatedAt": "2026-12-12T17:53:02.419Z"
+  },
+  "blog:jit-compiler-vs-aot-compiler:light": {
+    "hash": "f28a1735c10a51bfc994dbe85441ed6e8bb7b3cfbbfeee9c00c10add1202f2b1",
+    "inputHash": "d4a67aa7a38ab0f477f34d2d074219beec527f289d08469392b0b7100dc44c03",
+    "generatedAt": "2026-12-12T17:53:02.561Z"
+  },
+  "blog:js-event-bubbling-capture": {
+    "hash": "fc35699ea6fc5a803c121c2094d93dd93abadd92378ced8bdd98e6d5712fa867",
+    "inputHash": "8f4c6b843b64790f28568c5ef0b64b25124e50342541e231daef053098cfda5b",
+    "generatedAt": "2026-12-12T17:53:02.710Z"
+  },
+  "blog:js-event-bubbling-capture:light": {
+    "hash": "562139bd33d31cbeec15afa8c4a970296625199de71255b70e20a75cddcc4f65",
+    "inputHash": "1a9a886e2421cf0e7d3094d2160f7da0035d6c3a232ef5cc35bb730c1f5b5aa8",
+    "generatedAt": "2026-12-12T17:53:02.858Z"
+  },
+  "blog:memory-partitioning": {
+    "hash": "0f9e7dec8a661ad18b5276b48684adabf2022aba80b009e9586930b096e88f97",
+    "inputHash": "91a2fd4f78de1694b221dd7d4485ab02fd6c16ac5a63c1930e2d61cf7d528a26",
+    "generatedAt": "2026-12-12T17:53:02.994Z"
+  },
+  "blog:memory-partitioning:light": {
+    "hash": "bd693421a4f048d5ddf0f998ae4f720e7ddfbe03711e368f6b6a0e688b80939c",
+    "inputHash": "f9213c24206c5de783e0a624f48f072bc3a3e1c60d4b9aa9a745ec65b14eeb16",
+    "generatedAt": "2026-12-12T17:53:03.128Z"
+  },
+  "blog:parameter-vs-argument": {
+    "hash": "33116204106e0941f93ef07e4dc577d4b5ff683ec1da2452284d14beca89472f",
+    "inputHash": "046bfa36c65f872fd35e5f50720c7de50c18332a3dedf202f10cb8cb4598d38a",
+    "generatedAt": "2026-12-12T17:53:03.265Z"
+  },
+  "blog:parameter-vs-argument:light": {
+    "hash": "da788e8584e6dd5b9039f254376e9fcebadde354b45b30e3c5b7c4f4afe06bcf",
+    "inputHash": "d77d6d16ee67f10b2cacd852d669513518feb864a26fad823df80a779a27b93b",
+    "generatedAt": "2026-12-12T17:53:03.404Z"
+  },
+  "blog:print-debugging": {
+    "hash": "e08fb8302ea49ef4be37e9791bb5cf41cc5f4411b51149a7e08c44881c755d4b",
+    "inputHash": "62a146a3e054d98e6b720f1b6b0f60db145522a34296e21731fc7009c8ebc8b8",
+    "generatedAt": "2026-12-12T17:53:03.552Z"
+  },
+  "blog:print-debugging:light": {
+    "hash": "143362d5d7f316bab7a72b47ae0d44c77acac9a36d7dc425685da70ab596aada",
+    "inputHash": "e2e75d0c4c155b07a408f1f0fe9c335c795482aa685481da8ba8be98fafae2c3",
+    "generatedAt": "2026-12-12T17:53:03.699Z"
+  },
+  "blog:pub-dev-new-version-jul-2020": {
+    "hash": "193f2e4f56e62e1dd2c987eeb8d7325cf4c73b8a21c6b51cb396e30c0e4afe89",
+    "inputHash": "fdfc9d9f0b8213743a05fad051119e9ff72db2e652c7908a4e3848a140b8a976",
+    "generatedAt": "2026-12-12T17:53:03.829Z"
+  },
+  "blog:pub-dev-new-version-jul-2020:light": {
+    "hash": "63440d76fe34e2ca8c4e9f30c3482d2adafc4dd096d71c31585064ad96ada53c",
+    "inputHash": "0e703172e1a571e0fe592cacd3c6b3b77f61f3976478281192869b63056bc7e6",
+    "generatedAt": "2026-12-12T17:53:03.963Z"
+  },
+  "blog:python-flask-wtform": {
+    "hash": "41c536b03dcb78bdf190d3a67f1054951f03400fc536a44188ae0156fefa1ef0",
+    "inputHash": "63e149cdd7bc3ea4f59062fe2c46176e5c05b0fc93de3be5346181459254daaa",
+    "generatedAt": "2026-12-12T17:53:04.115Z"
+  },
+  "blog:python-flask-wtform:light": {
+    "hash": "6eb0f5bc370fcf8f95eee350ea01d67e6d600bcd7a5c012fa8ee4ab2fd67f1b0",
+    "inputHash": "fb1c3160ad12d7c92783a8aa28d3a66eeac788328e6f8b0efd7774e0663055c3",
+    "generatedAt": "2026-12-12T17:53:04.268Z"
+  },
+  "blog:reasoning-model-landscape": {
+    "hash": "2ac2fe4f6fa536fca082ce5fbf9c3ead6f48430d14991645d1759116b7fffc3f",
+    "inputHash": "675634aad611a23b1c66ed652f3dc733d25e9dea55df922efcb726a595a8e597",
+    "generatedAt": "2026-12-12T17:53:04.420Z"
+  },
+  "blog:reasoning-model-landscape:light": {
+    "hash": "2b93000c05e784aae717a14a7e1749a9b55d7b51f1cc4f09fd8b7b00e1214699",
+    "inputHash": "7373ac5587e548389e4e70afcbd147365bb655520d875073b955ca14235fbea2",
+    "generatedAt": "2026-12-12T17:53:04.569Z"
+  },
+  "blog:review-digimon-adventure-last-evolution": {
+    "hash": "2c78ab26c1a2754fbc0f6fc14ce7d7431a684b90dc74d3c904856f41ce35bfba",
+    "inputHash": "1f48cff8ff5709e3db7a048a13b8a0fa6443e0dca430cdc90b63cab9eb9cf27f",
+    "generatedAt": "2026-12-12T17:53:04.721Z"
+  },
+  "blog:review-digimon-adventure-last-evolution:light": {
+    "hash": "db7917cc0dea9c0e18d364b21581c2298c5615da835f6b38e8b6cdbff44cdd40",
+    "inputHash": "b5d8f34094e2a88283d41a74021bfaa434a29544e4652aa464e4d264ce9bda21",
+    "generatedAt": "2026-12-12T17:53:04.870Z"
+  },
+  "blog:review-harari-books": {
+    "hash": "65751acd7a6b395a1fd04ff838917c926c2f9801fd07c3ceb235a004eeed8736",
+    "inputHash": "360923dcecf007f90fe7c6a03e5959ae4d7accc6b6a507adc0f853ebea653396",
+    "generatedAt": "2026-12-12T17:53:05.018Z"
+  },
+  "blog:review-harari-books:light": {
+    "hash": "2c5bca906f52683ad3c8575c1860e96bcb02d40a9862628a81c39174ce8f4261",
+    "inputHash": "08ad0af50000e3980bfc40ae7e71ecc4c49ff3da69bad93f7a69dcefede1f57e",
+    "generatedAt": "2026-12-12T17:53:05.163Z"
+  },
+  "blog:review-inferno": {
+    "hash": "f73f16d3882f08b6a2b0443bbd7b14b27d75e6a9275a0b61ca45f4edaae3ea3b",
+    "inputHash": "fa3f07997f434912ebe3e59a02721f890789bb25ae6a3f5bfbcb61e1e9044925",
+    "generatedAt": "2026-12-12T17:53:05.308Z"
+  },
+  "blog:review-inferno:light": {
+    "hash": "8687dd04aa5184e2718ceb8fb5a68152946e5ccc08b4f86e8081b95bd2a18028",
+    "inputHash": "38a253cff520419549f3a9d254aac6cfb8aba07868de30fb6222fec56b82146a",
+    "generatedAt": "2026-12-12T17:53:05.456Z"
+  },
+  "blog:review-line-developer-day-2020-the-past-and-future-of-machine-learning-research": {
+    "hash": "1670cab3c61e4fe7903189634eaa51fc326708db6b80e64153f09e0424edfa8d",
+    "inputHash": "f9c05761242ba73bdb87a95b7418e2ee590d779c11b558874f56bf94f5736873",
+    "generatedAt": "2026-12-12T17:53:05.603Z"
+  },
+  "blog:review-line-developer-day-2020-the-past-and-future-of-machine-learning-research:light": {
+    "hash": "c7673740dd1c6f58299afcc861f659cd89896610450e9438bf4b3b5351d60769",
+    "inputHash": "2b8f7c60dc24886ff5c77391e245340b8de40d0802e62b93ac5417669ddd8245",
+    "generatedAt": "2026-12-12T17:53:05.748Z"
+  },
+  "blog:the-common-language-of-knowledge": {
+    "hash": "5417eb9de43ba610426f52ea959e2eb15dff92967662006e59f4eb55f5ebb766",
+    "inputHash": "fe1245110526d7a6c199ce46c87b4cb370bebaac51c91f22926a73898a60ffa8",
+    "generatedAt": "2026-12-12T17:53:05.894Z"
+  },
+  "blog:the-common-language-of-knowledge:light": {
+    "hash": "f9f2c6148a098641d6a65494584ca1dbf531b0f03dd0d21a071e0daa180fc432",
+    "inputHash": "b2e3f454e6b237d176a1281fa174ad897ac9ea0fa60984ad0e2fb1cf476ab805",
+    "generatedAt": "2026-12-12T17:53:06.040Z"
+  },
+  "blog:the-silicon-mind": {
+    "hash": "f2059d473b252b68551cca18bb2ec144f2a5c40611d0dcf5872f131a0d2c1549",
+    "inputHash": "e4956deb2c6caace85dd667e71e367977185333163176bd41a3f0bcb07053f1c",
+    "generatedAt": "2026-12-12T17:53:06.186Z"
+  },
+  "blog:the-silicon-mind:light": {
+    "hash": "8b5508bc903dda85f99c7c5691ca3e616251424785347541fcf29ffe7473b6db",
+    "inputHash": "3e061c1607b5303a27b24e5480d249f55fba2f6a8b03709a554b4570091819c6",
+    "generatedAt": "2026-12-12T17:53:06.333Z"
+  },
+  "blog:typhoon-mcp-tutorial": {
+    "hash": "ec705b002305c0861f91c4e095d42d3362f2f2a0a153f3d55b4092baea66e9f6",
+    "inputHash": "91df72efbebe15b91c9d895753b3588fae3d3b92af5d51c22786d321ae7abc20",
+    "generatedAt": "2026-12-12T17:53:06.469Z"
+  },
+  "blog:typhoon-mcp-tutorial:light": {
+    "hash": "6da9f867838d0deee0329ef7aea0aefb20f67ac08ab3920d57186628c319a9e9",
+    "inputHash": "6721f62fc4bea7dd4754be18f6d124d4329610f62fd1727acf76994d0071530a",
+    "generatedAt": "2026-12-12T17:53:06.603Z"
+  },
+  "blog:typhoon-sidata-plus": {
+    "hash": "b9338fdf1e4a073732e04e2cff104f8d7013fdffc3a7623e2ac16a4690cc7d50",
+    "inputHash": "977fe7f26211a48fbb1d15fc7662625b7e0743ce8700359d38e48453c5cd776b",
+    "generatedAt": "2026-12-12T17:53:06.750Z"
+  },
+  "blog:typhoon-sidata-plus:light": {
+    "hash": "59265c4c1f3a9658c2ef0bc1b68fcd80e4b6ef108357ebf7d1fa8bc624ec6861",
+    "inputHash": "fe5aeff55c9aac0627c36cfb2d3f19333434d26d95b23fb33164e4429c155daf",
+    "generatedAt": "2026-12-12T17:53:06.895Z"
+  },
+  "blog:typhoon-t1": {
+    "hash": "e18b964dd0879ddac12019a9aa19943dad2e614715e0083aea418f31b572be81",
+    "inputHash": "9bbe7043a74d2b26015451815dea0344e806a5ccfe4b15bbf5b20ff056a8ae34",
+    "generatedAt": "2026-12-12T17:53:07.035Z"
+  },
+  "blog:typhoon-t1:light": {
+    "hash": "0c01bc5b27f101659fd3284ddcb9695f374e81fd8b9ffefa4f8466cd34285a91",
+    "inputHash": "129f11aa7aa8309bd779baed113aa3ed49a2089c827002af019b6d69c66a4e56",
+    "generatedAt": "2026-12-12T17:53:07.177Z"
+  },
+  "blog:wisdom": {
+    "hash": "faa8a47d614d5efa3a181ce7e2ab28ea8f4fd28de3200eafbc22acb4f4548a28",
+    "inputHash": "f17c63b9084bf3544b57d73d48b3f0a3702d97bac499672702cf5bccc0353f8a",
+    "generatedAt": "2026-12-12T17:53:07.322Z"
+  },
+  "blog:wisdom:light": {
+    "hash": "d31d4bc9c20b6130558c009b372d0a0a829b83806782d5473ffe751d2b138f39",
+    "inputHash": "7c33b7fa94e17466a2245fbfadc0b6ad8a533d5ac3fbc117ac91d4b51583e466",
+    "generatedAt": "2026-12-12T17:53:07.469Z"
+  },
   "projects:2026-typhoon-si-med-thinking-4b": {
-    "hash": "96e192e7c1afcd1825e0a3c55b8d8f2efcdfaaa3",
-    "inputHash": "da47a5a4f69c4ce954517826dd6d9c78ccea765f85e5a7c7bb8a34e47024bab6",
-    "generatedAt": "2026-07-14T10:10:51.829Z"
+    "hash": "f423d6bbcca442dd72d13a10049151ccd04bdddc7195936ed4cd22d55ed4a64c",
+    "inputHash": "c3fc1e2ca32d6dbc76cdab1aadd6677e29faebf0e08b67a82eb353dfaffc9af3",
+    "generatedAt": "2026-12-12T17:46:42.196Z"
+  },
+  "projects:2026-typhoon-si-med-thinking-4b:light": {
+    "hash": "7f74fd3718dbecff439b226e5851ec198d233e027238ab9ce01f17f84057f654",
+    "inputHash": "973f4e19ab7c95d388ca9ad3b4317ccf549cfefa7fcf8cd03a920fa494c051f3",
+    "generatedAt": "2026-12-12T17:48:02.598Z"
   },
   "projects:2025-typhoon-t1-open-thai-reasoning-model": {
-    "hash": "b1e145b5c8e293eefdbaf61fb233dfc0b0a383d1",
-    "inputHash": "2d67dd95bf600ef7e8a8d515f7ffae9fc66dc07902610dfef9ad82c15d8b7e50",
-    "generatedAt": "2026-07-14T10:10:51.976Z"
+    "hash": "0cc623dda74873dff423f24f6ae55716351c9feae4f84413e21fc28c99cc4bfd",
+    "inputHash": "f03594c6eaab9eb042369eda42a16d9dd155045663f3ac700722070fda30dd15",
+    "generatedAt": "2026-12-12T17:46:42.331Z"
+  },
+  "projects:2025-typhoon-t1-open-thai-reasoning-model:light": {
+    "hash": "826ec0a8ad16bc9d73eb3c80161ef35cf9df028b318f290339c9ba75f654c371",
+    "inputHash": "46ed28eaabdb1b8e88bb305e87a4641c958655265fbfced6a3420b122fa9b690",
+    "generatedAt": "2026-12-12T17:48:02.733Z"
   },
   "projects:2025-benching-structured-output-benchmark-for-llms": {
-    "hash": "a1f10aea53682a9991d8a2a81bffd7d7535ceb66",
-    "inputHash": "399b064f807fb35e2318ddeb438e5c792530db49b9ad69630beffcacc8322d48",
-    "generatedAt": "2026-07-14T10:10:52.118Z"
+    "hash": "6fa42bfcebbbb0db48d1a42e5ef443f1ca45c63d6a72c99b45acb72ee60e0441",
+    "inputHash": "f89311ec222ae7d79754220d0bdafd99b62f9e9c8f70407c24a268e0ef741551",
+    "generatedAt": "2026-12-12T17:46:42.470Z"
+  },
+  "projects:2025-benching-structured-output-benchmark-for-llms:light": {
+    "hash": "e90c25d182963e39036dae6fdf111d802967c38ea9ee89fd65f0504800eb097c",
+    "inputHash": "5cbfaa10538eb86167afeaaaa10e21ba1f4891143551ae5c5a8f5990a344ab03",
+    "generatedAt": "2026-12-12T17:48:02.871Z"
   },
   "projects:2025-thai-earthquake-timeline-visualizer": {
-    "hash": "77e880d055b81909dc17e84a51223b734ac1951c",
-    "inputHash": "16a1ca9f9a367b4efc23abdd5ebfa3ae048deb3533031eb92b1b05d7cc392152",
-    "generatedAt": "2026-07-14T10:10:52.266Z"
+    "hash": "a634d63b1996e78900ec521be8daa4f405e5a8b268d2494cc7a3e1472008c88e",
+    "inputHash": "c1684bf31b201d9d051568f81cf4df8e6e57a269df63f03cb8b50afb129f17ff",
+    "generatedAt": "2026-12-12T17:46:42.611Z"
+  },
+  "projects:2025-thai-earthquake-timeline-visualizer:light": {
+    "hash": "1f9e1333f34c783ce5469b31ae9b609987cb293fd75bef0898b7288e749c70e7",
+    "inputHash": "cd99d4835e6d617b26274d00b05d2c726238baa84fb3d41a123b2cabf3e4d1a4",
+    "generatedAt": "2026-12-12T17:48:03.024Z"
   },
   "projects:2025-typhoon-application-week": {
-    "hash": "4c071f7e9645a6ffc259bca061f8455978260bca",
-    "inputHash": "d6dafffd97164107245300412da7af98e3675fbd737773e9593ce19efb77314e",
-    "generatedAt": "2026-07-14T10:10:52.403Z"
+    "hash": "fbd69a50345ee456f63006706df67f2fe50a17372a05ac54ce2b090a743f1efe",
+    "inputHash": "336f16f340dcf76fac6f224ddd1bbf1c26b86216c13c811378946cf4812553e1",
+    "generatedAt": "2026-12-12T17:46:42.745Z"
+  },
+  "projects:2025-typhoon-application-week:light": {
+    "hash": "d86fe3cedafe82ed6d03d6dc61fadfe7201cb48c1f71f5cb80a8af19b3a9427b",
+    "inputHash": "84a3440e2ef7b4786382ee9dc61b778543dfc4f59e152db7b0c5c4f7c87258fb",
+    "generatedAt": "2026-12-12T17:48:03.159Z"
   },
   "projects:2025-openrlhf-contributor": {
-    "hash": "1a291a852a59595ee8b166b325ce24f419412909",
-    "inputHash": "102679909a5d445d2988ed100e2c88a63039668ddc496c6226ca326fd0956c47",
-    "generatedAt": "2026-07-14T10:10:52.535Z"
+    "hash": "6091a77662a0dc2f24ab5c4d3eb48c8a915c2d16510c9f672aeff07529149ae1",
+    "inputHash": "949c36d9051b50f4a70f70cd1de2b6aa95e6a5db687a3237f7c04153087c4097",
+    "generatedAt": "2026-12-12T17:46:42.878Z"
+  },
+  "projects:2025-openrlhf-contributor:light": {
+    "hash": "2fb421fd0937b82d8c1971a56df851646317fad6d0ac7a8c76e3f8668d91b2e4",
+    "inputHash": "2df562a9985fd431e346deeb430f9e6a6009606a36756b41ae85cf7233943d4f",
+    "generatedAt": "2026-12-12T17:48:03.296Z"
   },
   "projects:2025-themis": {
-    "hash": "a80c5661fb83515e9c1027abadd53ad8a906ac35",
-    "inputHash": "da7635f4bd805301247f56a7780baebd1ad5c4132ed9a00cffe7140e890dd6fb",
-    "generatedAt": "2026-07-14T10:10:52.664Z"
+    "hash": "1fcfa86e02473c37cdd4682d60176c9845899d771680d2cb42100ca3d523aee5",
+    "inputHash": "c1fb1288605d568ed155e112b1b41822fdc55b19c5c7ca4f8287e4cf152b44d4",
+    "generatedAt": "2026-12-12T17:46:43.013Z"
+  },
+  "projects:2025-themis:light": {
+    "hash": "3403bdc01003a8658d5dc6fddec46672b46647e08cecbcbc3f4a6b3f1f5ff86c",
+    "inputHash": "349a693b339124427669bd6212f91eb1f028451126faf95984b6e4880178b6ee",
+    "generatedAt": "2026-12-12T17:48:03.437Z"
   },
   "projects:2025-thoth": {
-    "hash": "0b6e27686e8fee412374955225a1b9eb522c991c",
-    "inputHash": "11c8f62ff85ee037c1475222a185fb9fea32f94026394c2e4e10e1d50e2d7671",
-    "generatedAt": "2026-07-14T10:10:52.810Z"
+    "hash": "e6c9bd3a87f97296db4d0896ac7a661ee5038ae41a18efa5eb9e1a507b6644b0",
+    "inputHash": "328063382794bf782360071b78f350c0216c0b8c27007030e196139b15372116",
+    "generatedAt": "2026-12-12T17:46:43.162Z"
+  },
+  "projects:2025-thoth:light": {
+    "hash": "163ef68098cf15e0557b78810984175f88440727dbfe74479a05a3041625adfe",
+    "inputHash": "9d471bd0e072a35eb4b69f7172c857d3fb317f9c8124d1d4c6e7bae49490e4ae",
+    "generatedAt": "2026-12-12T17:48:03.588Z"
   },
   "projects:2024-multiverse-of-greatness-story-branching-with-llms": {
-    "hash": "c4112cc1dc87bffea87ff33b3e635060f2f4a605",
-    "inputHash": "076250403ad7ffa4904b837405b6e68be6f5c5dca210d383820d6355a2d2bf48",
-    "generatedAt": "2026-07-14T10:10:52.962Z"
+    "hash": "8b2d2a17cc0b95f81166f8a2180766fc8e05c6785cd2a3b29649156496f99cc0",
+    "inputHash": "50b5fe668c3e56e20c066185e3226bebfe7c0a9ba8269524091d0f794c738015",
+    "generatedAt": "2026-12-12T17:46:43.299Z"
+  },
+  "projects:2024-multiverse-of-greatness-story-branching-with-llms:light": {
+    "hash": "4b0014b32ceca7ab2fe1106c6f49f542b400f196159a5953e06f084f54ff27f1",
+    "inputHash": "dbf81835e295b3a8930769135a0d3c7fe3c0efe0a06ee794029cf83ebb1fdc15",
+    "generatedAt": "2026-12-12T17:48:03.723Z"
   },
   "projects:2024-driving-assistant-for-simulator-based-assessment": {
-    "hash": "507737de0c7da06f8c2923fc3e1271cd384a51e2",
-    "inputHash": "214350f4b11af3202f619c8e8b178ad73d5f5552cdc110b0b934bcbdf0fd634a",
-    "generatedAt": "2026-07-14T10:10:53.125Z"
+    "hash": "63d84d75de9597135f8e7238d4ae026d98c2f5603a8b5f5512521d827a11d33a",
+    "inputHash": "55dd0ceeffd84c48569e37312b6b2bee663acaf4883de8d04da8938ea012a5e8",
+    "generatedAt": "2026-12-12T17:46:43.440Z"
+  },
+  "projects:2024-driving-assistant-for-simulator-based-assessment:light": {
+    "hash": "f28befe82fb801331d25e982a13aed523c7d5043ee03bb481bfda9a6aa48ad0d",
+    "inputHash": "5014895e8734162c289fb6754a5c3bb218a8a729975b82e138e9d3b04ce3649a",
+    "generatedAt": "2026-12-12T17:48:03.870Z"
   },
   "projects:2024-prompt-engineering-for-game-content-generation": {
-    "hash": "1714f828f61378811be9153a61a01bb3abcc1b8c",
-    "inputHash": "469810acb5dd626dc73c60bc55edc2c7522cbae34275a59c4698990b0f423554",
-    "generatedAt": "2026-07-14T10:10:53.304Z"
+    "hash": "cf883c1469b64b556700634901d0cfc0cc9eb431cb7aa3dc7b96307609426b1c",
+    "inputHash": "200f122fc596b8f7115b742329c7d9b0f167279f650d66328805638d2f8df866",
+    "generatedAt": "2026-12-12T17:46:43.651Z"
+  },
+  "projects:2024-prompt-engineering-for-game-content-generation:light": {
+    "hash": "2d6380a47d5009afa94643d9cedd0b6c556f12256b6145d8428227c458b76843",
+    "inputHash": "8d82d799cc78d9470a20dbb44d9082b76395daba20bb14322ec1d2eb5d7b3119",
+    "generatedAt": "2026-12-12T17:48:04.004Z"
   },
   "projects:2023-multi-modal-llm-anomaly-detection": {
-    "hash": "4d5ec706fadf2d299f505b5035e133db65446f42",
-    "inputHash": "20d8ba3c9b8578d4c57056ee5441ee243cf8e87087cc0c85f155117eda4be02b",
-    "generatedAt": "2026-07-14T10:10:53.457Z"
+    "hash": "d4a12a16cb9280f1291345198490738982dc260b8d62e8ff0de8eaa2ff85099e",
+    "inputHash": "8ad024f560300261d09b78885dd385b1344dbcbd8b8759cc92e4ab41342298a6",
+    "generatedAt": "2026-12-12T17:46:43.789Z"
+  },
+  "projects:2023-multi-modal-llm-anomaly-detection:light": {
+    "hash": "ed8b9b454f243238f6882f5c916964515c997f0f0b0df6bb37b1533f156c1b34",
+    "inputHash": "dea04ed6678c2880061b5ef2a6df5ce3d221c6deedb14bc036db8f737288de9c",
+    "generatedAt": "2026-12-12T17:48:04.143Z"
   },
   "projects:2023-dashcam-driving-video-generation-with-carla": {
-    "hash": "dcd76c055318889c20e1a0cb719503fa11b8dee9",
-    "inputHash": "da9595a31cd1cd78680943b465dd368f4507882b1221000c6c822e1c73f0677c",
-    "generatedAt": "2026-07-14T10:10:53.610Z"
+    "hash": "13ef162786d2d03e5f9bb39d13ed991dca16f4487b94a98e3fb9562aafb7754a",
+    "inputHash": "b407c10f67bad78089a68f45b3acf029fc6b14890c9b7e26ea2696d6bfc3564a",
+    "generatedAt": "2026-12-12T17:46:43.927Z"
+  },
+  "projects:2023-dashcam-driving-video-generation-with-carla:light": {
+    "hash": "ea6f5374e0ea832619bb600836bfb98a9d5dffdbddd5e90d3b2678a767dde046",
+    "inputHash": "e9cea7b4f68b423d111e29a4f64a4430ffaf8b71a81b9d21cb8dd950783aec50",
+    "generatedAt": "2026-12-12T17:48:04.281Z"
   },
   "projects:2023-chatgpt4pcg-competition-platform": {
-    "hash": "62e3edbfd2e513980b281f2d1698d4363616451b",
-    "inputHash": "81f38add56b5ee7bc89412accb3de24b1b83748dcff49bc59771b43bee93c318",
-    "generatedAt": "2026-07-14T10:10:53.746Z"
+    "hash": "170f491832ea337c5f7d7647bd96aaa038c881cd31ad95e1ec1ec0d600de18e0",
+    "inputHash": "149adea06daacf449b502cfc8e87f4c4c8335dedff70e7052deb053ae5821a77",
+    "generatedAt": "2026-12-12T17:46:44.072Z"
+  },
+  "projects:2023-chatgpt4pcg-competition-platform:light": {
+    "hash": "b389cef3a85f762d3e1df5e8b70d5ecc7479d01932c1aedc9329dadd89b365ca",
+    "inputHash": "4e90c1d4ffe9d84eedceddc3d1dba0db0ea85889800b5675bd5bb1d9d926168d",
+    "generatedAt": "2026-12-12T17:48:04.418Z"
   },
   "projects:2022-ultra-ar-poster-showcase-platform": {
-    "hash": "24938c8175e104346ef867f3268c27b629971c7d",
-    "inputHash": "24c6af5bb4ef75fc99e74e11b01d60be9286fe560e3916456a2586677849a70f",
-    "generatedAt": "2026-07-14T10:10:53.886Z"
+    "hash": "a707a7f3cc4848e1203a4b1df26a2c0592225e210340cf097f1702f675c2c532",
+    "inputHash": "f41d44232c63272d8f90193c264dd7f1170b9ae1a8a8925992023ababef8435a",
+    "generatedAt": "2026-12-12T17:46:44.241Z"
+  },
+  "projects:2022-ultra-ar-poster-showcase-platform:light": {
+    "hash": "0e19b4457e931de2669daa07438f4de545266e53d9a033bd77b8a774b63976be",
+    "inputHash": "a373ea33adf92c2360c82733ed55ddc9da873bf7d4803004be61de610a89b6c3",
+    "generatedAt": "2026-12-12T17:48:04.561Z"
   },
   "projects:2022-thai-learning": {
-    "hash": "c39f447fff2562c0ab6932257c12218e9f5af773",
-    "inputHash": "fa932cf453a7066cee842bca48b3209ae4156900120052760e4600920f25e921",
-    "generatedAt": "2026-07-14T10:10:54.014Z"
+    "hash": "ba32a093d4f214f7b9cbbdca7257b6564c1f8d8bfa02729917f653f6334a0cae",
+    "inputHash": "5dda91689e0c6c286ef29cae1201fbc6060fa8b2a01bda93ce830b123cafc18e",
+    "generatedAt": "2026-12-12T17:46:44.384Z"
+  },
+  "projects:2022-thai-learning:light": {
+    "hash": "54b10640ff66d5a62e0b8bd66a5ae21cd0003178b6dedea1db699154281cfc43",
+    "inputHash": "0b86278c9287adc643a98a54a7a157a2285bd5ec25721441b6a7a7320cc51c92",
+    "generatedAt": "2026-12-12T17:48:04.699Z"
   },
   "projects:2022-poster-showcase-websites": {
-    "hash": "0749e52348afd39669ca3ab90a2d599c83096fcf",
-    "inputHash": "61a30705fdcacce61122323336d3cbab1cad34fdc4be806ccaaabe2fa33fe76a",
-    "generatedAt": "2026-07-14T10:10:54.150Z"
+    "hash": "1c3b5ac7c6ee7beb4f6b8885a105060dc53e8065c00467b488ca2c55b78f423a",
+    "inputHash": "3f5113e31690400640d03b307e0f1c7d3081c7e7b121fea468c18b954b399a59",
+    "generatedAt": "2026-12-12T17:46:44.527Z"
+  },
+  "projects:2022-poster-showcase-websites:light": {
+    "hash": "459e17a5b3939dd719c2cb1efd98d5515475c69adb964989c39147b15af35cec",
+    "inputHash": "1989447658e9a7fb281c119830d73d9be5a125591725d04e3364359ca72c7293",
+    "generatedAt": "2026-12-12T17:48:04.845Z"
   },
   "projects:2021-krathu-500": {
-    "hash": "d48442a992cc282436a2f33f18f57f92980be1bd",
-    "inputHash": "cfcd41be131a99674241f9b975b328afc474d0896ef59d9cea3ead0db5719fa9",
-    "generatedAt": "2026-07-14T10:10:54.338Z"
+    "hash": "b1cd3429bb63fb6cc1370fdee98d99f0f9d2a42313fa57ae9e301f9ff67c97ea",
+    "inputHash": "18cddbfae97dc758025b1f9183ab97a5b84c53a46a556aeac2f62d4d5f96b934",
+    "generatedAt": "2026-12-12T17:46:44.658Z"
+  },
+  "projects:2021-krathu-500:light": {
+    "hash": "b0f7377e90bf830f499ab441334b0070ac0636676a3f80967614a60b57e2fbbd",
+    "inputHash": "86f338629335a2aa72e567e7aea2ad8c0f238812d67be3534578541838877c50",
+    "generatedAt": "2026-12-12T17:48:04.974Z"
   },
   "projects:2021-coeus-mind-map-generation-from-text": {
-    "hash": "cc3ab5f664f899f5911edca8295ad6676ee81e82",
-    "inputHash": "6ec8e122a3f8e1becfcd131be9358dc08d3a4bc1cd62ea87561ca27688f59f1b",
-    "generatedAt": "2026-07-14T10:10:54.472Z"
+    "hash": "d11c22216759bbd0348e183937f97ed4ca46ba14c4b58a78cac99031ec8b1a3c",
+    "inputHash": "0b2d601d1a8e9bfc722fb4f6d171e7fc26f4b46aebdacdfa9c6b10bee19fffd7",
+    "generatedAt": "2026-12-12T17:46:44.790Z"
+  },
+  "projects:2021-coeus-mind-map-generation-from-text:light": {
+    "hash": "edb8c272f1cde1131ecb681462b59f0d072916c02abfd2733dc6928ec6ce647d",
+    "inputHash": "9d9aae4799b492d74a1e709e4d8aa95b7a30ac3d8f1742ac88a38466a7ba41aa",
+    "generatedAt": "2026-12-12T17:48:05.104Z"
   },
   "projects:2021-zeus-interactive-physics-simulation": {
-    "hash": "45fe632638be3ff339ad2164562bb769db15f9fa",
-    "inputHash": "6fb1885a5affe17242234a0fb4167caae68fed5b75d402fe0f28a98c34ca592b",
-    "generatedAt": "2026-07-14T10:10:54.611Z"
+    "hash": "a8a09cc05e98964abdbc4933e42c184bfe16cf73f5325e77cf186c196b85cb67",
+    "inputHash": "7e0e2f2fa932f2a56d26e6b334c894b156e685f88f15392bab78c8566e7c2d2d",
+    "generatedAt": "2026-12-12T17:46:44.926Z"
+  },
+  "projects:2021-zeus-interactive-physics-simulation:light": {
+    "hash": "2dd33cf14f1b35647002ce8d7d8d6e04810d7509f0cc4f3bf38b5768dca4fb54",
+    "inputHash": "8392f512856c38f966ee0326518d4534fcbca5f58f8e3cd929a579f25ccb3f5a",
+    "generatedAt": "2026-12-12T17:48:05.240Z"
   },
   "projects:2020-navi-event-companion-with-ar-guidance": {
-    "hash": "eae21dd1260a0f6cae46798fcc25bce2a1df1be5",
-    "inputHash": "d0bf94d767860e5ad844dcaa847f78f5bf0b9a978e91056578d6210f19018246",
-    "generatedAt": "2026-07-14T10:10:54.759Z"
+    "hash": "1612ba426769f34df1b16157a65c7fad62ac8e8c7b0ad777c184049436324867",
+    "inputHash": "de7f8769dd80356595d7114c05e825b07a3253db792db6a59c2444f48c44a368",
+    "generatedAt": "2026-12-12T17:46:45.061Z"
+  },
+  "projects:2020-navi-event-companion-with-ar-guidance:light": {
+    "hash": "da7728eb4f695d46c7d27b78f418872829528e32bb2297a6b57d9f231d8bff9a",
+    "inputHash": "cf52bfa5a8004606da746175f5eac57605cf0c1f27d950d27db841b3a2e6b2da",
+    "generatedAt": "2026-12-12T17:48:05.373Z"
   },
   "projects:2020-gdsc-gdgoc-lead-kmutt": {
-    "hash": "6689da4f6917ce0e48b38a5db792b46ce8c806c3",
-    "inputHash": "e9e405ef2e6c58703da4bf72f7d8a8843ff5f88c20966036960fd02ffaa7ea1c",
-    "generatedAt": "2026-07-14T10:10:54.891Z"
+    "hash": "fd053eda8af6e48a32699537b0873e2275a9ae4abf4fe5476bf94de60c8c3a6b",
+    "inputHash": "68a33d0ee0028888fce5aab5787668fdaf5eca9cfd06c5d88642d93010209ff4",
+    "generatedAt": "2026-12-12T17:46:45.197Z"
+  },
+  "projects:2020-gdsc-gdgoc-lead-kmutt:light": {
+    "hash": "a07de7898f3e4a1c4f8bae7563c192fa909db77d8c1b25f826243c38fe27e844",
+    "inputHash": "80f86575c1f4b8c0cbd2f44897ad4b6d286d81d42cc869b679f29dedd935751d",
+    "generatedAt": "2026-12-12T17:48:05.509Z"
   },
   "projects:2019-kmutt-covid-19-support-platform": {
-    "hash": "1c724dbe729438d3e0577f2c336fbd410f46cb52",
-    "inputHash": "ac7e86e4623fba9ae1a8d2511efd411a56812b6a892bcfb43a6c62424938ed74",
-    "generatedAt": "2026-07-14T10:10:55.029Z"
+    "hash": "c08613b3bd97919a711cc24b197508f723763039eb493215f4e014cf6cd4c37c",
+    "inputHash": "b90b908006d60ffcf7e3b70732287ceedd30084fa5ccd0ecbcc5f4d8882efaaa",
+    "generatedAt": "2026-12-12T17:46:45.331Z"
+  },
+  "projects:2019-kmutt-covid-19-support-platform:light": {
+    "hash": "9ede752a923a99f256e81705814bd510d74413f968df46dc817cc2396f40e3bf",
+    "inputHash": "0799de83a58348218371f89380660b004818abf519b424f48b32012d6ade528c",
+    "generatedAt": "2026-12-12T17:48:05.644Z"
   },
   "projects:2019-travelaloha-agoda-clone": {
-    "hash": "47c9698c59d9bbb37267a5eac4d558118af2a838",
-    "inputHash": "c59807206fba270842bf0b4e53d806e65efe04f5e800b9a91de17a6881383483",
-    "generatedAt": "2026-07-14T10:10:55.193Z"
+    "hash": "fc72ba32aac68f7f5bbdb155d28b9bec21a9989f41bbf5ca15efc346d5523931",
+    "inputHash": "dbc5163db360a0e5b4111eac5706484b1fd1ffd86bbef6e0a3714d195d4f42e1",
+    "generatedAt": "2026-12-12T17:46:45.473Z"
+  },
+  "projects:2019-travelaloha-agoda-clone:light": {
+    "hash": "2a99e83db37edb3c3e706ed024d510430654ca6eddb15f28880454fbd20c76f6",
+    "inputHash": "47fea191382530336a27d679261eff8b7c6ed183df4de60abf8101a372f9710e",
+    "generatedAt": "2026-12-12T17:48:05.790Z"
   },
   "projects:2019-junior-programmer-camp-xv": {
-    "hash": "dce46f1de41843721cca669b4e2e98286860f1a1",
-    "inputHash": "337aedfbdecd00e7fbaa829109ac0f3931c9a475235b9deac322d649792856c6",
-    "generatedAt": "2026-07-14T10:10:55.370Z"
+    "hash": "da31ce5772e1fc2f7aa84b32762cdd26f756a801311a1d2646416e3319cc18df",
+    "inputHash": "b4783ac9daad15d913598adbcc4912453dc39ea87b6aedc24cace28bafc0df9a",
+    "generatedAt": "2026-12-12T17:46:45.630Z"
+  },
+  "projects:2019-junior-programmer-camp-xv:light": {
+    "hash": "3bffba171accac2fe683c53b1d78b39af9890540c55c80413360ba2c6cd78ff1",
+    "inputHash": "9c92200d0f0f221d9522b532c9673c91266366bdb47507a09406761e9c1b0ffb",
+    "generatedAt": "2026-12-12T17:48:05.977Z"
   },
   "projects:2019-announce-message": {
-    "hash": "62c1cddcf6ae1ecf583e2b5e21cb0729799b11a8",
-    "inputHash": "f99569ddf4c5e7af3bb34d2dd56922b68240aaeeceffc7a0cb5adbef52663cde",
-    "generatedAt": "2026-07-14T10:10:55.540Z"
+    "hash": "8e5d934b43800838f8d8525a780b1465cb0b3ca2de273bfb2fbfdc7dbcfbbb47",
+    "inputHash": "3537bd585aa5cd48daa861d683addf26b48a6a8b64180ea5bfff778828b90771",
+    "generatedAt": "2026-12-12T17:46:45.769Z"
+  },
+  "projects:2019-announce-message:light": {
+    "hash": "f463c4abebd551a0267634852160167f2b60c02beb0fd15a50d5b8956f0b32a0",
+    "inputHash": "0fcd693b4831790986da7e22e85dc23abd6b0cc724bbfc25ef2259bba04666e2",
+    "generatedAt": "2026-12-12T17:48:06.116Z"
   },
   "projects:2019-sit-code-2019": {
-    "hash": "3e596f9566a1fbd05f0be5f79b138402a937aed1",
-    "inputHash": "538f5794db1ce07a8eda855f25faeab171a712f965eabdcfe7ac3addfbecf957",
-    "generatedAt": "2026-07-14T10:10:55.680Z"
+    "hash": "21333d1832dc80d3c1c71a1d32f26eedf8831e2d87314d00e0e953b748f1a23e",
+    "inputHash": "da77db9eea6571b332a6b0a3ab1305b3369ae2570777403ea902588639b6569f",
+    "generatedAt": "2026-12-12T17:46:45.900Z"
+  },
+  "projects:2019-sit-code-2019:light": {
+    "hash": "aa59c160540f1e736ffd08f1e97d75706e7c694ffb73be90585a604463895155",
+    "inputHash": "848212c7cc36f8c6994aad45480f5f69a7c31e6efc154d47966b2c05bff82b5f",
+    "generatedAt": "2026-12-12T17:48:06.253Z"
   },
   "projects:2019-medu": {
-    "hash": "156a77f738d4768cdf03f6b9407be2de0ad96a3b",
-    "inputHash": "4c62845fcebf6e92b7177725e5d81c42432c2889a107ffc77ecd0a809c92e275",
-    "generatedAt": "2026-07-14T10:10:55.809Z"
+    "hash": "96d10661cf17df875ff299c2b98a60f456fff2f971bbf9f88196d25d41a8c62d",
+    "inputHash": "48e3aaea2dca59321805ec2b4209a22c502de3308186e454a8aecc75bb7f7ab6",
+    "generatedAt": "2026-12-12T17:46:46.036Z"
+  },
+  "projects:2019-medu:light": {
+    "hash": "7e56c4589b852624b10e74e2981d214339381eb5e962c439fbd38bf954638d03",
+    "inputHash": "7a1b71c9cc7d4e7fc92d19ee38d19b3de92c029e4bd5ea2559281e37a17b52b4",
+    "generatedAt": "2026-12-12T17:48:06.390Z"
   },
   "projects:2016-newshub": {
-    "hash": "8242f616f5ce332d4eb85ab86c68185f4fb20fea",
-    "inputHash": "98a278cacbac0538ed14236105dd3ebd11afc6de87f24b3ab7c9dc3eeea77616",
-    "generatedAt": "2026-07-14T10:10:55.936Z"
+    "hash": "c4ae7d3139afeff8b46dc85e9f838fe6474b92b4b71c1b6a59bba3516c234908",
+    "inputHash": "3d2ba4a89bce4ff8ace7b15ca81651e0896b617429317d211cf6de9e99e42478",
+    "generatedAt": "2026-12-12T17:46:46.193Z"
+  },
+  "projects:2016-newshub:light": {
+    "hash": "e1ac2ff0bba1aec137193a557b07149fa5b1dbd03e73cc543f58ed6049292290",
+    "inputHash": "443eb351ff1791ef035767befdc0d879d5122817093a568f413898123697acdc",
+    "generatedAt": "2026-12-12T17:48:06.547Z"
   },
   "publications:2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models": {
-    "hash": "5689971ba95567605c375c0195ee513684cc8a5f",
-    "inputHash": "36c8c289c292ac498e3962487fda6837912db92cff21b3ac05e5c3bf9177e68a",
-    "generatedAt": "2026-10-11T14:53:44.364Z"
+    "hash": "3a494cc38dddb59e2015daba094d85a097b753249ad6b016f4086cc807c49a71",
+    "inputHash": "e23245491af30eb035ef0b2579626f66f70e402c9f3782d86dcac6903556b33e",
+    "generatedAt": "2026-12-12T17:46:46.345Z"
+  },
+  "publications:2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models:light": {
+    "hash": "050c88d8dafaa3622e1c89c6c9e2a1c400fb94a60a0a76a017fdba7f83705789",
+    "inputHash": "7d1120f4f3d2ba74f8c48cf00a51c518fb42d369899d23dc8bcb7a29bd5bda85",
+    "generatedAt": "2026-12-12T17:48:06.703Z"
   },
   "publications:2026-exploring-extrinsic-and-intrinsic-properties-for-effective-reasoning-with-code-interpreter": {
-    "hash": "0a6b2e6743c6b13e7aa5a7f4a73a88ab79e50be44a8351607a154421ccc728db",
-    "inputHash": "b4bf21fd2347bd8bde326cd51e2280105d5d9e81ff2e113a31e4bbb84b82ca09",
-    "generatedAt": "2026-10-11T16:26:08.256Z"
+    "hash": "eb6b065326912afed765e5dfc2e66155d74ccdd03c0d57d48c0b8fbfcb7383ad",
+    "inputHash": "357834a71e22d24ad39fa19511f7806e0f3841a260134f08528fb41ad5bbca58",
+    "generatedAt": "2026-12-12T17:46:46.505Z"
+  },
+  "publications:2026-exploring-extrinsic-and-intrinsic-properties-for-effective-reasoning-with-code-interpreter:light": {
+    "hash": "60d6c55edc345d9aa302ba0c80ddb37d5f567222bbb29607f364b9eceee1195a",
+    "inputHash": "6e3516524a700b68337f47d003cbf2b2b8c216e474af0e5bf1c1df436e44fa2a",
+    "generatedAt": "2026-12-12T17:48:06.858Z"
   },
   "publications:2023-driving-scenarios-and-environmental-settings-in-simulator-based-driving-assessment-systems-for-stroke-a-systematic-review": {
-    "hash": "bd294e44f0088cb9d70fd9a29429e797da8b21f0",
-    "inputHash": "4f2b2aeccee70e655897edc7ba949540b0976f38ff1d86f22f32fbe70eb29bd5",
-    "generatedAt": "2026-07-14T10:10:56.079Z"
+    "hash": "142a88363458e91bd438bc149e6a67ce019634ea8e4d74474277ce1d53b6fcdc",
+    "inputHash": "fca6c20cdd74600dc5ace9968e9408b45a8d4e532efac9c4425aaaad9fb17eaf",
+    "generatedAt": "2026-12-12T17:46:46.664Z"
+  },
+  "publications:2023-driving-scenarios-and-environmental-settings-in-simulator-based-driving-assessment-systems-for-stroke-a-systematic-review:light": {
+    "hash": "5d8805fd6cf04d37f9cd37542c34530b92b54eeeaf0136a2fe436ef1311fe998",
+    "inputHash": "545a7694c96056528de070edd39048ac6320a94430cbcc7be21b08ee075a90e1",
+    "generatedAt": "2026-12-12T17:48:07.012Z"
   },
   "publications:2025-the-role-of-large-language-model-generated-stories-in-the-narrative-experience-of-serious-visual-novel-games": {
-    "hash": "43068e4bdd7d4660e258796d9630e672980d336f",
-    "inputHash": "9b0d0b9e4811b918af1956c79b3b1babeac61275b9d0f3988ceee33fe57c08a2",
-    "generatedAt": "2026-07-14T10:10:56.236Z"
+    "hash": "e00faad80b9ba8144d08ba2861b8b93ecc017e2510a629a7295b6d0308f602d5",
+    "inputHash": "1fce9df8e5c58912b7d44eb71817b61667d77717993b20460a3a0d353e7fa819",
+    "generatedAt": "2026-12-12T17:46:46.824Z"
+  },
+  "publications:2025-the-role-of-large-language-model-generated-stories-in-the-narrative-experience-of-serious-visual-novel-games:light": {
+    "hash": "829ee870bb25a3d1c946fd30caf758c60b5d124519235465a2fef153b2502f9f",
+    "inputHash": "a7c590436b8f0a9a0523f91645029c3a93d2ce68e098c36a1e823b8d32efebdc",
+    "generatedAt": "2026-12-12T17:48:07.169Z"
   },
   "publications:2025-benching-a-benchmark-for-evaluating-large-language-models-in-following-structured-output-format-instruction-in-text-based-narrative-game-tasks": {
-    "hash": "97e50333fbc713f870205cd546ccee7abe663e37",
-    "inputHash": "eb150f4db760ab7ac71dd4a2d56c57e0def6ca9db5634eaad5623b9d736f25d0",
-    "generatedAt": "2026-07-14T10:10:56.447Z"
+    "hash": "ddc35715aa9c820d58bd3839c9adaf500554455953e5a7efd2eeaec91c4fa13d",
+    "inputHash": "285587b29805e229aa52ebf088f44e1a6539a80708a0221ddd7655523bf3a3b7",
+    "generatedAt": "2026-12-12T17:46:46.976Z"
+  },
+  "publications:2025-benching-a-benchmark-for-evaluating-large-language-models-in-following-structured-output-format-instruction-in-text-based-narrative-game-tasks:light": {
+    "hash": "74f7dee303a6ec141aa2e31efad664cf873e30b819d252271d37d15a4cbcd5e5",
+    "inputHash": "7a22d1de7d2e28f154730f69d2d627288ec39912b08efcac09de4b0aa360c5e7",
+    "generatedAt": "2026-12-12T17:48:07.316Z"
   },
   "publications:2026-extending-audio-context-for-long-form-understanding-in-large-audio-language-models": {
-    "hash": "a81ec95e09c75b6f5b6b1114eb295e3d837acbd2",
-    "inputHash": "c3ffbb5c7ed5bbcc68e274fab1146dba12a17058fe1df4253789fe764b77a603",
-    "generatedAt": "2026-07-14T10:10:56.584Z"
+    "hash": "eb34e6fcf34d01c5bdfd9add4379c8582e9e10645b730dec62ac98f7e7758222",
+    "inputHash": "a799277d561a7f042381ac90dc09f254667bf3a2e7d9c64b4207e905695cb8a1",
+    "generatedAt": "2026-12-12T17:46:47.131Z"
+  },
+  "publications:2026-extending-audio-context-for-long-form-understanding-in-large-audio-language-models:light": {
+    "hash": "ba24447fb83742c524c388f6535d7b318719c17f9319892407f51a5e0dc068bf",
+    "inputHash": "a52b255a75ca9ab60451f5f8b1869a1befac32221775bd0c026a0ab5ca4caaf5",
+    "generatedAt": "2026-12-12T17:48:07.469Z"
   },
   "publications:2026-on-the-robustness-of-answer-formats-in-medical-reasoning-models": {
-    "hash": "0c82e3602c7c3fa96583e042a5c362a3f7188834",
-    "inputHash": "96188deaace1173781fe860ae52142b2e33654eb0496bd1148c33b60befc5c08",
-    "generatedAt": "2026-07-14T10:10:56.724Z"
+    "hash": "8914b74491ff72ec246392648ce0701d61d89db2fe87bc201bf69b4da61a003c",
+    "inputHash": "6e6989063f6b3c2997e70c8a2bf65fb995d8251cb310cca44143b881fcc0b5a2",
+    "generatedAt": "2026-12-12T17:46:47.285Z"
+  },
+  "publications:2026-on-the-robustness-of-answer-formats-in-medical-reasoning-models:light": {
+    "hash": "8ccb75d3c252c3b6f860faf9abbe07d6e40c0aa674adcae05e213d31d397dba2",
+    "inputHash": "42e0f0d27276ccdc413e2bdd2cf566148b53ebfbe47f69a2964301786ac821f3",
+    "generatedAt": "2026-12-12T17:48:07.622Z"
   },
   "publications:2024-driving-assistant-using-generative-ai-pre-generated-messages-in-simulator-based-driving-assessment-a-step-towards-low-cost-simulator-based-driving-assessment": {
-    "hash": "dad39a46e4bf8d0f420e9738b2c39c495132446a",
-    "inputHash": "bd5aca9e38460233b466ef62f5bc1f8015dbe788d08fae53f8c8d1255e71afb4",
-    "generatedAt": "2026-07-14T10:10:56.849Z"
+    "hash": "cfe674ba7907f998a388ae342b08d93758b25aec06a959743f7e6b8cacc1bee8",
+    "inputHash": "78f2f8daf3730baa0b65bcef6b2a767befcc6603a2facb3e9da10ba82f0ba960",
+    "generatedAt": "2026-12-12T17:46:47.444Z"
+  },
+  "publications:2024-driving-assistant-using-generative-ai-pre-generated-messages-in-simulator-based-driving-assessment-a-step-towards-low-cost-simulator-based-driving-assessment:light": {
+    "hash": "29f5030a1240d8c03c14d15635fe375fd739927cb4a69902d7b6339a2127ffea",
+    "inputHash": "1195b3ae360a3f60aeb43b6406d2722699986d266a4152ce2e53824178523ec0",
+    "generatedAt": "2026-12-12T17:48:07.781Z"
   },
   "publications:2024-a-systematic-review-of-major-evaluation-metrics-for-simulator-based-automatic-assessment-of-driving-after-stroke": {
-    "hash": "3350c0c292f24ed3242c96a8550616914959ae1e",
-    "inputHash": "e51b4ef9bd9ced04ea8263b9aff864935101dccba148c565e22413c4a1d0275a",
-    "generatedAt": "2026-07-14T10:10:56.994Z"
+    "hash": "68991ca1ea3eabc242bffb85d05b8ed7c2be08fd7f24d815c4f130ffc6b51312",
+    "inputHash": "235b1fc6c3e0b77aeeaa438baad9be458559e3eea2ade9256fc0105df9ad0264",
+    "generatedAt": "2026-12-12T17:46:47.596Z"
+  },
+  "publications:2024-a-systematic-review-of-major-evaluation-metrics-for-simulator-based-automatic-assessment-of-driving-after-stroke:light": {
+    "hash": "017754eded5908f38b7fe0f93b6d87f108fd7d5eba5074a05045886624c7e169",
+    "inputHash": "2ad4e8b24b2218fd226195db3d712d1feb6b449e8e563f5ade6292283a5006b5",
+    "generatedAt": "2026-12-12T17:48:07.937Z"
   },
   "publications:2024-the-1st-chatgpt4pcg-competition": {
-    "hash": "1108c739c31c495480875883aaaf50a6c828a5d5",
-    "inputHash": "6ee15a94260f004001bfa56e4db0261398f9f8fd1640b2c1a158692293f40622",
-    "generatedAt": "2026-07-14T10:10:57.134Z"
+    "hash": "77d58cc16761026782d468533d9553d8997e3a7cffde8a15137e74dbc91462c3",
+    "inputHash": "a9c53ae9809344b6163b9782da8d5708b936b3e3f4022fa20ff8b9b8a44a4fd8",
+    "generatedAt": "2026-12-12T17:46:47.754Z"
+  },
+  "publications:2024-the-1st-chatgpt4pcg-competition:light": {
+    "hash": "bf6610246f9eda39ad076433fba1aa368d9623d7dfa100bccf2fc89e8c07d8f5",
+    "inputHash": "564a68e8f26206d037225d7a90d4227071dc5212f66f2fe9c197d8b1f3ed1dc5",
+    "generatedAt": "2026-12-12T17:48:08.095Z"
   },
   "publications:2025-prior-prompt-engineering-for-reinforcement-fine-tuning": {
-    "hash": "3a72203ea9f8530f6bd834e8bf127021c0121a62",
-    "inputHash": "b601617c83fcaffa9c177a6dc2c1143ad2771a80f7748bed6fe0c362b8cea4a1",
-    "generatedAt": "2026-07-14T10:10:57.277Z"
+    "hash": "762f368daccc986259309b2fe17a083643255ec33a1c7dc6773a12b85cdddad8",
+    "inputHash": "f21feff802abdb3f3ef88b5a68e5691ec39a909a885435e48ae61aa29e06693a",
+    "generatedAt": "2026-12-12T17:46:47.916Z"
+  },
+  "publications:2025-prior-prompt-engineering-for-reinforcement-fine-tuning:light": {
+    "hash": "c4b2225b9493ce2bb45eed8480f797242d2983f7662afe4c217687f9d89e6aae",
+    "inputHash": "16f375ed90f65a8e92baa4a32a3cac9c944c2f2b363a0f05c43034b2a2f4d608",
+    "generatedAt": "2026-12-12T17:48:08.250Z"
   },
   "publications:2025-typhoon-t1-an-open-thai-reasoning-model": {
-    "hash": "86736f2e91baa561d70cc234c3bc00875212c532",
-    "inputHash": "ea5275de128b8e7ffd1d6ee3945fb6fb63d4f779290866d28cfd572ea7362e31",
-    "generatedAt": "2026-07-14T10:10:57.441Z"
+    "hash": "98a075fe06f75f6382334779225bf8d00790b96bce3ad6c4126d920a521caafb",
+    "inputHash": "e919e2f93d7f1b56b06b86efe9b8d84ff4399f83b9c42379e3ab219cdeb93eae",
+    "generatedAt": "2026-12-12T17:46:48.070Z"
+  },
+  "publications:2025-typhoon-t1-an-open-thai-reasoning-model:light": {
+    "hash": "56869202fd22d8bac1d87a8e821f821bd3cb2c244104b8ef6c8d067fe7268602",
+    "inputHash": "ec762d3f79525a1c10e7b5014a5be28c3a1b600e37f18e5383114aa48d502d80",
+    "generatedAt": "2026-12-12T17:48:08.401Z"
   },
   "publications:2025-adapting-language-specific-llms-to-a-reasoning-model-in-one-day-via-model-merging-an-open-recipe": {
-    "hash": "06bbde955c620c94fbc465338c90722aa1088499",
-    "inputHash": "5b2cd79768c7868a6ac2beda79ec8f568a802d23e12e407a7692a5fb413f9890",
-    "generatedAt": "2026-07-14T10:10:57.574Z"
+    "hash": "4ef37d40ecd5f486083ec43e3a290e9c618489bdfb7d37fb87af1a45d523aafc",
+    "inputHash": "d2c8a6311025d7f764b44260b9a2d485d024b63938f51d881d59009c5e835353",
+    "generatedAt": "2026-12-12T17:46:48.235Z"
+  },
+  "publications:2025-adapting-language-specific-llms-to-a-reasoning-model-in-one-day-via-model-merging-an-open-recipe:light": {
+    "hash": "4919374a63ccc2211571efc1193c1dbd15bf19a567780421122e35c4d254dcef",
+    "inputHash": "144d1c9720c1d53f5f4d27efccc418d7487cb7a12456779d106c2f5d15f86972",
+    "generatedAt": "2026-12-12T17:48:08.555Z"
   },
   "publications:2024-temporal-collage-prompting-a-cost-effective-simulator-based-driving-accident-video-recognition-with-gpt-4o": {
-    "hash": "711ec75d333f356ac89e92173ffa3214b09390f9",
-    "inputHash": "d0c3be35e570275c13255ad794dc25546baf2d40fe59baad4f5e7c62d0dc83bf",
-    "generatedAt": "2026-07-14T10:10:57.717Z"
+    "hash": "60d793c31fde21b098b6c0080e0e5efa76920f0da9f46e46e3f7ec768de58a1e",
+    "inputHash": "173a3574418d201cdc9588b705d4c565994550d6841dca233203a13b3315bcdb",
+    "generatedAt": "2026-12-12T17:46:48.398Z"
+  },
+  "publications:2024-temporal-collage-prompting-a-cost-effective-simulator-based-driving-accident-video-recognition-with-gpt-4o:light": {
+    "hash": "104248735268e3fc2e0e1f6a058c8b9889e9cddf3056f2336c6c2f781f9d436f",
+    "inputHash": "dcbbb853bd126c68bba9e97c791161999dc328dedb3faa1e0f1cfb065306c40e",
+    "generatedAt": "2026-12-12T17:48:08.712Z"
   },
   "publications:2024-null-shot-prompting-rethinking-prompting-large-language-models-with-hallucination": {
-    "hash": "a2db14cfe409ad86c5135edd065881d47c58c853",
-    "inputHash": "1aa90ab295e455975c4129077b8d23a4c00ee3d8d23cd5c4088b7d13a63c5cf5",
-    "generatedAt": "2026-07-14T10:10:57.847Z"
+    "hash": "aa6c6d6c97b2fc1c4ef5a4f4dd027b8f6e3476bbaa41fc40680b24344561efd2",
+    "inputHash": "093e176a914b7a7e32130b6550417a2bf1cce1f8dacaa958db5e7b36b638ac1b",
+    "generatedAt": "2026-12-12T17:46:48.562Z"
+  },
+  "publications:2024-null-shot-prompting-rethinking-prompting-large-language-models-with-hallucination:light": {
+    "hash": "32ed74cdf14f9627caf1e879d3d4a8104410d1f73fc472237804cc165a4d5217",
+    "inputHash": "429f1f7f9980abbd82d94a1d5809267f68636473e039abfdf2fd6e0348224145",
+    "generatedAt": "2026-12-12T17:48:08.877Z"
   },
   "publications:2024-don-t-do-that-reverse-role-prompting-helps-large-language-models-stay-in-personality-traits": {
-    "hash": "f9d88ed0f96cb9cb60a2f08a0d1533855e3c2554",
-    "inputHash": "279c3319389948593802aec4933448ed60ee17a4576f4b5e35fd5ef4c09166a3",
-    "generatedAt": "2026-07-14T10:10:57.977Z"
+    "hash": "045e2df71aa3d4b9ef08ab3b8cce3d2ca925f600ac3c39d15b3dbc2e2f22cab8",
+    "inputHash": "aadc0600782b2e0d97854b9cc2118a202a25f76a7a04cbc90f7a02afb97a43a9",
+    "generatedAt": "2026-12-12T17:46:48.722Z"
+  },
+  "publications:2024-don-t-do-that-reverse-role-prompting-helps-large-language-models-stay-in-personality-traits:light": {
+    "hash": "dc5a34f7487535e4f7f83a20cc7c7d77cc033090f48583d4060d6628ca36671c",
+    "inputHash": "1f577790297a9f85e908f5849cda1b771dd8d57f2f80b186375b793f26dbbb39",
+    "generatedAt": "2026-12-12T17:48:09.036Z"
   },
   "publications:2024-llms-in-eduverse-llm-integrated-english-educational-game-in-metaverse": {
-    "hash": "44d2d31394d8a04615c039b170135484d4be24b7",
-    "inputHash": "8fc0e4daa9032d50f7323e0b2c2933c9eab5b6ddbaad0713cf6d3d6cd439d3fe",
-    "generatedAt": "2026-07-14T10:10:58.127Z"
+    "hash": "68c67646857a808ce817356965852727eb902e70cb0693a1ba8ca6e9dde68952",
+    "inputHash": "b17e34ab5cbc253e66ab8c4b4974c66b8464c6400a7ea8cf9badf2dcb0e1b02e",
+    "generatedAt": "2026-12-12T17:46:48.883Z"
+  },
+  "publications:2024-llms-in-eduverse-llm-integrated-english-educational-game-in-metaverse:light": {
+    "hash": "10b7e49bd8dba7bf706621743222215c6f3ff892ee570e2d05b395cac8e65a69",
+    "inputHash": "5b23dd5c66b76b0d6799baef376531cfec7bb105a7cfbb2402e1f3ba822f1bcb",
+    "generatedAt": "2026-12-12T17:48:09.197Z"
   },
   "publications:2024-assessing-inherent-biases-following-prompt-compression-of-large-language-models-for-game-story-generation": {
-    "hash": "ff3bd09f70e8988c25a6529d1312dfa25c8b80db",
-    "inputHash": "d609b22dee90ac6b29b3a55f10f678ac9bcd5231fb618a6a89ecd9675951f531",
-    "generatedAt": "2026-07-14T10:10:58.257Z"
+    "hash": "b70edc44c8aff5b4d27817d1aef96027b76c8f340e63af0b96657a24785902da",
+    "inputHash": "ef6a75b887b11adc7aec80c2d3478008a851f0df338cf10c1268074709258826",
+    "generatedAt": "2026-12-12T17:46:49.032Z"
+  },
+  "publications:2024-assessing-inherent-biases-following-prompt-compression-of-large-language-models-for-game-story-generation:light": {
+    "hash": "8fcccae36e7e97725f2591c11680e4095c874441556921bf65d45eb94554eb02",
+    "inputHash": "6260a6fb6a7abc6a5212e513c65d4051d0dd8b3e57cbafb9e8dfef935b093bcd",
+    "generatedAt": "2026-12-12T17:48:09.355Z"
   },
   "publications:2024-towards-llm4pcg-a-preliminary-evaluation-of-open-weight-large-language-models-beyond-chatgpt4pcg": {
-    "hash": "059d90a90bec3e8a180ab8c770bcb2500584617d",
-    "inputHash": "c7150e30a3daf40d99d0207c993950d6c067c96a38f85aaac09be93115697e7d",
-    "generatedAt": "2026-07-14T10:10:58.419Z"
+    "hash": "b1b2a4f9248e6703f47ff41f8fd9f97b76e281af607c015a8ba1fd9f843c122f",
+    "inputHash": "2195058dd8865bf00bf08402969303a0700bfa9ec7a0a3b598c9ee27cbcc2a70",
+    "generatedAt": "2026-12-12T17:46:49.183Z"
+  },
+  "publications:2024-towards-llm4pcg-a-preliminary-evaluation-of-open-weight-large-language-models-beyond-chatgpt4pcg:light": {
+    "hash": "6c35cd90d61ec89559d815a5ee39ce501f00dee1529209440f1541c311c90228",
+    "inputHash": "f7adc22a39027100f28cab6a9de87bb593d987b5fb3d1d1dd6e6d3936c2023ff",
+    "generatedAt": "2026-12-12T17:48:09.507Z"
   },
   "publications:2024-chatgpt4pcg-2-competition-prompt-engineering-for-science-birds-level-generation": {
-    "hash": "79dde7aa70ab08fb9dc67ff013793cb1723d9816",
-    "inputHash": "623d9ac40517030cf83a1a6c89b76cda3f431333147750b1bd02712a88eaa41d",
-    "generatedAt": "2026-07-14T10:10:58.555Z"
+    "hash": "c33380feb866c837fa6520dec96c15c25e045e644873ae8bf47e47164b284c3e",
+    "inputHash": "5db7e34ac0a9faf2a02120cd48c39509e68e7ea120e84db1e034d351335571b4",
+    "generatedAt": "2026-12-12T17:46:49.337Z"
+  },
+  "publications:2024-chatgpt4pcg-2-competition-prompt-engineering-for-science-birds-level-generation:light": {
+    "hash": "844fd9584804d748240862e7dbbea476610400f4b5c7524f453f68e9e222838b",
+    "inputHash": "67e4a23c1753ca6eb77384636da2deb43df84f714c135a5f879bcf72ae175c2f",
+    "generatedAt": "2026-12-12T17:48:09.664Z"
   },
   "publications:2024-dungeons-dragons-and-emotions-a-preliminary-study-of-player-sentiment-in-llm-driven-ttrpgs": {
-    "hash": "e22eee4e1a154add602b0cf81a32a01702985072",
-    "inputHash": "62d386c4243802ceb033bdae50cef2c454c6000f5c6dd334a36e83ff5be15ab9",
-    "generatedAt": "2026-07-14T10:10:58.708Z"
+    "hash": "d4146e73fe407c5c9d374e6e0a549de3c1a904ab321f95af2e010c4d783874e3",
+    "inputHash": "d795a1b9147906827c1cfdce23e803d96dc35a5d2da622ec8320edd82ac62dda",
+    "generatedAt": "2026-12-12T17:46:49.495Z"
+  },
+  "publications:2024-dungeons-dragons-and-emotions-a-preliminary-study-of-player-sentiment-in-llm-driven-ttrpgs:light": {
+    "hash": "152a51fbe167f21730908a95834eb1adf2467d1862798895fa5434f98d3fa61c",
+    "inputHash": "8c1b1f24433f46a8714d9b249e3758268e9ff4b0f369afe782f204876ba18e1c",
+    "generatedAt": "2026-12-12T17:48:09.821Z"
   },
   "publications:2024-speed-up-cost-effective-large-language-model-for-adas-via-knowledge-distillation": {
-    "hash": "937fa2e3d52a46f2c64e2b49a06962e03873a23f",
-    "inputHash": "f3592946baefe4f48c7c111f77c267ca4f1748a54e16f4a30bfbc6b2e95555bb",
-    "generatedAt": "2026-07-14T10:10:58.845Z"
+    "hash": "6f21ccb9d9caf9096f509effbcecb73c3115812feabb7c512321950d251a92c7",
+    "inputHash": "45b7391a73b8b41fbbd2faf7f2c676f04dde80e850bee47f4a25fce9d1b9ed2b",
+    "generatedAt": "2026-12-12T17:43:37.846Z"
+  },
+  "publications:2024-speed-up-cost-effective-large-language-model-for-adas-via-knowledge-distillation:light": {
+    "hash": "44920fb8931e7250fed92d31f9089a05ad1b879f135063d7537262388cc7f8fe",
+    "inputHash": "ccc28ae5c9e3868f221bab935b1f6ce93489fd0582d88bc57e0c90f708acd17e",
+    "generatedAt": "2026-12-12T17:48:09.975Z"
   },
   "publications:2024-prompt-evolution-through-examples-for-large-language-models-a-case-study-in-game-comment-toxicity-classification": {
-    "hash": "8bcd70c1f7fe24848ebdb6f7b0cb16b269fca805",
-    "inputHash": "2639dcd6a003fb1583f307f234dcc2749fc156c2d3847f3548d80a8aaabd7ad9",
-    "generatedAt": "2026-07-14T10:10:58.976Z"
+    "hash": "8e68b0b95e07128c66e9144f77c22df1185b4552107d15d00bbf6128feebbb1f",
+    "inputHash": "6510a7be26f4565f9079be2e15627436e001f07acad27da0be31485733296eab",
+    "generatedAt": "2026-12-12T17:43:38.010Z"
+  },
+  "publications:2024-prompt-evolution-through-examples-for-large-language-models-a-case-study-in-game-comment-toxicity-classification:light": {
+    "hash": "d04db356e5374c00d9ffd930539205d6ee546a09118aae5e13510931d128e044",
+    "inputHash": "600a57746fc7abdcd07fb1a9c1f0de6a79c08b7affe4731e5dece8176fc91853",
+    "generatedAt": "2026-12-12T17:48:10.129Z"
   },
   "publications:2023-enhancing-novelty-in-chatgpt-responses-incorporating-random-word-brainstorming": {
-    "hash": "dff9cfac45868511fd45aaaa9995884f919dcf38",
-    "inputHash": "3cf66be6e0d3587feadb808b0fb1e58eb6546f1367ec73693b54e63644e7afc6",
-    "generatedAt": "2026-07-14T10:10:59.125Z"
+    "hash": "d253dc4a13326bd15e842309095ba5c51a8634bda553b87db435bc595d3e0e51",
+    "inputHash": "c1961fb183d3eda87b14cec113f8df0f31a1503c4d21e6603c6db3a96d2f2388",
+    "generatedAt": "2026-12-12T17:46:49.652Z"
+  },
+  "publications:2023-enhancing-novelty-in-chatgpt-responses-incorporating-random-word-brainstorming:light": {
+    "hash": "c87c076d1bace52999f683ba969edcd96248850f0b59afbee1f2e272c697a91d",
+    "inputHash": "3991aa74267425b19b556c6574f9910245716e10ce5371963e2713675f72e8f6",
+    "generatedAt": "2026-12-12T17:48:10.288Z"
   },
   "publications:2023-am-i-fighting-well-fighting-game-commentary-generation-with-chatgpt": {
-    "hash": "f95beac7a1da3bcc5a631ed9c17625f667f365cb",
-    "inputHash": "609eae8d0011c7edd8dd154be86c114cf88d7c166831e224bfb9a43736a56ab7",
-    "generatedAt": "2026-07-14T10:10:59.286Z"
+    "hash": "ff6c513f11634db744823eaca952fc65391f97d00a4e82030382ed53765ce493",
+    "inputHash": "0cc526e9d4b60a1b51305e68322dc6520901052e2c7bb30f1ea5b8608a39e39d",
+    "generatedAt": "2026-12-12T17:46:49.819Z"
+  },
+  "publications:2023-am-i-fighting-well-fighting-game-commentary-generation-with-chatgpt:light": {
+    "hash": "fe2da81406accfd030079c612fff3b5dff7c628003612d59a396ccc63801b389",
+    "inputHash": "c3ec87bcbb36acd1b7e0bbb4756a08c642b540e92bc472248cca2a9578d50e21",
+    "generatedAt": "2026-12-12T17:48:10.452Z"
   },
   "publications:2023-chatgpt4pcg-competition-character-like-level-generation-for-science-birds": {
-    "hash": "c6c5d26043f6f6e1abc7dd4295ef33137844d8bc",
-    "inputHash": "1e91456927ebe42550ae7053d96bab2d98b52f3a0e3a91b598adf0fb2969184f",
-    "generatedAt": "2026-07-14T10:10:59.448Z"
+    "hash": "225f4909375d9fc18ec5d7cce7374def4a2c01708c6d71d148f2e1a70382fe2f",
+    "inputHash": "3744e981eb8c158ecaa4c42906e646647e4045860b7e4843a6784295e339108d",
+    "generatedAt": "2026-12-12T17:43:38.511Z"
+  },
+  "publications:2023-chatgpt4pcg-competition-character-like-level-generation-for-science-birds:light": {
+    "hash": "19b77c355625805836e6b65bd2400d76dd78dfc7682bb5569ead9c5e5ca4d0e1",
+    "inputHash": "3057ea86f8fc2278d654b6fb627d45045e182aed6f5e31a04cac4ec793bda1df",
+    "generatedAt": "2026-12-12T17:48:10.607Z"
   },
   "publications:2023-what-is-waiting-for-us-at-the-end-inherent-biases-of-game-story-endings-in-large-language-models": {
-    "hash": "cf3fd3e4f00c9053b1f6c216878da64db2fb77a8",
-    "inputHash": "70bd3ca91ab1b924d9b0f026e190302abcda97f54bd7585f4631f6c6481c3f47",
-    "generatedAt": "2026-07-14T10:10:59.606Z"
+    "hash": "d1f31ba61d4c2882524f814957a3df15a9118bb209d0e4c25bb8666d369118b2",
+    "inputHash": "6c5f180fa446ef3c2d98113279116df9ebd993479974096955cfd0e657a32a26",
+    "generatedAt": "2026-12-12T17:43:38.671Z"
+  },
+  "publications:2023-what-is-waiting-for-us-at-the-end-inherent-biases-of-game-story-endings-in-large-language-models:light": {
+    "hash": "1ed4abf24459e5a23fd546f928b2c0329092fde539cba87739384de3eb49a16a",
+    "inputHash": "429cbf88b045844e7ebf541e80a106c8dc0b894d8084da71fbc5da2b116318f6",
+    "generatedAt": "2026-12-12T17:48:10.764Z"
   },
   "publications:2023-breaking-bad-unraveling-influences-and-risks-of-user-inputs-to-chatgpt-for-game-story-generation": {
-    "hash": "4610a7d6ae8b8709bc315a8cb77420ef99104e42",
-    "inputHash": "0fefb17edd27e06f8b45c08b8909b98ec27511725071c2e30e1e4fbacce8075c",
-    "generatedAt": "2026-07-14T10:10:59.746Z"
+    "hash": "5385cae62657128ed3470fbc8cbd2882b85d845eb8f55b11c8a9ce46690b8428",
+    "inputHash": "565a094fc872431d55ce98c3184e6c435aab8a35906990b69834a63bb541a0cb",
+    "generatedAt": "2026-12-12T17:46:49.968Z"
+  },
+  "publications:2023-breaking-bad-unraveling-influences-and-risks-of-user-inputs-to-chatgpt-for-game-story-generation:light": {
+    "hash": "b187c7e06660ab38dcedd381383910c63b43bb64d5730e043cc0f0abf428be4d",
+    "inputHash": "811223cf2bd55f3f948ef0b7558906ec92436d6a04d5bb9e22a2890164eb5ae0",
+    "generatedAt": "2026-12-12T17:48:10.917Z"
   },
   "publications:2023-the-chronicles-of-chatgpt-generating-and-evaluating-visual-novel-narratives-on-climate-change-through-chatgpt": {
-    "hash": "41cc2f930c55cd4e623e4b99fbd57d2c47f1e597",
-    "inputHash": "0f5090bd9780a7534747c926d1ad3d9500179edaca863d6a8746ab2c8def74b6",
-    "generatedAt": "2026-07-14T10:10:59.921Z"
+    "hash": "2c0b9902351b0ce9c32ee323c0e5f05dc37aa2a8bd7e9b0a3ab3bdf046f244a8",
+    "inputHash": "c1ae14a0da9dad8cf7610304baf07c3dbf85091c2eefdafc8d01604006ca959a",
+    "generatedAt": "2026-12-12T17:46:50.125Z"
+  },
+  "publications:2023-the-chronicles-of-chatgpt-generating-and-evaluating-visual-novel-narratives-on-climate-change-through-chatgpt:light": {
+    "hash": "f305b89d9ac20c1dca040a20a37b9a9c3ee48df1ba0d2742ac1662143e18afb6",
+    "inputHash": "dc1d0fca174ce44dd14b85c9f94e2a1ae9fa6cfa7799ef43df4164d8ca478af1",
+    "generatedAt": "2026-12-12T17:48:11.078Z"
   },
   "publications:2023-analyzing-audience-comments-improving-interactive-narrative-with-chatgpt": {
-    "hash": "f7be2b7489e85ad12bfbf1fe859c3b9bc07633d8",
-    "inputHash": "b0dec1f26fe7fac065051e3f820514ab15b703aaae6a9dcd8f5ce4474fe405f1",
-    "generatedAt": "2026-07-14T10:11:00.057Z"
+    "hash": "bdf0d9bbeab8db9d60d45b80bb053678bb58183e8560acc33bd22f85061dcb86",
+    "inputHash": "39097979d935d0725e42e75bb3a862e4a9175483f4cddb413f35c7d9f2f7e16d",
+    "generatedAt": "2026-12-12T17:46:50.287Z"
+  },
+  "publications:2023-analyzing-audience-comments-improving-interactive-narrative-with-chatgpt:light": {
+    "hash": "13d06450acf8d57e15ad4b0b31f3b85e05bbae0cb55352e32aa645ecce2c62fd",
+    "inputHash": "d6c5394bf46a296f93a41b7acc091c5ddcc10ca325c5942b623475584d58bed9",
+    "generatedAt": "2026-12-12T17:48:11.237Z"
   },
   "publications:2023-journey-of-chatgpt-from-prompts-to-stories-in-games-the-positive-the-negative-and-the-neutral": {
-    "hash": "363a87ffe7d34800c67e7f6942a471da0f38c3ab",
-    "inputHash": "8f3a0076c55387946683fcb677d24876829a99155c0384e60a606af57a315aaa",
-    "generatedAt": "2026-07-14T10:11:00.187Z"
+    "hash": "907b092fade60c5e56660a1016d9eb9e0add3852256ddcd491d0f8e6a573b17c",
+    "inputHash": "d354292198697c4e96ad9c145f5efa88b435259871be5e2d111eb84a4749e54b",
+    "generatedAt": "2026-12-12T17:46:50.451Z"
+  },
+  "publications:2023-journey-of-chatgpt-from-prompts-to-stories-in-games-the-positive-the-negative-and-the-neutral:light": {
+    "hash": "f50a86075cbb238f6e9ab58a0a55d49c2ab5c3fac6ba40e9701b4d963fd21def",
+    "inputHash": "57424962f21ec55b385837e8664eadc37731942b548b5cb9d048d327d7910d7e",
+    "generatedAt": "2026-12-12T17:48:11.403Z"
   },
   "publications:2022-krathu-500-post-comments-thai-corpus": {
-    "hash": "4edf5e4f9562e1364b776781682bf228607b74b3",
-    "inputHash": "2d5a66c53f502182f6d23ee860d82d4f7b6131dcafec40453a6e1cb013122612",
-    "generatedAt": "2026-07-14T10:11:00.324Z"
+    "hash": "a8a678bf2cc3ef89741fc193c6e0da976c50f68fa6d7fadf2a2ad15352f8eddf",
+    "inputHash": "fe5eb2495a7b0ec8d19bba74aa79f5f645acf7bb473f7ed5bf63c2f089c0a773",
+    "generatedAt": "2026-12-12T17:46:50.606Z"
+  },
+  "publications:2022-krathu-500-post-comments-thai-corpus:light": {
+    "hash": "9e3003ecde094fc5e947272ab7da4b22a790c356e3dce174987da4b16ea110c2",
+    "inputHash": "0aaa1937b13ff371c0ad8e5c2be87ba6edf38c93d1c21b46e7a5174f9013ddf6",
+    "generatedAt": "2026-12-12T17:48:11.555Z"
   },
   "publications:2026-wait-do-we-need-to-wait-revisiting-budget-forcing-for-sequential-test-time-scaling": {
-    "hash": "82377133d6980afabebf052530bebb242627518f",
-    "inputHash": "ec158e7f66edb6fcc4a2311ca687af3d8cfcb3d644504ba662ee833b37440b65",
-    "generatedAt": "2026-07-14T10:11:00.459Z"
+    "hash": "2a6fbeb1e03d94b486f2f3fecca61ff2a9b102f07cd6b05df6d3c7fee05cc3f8",
+    "inputHash": "2c68aa7abdf656a5530b79206dd1f0e93c22d148ea4319eae9afbc8ef65d0d7a",
+    "generatedAt": "2026-12-12T17:46:50.765Z"
+  },
+  "publications:2026-wait-do-we-need-to-wait-revisiting-budget-forcing-for-sequential-test-time-scaling:light": {
+    "hash": "1307e912c7fd51f57dcda522de84a3f0f456251264f6f363632931571c3a8703",
+    "inputHash": "20f59fc19b618ba7d10f7f04750d063c9cbaf50255565235bf3a3782488996ac",
+    "generatedAt": "2026-12-12T17:48:11.727Z"
   },
   "publications:2025-talk-less-call-right-enhancing-role-play-llm-agents-with-automatic-prompt-optimization-and-role-prompting": {
-    "hash": "a42dbbe99b773b8ea6d7e737bdd284fcaeb090e5",
-    "inputHash": "106db4d3049663efdcdd100bdbee918d6b166e6601d53f9bb32ee9fe3bde5f06",
-    "generatedAt": "2026-07-14T10:11:00.621Z"
+    "hash": "284b3e0b912303a6918ffb17e49db2b15648ca3345854fa8af80287bf1a27098",
+    "inputHash": "3f93ad96ff835c79adb0e87b0633e4ab90f00d65b6321dc8151b88ed99c02b22",
+    "generatedAt": "2026-12-12T17:46:50.922Z"
+  },
+  "publications:2025-talk-less-call-right-enhancing-role-play-llm-agents-with-automatic-prompt-optimization-and-role-prompting:light": {
+    "hash": "7bc62c35d3e7a61bfca15628bb7338ea293d8ce9b4ff8ea60a170a52becd1e82",
+    "inputHash": "8c71000ec8c71776cf2784acff47ccb56aeb63b9102537475822734f15989071",
+    "generatedAt": "2026-12-12T17:48:11.896Z"
   },
   "publications:2025-fincot-grounding-chain-of-thought-in-expert-financial-reasoning": {
-    "hash": "94fd8b19fcebfbd63acd286b460eaf10bbd05025",
-    "inputHash": "9e28faa000fd52be34379bc4969d6267df071477e19839051ffc74fff417bee1",
-    "generatedAt": "2026-07-14T10:11:00.765Z"
+    "hash": "2fc9ac48b9931d69dc7246eb5a04e735fbdee478944598eb3f55b9426eb92ac4",
+    "inputHash": "4a46042efe92ac12561bd12334befdf6769a5f91b2b0121970c07513ce1a5122",
+    "generatedAt": "2026-12-12T17:46:51.072Z"
+  },
+  "publications:2025-fincot-grounding-chain-of-thought-in-expert-financial-reasoning:light": {
+    "hash": "9e7ecc929624fb5dff036cc21fb85139b99f1a16f227381c235de04659994ffa",
+    "inputHash": "d11230ee3eededf6f5f6bda95b3108f1d5f03f5b064ab61134114d85b83188e4",
+    "generatedAt": "2026-12-12T17:48:12.056Z"
   },
   "publications:2024-typhoon-2-a-family-of-open-text-and-multimodal-thai-large-language-models": {
-    "hash": "523a43dc0a5f1f931a7b22fe376ddcbd1d801bb8",
-    "inputHash": "5e6c5c20f001d1775b148c3020efe480728f06dadff64337b39552d24cb0210d",
-    "generatedAt": "2026-07-14T10:11:00.907Z"
+    "hash": "ad2bc35c9b8a51f758f4548dfa6909f8300011fd5c2ef8ce9c7c0f1f1076f902",
+    "inputHash": "b7f58b190cbf2e637d45e0ba59f68c90a020596be9005f968ff0de23af6371d7",
+    "generatedAt": "2026-12-12T17:46:51.232Z"
+  },
+  "publications:2024-typhoon-2-a-family-of-open-text-and-multimodal-thai-large-language-models:light": {
+    "hash": "e8002fe1d2a58ded56bc13bcb9bbd84d9a039965aaeb1fd88ba9aa388f4d24f7",
+    "inputHash": "dcce7531adcacd82991fa9eaffc8101f0630f86bd142ffec96e2478576dc8595",
+    "generatedAt": "2026-12-12T17:48:12.219Z"
   },
   "publications:2024-multiverse-of-greatness-generating-story-branches-with-llms": {
-    "hash": "59da124e167b4b97955e3ac857d61609c94cdc62",
-    "inputHash": "7c7cf5aff0d1993bfa2be4b0e2dc5c3f1072fd5eb0bbdb6432ad4c00e23149c2",
-    "generatedAt": "2026-07-14T10:11:01.034Z"
+    "hash": "f68cd6e42fcf442f37f7d32cdb7fd6d26a03058cb61fd29bffaa233e77a517a2",
+    "inputHash": "2ef388f3d1ce1c88dcc41ac71d91235a6273d233a34ac9f79142151824b2e890",
+    "generatedAt": "2026-12-12T17:46:51.389Z"
+  },
+  "publications:2024-multiverse-of-greatness-generating-story-branches-with-llms:light": {
+    "hash": "88643846b6877800c0dfbe357fab2f9049e0827b60014430d80ca9b8903f932b",
+    "inputHash": "f4536457a648b66b0ee0ac3d9becce7b9dfa1613e904c19d9ba7c87a499bf833",
+    "generatedAt": "2026-12-12T17:48:12.380Z"
   },
   "publications:2026-formula-one-prompting-adaptive-reasoning-through-equations-for-applied-mathematics": {
-    "hash": "58830e0e954bceabdfca8f3c8cecde11179fac72",
-    "inputHash": "133d3061fe0fe17b66c5147b92d74fd08e8aed15a6ce73e3e84194d9d9b85942",
-    "generatedAt": "2026-07-14T10:11:01.171Z"
+    "hash": "ab1d329b37b04c8eb6797115b17618bf33ee760b7fe82d32e25ae23fb7bf9fa1",
+    "inputHash": "25e091d58a5238beac7de6cc65120b39ee9433b113b64f415d01c829d18c3c8a",
+    "generatedAt": "2026-12-12T17:46:51.567Z"
+  },
+  "publications:2026-formula-one-prompting-adaptive-reasoning-through-equations-for-applied-mathematics:light": {
+    "hash": "7a37105fb2a153db07ce5cf23f534fd057724fa83470107a4bc648c97e897db7",
+    "inputHash": "61afcef8aa2bdd8e2507f30a1b08a89617676ade3fb4e4732f11be715bdd5d43",
+    "generatedAt": "2026-12-12T17:48:12.532Z"
   },
   "publications:2026-typhoon-s-minimal-open-post-training-for-sovereign-large-language-models": {
-    "hash": "28a43034acec260f76e549ee90b69501ad6adb30",
-    "inputHash": "7ea784918dd6e7501c58aa2aa912ecd41bf191e11706423f3a8020620eaada7c",
-    "generatedAt": "2026-07-14T10:11:01.316Z"
+    "hash": "9cdc44cf19f0e067892bfec01b633e3875e298c7fe891ab6287d9e06796490d5",
+    "inputHash": "418f6945baa5b5d8881605ec23f0b9bcbb7ea7790560ea0d2d29ab5db651de63",
+    "generatedAt": "2026-12-12T17:46:51.723Z"
+  },
+  "publications:2026-typhoon-s-minimal-open-post-training-for-sovereign-large-language-models:light": {
+    "hash": "131210dcf12f4fe3f8c0073c7acefb04dba95a6553bc2ca91c8455988ea5c993",
+    "inputHash": "597b9164e235c4101ffcf7f30839f819cbaefdb00579b78e8d86cf3be86a7ecd",
+    "generatedAt": "2026-12-12T17:48:12.693Z"
   },
   "publications:2026-typhoon-ocr-open-vision-language-model-for-thai-document-extraction": {
-    "hash": "1fe95de8aba3075d5d6b001661f7b96b262e7a7c",
-    "inputHash": "7d6ef8d58f9ff22dd2234c810146e3b6a409ebda66a01589a55c4edf3d4d78f6",
-    "generatedAt": "2026-07-14T10:11:01.450Z"
+    "hash": "68fe53c0f13e08703db5ee2cfff4d1710fc9267badd63bd42241cacef8747d3c",
+    "inputHash": "6506af0adf7a10aab18e68df21b031a734a70c34cfeed225ee12337b92676095",
+    "generatedAt": "2026-12-12T17:46:51.881Z"
+  },
+  "publications:2026-typhoon-ocr-open-vision-language-model-for-thai-document-extraction:light": {
+    "hash": "1e4faa6012b5a6abc65276b2bebcf6799455221c14263bf6af6ef5ae001401d1",
+    "inputHash": "8b3703761e3a73f3f44bc5f1707657763f2ff1b11412ee8ac72f0dfa93b7f850",
+    "generatedAt": "2026-12-12T17:48:12.850Z"
   },
   "publications:2026-typhoon-asr-real-time-fastconformer-transducer-for-thai-automatic-speech-recognition": {
-    "hash": "c83befefbe0c62269fe9d42917db2d58b93a915b",
-    "inputHash": "526a5f14312a96995a663a62e1a973009b622073680e78d91d3842e6f922e051",
-    "generatedAt": "2026-07-14T10:11:01.594Z"
+    "hash": "e842cb8825cfe92c5044cacc88a32a1c32dc59708a6840928fb35297e3e99b5e",
+    "inputHash": "c4d8a0379b7a1864cf0dfd85139c3f91de8f78d26650aa065d643fc1be205aab",
+    "generatedAt": "2026-12-12T17:46:52.036Z"
+  },
+  "publications:2026-typhoon-asr-real-time-fastconformer-transducer-for-thai-automatic-speech-recognition:light": {
+    "hash": "6d146ed2bb77e405fd819026f9364b622196d0e24c50b7582b95ca1071d796d6",
+    "inputHash": "62c563578df0dd8f3865e032e5a24bbd1710086b566690c594949a68a4985322",
+    "generatedAt": "2026-12-12T17:48:13.003Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al": {
-    "hash": "2488e3314b2dc9b239ef6623749895e456acc565",
-    "inputHash": "32395c511d408600a28854a296316ed4e8b4ef6cf754bd8886970dc1a3ba4d58",
-    "generatedAt": "2026-07-14T10:11:01.763Z"
+    "hash": "6aa7ed48c0ff308cd6abff65cf9895386376b0d5852b3499c4356709317b6dfe",
+    "inputHash": "034238a39a57d5549cf8b97c97c8e1488e8a40990b2d55af46acfb9f6aafc022",
+    "generatedAt": "2026-12-12T17:46:52.189Z"
+  },
+  "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al:light": {
+    "hash": "c007cc2f4ac52a3d97811e08fda1749730647dddb943d909c063bc5127584d48",
+    "inputHash": "187ba5345d5e97223efa1b020b07686d4d1f5d43487cc640f3234986bf1d6a68",
+    "generatedAt": "2026-12-12T17:48:13.140Z"
   },
   "talks:2026-05-31-sit-hackathon-2026": {
-    "hash": "de086a02f7cf9fbbf947d1f41d0945ed1d77198e",
-    "inputHash": "7701268f4ed1bb227adeded0fd2c3c16c3099d1d6d9be4c0a5c3a4d752ea0a50",
-    "generatedAt": "2026-07-14T10:11:01.906Z"
+    "hash": "89a19f7c7ce222a1bd2ed305505b385ea1c827c4ae8058192b2e214912879612",
+    "inputHash": "789e88229a1e5863441bca605a2dc6dab8f4a7c063184c7b55748114ce145e15",
+    "generatedAt": "2026-12-12T17:46:52.483Z"
+  },
+  "talks:2026-05-31-sit-hackathon-2026:light": {
+    "hash": "06f87316c3b4259b88ad1273179a6e67ce95069ecea56d5f9751b80ad3a5cf4d",
+    "inputHash": "7c8dfb9b87a20ca8516f2e0991415f61db1d9f3d944497ef5da84387852068dd",
+    "generatedAt": "2026-12-12T17:48:13.283Z"
   },
   "talks:2026-05-29-software-engineering-career-in-the-ai-first-era": {
-    "hash": "b20af2caebf0049da8424c706dee6f1b21933e16",
-    "inputHash": "7e0513252badce643805f269a42fc094720a4e7392a4eb7b973a8759ca105a30",
-    "generatedAt": "2026-07-14T10:11:02.036Z"
+    "hash": "262217fcd213bf0a01c83efee5ea063a5042366bd5af8a6045dc92444263ee26",
+    "inputHash": "1a2f20fba3a0b882a18425d7c20cbe46f3c0172bf3d8e001b7175600f3c33cdd",
+    "generatedAt": "2026-12-12T17:46:52.662Z"
+  },
+  "talks:2026-05-29-software-engineering-career-in-the-ai-first-era:light": {
+    "hash": "bf3699cecf988c624324eafc051f1dd787dc034e72be1cafdeaaabb4daca47bb",
+    "inputHash": "fe84260463484847b963a05575c9daec52c48a631b99f161c189738a6f9bc9c3",
+    "generatedAt": "2026-12-12T17:48:13.427Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026": {
-    "hash": "587bcf35afcdeb16db8386574fb9e678d0beedc1",
-    "inputHash": "a28d4a55880ab705beb9dad29fc78cef1573321a8b44282c226e1fab506a5c47",
-    "generatedAt": "2026-07-14T10:11:02.179Z"
+    "hash": "a4cb202303206cbbf11357879938a5bd43d1a25d7137ca81af3e7743c19f0bee",
+    "inputHash": "80354dfd669a6a8d1679acb3433361504f940853f23e0d2a19a55c0766620bc4",
+    "generatedAt": "2026-12-12T17:46:52.807Z"
+  },
+  "talks:2026-05-28-scbx-ai-outlook-2026:light": {
+    "hash": "890ba7eea569fe771bc965a3b3fafdc07f9c8293aba39531487228be4bc2628b",
+    "inputHash": "69aa7f72286936168cf636f76dac8bc90f45be10a5642326a4fd353fede18a9d",
+    "generatedAt": "2026-12-12T17:48:13.567Z"
   },
   "talks:2026-05-08-where-are-we-in-the-ai-world-from-ai-adoption-to-building-national-capability": {
-    "hash": "f76a0313626ff97c924aca45314217366f62f67f",
-    "inputHash": "adc696f81e36b3afbe42631e3a85c67d9411d174ade9f42a59be8fd8b7f76ce1",
-    "generatedAt": "2026-07-14T10:11:02.328Z"
+    "hash": "7e0c57e5575a383b778f471d71b6d985afc2f2cdd45680ea24a0745ed878bc6e",
+    "inputHash": "9811dd61da7de1dfed9a1d3e8aac2346a4e16fe2d63174b18080037e7ea49ed9",
+    "generatedAt": "2026-12-12T17:46:52.958Z"
+  },
+  "talks:2026-05-08-where-are-we-in-the-ai-world-from-ai-adoption-to-building-national-capability:light": {
+    "hash": "cc6edfb93061472e2d63f6e9fd419c2b0ed73d24aef5df93138eb47379c45cef",
+    "inputHash": "70ef28864453995053fdb77d3283967a06051fe955dc83356f9b6ddbe36c8970",
+    "generatedAt": "2026-12-12T17:48:13.723Z"
   },
   "talks:2026-03-13-ai-research-for-thailand-and-beyond": {
-    "hash": "d5677e0cb525346ffc9d534a0781f8e5aba76a50",
-    "inputHash": "816420cd98c0483cf7a82e774059c851ec33704a6bcb917dabd6e8ac3d8d5c6a",
-    "generatedAt": "2026-07-14T10:11:02.466Z"
+    "hash": "c4807b369e6f3072b3383ed79df022d4a03c211405e438a05e64639fc6156852",
+    "inputHash": "41e1e5dfa302129efb5b230b1d93833e705f0ae136e883ae1b7951a6024388f8",
+    "generatedAt": "2026-12-12T17:46:53.100Z"
+  },
+  "talks:2026-03-13-ai-research-for-thailand-and-beyond:light": {
+    "hash": "ef089b945816d6d1c82dfe48e7314a358b06626891a9278fdf3c9ed730143b3e",
+    "inputHash": "e07fa9e2452b91e2f5707632f1d589479d3affa30edde1b476133903c64cfb8f",
+    "generatedAt": "2026-12-12T17:48:13.862Z"
   },
   "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows": {
-    "hash": "9b91180355f2e76a72242a552a2f68ecc436100f",
-    "inputHash": "792dea7aa69b90199019b8f6f17fe9f991cd8c411f118b8f3f47eb434bcfc275",
-    "generatedAt": "2026-07-14T10:11:02.608Z"
+    "hash": "c3b738e2ab9e75a6a964e2f8b5af38c268ada82f9d344d0a0e91f09ae7507128",
+    "inputHash": "cdfba90630100645b3577341b97956e6ae0454b953bbedd245a84322e00473df",
+    "generatedAt": "2026-12-12T17:46:53.245Z"
+  },
+  "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows:light": {
+    "hash": "c4464ebb771fe238d122bc464f58225fc6ec07529b2ce7d8ac201e8834bf8244",
+    "inputHash": "de75c7b3c26bae50a1c7ef7b4b75ea00e8ef69555f9f395fdecb6e863449689d",
+    "generatedAt": "2026-12-12T17:48:13.999Z"
   },
   "talks:2026-02-26-agentic-ai-with-context-engineering": {
-    "hash": "30c5d749822232a6efd63ac71e05c3a48b8c89bd",
-    "inputHash": "7152d906de72c4b15058f0fc8b0515c86047ed1e2c66a7803a435b96589becc9",
-    "generatedAt": "2026-07-14T10:11:02.756Z"
+    "hash": "d22c37601f014825b598efe5c9f2bff1838c2adfbcf67dc0c63b8a17aaaccf44",
+    "inputHash": "fc32f2a79ec7e3c3600bb882b014b4205f4246354d97ec43d952f19efb4db1fe",
+    "generatedAt": "2026-12-12T17:46:53.393Z"
+  },
+  "talks:2026-02-26-agentic-ai-with-context-engineering:light": {
+    "hash": "302aee34828b4c95baa9774eca724550c1762ef4b79de38212e7d853351b768b",
+    "inputHash": "5d71fad01768afc4124bee50655d442c120524bd573dd335067aa0dce5ef32e2",
+    "generatedAt": "2026-12-12T17:48:14.151Z"
   },
   "talks:2026-02-18-global-south-research-posters-showcase-prior-prompt-engineering-for-reinforcement-fine-tuning": {
-    "hash": "c5cf1bbdcacc28dacc110aefd3be094c5be4efa9",
-    "inputHash": "9da32853df2832d6568d0a60b7c668e0ac8b6ce5bf194855e5f62459e3f83c4e",
-    "generatedAt": "2026-07-14T10:11:02.892Z"
+    "hash": "34f6da43e88640c7ceb67677c3f323828c5d03040e1915564d1f35eb494f991c",
+    "inputHash": "715d7ea4c6202247849a4d62a9a74892a2e1b28a1b23ed3abd4827f1cf3b4575",
+    "generatedAt": "2026-12-12T17:46:53.547Z"
+  },
+  "talks:2026-02-18-global-south-research-posters-showcase-prior-prompt-engineering-for-reinforcement-fine-tuning:light": {
+    "hash": "8294e93514de9f5bcf37d4c1d380a844943a5fc973b1c47bf53216c22fbb3f30",
+    "inputHash": "b9631f980450990adf742c458d912091db96935830f0d9617ad6e0ade62e4d75",
+    "generatedAt": "2026-12-12T17:48:14.308Z"
   },
   "talks:2026-01-23-a-single-answer-is-not-enough-on-generating-ranked-lists-with-medical-reasoning-models": {
-    "hash": "5fd57ecd2d990faa988c2f3b741f80e88ee694e1",
-    "inputHash": "c869c456ad72006382f904c6fa78b1325181fee96d9f8c815173ba9bfe7c3ed3",
-    "generatedAt": "2026-07-14T10:11:03.022Z"
+    "hash": "75d8cbd87a515fff6ba223ff86824cb8eb621c656cea6769977349eba5b8505a",
+    "inputHash": "db6329af1c3f1ac64e2b33e426fb156e7d8be4e042c8c96f2eb9648345317a50",
+    "generatedAt": "2026-12-12T17:46:53.694Z"
+  },
+  "talks:2026-01-23-a-single-answer-is-not-enough-on-generating-ranked-lists-with-medical-reasoning-models:light": {
+    "hash": "6b70d4e1c49349c5e8b79d4c7ddb4f45bc696afdbd128e8fc5dc9f6b473587bf",
+    "inputHash": "b49d316bcf06780ed36ff3d4947397721fc1503dd7065ec2f6231e19e542e794",
+    "generatedAt": "2026-12-12T17:48:14.469Z"
   },
   "talks:2025-11-08-after-a-phd-what-is-waiting-for-us-a-discussion-and-experience-from-industry-academia-and-startups": {
-    "hash": "7193d2cf94f45ce80fe790e93b2dcbb28bf26f13",
-    "inputHash": "89029d44d9919523f3a7c702ec830d21f31cc8724fbecda1d352493ccc7b5148",
-    "generatedAt": "2026-07-14T10:11:03.148Z"
+    "hash": "3113b448e13ecc267c1edc79e5f74fd86fbf2939f8b6eb09c7230fe7707e778a",
+    "inputHash": "5933823b4b61955bb2446661f5d98223500f35c1a8164f9fda7367c18783687b",
+    "generatedAt": "2026-12-12T17:46:53.846Z"
+  },
+  "talks:2025-11-08-after-a-phd-what-is-waiting-for-us-a-discussion-and-experience-from-industry-academia-and-startups:light": {
+    "hash": "b9a4371a36bcf672a110dc419035312d929c689c3c627a58a2a0e555929addc5",
+    "inputHash": "f3647c15f8c8e2a920ad1d98361ab81f933a41a170c3c3c3386e6f59ae23c5ef",
+    "generatedAt": "2026-12-12T17:48:14.614Z"
   },
   "talks:2025-10-23-prior-prompt-engineering-for-reinforcement-fine-tuning": {
-    "hash": "a3d5306495d041e302613af2fe5dae315a4981c8",
-    "inputHash": "6ee2b0bd752adbb10d8c0fba1dcc6d5f4c3ae9eb3affccac5cca3465e1e06a96",
-    "generatedAt": "2026-07-14T10:11:03.273Z"
+    "hash": "d2a1177c9e554e5930fb1dc1f75d39de5c2abb64781007579d4045c4423c4282",
+    "inputHash": "d42c6dc3a8f8850560660c9c895bcd65e0e69a85d00a6f45b61f39d49aa33aad",
+    "generatedAt": "2026-12-12T17:46:54.014Z"
+  },
+  "talks:2025-10-23-prior-prompt-engineering-for-reinforcement-fine-tuning:light": {
+    "hash": "8487862f7b4dd5eed64111838eed4deba82640706e108afb2ed0e3160145376a",
+    "inputHash": "3ec2bbf26158a3d315fce4bec789426b219c426fa27cb2fafde62caed11f1433",
+    "generatedAt": "2026-12-12T17:48:14.772Z"
   },
   "talks:2025-07-31-agentic-ai-with-context-engineering": {
-    "hash": "678d02ff2057a69809df5edd1d678b36b9d749ab",
-    "inputHash": "6944cc5c78d0983dc9233224a19b03ab18d6a7374b89056b602e0f58bfd204fb",
-    "generatedAt": "2026-07-14T10:11:03.399Z"
+    "hash": "b814a68c90cf801c422a1607426a6b0cc6d1d70727b05fdd854089495f739a42",
+    "inputHash": "1bc8a672e3424d90ab419dc50324f34a87f807973c02e803a6b3a2e3f8642f2c",
+    "generatedAt": "2026-12-12T17:46:54.159Z"
+  },
+  "talks:2025-07-31-agentic-ai-with-context-engineering:light": {
+    "hash": "a8216dc307a4ebab1afdd8f6cd4f8d04437aae53b9f1e1ada0bf21ab25b0d583",
+    "inputHash": "2ba53de10df16a300d606b50500e23e714289c50eb39454cb7a32b31e8bd9e62",
+    "generatedAt": "2026-12-12T17:48:14.913Z"
   },
   "talks:2025-06-27-judge": {
-    "hash": "80ee0bfdc1f6a0f21eab77abd68357706e2c2dd1",
-    "inputHash": "3729c5e6b1847eaa0d1b3b15822594c5083221d7fb6e79db20760ca313a8dceb",
-    "generatedAt": "2026-07-14T10:11:03.540Z"
+    "hash": "bd58419a06f4747df6e2632eeb4fec24d567ba6a9517fccb0e57fdd7160a1625",
+    "inputHash": "a512bd1779636c2b1b11bb306c2867aff791fe29075fdf14c0952da8cf35fe2d",
+    "generatedAt": "2026-12-12T17:46:54.309Z"
+  },
+  "talks:2025-06-27-judge:light": {
+    "hash": "b4f24c6cbab7cc2cc47035e7611eebba237f3a7083a5d74a2c7ad901353b043b",
+    "inputHash": "96fae59663a2135494b43af54adb0fd2f9ef1245999cede28a2cc6332cf9e6c4",
+    "generatedAt": "2026-12-12T17:48:15.061Z"
   },
   "talks:2025-05-29-8-web-apps-under-100-hours-insights-from-typhoon-application-week": {
-    "hash": "787cd716d1e63c1f178e8e6cb51e4dbd828ab78a",
-    "inputHash": "05f0e9af0dc1b4a2f35310fa0801887a0b2707023e370f687bc9e735383d4297",
-    "generatedAt": "2026-07-14T10:11:03.694Z"
+    "hash": "53e00ff948438656f6f4cf802c3a69cd3526b52134f9e8a31a8b42f2d9419297",
+    "inputHash": "157afee9ec78fe9df94d5a98a52277f8046f0c11f0301e2065c7c6467aa10efd",
+    "generatedAt": "2026-12-12T17:46:54.458Z"
+  },
+  "talks:2025-05-29-8-web-apps-under-100-hours-insights-from-typhoon-application-week:light": {
+    "hash": "924d7277427bb8058ab0d7705e6b3e91379912531a9cc65f1a72a7a64352ae27",
+    "inputHash": "1f171dbe478fb9ab3dd2fd2bb49052e67cef5a5031c4320539fd6998412f0a5d",
+    "generatedAt": "2026-12-12T17:48:15.206Z"
   },
   "talks:2025-05-07-how-to-train-your-reasoning-models": {
-    "hash": "d64661e8115ffa4d6d5a155a5fdcca5f8c181254",
-    "inputHash": "ed1834b950ff4b940b0174721a73abf50f41d573cfe1629a3288b416ce8e4a1b",
-    "generatedAt": "2026-07-14T10:11:03.836Z"
+    "hash": "a69da4b7a8411b3c95ba12d8444e36a7e2230492f027ffe20ac55fb616f42c2f",
+    "inputHash": "380bddaf4355e6122b7fc3f1d2b4e4f9ee20a61512f2933340084964a249fce1",
+    "generatedAt": "2026-12-12T17:46:54.608Z"
+  },
+  "talks:2025-05-07-how-to-train-your-reasoning-models:light": {
+    "hash": "00a8662b159f11bfc345316043b2fe748396e9f57a631f5002ada6392c5797be",
+    "inputHash": "76d6e045f51835a52250146906f2783de3edb2d3d62a2064b03138cb42dabd7f",
+    "generatedAt": "2026-12-12T17:48:15.358Z"
   },
   "talks:2025-03-20-typhoon-2-typhoon-t1-and-typhoon-r1": {
-    "hash": "53d94585547b2724a934de0f62c6f08e26972831",
-    "inputHash": "a34836be4c1041d0718a675027a4cf72c114e7b2bee9eab15723454aa5b8e27d",
-    "generatedAt": "2026-07-14T10:11:03.977Z"
+    "hash": "d183ef08cf41ee4ba3475212184b2f0ae3bfed9aa1eeeecf675e045473e8a088",
+    "inputHash": "c333751868a383c9403fbdd6aee7d20202f4cea20f58666265c822cf60745e50",
+    "generatedAt": "2026-12-12T17:46:54.774Z"
+  },
+  "talks:2025-03-20-typhoon-2-typhoon-t1-and-typhoon-r1:light": {
+    "hash": "790467d1f5ee04a92d0a79291ea454ff0c7e979718327fe50ea58af7d7da83fc",
+    "inputHash": "fef6524e564d3a854227e1b03fdd278c5da4657a96a20f1a0d8575167f57531d",
+    "generatedAt": "2026-12-12T17:48:15.516Z"
   },
   "talks:2025-03-15-open-source-typhoon-democratizing-advanced-ai": {
-    "hash": "7b2760e0ca6f675950291a82cbfd5b33890cd32c",
-    "inputHash": "f462f56b18fd6183d6bfba636dbce0d80068bca1e39f7dc606fc04a4dce5c3e2",
-    "generatedAt": "2026-07-14T10:11:04.122Z"
+    "hash": "4948a5225e096ead0342c0a41110071bfd927c25cd681315cea9170a069e8a69",
+    "inputHash": "d491e43e94f2ed9c5328edbe176996859ed45b1be30acbee562d91c29ba35eca",
+    "generatedAt": "2026-12-12T17:46:54.924Z"
+  },
+  "talks:2025-03-15-open-source-typhoon-democratizing-advanced-ai:light": {
+    "hash": "5fa263001f5314a964f9c06f133cdc259d53ee880949326b5535311ae6cf9681",
+    "inputHash": "61cdf027be4acf5d32e4d8b3662fd3cdeadd3f4718592a8c8b66cd20c94c0459",
+    "generatedAt": "2026-12-12T17:48:15.739Z"
   },
   "talks:2025-02-27-sidata-journal-club-typhoon-t1-typhoon-r1": {
-    "hash": "90f6a6b8eb65ea93a3072096df621969a9ca5abc",
-    "inputHash": "1cb059e5b59191fc1564958fb0a180f338a851009b90b8925e102ce094ba7fb9",
-    "generatedAt": "2026-07-14T10:11:04.255Z"
+    "hash": "88e5e6109ea6c256e4c581058feb73b15421361d3b0fd379b9dab03b8ae25119",
+    "inputHash": "1a771dbb4068826271528e9aeb279da02d268bd05176ff26521cdfa98284c6b2",
+    "generatedAt": "2026-12-12T17:46:55.065Z"
+  },
+  "talks:2025-02-27-sidata-journal-club-typhoon-t1-typhoon-r1:light": {
+    "hash": "95fd5ae891c219e5bc7b2e36d0c2151f1c19d776f5b8ea0b3998ceab2653b075",
+    "inputHash": "453c27bb4c115376b75499b3fcff0ddb9b608cceb7e4dbf27e0495b40c324268",
+    "generatedAt": "2026-12-12T17:48:15.880Z"
   },
   "talks:2025-02-03-from-text-to-thought-how-modern-ai-models-learn-to-reason": {
-    "hash": "8ca32b120841ca3dc9b11b4c274b5f3fc1596d8e",
-    "inputHash": "a2bddf2da4efa3be68d43f51a6c8dee34d4d77bcace8901c45e646918c471dea",
-    "generatedAt": "2026-07-14T10:11:04.383Z"
+    "hash": "d0dad01bad56e322fa9da3da5a5abe0f17f442be86fbaaaddda740eaa508850a",
+    "inputHash": "3b301ff84ae684e7d64bebfe2562da37ee4db67893f78dd561e5f9a2668b3a37",
+    "generatedAt": "2026-12-12T17:46:55.206Z"
+  },
+  "talks:2025-02-03-from-text-to-thought-how-modern-ai-models-learn-to-reason:light": {
+    "hash": "19255cf21ce3def2b4c0e6d5ff2802c26c5b0de77cb92d6e31cd9a3414a16e42",
+    "inputHash": "84010e7ef47c3367ef356b651bb6750d30ba832a1fd31a6c1c5f61862b3ab613",
+    "generatedAt": "2026-12-12T17:48:16.024Z"
   },
   "talks:2025-01-23-introducing-typhoon-t1-first-south-east-asia-open-reasoning-model": {
-    "hash": "d54d1d1d397afb529b3d8ab364d57ee0529eae29",
-    "inputHash": "8848dc842160e7ff3cb931319b6308899fc9287ecb8c7028770364968503cb65",
-    "generatedAt": "2026-07-14T10:11:04.530Z"
+    "hash": "bbd995e8d29494ca0e2ecaacc83834559d79d86a273a8144d22b1d4c52f867e4",
+    "inputHash": "edb4c58200ee139f5516669f264408d283fc41583b790903e6d84c3b21588d0d",
+    "generatedAt": "2026-12-12T17:46:55.357Z"
+  },
+  "talks:2025-01-23-introducing-typhoon-t1-first-south-east-asia-open-reasoning-model:light": {
+    "hash": "e25a3c47e4945a0f4d473152643e50fffa32f066cef27b91dc263a64ce9ed599",
+    "inputHash": "bab4ed3d8f0efd5c7a090329e7bf48ef061b8cedb00e06f851c2694f6f612d77",
+    "generatedAt": "2026-12-12T17:48:16.169Z"
   },
   "talks:2024-08-06-prompt-engineering-for-science-birds-level-generation-and-beyond": {
-    "hash": "1a7023dc81d6158bc26492ded7c0b3f5a9021c50",
-    "inputHash": "24a7cf9decd86d7a6e4d32b8eea15c1d3f38522fd06bb38714138198b9376609",
-    "generatedAt": "2026-07-14T10:11:04.672Z"
+    "hash": "87140835a50245caaa64ad04fb2d4a013ae7d2d94ad198f4a805343080e6159a",
+    "inputHash": "83659104a13a6bbfbf8f2b79450bd9240ceff38fe53629b3e2434c92f3b1925e",
+    "generatedAt": "2026-12-12T17:46:55.500Z"
+  },
+  "talks:2024-08-06-prompt-engineering-for-science-birds-level-generation-and-beyond:light": {
+    "hash": "c52f2ba40ce60953ca126a0e939d0b4cb61bd8f1c9ae47a6b57effcfe0e05913",
+    "inputHash": "a77be8ff84fc46a5b96863321f60e49aab76842167bc93cd8f72ebeef73595c7",
+    "generatedAt": "2026-12-12T17:48:16.316Z"
   },
   "talks:2024-07-26-a-tale-from-ais-generating-a-mythology-based-visual-novel-using-generative-ais": {
-    "hash": "290ad5d887afe78b2830d3fe5f368579356f863c",
-    "inputHash": "944b58e3a0df7cc76b0d324c9ed30a9aa86439beda531074e613917d10e39cb7",
-    "generatedAt": "2026-07-14T10:11:04.882Z"
+    "hash": "feea0430df51803dd98f99760859897033d3fd181d0a58ae36cb3065474aeb27",
+    "inputHash": "b9b666546504f87588a73a953b37eed958ba33c760c6d4592f4e7e4f2ff2f95e",
+    "generatedAt": "2026-12-12T17:46:55.664Z"
+  },
+  "talks:2024-07-26-a-tale-from-ais-generating-a-mythology-based-visual-novel-using-generative-ais:light": {
+    "hash": "07fe725f7bb8f5fa66099669ee3e806cd2c6a83da2d358083bdaab2725ee0d1a",
+    "inputHash": "cd25e6b3dceba421e10c851d2a951b17be28f643cdfecb2970b0c50649e99699",
+    "generatedAt": "2026-12-12T17:48:16.480Z"
   },
   "talks:2024-07-25-prompt-engineering-for-game-content-generation-using-large-language-models": {
-    "hash": "03959636504bad376196520c6a29335d0d6cd5aa",
-    "inputHash": "770519d044aad7c64272aafbe25b163c778c72ab09dd58d9395dd16bf7c8ee11",
-    "generatedAt": "2026-07-14T10:11:05.023Z"
+    "hash": "a064f15c98a80839ff2cfaf4d12d6455c23745ee39e5bad7afad05843f318d36",
+    "inputHash": "7e111841c58daac0658f567e3dcf489f3c9381311b7cfee6a1240f6476b008d2",
+    "generatedAt": "2026-12-12T17:46:55.815Z"
+  },
+  "talks:2024-07-25-prompt-engineering-for-game-content-generation-using-large-language-models:light": {
+    "hash": "2d218658007280e4c4493acdc6c18f55522538ede299d370a84651ef1019f07f",
+    "inputHash": "5f54f01a27fae1fa331d907afdb90b45a1b8a8e6ef1403c52dadb52bd4358733",
+    "generatedAt": "2026-12-12T17:48:16.634Z"
   },
   "talks:2024-07-21-a-brief-introduction-to-prompt-engineering-chatgpt4pcg-2-edition": {
-    "hash": "e26706512019279acd223a0bf0ddea1cd55c6e15",
-    "inputHash": "72e33c6578a2de7ee6c704e2d4132eabb073d2368f62c35374333ce4734fd612",
-    "generatedAt": "2026-07-14T10:11:05.148Z"
+    "hash": "6e16821aa91ab74f1164f25a3b02f925263d1e3d56b1d093d39c3f8b1cd3ede2",
+    "inputHash": "183c9c52fc7d9449ef7d2f97b76576a51d25e0977ad6b02f0f035c3f5d23a27c",
+    "generatedAt": "2026-12-12T17:46:55.962Z"
+  },
+  "talks:2024-07-21-a-brief-introduction-to-prompt-engineering-chatgpt4pcg-2-edition:light": {
+    "hash": "2d340ef8cbedd091bc985cd6fbb9a3f6bc06172db322fc85216406e9cc2bc6e3",
+    "inputHash": "6c98864d36a8406526a9cc67e87a15bff8f0b49de96ca386f5a1d7bb887dc927",
+    "generatedAt": "2026-12-12T17:48:16.794Z"
   },
   "talks:2024-02-19-fantastic-llms-and-how-to-train-run-them": {
-    "hash": "d642167d15a6aa7898cc39d3863a537e5d414711",
-    "inputHash": "892cbc9c36af7a7a64904bf0879bf772fd9b1221f3bdf92b902c9e317fe4634f",
-    "generatedAt": "2026-07-14T10:11:05.304Z"
+    "hash": "9b6dd8e85c6f431bd64bde6c472e73ff94a2c7b67bc7aa1c491ffa0109118b44",
+    "inputHash": "b0c969ab214550e5c2a9cf4061b21c06d2dd49ec3c9d8703e23ea0dd11283ecf",
+    "generatedAt": "2026-12-12T17:46:56.136Z"
+  },
+  "talks:2024-02-19-fantastic-llms-and-how-to-train-run-them:light": {
+    "hash": "6d6333d5dfefd3ab1ebca87a671c4670f02214527b5fb9b832bf21e1323f29e9",
+    "inputHash": "f7b5e867f098441b66b36bfd6dc9ac7a016dd1b8416e5bf5ce7b08d12b8080f6",
+    "generatedAt": "2026-12-12T17:48:16.952Z"
   },
   "talks:2023-07-21-generative-ais-for-games-panel-generative-ai": {
-    "hash": "8553c16195b55352139af66328c1ddccd77d0a85",
-    "inputHash": "3b162bea2b99162d4f4de0dc8f8e3e817d4ee330a3116a85206e7cbbf4056102",
-    "generatedAt": "2026-07-14T10:11:05.435Z"
+    "hash": "7a12b3216523c70d94b45b8a334ad3b348a6fbf71006cf777043e9fe46f36120",
+    "inputHash": "ef3eff705f7422131bfc6743323e246026dfce65ce0017216e6f562400118181",
+    "generatedAt": "2026-12-12T17:46:56.282Z"
+  },
+  "talks:2023-07-21-generative-ais-for-games-panel-generative-ai:light": {
+    "hash": "9fc7b3413558d665e7715b379f0d9204fcfe7f6042da15858ec37d15d23f37e2",
+    "inputHash": "e002e2f54ecd0182619d9ffc315f6322708a0879e54c3b0a043b39fdc66f687a",
+    "generatedAt": "2026-12-12T17:48:17.100Z"
   },
   "talks:2023-06-13-a-brief-introduction-to-prompt-engineering": {
-    "hash": "df5b035f386b45dccf98d67db500f23aa30ae853",
-    "inputHash": "84ad2562f149a3b4cf3c252c8459d35799f51f29575e52a33d1a95d98d734283",
-    "generatedAt": "2026-07-14T10:11:05.565Z"
+    "hash": "0ff347744e33fe4244906d26e7b7e163a245fa24d10d0efc2dd260647935cd1d",
+    "inputHash": "9ad842fc94b4d1da3469499b7e4b45b955bf53d4f78050512976bf2267ff17b8",
+    "generatedAt": "2026-12-12T17:46:56.436Z"
+  },
+  "talks:2023-06-13-a-brief-introduction-to-prompt-engineering:light": {
+    "hash": "5f25575ab8f4f6b2145874e3129b880fb3d68f7d8d74675808eb520c249cbd4a",
+    "inputHash": "2367324781c63373808fbd49a02f8f3a6fa544df22c4ed1dd9ab4aaca0b47248",
+    "generatedAt": "2026-12-12T17:48:17.241Z"
   },
   "talks:2023-04-12-collaborate-with-ais-introduction-to-prompt-engineering-for-learning-writing-coding-and-designing-with-ais": {
-    "hash": "25aae3d8d091c29b2580aa32fabd8d55925bda64",
-    "inputHash": "e86fa73c9d5a9cb594f1306aa0bab39de21870e327320c12a367cf17a179124e",
-    "generatedAt": "2026-07-14T10:11:05.708Z"
+    "hash": "340a24193c8f9e3a9c461a71bf486dfbc37ca3df53a2073dc35288d5a0d075c3",
+    "inputHash": "2303b687b0a9f7b151f7ccbe8768657af31f93b2245e417b59746bff66f8bcf0",
+    "generatedAt": "2026-12-12T17:46:56.588Z"
+  },
+  "talks:2023-04-12-collaborate-with-ais-introduction-to-prompt-engineering-for-learning-writing-coding-and-designing-with-ais:light": {
+    "hash": "42548af55dfb32ec2b46f4f882d857a4cbd84c3a1da0495f39a4f09baf8c8dce",
+    "inputHash": "c02908d177cb644a354865375bb1d07806491ce556bc32e01c62faf0a0671712",
+    "generatedAt": "2026-12-12T17:48:17.390Z"
   },
   "talks:2022-05-18-ar-poster-tutorial-using-mindar": {
-    "hash": "32be6a15df889d38614707777b81082a402195f1",
-    "inputHash": "c94ecef8ba7018a3dff638867e7817be05b9aa0bb6e827e866ee9cd785434c94",
-    "generatedAt": "2026-07-14T10:11:05.858Z"
+    "hash": "ba14ff50e3f512d433a1523106e2c3f8ff11067a2ca5e0984d6aea4455662e25",
+    "inputHash": "ef4fd1d2d35b374b8ec6a7ea17c583d5acd5ac95fa1b514f94faba91abc972ec",
+    "generatedAt": "2026-12-12T17:46:56.730Z"
+  },
+  "talks:2022-05-18-ar-poster-tutorial-using-mindar:light": {
+    "hash": "c5aca7751482d59c0f468c048614ffc308a65ccceab8f92909419a3e6e5eb994",
+    "inputHash": "d8ba04270bc5ec567dd74ef8195b22848eb44d2fcab7b5f60ba01f1917dd68dc",
+    "generatedAt": "2026-12-12T17:48:17.536Z"
   },
   "talks:2022-04-25-developing-software-for-humans-human-centered-design-codebase": {
-    "hash": "2568ff36d38f5365fcad13d4dd5a0c0b8018cf1a",
-    "inputHash": "8025019254447e7c491f8a13f665218c2833fee35311f28ce69372f71813f202",
-    "generatedAt": "2026-07-14T10:11:06.005Z"
+    "hash": "8d3ee4c005811d84b82513ec4cd6b74745a814cc5a5e9f90ae3cfd0091c62c12",
+    "inputHash": "e70aeab36f0767bbf3b13938b08def7ade186d2f4449c171e50b9949812bb055",
+    "generatedAt": "2026-12-12T17:46:56.880Z"
+  },
+  "talks:2022-04-25-developing-software-for-humans-human-centered-design-codebase:light": {
+    "hash": "86da44b20d7c9923d41b9fcfba0a195ea9533212e0db79c2932673ce73ffc387",
+    "inputHash": "e64937347f6c78292b4532ab4c8351007433aa928f85be95cfa87a4ddaced615",
+    "generatedAt": "2026-12-12T17:48:17.685Z"
   },
   "talks:2020-01-11-introduction-to-node-js": {
-    "hash": "ef6aa5078268bca6ec6080b95c7888b077e4603b",
-    "inputHash": "d80be3242c4485429884526a9707dee86a7e58b768334f3e38897d243c70fd7d",
-    "generatedAt": "2026-07-14T10:11:06.142Z"
+    "hash": "cae4a9c8238ef05991783f9a670bbbb75b655d9f897b2960a1232de218eb3043",
+    "inputHash": "6d741d2e018b10920e79d6e2f0f67ffd115559944c27f3e06c1a559d5469444f",
+    "generatedAt": "2026-12-12T17:46:57.071Z"
+  },
+  "talks:2020-01-11-introduction-to-node-js:light": {
+    "hash": "5f57b03708d9fe5d3d850ae4fee7d7a09e66fb82f51ff66e2afe16e6936dd915",
+    "inputHash": "4554b21005caff02e3d505f774e0abaf688ce375ba382f78079b5b31a84dfd86",
+    "generatedAt": "2026-12-12T17:48:17.830Z"
   },
   "talks:2019-10-16-web-development-crash-course": {
-    "hash": "ed84659cc29994a558429fbe7512922744c138a8",
-    "inputHash": "c5783161d8ccb7fb6250c6cc8120a63b1eb9d6a227315bd32accd05b5c6b4b43",
-    "generatedAt": "2026-07-14T10:11:06.272Z"
+    "hash": "e020b0c38aa1a7cf2ebb409b3b9f820874f0dfc8866ebb0f7a72163c6f8a5d11",
+    "inputHash": "f56110c71fb06afc35de314bfb4a3802c0a48518b0dde8906db6ba6a06815f05",
+    "generatedAt": "2026-12-12T17:46:57.241Z"
+  },
+  "talks:2019-10-16-web-development-crash-course:light": {
+    "hash": "ef8bccae137e3ee65f024c1347df2bbfb9474bcea28c2d26c56f5159817ec71a",
+    "inputHash": "5e6f74bdf7f5a51c52cb7e0f327f7ddd4e6771d937f11ed344c2916fd681895a",
+    "generatedAt": "2026-12-12T17:48:17.966Z"
   }
 }

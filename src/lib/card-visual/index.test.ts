@@ -3,11 +3,13 @@ import test from 'node:test';
 
 import {
   CARD_VISUAL_RENDER_VERSION,
+  blogCardSpec,
   createCardVisualHash,
   getCardVisualManifestKey,
   getCardVisualPath,
   isCardVisualStale,
   resolveCardVisualSpec,
+  renderCardVisualSvg,
 } from './index.ts';
 
 test('resolves stable public image paths for each supported collection', () => {
@@ -132,4 +134,69 @@ test('detects stale or missing manifest entries', () => {
     isCardVisualStale(spec, { [key]: { hash, generatedAt: '2026-05-08T00:00:00.000Z' } }, false),
     true
   );
+});
+
+test('each collection has a distinct motif and 16 fixed compositions', () => {
+  const names = new Set<string>();
+  const layouts = new Set<string>();
+  const motifs = {
+    projects: /<circle cx=/,
+    publications: /<ellipse rx=/,
+    talks: /<path d="M-660 0Q/,
+  };
+  for (const collection of ['projects', 'publications', 'talks'] as const) {
+    const spec = resolveCardVisualSpec({ collection, id: 'example', title: 'Example' });
+    for (let index = 0; index < 16; index++) {
+      const seed = index * 2 ** 24;
+      const svg = renderCardVisualSvg({ ...spec, seed });
+      const variant = renderCardVisualSvg({ ...spec, seed: seed + 0x010101 });
+      assert.equal(svg, renderCardVisualSvg({ ...spec, seed }));
+      assert.doesNotMatch(svg, /<text|<image|NaN|undefined/);
+      assert.match(svg, motifs[collection]);
+      const name = svg.match(/data-template="([^"]+)"/)?.[1];
+      assert.ok(name);
+      names.add(name);
+      assert.notEqual(svg, variant);
+      assert.equal(geometry(svg), geometry(variant));
+      const daylight = renderCardVisualSvg({ ...spec, seed }, 'light');
+      assert.notEqual(daylight, svg);
+      assert.equal(geometry(daylight), geometry(svg));
+      layouts.add(geometry(svg));
+    }
+  }
+  assert.equal(names.size, 48);
+  assert.equal(layouts.size, 48);
+});
+
+function geometry(svg: string) {
+  return svg
+    .replace(/#[a-f0-9]{6}/g, '#color')
+    .replace(/patternTransform="[^"]+"/g, '')
+    .replace(/opacity="[^"]+"/g, '')
+    .replace(/data-template="[^"]+"/g, '');
+}
+
+test('blog families each provide eight fixed layouts shared by light and dark covers', () => {
+  const templates = new Set<string>();
+  for (const [key, first] of [
+    ['agentic-workflows', 'Synapse'],
+    ['clustering', 'Tangent'],
+    ['flutter-dark-mode', 'Block'],
+    ['reasoning-model-landscape', 'Focus'],
+    ['wisdom', 'Garden'],
+    ['3x3-the-life-changing-concepts', 'Ascent'],
+  ] as const) {
+    const card = blogCardSpec(key);
+    assert.equal(card.imagePath, `/visual/cards/blog/${key}.webp`);
+    for (let index = 0; index < 8; index++) {
+      const spec = { ...card, seed: index * 2 ** 24 };
+      const svg = renderCardVisualSvg(spec);
+      const name = svg.match(/data-template="([^"]+)"/)?.[1];
+      assert.ok(name);
+      if (!index) assert.equal(name, first);
+      templates.add(name);
+      assert.equal(geometry(svg), geometry(renderCardVisualSvg(spec, 'light')));
+    }
+  }
+  assert.equal(templates.size, 48);
 });
