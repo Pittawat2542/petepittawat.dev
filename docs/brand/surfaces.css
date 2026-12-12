@@ -1,0 +1,60 @@
+/* The component gallery scales its reference pixel with the illustration. */
+:root,
+.new .sample {
+  --preview-radius-control: calc(2.5 * var(--preview-unit));
+  --preview-radius-card: calc(4.5 * var(--preview-unit));
+  --preview-radius-dialog: calc(5.5 * var(--preview-unit));
+}
+
+:root {
+  --preview-corner-shape: squircle;
+  --preview-panel: color-mix(
+    in oklab,
+    var(--brand-surface) var(--brand-panel-opacity),
+    transparent
+  );
+  --preview-panel-gradient: var(--brand-nav-gradient);
+  --preview-panel-filter: var(--brand-nav-filter);
+}
+
+/* Keep ordinary radii as the fallback when corner-shape is unavailable. */
+:where(body *) {
+  corner-shape: var(--preview-corner-shape);
+}
+
+:where(
+  .current .sample,
+  .current .sample *,
+  .portrait,
+  .portrait *,
+  .avatar,
+  .status i,
+  .video .iconbox,
+  .caption i
+) {
+  corner-shape: round;
+}
+
+.new :is(.panel:not(.infobox), .postcard, .minibox, .langs),
+#mock
+  :is(
+    .stats,
+    .focus,
+    .topics,
+    .feature,
+    .citation,
+    .jump,
+    .reader-tools,
+    .filterbox,
+    .article-heading,
+    .sheet
+  ) {
+  background: var(--preview-panel-gradient), var(--preview-panel);
+  -webkit-backdrop-filter: var(--preview-panel-filter);
+  backdrop-filter: var(--preview-panel-filter);
+}
+
+/* Let the gradient continue across the grid behind its dividers. */
+#mock :is(.focus, .topics) > div {
+  background: transparent;
+}

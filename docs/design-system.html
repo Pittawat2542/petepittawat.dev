@@ -1205,6 +1205,15 @@
       .miniature strong {
         font-family: var(--font-heading);
       }
+      .example,
+      #filters button,
+      .frame {
+        corner-shape: var(--ds-corner-shape);
+      }
+      #surface-guide {
+        color: var(--muted);
+        margin: var(--ds-margin-4) 0 0;
+      }
       .example {
         gap: var(--ds-space-2);
         color: var(--ds-on-surface);
@@ -1221,6 +1230,9 @@
         min-height: 44px;
       }
       .miniature {
+        background: var(--ds-panel-gradient), var(--ds-panel);
+        -webkit-backdrop-filter: var(--ds-panel-filter);
+        backdrop-filter: var(--ds-panel-filter);
         width: 180px;
         flex-wrap: wrap;
         border: 1px solid var(--ds-border);
@@ -1786,6 +1798,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="brand/surfaces.css" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
@@ -2167,8 +2180,7 @@
             ><svg class="icon" aria-hidden="true"><use href="#i-PanelsLeftBottom" /></svg> Layout</a
           >
           <a href="#shape"
-            ><svg class="icon" aria-hidden="true"><use href="#i-Layers" /></svg> Shape &amp;
-            depth</a
+            ><svg class="icon" aria-hidden="true"><use href="#i-Layers" /></svg> Corner radius</a
           >
           <a href="#icons"
             ><svg class="icon" aria-hidden="true"><use href="#i-Shapes" /></svg> Iconography</a
@@ -2493,11 +2505,10 @@
       <section id="shape">
         <div class="section-head">
           <div>
-            <h2>Shape &amp; depth</h2>
+            <h2>Corner radius</h2>
             <p>
-              Increase the corner radius with the size of the surface. Reserve shadows for overlays.
-              Blur the blue gradient behind the portrait and the content behind navigation. Keep
-              cards and buttons opaque.
+              Use squircle corners for every rectangular component. The curve eases into each
+              straight edge. Keep portraits and orbit dots circular.
             </p>
           </div>
         </div>
@@ -2531,6 +2542,10 @@
             <div class="cap">Dialog<code id="dialog-radius"></code></div>
           </div>
         </div>
+        <p id="surface-guide">
+          Give cards, menus and dialogs the same soft blue gradient and backdrop blur as navigation.
+          Keep buttons and text fields solid. Reserve shadows for overlays.
+        </p>
         <div class="related">
           <a data-item="Button"
             >Button <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight" /></svg></a
@@ -2841,7 +2856,8 @@
       const sitePairs = {
         primary: ['primary', 'primary-foreground'],
         'primary-variant': ['color-primary-hover', 'primary-foreground'],
-        secondary: ['secondary', 'secondary-foreground'],
+        secondary: ['brand-secondary', 'brand-on-secondary'],
+        'secondary-variant': ['brand-secondary-variant', 'brand-on-secondary-variant'],
         error: ['destructive', 'destructive-foreground'],
         background: ['background', 'foreground'],
         'secondary-background': ['color-surface-raised', 'text-primary'],
@@ -3218,15 +3234,13 @@
         ]
           .map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>')
           .join('');
-        for (const [part, n] of [
-          ['control', 10],
-          ['card', 18],
-          ['dialog', 22],
-        ]) {
-          const radius = size('radius-' + part, n, n) + 'px';
+        for (const part of ['control', 'card', 'dialog']) {
+          const radius = px((current ? '' : 'preview-') + 'radius-' + part) + 'px';
           vars['radius-' + part] = radius;
           $('#' + part + '-radius').textContent = radius;
         }
+        for (const name of ['corner-shape', 'panel', 'panel-gradient', 'panel-filter'])
+          vars[name] = current ? siteToken(name) : token('preview-' + name);
         vars['shadow-overlay'] = token(current ? 'shadow-overlay' : 'overlay-shadow');
         vars['nav-background'] = token(current ? 'nav-bg' : 'brand-nav-background');
         for (const name of ['nav-gradient', 'nav-filter', 'page-glow', 'orbit-glow', 'orbit-blur'])
@@ -3283,6 +3297,9 @@
 
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root {
+    --ds-panel: var(--ds-surface);
+    --ds-panel-gradient: none;
+    --ds-panel-filter: none;
     --ds-nav-background: var(--ds-surface);
     --ds-nav-gradient: none;
     --ds-nav-filter: none;

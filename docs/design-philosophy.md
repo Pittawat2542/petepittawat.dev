@@ -12,6 +12,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [04 · Spacing](brand/README.md#04--spacing) and [05 · Layout](brand/README.md#05--layout) were approved on 12 December 2026. Use the 4px scale and share the page column across navigation, main content and footer.
 
+[06 · Corner radius](brand/README.md#06--corner-radius) and [07 · Iconography](brand/README.md#07--iconography) were approved on 12 December 2026. Use squircle corners on rectangular components and Lucide outlines for interface icons.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”
@@ -19,7 +21,7 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 ## 2. Calm, Confident Aesthetics
 
-- **Dark editorial surfaces**: use an ink navy canvas, quiet opaque panels, fine dividers, and blue accents. Translucency belongs to navigation; shadows belong to overlays. The homepage portrait, galaxy, and orbit form the signature illustration, with restrained glow and motion.
+- **Dark editorial surfaces**: use an ink navy canvas, subtly tinted panels, fine dividers, and blue accents. Use the blue gradient and backdrop blur on navigation, cards, menus and dialogs. Reserve shadows for overlays. The homepage portrait, galaxy, and orbit form the signature illustration, with restrained glow and motion.
 - **Depth** comes from Pittawat Blue. Blur a single gradient behind the portrait so the orbit and stars stay sharp. Let a soft tint fade away below landing page introductions. Keep article backgrounds solid and use an opaque header when visitors prefer reduced transparency.
 - **Typography first**: writing is the core product. Favor generous line heights, controlled measure, and high contrast. Decorative elements must never distract from the text.
 - **Ambient motion**: animations signal state change and delight without demanding attention. Respect `prefers-reduced-motion` and avoid gratuitous effects.
@@ -63,7 +65,7 @@ This philosophy is a living artifact. Revisit it whenever we introduce a new sur
 - `src/styles/brand.css` derives colors from Pittawat Blue. `src/styles/tokens.css` owns semantic surfaces, typography, spacing, shape, focus and motion. Tailwind and legacy aliases derive from these tokens.
 - Use Anuphan for headings, Krub for body text and controls, and Noto Serif / Noto Serif Thai for editorial introductions. Use semantic `--type-*` sizes, including fluid page and article titles. Article code/math may scale in `em` with its prose; fixed artwork keeps its own canvas typography.
 - Page content, including article covers, summaries, body text and related posts, shares a 67rem maximum width and responsive gutters. Use `page-stack` between page regions and `page-section` between homepage sections.
-- Controls use 6px corners, cards 10px, dialogs 16px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
+- Controls use 10px squircle corners, cards and menus 18px, dialogs 22px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
 - Selected controls use a blue-tinted surface and border. Keyboard focus uses a separate blue ring. Ordinary content cards have no elevation or lift; actionable arrows may shift slightly.
 - Feedback transitions use the shared 150–200ms durations. The signature illustration may use slower orbital motion; reduced-motion mode retains its complete static composition and accessible labels.
 - Preserve the bilingual reading experience, static HTML, deferred search, native listing dialogs and build performance budgets when refining the design.

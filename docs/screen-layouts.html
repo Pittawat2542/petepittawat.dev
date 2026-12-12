@@ -797,13 +797,14 @@
       }
       .nav-items span {
         padding: var(--ds-padding-2) var(--ds-padding-3);
-        border-radius: 9px;
+        border-radius: var(--preview-radius-control);
       }
       .query {
         gap: var(--preview-gap-icon);
         color: var(--brand-body);
       }
       .query kbd {
+        border-radius: var(--preview-radius-control);
         font-family: inherit;
         font-size: 13px;
         background: var(--brand-surface);
@@ -878,7 +879,7 @@
         color: var(--brand-on-primary);
         font-size: 17px;
         padding: var(--ds-padding-3) var(--ds-padding-5);
-        border-radius: 10px;
+        border-radius: var(--preview-radius-control);
         font-weight: 590;
       }
       .action.primary:hover {
@@ -970,7 +971,7 @@
       .reader-tools,
       .filterbox {
         border: 1px solid var(--brand-border);
-        border-radius: 18px;
+        border-radius: var(--preview-radius-card);
       }
       .stats {
         padding: var(--ds-padding-6) 0;
@@ -1003,7 +1004,7 @@
         height: 52px;
         color: var(--brand-on-selection);
         background: var(--brand-selection);
-        border-radius: 13px;
+        border-radius: var(--preview-radius-control);
         font-size: 22px;
         justify-content: center;
       }
@@ -1055,7 +1056,7 @@
         width: 45%;
         height: 290px;
         object-fit: cover;
-        border-radius: 12px;
+        border-radius: var(--preview-radius-control);
       }
       .feature > div {
         flex: 1;
@@ -1130,7 +1131,7 @@
         width: 112px;
         height: 112px;
         font-size: 48px;
-        border-radius: 26px;
+        border-radius: var(--preview-radius-card);
       }
       .intro p {
         font-size: 25px;
@@ -1143,7 +1144,7 @@
         gap: var(--preview-gap-icon);
         border: 1px solid var(--brand-border);
         padding: var(--ds-padding-3) var(--ds-padding-4);
-        border-radius: 10px;
+        border-radius: var(--preview-radius-control);
         font-size: 16px;
         font-weight: 560;
       }
@@ -1162,7 +1163,7 @@
         flex: 1;
         padding: var(--ds-padding-3);
         border: 1px solid var(--brand-border);
-        border-radius: 8px;
+        border-radius: var(--preview-radius-control);
       }
       .filterbox b {
         display: block;
@@ -1192,7 +1193,7 @@
       .badges span,
       .topics span {
         padding: var(--ds-padding-1) var(--ds-padding-3);
-        border-radius: 30px;
+        border-radius: var(--preview-radius-control);
         font-weight: 550;
         font-size: 15px;
       }
@@ -1215,7 +1216,7 @@
       .topics {
         grid-template-columns: repeat(3, 1fr);
         border: 1px solid var(--brand-border);
-        border-radius: 14px;
+        border-radius: var(--preview-radius-card);
       }
       .topics > div {
         gap: var(--ds-space-2);
@@ -1230,7 +1231,7 @@
         background: var(--brand-secondary-background);
         color: var(--brand-on-secondary-background);
         min-height: 365px;
-        border-radius: 18px;
+        border-radius: var(--preview-radius-card);
         overflow: hidden;
       }
       .article-heading > div {
@@ -1255,6 +1256,7 @@
         color: var(--brand-body);
       }
       .brief {
+        border-radius: var(--preview-radius-card);
         background: var(--secondary-wash);
         padding: var(--preview-inset-card);
         border-left: 4px solid var(--brand-secondary);
@@ -1305,13 +1307,13 @@
         background: var(--overlay-backdrop);
         display: grid;
         place-items: center;
-        backdrop-filter: blur(6px);
+        backdrop-filter: var(--preview-panel-filter);
       }
       .sheet {
         width: 745px;
         background: var(--brand-surface);
         color: var(--brand-on-surface);
-        border-radius: 22px;
+        border-radius: var(--preview-radius-dialog);
         box-shadow: var(--overlay-shadow);
         max-height: 764px;
         display: flex;
@@ -1357,11 +1359,11 @@
       .selected {
         padding-left: var(--ds-padding-2);
         border-left: 4px solid var(--brand-focus);
-        border-radius: 8px;
+        border-radius: var(--preview-radius-control);
       }
       .field {
         border: 2px solid var(--brand-focus);
-        border-radius: 10px;
+        border-radius: var(--preview-radius-control);
         gap: var(--ds-space-3);
         padding: var(--ds-padding-4);
         background: var(--brand-background);
@@ -1392,7 +1394,7 @@
       .menu > div {
         padding: var(--ds-padding-4);
         gap: var(--ds-space-4);
-        border-radius: 12px;
+        border-radius: var(--preview-radius-control);
         margin: var(--ds-margin-2) var(--ds-margin-4);
         font-weight: 570;
       }
@@ -1629,6 +1631,7 @@
         text-align: right;
       }
     </style>
+    <link rel="stylesheet" href="brand/surfaces.css" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">

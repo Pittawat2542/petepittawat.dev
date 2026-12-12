@@ -1051,7 +1051,7 @@
         --text: var(--brand-body);
         --content: var(--brand-on-surface);
         --button-text: var(--brand-on-primary);
-        --corner: 0.7em;
+        --corner: var(--preview-radius-control);
         --depth: var(--shadow);
         color: var(--brand-on-background);
         font-size: clamp(8px, min(4.3cqw, 1.16vw), 16px);
@@ -1080,6 +1080,17 @@
       }
       .new .serif {
         font-family: var(--font-editorial);
+      }
+      .new :is(.tag, .switch, .option, .tip, .sample kbd) {
+        border-radius: var(--preview-radius-control);
+      }
+      .new :is(.panel, .postcard, .minibox, .langs, .summary) {
+        border-radius: var(--preview-radius-card);
+        box-shadow: none;
+      }
+      .new .panel.dialog {
+        border-radius: var(--preview-radius-dialog);
+        box-shadow: var(--overlay-shadow);
       }
       .current .sample {
         --surface: #0b1425;
@@ -2041,6 +2052,7 @@
         color: var(--on-wash);
       }
     </style>
+    <link rel="stylesheet" href="brand/surfaces.css" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
@@ -3228,9 +3240,7 @@
           <p class="current">
             Small rectangular chips label content in primary, secondary or default colors.
           </p>
-          <p class="new">
-            Use a leading hash and rounded ends to distinguish topics from status badges.
-          </p>
+          <p class="new">Use a leading hash to distinguish topic tags from status badges.</p>
         </article>
         <article data-source="src/components/ui/core/dialog.tsx">
           <div class="stage current" aria-hidden="true">
@@ -3247,7 +3257,7 @@
           </div>
           <div class="stage new" aria-hidden="true">
             <div class="sample">
-              <div class="stack panel">
+              <div class="stack panel dialog">
                 <div class="row spread">
                   <div class="title">Project details</div>
                   <div class="iconbox tiny">
@@ -3941,8 +3951,7 @@
             An opaque panel offers four surface variants with the same inner spacing.
           </p>
           <p class="new">
-            Reserve a blue edge for featured content and use the same quiet surface for every
-            variant.
+            Use a blue gradient and backdrop blur on cards. Add a blue edge to featured content.
           </p>
         </article>
         <article data-source="src/layouts/PageWithHero.astro">
@@ -4642,7 +4651,7 @@
           </div>
           <div class="stage new" aria-hidden="true">
             <div class="sample">
-              <div class="stack panel">
+              <div class="stack panel dialog">
                 <div class="title">Details</div>
                 <div class="scrollbody">
                   <div class="lines"></div>
@@ -5608,7 +5617,7 @@
           </div>
           <div class="stage new" aria-hidden="true">
             <div class="sample">
-              <div class="stack panel">
+              <div class="stack panel dialog">
                 <div class="row spread">
                   <div class="title">Site search</div>
                   <svg class="icon" aria-hidden="true"><use href="#i-X" /></svg>

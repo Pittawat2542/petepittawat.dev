@@ -77,7 +77,7 @@ The named colors start at Pittawat Blue’s OKLCH lightness. Each uses a differe
 | Pittawat Gold   | `--pittawat-gold`   | #836413 | #F7C85E |
 | Pittawat Rose   | `--pittawat-rose`   | #AD2E7A | #F486C0 |
 
-The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where secondary controls use a neutral surface and Pittawat Amber maps to `--color-accent-warm`.
+The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where secondary buttons use Soft Blue and Pittawat Amber maps to `--color-accent-warm`.
 
 ## 03 · Typography
 
@@ -116,3 +116,24 @@ Approved on 12 December 2026. Align navigation, article covers, summaries, body 
 | Content           | 1072px           | 350px          |
 | Side gutters      | 64px             | 20px           |
 | Navigation height | 64px             | 56px           |
+
+## 06 · Corner radius
+
+Approved on 12 December 2026. Use [squircle corners](../design-system.html#shape) on rectangular components. Set the radius to 10px for controls, 18px for cards and menus, and 22px for dialogs at the default text size. Keep portraits, orbit artwork and dots round. Browsers without CSS squircle support use the same radii with round corners.
+
+Use the Pittawat Blue gradient and 14px backdrop blur on navigation, cards, menus and dialogs. Keep actions, fields and reading backgrounds solid. Reserve shadows for overlays. Use opaque surfaces when blur is unavailable and remove the gradient and blur in reduced transparency and forced colors modes.
+
+## 07 · Iconography
+
+Approved on 12 December 2026. Pair [Lucide outline icons](../design-system.html#icons) with text. Hide decorative icons from assistive technology and give icon-only controls an accessible name.
+
+| Meaning      | Lucide icon   |
+| ------------ | ------------- |
+| Blog         | BookOpen      |
+| Projects     | Boxes         |
+| Research     | BrainCircuit  |
+| Publications | GraduationCap |
+| Talks        | Mic           |
+| Search       | Search        |
+| Filter       | Filter        |
+| Save         | Bookmark      |
