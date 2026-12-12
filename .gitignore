@@ -3,6 +3,7 @@ dist/
 # generated types
 .astro/
 *.tsbuildinfo
+/.cache/blog-cover-audit/
 
 # dependencies
 node_modules/
