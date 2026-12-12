@@ -58,6 +58,7 @@ export function useLibrary() {
     () => false
   );
   const params = new URLSearchParams(search);
+  if (params.get('category') === 'Cards') params.set('category', 'Container');
   function update(key: string, value: string, replace = false) {
     const next = new URL(window.location.href);
     if (value) next.searchParams.set(key, value);

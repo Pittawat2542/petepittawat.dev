@@ -6,5 +6,5 @@ export default defineConfig({
   integrations: [react()],
   server: { host: '127.0.0.1', port: 4322 },
   devToolbar: { enabled: false },
-  vite: { server: { fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] } } },
+  vite: { resolve: { alias: { '@': fileURLToPath(new URL('../../src', import.meta.url)) } }, server: { fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] } } },
 });

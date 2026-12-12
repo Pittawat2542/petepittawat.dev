@@ -24,7 +24,7 @@ import icons from '../../icons.svg?raw';
       const root = document.querySelector('#mock')!;
       root.classList.toggle('small', query.get('device') === 'mobile' || id === 'menu');
       root.setAttribute('lang', id === 'thai' ? 'th' : 'en');
-      root.innerHTML = mockup(id, screens, Reflect.get(window, 'peteBrand'));
+      root.innerHTML = mockup(id, screens, Reflect.get(window, 'peteBrand'), query.has('dark'));
       declare const browlineMotion: { bindLogo: (trigger: Element | null, mark: Element) => void };
       for (const mark of root.querySelectorAll('.site-mark'))
         browlineMotion.bindLogo(mark.parentElement, mark);

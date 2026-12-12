@@ -55,7 +55,7 @@ a {
 a:not(p a, li a, td a) {
   text-decoration: none;
 }
-a:hover {
+a:where(:not(.site-button)):hover {
   text-decoration: underline;
 }
 small {
@@ -85,7 +85,7 @@ select {
 input {
   cursor: text;
 }
-button:hover,
+button:where(:not(.site-button)):hover,
 .tool:hover,
 button[aria-pressed='true'],
 nav a[aria-current],
@@ -191,7 +191,9 @@ kbd {
   display: none;
 }
 dialog {
-  background: var(--brand-background);
+  background: var(--preview-panel-gradient), var(--preview-panel);
+  -webkit-backdrop-filter: var(--preview-panel-filter);
+  backdrop-filter: var(--preview-panel-filter);
   color: inherit;
   border: 1px solid var(--line);
   border-radius: var(--radius-dialog);
@@ -202,6 +204,8 @@ dialog {
 }
 dialog::backdrop {
   background: var(--overlay-backdrop);
+  -webkit-backdrop-filter: var(--preview-panel-filter);
+  backdrop-filter: var(--preview-panel-filter);
 }
 dialog .line {
   margin-bottom: 12px;

@@ -1,28 +1,73 @@
 <div class="stage current" aria-hidden="true">
   <div class="sample">
     <div class="stack panel">
-      <div class="title">Research notes</div>
-      <small>Selected papers and experiments.</small><b class="blue">Read notes</b>
+      <svg class="art strip" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice">
+        <use href="#vista" />
+      </svg>
+      <div class="title">Research tools</div>
+      <small>Code and evaluation guides</small><b class="blue">Read more</b>
     </div>
   </div>
 </div>
-<div class="stage new" aria-hidden="true">
+<div class="stage new" inert data-card-demo>
   <div class="sample">
-    <div class="stack panel">
-      <div class="row">
-        <div class="iconbox">
-          <svg class="icon" aria-hidden="true"><use href="#i-BookOpen" /></svg>
+    <a class="stack panel card-surface" href="/screens/research/">
+      <svg
+        class="art"
+        viewBox="0 0 300 120"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <use href="#vista" />
+      </svg>
+      <div class="stack card-copy">
+        <div class="title">Research tools</div>
+        <small>Open-source guides</small>
+        <div class="rule"></div>
+        <div class="row spread">
+          <b class="blue">Read more</b>
+          <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg>
         </div>
-        <div class="title">Research notes</div>
       </div>
-      <small>Selected papers and experiments.</small>
-      <div class="rule"></div>
-      <div class="row spread">
-        <small>6 entries</small
-        ><b class="blue"
-          >Read notes <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg
-        ></b>
-      </div>
-    </div>
+    </a>
   </div>
 </div>
+
+<template class="card-states">
+  <div class="stack panel card-surface" data-variant="Basic">
+    <div class="title">Current work</div>
+    <span>Thai language models</span>
+  </div>
+  <a class="stack panel card-surface" data-variant="Media" href="/screens/research/">
+    <svg class="art" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <use href="#vista" />
+    </svg>
+    <div class="stack card-copy">
+      <div class="title">Research tools</div>
+      <span class="blue"
+        >Read more <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight" /></svg
+      ></span>
+    </div>
+  </a>
+  <article
+    class="stack panel card-surface media-card--featured"
+    data-hover-group
+    data-variant="Featured"
+  >
+    <svg class="art" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <use href="#vista" />
+    </svg>
+    <div class="stack card-copy">
+      <div class="title">Research tools</div>
+      <button
+        type="button"
+        class="site-button site-button--outline site-button--sm media-card__details"
+        data-group-hover
+        data-card-details
+        aria-haspopup="dialog"
+      >
+        View details
+      </button>
+    </div>
+  </article>
+</template>

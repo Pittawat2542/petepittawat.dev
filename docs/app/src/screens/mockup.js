@@ -1,6 +1,6 @@
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 // Each mockup represents one state of the proposal. Preview controls live outside the simulated screen.
-export function mockup(id, screens, peteBrand) {
+export function mockup(id, screens, peteBrand, dark) {
   const thai = id === 'thai';
   const labels = thai
     ? ['บทความ', 'โครงการ', 'งานวิจัย', 'งานตีพิมพ์', 'การบรรยาย', 'เกี่ยวกับ']
@@ -29,8 +29,9 @@ export function mockup(id, screens, peteBrand) {
     `<div class="intro"><div><div class="eyebrow">${label}</div><h2>${title}</h2><p>${copy}</p></div>${art}</div>`;
   const plate = name => `<span class="plate">${icon(name)}</span>`;
   const portrait = `<div class="portrait"><span class="glow" aria-hidden="true"></span><img width="300" height="300" src="/assets/src/assets/images/profile.jpg" alt="Pittawat Taveekitworachai"><i></i><i></i><i></i></div>`;
+  const artwork = path => `/assets/public/visual/cards/${path}${dark ? '' : '.light'}.webp`;
   const cover = name =>
-    `<img class="cover" src="/assets/src/content/blog/${name}/cover.png" alt="" width="640" height="360">`;
+    `<img class="cover" src="${artwork('blog/' + name)}" alt="" width="640" height="360">`;
   const image = cover('the-common-language-of-knowledge');
   const essay = 'The Common Language of Knowledge';
   const essayTitle = essay + '<br>When AI Becomes the Lingua Franca of Understanding';
@@ -206,7 +207,7 @@ ${id === 'filters' ? '<div class="filterbox"><div><b>Topics</b>All tags <svg cla
       plate('Boxes')
     ) +
     filters(29, 'projects') +
-    `<div class="feature"><img src="/assets/public/visual/cards/projects/2026-typhoon-si-med-thinking-4b.webp" alt="" width="600" height="360"><div>
+    `<div class="feature"><img src="${artwork('projects/2026-typhoon-si-med-thinking-4b')}" alt="" width="600" height="360"><div>
 <small>Research · 2026</small><h3>${project}</h3><p>A medical reasoning model from Typhoon and SiData+ that ranks possible diagnoses.</p>
 ${chips(['Reasoning', 'Medical', 'Open source'])}${button('View model', 'ArrowUpRight')}</div></div>` +
     block(

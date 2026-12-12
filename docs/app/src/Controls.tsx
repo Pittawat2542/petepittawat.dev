@@ -35,7 +35,11 @@ function Drawer({
   useEffect(() => {
     if (!shortcut) return;
     function keyboard(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        e.key.toLowerCase() === 'k' &&
+        !document.querySelector('.site-dialog')
+      ) {
         e.preventDefault();
         open();
       }
@@ -52,6 +56,7 @@ function Drawer({
       </button>
       <dialog
         ref={dialog}
+        closedby="any"
         onKeyDown={event => {
           if (event.key === 'Escape') {
             event.preventDefault();

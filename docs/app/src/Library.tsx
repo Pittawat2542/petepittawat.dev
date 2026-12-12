@@ -44,6 +44,22 @@ const icons = {
   components: Layers,
   screens: PanelsTopLeft,
 };
+function SourceLink({ source }: { source: string }) {
+  return (
+    <>
+      Before source ·{' '}
+      <a
+        href={
+          'https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/' +
+          source
+        }
+      >
+        {source} <ArrowUpRight />
+      </a>{' '}
+    </>
+  );
+}
+
 function Cover({ kind }: { kind: Collection }) {
   return (
     <div className={'library-cover ' + kind} aria-hidden="true">
@@ -202,7 +218,7 @@ function Browser({
         event.metaKey ||
         event.ctrlKey ||
         event.shiftKey ||
-        document.querySelector('dialog[open]') ||
+        document.querySelector('dialog[open], .site-dialog') ||
         (event.target instanceof Element &&
           event.target.closest('input,select,textarea,.choice,[contenteditable]'))
       )
@@ -254,19 +270,12 @@ function Browser({
           {kind === 'components' && <Save entry={entry} state={state} />}
         </div>
         {kind !== 'components' && <p>{entry.description}</p>}
+        {entry.usage && <p>{entry.usage}</p>}
         {toolbar}
         <Preview entry={entry} state={state} detail sample={samples[entry.id]} />
         {entry.source && (
           <p className="source">
-            Before source ·{' '}
-            <a
-              href={
-                'https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/' +
-                entry.source
-              }
-            >
-              {entry.source} <ArrowUpRight />
-            </a>{' '}
+            <SourceLink source={entry.source} />
             {ref && (
               <a
                 href={
@@ -290,14 +299,14 @@ function Browser({
             )}
             {entry.subcomponents.map(part => (
               <details key={part.id} open={entry.id === 'Select' ? true : undefined}>
-                <summary>{part.id}</summary>
+                <summary>{part.title ?? part.id}</summary>
                 <div id={part.id}>
                   <Preview
                     entry={{
                       kind: 'components',
                       category: entry.category,
                       id: part.id,
-                      title: part.id,
+                      title: part.title ?? part.id,
                       before: part.before,
                       description: part.after,
                     }}
@@ -305,6 +314,11 @@ function Browser({
                     detail
                     sample={samples[part.id]}
                   />
+                  {part.source && (
+                    <p className="source">
+                      <SourceLink source={part.source} />
+                    </p>
+                  )}
                 </div>
               </details>
             ))}

@@ -1,4 +1,6 @@
 /* global peteBrand, browlineMotion */
+import { setItemHidden } from '../../../../src/components/ui/core/itemOverflow';
+
 export function bindMark(root) {
   const image = root.querySelector('.new img.mark');
   if (!image) return;
@@ -19,7 +21,9 @@ export function bindMark(root) {
 const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 function stateSheet(entry) {
-  if (!entry.el.dataset.shadcn) return null;
+  const cards = find('template.card-states', entry.el);
+  const lists = find('template.item-variants', entry.el);
+  if (!entry.el.dataset.shadcn && !cards && !lists) return null;
   const sheet = document.createElement('section');
   sheet.className = 'state-sheet new';
   const heading = document.createElement('div');
@@ -42,7 +46,7 @@ function stateSheet(entry) {
       cell.className = 'state-cell';
       if (states.length) {
         const control = example.matches('.site-button') ? example : find('.site-button', example);
-        if (control)
+        if (control && !cards && !lists)
           control.dataset.preview =
             { Escape: 'focus', Closed: 'rest' }[states[i]] ?? states[i].toLowerCase();
         cell.setAttribute('role', 'group');
@@ -72,7 +76,79 @@ function stateSheet(entry) {
   }
 
   const states = ['Rest', 'Hover', 'Focus', 'Pressed', 'Disabled'];
-  if (entry.name === 'Button') {
+  if (cards) {
+    sheet.classList.add('card-states');
+    title.textContent = 'Card variants and states';
+    note.textContent =
+      'Try the links and buttons with a pointer or the Tab key. Media cards open the research screen. View details opens a dialog.';
+    function cardPicker(label, options, select) {
+      const picker = document.createElement('div');
+      picker.className = 'size-picker';
+      picker.setAttribute('role', 'group');
+      picker.setAttribute('aria-label', label);
+      for (const value of options) {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.textContent = value;
+        option.setAttribute('aria-pressed', String(value === options[0]));
+        option.onclick = () => {
+          for (const item of picker.children)
+            item.setAttribute('aria-pressed', String(item === option));
+          select(value);
+        };
+        picker.append(option);
+      }
+      heading.append(picker);
+    }
+    cardPicker('Card layout', ['Vertical', 'Horizontal'], layout => {
+      entry.el.classList.toggle('horizontal-cards', layout === 'Horizontal');
+    });
+    cardPicker('Media cover', ['Image', 'Fallback'], mode => {
+      for (const art of all('a.card-surface .art', entry.el))
+        art.classList.toggle('card-cover', mode === 'Fallback');
+    });
+    const variants = new Map(
+      all('[data-variant]', cards.content).map(card => [card.dataset.variant, card])
+    );
+    render(['Rest', 'Hover', 'Focus'], [...variants.keys()], (variant, state) => {
+      if (variant === 'Basic' && state !== 'Rest') {
+        const label = document.createElement('span');
+        label.textContent = state === 'Hover' ? 'No hover effect' : 'Not focusable';
+        return label;
+      }
+      const card = variants.get(variant).cloneNode(true);
+      card.dataset.state = state;
+      return card;
+    });
+  } else if (lists) {
+    sheet.classList.add('item-states');
+    title.textContent = 'Item list variants';
+    note.textContent =
+      'Try +2 more to reveal the hidden items. In cards, the same button opens the details dialog.';
+    render(['Badges', 'Resources'], ['Wrap', 'Inline', 'Pinned'], (placement, type) => {
+      const track = find('[data-variant="' + type + '"]', lists.content).cloneNode(true);
+      track.className = 'item-track';
+      const list = document.createElement('div');
+      list.className = 'item-list-demo ' + placement.toLowerCase();
+      list.append(track);
+      if (placement !== 'Wrap') {
+        for (const child of Array.from(track.children).slice(-2)) {
+          const extra = document.createElement('span');
+          extra.className = 'item-extra';
+          extra.hidden = true;
+          child.replaceWith(extra);
+          extra.append(child);
+        }
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'site-button site-button--subtle site-button--sm';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = toggle.dataset.cardExpand = '+2 more';
+        list.append(toggle);
+      }
+      return list;
+    });
+  } else if (entry.name === 'Button') {
     title.textContent = 'Button states · Approved';
     note.textContent =
       'Pinned 12 December 2026. Hover lifts the button. Pressing lowers and darkens it. Keyboard focus adds a blue ring.';
@@ -271,6 +347,19 @@ export function examples(comparison, name, reference) {
   comparison.append(extra);
   const sheet = stateSheet(entry);
   if (sheet) extra.append(sheet);
+  const demo = find('[data-card-demo]', comparison);
+  if (demo) demo.inert = false;
+  function onCardClick(event) {
+    const toggle = event.target.closest('[data-card-expand]');
+    if (!toggle) return;
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    for (const item of all('.item-extra', toggle.closest('.item-list-demo'))) {
+      setItemHidden(item, expanded, event.detail > 0);
+    }
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.textContent = expanded ? toggle.dataset.cardExpand : 'Show less';
+  }
+  if (demo) comparison.addEventListener('click', onCardClick);
   const unbindTooltip = name === 'Tooltip' ? bindTooltip(comparison) : undefined;
   const examples = find('template.examples', entry.el);
   if (examples) extra.append(examples.content.cloneNode(true));
@@ -295,6 +384,11 @@ export function examples(comparison, name, reference) {
   }
 
   return () => {
+    if (demo) {
+      demo.inert = true;
+      comparison.removeEventListener('click', onCardClick);
+    }
+    comparison.classList.remove('horizontal-cards');
     unbindTooltip?.();
     extra.remove();
     find('.glass-control', comparison)?.remove();

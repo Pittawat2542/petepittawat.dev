@@ -1,5 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ArrowRight, Bookmark, Check, MousePointer2, Search, Star } from 'lucide-react';
+import { CollectionPreview } from './components/CollectionPreview';
+import { BlogCardPreview } from './components/BlogCardPreview';
+import { DialogPreview } from './components/DialogPreview';
 import { componentParents } from './catalog';
 import { examples, bindMark } from './components/examples.js';
 import {
@@ -100,7 +103,7 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
   useEffect(() => {
     if (!root.current) return;
     const unbind = bindMark(root.current);
-    const cleanup = detail ? examples(root.current, entry.title, entry.reference) : undefined;
+    const cleanup = detail ? examples(root.current, entry.id, entry.reference) : undefined;
     return () => {
       unbind?.();
       cleanup?.();
@@ -112,7 +115,13 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
       data-category={entry.category}
       data-mode={state.mode}
     >
-      {detail && isFormPreview(entry.id) ? (
+      {detail &&
+      sample &&
+      ['CollectionCard', 'ProjectCard', 'TalkCard', 'PublicationCard'].includes(entry.id) ? (
+        <CollectionPreview key={entry.id} sample={sample} dark={state.dark} />
+      ) : detail && entry.id === 'BlogCard' ? (
+        <BlogCardPreview dark={state.dark} />
+      ) : detail && isFormPreview(entry.id) ? (
         <FormPreview key={entry.id} name={entry.id} library={state} />
       ) : (
         <div
@@ -122,6 +131,10 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
           dangerouslySetInnerHTML={{ __html: sample ?? '' }}
         />
       )}
+      {detail &&
+        ['Dialog', 'DialogTrigger', 'Card', 'CardDetailsTemplate', 'FeaturedCard'].includes(
+          entry.id
+        ) && <DialogPreview root={root} dark={state.dark} />}
     </div>
   );
 }

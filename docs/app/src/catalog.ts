@@ -26,11 +26,12 @@ export type Entry = {
   title: string;
   category: string;
   description: string;
+  usage?: string;
   source?: string;
   reference?: string;
   before?: string;
   parts?: string[];
-  subcomponents?: { id: string; before: string; after: string }[];
+  subcomponents?: { id: string; title?: string; source?: string; before: string; after: string }[];
   path?: string;
   desktop?: number;
   mobile?: number;
@@ -58,12 +59,42 @@ export const catalog: Entry[] = [
 export const componentParents = new Map(
   components.flatMap(c => c.subcomponents?.map(part => [part.id, c.id] as const) ?? [])
 );
-export const alias = (id: string) =>
-  componentParents.get(id) ??
-  (id === 'SearchInput' ? 'Input' : id === 'GlassButton' ? 'Button' : id === 'Chip' ? 'Badge' : id);
+export const componentRedirects = new Map([
+  ['GlassCard', 'BasicCard'],
+  ['Panel', 'BasicCard'],
+  ['MediaContentCard', 'Card'],
+  ['BlogCardContent', 'BlogCard'],
+  ['BlogCardTag', 'BlogCard'],
+  ['BlogCardImage', 'BlogCard'],
+  ['BlogCardMeta', 'BlogCard'],
+  ['BlogCardFooter', 'BlogCard'],
+  ['PublicationActions', 'ItemList'],
+  ['PublicationDetailsTemplate', 'CardDetailsTemplate'],
+  ['CardActions', 'ItemList'],
+  ['CardTagList', 'ItemList'],
+  ['MeasuredOverflowRow', 'ItemList'],
+  ['CardVisualPanel', 'Card'],
+  ['CardHeader', 'Card'],
+  ['CardTitle', 'Card'],
+  ['CardDescription', 'Card'],
+  ['CardContent', 'Card'],
+  ['CardFooter', 'Card'],
+  ['CardKicker', 'Card'],
+  ['CardMetaRow', 'Card'],
+  ['CardMetaChip', 'Badge'],
+  ['CardInfoPanel', 'Card'],
+  ['CardDivider', 'Separator'],
+  ['GlassButton', 'Button'],
+  ['Chip', 'Badge'],
+]);
+export function alias(id: string) {
+  const target = componentRedirects.get(id) ?? id;
+  return componentParents.get(target) ?? (target === 'SearchInput' ? 'Input' : target);
+}
 export const url = (e: Entry) => '/' + e.kind + '/' + (e.kind === 'philosophy' ? e.id : e.id + '/');
 export const matches = (e: Entry, q: string) =>
   [
+    e.id,
     e.title,
     e.title.replace(/([a-z])([A-Z])/g, '$1 $2'),
     e.category,
@@ -73,14 +104,22 @@ export const matches = (e: Entry, q: string) =>
     e.source,
     e.path,
     e.parts?.join(' '),
-    e.subcomponents?.map(part => part.id).join(' '),
+    e.subcomponents?.flatMap(part => [part.id, part.title]).join(' '),
   ]
     .join(' ')
     .toLowerCase()
     .includes(q.trim().toLowerCase());
-export const related = (e: Entry) =>
-  catalog.filter(x =>
-    e.kind === 'components'
-      ? x.parts?.includes(e.id)
-      : x.kind === 'components' && e.parts?.includes(x.id)
-  );
+export const related = (e: Entry) => {
+  if (e.kind === 'components')
+    return catalog.filter(screen => screen.parts?.some(id => alias(id) === e.id));
+
+  return catalog
+    .filter(x => x.kind === 'components')
+    .flatMap(component => {
+      const parts = component.subcomponents ?? [];
+      return [
+        component,
+        ...parts.map(({ id, title }) => ({ ...component, id, title: title ?? id })),
+      ].filter(item => e.parts?.includes(item.id));
+    });
+};

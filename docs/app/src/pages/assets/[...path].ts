@@ -20,6 +20,8 @@ export async function getStaticPaths() {
     ...[
       'public/visual/cards/blog/agentic-workflows.webp',
       'public/visual/cards/blog/the-common-language-of-knowledge.webp',
+      'public/visual/cards/talks/2026-06-18-research-capability-as-the-foundation-of-sovereign-al.webp',
+      'public/visual/cards/publications/2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models.webp',
       'public/visual/cards/projects/2026-typhoon-si-med-thinking-4b.webp',
     ].flatMap(file => [file, file.replace(/\.webp$/, '.light.webp')]),
     ...['agentic-workflows', 'the-common-language-of-knowledge'].map(

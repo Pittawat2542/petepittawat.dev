@@ -5,6 +5,7 @@ import {
   getHeadings as philosophyHeadings,
 } from '../../../design-philosophy.md';
 import { Content as Decisions, getHeadings as decisionHeadings } from '../../../brand/README.md';
+import { collectionSamples } from '../components/collectionSamples';
 import Library from '../Library';
 import icons from '../icons.svg?raw';
 import '../base.css';
@@ -43,7 +44,7 @@ if (kind === 'components') {
     : catalog.filter(e => e.kind === 'components')) {
     const source = files['../components/samples/' + item.id + '.html'];
     if (!source) throw new Error('Missing sample ' + item.id);
-    samples[item.id] = source;
+    samples[item.id] = entry || item.id === 'Tag' ? collectionSamples(item.id, source) : source;
   }
 }
 const Article = decisions ? Decisions : Philosophy;
