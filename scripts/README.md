@@ -12,10 +12,20 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
 - `generate-site-cover.ts` exports `public/visual/site/home-cover.png` to the
   default sharing image, `public/home-og-image.jpeg`, using quality 94 and 4:4:4
   chroma sampling to preserve typography and colored edges.
-- `generate-card-visuals.ts` prefers a `.png` source beside each `.webp` output in
-  `public/visual/cards/`. Cards use WebP quality 90. When no source exists, the
-  deterministic SVG is rasterized at twice the output resolution and downsampled
-  for smoother fine lines.
+- `generate-card-visuals.ts` creates deterministic abstract SVGs for projects,
+  publications, talks, and blog listings. The first three have 16 layouts each in
+  `src/lib/card-visual/abstract.ts`. Projects feature circuit traces, publications
+  use orbital curves, and talks use sound waves. Blog listings use eight layouts
+  per topic family from `src/lib/card-visual/blog-templates.ts`. Translations share
+  the same card through their translation ID. An item’s seed selects its layout,
+  palette, stripe angle, and background line opacity. The generator renders at twice
+  the output resolution and writes quality 90 WebPs to `public/visual/cards/`.
+  Each composition has a dark `.webp` and a `.light.webp` with brighter background
+  colors and softer shadows. A native `<picture>` follows the browser’s color
+  preference. Both variants are cached and validated independently.
+  Legacy PNGs are ignored. Run `node scripts/generate-card-visuals.ts --export-svg`
+  to inspect the SVGs in `output/card-visuals/<collection>/` without updating the
+  public images or manifest.
 - `generate-og.ts` derives lossless blog sharing PNGs from each post's
   `coverImage`. English and Thai variants continue to share their source artwork.
 
