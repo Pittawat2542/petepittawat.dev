@@ -8,12 +8,12 @@ This document outlines the core principles, unique styles, and conventions for w
 
 When writing in Thai, do not merely translate English articles word-for-word. Instead, re-conceptualize and adapt the content using the following core pillars:
 
-| Principle                                     | Description                                                                          | Thai Implementation                                                                                                                    |
-| :-------------------------------------------- | :----------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| **Naturalization (การเรียบเรียงโดยธรรมชาติ)** | Rewriting English structures and idioms into fluid, idiomatic Thai.                  | Avoid passive voice structures (e.g., "ได้รับการค้นพบโดยผม...") and long, nested clauses. Use active, conversational Thai phrasing.    |
-| **Bilingual Technical Fluidity**              | Maintaining English coding terms alongside natural Thai explanations.                | Keep code-level terms in English (either inline or in `code` blocks). Do not translate established developer jargon into awkward Thai. |
-| **Memorability through Analogy**              | Substituting generic coding examples with creative, real-world analogies.            | Use culturally accessible, concrete analogies (e.g., _โรงงานลูกอม_ for extension methods, _การซูมเข้า/ซูมออก_ for problem-solving).    |
-| **Philosophical Depth**                       | Connecting daily programming tasks to broader computer science and human principles. | Conclude technical discussions by reflecting on their meaning (e.g., linking error handling to predicting the future).                 |
+| Principle                                  | Description                                                                          | Thai Implementation                                                                                                                    |
+| :----------------------------------------- | :----------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| **Naturalization (การเรียบเรียงโดยธรรมชาติ)** | Rewriting English structures and idioms into fluid, idiomatic Thai.                  | Avoid passive voice structures (e.g., "ได้รับการค้นพบโดยผม...") and long, nested clauses. Use active, conversational Thai phrasing.       |
+| **Bilingual Technical Fluidity**           | Maintaining English coding terms alongside natural Thai explanations.                | Keep code-level terms in English (either inline or in `code` blocks). Do not translate established developer jargon into awkward Thai. |
+| **Memorability through Analogy**           | Substituting generic coding examples with creative, real-world analogies.            | Use culturally accessible, concrete analogies (e.g., _โรงงานลูกอม_ for extension methods, _การซูมเข้า/ซูมออก_ for problem-solving).        |
+| **Philosophical Depth**                    | Connecting daily programming tasks to broader computer science and human principles. | Conclude technical discussions by reflecting on their meaning (e.g., linking error handling to predicting the future).                 |
 
 ---
 

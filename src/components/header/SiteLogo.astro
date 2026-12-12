@@ -39,13 +39,11 @@ const renderTitle = showTitle || revealTitle;
     <span class="site-logo__spark site-logo__spark--east"></span>
     <span class="site-logo__spark site-logo__spark--south"></span>
   </span>
-  {
-    renderTitle && (
-      <span class="site-logo__title">
-        <span class="site-logo__title-text">{SITE_CONFIG.title}</span>
-      </span>
-    )
-  }
+  {renderTitle && (
+    <span class="site-logo__title">
+      <span class="site-logo__title-text">{SITE_CONFIG.title}</span>
+    </span>
+  )}
 </a>
 
 <style>

@@ -48,25 +48,23 @@ const title = variant === 'desktop' ? 'Search (⌘/Ctrl + K)' : 'Search';
     <path d="m21 21-4.3-4.3"></path>
   </svg>
   {config.showText && <span class="opacity-90">Search</span>}
-  {
-    config.showShortcut && (
-      <span class="search-trigger__shortcut ml-2 items-center gap-1 rounded-md border border-white/10 px-1.5 py-0.5 text-xs text-white/70">
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 8a6 6 0 0 1-6 6" />
-          <path d="M5 19v-7a2 2 0 0 1 2-2h7" />
-        </svg>
-        K
-      </span>
-    )
-  }
+  {config.showShortcut && (
+    <span class="search-trigger__shortcut ml-2 items-center gap-1 rounded-md border border-white/10 px-1.5 py-0.5 text-xs text-white/70">
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 8a6 6 0 0 1-6 6" />
+        <path d="M5 19v-7a2 2 0 0 1 2-2h7" />
+      </svg>
+      K
+    </span>
+  )}
 </button>

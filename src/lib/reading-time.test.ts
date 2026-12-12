@@ -31,9 +31,7 @@ test('counts mixed Thai and English segments together', () => {
 });
 
 test('ignores MDX scaffolding while preserving reader-visible text', () => {
-  const prose = ['หัวข้อใหญ่', 'สวัสดีชาว Astro developers', 'Read more', 'สวัสดีชาวโลก'].join(
-    '\n'
-  );
+  const prose = ['หัวข้อใหญ่', 'สวัสดีชาว Astro developers', 'Read more', 'สวัสดีชาวโลก'].join('\n');
 
   const mdx = [
     "import Callout from '@/components/content/Callout';",

@@ -15,28 +15,30 @@ const { pubDate, readingTimeMin, author = 'Pete' } = Astro.props as Props;
   <div class="article-meta__item">
     <span class="sr-only">Published</span>
     <Calendar className="article-meta__icon" aria-hidden="true" />
-    <span class="article-meta__text"><FormattedDate date={pubDate} /></span>
+    <span class="article-meta__text">
+      <FormattedDate date={pubDate} />
+    </span>
   </div>
-  <div class="article-meta__divider" aria-hidden="true">·</div>
+  <div class="article-meta__divider" aria-hidden="true">
+    ·
+  </div>
   <div class="article-meta__item">
     <span class="sr-only">Author</span>
     <CircleUser className="article-meta__icon" aria-hidden="true" />
     <span class="article-meta__text">{author}</span>
   </div>
-  {
-    typeof readingTimeMin === 'number' ? (
-      <>
-        <div class="article-meta__divider" aria-hidden="true">
-          ·
-        </div>
-        <div class="article-meta__item">
-          <span class="sr-only">Reading time</span>
-          <Clock3 className="article-meta__icon" aria-hidden="true" />
-          <span class="article-meta__text">{readingTimeMin} min read</span>
-        </div>
-      </>
-    ) : null
-  }
+  {typeof readingTimeMin === 'number' ? (
+    <>
+      <div class="article-meta__divider" aria-hidden="true">
+        ·
+      </div>
+      <div class="article-meta__item">
+        <span class="sr-only">Reading time</span>
+        <Clock3 className="article-meta__icon" aria-hidden="true" />
+        <span class="article-meta__text">{readingTimeMin} min read</span>
+      </div>
+    </>
+  ) : null}
 </div>
 
 <style>

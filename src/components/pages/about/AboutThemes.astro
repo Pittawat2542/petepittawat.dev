@@ -33,19 +33,17 @@ const themeIconMap = {
     <p>{focusAreas.description}</p>
   </div>
   <div class="themes-grid">
-    {
-      focusAreas.items.map(theme => {
-        const Icon = themeIconMap[theme.icon] || BadgeCheck;
-        return (
-          <GlassCard variant="premium" className="theme-card">
-            <div class="theme-card__icon" aria-hidden="true">
-              <Icon className="h-9 w-9" />
-            </div>
-            <h3>{theme.title}</h3>
-            <p>{theme.description}</p>
-          </GlassCard>
-        );
-      })
-    }
+    {focusAreas.items.map(theme => {
+      const Icon = themeIconMap[theme.icon] || BadgeCheck;
+      return (
+        <GlassCard variant="premium" className="theme-card">
+          <div class="theme-card__icon" aria-hidden="true">
+            <Icon className="h-9 w-9" />
+          </div>
+          <h3>{theme.title}</h3>
+          <p>{theme.description}</p>
+        </GlassCard>
+      );
+    })}
   </div>
 </section>

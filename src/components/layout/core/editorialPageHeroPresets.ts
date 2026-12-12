@@ -8,11 +8,7 @@ type EditorialPageHeroPreset = {
 };
 
 export type EditorialPageHeroVisualPreset =
-  | 'blog'
-  | 'projects'
-  | 'publications'
-  | 'talks'
-  | 'default';
+  'blog' | 'projects' | 'publications' | 'talks' | 'default';
 
 export const blogHeroStars = [
   {

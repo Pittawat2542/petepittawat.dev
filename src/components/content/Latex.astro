@@ -5,15 +5,13 @@ const { formula = '', inline = false } = Astro.props;
 const html = katex.renderToString(formula, { throwOnError: false });
 ---
 
-{
-  inline ? (
+{inline ? (
+  <span set:html={html} />
+) : (
+  <div class="text-center">
     <span set:html={html} />
-  ) : (
-    <div class="text-center">
-      <span set:html={html} />
-    </div>
-  )
-}
+  </div>
+)}
 
 <link
   rel="stylesheet"

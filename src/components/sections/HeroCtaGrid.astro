@@ -58,20 +58,18 @@ const ctas = copy.cards.map((config, index) => ({
   </div>
 
   <ul class="hero-cta__grid">
-    {
-      ctas.map(({ href, title, description, ctaLabel, Icon, token }) => (
-        <li class="hero-cta__item">
-          <HeroCtaCard
-            href={href}
-            title={title}
-            description={description}
-            ctaLabel={ctaLabel}
-            Icon={Icon}
-            token={token}
-          />
-        </li>
-      ))
-    }
+    {ctas.map(({ href, title, description, ctaLabel, Icon, token }) => (
+      <li class="hero-cta__item">
+        <HeroCtaCard
+          href={href}
+          title={title}
+          description={description}
+          ctaLabel={ctaLabel}
+          Icon={Icon}
+          token={token}
+        />
+      </li>
+    ))}
   </ul>
 </section>
 
