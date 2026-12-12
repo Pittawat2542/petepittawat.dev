@@ -72,80 +72,78 @@ const SearchModalComponent: FC<SearchModalProps> = ({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <SearchTriggers hideTriggers={hideTriggers} />
-      {open && (
-        <SearchDialogContent onClose={restoreFocus}>
-          <SearchHeader
-            fieldProps={{
-              ref: inputRef,
-              role: 'combobox',
-              'aria-haspopup': 'grid',
-              'aria-expanded': showResults,
-              'aria-controls': showResults ? searchResultsId : undefined,
-              'aria-activedescendant': showResults ? searchResultId(activeIndex) : undefined,
-              onKeyDown: onResultKeyDown,
-            }}
-            query={query}
-            onQueryChange={setQuery}
-            typeFilter={typeFilter}
-            countsByType={countsByType}
-            onToggleType={toggleType}
-            onSelectAllTypes={selectAllTypes}
-            showRecent={showRecent}
-            recent={recent}
-            onSelectFromRecent={setQueryFromRecent}
-            onClearRecent={clearRecent}
-          />
-          <Separator />
-          <div className="search-modal__content" role="presentation">
-            {failed ? (
-              <p role="alert" className="p-6 text-white">
-                Search could not load.{' '}
-                <Button type="button" onClick={retry} variant="subtle" size="sm">
-                  Retry
-                </Button>
-              </p>
-            ) : (
-              !loaded && <SearchSkeleton />
-            )}
-            {showSuggestions && <SearchSuggestions suggestions={suggestions} />}
-            {showTagSuggestions && (
-              <SearchTagSuggestions
-                tags={tagSuggestions}
-                onTagSelect={setQuery}
-                query={trimmedQuery}
-              />
-            )}
-            {showEmpty && <SearchEmptyState suggestions={suggestions} />}
-            {showResults && (
-              <SearchResultList
-                ref={listRef}
-                items={visibleResults}
-                activeIndex={activeIndex}
-                getHref={getHref}
-                onItemClick={handleResultClick}
-                onActiveIndexChange={setActiveIndex}
-                query={query}
-                onTagClick={tag => {
-                  setQuery('#' + tag);
-                }}
-              />
-            )}
-          </div>
-          {loaded && (
-            <>
-              <Separator />
-              <SearchFooter
-                resultCount={hasQuery ? filtered.length : 0}
-                visibleCount={visibleResults.length}
-                {...(hasMore && { onShowMore: showMore })}
-                hasQuery={hasQuery}
-                isTagSearch={isTagSearch}
-                tagCount={tagSuggestions.length}
-              />
-            </>
+      <SearchDialogContent onClose={restoreFocus}>
+        <SearchHeader
+          fieldProps={{
+            ref: inputRef,
+            role: 'combobox',
+            'aria-haspopup': 'grid',
+            'aria-expanded': showResults,
+            'aria-controls': showResults ? searchResultsId : undefined,
+            'aria-activedescendant': showResults ? searchResultId(activeIndex) : undefined,
+            onKeyDown: onResultKeyDown,
+          }}
+          query={query}
+          onQueryChange={setQuery}
+          typeFilter={typeFilter}
+          countsByType={countsByType}
+          onToggleType={toggleType}
+          onSelectAllTypes={selectAllTypes}
+          showRecent={showRecent}
+          recent={recent}
+          onSelectFromRecent={setQueryFromRecent}
+          onClearRecent={clearRecent}
+        />
+        <Separator />
+        <div className="search-modal__content" role="presentation">
+          {failed ? (
+            <p role="alert" className="p-6 text-white">
+              Search could not load.{' '}
+              <Button type="button" onClick={retry} variant="subtle" size="sm">
+                Retry
+              </Button>
+            </p>
+          ) : (
+            !loaded && <SearchSkeleton />
           )}
-        </SearchDialogContent>
-      )}
+          {showSuggestions && <SearchSuggestions suggestions={suggestions} />}
+          {showTagSuggestions && (
+            <SearchTagSuggestions
+              tags={tagSuggestions}
+              onTagSelect={setQuery}
+              query={trimmedQuery}
+            />
+          )}
+          {showEmpty && <SearchEmptyState suggestions={suggestions} />}
+          {showResults && (
+            <SearchResultList
+              ref={listRef}
+              items={visibleResults}
+              activeIndex={activeIndex}
+              getHref={getHref}
+              onItemClick={handleResultClick}
+              onActiveIndexChange={setActiveIndex}
+              query={query}
+              onTagClick={tag => {
+                setQuery('#' + tag);
+              }}
+            />
+          )}
+        </div>
+        {loaded && (
+          <>
+            <Separator />
+            <SearchFooter
+              resultCount={hasQuery ? filtered.length : 0}
+              visibleCount={visibleResults.length}
+              {...(hasMore && { onShowMore: showMore })}
+              hasQuery={hasQuery}
+              isTagSearch={isTagSearch}
+              tagCount={tagSuggestions.length}
+            />
+          </>
+        )}
+      </SearchDialogContent>
     </Dialog>
   );
 };

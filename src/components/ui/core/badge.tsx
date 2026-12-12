@@ -2,7 +2,7 @@ import './badge.css';
 import type { ComponentProps } from 'react';
 import { badgeVariants } from './badgeVariants';
 import type { VariantProps } from 'class-variance-authority';
-import { cn } from '@/lib/utils';
+import { cn } from '../../../lib/utils';
 
 export type BadgeProps = ComponentProps<'span'> & VariantProps<typeof badgeVariants>;
 

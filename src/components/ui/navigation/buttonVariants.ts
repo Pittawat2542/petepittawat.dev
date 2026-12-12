@@ -4,6 +4,7 @@ export const buttonVariants = cva('site-button', {
   variants: {
     variant: {
       default: 'site-button--primary',
+      soft: 'site-button--soft',
       outline: 'site-button--outline',
       subtle: 'site-button--subtle',
     },

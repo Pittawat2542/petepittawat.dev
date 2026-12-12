@@ -22,6 +22,18 @@
   letter-spacing: -0.012em;
   text-decoration: none;
 }
+/* A button owns the hit area and feedback, including when rendered as a link. */
+a.site-button:any-link,
+.site-button :any-link {
+  text-decoration: none;
+}
+.site-button :any-link {
+  color: inherit;
+}
+.site-button > :is(span, svg, [data-button-icon]) {
+  pointer-events: none;
+}
+
 .site-button--outline,
 .site-button--subtle {
   background: transparent;
@@ -37,10 +49,11 @@
     :hover,
     :active,
     [data-preview='hover'],
+    :where([data-hover-group]:hover) [data-group-hover],
     [data-preview='pressed']
   ):not(:disabled, [aria-disabled='true']) {
-  color: var(--text-primary);
-  background-color: color-mix(in oklab, currentColor 10%, transparent);
+  color: var(--button-hover-ink, var(--text-primary));
+  background-color: var(--button-hover-fill, color-mix(in oklab, currentColor 10%, transparent));
 }
 .site-button--sm {
   --button-height: 2rem;

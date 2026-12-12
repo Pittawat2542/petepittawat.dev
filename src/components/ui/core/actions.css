@@ -8,7 +8,24 @@
     color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle),
     background-color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle);
 }
-:is(.site-button--primary, .site-badge--primary) {
+.site-button--soft {
+  color: var(--card-accent, var(--color-accent-primary));
+  background-color: color-mix(in oklab, currentColor 10%, transparent);
+}
+/* Soft uses the primary surface only during interaction. */
+:is(
+  .site-button--primary,
+  .site-badge--primary,
+  .site-button--soft:where(
+      :hover,
+      :active,
+      :focus-visible,
+      [data-hover-group]:hover [data-group-hover],
+      [data-preview='hover'],
+      [data-preview='focus'],
+      [data-preview='pressed']
+    ):not(:where(:disabled, [aria-disabled='true'], [data-preview='disabled']))
+) {
   --action-shadow:
     0 6px 16px -5px color-mix(in srgb, var(--brand-primary) 65%, transparent),
     0 2px 4px -2px rgb(3 12 35 / 30%);
@@ -33,18 +50,33 @@
       color-mix(in srgb, var(--action-indigo) 90%, transparent),
       transparent
     );
+
+  @supports (backdrop-filter: blur(1px)) {
+    @media not (prefers-reduced-transparency: reduce) {
+      background-color: color-mix(in srgb, var(--action-fill) var(--fill-opacity), transparent);
+      backdrop-filter: blur(9px) saturate(165%) brightness(48%);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    background-image: none;
+    backdrop-filter: none;
+  }
 }
-.site-button:is(:hover, [data-preview='hover']):not(:active, :disabled, [aria-disabled='true']) {
+.site-button:is(
+    :hover,
+    [data-preview='hover'],
+    :where([data-hover-group]:hover) [data-group-hover]
+  ):not(:active, :disabled, [aria-disabled='true']) {
   box-shadow: var(--action-shadow);
   @media (prefers-reduced-motion: no-preference) {
     translate: 0 var(--action-lift, -2px);
   }
 }
-.site-button--primary:is(:hover, [data-preview='hover']):not(
-    :active,
-    :disabled,
-    [aria-disabled='true']
-  ) {
+:is(.site-button--primary, .site-button--soft):is(
+    :hover,
+    [data-preview='hover'],
+    :where([data-hover-group]:hover) [data-group-hover]
+  ):not(:active, :disabled, [aria-disabled='true']) {
   --action-fill: var(--action-hover-fill, var(--brand-primary));
   --fill-opacity: var(--action-hover-opacity, min(100%, calc(var(--action-opacity) + 26%)));
 }
@@ -56,23 +88,14 @@
     --action-hover-opacity: var(--rest-opacity);
   }
 }
-@supports (backdrop-filter: blur(1px)) {
-  @media not (prefers-reduced-transparency: reduce) {
-    :is(.site-button--primary, .site-badge--primary) {
-      background-color: color-mix(in srgb, var(--action-fill) var(--fill-opacity), transparent);
-      backdrop-filter: blur(9px) saturate(165%) brightness(48%);
-    }
-  }
-}
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  :is(.site-button--primary, .site-badge--primary) {
-    background-image: none;
-    backdrop-filter: none;
-  }
-}
 /* The fill settles quickly on exit. Movement and its compensating hit area stay in sync. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .site-button:not(:hover, :active, [data-preview]) {
+  .site-button:not(
+    :hover,
+    :active,
+    [data-preview],
+    :where([data-hover-group]:hover) [data-group-hover]
+  ) {
     --action-fade: var(--motion-duration-press);
   }
 }
@@ -106,14 +129,17 @@
 }
 .site-button:is(:active, [data-preview='pressed']):not(:disabled, [aria-disabled='true']) {
   transition-duration: var(--motion-duration-press);
-  &:not(.site-button--primary) {
+  &:not(.site-button--primary, .site-button--soft) {
     filter: brightness(0.9);
   }
   @media (prefers-reduced-motion: no-preference) {
     scale: 0.97;
   }
 }
-.site-button--primary:is(:active, [data-preview='pressed']):not(:disabled, [aria-disabled='true']) {
+:is(.site-button--primary, .site-button--soft):is(:active, [data-preview='pressed']):not(
+    :disabled,
+    [aria-disabled='true']
+  ) {
   /* Darken the entire gradient without dimming the label. */
   box-shadow: inset 0 0 0 var(--button-height) rgb(4 15 53 / 32%);
 }
