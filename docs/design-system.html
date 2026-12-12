@@ -375,7 +375,7 @@
         background: var(--selection);
       }
       .segment button[aria-pressed='true'] {
-        color: #fff;
+        color: var(--brand-on-primary);
         background: var(--fill);
         box-shadow:
           0 1px 3px #12286926,
@@ -408,10 +408,11 @@
       .primary {
         background: var(--fill);
         border-color: transparent;
-        color: white;
+        color: var(--brand-on-primary);
       }
       .primary:hover {
         background: var(--brand-hover);
+        color: var(--brand-on-primary-variant);
       }
       section {
         padding-top: 38px;
@@ -539,7 +540,7 @@
       }
       #pete-blue {
         background: var(--pittawat-blue);
-        color: #fff;
+        color: var(--brand-on-primary);
         cursor: copy;
         border-radius: 0;
         justify-content: stretch;
@@ -671,55 +672,170 @@
           justify-content: space-evenly;
         }
       }
+      #colors {
+        container-type: inline-size;
+      }
+      #roles,
       .swatches,
       .shapes {
         display: grid;
         gap: var(--gap);
       }
-      #accent,
-      #usage {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+      #roles {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
       }
-      #usage {
-        margin-bottom: var(--gap);
+      .color-pair {
+        grid-column: span 4;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        container-type: inline-size;
       }
-      #usage .paint {
-        float: left;
-        width: 32px;
-        height: 32px;
+      .color-pair:nth-child(-n + 4) {
+        grid-column: span 3;
+      }
+      .color-pair button {
+        border-radius: 0;
+        cursor: copy;
+        justify-content: space-between;
+        padding: 0 16px;
+        text-align: left;
+        outline-offset: -4px;
+      }
+      .color-pair button:hover code {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .color-pair code {
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .color-fill {
+        min-height: 86px;
+        background: var(--paint);
+        color: var(--on-paint);
+        outline-color: currentColor;
+      }
+      .color-fill b {
+        display: block;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+      .color-fill .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .color-text {
+        min-height: 46px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .color-text span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .color-text span::before {
+        content: '';
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--on-paint);
         border: 1px solid var(--line);
-        border-radius: 8px;
-        margin: 6px 12px 6px 0;
       }
-      #usage button {
-        padding: 12px 14px;
+      .color-text small {
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 500;
       }
-      #usage :is(b, code) {
-        padding: 0;
-        margin: 0;
-      }
-      #usage .icon {
-        display: none;
-      }
-      @media (max-width: 1100px) {
-        #usage {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+      @container (width < 280px) {
+        .color-pair button {
+          padding-inline: 12px;
+        }
+        .rgb .color-text span::before {
+          display: none;
+        }
+        .color-pair code {
+          font-size: 12px;
         }
       }
-      @media (max-width: 460px) {
-        #usage .paint {
-          float: none;
-          margin: 0 0 6px;
-          width: 100%;
-          height: 16px;
+      @container (width < 225px) {
+        .color-fill .icon,
+        .color-text span::before {
+          display: none;
         }
+        .color-fill b {
+          font-size: 14px;
+        }
+        .color-pair .color-text {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 0;
+          padding-block: 7px;
+        }
+        .color-text span {
+          display: contents;
+        }
+        .color-text code {
+          grid-row: 2;
+          grid-column: 1 / -1;
+        }
+        .color-pair code {
+          font-size: 11px;
+        }
+      }
+      #series {
+        margin-top: var(--gap);
+      }
+      #series summary {
+        color: var(--blue);
+        padding-block: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #series p {
+        margin-bottom: 14px;
+        font-size: 14px;
+      }
+      #accent {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       #neutral {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         margin: var(--gap) 0;
       }
+      @container (width < 820px) {
+        #roles .color-pair {
+          grid-column: span 6;
+        }
+        #roles .color-pair:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+        #neutral {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @container (width < 905px) {
+        .rgb #neutral {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @container (width < 420px) {
+        .rgb #neutral {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @container (width < 340px) {
+        #neutral {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       .swatches button {
-        display: block;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: start;
+        gap: 0;
         min-width: 0;
         padding: 0;
         text-align: left;
@@ -731,7 +847,7 @@
       }
       .swatches .paint {
         display: block;
-        height: clamp(85px, 7.6vw, 120px);
+        height: clamp(60px, 4.8vw, 78px);
         background: var(--paint);
         border-bottom: 1px solid #8192ac22;
       }
@@ -1014,7 +1130,7 @@
       }
       .example {
         gap: 10px;
-        color: var(--ds-ink);
+        color: var(--ds-on-surface);
         background: var(--ds-surface);
         font-size: 14px;
         max-width: 90%;
@@ -1070,8 +1186,8 @@
       }
       .live {
         padding: 24px 28px 12px;
-        background: var(--ds-canvas);
-        color: var(--ds-ink);
+        background: var(--ds-background);
+        color: var(--ds-on-background);
       }
       #filters {
         display: flex;
@@ -1091,7 +1207,7 @@
       #filters button[aria-pressed='true'] {
         background: var(--ds-selection);
         border-color: var(--ds-link);
-        color: var(--ds-link);
+        color: var(--ds-on-selection);
       }
       #filters button:not([aria-pressed='true']) .icon {
         display: none;
@@ -1183,10 +1299,10 @@
         border-radius: 18px;
         width: min(94vw, 590px);
         padding: 24px;
-        box-shadow: 0 18px 70px #05102e38;
+        box-shadow: var(--overlay-shadow);
       }
       dialog::backdrop {
-        background: rgb(9 18 43/0.5);
+        background: var(--overlay-backdrop);
       }
       dialog h2 {
         font-size: 23px;
@@ -1246,7 +1362,8 @@
         .swatches code {
           padding-inline: 10px;
         }
-        #neutral .icon {
+        #neutral .icon,
+        .rgb #accent .icon {
           display: none;
         }
         .swatches .icon {
@@ -1350,9 +1467,6 @@
         .rgb .swatches code {
           font-size: 11px;
         }
-        #neutral {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
         #contrast {
           grid-template-columns: 1fr;
           padding: 4px 16px;
@@ -1442,15 +1556,14 @@
           flex-direction: column;
         }
       }
-      @media (max-width: 545px) {
+      @media (max-width: 620px) {
         #accent {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+      }
+      @media (max-width: 545px) {
         #accent .icon {
           display: block;
-        }
-        .rgb #accent .icon {
-          display: none;
         }
         .swatches b {
           margin-top: 9px;
@@ -1689,10 +1802,10 @@
             <rect x="-1.5" y="4" width="94" height="80" rx="11" fill="#a0bcff" />
             <rect width="94" height="80" rx="11" fill="#f8fbff" />
             <g stroke="none">
-              <rect x="9" y="9" width="36" height="29" rx="5" fill="#396df5" />
-              <rect x="49" y="9" width="36" height="29" rx="5" fill="#1cb991" />
-              <rect x="9" y="42" width="36" height="29" rx="5" fill="#9060ec" />
-              <rect x="49" y="42" width="36" height="29" rx="5" fill="#ffb748" />
+              <rect x="9" y="9" width="36" height="29" rx="5" fill="var(--pittawat-blue)" />
+              <rect x="49" y="9" width="36" height="29" rx="5" fill="var(--pittawat-mint)" />
+              <rect x="9" y="42" width="36" height="29" rx="5" fill="var(--brand-secondary)" />
+              <rect x="49" y="42" width="36" height="29" rx="5" fill="var(--pittawat-amber)" />
             </g>
           </g>
         </symbol>
@@ -2170,10 +2283,22 @@
             ><button data-format="rgb" aria-pressed="false">RGB</button>
           </div>
         </div>
-        <div class="swatches" id="accent"></div>
-        <div class="swatches" id="neutral"></div>
-        <div class="swatches" id="usage" aria-label="Interactive colors"></div>
+        <div id="roles" role="group" aria-label="Background and text colors"></div>
+        <div
+          class="swatches"
+          id="neutral"
+          role="group"
+          aria-label="Text, borders and selection"
+        ></div>
         <div id="contrast" class="box" aria-label="Text contrast ratios"></div>
+        <details id="series">
+          <summary>Pittawat color series</summary>
+          <p>
+            Blue and Red are solid fills. The other six colors get lighter on navy for use as accent
+            text.
+          </p>
+          <div class="swatches" id="accent" role="group" aria-label="Pittawat colors"></div>
+        </details>
       </section>
       <section id="typography">
         <div class="section-head">
@@ -2543,63 +2668,139 @@
           l2 = luminance(b);
         return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2) + ':1';
       }
+      const pittawatColors = {
+        primary: 'Pittawat Blue',
+        mint: 'Pittawat Mint',
+        violet: 'Pittawat Violet',
+        amber: 'Pittawat Amber',
+        cyan: 'Pittawat Cyan',
+        gold: 'Pittawat Gold',
+        rose: 'Pittawat Rose',
+        red: 'Pittawat Red',
+      };
+      const colorRoles = {
+        primary: 'Primary',
+        'primary-variant': 'Primary variant',
+        secondary: 'Secondary',
+        'secondary-variant': 'Secondary variant',
+        background: 'Background',
+        'secondary-background': 'Secondary background',
+        surface: 'Surface',
+        error: 'Error',
+        warning: 'Warning',
+        success: 'Success',
+      };
+      // The site has fewer roles than the redesign and always uses its dark theme.
+      const sitePairs = {
+        primary: ['primary', 'primary-foreground'],
+        'primary-variant': ['color-primary-hover', 'primary-foreground'],
+        secondary: ['secondary', 'secondary-foreground'],
+        error: ['destructive', 'destructive-foreground'],
+        background: ['background', 'foreground'],
+        'secondary-background': ['color-surface-raised', 'text-primary'],
+        surface: ['color-surface', 'text-primary'],
+      };
       function palette(current) {
+        const colors = {};
+        for (const role of Object.keys(current ? sitePairs : colorRoles)) {
+          const [fill, text] = current ? sitePairs[role] : ['brand-' + role, 'brand-on-' + role];
+          colors[role] = color(fill);
+          colors['on-' + role] = color(text);
+        }
         const roles = {
-          primary: 'pittawat-blue',
+          ink: current ? 'text-primary' : 'brand-on-background',
+          body: current ? 'text-secondary' : 'brand-body',
+          muted: current ? 'text-muted' : 'brand-muted',
+          border: current ? 'border-default' : 'brand-border',
+          link: current ? 'color-accent-primary' : 'brand-link',
+          focus: current ? 'color-accent-primary' : 'brand-focus',
+          selection: current ? 'surface-selected' : 'brand-selection',
+          'on-selection': current ? 'color-accent-primary' : 'brand-on-selection',
           mint: current ? 'color-accent-mint' : 'mint',
           violet: current ? 'color-accent-violet' : 'violet',
           amber: current ? 'color-accent-warm' : 'amber',
-          ink: current ? 'text-primary' : 'ink',
-          body: current ? 'text-secondary' : 'body',
-          muted: current ? 'text-muted' : 'muted',
-          border: current ? 'border-default' : 'line',
-          surface: current ? 'color-surface' : 'ground',
-          canvas: current ? 'color-canvas' : 'paper',
-          link: current ? 'color-accent-primary' : 'blue',
-          selection: current ? 'surface-selected' : 'selection',
-          'on-primary': 'brand-on-primary',
-          hover: 'brand-hover',
-          focus: current ? 'color-accent-primary' : 'blue',
+          cyan: current ? 'color-accent-cyan' : 'cyan',
+          gold: current ? 'color-accent-gold' : 'gold',
+          rose: current ? 'color-accent-rose' : 'rose',
+          red: 'pittawat-red',
         };
-        return Object.fromEntries(Object.entries(roles).map(([role, key]) => [role, color(key)]));
+        for (const [role, key] of Object.entries(roles)) colors[role] = color(key);
+        if (!current) {
+          for (const role of ['secondary', 'error', 'warning', 'success']) {
+            colors[role + '-text'] = color(role + '-text');
+            colors[role + '-wash'] = color(role + '-wash');
+          }
+        }
+        // Retain the original export names for existing consumers.
+        colors.canvas = colors.background;
+        colors.hover = colors['primary-variant'];
+        return colors;
+      }
+      function colorButton(name, hex) {
+        const button = document.createElement('button');
+        const value = format(hex);
+        button.setAttribute('aria-label', 'Copy ' + name + ' ' + value);
+        button.title = 'Copy ' + value;
+        button.onclick = () => copy(value, 'Copied ' + value);
+        return button;
       }
       function showColors(colors, current) {
-        const title = s => s[0].toUpperCase() + s.slice(1);
         root.classList.toggle('rgb', state.format === 'rgb');
+        const icon = '<svg class="icon" aria-hidden="true"><use href="#i-Copy"/></svg>';
+        $('#roles').replaceChildren(
+          ...Object.keys(current ? sitePairs : colorRoles).map(key => {
+            const name = colorRoles[key];
+            const fill = colors[key];
+            const text = colors['on-' + key];
+            const contrast = ratio(text, fill);
+            const pair = document.createElement('div');
+            pair.className = 'color-pair box';
+            pair.style.setProperty('--paint', fill);
+            pair.style.setProperty('--on-paint', text);
+            const background = colorButton(name, fill);
+            background.className = 'color-fill';
+            background.innerHTML =
+              '<span><b>' + name + '</b><code>' + format(fill) + '</code></span>' + icon;
+            const foreground = colorButton('text on ' + name, text);
+            foreground.className = 'color-text';
+            foreground.setAttribute('aria-description', 'Contrast ' + contrast);
+            foreground.innerHTML =
+              '<span>Text <code>' + format(text) + '</code></span><small>' + contrast + '</small>';
+            pair.append(background, foreground);
+            return pair;
+          })
+        );
         const labels = {
-          primary: 'Pittawat Blue',
-          'on-primary': 'On primary',
-          hover: 'Button hover',
+          ink: 'Ink',
+          body: 'Body',
+          muted: 'Muted',
+          border: 'Border',
           link: 'Link & focus',
+          selection: 'Selection',
         };
         for (const [id, names] of [
-          ['#accent', ['primary', 'mint', 'violet', 'amber']],
-          ['#neutral', ['ink', 'body', 'muted', 'border', 'surface', 'canvas']],
-          ['#usage', ['hover', 'link', 'selection', 'on-primary']],
+          ['#neutral', labels],
+          ['#accent', pittawatColors],
         ]) {
           $(id).replaceChildren(
-            ...names.map(key => {
-              const b = document.createElement('button');
-              const value = format(colors[key]);
-              const name = labels[key] ?? title(key);
+            ...Object.entries(names).map(([key, name]) => {
+              const b = colorButton(name, colors[key]);
               b.style.setProperty('--paint', colors[key]);
               b.innerHTML =
                 '<span class="paint"></span><b>' +
                 name +
                 '</b><code>' +
-                value +
-                '</code><svg class="icon" aria-hidden="true"><use href="#i-Copy"/></svg>';
-              b.setAttribute('aria-label', 'Copy ' + name + ' ' + value);
-              b.title = 'Copy ' + value;
-              b.onclick = () => copy(value, 'Copied ' + value);
+                format(colors[key]) +
+                '</code>' +
+                icon;
               return b;
             })
           );
         }
         $('#contrast').innerHTML = [
-          ['Body on canvas', 'body', 'canvas'],
-          ['Link on canvas', 'link', 'canvas'],
-          ['On primary', 'on-primary', 'primary'],
+          ['Body on background', 'body', 'background'],
+          ['Muted on surface', 'muted', 'surface'],
+          ['Link on selection', 'on-selection', 'selection'],
         ]
           .map(
             ([label, f, b]) =>
@@ -2615,8 +2816,8 @@
           )
           .join('');
         $('#palette-info').textContent = current
-          ? 'Site colors on navy. Select a swatch to copy its value.'
-          : 'Pittawat Blue sets the primary fill. Select any swatch to copy its value.';
+          ? 'Site colors on navy. Select a fill or its text color to copy it.'
+          : 'Action and status colors stay the same in both themes. Select a fill or its text color to copy it.';
       }
 
       $('#p-browline').setAttribute('d', peteBrand.path);
@@ -2876,10 +3077,15 @@
           vars['radius-' + part] = radius;
           $('#' + part + '-radius').textContent = radius;
         }
-        vars['shadow-overlay'] = current ? token('shadow-overlay') : '0 12px 45px #08142b30';
+        vars['shadow-overlay'] = token(current ? 'shadow-overlay' : 'overlay-shadow');
         vars['duration-fast'] = '150ms';
         vars['duration-normal'] = '200ms';
         vars['ease-standard'] = token('motion-ease-standard') || 'cubic-bezier(0.4, 0, 0.2, 1)';
+        // Drop redesign-only roles when switching to the current site.
+        for (const key of Array.from(root.style)) {
+          if (key.startsWith('--ds-') && !Object.hasOwn(vars, key.slice(5)))
+            root.style.removeProperty(key);
+        }
         for (const [k, v] of Object.entries(vars)) root.style.setProperty('--ds-' + k, v);
         for (const a of all('[data-screen]')) {
           const device = a.dataset.screen === 'menu' ? 'mobile' : state.size;
@@ -2914,7 +3120,10 @@
           label +
           ' */\n:root {\n' +
           Object.entries(vars)
-            .map(([k, v]) => '  --ds-' + k + ': ' + v + ';')
+            .map(([k, v]) => {
+              const name = pittawatColors[k];
+              return '  --ds-' + k + ': ' + v + ';' + (name ? ' /* ' + name + ' */' : '');
+            })
             .join('\n') +
           '\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --ds-duration-fast: 1ms;\n    --ds-duration-normal: 1ms;\n  }\n}\n';
         track();

@@ -5,7 +5,7 @@ window.peteBrand = (() => {
   function motionIcon(className) {
     return `<svg class="${className}" aria-hidden="true" viewBox="0 0 160 160" data-step="60">
       <rect width="160" height="160" rx="38" fill="var(--pittawat-blue)"/>
-      <g transform="translate(14 59)" fill="white" fill-rule="evenodd">
+      <g transform="translate(14 59)" fill="var(--brand-on-primary)" fill-rule="evenodd">
         <g class="letter"><path d="${path}"/></g>
         <g class="letter"><path transform="translate(60)" d="${path}"/></g>
       </g>

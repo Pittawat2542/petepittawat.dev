@@ -1,50 +1,78 @@
-/* Design library roles. The same tokens drive components, layouts and exports. */
+/* Theme-dependent roles for all three design previews. Solid fills live in brand.css. */
 :root {
-  --ink: var(--brand-light-ink);
-  --body: var(--brand-light-body);
-  --muted: var(--brand-light-muted);
-  --line: var(--brand-light-border);
-  --ground: var(--brand-light-surface);
-  --paper: var(--brand-light-canvas);
-  --neutral: var(--brand-light-raised);
-  --selection: var(--brand-light-selection);
-  --blue: var(--pittawat-blue);
+  --brand-background: var(--brand-light-canvas);
+  --brand-secondary-background: var(--brand-light-raised);
+  --brand-surface: var(--brand-light-surface);
+  --brand-on-background: var(--brand-light-ink);
+  --brand-on-secondary-background: var(--brand-on-background);
+  --brand-on-surface: var(--brand-on-background);
+  --brand-body: var(--brand-light-body);
+  --brand-muted: var(--brand-light-muted);
+  --brand-border: var(--brand-light-border);
+  --brand-link: var(--brand-primary);
+  --brand-focus: var(--brand-link);
+  --brand-selection: var(--brand-light-selection);
+  --brand-on-selection: var(--brand-link);
+  --overlay-backdrop: color-mix(in oklab, var(--brand-dark-canvas) 48%, transparent);
+  --overlay-shadow: 0 12px 45px color-mix(in oklab, var(--brand-dark-canvas) 19%, transparent);
+
+  /* Use these pairs for labels on tints. Solid status fills always use white text. */
+  --secondary-text: var(--brand-secondary);
+  --success-text: var(--brand-success);
+  --warning-text: var(--brand-warning);
+  --error-text: var(--brand-error);
+  --secondary-wash: color-mix(in oklab, var(--secondary-text) 9%, var(--brand-background));
+  --success-wash: color-mix(in oklab, var(--success-text) 9%, var(--brand-background));
+  --warning-wash: color-mix(in oklab, var(--warning-text) 9%, var(--brand-background));
+  --error-wash: color-mix(in oklab, var(--error-text) 9%, var(--brand-background));
+
+  /* Design system viewer. */
+  --ink: var(--brand-on-background);
+  --muted: var(--brand-muted);
+  --line: var(--brand-border);
+  --neutral: var(--brand-secondary-background);
+  --selection: var(--brand-selection);
+  --blue: var(--brand-link);
+  --fill: var(--brand-primary);
+  --text: var(--brand-body);
+  --dot: var(--brand-border);
+  --bg: var(--brand-background);
+  --rail: var(--brand-surface);
+  --card: var(--brand-background);
+  --stage: var(--brand-surface);
+
+  /* Topic accents and design system swatches. */
   --mint: var(--brand-light-mint);
   --violet: var(--brand-light-violet);
   --amber: var(--brand-light-amber);
-
-  --solid: var(--pittawat-blue);
-  --fill: var(--pittawat-blue);
-  --text: var(--body);
-  --sub: var(--muted);
-  --rule: var(--line);
-  --dot: var(--line);
-  --pale: var(--selection);
-  --soft: var(--neutral);
-  --bg: var(--paper);
-  --rail: var(--ground);
-  --card: var(--paper);
-  --stage: var(--ground);
-  --field: var(--paper);
-  --mint-wash: color-mix(in oklab, var(--mint) 9%, var(--paper));
-  --violet-wash: color-mix(in oklab, var(--violet) 9%, var(--paper));
-  --amber-wash: color-mix(in oklab, var(--amber) 9%, var(--paper));
+  --cyan: var(--brand-light-cyan);
+  --gold: var(--brand-light-gold);
+  --rose: var(--brand-light-rose);
 }
 
 :root.dark {
-  --ink: var(--brand-dark-ink);
-  --body: var(--brand-dark-body);
-  --muted: var(--brand-dark-muted);
-  --line: var(--brand-dark-border);
-  --ground: var(--brand-dark-surface);
-  --paper: var(--brand-dark-canvas);
-  --neutral: var(--brand-dark-raised);
-  --selection: var(--brand-dark-selection);
-  --blue: var(--brand-link-dark);
+  --brand-background: var(--brand-dark-canvas);
+  --brand-secondary-background: var(--brand-dark-raised);
+  --brand-surface: var(--brand-dark-surface);
+  --brand-on-background: var(--brand-dark-ink);
+  --brand-body: var(--brand-dark-body);
+  --brand-muted: var(--brand-dark-muted);
+  --brand-border: var(--brand-dark-border);
+  --brand-link: var(--brand-link-dark);
+  --brand-selection: var(--brand-dark-selection);
+  --overlay-shadow: 0 12px 45px rgb(0 0 0 / 50%);
+
+  --secondary-text: oklch(from var(--brand-secondary) 0.78 c h);
+  --success-text: var(--brand-dark-mint);
+  --warning-text: var(--brand-dark-amber);
+  --error-text: oklch(from var(--brand-error) 0.78 0.114 h);
+
+  --card: var(--brand-surface);
+  --stage: var(--brand-background);
   --mint: var(--brand-dark-mint);
   --violet: var(--brand-dark-violet);
   --amber: var(--brand-dark-amber);
-  --card: var(--ground);
-  --stage: var(--paper);
-  --field: var(--ground);
+  --cyan: var(--brand-dark-cyan);
+  --gold: var(--brand-dark-gold);
+  --rose: var(--brand-dark-rose);
 }

@@ -15,8 +15,55 @@ Approved on 12 December 2026. This is the starting point for future work on pete
 | Links and focus | `--pittawat-blue` / `--brand-link-dark`              | #2C61CE | #9FBBEE |
 | Selection       | `--brand-light-selection` / `--brand-dark-selection` | #E9EFFC | #19315F |
 
-The [palette](../../src/styles/brand.css) mixes the primary with white or black in OKLab for interaction states. Text, borders and surfaces retain its hue at lower chroma. Mint, violet and amber use hue offsets and different lightness levels for each theme. Review the [design system](../design-system.html#colors) for the full palette, contrast values and CSS export.
+The [palette](../../src/styles/brand.css) mixes the primary with white or black in OKLab for interaction states. Text, borders and surfaces retain its hue at lower chroma.
 
 **Motion** starts with one upright P. It splits into two, then both turn clockwise and settle together at the bridge. The [shared spring](../../src/scripts/browline.js) plays once on hover or keyboard focus and takes 880 ms. The complete glasses are visible at rest, with reduced motion and without JavaScript.
 
 Run `pnpm generate-favicons` to regenerate browser and app icons from the approved SVGs. The [original screen captures](../screen-layouts.html) and [previous design notes](https://github.com/Pittawat2542/petepittawat.dev/blob/5e544a93ef9eba87d9d67643e84f32c63bbf6f81/docs/petepittawat.md) document the site before this decision.
+
+## Redesign color roles
+
+Choose a role in the [design system](../design-system.html#colors). Each fill has a matching text color and a measured contrast ratio. In the CSS export, pair `--ds-secondary` with `--ds-on-secondary`, for example.
+
+Primary actions use Pittawat Blue. Secondary actions keep its hue and lightness with half the chroma. Both use a darker variant for hover or pressed states. Actions and status fills use white text in both themes. Always include a label with status colors.
+
+| Role              | Fill             | Both themes |
+| ----------------- | ---------------- | ----------- |
+| Primary           | Pittawat Blue    | #2C61CE     |
+| Primary variant   | Deeper Blue      | #2351AE     |
+| Secondary         | Soft Blue        | #4D699D     |
+| Secondary variant | Deeper Soft Blue | #405784     |
+| Error             | Pittawat Red     | #BA2C31     |
+| Warning           | Pittawat Amber   | #99560A     |
+| Success           | Pittawat Mint    | #127B5F     |
+
+Backgrounds and text share Blue’s hue. The three backgrounds use the same ink within each theme.
+
+| Role                 | Use                          | Light   | Dark    |
+| -------------------- | ---------------------------- | ------- | ------- |
+| Background           | Page canvas                  | #FFFFFF | #080F1D |
+| Secondary background | Inset regions and groups     | #F2F6FD | #18243B |
+| Surface              | Panels and controls          | #F7FAFE | #0E1729 |
+| Ink                  | Main text on all three       | #142038 | #F4F7FD |
+| Body                 | Supporting copy              | #465268 | #CAD6EC |
+| Muted                | Captions and metadata        | #5E697E | #A2B2D0 |
+| Border               | Dividers and subtle outlines | #DCE2EC | #2A3851 |
+
+The [shared components](../shared-components.html#item=Button) and [screen layouts](../screen-layouts.html#screen=home&layout=new) both use the [preview palette](palette.css). Selected rows and filters use `--brand-selection` with `--brand-on-selection`.
+
+For a [status badge](../shared-components.html#item=Badge), pair the role’s text and tint tokens, such as `--success-text` and `--success-wash`. The tint mixes 9% of the text color into the page background. The redesign CSS export includes these pairs with the `--ds-` prefix.
+
+## Pittawat color series
+
+The named colors start at Pittawat Blue’s OKLCH lightness. Each uses a different hue, with chroma reduced where needed to stay within sRGB. Blue and Red stay fixed as fills. The six colors below also have lighter versions for accent text on navy. Reserve these accents for topics and use the roles above for actions and statuses.
+
+| Accent          | Base token          | Light   | Dark    |
+| --------------- | ------------------- | ------- | ------- |
+| Pittawat Mint   | `--pittawat-mint`   | #127B5F | #5BD8AF |
+| Pittawat Violet | `--pittawat-violet` | #764AC2 | #BEA7FA |
+| Pittawat Amber  | `--pittawat-amber`  | #99560A | #FFB26F |
+| Pittawat Cyan   | `--pittawat-cyan`   | #107398 | #52C6F9 |
+| Pittawat Gold   | `--pittawat-gold`   | #836413 | #F7C85E |
+| Pittawat Rose   | `--pittawat-rose`   | #AD2E7A | #F486C0 |
+
+The [preview palette](palette.css) maps the shared [brand colors](../../src/styles/brand.css) to each theme. The Current view reads the site’s [tokens.css](../../src/styles/tokens.css), where secondary controls use a neutral surface and Pittawat Amber maps to `--color-accent-warm`.
