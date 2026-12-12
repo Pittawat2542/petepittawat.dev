@@ -1,202 +1,155 @@
-import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type HTMLAttributes,
-} from 'react';
-import { Check, ChevronRight } from 'lucide-react';
+import * as Menu from '@radix-ui/react-dropdown-menu';
+import { SelectIndicator } from '../forms/select';
+import { ChevronRight } from 'lucide-react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-const DropdownMenu = DropdownMenuPrimitive.Root;
-const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-const DropdownMenuGroup = DropdownMenuPrimitive.Group;
-const DropdownMenuPortal = DropdownMenuPrimitive.Portal;
-const DropdownMenuSub = DropdownMenuPrimitive.Sub;
-const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
+export const DropdownMenu = Menu.Root;
+export const DropdownMenuTrigger = Menu.Trigger;
+export const DropdownMenuGroup = Menu.Group;
+export const DropdownMenuPortal = Menu.Portal;
+export const DropdownMenuSub = Menu.Sub;
+export const DropdownMenuRadioGroup = Menu.RadioGroup;
 
-const DropdownMenuSubTrigger = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
-    inset?: boolean;
-  }
->(({ className, inset, children, ...props }, ref) => (
-  <DropdownMenuPrimitive.SubTrigger
-    ref={ref}
-    className={cn(
-      'glass-menu-item group shape-squircle-sm flex cursor-pointer items-center px-2 py-2 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none',
-      inset && 'pl-8',
-      className
-    )}
-    {...props}
-  >
-    {children}
-    <ChevronRight
-      className="ml-auto h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5"
-      aria-hidden="true"
-    />
-  </DropdownMenuPrimitive.SubTrigger>
-));
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
+const panel =
+  'glass-card glass-menu-panel shape-squircle text-popover-foreground z-50 overflow-x-hidden overflow-y-auto border border-white/10 p-1 shadow-xl';
+const panelSize = {
+  maxHeight: 'min(60vh, var(--radix-popper-available-height))',
+  maxWidth: 'min(32rem, var(--radix-popper-available-width))',
+};
+const item =
+  'glass-menu-item shape-squircle-sm relative flex cursor-pointer items-center px-2 py-2 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50';
+type Inset = { inset?: boolean };
 
-const DropdownMenuSubContent = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.SubContent>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
->(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.SubContent
-    ref={ref}
-    className={cn(
-      'glass-card glass-menu-panel shape-squircle text-popover-foreground z-50 min-w-[8rem] overflow-hidden border border-white/10 p-1 shadow-xl',
-      className
-    )}
-    {...props}
-  />
-));
-DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
-
-const DropdownMenuContent = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.Content>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(
-  (
-    {
-      className,
-      sideOffset = 4,
-      side = 'bottom',
-      align = 'start',
-      avoidCollisions = false,
-      style,
-      ...props
-    },
-    ref
-  ) => (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content
-        ref={ref}
+export function DropdownMenuContent({
+  className,
+  style,
+  sideOffset = 4,
+  align = 'start',
+  ...props
+}: ComponentProps<typeof Menu.Content>) {
+  return (
+    <Menu.Portal>
+      <Menu.Content
         sideOffset={sideOffset}
-        side={side}
         align={align}
-        avoidCollisions={avoidCollisions}
         collisionPadding={8}
-        className={cn(
-          'glass-card glass-menu-panel shape-squircle text-popover-foreground z-50 w-auto min-w-[10rem] overflow-hidden border border-white/10 p-1 shadow-xl',
-          className
-        )}
-        style={{
-          maxHeight: 'min(60vh, var(--radix-popper-available-height))',
-          maxWidth: 'min(32rem, var(--radix-popper-available-width))',
-          overflowY: 'auto',
-          ...style,
-        }}
+        className={cn(panel, 'w-auto min-w-[10rem]', className)}
+        style={{ ...panelSize, ...style }}
         {...props}
       />
-    </DropdownMenuPrimitive.Portal>
-  )
-);
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
+    </Menu.Portal>
+  );
+}
 
-const DropdownMenuItem = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.Item>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
-    inset?: boolean;
-  }
->(({ className, inset, ...props }, ref) => (
-  <DropdownMenuPrimitive.Item
-    ref={ref}
-    className={cn(
-      'glass-menu-item shape-squircle-sm relative cursor-pointer px-2 py-2 text-sm text-[color:var(--white,#FFFFFF)]/80 outline-none select-none',
-      inset && 'pl-8',
-      className
-    )}
-    {...props}
-  />
-));
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
+export function DropdownMenuSubTrigger({
+  className,
+  inset,
+  children,
+  ...props
+}: ComponentProps<typeof Menu.SubTrigger> & Inset) {
+  return (
+    <Menu.SubTrigger
+      className={cn(
+        item,
+        'group data-[state=open]:bg-[var(--surface-selected)]',
+        inset && 'pl-8',
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <ChevronRight
+        className="ml-auto h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Menu.SubTrigger>
+  );
+}
 
-const DropdownMenuCheckboxItem = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.CheckboxItem>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem>
->(({ className, children, checked, ...props }, ref) => (
-  <DropdownMenuPrimitive.CheckboxItem
-    ref={ref}
-    className={cn(
-      'glass-menu-item shape-squircle-sm relative flex cursor-pointer items-center py-2 pr-2 pl-8 text-sm text-[color:var(--white,#FFFFFF)]/85 outline-none select-none',
-      className
-    )}
-    checked={checked ?? false}
-    {...props}
-  >
-    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-      {checked ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : null}
-    </span>
-    {children}
-  </DropdownMenuPrimitive.CheckboxItem>
-));
-DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
+export function DropdownMenuSubContent({
+  className,
+  style,
+  ...props
+}: ComponentProps<typeof Menu.SubContent>) {
+  return (
+    <Menu.Portal>
+      <Menu.SubContent
+        sideOffset={4}
+        alignOffset={-4}
+        collisionPadding={8}
+        className={cn(panel, 'min-w-[8rem]', className)}
+        style={{ ...panelSize, ...style }}
+        {...props}
+      />
+    </Menu.Portal>
+  );
+}
 
-const DropdownMenuRadioItem = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.RadioItem>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem>
->(({ className, children, ...props }, ref) => (
-  <DropdownMenuPrimitive.RadioItem
-    ref={ref}
-    className={cn(
-      'glass-menu-item shape-squircle-sm relative w-full cursor-pointer items-center px-1 py-1 text-sm text-[color:var(--white,#FFFFFF)]/85 outline-none select-none',
-      className
-    )}
-    {...props}
-  >
-    {children}
-  </DropdownMenuPrimitive.RadioItem>
-));
-DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem.displayName;
+export function DropdownMenuItem({
+  className,
+  inset,
+  ...props
+}: ComponentProps<typeof Menu.Item> & Inset) {
+  return <Menu.Item className={cn(item, inset && 'pl-8', className)} {...props} />;
+}
 
-const DropdownMenuLabel = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.Label>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label> & {
-    inset?: boolean;
-  }
->(({ className, inset, ...props }, ref) => (
-  <DropdownMenuPrimitive.Label
-    ref={ref}
-    className={cn('px-2 py-2 text-sm font-semibold', inset && 'pl-8', className)}
-    {...props}
-  />
-));
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
+function ItemIndicator() {
+  return (
+    <Menu.ItemIndicator className="absolute left-2">
+      <SelectIndicator />
+    </Menu.ItemIndicator>
+  );
+}
 
-const DropdownMenuSeparator = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.Separator>,
-  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
->(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.Separator
-    ref={ref}
-    className={cn('bg-border mx-1 my-1 h-px', className)}
-    {...props}
-  />
-));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+export function DropdownMenuCheckboxItem({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof Menu.CheckboxItem>) {
+  return (
+    <Menu.CheckboxItem className={cn(item, 'pl-8', className)} {...props}>
+      <ItemIndicator />
+      {children}
+    </Menu.CheckboxItem>
+  );
+}
 
-const DropdownMenuShortcut = ({ className, ...props }: HTMLAttributes<HTMLSpanElement>) => {
+export function DropdownMenuRadioItem({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof Menu.RadioItem>) {
+  return (
+    <Menu.RadioItem className={cn(item, 'w-full pl-8', className)} {...props}>
+      <ItemIndicator />
+      {children}
+    </Menu.RadioItem>
+  );
+}
+
+export function DropdownMenuLabel({
+  className,
+  inset,
+  ...props
+}: ComponentProps<typeof Menu.Label> & Inset) {
+  return (
+    <Menu.Label
+      className={cn('px-2 py-2 text-sm font-semibold', inset && 'pl-8', className)}
+      {...props}
+    />
+  );
+}
+
+export function DropdownMenuSeparator({
+  className,
+  ...props
+}: ComponentProps<typeof Menu.Separator>) {
+  return <Menu.Separator className={cn('bg-border mx-1 my-1 h-px', className)} {...props} />;
+}
+
+export function DropdownMenuShortcut({ className, ...props }: ComponentProps<'span'>) {
   return (
     <span className={cn('ml-auto text-xs tracking-widest opacity-60', className)} {...props} />
   );
-};
-
-export {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuGroup,
-  DropdownMenuPortal,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuRadioGroup,
-};
+}

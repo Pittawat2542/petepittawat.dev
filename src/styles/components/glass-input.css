@@ -33,7 +33,6 @@
     background: transparent;
     border: 0;
     border-radius: 0;
-    outline: none;
   }
   .glass-input > :is(input, textarea)::placeholder {
     color: var(--muted-foreground);
@@ -101,31 +100,46 @@
   .glass-input:hover:has(> :is(input, textarea):read-write) {
     --form-fill: var(--field-hover-fill);
   }
-  .glass-input:hover:not(:focus-within):not(:has(:disabled, [readonly], [aria-invalid='true'])) {
+  .glass-input:hover:not(:focus-within):has(
+      > :where(input, textarea, select, .choice-trigger):enabled:not(
+          [readonly],
+          [aria-invalid='true']
+        )
+    ) {
     border-color: var(--color-accent-primary);
     box-shadow: none;
   }
-  .glass-input:hover:not(:has(:disabled, [readonly])) > svg:first-child,
+  .glass-input:hover:has(> :where(input, textarea, select, .choice-trigger):enabled:not([readonly]))
+    > svg:first-child,
   .form-label[for]:hover:not(.peer:disabled ~ *) {
     color: var(--color-accent-primary);
   }
 }
-.glass-input:has(> [aria-invalid='true']) {
+.glass-input:has(> :where(input, textarea, select, .choice-trigger)[aria-invalid='true']) {
   border-color: var(--error-text, var(--brand-error));
+}
+/* The wrapper owns the focus border. Keep separate focus cues for action buttons. */
+.glass-input > :is(input, textarea, select, .choice-trigger):focus {
+  outline: none;
 }
 .glass-input:focus-within {
   border-color: var(--color-accent-primary);
   box-shadow: none;
 }
+@media (forced-colors: active) {
+  .glass-input:focus-within {
+    border-color: Highlight;
+  }
+}
 /* Keep read-only values keyboard accessible without a pointer target. */
-.glass-input:has(> [readonly]) {
+.glass-input:has(> :where(input, textarea)[readonly]) {
   cursor: default;
 }
-.glass-input:has(> [readonly]) > *,
-.form-label:has(+ .glass-input > [readonly]) {
+.glass-input:has(> :where(input, textarea)[readonly]) > *,
+.form-label:has(+ .glass-input > :where(input, textarea)[readonly]) {
   pointer-events: none;
 }
-.glass-input[data-disabled='true'] {
+.glass-input:has(> :where(input, textarea, select, .choice-trigger):disabled) {
   cursor: not-allowed;
   opacity: 0.5;
 }
