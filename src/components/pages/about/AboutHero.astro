@@ -1,4 +1,5 @@
 ---
+import Card from '@/components/ui/cards/Card';
 import { Separator } from '@/components/ui/core/separator';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import type { SiteCopy } from '@/data/site/copy';
@@ -44,7 +45,12 @@ const featuredLinks = socialLinks.filter(link =>
     </div>
   </div>
 
-  <aside class="about-hero__profile" aria-label="Profile and social links">
+  <Card
+    as="aside"
+    padding="none"
+    className="about-hero__profile"
+    aria-label="Profile and social links"
+  >
     <div class="about-hero__profile-main">
       <div class="about-hero__portrait">
         <Image
@@ -85,5 +91,5 @@ const featuredLinks = socialLinks.filter(link =>
         </a>
       ))}
     </div>
-  </aside>
+  </Card>
 </section>

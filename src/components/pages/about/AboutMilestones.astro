@@ -34,7 +34,7 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
   </div>
 
   <div class="milestones-grid">
-    <Card padding="none" className="spotlight-card">
+    <Card padding="compact" className="spotlight-card">
       <span class="eyebrow">{milestones.spotlightTitle}</span>
       <ol class="milestone-timeline">
         {spotlightTimeline.map(item => (
@@ -49,7 +49,7 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
       </ol>
     </Card>
 
-    <Card padding="none" className="journey-card">
+    <Card padding="compact" className="journey-card">
       <h3>{milestones.educationTitle}</h3>
       <div class="journey-card__group">
         {milestones.educationEntries.map(entry => (

@@ -12,7 +12,7 @@ const SearchDialogContentComponent: FC<SearchDialogContentProps> = ({ children, 
       event.preventDefault();
       onClose?.();
     }}
-    className="search-dialog no-paint-contain border-none bg-transparent p-0 shadow-none"
+    className="search-dialog border-none bg-transparent p-0 shadow-none"
   >
     <DialogTitle className="sr-only">Site Search</DialogTitle>
     <DialogDescription className="sr-only">

@@ -185,7 +185,9 @@ test('About renders basic cards without media wrappers or hydration', async t =>
       await cards.evaluateAll(elements =>
         elements.every(
           el =>
-            getComputedStyle(el).padding === '0px' && el.getBoundingClientRect().right <= innerWidth
+            parseFloat(getComputedStyle(el).padding) > 0 &&
+            getComputedStyle(el).backgroundImage.includes('gradient') &&
+            el.getBoundingClientRect().right <= innerWidth
         )
       )
     );
@@ -753,8 +755,9 @@ test('BlogCard hover zooms the cover, moves the arrow and respects reduced motio
 test('Compact blog badges stay at the top right of the card across breakpoints', async t => {
   const page = await open(t, '/');
   const cards = page.locator('.blog-card--compact-note');
+  assert.equal(await cards.locator('img, .blog-card__excerpt').count(), 0);
   assert.ok(await cards.count());
-  for (const width of [390, 720, 1280]) {
+  for (const width of [320, 390, 720, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     for (const card of await cards.all()) {
       const box = await card.boundingBox();
@@ -1147,6 +1150,55 @@ test('approved corners, panel backgrounds and navigation icons', async t => {
   await page.emulateMedia({ forcedColors: 'active' });
   for (const element of [card, page.locator('#mobile-menu')]) {
     assert.equal(await element.evaluate(node => getComputedStyle(node).backdropFilter), 'none');
+  }
+});
+
+test('site cards share surfaces and fit narrow and wide layouts', async t => {
+  const page = await open(t, '/', 390);
+  for (const [path, selectors] of [
+    ['/', ['.hero-cta-card', '.research-practice__pillar']],
+    ['/about/', ['.about-hero__profile']],
+    ['/research/', ['.research-index', '.research-map-theme__start', '.research-continue']],
+    ['/series/', ['.series-directory article']],
+    ['/tags/', ['.topic-directory a']],
+    [
+      '/blog/the-common-language-of-knowledge/',
+      [
+        '.article-hero',
+        '.article-brief',
+        '.article-rail-sidebar',
+        '.article-related-list .blog-card',
+      ],
+    ],
+    ['/projects/', ['[data-listing-empty]']],
+  ]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const selector of selectors) {
+      const cards = page.locator(selector);
+      assert.ok(await cards.count(), selector);
+      assert.equal(
+        await cards.evaluateAll(nodes => nodes.every(node => node.matches('.card-surface'))),
+        true,
+        selector
+      );
+    }
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 850 });
+      const overflow = await page.locator(selectors.join(',')).evaluateAll(cards =>
+        cards
+          .filter(card => {
+            const rect = card.getBoundingClientRect();
+            return (
+              rect.right > innerWidth + 1 ||
+              rect.left < -1 ||
+              card.scrollWidth > card.clientWidth + 1
+            );
+          })
+          .map(card => card.className)
+      );
+      assert.deepEqual(overflow, [], path + ' at ' + width);
+    }
   }
 });
 

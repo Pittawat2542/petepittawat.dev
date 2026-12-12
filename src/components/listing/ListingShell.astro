@@ -1,4 +1,5 @@
 ---
+import Card from '@/components/ui/cards/Card';
 import ListingToolbar from './ListingToolbar';
 import '@/styles/components/editorial-listing.css';
 import '@/styles/components/static-listing.css';
@@ -48,10 +49,17 @@ const {
   >
     <slot />
   </div>
-  <div data-listing-empty hidden class="editorial-listing__empty" role="status">
+  <Card
+    as="div"
+    padding="none"
+    data-listing-empty
+    hidden
+    className="editorial-listing__empty"
+    role="status"
+  >
     <h2 class="editorial-listing__empty-title">{emptyTitle}</h2>
     <p class="editorial-listing__empty-copy">{emptyCopy}</p>
-  </div>
+  </Card>
   <dialog
     id="listing-item-details"
     data-listing-dialog

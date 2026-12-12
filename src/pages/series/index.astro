@@ -1,4 +1,5 @@
 ---
+import Card from '@/components/ui/cards/Card';
 import { Badge } from '@/components/ui/core/badge';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import { getCollection } from 'astro:content';
@@ -58,7 +59,7 @@ allSeries.sort((a, b) => {
           0
         );
         return (
-          <article>
+          <Card as="article">
             <header>
               <h2>{series.title}</h2>
               {series.description && <p>{series.description}</p>}
@@ -96,11 +97,11 @@ allSeries.sort((a, b) => {
                 Start reading <ArrowRight aria-hidden="true" />
               </a>
             )}
-          </article>
+          </Card>
         );
       })
     ) : (
-      <article>
+      <Card as="article">
         <h2>More threads to follow, soon.</h2>
         <p>In the meantime, explore individual essays, tutorials, and field notes.</p>
         <a
@@ -113,7 +114,7 @@ allSeries.sort((a, b) => {
         >
           Browse the writing <ArrowRight aria-hidden="true" />
         </a>
-      </article>
+      </Card>
     )}
   </div>
 </PageWithHero>

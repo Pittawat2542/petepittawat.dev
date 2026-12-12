@@ -1,4 +1,6 @@
 ---
+import Card from '@/components/ui/cards/Card';
+import { Tag } from '@/components/ui/core/Tag';
 import { Badge } from '@/components/ui/core/badge';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import '@/styles/components/research-page.css';
@@ -92,7 +94,7 @@ const archiveLinks = [
           Explore the work <ArrowRight aria-hidden="true" />
         </a>
       </div>
-      <nav class="research-index" aria-label="Research themes">
+      <Card as="nav" padding="none" className="research-index" aria-label="Research themes">
         <div class="research-index__heading">
           <span>Four connected directions</span>
           <span aria-hidden="true">01 — 04</span>
@@ -112,7 +114,7 @@ const archiveLinks = [
           ))}
         </ol>
         <p class="research-index__note">From research questions to working systems.</p>
-      </nav>
+      </Card>
     </header>
 
     <nav class="research-archive" aria-label="Browse the full archive">
@@ -148,17 +150,24 @@ const archiveLinks = [
             <p class="research-map-theme__summary">{theme.summary}</p>
             <ul class="research-map-theme__tags" aria-label={`${theme.title} representative tags`}>
               {theme.representativeTags.map(tag => (
-                <li>{tag}</li>
+                <li>
+                  <Tag tag={tag} />
+                </li>
               ))}
             </ul>
             {theme.startHere ? (
-              <a class="research-map-theme__start" href={theme.startHere.href}>
+              <Card
+                as="a"
+                padding="compact"
+                className="research-map-theme__start"
+                href={theme.startHere.href}
+              >
                 <span>
                   <span class="research-map-theme__start-label">Suggested starting point</span>
                   <span class="research-map-theme__start-title">{theme.startHere.title}</span>
                 </span>
                 <ArrowRight className="research-map-theme__start-icon" aria-hidden="true" />
-              </a>
+              </Card>
             ) : null}
           </div>
 
@@ -188,7 +197,7 @@ const archiveLinks = [
         </section>
       ))}
     </div>
-    <aside class="research-continue" aria-label="Continue exploring">
+    <Card as="aside" padding="none" className="research-continue" aria-label="Continue exploring">
       <div>
         <p class="research-eyebrow">Keep exploring</p>
         <h2>The ideas continue in the writing.</h2>
@@ -197,6 +206,6 @@ const archiveLinks = [
       <a href="/blog" class={buttonVariants({ variant: 'outline' })}>
         Read the field notes <ArrowRight aria-hidden="true" />
       </a>
-    </aside>
+    </Card>
   </Container>
 </BaseLayout>

@@ -8,7 +8,7 @@
   text-decoration: none;
 }
 
-.research-page a:not(.site-button):focus-visible {
+.research-page a:not(.site-button, .card-surface):focus-visible {
   outline: 2px solid var(--color-accent-primary);
   outline-offset: 5px;
   border-radius: var(--radius-control);
@@ -93,11 +93,6 @@
 .research-index {
   position: relative;
   padding: var(--inset-card);
-  border: 1px solid var(--research-rule);
-  border-radius: var(--radius-card);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
 }
 
 .research-index__heading {
@@ -308,21 +303,13 @@
   line-height: var(--leading-body);
 }
 
-.research-map-theme__tags li::before {
-  content: '#';
-  color: var(--theme-color);
-  margin-right: 0;
-}
-
 .research-map-theme__start {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   margin-top: var(--space-6);
-  padding: var(--space-4);
   border-left: 2px solid var(--theme-color);
-  background: color-mix(in oklab, var(--theme-color) 5%, transparent);
 }
 
 .research-map-theme__start-label {
@@ -412,11 +399,6 @@
   gap: var(--space-6) var(--space-12);
   margin-top: var(--space-8);
   padding: var(--inset-card);
-  border: 1px solid var(--research-rule);
-  border-radius: var(--radius-card);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
 }
 
 .research-continue h2 {
@@ -449,8 +431,7 @@
     opacity: 1;
   }
 
-  .research-map-artifact__link:hover,
-  .research-map-theme__start:hover {
+  .research-map-artifact__link:hover {
     background-color: color-mix(in oklab, var(--theme-color) 7%, transparent);
   }
 }

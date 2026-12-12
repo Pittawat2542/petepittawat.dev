@@ -36,7 +36,7 @@ const themeIconMap = {
     {focusAreas.items.map(theme => {
       const Icon = themeIconMap[theme.icon] || BadgeCheck;
       return (
-        <Card padding="none" className="theme-card">
+        <Card padding="compact" className="theme-card">
           <div class="theme-card__icon" aria-hidden="true">
             <Icon className="h-9 w-9" />
           </div>

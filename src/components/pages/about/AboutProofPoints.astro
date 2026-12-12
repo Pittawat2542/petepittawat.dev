@@ -29,7 +29,7 @@ const proofIcons = [FlaskConical, Workflow, BookOpenText] as const;
     {proofPoints.items.map((item, index) => {
       const Icon = proofIcons[index] || BadgeCheck;
       return (
-        <Card padding="none" className="proof-card">
+        <Card padding="compact" className="proof-card">
           <div class="proof-card__icon" aria-hidden="true">
             <Icon className="h-8 w-8" />
           </div>

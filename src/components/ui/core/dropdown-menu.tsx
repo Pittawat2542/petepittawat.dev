@@ -12,7 +12,7 @@ export const DropdownMenuSub = Menu.Sub;
 export const DropdownMenuRadioGroup = Menu.RadioGroup;
 
 const panel =
-  'glass-card glass-menu-panel shape-squircle text-popover-foreground z-50 overflow-x-hidden overflow-y-auto border border-white/10 p-1 shadow-xl';
+  'glass-menu-panel shape-squircle text-popover-foreground z-50 overflow-x-hidden overflow-y-auto border border-white/10 p-1 shadow-xl';
 const panelSize = {
   maxHeight: 'min(60vh, var(--radix-popper-available-height))',
   maxWidth: 'min(32rem, var(--radix-popper-available-width))',

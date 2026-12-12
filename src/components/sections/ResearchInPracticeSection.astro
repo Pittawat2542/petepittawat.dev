@@ -1,4 +1,5 @@
 ---
+import Card from '@/components/ui/cards/Card';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import Container from '@/components/ui/core/Container.astro';
 import type { SiteCopy } from '@/data/site/copy';
@@ -27,7 +28,7 @@ const pillarAccents = [
 const pillarItems = copy.pillars.map((pillar, index) => ({
   ...pillar,
   Icon: pillarIcons[pillar.icon],
-  style: `--pillar-accent: ${pillarAccents[index] ?? pillarAccents[0]}`,
+  accent: pillarAccents[index] ?? pillarAccents[0],
 }));
 ---
 
@@ -53,14 +54,14 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
     </div>
 
     <div class="research-practice__pillars" aria-label="Research focus areas">
-      {pillarItems.map(({ title, description, Icon, style }) => (
-        <article class="research-practice__pillar" style={style}>
+      {pillarItems.map(({ title, description, Icon, accent }) => (
+        <Card as="article" padding="compact" className="research-practice__pillar" accent={accent}>
           <div class="research-practice__pillar-icon-shell" aria-hidden="true">
             <Icon className="research-practice__pillar-icon" />
           </div>
           <h3>{title}</h3>
           <p>{description}</p>
-        </article>
+        </Card>
       ))}
     </div>
   </section>
@@ -104,13 +105,11 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
     display: grid;
     align-content: start;
     gap: var(--space-3);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--editorial-rule);
   }
   .research-practice__pillar-icon {
     width: 1.2rem;
     height: 1.2rem;
-    color: var(--pillar-accent);
+    color: var(--card-accent);
   }
   .research-practice__pillar h3 {
     margin: 0;

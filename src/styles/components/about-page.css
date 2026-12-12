@@ -69,11 +69,6 @@
 .about-page .about-hero__profile {
   align-self: start;
   padding: var(--inset-card);
-  border: 1px solid var(--editorial-rule);
-  border-radius: var(--editorial-radius);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
 }
 
 .about-page .about-hero__profile-main {
@@ -171,35 +166,7 @@
   align-content: start;
   gap: var(--space-4);
   min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  clip-path: none;
-  transform: none;
-}
-
-.about-page
-  :is(
-    .proof-card,
-    .theme-card,
-    .current-work-card,
-    .spotlight-card,
-    .journey-card,
-    .background-band
-  )::before,
-.about-page
-  :is(
-    .proof-card,
-    .theme-card,
-    .current-work-card,
-    .spotlight-card,
-    .journey-card,
-    .background-band
-  )::after {
-  display: none;
+  overflow-wrap: anywhere;
 }
 
 .about-page :is(.proof-card__icon, .theme-card__icon, .background-principle__icon) {
@@ -316,15 +283,15 @@
   }
   .about-page :is(.proof-grid, .current-work-grid, .background-principles) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-10);
+    gap: var(--space-6);
   }
   .about-page .themes-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-8);
+    gap: var(--space-5);
   }
   .about-page .milestones-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-16);
+    gap: var(--space-6);
   }
 }
 

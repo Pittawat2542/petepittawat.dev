@@ -1,4 +1,5 @@
 ---
+import Card from '@/components/ui/cards/Card';
 import TopicSort from '@/components/listing/TopicSort';
 import { Badge } from '@/components/ui/core/badge';
 import { getCollection } from 'astro:content';
@@ -38,7 +39,7 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
   <ul class="topic-directory" data-topic-directory>
     {tags.map(([name, count]) => (
       <li data-name={name} data-count={count}>
-        <a href={`/tags/${slugifyTag(name)}`}>
+        <Card as="a" padding="compact" href={`/tags/${slugifyTag(name)}`}>
           <span class="topic-directory__name">
             <span aria-hidden="true">#</span>
             {name}
@@ -47,7 +48,7 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
             {`${count} ${count === 1 ? 'post' : 'posts'}`}
           </Badge>
           <ArrowRight aria-hidden="true" />
-        </a>
+        </Card>
       </li>
     ))}
   </ul>

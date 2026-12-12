@@ -236,31 +236,6 @@
   backdrop-filter: var(--panel-filter);
 }
 
-@utility glass-card {
-  @apply card-surface;
-  color: var(--text-primary);
-  &:is(a, [role='button']):hover {
-    border-color: var(--border-selected);
-    background-color: var(--color-surface-raised);
-  }
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
-  &.no-paint-contain {
-    contain: layout style;
-    overflow: visible;
-  }
-}
-
-@utility no-paint-contain {
-  /* Allow specific glass-card instances (e.g., modal content) to paint outside bounds */
-  &.glass-card {
-    contain: layout style; /* drop paint containment so floating controls can overflow */
-    overflow: visible; /* ensure children outside rounded corners are visible */
-  }
-}
-
 @utility no-hover-lift {
   &:hover {
     translate: none;
@@ -1374,14 +1349,6 @@
   }
 
   /* Optimize compositing layers (avoid paint containment on .reveal to prevent clipping of hero glows) */
-  .glass-card,
-  .blog-card,
-  .project-card {
-    contain: layout style paint;
-    /* Do not force GPU compositing globally; keep transforms lightweight */
-  }
-
-  /* Let reveal containers paint outside bounds */
   .reveal {
     contain: none;
   }
