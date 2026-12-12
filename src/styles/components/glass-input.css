@@ -1,23 +1,131 @@
-/* Compatibility name; ordinary inputs use the same opaque surface as listing controls. */
+.glass-input,
+.glass-switch[role='switch'] {
+  background: color-mix(
+    in oklab,
+    var(--form-fill, var(--color-surface)) var(--brand-nav-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+}
+/* Listing pages can load this stylesheet before Tailwind's reset. */
+@layer properties, theme, base, components, utilities;
+
+/* Keep native control defaults overridable by component sizing and caller utilities. */
+@layer components {
+  .glass-input {
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    min-height: var(--field-height, 2.875rem);
+    padding-inline: 0.8em;
+    gap: 0.55em;
+    font-size: var(--type-field);
+    cursor: text;
+  }
+  .glass-input > :is(input, textarea) {
+    padding: 0;
+    font: inherit;
+    line-height: 1.6;
+    width: 100%;
+    min-width: 0;
+    color: var(--foreground);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+  }
+  .glass-input > :is(input, textarea)::placeholder {
+    color: var(--muted-foreground);
+  }
+  .glass-input[data-size='sm'] {
+    font-size: var(--type-field-sm);
+    --field-height: 2.375rem;
+  }
+  .glass-input[data-size='lg'] {
+    font-size: var(--type-field-lg);
+    --field-height: 3.375rem;
+  }
+  .glass-input > svg {
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+  .search-field input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .glass-input:has(> textarea) {
+    flex-direction: column;
+    align-items: end;
+    padding-block: 0.7em;
+  }
+  .glass-input > textarea {
+    resize: none;
+    line-height: 1.5;
+  }
+  .glass-input > textarea[data-auto-grow] {
+    field-sizing: content;
+    min-height: 4.5em;
+    max-height: 12em;
+  }
+  .field-count {
+    font-size: var(--type-field-sm);
+    color: var(--muted-foreground);
+  }
+  .glass-input > :is(input, textarea):disabled {
+    cursor: not-allowed;
+  }
+}
+.glass-input > :is(input, textarea):focus::placeholder {
+  opacity: 0;
+}
 .glass-input {
+  --field-hover-fill: color-mix(in oklab, var(--text-primary) 8%, var(--color-surface));
   position: relative;
   display: flex;
-  align-items: center;
-  min-height: var(--control-height);
+  corner-shape: var(--corner-shape);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
   border: 1px solid var(--border-default);
   transition:
-    border-color var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
+    background-color var(--motion-duration-fast) var(--motion-spring-settle),
+    border-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
-.glass-input:hover {
-  border-color: var(--border-strong);
+.glass-input > svg:first-child,
+.form-label {
+  transition: var(--motion-duration-fast) var(--motion-spring-settle);
+  transition-property: color, background-color, box-shadow;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass-input:hover:has(> :is(input, textarea):read-write) {
+    --form-fill: var(--field-hover-fill);
+  }
+  .glass-input:hover:not(:focus-within):not(:has(:disabled, [readonly], [aria-invalid='true'])) {
+    border-color: var(--color-accent-primary);
+    box-shadow: none;
+  }
+  .glass-input:hover:not(:has(:disabled, [readonly])) > svg:first-child,
+  .form-label[for]:hover:not(.peer:disabled ~ *) {
+    color: var(--color-accent-primary);
+  }
+}
+.glass-input:has(> [aria-invalid='true']) {
+  border-color: var(--error-text, var(--brand-error));
 }
 .glass-input:focus-within {
   border-color: var(--color-accent-primary);
-  box-shadow: var(--focus-ring);
+  box-shadow: none;
+}
+/* Keep read-only values keyboard accessible without a pointer target. */
+.glass-input:has(> [readonly]) {
+  cursor: default;
+}
+.glass-input:has(> [readonly]) > *,
+.form-label:has(+ .glass-input > [readonly]) {
+  pointer-events: none;
 }
 .glass-input[data-disabled='true'] {
+  cursor: not-allowed;
   opacity: 0.5;
 }

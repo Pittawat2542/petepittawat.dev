@@ -91,12 +91,6 @@
     transition-duration: var(--motion-duration-press);
   }
 
-  .search-input__surface--editorial {
-    transition:
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
   .selector__chevron--editorial {
     transition: transform var(--motion-duration-normal) var(--motion-spring-default);
   }

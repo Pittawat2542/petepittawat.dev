@@ -362,6 +362,43 @@ test('exact page names outrank fuzzy matches in Thai archives', async t => {
   );
 });
 
+test('archive, tag and universal search share the approved field', async t => {
+  const page = await open(t, '/projects/');
+  async function checkField(selector, height) {
+    const field = page.locator(selector + ' .glass-input');
+    const input = field.locator('input');
+    await input.hover();
+    const border = await field.evaluate(el => getComputedStyle(el).border);
+    await input.focus();
+    assert.deepEqual(
+      await field.evaluate(el => {
+        const style = getComputedStyle(el);
+        return [
+          el.offsetHeight,
+          style.border,
+          style.boxShadow,
+          style.outlineStyle,
+          getComputedStyle(el.querySelector('input'), '::placeholder').opacity,
+        ];
+      }),
+      [height, border, 'none', 'none', '0']
+    );
+    assert.ok(await field.evaluate(el => parseFloat(getComputedStyle(el).paddingInlineStart) > 0));
+    assert.match(await field.evaluate(el => getComputedStyle(el).backdropFilter), /blur\(/);
+  }
+  await checkField('[data-listing-query]', 46);
+  await page.locator('[data-toggle-filters]').click();
+  await page.locator('[data-menu-trigger="listing-tag-menu"]').click();
+  await checkField('#listing-tag-menu', 38);
+  await page.keyboard.press('Escape');
+  const query = await search(page, '#');
+  await checkField('[role="dialog"]', 54);
+  await page.locator('[role="dialog"] .glass-input .lucide-tag').waitFor();
+  await page.getByRole('dialog').getByRole('button', { name: 'Clear search', exact: true }).click();
+  assert.equal(await query.inputValue(), '');
+  assert.ok(await query.evaluate(el => el === document.activeElement));
+});
+
 test('opening search from a filter closes the menu and restores its trigger', async t => {
   const page = await open(t, '/projects/');
   await page.locator('[data-toggle-filters]').click();

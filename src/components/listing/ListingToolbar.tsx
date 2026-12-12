@@ -1,3 +1,5 @@
+import { Input } from '@/components/ui/forms/input';
+import { Label } from '@/components/ui/forms/label';
 import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import { ChevronDown, Filter, Search, Calendar } from 'lucide-react';
@@ -91,13 +93,7 @@ export default function ListingToolbar({
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-1 flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1" data-listing-query>
-            <SearchInput
-              value=""
-              onChange={() => {}}
-              placeholder={placeholder}
-              tone="editorial"
-              staticControls
-            />
+            <SearchInput value="" onChange={() => {}} placeholder={placeholder} staticControls />
           </div>
           <Button
             type="button"
@@ -241,16 +237,18 @@ export default function ListingToolbar({
             className="static-listing-menu editorial-tag-menu"
             data-menu
           >
-            <div className="editorial-tag-menu__label">Filter by tags</div>
-            <div className="editorial-tag-menu__search">
-              <Search size={15} />
-              <input
-                type="search"
-                placeholder="Search tags"
-                aria-label="Search tags"
-                data-tag-query
-              />
-            </div>
+            <Label htmlFor="listing-tag-query" className="editorial-tag-menu__label">
+              Filter by tags
+            </Label>
+            <Input
+              id="listing-tag-query"
+              fieldSize="sm"
+              leadingIcon={<Search aria-hidden="true" />}
+              type="search"
+              placeholder="Search tags"
+              aria-label="Search tags"
+              data-tag-query
+            />
             <div
               className="editorial-tag-menu__items"
               role="menu"

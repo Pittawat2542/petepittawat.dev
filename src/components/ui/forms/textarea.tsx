@@ -1,8 +1,7 @@
-import '@/styles/components/glass-input.css';
+import '../../../styles/components/glass-input.css';
 
-import { forwardRef, memo, type TextareaHTMLAttributes } from 'react';
-import { cn } from '@/lib/utils';
-import { useGlassGlow } from '@/lib/hooks';
+import { forwardRef, memo, useState, type TextareaHTMLAttributes } from 'react';
+import { cn } from '../../../lib/utils';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   readonly wrapperClassName?: string;
@@ -10,57 +9,59 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 const TextareaComponent = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, wrapperClassName, autoGrow = false, disabled, onInput, ...props }, ref) => {
-    const { glowStyle, handleMouseMove, handleMouseLeave } = useGlassGlow<HTMLDivElement>();
-
-    const handleInput: NonNullable<
-      TextareaHTMLAttributes<HTMLTextAreaElement>['onInput']
-    > = event => {
-      if (autoGrow) {
-        const element = event.currentTarget;
-        element.style.height = 'auto';
-        element.style.height = `${Math.max(element.scrollHeight, 96)}px`;
-      }
-      onInput?.(event);
-    };
-
+  (
+    {
+      wrapperClassName,
+      autoGrow = false,
+      disabled,
+      onInput,
+      maxLength,
+      value,
+      defaultValue,
+      rows = 3,
+      ...props
+    },
+    ref
+  ) => {
+    const [length, setLength] = useState(() => String(defaultValue ?? '').length);
     return (
       <div
-        className={cn(
-          'glass-input group w-full overflow-hidden rounded-[1.75rem] px-4 py-3 transition-[transform,box-shadow,border-color,background-color]',
-          disabled && 'cursor-not-allowed opacity-70',
-          wrapperClassName
-        )}
-        data-size="lg"
+        className={cn('glass-input', wrapperClassName)}
         data-disabled={disabled ? 'true' : undefined}
-        style={glowStyle}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
         onClick={event => {
-          if (disabled) return;
-          const textarea = event.currentTarget.querySelector('textarea');
-          if (!textarea) return;
-          if (
-            event.target instanceof HTMLElement &&
-            textarea.contains(event.target) &&
-            event.target !== event.currentTarget
-          )
-            return;
-          textarea.focus({ preventScroll: true });
+          if (!disabled && !props.readOnly && event.target === event.currentTarget)
+            event.currentTarget.querySelector('textarea')?.focus({ preventScroll: true });
         }}
       >
         <textarea
-          className={cn(
-            'text-foreground placeholder:text-muted-foreground relative z-10 min-h-[96px] w-full resize-y bg-transparent text-sm leading-7 focus-visible:outline-none',
-            'disabled:cursor-not-allowed disabled:opacity-60',
-            className
-          )}
+          {...props}
           ref={ref}
           disabled={disabled}
-          onInput={handleInput}
-          {...props}
+          rows={rows}
+          aria-describedby={
+            [props['aria-describedby'], maxLength != null && props.id && props.id + '-count']
+              .filter(Boolean)
+              .join(' ') || undefined
+          }
+          data-auto-grow={autoGrow || undefined}
+          value={value}
+          defaultValue={defaultValue}
+          maxLength={maxLength}
+          onInput={event => {
+            const field = event.currentTarget;
+            if (maxLength != null && value == null) setLength(field.value.length);
+            if (autoGrow && !CSS.supports('field-sizing', 'content')) {
+              field.style.height = 'auto';
+              field.style.height = field.scrollHeight + 'px';
+            }
+            onInput?.(event);
+          }}
         />
-        <span className="glass-input__sheen" aria-hidden="true" />
+        {maxLength != null && (
+          <span className="field-count" id={props.id && props.id + '-count'}>
+            {value == null ? length : String(value).length} / {maxLength}
+          </span>
+        )}
       </div>
     );
   }

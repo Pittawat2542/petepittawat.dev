@@ -1,0 +1,122 @@
+.glass-switch[role='switch'] {
+  --raised-shadow: 0 4px 6px -1px rgb(3 12 35 / 38%), 0 1px 2px rgb(3 12 35 / 20%);
+  --track-width: 2.5rem;
+  --track-height: 1.375rem;
+  --thumb-inset: 0.125rem;
+  --thumb-width: calc(var(--track-height) * 0.73);
+  --travel: calc(var(--track-width) - var(--thumb-width) - 2 * var(--thumb-inset));
+  --track-color: var(--brand-light-body);
+  --thumb-color: var(--brand-dark-ink);
+  --form-fill: var(--track-color);
+  --grab-thumb: color-mix(in oklab, var(--thumb-color) 84%, var(--track-color));
+  --grab-color: color-mix(in oklab, var(--track-color) 78%, var(--brand-light-muted));
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--track-width);
+  height: var(--track-height);
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
+  color: var(--brand-dark-ink);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-spring-settle);
+}
+.glass-switch[role='switch'][data-state='checked'] {
+  justify-content: flex-start;
+  --track-color: var(--primary);
+  --thumb-color: var(--brand-on-primary);
+  color: var(--brand-on-primary);
+}
+.glass-switch::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}
+.glass-switch:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+.glass-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.glass-switch > svg {
+  /* Center each mark in the uncovered part of the track. */
+  flex: none;
+  width: calc(var(--travel) + var(--thumb-inset));
+  height: 48%;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.glass-switch[data-state='checked'] > .lucide-x,
+.glass-switch[data-state='unchecked'] > .lucide-check,
+.glass-switch[data-dragging] > svg {
+  display: none;
+}
+.switch-thumb {
+  position: absolute;
+  inset: var(--thumb-inset) auto var(--thumb-inset) var(--thumb-inset);
+  width: var(--thumb-width);
+  background: color-mix(
+    in oklab,
+    var(--thumb-fill, var(--thumb-color)) var(--brand-panel-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  border-radius: 30%;
+  corner-shape: squircle;
+  box-shadow: var(--thumb-shadow, 0 1px 3px rgb(3 12 35 / 20%));
+  cursor: grab;
+}
+.glass-switch[data-state='checked'] .switch-thumb {
+  translate: var(--travel) 0;
+}
+.glass-switch:disabled .switch-thumb {
+  cursor: inherit;
+}
+.glass-switch:active:enabled,
+.glass-switch:active:enabled .switch-thumb {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-switch:hover:enabled:not(:active) {
+    --thumb-lift: -2px;
+    --thumb-shadow: var(--raised-shadow);
+  }
+}
+.glass-switch:enabled:is(:active, [data-dragging]) {
+  --form-fill: var(--grab-color);
+  --thumb-fill: var(--grab-thumb);
+}
+.glass-switch:active:enabled:not([data-dragging]) {
+  --thumb-scale: 0.94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switch-thumb {
+    transform: translateY(var(--thumb-lift, 0)) scale(var(--thumb-scale, 1));
+    transition:
+      background-color var(--motion-duration-press) var(--motion-spring-settle),
+      translate var(--motion-duration-fast) var(--motion-spring-settle),
+      transform var(--motion-duration-fast) var(--motion-spring-settle),
+      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+}
+
+.glass-switch[data-dragging] .switch-thumb {
+  transition: none;
+}

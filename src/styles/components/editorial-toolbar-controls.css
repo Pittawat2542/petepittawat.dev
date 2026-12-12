@@ -1,10 +1,11 @@
-/* Editorial toolbar controls: filter toggle, search input, and selector. */
+/* Editorial toolbar controls: filter toggle and selector. */
 
 .selector--editorial,
-.search-input__surface--editorial,
 .language-switcher__track--editorial {
   border: 1px solid var(--filter-pane-control-border);
   background: var(--filter-pane-control-surface);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   box-shadow: var(--listing-control-shadow);
 }
 
@@ -22,7 +23,6 @@
   background-color: var(--surface-selected);
 }
 .selector--editorial:focus-visible,
-.search-input__surface--editorial:focus-within,
 .language-switcher__option:focus-visible {
   outline: none;
   box-shadow: var(--listing-control-shadow-hover), var(--listing-control-focus-ring);
@@ -39,31 +39,6 @@
 
 .editorial-results-info {
   color: var(--filter-pane-label);
-}
-
-.search-input--editorial {
-  --search-input-icon-bg: color-mix(in oklab, var(--white) 6%, transparent);
-}
-
-.search-input__surface--editorial {
-  border-radius: var(--listing-control-radius);
-}
-
-.search-input__icon--editorial {
-  background: var(--search-input-icon-bg);
-  color: var(--filter-pane-control-muted);
-}
-
-.search-input__icon--editorial [aria-hidden='true'] {
-  color: inherit;
-}
-
-.search-input__field--editorial {
-  color: var(--white);
-}
-
-.search-input__field--editorial::placeholder {
-  color: var(--listing-control-placeholder);
 }
 
 .selector--editorial {

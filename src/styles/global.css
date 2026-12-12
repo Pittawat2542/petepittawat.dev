@@ -304,50 +304,6 @@
   color: var(--text-primary);
 }
 
-@utility glass-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: var(--control-height);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border-default);
-  background: var(--color-surface);
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  &:hover {
-    border-color: var(--border-strong);
-  }
-  &:focus-within {
-    border-color: var(--color-accent-primary);
-    box-shadow: var(--focus-ring);
-  }
-}
-
-@utility glass-input {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: var(--control-height);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border-default);
-  background: var(--color-surface);
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  &:hover {
-    border-color: var(--border-strong);
-  }
-  &:focus-within {
-    border-color: var(--color-accent-primary);
-    box-shadow: var(--focus-ring);
-  }
-}
-
-@utility glass-input__sheen {
-  display: none;
-}
-
 @utility glass-option {
   position: relative;
   display: flex;

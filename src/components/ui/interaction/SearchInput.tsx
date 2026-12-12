@@ -1,33 +1,10 @@
 import { Tooltip } from '@/components/ui/core/tooltip';
 import { Button } from '@/components/ui/navigation/Button';
-import '@/styles/components/glass-input.css';
+import { Input, type InputProps } from '@/components/ui/forms/input';
 
 import { Search, X, Tag } from 'lucide-react';
-import { memo, useId, useState, type FC, type ComponentPropsWithRef } from 'react';
+import { memo, type FC, type ComponentPropsWithRef } from 'react';
 import { cn } from '@/lib/utils';
-
-const SIZE_CONFIG = {
-  sm: {
-    wrapper: 'gap-2 px-3 py-2',
-    input: 'text-xs leading-5',
-    icon: 14,
-    iconWrapper: 'min-h-[1.5rem] w-[2rem]',
-  },
-  md: {
-    wrapper: 'gap-3 px-4 py-2',
-    input: 'text-sm leading-[1.35rem]',
-    icon: 16,
-    iconWrapper: 'min-h-[1.75rem] w-[2.25rem]',
-  },
-  lg: {
-    wrapper: 'gap-2 px-3 py-3 sm:gap-3 sm:px-5',
-    input: 'text-base leading-[1.5rem]',
-    icon: 18,
-    iconWrapper: 'min-h-[2rem] w-[2.4rem]',
-  },
-} as const;
-
-type SearchInputSize = keyof typeof SIZE_CONFIG;
 
 export type SearchFieldProps = Pick<
   ComponentPropsWithRef<'input'>,
@@ -48,8 +25,7 @@ interface SearchInputProps {
   readonly placeholder?: string;
   readonly ariaLabel?: string;
   readonly className?: string;
-  readonly size?: SearchInputSize;
-  readonly tone?: 'default' | 'editorial' | undefined;
+  readonly size?: InputProps['fieldSize'];
 }
 
 const SearchInputComponent: FC<SearchInputProps> = ({
@@ -61,136 +37,54 @@ const SearchInputComponent: FC<SearchInputProps> = ({
   ariaLabel = 'Search',
   className,
   size = 'md',
-  tone = 'default',
 }) => {
-  const id = useId();
-  const [isFocused, setIsFocused] = useState(false);
-  const isEditorial = tone === 'editorial';
-
-  const clearValue = () => {
-    onChange('');
-  };
-
-  const isTagSearch = value.startsWith('#');
-  const sizeConfig = SIZE_CONFIG[size] ?? SIZE_CONFIG.md;
-
-  const iconStateClass = isFocused
-    ? 'text-accent opacity-100'
-    : isEditorial
-      ? 'text-white/60 opacity-90'
-      : 'text-[color:var(--white,#FFFFFF)]/80 opacity-70';
-
+  const isTag = value.startsWith('#');
+  const Icon = isTag ? Tag : Search;
   const clearButton = (
     <Button
       type="button"
       variant="subtle"
       size="sm"
-      onClick={clearValue}
+      onClick={event => {
+        event.currentTarget.closest('.glass-input')?.querySelector('input')?.focus();
+        onChange('');
+      }}
       data-clear-query={staticControls ? '' : undefined}
       hidden={!value}
       className="z-10"
       aria-label="Clear search"
       title={staticControls ? 'Clear search' : undefined}
     >
-      <X size={sizeConfig.icon - 2} />
+      <X size={16} aria-hidden="true" />
     </Button>
   );
   return (
-    <label
-      className={cn(
-        'relative w-full md:max-w-md',
-        isEditorial && 'search-input--editorial',
-        className
-      )}
-      htmlFor={id}
-    >
-      <span className="sr-only">{ariaLabel}</span>
-
-      {/* Glass container */}
-      <div
-        className={cn(
-          'group relative flex w-full items-center overflow-hidden rounded-[var(--radius-control)] transition-[transform,box-shadow,border-color,background-color]',
-          isEditorial ? 'search-input__surface--editorial' : 'glass-input',
-          sizeConfig.wrapper
-        )}
-        data-size={size}
-        data-active={isFocused ? 'true' : undefined}
-      >
-        {/* Search icon */}
-        <span
-          className={cn(
-            'ease-settle relative z-10 inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] transition-[color,opacity,background-color] duration-(--motion-duration-fast)',
-            isEditorial
-              ? 'search-input__icon--editorial'
-              : 'bg-white/4 text-[color:var(--white,#FFFFFF)]/80',
-            sizeConfig.iconWrapper
-          )}
-        >
-          {isTagSearch ? (
-            <Tag
-              className={cn(iconStateClass, 'search-input-icon--tag')}
-              size={sizeConfig.icon}
-              aria-hidden="true"
-            />
-          ) : (
-            <Search className={iconStateClass} size={sizeConfig.icon} aria-hidden="true" />
-          )}
-        </span>
-
-        {/* Input */}
-        <input
-          {...fieldProps}
-          type="search"
-          value={value}
-          onChange={e => {
-            onChange(e.target.value);
-          }}
-          onFocus={() => {
-            setIsFocused(true);
-          }}
-          onBlur={() => {
-            setIsFocused(false);
-          }}
-          placeholder={placeholder}
-          id={id}
-          aria-label={ariaLabel}
-          title={ariaLabel}
-          className={cn(
-            'relative z-10 w-full min-w-0 flex-1 bg-transparent focus-visible:outline-none',
-            isEditorial
-              ? 'search-input__field--editorial'
-              : 'text-foreground placeholder:text-muted-foreground',
-            sizeConfig.input
-          )}
-        />
-
-        {/* Clear button */}
-        {staticControls
+    <Input
+      {...fieldProps}
+      type="search"
+      fieldSize={size}
+      wrapperClassName={cn('search-field', className)}
+      value={value}
+      onChange={event => {
+        onChange(event.target.value);
+      }}
+      placeholder={placeholder}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      leadingIcon={<Icon aria-hidden="true" />}
+      trailingAction={
+        staticControls
           ? clearButton
           : value && (
               <Tooltip content="Clear search" side="bottom">
                 {clearButton}
               </Tooltip>
-            )}
-      </div>
-    </label>
+            )
+      }
+    />
   );
 };
 
-// Memoize the component with custom comparison
-export const SearchInput = memo(SearchInputComponent, (prevProps, nextProps) => {
-  return (
-    prevProps.value === nextProps.value &&
-    prevProps.fieldProps === nextProps.fieldProps &&
-    prevProps.staticControls === nextProps.staticControls &&
-    prevProps.placeholder === nextProps.placeholder &&
-    prevProps.ariaLabel === nextProps.ariaLabel &&
-    prevProps.className === nextProps.className &&
-    prevProps.size === nextProps.size &&
-    prevProps.tone === nextProps.tone &&
-    prevProps.onChange === nextProps.onChange
-  );
-});
-
+export const SearchInput = memo(SearchInputComponent);
 SearchInput.displayName = 'SearchInput';
 export default SearchInput;

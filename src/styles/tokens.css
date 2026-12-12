@@ -95,6 +95,9 @@
   --type-caption: 0.6875rem;
   --type-meta: 1rem;
   --type-control: 0.875rem;
+  --type-field-sm: 0.8125rem;
+  --type-field: 0.9375rem;
+  --type-field-lg: 1rem;
   --type-wordmark: 1.25rem;
   --type-wordmark-compact: 1.0625rem;
   --type-body-sm: var(--type-meta);
@@ -302,8 +305,16 @@
   --filter-pane-shadow: none;
   --filter-pane-label: var(--text-muted);
   --filter-pane-label-strong: color-mix(in oklab, var(--white) 76%, transparent);
-  --filter-pane-control-surface: var(--color-surface);
-  --filter-pane-control-surface-hover: var(--color-surface-raised);
+  --filter-pane-control-surface: color-mix(
+    in oklab,
+    var(--color-surface) var(--brand-nav-opacity),
+    transparent
+  );
+  --filter-pane-control-surface-hover: color-mix(
+    in oklab,
+    var(--color-surface-raised) var(--brand-nav-opacity),
+    transparent
+  );
   --filter-pane-control-border: var(--border-default);
   --filter-pane-control-border-hover: var(--border-strong);
   --filter-pane-control-text: color-mix(in oklab, var(--white) 88%, transparent);
