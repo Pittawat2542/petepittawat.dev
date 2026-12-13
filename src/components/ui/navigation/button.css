@@ -40,7 +40,8 @@ a.site-button:any-link,
   color: var(--text-secondary);
 }
 :root.light .site-button--subtle {
-  --subtle-hover-fill: rgb(255 255 255 / 72%);
+  --subtle-hover-fill: color-mix(in oklab, var(--color-canvas-soft) 10%, var(--color-canvas));
+  --subtle-hover-ink: var(--color-primary-hover);
 }
 .site-button--subtle:is(
     :hover,
@@ -49,7 +50,7 @@ a.site-button:any-link,
     :where([data-hover-group]:hover) [data-group-hover],
     [data-preview='pressed']
   ):not(:disabled, [aria-disabled='true']) {
-  color: var(--button-hover-ink, var(--text-primary));
+  color: var(--button-hover-ink, var(--subtle-hover-ink, var(--text-primary)));
   background-color: var(--button-hover-fill, var(--subtle-hover-fill));
 }
 .site-button--sm {
