@@ -57,9 +57,11 @@ export function createAccentStyle(accent: string): CSSProperties {
 
 /**
  * Formats a date for display in a consistent format across the application.
- * Uses fixed locale and timezone to prevent SSR/CSR hydration mismatches.
+ * Uses explicit locale and timezone to prevent SSR/CSR hydration mismatches.
  *
  * @param date - Date to format (string, number, or Date object)
+ * @param lang - Language of the publication
+ * @param day - Day formatting for compact or fixed-width dates
  * @returns Formatted date string (e.g., "Oct 18, 2025")
  *
  * @example
@@ -67,14 +69,18 @@ export function createAccentStyle(accent: string): CSSProperties {
  * formatDate(new Date('2025-10-18')) // Returns "Oct 18, 2025"
  * ```
  */
-export function formatDate(date: string | number | Date) {
+export function formatDate(
+  date: string | number | Date,
+  lang: 'en' | 'th' = 'en',
+  day: 'numeric' | '2-digit' = 'numeric'
+) {
   try {
     const d = new Date(date);
     // Use a fixed locale and timezone to avoid SSR/CSR hydration mismatches
-    return new Intl.DateTimeFormat('en-US', {
+    return new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', {
       year: 'numeric',
       month: 'short',
-      day: '2-digit',
+      day,
       timeZone: 'UTC',
     }).format(d);
   } catch {

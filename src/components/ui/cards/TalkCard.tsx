@@ -5,7 +5,7 @@ import { toTalkCardVisualInput } from '@/lib/card-visual';
 import CollectionCard from './CollectionCard';
 
 export function TalkCard({ item, featured = false }: { item: Talk; featured?: boolean }) {
-  const date = formatDate(item.date);
+  const date = formatDate(item.date, 'en', '2-digit');
   const { mode, venue } = item;
   const location = venue ?? mode.charAt(0).toUpperCase() + mode.slice(1);
   const LocationIcon = mode === 'online' ? Video : mode === 'hybrid' ? MonitorSmartphone : MapPin;

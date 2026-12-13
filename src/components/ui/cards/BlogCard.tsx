@@ -14,7 +14,7 @@ import { estimateReadingMetrics } from '@/lib/reading-time';
 import '@/styles/components/blog-card.css';
 import type { BlogPost } from '@/types';
 import type { ListingItem, SeriesInfo } from '@/lib/listing';
-import { cn } from '@/lib/utils';
+import { cn, formatDate } from '@/lib/utils';
 import Card from './Card';
 import { featuredClasses } from './cardPresentation';
 
@@ -60,12 +60,7 @@ export function BlogCard({
       dateTime={pubDate.toISOString()}
     >
       <Calendar size={15} aria-hidden="true" />
-      {pubDate.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        timeZone: 'UTC',
-      })}
+      {formatDate(pubDate, lang)}
     </time>
   );
   const readingTime = minutes && (

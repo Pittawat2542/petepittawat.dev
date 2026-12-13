@@ -1,22 +1,7 @@
-import type { FC } from 'react';
-import { memo } from 'react';
+import { formatDate } from '@/lib/utils';
 
-interface FormattedDateProps {
-  readonly date: Date;
+export function FormattedDate({ date, lang = 'en' }: { date: Date; lang?: 'en' | 'th' }) {
+  return <time dateTime={date.toISOString()}>{formatDate(date, lang)}</time>;
 }
 
-const FormattedDateComponent: FC<FormattedDateProps> = ({ date }) => {
-  return (
-    <time dateTime={date.toISOString()}>
-      {date.toLocaleDateString('en-us', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      })}
-    </time>
-  );
-};
-
-export const FormattedDate = memo(FormattedDateComponent);
-FormattedDate.displayName = 'FormattedDate';
 export default FormattedDate;
