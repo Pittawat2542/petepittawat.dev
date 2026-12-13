@@ -7,7 +7,7 @@ const settings: Record<string, Record<string, string[]>> = {
     Example: ['Article', 'Text', 'Data', 'Media'],
   },
   Callout: {
-    Variant: ['Tip', 'Information', 'Warning', 'Note'],
+    Variant: ['Tip', 'Information', 'Warning', 'Note', 'TL;DR'],
     Title: ['Shown', 'Hidden'],
     Icon: ['Shown', 'Hidden'],
   },

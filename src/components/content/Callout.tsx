@@ -1,23 +1,29 @@
 import './callout.css';
 import { memo, type ElementType, type FC, type ReactNode } from 'react';
-import { Info, Lightbulb, AlertTriangle, FileText } from 'lucide-react';
+import { Info, Lightbulb, AlertTriangle, FileText, TextAlignStart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CalloutProps {
   readonly children: ReactNode;
-  readonly type?: 'info' | 'tip' | 'warn' | 'note';
+  readonly type?: 'info' | 'tip' | 'warn' | 'note' | 'tldr';
   readonly title?: string;
   readonly icon?: boolean;
 }
 
 const iconMap = {
+  tldr: TextAlignStart,
   tip: Lightbulb,
   warn: AlertTriangle,
   note: FileText,
   info: Info,
 } satisfies Record<NonNullable<CalloutProps['type']>, ElementType>;
 
-const CalloutComponent: FC<CalloutProps> = ({ children, type = 'info', title, icon = true }) => {
+const CalloutComponent: FC<CalloutProps> = ({
+  children,
+  type = 'info',
+  title = type === 'tldr' ? 'TL;DR' : undefined,
+  icon = true,
+}) => {
   const IconComponent = iconMap[type] ?? Info;
 
   return (

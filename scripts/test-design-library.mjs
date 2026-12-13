@@ -123,6 +123,7 @@ test('content controls render bilingual prose, notes, figures, formulas and sect
   await frame.locator('pre .code-copy-button').waitFor();
   await go('Callout');
   for (const [choice, tone] of [
+    ['TL;DR', 'tldr'],
     ['Warning', 'warn'],
     ['Information', 'info'],
     ['Note', 'note'],

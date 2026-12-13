@@ -189,7 +189,8 @@ test('article tags are navigable links and card badges are static labels', async
   }
   await linked.scrollIntoViewIfNeeded();
   const top = (await linked.boundingBox()).y;
-  const rest = await linked.evaluate(feedback);
+  const tag = linked.locator('.site-tag');
+  const rest = await tag.evaluate(feedback);
   await linked.hover();
   const hover = await linked.evaluate(feedback);
   // The tag travels with the hero card, so measure their combined movement.
@@ -202,8 +203,10 @@ test('article tags are navigable links and card badges are static labels', async
     );
   });
   assert.equal((await linked.boundingBox()).y, top - 3);
-  assert.notEqual(hover[1], 'none');
-  assert.notEqual(hover[2], rest[2]);
+  assert.equal(hover[1], 'none');
+  assert.equal(hover[2], 'rgba(0, 0, 0, 0)');
+  assert.notEqual((await tag.evaluate(feedback))[2], rest[2]);
+  assert.deepEqual(await linked.boundingBox(), await tag.boundingBox());
   const destination = await linked.getAttribute('href');
   assert.match(destination, /^\/tags\//);
   await linked.press('Enter');
@@ -1170,7 +1173,7 @@ async function checkArticleColumns(page) {
     '.article-hero',
     '.article-hero__background',
     '.article-hero__content',
-    '.article-brief',
+    '.article-main > .callout.tldr',
     '#post-article',
     '#post-article > p:first-of-type',
     '.article-related-list',
@@ -1194,7 +1197,10 @@ for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
     assert.ok(await language.isVisible());
     await checkArticleColumns(page);
     const box = await rail.boundingBox();
-    const brief = await page.locator('.article-brief').boundingBox();
+    const summary = page.getByRole('note', { name: 'TL;DR', exact: true });
+    assert.ok(await summary.locator('.callout-title svg').isVisible());
+    assert.ok(await summary.evaluate(el => el.scrollWidth <= el.clientWidth));
+    const brief = await summary.boundingBox();
     if (width < 1616) {
       assert.equal(box.x, brief.x, 'reader controls should align with the summary');
       assert.ok(Math.abs(box.width - brief.width) < 1, 'reader controls should span the column');
@@ -1539,7 +1545,6 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
       '/blog/the-common-language-of-knowledge/',
       [
         '.article-hero',
-        '.article-brief',
         '.article-rail-sidebar',
         '.article-related-list .blog-card',
       ],

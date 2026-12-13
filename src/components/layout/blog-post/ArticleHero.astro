@@ -86,10 +86,7 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
         <ul class="article-tags-inline">
           {tags.map(tag => (
             <li>
-              <a
-                href={`/tags/${slugifyTag(tag)}`}
-                class={buttonVariants({ variant: 'subtle', size: 'sm', className: 'p-0 h-auto' })}
-              >
+              <a href={`/tags/${slugifyTag(tag)}`} class={buttonVariants({ variant: 'subtle' })}>
                 <Tag tag={tag} />
               </a>
             </li>
@@ -231,6 +228,26 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
 
   .article-meta :global(.article-meta__divider) {
     height: 1rem;
+  }
+
+  /* Keep the shared button hit target, but paint feedback on the tag itself. */
+  .article-tags-inline a {
+    --button-hover-fill: transparent;
+    --action-shadow: none;
+    min-height: 0;
+    padding: 0;
+    vertical-align: middle;
+  }
+
+  .article-tags-inline a :global(.site-tag) {
+    transition:
+      background-color var(--motion-duration-fast) ease,
+      outline-color var(--motion-duration-fast) ease;
+  }
+
+  .article-tags-inline a:is(:hover, :focus-visible) :global(.site-tag) {
+    --tag-alpha: 100%;
+    outline-color: color-mix(in oklab, currentColor 60%, transparent);
   }
 
   .article-tags-inline {

@@ -350,7 +350,7 @@
     "category": "Content & MDX",
     "source": "src/components/content/Callout.tsx",
     "before": "A colored border and optional title icon distinguish notes, tips, warnings and information.",
-    "after": "Choose a tip, warning, note or information treatment. A title can include the matching icon.",
+    "after": "Use TL;DR for an article summary, or choose a tip, warning, note or information treatment. A title can include the matching icon.",
     "previewWidth": 450
   },
   {

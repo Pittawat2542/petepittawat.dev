@@ -37,3 +37,21 @@
 .callout > :last-child {
   margin-bottom: 0;
 }
+
+.callout.tldr {
+  --tone: var(--color-accent-violet);
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  border: 0;
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--tone) 13%, transparent),
+    color-mix(in oklab, var(--accent) 7%, transparent)
+  );
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+.callout.tldr .callout-title {
+  font-size: var(--type-control);
+  letter-spacing: 0.04em;
+}

@@ -208,6 +208,6 @@ Approved on 13 December 2026. Use Compact in [SearchModal](/components/SearchMod
 
 Approved on 13 December 2026. Start with [Prose](/components/Prose/) for article text. Use Anuphan for headings and Krub for paragraphs. Keep links underlined and mark quotations with a blue rule. Use subtle table headers, thin row separators and right alignment for numeric columns. Give code samples a language badge and a copy button.
 
-Use [Callout](/components/Callout/) for information, tips, warnings and notes. Pair blue, green, amber and neutral tints with the matching icon when a title is present. Keep [Figure](/components/Figure/) images in their natural proportions with a centered caption. Use [Latex](/components/Latex/) inline or on a separate line and let long equations scroll within the column.
+Use the TL;DR variant of [Callout](/components/Callout/) for the article excerpt. Its violet summary icon and soft gradient distinguish it from information, tips, warnings and notes. Pair blue, green, amber and neutral tints with the matching icon when a title is present. Keep [Figure](/components/Figure/) images in their natural proportions with a centered caption. Use [Latex](/components/Latex/) inline or on a separate line and let long equations scroll within the column.
 
 Use [TableOfContents](/components/TableOfContents/) to show readers where they are. Indent subsections, highlight the current heading and keep the section count visible when the list is collapsed.

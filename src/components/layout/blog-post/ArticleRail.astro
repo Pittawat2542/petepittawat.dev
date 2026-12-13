@@ -1,4 +1,5 @@
 ---
+import { Languages } from 'lucide-react';
 import Card from '@/components/ui/cards/Card';
 import Toc from '@/components/layout/blog/Toc.astro';
 import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
@@ -16,24 +17,27 @@ const { languageHelperText, languageState } = Astro.props as Props;
 
 <Card as="aside" padding="none" className="article-rail-sidebar" aria-label="Reader tools">
   <div>
-    <SegmentedControl
-      mode="links"
-      ariaLabel="Select reading language"
-      dataAttribute="data-locale"
-      value={languageState.current.data.lang}
-      options={BLOG_TRANSLATION_LOCALES.map(lang => {
-        const { available, href } = languageState.availability[lang];
-        const name = lang === 'en' ? 'English' : 'Thai';
-        return {
-          value: lang,
-          lang,
-          label: lang === 'en' ? 'EN' : 'ไทย',
-          href,
-          disabled: !available,
-          ariaLabel: available ? 'Read this post in ' + name : name + ' translation unavailable',
-        };
-      })}
-    />
+    <div class="reading-language">
+      <Languages aria-hidden="true" size={16} />
+      <SegmentedControl
+        mode="links"
+        ariaLabel="Select reading language"
+        dataAttribute="data-locale"
+        value={languageState.current.data.lang}
+        options={BLOG_TRANSLATION_LOCALES.map(lang => {
+          const { available, href } = languageState.availability[lang];
+          const name = lang === 'en' ? 'English' : 'Thai';
+          return {
+            value: lang,
+            lang,
+            label: lang === 'en' ? 'EN' : 'ไทย',
+            href,
+            disabled: !available,
+            ariaLabel: available ? 'Read this post in ' + name : name + ' translation unavailable',
+          };
+        })}
+      />
+    </div>
     {languageHelperText && <p class="language-helper">{languageHelperText}</p>}
   </div>
 
@@ -45,6 +49,12 @@ const { languageHelperText, languageState } = Astro.props as Props;
 </Card>
 
 <style>
+  .reading-language {
+    display: flex;
+    align-items: center;
+    padding-inline-start: var(--space-2);
+    color: var(--text-muted);
+  }
   .language-helper {
     margin: var(--space-1) 0 0;
     color: var(--text-muted);
