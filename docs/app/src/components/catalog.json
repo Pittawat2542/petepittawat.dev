@@ -359,7 +359,7 @@
     "category": "Cards",
     "source": "src/components/ui/publication/PublicationCard.tsx",
     "before": "Artwork, type, year, authors, venue, tags and links surround the paper title.",
-    "after": "Show up to three authors in full. For longer lists, keep the first author and highlight Pittawat in publication order. Open details for the full byline, abstract and resources.",
+    "after": "Show the year, venue and up to three authors. For longer bylines, keep the first author and highlight Pittawat in publication order. Open details for the publication type, full byline, abstract and resources.",
     "galleryWidth": 450
   },
   {
@@ -475,23 +475,5 @@
     "source": "src/components/listing/Archive.astro",
     "before": "A large introduction precedes the archive. The first match always gets a larger card.",
     "after": "Check the live count to the right of search, then browse the latest project and a two-column grid. Choose a topic to compare matches. Use the redesign view to see the full sidebar."
-  },
-  {
-    "id": "PublicationMeta",
-    "title": "PublicationMeta",
-    "category": "Publications",
-    "source": "src/components/ui/publication/PublicationMeta.tsx",
-    "before": "Type, venue and year appear in three similarly styled accent chips.",
-    "after": "Show the year and venue with icons. Add the publication type as an optional badge.",
-    "previewWidth": 410
-  },
-  {
-    "id": "AuthorList",
-    "title": "AuthorList",
-    "category": "Publications",
-    "source": "src/components/ui/publication/AuthorList.tsx",
-    "before": "A comma-separated byline emphasizes Pittawat’s name in bold and preserves author order.",
-    "after": "Keep publication order and emphasize Pittawat in bold. Compact bylines shorten long lists.",
-    "previewWidth": 560
   }
 ]

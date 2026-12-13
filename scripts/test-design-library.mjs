@@ -50,8 +50,8 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 46);
-  assert.equal(new Set(components.map(c => c.category)).size, 10);
+  assert.equal(components.length, 44);
+  assert.equal(new Set(components.map(c => c.category)).size, 9);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
   assert.equal(readdirSync(dist + '/assets/screen-previews').length, 43);
@@ -1315,6 +1315,10 @@ test('Collection cards default to direct links with topics and cover in details'
       assert.equal(await card.locator('[data-card-overflow-more]').count(), 0);
       const meta = dialog.locator('.collection-card__meta');
       assert.match(await meta.innerText(), /2026.*arXiv.*Preprint/s);
+      assert.equal(
+        await dialog.locator('.publication-byline').innerText(),
+        'Pakhapoom Sarapat, Saksorn Ruangtanusak, Kunat Pipatanakul, Pittawat Taveekitworachai'
+      );
       const owner = dialog.locator('.publication-byline strong');
       assert.equal(await owner.innerText(), 'Pittawat Taveekitworachai');
       assert.ok(await owner.evaluate(el => Number(getComputedStyle(el).fontWeight) >= 700));

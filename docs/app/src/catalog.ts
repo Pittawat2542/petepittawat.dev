@@ -91,6 +91,8 @@ export const componentRedirects = new Map([
   ['BlogCardImage', 'BlogCard'],
   ['BlogCardMeta', 'BlogCard'],
   ['BlogCardFooter', 'BlogCard'],
+  ['AuthorList', 'PublicationCard'],
+  ['PublicationMeta', 'PublicationCard'],
   ['PublicationActions', 'ItemList'],
   ['PublicationDetailsTemplate', 'CardDetailsTemplate'],
   ['CardActions', 'ItemList'],

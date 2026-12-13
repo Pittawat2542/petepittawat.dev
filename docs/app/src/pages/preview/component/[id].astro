@@ -20,8 +20,6 @@ import RelatedPosts from '@/components/content/RelatedPosts';
 import Figure from '@/components/mdx/Figure';
 import Cover from '@/components/ui/cards/Cover';
 import { blogCardSpec } from '@/lib/card-visual';
-import { AuthorList } from '@/components/ui/publication/AuthorList';
-import PublicationMeta from '@/components/ui/publication/PublicationMeta';
 import { paper, project, talk } from '../../../components/records';
 import ProjectCard from '@/components/ui/cards/ProjectCard';
 import TalkCard from '@/components/ui/cards/TalkCard';
@@ -56,7 +54,6 @@ const { pubDate, excerpt, title, tags } = current.data;
 const { readingTimeMin } = estimateReadingMetrics(current.body);
 const spec = blogCardSpec(current.data.translationId);
 
-const authors = paper.authors;
 const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
 ---
 
@@ -146,16 +143,6 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
           alt={title}
           caption={title}
         />
-      )}
-      {id === 'AuthorList' && (
-        <div>
-          <AuthorList authors={authors} />
-        </div>
-      )}
-      {id === 'PublicationMeta' && (
-        <div class="collection-card__meta flex flex-wrap gap-3">
-          <PublicationMeta item={paper} showType />
-        </div>
       )}
       {id === 'Cover' && (
         <div class="aspect-[1200/630] overflow-hidden rounded-xl">

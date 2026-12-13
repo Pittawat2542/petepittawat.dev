@@ -144,7 +144,6 @@ export const screens = [
       'PublicationCard',
       'CollectionCard',
       'Tag',
-      'AuthorList',
       'ItemList',
     ],
     mobile: 2810,
@@ -229,7 +228,7 @@ export const screens = [
     path: '/publications/',
     summary:
       'Start with the citation and abstract. Keep the author list compact and add a citation action.',
-    parts: ['CardDetailsTemplate', 'AuthorList', 'ItemList'],
+    parts: ['CardDetailsTemplate', 'PublicationCard', 'ItemList'],
     mobile: 844,
     desktop: 800,
   },
