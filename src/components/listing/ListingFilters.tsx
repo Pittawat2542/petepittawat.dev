@@ -1,3 +1,5 @@
+// This React root mounts outside Astro islands. Run the React Refresh preamble first.
+import 'astro:scripts/before-hydration.js';
 import { createRoot } from 'react-dom/client';
 import { Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/core/badge';

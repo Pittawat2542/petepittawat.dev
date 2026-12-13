@@ -1,3 +1,5 @@
+// This React root mounts outside Astro islands. Run the React Refresh preamble first.
+import 'astro:scripts/before-hydration.js';
 import searchStyles from '@/styles/components/search.css?inline';
 import { createRoot } from 'react-dom/client';
 import { SEARCH_OPEN_EVENT } from '@/scripts/openSearch';

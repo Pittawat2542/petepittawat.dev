@@ -57,7 +57,7 @@
   background: var(--color-surface, var(--brand-surface));
   text-align: start;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--type-field);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
