@@ -57,15 +57,7 @@ test('directories and archives share one page heading and keep the glow off arti
 test('page and section headings stand alone without decorative labels', async t => {
   const page = await open(t, '/', 390);
   await page.getByRole('heading', { name: 'Explore my work' }).waitFor({ state: 'attached' });
-  for (const path of [
-    '/',
-    '/research/',
-    '/about/',
-    '/tags/',
-    '/tags/ai/',
-    '/series/',
-    '/404.html',
-  ]) {
+  for (const path of ['/', '/about/', '/tags/', '/tags/ai/', '/series/', '/404.html']) {
     await page.goto(path);
     assert.equal(
       await page.locator('main [class*="eyebrow"], main [class*="kicker"]').count(),
@@ -121,7 +113,6 @@ test('site actions use one approved Button variant', async t => {
     'projects',
     'publications',
     'talks',
-    'research',
     'series',
     'about',
     '404.html',
@@ -871,10 +862,9 @@ test('Thai archive search uses Thai results and readable phone titles', async t 
   assert.ok(date.height < 25 && date.y > heading.y, 'date should fit one line below title');
 });
 
-test('research and search lead to original articles and local permalinks remain useful', async t => {
-  const page = await open(t, '/research/');
+test('search leads to original articles and local permalinks remain useful', async t => {
+  const page = await open(t, '/');
   const url = 'https://opentyphoon.ai/blog/en/agentic-workflows-principles';
-  assert.equal(await page.locator('.research-map-theme__start[href="' + url + '"]').count(), 1);
   await search(page, 'Mastering Agentic Workflows');
   assert.equal(await page.getByRole('row').first().getByRole('link').getAttribute('href'), url);
   for (const prefix of ['', '/th']) {
@@ -1249,7 +1239,7 @@ test('mobile navigation works without scripting', async t => {
   await page.getByRole('button', { name: 'Open menu' }).click();
   const links = page.locator('header a:visible');
   const paths = await links.evaluateAll(nodes => nodes.map(link => link.pathname));
-  for (const path of ['/blog', '/projects', '/research', '/publications', '/talks', '/about'])
+  for (const path of ['/blog', '/projects', '/publications', '/talks', '/about'])
     assert.ok(paths.includes(path), path + ' unreachable');
   assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog');
   await page.getByRole('link', { name: 'Blog', exact: true }).click();
@@ -1519,7 +1509,6 @@ test('approved corners, panel backgrounds and navigation icons', async t => {
   for (const [path, icon] of Object.entries({
     blog: 'book-open',
     projects: 'boxes',
-    research: 'brain-circuit',
     publications: 'graduation-cap',
     talks: 'mic',
   })) {
@@ -1538,16 +1527,11 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
   for (const [path, selectors] of [
     ['/', ['.hero-cta-card', '.research-practice__pillar']],
     ['/about/', ['.about-hero__profile']],
-    ['/research/', ['.research-index', '.research-map-theme__start', '.research-continue']],
     ['/series/', ['.series-directory article']],
     ['/tags/', ['.topic-directory a']],
     [
       '/blog/the-common-language-of-knowledge/',
-      [
-        '.article-hero',
-        '.article-rail-sidebar',
-        '.article-related-list .blog-card',
-      ],
+      ['.article-hero', '.article-rail-sidebar', '.article-related-list .blog-card'],
     ],
     ['/projects/', ['[data-listing-empty]']],
   ]) {

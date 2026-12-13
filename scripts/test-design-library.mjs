@@ -52,9 +52,9 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
   assert.equal(components.length, 35);
   assert.equal(new Set(components.map(c => c.category)).size, 9);
-  assert.equal(screens.length, 22);
+  assert.equal(screens.length, 21);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
-  assert.equal(readdirSync(dist + '/assets/screen-previews').length, 43);
+  assert.equal(readdirSync(dist + '/assets/screen-previews').length, 41);
   for (const c of components)
     assert.ok(existsSync(dist + '/components/' + c.id + '/index.html'), c.id);
   for (const s of screens) {
@@ -1322,7 +1322,7 @@ test('Card links and details work with keyboard and pointer', async t => {
   // Wait for the dialog to restore focus before sending a key to a different link.
   await trigger.and(page.locator(':focus')).waitFor();
   await media.press('Enter');
-  await page.waitForURL('**/screens/research/');
+  await page.waitForURL('**/screens/publications/');
 });
 
 test('Card details keep the heading and resources visible while reading', async t => {
@@ -1554,7 +1554,7 @@ test('Collection cards default to direct links with topics and cover in details'
 test('ItemList mixes children and expands overflow in Core', async t => {
   const page = await open(t, '/components/ItemList/?mode=new', 390);
   const part = page.locator('#comparison .stage.new');
-  await part.getByRole('link', { name: 'Research' }).waitFor();
+  await part.getByRole('link', { name: 'Publications' }).waitFor();
   await part.getByText('AI', { exact: true }).waitFor();
   const toggle = part.getByRole('button');
   await toggle.click();

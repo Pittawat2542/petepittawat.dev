@@ -49,7 +49,7 @@ function CardExample({
   return (
     <Card
       {...shared}
-      {...(featured ? { 'data-hover-group': true } : { as: 'a', href: '/screens/research/' })}
+      {...(featured ? { 'data-hover-group': true } : { as: 'a', href: '/screens/publications/' })}
       featured={featured}
       mediaClassName={!featured && fallback ? 'art card-cover' : 'art'}
       media={
@@ -124,7 +124,7 @@ export function CardPreview({
                 <CardExample variant={variant} state={state} fallback={fallback} />
               )}
             </Matrix>
-            <p>Media cards open the research screen. View details opens a dialog.</p>
+            <p>Media cards open the publications screen. View details opens a dialog.</p>
           </section>
         </div>
       )}

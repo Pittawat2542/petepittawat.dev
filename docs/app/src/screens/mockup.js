@@ -38,42 +38,10 @@ export function mockup(id, dark) {
     ['Jan 23, 2025', 'Typhoon T1', 'Our Experiment Towards State-of-the-Art Reasoning Model'],
   ];
   const directions = [
-    [
-      'Activity',
-      'Behavior shaping',
-      'How do we steer model behavior?',
-      'Prior Prompt Engineering for Reinforcement Fine-Tuning',
-      'Paper · 2025',
-      'OpenRLHF',
-      'Project',
-    ],
-    [
-      'ChartColumn',
-      'Evaluation',
-      'How do we know what works?',
-      'BenchING',
-      'Benchmark · 2025',
-      'Themis',
-      'Project',
-    ],
-    [
-      'BrainCircuit',
-      'Reasoning models',
-      'How can models reason better?',
-      project,
-      'Project · 2026',
-      paper,
-      'Paper',
-    ],
-    [
-      'Network',
-      'Agentic systems',
-      'How do we put models to work?',
-      workflow,
-      'Essay · 2025',
-      'Typhoon Application Week',
-      'Project',
-    ],
+    ['Activity', 'Behavior shaping', 'How do we steer model behavior?'],
+    ['ChartColumn', 'Evaluation', 'How do we know what works?'],
+    ['BrainCircuit', 'Reasoning models', 'How can models reason better?'],
+    ['Network', 'Agentic systems', 'How do we put models to work?'],
   ];
   const focus = `<div class="focus">${directions.map(([ic, label, question]) => `<div>${plate(ic)}<div><h4>${label}</h4><p>${question}</p></div><svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></div>`).join('')}</div>`;
   const stats = `<div class="stats">${[
@@ -89,11 +57,11 @@ export function mockup(id, dark) {
   const introHome = `<div class="landing"><div>
 <h2>Pittawat<br><em>Taveekitworachai</em></h2><p class="lead-copy">I study how language models acquire and express behavior.</p>
 <p>I’m a PhD student at NTU Singapore and collaborate with AI Singapore.</p>
-<div class="cluster">${button('Explore research')} ${button('About me', 'ArrowUpRight', 'secondary')}</div></div>${portrait}</div>`;
+<div class="cluster">${button('View publications')} ${button('About me', 'ArrowUpRight', 'secondary')}</div></div>${portrait}</div>`;
   const home =
     introHome +
     stats +
-    block('Research focus', focus, 'Open research map') +
+    block('Research focus', focus, 'About me') +
     block(
       'Latest writing',
       `<div class="feature">${image}<div><small>AI · Philosophy</small><h3>${essay}</h3><p>When AI Becomes the Lingua Franca of Understanding</p><b>Read the essay <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></b></div></div>` +
@@ -103,20 +71,6 @@ export function mockup(id, dark) {
           .join(''),
       'All posts'
     );
-  const research =
-    intro('Research', 'Making language models more reliable in practice.', plate('BrainCircuit')) +
-    focus +
-    stats +
-    directions
-      .map(([, label, q, ref, meta, extra, type]) =>
-        block(
-          label,
-          `<p class="lead-copy">${q}</p>` + row(meta, ref) + row(type, extra),
-          'View work'
-        )
-      )
-      .join('') +
-    block('Continue reading', row(articles[0][0], essay), 'Browse the blog');
   const about =
     `<div class="landing bio"><div>
 <h2>About Pete</h2><p class="lead-copy">I study how language models reason and where that reasoning breaks down.</p>
@@ -319,7 +273,7 @@ export function mockup(id, dark) {
     );
   const missing =
     `<div class="missing">${plate('Compass')}<h2>404</h2><h3>Page not found</h3><p>Try a search or return to the homepage.</p><div class="cluster">${button('Go home', 'House')}${button('Search the site', 'Search', 'secondary')}</div></div>` +
-    `<div class="focus">${['Research', 'Writing', 'Projects', 'Publications'].map((s, i) => `<div>${plate(['BrainCircuit', 'BookOpen', 'CodeXml', 'ScrollText'][i])}<h4>${s}</h4><svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></div>`).join('')}</div>`;
+    `<div class="focus">${['Writing', 'Projects', 'Publications', 'Talks'].map((s, i) => `<div>${plate(['BookOpen', 'CodeXml', 'ScrollText', 'Mic'][i])}<h4>${s}</h4><svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></div>`).join('')}</div>`;
   function article(external) {
     const heading = thai
       ? essay + '<br>เมื่อ AI กลายเป็นภาษากลางของความรู้'
@@ -350,7 +304,6 @@ export function mockup(id, dark) {
   }
   const page = {
     home,
-    research,
     about,
     blog,
     topic: blog,

@@ -1,42 +1,21 @@
 /* Feedback for actionable elements; static content stays still. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(
-    .hero-cta-card,
-    .topic-directory a,
-    .series-directory a,
-    .academic-services__entry,
-    .research-index a,
-    .research-archive a,
-    .research-map-theme__start,
-    .research-map-artifact__link
-  ) {
+  :is(.hero-cta-card, .topic-directory a, .series-directory a, .academic-services__entry) {
     transition:
       color var(--motion-duration-fast) var(--motion-spring-settle),
       border-color var(--motion-duration-fast) var(--motion-spring-settle),
       background-color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
-  :is(
-    .hero-cta-card__title,
-    .topic-directory__name,
-    .series-directory h3,
-    .research-index__title,
-    .research-map-artifact__title
-  ) {
+  :is(.hero-cta-card__title, .topic-directory__name, .series-directory h3) {
     transition: color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
   :is(
     .hero-cta-card__arrow,
     .research-practice__link-icon,
-    .research-map-teaser__link > svg:last-child,
     .topic-directory a > svg,
-    .series-directory a > svg,
-    .research-archive__arrow,
-    .research-map-theme__start-icon,
-    .research-map-artifact__arrow,
-    .research-hero__cta > svg,
-    .research-continue > a > svg
+    .series-directory a > svg
   ) {
     translate: var(--editorial-arrow-shift, 0px) 0;
     transition:
@@ -48,14 +27,8 @@
   :is(
     .hero-cta-card,
     .research-practice__link,
-    .research-map-teaser__link,
     .topic-directory a,
-    .series-directory a,
-    .research-archive a,
-    .research-map-theme__start,
-    .research-map-artifact__link,
-    .research-hero__cta,
-    .research-continue > a
+    .series-directory a
   ):focus-visible {
     --editorial-arrow-shift: 3px;
   }
@@ -67,18 +40,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(
-    .hero-cta-card,
-    .research-practice__link,
-    .research-map-teaser__link,
-    .topic-directory a,
-    .series-directory a,
-    .research-archive a,
-    .research-map-theme__start,
-    .research-map-artifact__link,
-    .research-hero__cta,
-    .research-continue > a
-  ):hover {
+  :is(.hero-cta-card, .research-practice__link, .topic-directory a, .series-directory a):hover {
     --editorial-arrow-shift: 3px;
   }
 }

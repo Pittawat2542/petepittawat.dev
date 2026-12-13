@@ -47,7 +47,7 @@ export function DialogPreview({
     };
   }, [root]);
 
-  const resources = ['Projects', 'Research', 'Publications', 'Talks'].map(label => (
+  const resources = ['Projects', 'Publications', 'Talks'].map(label => (
     <Button key={label} variant="soft" href={`/screens/${label.toLowerCase()}/`}>
       {label} <ArrowRight size={16} aria-hidden="true" />
     </Button>

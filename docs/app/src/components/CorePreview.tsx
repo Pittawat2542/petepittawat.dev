@@ -67,7 +67,7 @@ function ButtonExamples() {
     <section className="button-examples">
       <h3>Homepage actions</h3>
       <div className="examples-row">
-        <Button href="/screens/research/">Explore research</Button>
+        <Button href="/screens/publications/">View publications</Button>
         <Button href="/screens/about/" variant="subtle">
           About me
         </Button>
@@ -318,8 +318,8 @@ export function CorePreview({
           placement="pinned"
           items={[
             <Badge key="ai">AI</Badge>,
-            <a key="research" className="blue" href="/screens/research/">
-              Research
+            <a key="publications" className="blue" href="/screens/publications/">
+              Publications
             </a>,
             <Badge key="models">Models</Badge>,
             <Badge key="data">Data</Badge>,
@@ -338,7 +338,7 @@ export function CorePreview({
               items={
                 type === 'Badges'
                   ? ['AI', 'NLP', 'Data', 'Tools'].map(label => <Badge key={label}>{label}</Badge>)
-                  : ['Projects', 'Research', 'Talks'].map(label => (
+                  : ['Projects', 'Publications', 'Talks'].map(label => (
                       <Button
                         key={label}
                         href={'/screens/' + label.toLowerCase() + '/'}

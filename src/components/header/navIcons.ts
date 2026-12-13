@@ -5,7 +5,6 @@ export const navIcons = {
   home: House,
   blog: contentIcons.blog,
   projects: contentIcons.project,
-  research: contentIcons.research,
   publications: contentIcons.publication,
   talks: contentIcons.talk,
   about: CircleUser,

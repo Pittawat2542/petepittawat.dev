@@ -11,17 +11,6 @@ export const screens = [
     desktop: 3287,
   },
   {
-    id: 'research',
-    category: 'Overview',
-    name: 'Research',
-    path: '/research/',
-    summary:
-      'Pair each research question with a starting point, then group related papers, projects and talks.',
-    parts: ['Container', 'ItemList'],
-    mobile: 7155,
-    desktop: 4679,
-  },
-  {
     id: 'about',
     category: 'Overview',
     name: 'About',
