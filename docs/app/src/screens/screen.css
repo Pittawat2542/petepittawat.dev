@@ -436,18 +436,6 @@ p {
   max-width: var(--content-width);
   margin: auto;
 }
-#mock .site-footer .site-rule {
-  height: 1px;
-}
-#mock .site-footer__group h2 {
-  font-size: var(--type-field);
-  font-weight: 600;
-  letter-spacing: normal;
-}
-#mock .site-footer__bottom p {
-  margin: 0;
-  color: var(--text-muted);
-}
 #mock .site-footer a {
   text-decoration: none;
 }

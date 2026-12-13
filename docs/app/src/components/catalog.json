@@ -227,8 +227,8 @@
     "category": "Navigation",
     "source": "src/components/layout/core/Footer.astro",
     "before": "The footer centers the site identity and profile links above copyright and webring details.",
-    "after": "Group Google Scholar and ORCID under Research, with GitHub, LinkedIn and Instagram under Elsewhere. Keep the Thai Webring and copyright below the separator.",
-    "usage": "Use small Subtle buttons with a BrandIcon and a visible profile name. The desktop rows become two columns on phones. Hover or focus a desktop link to reveal its external arrow."
+    "after": "Keep the Browline mark and copyright on the left. Align Thai Webring and Back to top on the right, including on smaller screens.",
+    "usage": "Link to Get in touch only on pages without Contact. Hover the glasses for a blink. Click Back to top to scroll smoothly. Keyboard activation, reduced motion and paused motion return immediately."
   },
   {
     "id": "ScrollTop",
@@ -236,7 +236,7 @@
     "category": "Navigation",
     "source": "src/components/layout/blog/ScrollTop.astro",
     "before": "A floating up arrow appears after the reader scrolls down 200 pixels.",
-    "after": "Scroll down more than 200 pixels to reveal the button. Activate it to return to the top.",
+    "after": "Scroll down more than 200 pixels to reveal the button. It hides when the footer enters view so only one return control remains.",
     "previewWidth": 480
   },
   {

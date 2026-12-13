@@ -245,27 +245,24 @@ test('About renders basic cards without media wrappers or hydration', async t =>
   }
 });
 
-test('About and footer social links use small decorative brand marks', async t => {
+test('About social links use small decorative brand marks', async t => {
   const page = await open(t, '/about/');
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const selector of ['.about-hero__social-link', '.site-footer__social-link']) {
-      const links = page.locator(selector);
-      assert.ok(await links.count());
-      assert.ok(
-        await links.evaluateAll(items =>
-          items.every(link => {
-            const mark = link.querySelector(
-              '.brand-icon[data-size="sm"] > svg[aria-hidden="true"]'
-            );
-            if (!mark) return false;
-            const { width, height } = mark.getBoundingClientRect();
-            return width === 16 && height === 16;
-          })
-        ),
-        selector
-      );
-    }
+    const selector = '.about-hero__social-link';
+    const links = page.locator(selector);
+    assert.ok(await links.count());
+    assert.ok(
+      await links.evaluateAll(items =>
+        items.every(link => {
+          const mark = link.querySelector('.brand-icon[data-size="sm"] > svg[aria-hidden="true"]');
+          if (!mark) return false;
+          const { width, height } = mark.getBoundingClientRect();
+          return width === 16 && height === 16;
+        })
+      ),
+      selector
+    );
   }
 });
 
@@ -473,16 +470,18 @@ test('search, focus trapping and mobile archive layout', async t =>
 
 test('Browline links work without JavaScript and use Pittawat Blue', async t => {
   const page = await open(t, '/blog/', 1024, { javaScriptEnabled: false });
-  for (const region of ['header', 'footer']) {
-    const link = page.locator(region + ' a.site-logo-link');
-    assert.equal(await link.getAttribute('href'), '/');
-    const mark = link.locator('svg.site-logo');
-    assert.ok(await mark.isVisible());
-    assert.equal(await mark.locator('.letter path:visible').count(), 2);
-    const fill = await mark.locator('rect').evaluate(tile => getComputedStyle(tile).fill);
-    assert.equal(fill, 'rgb(44, 97, 206)');
-  }
-  assert.equal(await page.locator('footer .site-logo__title').innerText(), 'petepittawat.dev');
+  const link = page.locator('header a.site-logo-link');
+  assert.equal(await link.getAttribute('href'), '/');
+  const mark = link.locator('svg.site-logo');
+  assert.ok(await mark.isVisible());
+  assert.equal(await mark.locator('.letter path:visible').count(), 2);
+  const fill = await mark.locator('rect').evaluate(tile => getComputedStyle(tile).fill);
+  assert.equal(fill, 'rgb(44, 97, 206)');
+  const home = page.locator('.site-footer .home');
+  assert.equal(await home.getAttribute('href'), '/');
+  assert.ok(await home.locator('img').evaluate(img => img.naturalWidth > 0));
+  await page.locator('.site-footer__top').click();
+  await page.waitForFunction(() => scrollY === 0);
   await page.locator('header a.site-logo-link').press('Enter');
   await page.waitForURL('/');
 });
@@ -1991,50 +1990,85 @@ test('mobile menu transitions only for pointer input with motion enabled', async
   assert.equal(await menu.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
 });
 
-test('Footer groups profiles and keeps the return control above the footer', async t => {
-  const page = await open(t, '/blog/');
+test('Utility footer keeps localized links aligned and hands off the floating control', async t => {
+  const page = await open(t, '/');
   const footer = page.locator('.site-footer');
-  const groups = footer.locator('nav');
-  const buttons = 'a[data-variant="subtle"][data-size="sm"]';
-  assert.deepEqual(await groups.first().locator(buttons).allInnerTexts(), [
-    'Google Scholar',
-    'ORCID',
-  ]);
-  assert.deepEqual(await groups.last().locator(buttons).allInnerTexts(), [
-    'GitHub',
-    'LinkedIn',
-    'Instagram',
-  ]);
-  await footer.locator('.site-footer__social-link').first().hover();
-  assert.equal(
-    await footer
-      .locator('.site-footer__social-link > svg')
-      .first()
-      .evaluate(el => getComputedStyle(el).opacity),
-    '1'
-  );
-  for (const width of [1200, 899, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 844 });
-    if (width === 320) await page.goto('/th/blog/agentic-workflows/');
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
-    });
-    const top = page.locator('[data-scroll-top][data-visible="true"]');
-    await top.waitFor();
-    const box = await top.boundingBox();
-    assert.ok(box.y + box.height <= (await footer.boundingBox()).y);
-    assert.ok(await footer.evaluate(el => el.scrollWidth <= el.clientWidth));
-    const research = await groups.first().boundingBox();
-    const elsewhere = await groups.last().boundingBox();
-    if (width <= 768) assert.ok(research.x + research.width <= elsewhere.x);
-    else assert.ok(research.y + research.height <= elsewhere.y);
-    assert.ok(
-      await footer
-        .locator('a[href="https://webring.wonderful.software#petepittawat.dev"] img')
-        .evaluate(img => img.naturalWidth > 0)
-    );
+  for (const home of ['/', '/th/']) {
+    const thai = home === '/th/';
+    for (const path of [home, thai ? '/th/blog/agentic-workflows/' : '/blog/']) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const contact = footer.locator('a[href$="#contact"]');
+      assert.equal(await contact.count(), path === home ? 0 : 1);
+      if (path === home) assert.equal(await page.locator('#contact a').count(), 5);
+      else assert.equal(await contact.getAttribute('href'), home + '#contact');
+      assert.equal(await footer.locator('.home').getAttribute('href'), home);
+      assert.equal(
+        await footer.locator('.site-footer__top').innerText(),
+        thai ? 'กลับขึ้นด้านบน' : 'Back to top'
+      );
+      assert.equal(
+        await footer.locator('.webring').innerText(),
+        thai ? 'วงแหวนเว็บไทย' : 'Thai Webring'
+      );
+      assert.ok(
+        await footer.locator('img').evaluateAll(imgs => imgs.every(img => img.naturalWidth > 0))
+      );
+      for (const light of [true, false]) {
+        await page.evaluate(
+          light => document.documentElement.classList.toggle('light', light),
+          light
+        );
+        for (const width of [320, 390, 600, 768, 800, 801, 1024, 1200]) {
+          await page.setViewportSize({ width, height: 844 });
+          const valid = await footer.evaluate(el => {
+            const box = e => e.getBoundingClientRect();
+            const row = box(el.querySelector('.site-footer__main'));
+            const links = [...el.querySelectorAll('a')].map(box);
+            return (
+              el.scrollWidth <= el.clientWidth &&
+              links.every(
+                r =>
+                  r.width >= 44 &&
+                  r.height >= 44 &&
+                  r.left >= row.left - 1 &&
+                  r.right <= row.right + 1
+              ) &&
+              Math.abs(links[0].left - row.left) < 1 &&
+              Math.abs(links.at(-1).right - row.right) < 1
+            );
+          });
+          assert.ok(valid, path + ' ' + width + ' light=' + light);
+        }
+      }
+      await page.evaluate(() => window.scrollTo(0, 500));
+      await page.locator('[data-scroll-top][data-visible="true"]').waitFor();
+      await footer.scrollIntoViewIfNeeded();
+      await page.locator('[data-scroll-top][inert]').waitFor({ state: 'attached' });
+      await footer.locator('.site-footer__top').click();
+      assert.equal(await page.evaluate(() => scrollY), 0);
+      assert.ok(await page.locator('#site-header .site-logo-link:focus').count());
+    }
   }
+});
+
+test('Utility footer peeks on hover and honors keyboard and motion preferences', async t => {
+  const page = await open(t, '/', 1200, { reducedMotion: 'no-preference' });
+  const logo = page.locator('.site-footer .home');
+  const top = page.locator('.site-footer__top');
+  const animation = () => logo.evaluate(el => getComputedStyle(el, '::before').animationName);
+  await logo.hover();
+  assert.match(await animation(), /browline-peek/);
+  await top.click();
+  assert.ok(await top.locator('svg').evaluate(el => el.getAnimations().length > 0));
+  await page.waitForFunction(() => scrollY === 0);
+  await top.scrollIntoViewIfNeeded();
+  await top.press('Enter');
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await logo.hover();
+  assert.equal(await animation(), 'none');
+  assert.equal(await logo.evaluate(el => getComputedStyle(el, '::after').opacity), '1');
 });
 
 test('site search retries a failed index request without losing the query', async t => {

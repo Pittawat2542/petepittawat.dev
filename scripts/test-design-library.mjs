@@ -465,7 +465,10 @@ test('approved form, archive, footer and search decisions link to the interactiv
     'SearchModal',
   ].entries()) {
     const heading = page.locator('[id="' + (13 + index) + '--' + name.toLowerCase() + '"]');
-    assert.equal(await heading.locator('+ p a').getAttribute('href'), '/components/' + name + '/');
+    assert.equal(
+      await heading.locator('+ p a[href^="/components/"]').getAttribute('href'),
+      '/components/' + name + '/'
+    );
   }
 });
 
@@ -2079,12 +2082,19 @@ test('Footer previews both layouts and languages from legacy links', async t => 
     page.frameLocator('iframe[title="' + size + ' Footer"]')
   );
   for (const preview of previews) {
-    await preview.getByRole('navigation', { name: 'Research' }).waitFor();
-    assert.equal(await preview.locator('.site-footer__social-link').count(), 5);
+    await preview.getByRole('link', { name: 'Back to top' }).waitFor();
+    assert.equal(
+      await preview.getByRole('link', { name: 'Get in touch' }).getAttribute('href'),
+      '/#contact'
+    );
   }
   await button(page, 'ไทย').click();
   for (const preview of previews) {
-    await preview.getByRole('navigation', { name: 'งานวิจัย' }).waitFor();
+    await preview.getByRole('link', { name: 'กลับขึ้นด้านบน' }).waitFor();
+    assert.equal(
+      await preview.getByRole('link', { name: 'ติดต่อผม' }).getAttribute('href'),
+      '/th/#contact'
+    );
   }
   await visit(page, '/components/FooterWebringLink/');
   await page.waitForURL('**/components/Footer/');
