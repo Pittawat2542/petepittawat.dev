@@ -9,7 +9,7 @@ import {
   Type,
 } from 'lucide-react';
 import SearchInput from '@/components/ui/interaction/SearchInput';
-import BlogLanguageSwitcher from '@/components/ui/blog/BlogLanguageSwitcher';
+import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
 import { allowsMultiple, dateOrder, listingOptions } from '@/lib/listing';
 import type { ListingItem } from '@/lib/listing';
 
@@ -33,22 +33,13 @@ export default function ArchiveToolbar({
         {kind === 'blog' ? (
           <div className="archive-switch">
             <Languages aria-hidden="true" size={16} />
-            <BlogLanguageSwitcher
+            <SegmentedControl
               ariaLabel="Select blog language"
-              onSelect={() => {}}
+              dataAttribute="data-locale"
+              value="en"
               options={[
-                {
-                  locale: 'en',
-                  label: 'English',
-                  available: true,
-                  isActive: true,
-                },
-                {
-                  locale: 'th',
-                  label: 'ภาษาไทย',
-                  available: true,
-                  isActive: false,
-                },
+                { value: 'en', label: 'EN', lang: 'en', ariaLabel: 'English' },
+                { value: 'th', label: 'ไทย', lang: 'th', ariaLabel: 'ภาษาไทย' },
               ]}
             />
           </div>
@@ -59,37 +50,27 @@ export default function ArchiveToolbar({
             </span>
             <CalendarDays aria-hidden="true" size={16} />
             <Type aria-hidden="true" size={16} />
-            <div className="compact-switch" role="group" aria-label="Sort by">
-              {['Date', 'Title'].map(label => (
-                <Button
-                  key={label}
-                  type="button"
-                  variant="subtle"
-                  aria-pressed={label === 'Date'}
-                  data-sort-by={label.toLowerCase()}
-                >
-                  {label}
-                </Button>
-              ))}
-            </div>
+            <SegmentedControl
+              ariaLabel="Sort by"
+              value="date"
+              dataAttribute="data-sort-by"
+              options={[
+                { value: 'date', label: 'Date' },
+                { value: 'title', label: 'Title' },
+              ]}
+            />
           </div>
         )}
 
         <div className="archive-switch">
           <ArrowDownWideNarrow aria-hidden="true" size={16} />
-          <div className="compact-switch archive-sort" role="group" aria-label="Sort results">
-            {dateOrder.map(({ value, label }) => (
-              <Button
-                key={value}
-                type="button"
-                variant="subtle"
-                aria-pressed={value === 'newest'}
-                data-order={value}
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
+          <SegmentedControl
+            className="archive-sort"
+            ariaLabel="Sort results"
+            value="newest"
+            dataAttribute="data-order"
+            options={dateOrder}
+          />
         </div>
       </div>
       <Button

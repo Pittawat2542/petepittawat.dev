@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, BookOpen, Calendar, Clock3 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Tag } from '../core/Tag';
-import CardCover from './CardCover';
+import Cover from './Cover';
 import { blogCardSpec } from '@/lib/card-visual';
 import { Badge } from '@/components/ui/core/badge';
 import { getBlogCoverCssVariables, resolveBlogCoverSpec } from '@/lib/blog-cover';
@@ -139,7 +139,7 @@ export function BlogCard({
         media={
           !compact && (
             <div className="card-art">
-              <CardCover spec={blogCardSpec(getBlogTranslationKey(post))} priority={featured} />
+              <Cover spec={blogCardSpec(getBlogTranslationKey(post))} priority={featured} />
             </div>
           )
         }

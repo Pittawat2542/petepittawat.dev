@@ -50,8 +50,8 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 48);
-  assert.equal(new Set(components.map(c => c.category)).size, 11);
+  assert.equal(components.length, 46);
+  assert.equal(new Set(components.map(c => c.category)).size, 10);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
   assert.equal(readdirSync(dist + '/assets/screen-previews').length, 43);
@@ -619,10 +619,24 @@ test('touch switch drags can be cancelled without toggling', async t => {
   assert.equal(await track.getAttribute('aria-checked'), 'false');
 });
 
+test('legacy blog components lead to shared controls and artwork', async t => {
+  const page = await open(t, '/components/BlogLanguageSwitcher/?mode=new');
+  await page.waitForURL('**/components/SegmentedControl/?mode=new');
+  const control = page.getByRole('group', { name: 'Select language' });
+  await control.getByRole('button', { name: 'ภาษาไทย' }).click();
+  assert.equal(await control.getByRole('button', { pressed: true }).innerText(), 'ไทย');
+  for (const legacy of ['BlogCover', 'BlogCoverBackground', 'BlogCoverDecorations']) {
+    await page.goto('/components/' + legacy + '/?mode=new');
+    await page.waitForURL('**/components/Cover/?mode=new');
+    await page.frameLocator('.stage.new iframe').locator('.card-cover img').waitFor();
+  }
+});
+
 test('Layout and Cards have separate galleries and preserve old links', async t => {
   const page = await open(t, '/components/?category=Container', 390);
   const labels = [
     'Card',
+    'Cover',
     'Blog card',
     'Collection card',
     'Project card',

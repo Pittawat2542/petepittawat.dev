@@ -250,7 +250,7 @@ export default async function verifyStaticUi(page) {
   });
   await check('language switching preserves featured presentation and URL preference', async () => {
     await page.goto(`${origin}/blog/?lang=en`);
-    await page.locator('.language-switcher__track').hover();
+    await page.locator('.segmented-control:has([data-locale])').hover();
     await page.locator('[data-locale="th"]').click();
     await page.waitForFunction(
       () =>

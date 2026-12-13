@@ -18,10 +18,8 @@ import Callout from '@/components/content/Callout';
 import FormattedDate from '@/components/content/FormattedDate';
 import RelatedPosts from '@/components/content/RelatedPosts';
 import Figure from '@/components/mdx/Figure';
-import BlogCover from '@/components/ui/blog/BlogCover';
-import { BlogCoverBackground } from '@/components/ui/blog/BlogCoverBackground';
-import { BlogCoverDecorations } from '@/components/ui/blog/BlogCoverDecorations';
-import { resolveBlogCoverSpec, getBlogCoverCssVariables } from '@/lib/blog-cover';
+import Cover from '@/components/ui/cards/Cover';
+import { blogCardSpec } from '@/lib/card-visual';
 import { AuthorList } from '@/components/ui/publication/AuthorList';
 import PublicationMeta from '@/components/ui/publication/PublicationMeta';
 import { paper, project, talk } from '../../../components/records';
@@ -56,7 +54,7 @@ const nextPost = english.find(post => post.data.externalUrl);
 if (!current || !nextPost) throw new Error('Expected local and external blog examples');
 const { pubDate, excerpt, title, tags } = current.data;
 const { readingTimeMin } = estimateReadingMetrics(current.body);
-const spec = resolveBlogCoverSpec({ ...current.data, lang: 'en' });
+const spec = blogCardSpec(current.data.translationId);
 
 const authors = paper.authors;
 const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
@@ -84,7 +82,9 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
           {[current, nextPost].map(post => (
             <section class="reveal grid gap-6 py-6">
               <h2 class="type-card-title">{post.data.title}</h2>
-              <BlogCover variant="card" {...post.data} lang="en" />
+              <div class="aspect-[1200/630]">
+                <Cover spec={blogCardSpec(post.data.translationId)} />
+              </div>
               <p>{post.data.excerpt}</p>
             </section>
           ))}
@@ -106,7 +106,12 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
       {id === 'ArticleBrief' && <ArticleBrief excerpt={excerpt} />}
       {id === 'ArticleMeta' && <ArticleMeta pubDate={pubDate} readingTimeMin={readingTimeMin} />}
       {id === 'ArticleHero' && (
-        <ArticleHero {...current.data} lang="en" readingTimeMin={readingTimeMin} />
+        <ArticleHero
+          translationKey={current.data.translationId}
+          {...current.data}
+          lang="en"
+          readingTimeMin={readingTimeMin}
+        />
       )}
       {id === 'ArticleTagList' && <ArticleTagList tags={tags} />}
       {id === 'ArticleRail' && (
@@ -152,15 +157,9 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
           <PublicationMeta item={paper} showType />
         </div>
       )}
-      {id === 'BlogCover' && <BlogCover spec={spec} variant="card" />}
-      {['BlogCoverBackground', 'BlogCoverDecorations'].includes(id) && (
-        <div
-          class="blog-cover-root relative isolate aspect-[1200/630] w-full overflow-hidden rounded-xl bg-slate-900 text-white"
-          data-variant="card"
-          style={getBlogCoverCssVariables(spec.theme)}
-        >
-          {id === 'BlogCoverBackground' && <BlogCoverBackground variant="card" />}
-          {id === 'BlogCoverDecorations' && <BlogCoverDecorations spec={spec} variant="card" />}
+      {id === 'Cover' && (
+        <div class="aspect-[1200/630] overflow-hidden rounded-xl">
+          <Cover spec={spec} />
         </div>
       )}
     </main>

@@ -34,7 +34,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card-art > :is(.blog-cover-root, .card-cover) {
+  .card-art > .card-cover {
     scale: var(--card-cover-scale, 1);
     transition: scale var(--motion-duration-slow) var(--motion-spring-settle);
   }

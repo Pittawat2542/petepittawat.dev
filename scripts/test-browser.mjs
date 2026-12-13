@@ -92,7 +92,7 @@ test('site actions use one approved Button variant', async t => {
       const controls = document.querySelectorAll('button, [role="button"], a.site-button');
       return [...controls]
         .filter(el => {
-          if (el.matches('[role="combobox"], .language-switcher__option')) return false;
+          if (el.matches('[role="combobox"], [data-locale]')) return false;
           return (
             !el.classList.contains('site-button') ||
             ['primary', 'soft', 'subtle'].filter(name =>
@@ -188,7 +188,12 @@ test('article tags are navigable links and card badges are static labels', async
   const hover = await linked.evaluate(feedback);
   // The tag travels with the hero card, so measure their combined movement.
   await linked.evaluate(async el => {
-    await Promise.all(el.closest('.card-surface').getAnimations().map(a => a.finished));
+    await Promise.all(
+      el
+        .closest('.card-surface')
+        .getAnimations()
+        .map(a => a.finished)
+    );
   });
   assert.equal((await linked.boundingBox()).y, top - 3);
   assert.notEqual(hover[1], 'none');
@@ -1457,7 +1462,7 @@ test('homepage cards align their headings and actions across the row', async t =
 
 test('Search First pairs language with sort and the live count with search', async t => {
   const page = await open(t, '/blog/?lang=en');
-  const track = page.locator('.language-switcher__track');
+  const track = page.locator('.segmented-control:has([data-locale])');
   const english = track.getByRole('button', { name: 'English' });
   const thai = track.getByRole('button', { name: 'ภาษาไทย' });
   for (const width of [1440, 960, 390, 320]) {
@@ -1506,8 +1511,8 @@ test('Search First pairs language with sort and the live count with search', asy
   assert.equal(await english.innerText(), 'EN');
   assert.equal(await thai.innerText(), 'ไทย');
   await thai.press('Enter');
-  await track.locator('[aria-current=true][data-locale=th]').waitFor();
-  assert.equal(await english.getAttribute('aria-current'), null);
+  await track.locator('[aria-pressed=true][data-locale=th]').waitFor();
+  assert.equal(await english.getAttribute('aria-pressed'), 'false');
 });
 
 test('archive reveals each switch independently on hover and keyboard focus', async t => {
@@ -1572,18 +1577,18 @@ test('archive controls use the shared springs and respect motion changes', async
         const style = getComputedStyle(element, pseudo);
         return [style.transitionDuration, style.transitionTimingFunction];
       }, pseudo);
-  const spring = await timing('.language-switcher__track', '::before');
+  const spring = await timing('.segmented-control:has([data-locale])', '::before');
   assert.equal(spring[0], '0.24s');
   assert.match(spring[1], /^linear\(.*1\.02/);
   const cover = await timing('.blog-card .card-cover');
   assert.equal(cover[0], '0.3s');
   assert.match(cover[1], /^linear\(/);
   assert.doesNotMatch(cover[1], /1\.0[1-9]/);
-  await page.locator('.language-switcher__track').hover();
+  await page.locator('.segmented-control:has([data-locale])').hover();
   await page.locator('[data-locale="th"]').click();
   await page.waitForFunction(
     () =>
-      getComputedStyle(document.querySelector('.language-switcher__track'), '::before')
+      getComputedStyle(document.querySelector('.segmented-control:has([data-locale])'), '::before')
         .transform === 'none'
   );
   await page.locator('[data-featured-list] [href^="/th/blog/"]').waitFor();

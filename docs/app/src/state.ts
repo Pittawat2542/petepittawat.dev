@@ -58,6 +58,7 @@ export function useLibrary() {
     () => false
   );
   const params = new URLSearchParams(search);
+  if (params.get('category') === 'Blog') params.delete('category');
   if (params.get('category') === 'Container') params.set('category', 'Cards');
   function update(key: string, value: string, replace = false) {
     const next = new URL(window.location.href);

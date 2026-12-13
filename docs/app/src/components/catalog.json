@@ -62,12 +62,12 @@
     "previewWidth": 450
   },
   {
-    "id": "BlogLanguageSwitcher",
-    "title": "BlogLanguageSwitcher",
-    "category": "Blog",
-    "source": "src/components/ui/blog/BlogLanguageSwitcher.tsx",
+    "id": "SegmentedControl",
+    "title": "Segmented control",
+    "category": "Core UI",
+    "source": "src/components/ui/core/SegmentedControl.tsx",
     "before": "The toolbar and reading rail show active, available and unavailable translations.",
-    "after": "Keep EN and ไทย side by side. A short underline marks the current language. Each option retains a full language name for screen readers."
+    "after": "Use buttons for a single choice such as sort order. Use links to navigate between translations. Underline the active choice and keep unavailable options visible."
   },
   {
     "id": "Input",
@@ -308,6 +308,15 @@
     "usage": "Use a basic card to group content. Link the whole card when it has one destination. For several actions, use an article with separate controls. Use Badge for metadata, a description list for paired facts and Separator for a divider."
   },
   {
+    "id": "Cover",
+    "title": "Cover",
+    "category": "Cards",
+    "source": "src/components/ui/cards/Cover.tsx",
+    "before": "Hero and card covers use supplied images or generated graphics with optional text.",
+    "after": "Cards and article headers share generated artwork in light and dark themes. An article can supply a responsive image instead.",
+    "previewWidth": 560
+  },
+  {
     "id": "BlogCard",
     "title": "Blog card",
     "usage": "Compare the same article across three layouts. Try English and Thai articles, generated covers and series badges. Hover anywhere on a card to move the reading arrow.",
@@ -352,33 +361,6 @@
     "before": "Artwork, type, year, authors, venue, tags and links surround the paper title.",
     "after": "Show up to three authors in full. For longer lists, keep the first author and highlight Pittawat in publication order. Open details for the full byline, abstract and resources.",
     "galleryWidth": 450
-  },
-  {
-    "id": "BlogCover",
-    "title": "BlogCover",
-    "category": "Blog",
-    "source": "src/components/ui/blog/BlogCover.tsx",
-    "before": "Hero and card covers use supplied images or generated graphics with optional text.",
-    "after": "Show the supplied cover image or a generated background behind the article heading.",
-    "previewWidth": 560
-  },
-  {
-    "id": "BlogCoverBackground",
-    "title": "BlogCoverBackground",
-    "category": "Blog",
-    "source": "src/components/ui/blog/BlogCoverBackground.tsx",
-    "before": "Layered gradients and a tilted grid form the background of generated covers.",
-    "after": "Layer gradients and a grid using colors from the cover theme.",
-    "previewWidth": 560
-  },
-  {
-    "id": "BlogCoverDecorations",
-    "title": "BlogCoverDecorations",
-    "category": "Blog",
-    "source": "src/components/ui/blog/BlogCoverDecorations.tsx",
-    "before": "Each generated cover uses a repeatable arrangement of SVG shapes based on its theme.",
-    "after": "Generate repeatable SVG shapes from the cover theme.",
-    "previewWidth": 560
   },
   {
     "id": "ArticleHero",

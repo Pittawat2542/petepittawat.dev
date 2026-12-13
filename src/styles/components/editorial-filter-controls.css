@@ -1,4 +1,4 @@
 /* Editorial filter controls entrypoint. Keep this file import-only. */
 
 @import './editorial-toolbar-controls.css';
-@import './editorial-language-switcher.css';
+@import './archive-switches.css';

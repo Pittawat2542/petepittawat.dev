@@ -1,7 +1,7 @@
 import { SearchPreview } from './components/SearchPreview';
 import { NavbarPreview } from './components/NavbarPreview';
 import { ArchivePreview } from './components/ArchivePreview';
-import BlogLanguageSwitcher from '../../../src/components/ui/blog/BlogLanguageSwitcher';
+import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Bookmark, Check, MousePointer2, Search, Star } from 'lucide-react';
 import { CollectionPreview } from './components/CollectionPreview';
@@ -104,17 +104,18 @@ function FoundationArt({ id, old }: { id: string; old: boolean }) {
     </div>
   );
 }
-function LanguagePreview({ sample, detail }: { sample: string; detail: boolean }) {
-  const [active, setActive] = useState<'en' | 'th'>('en');
+function SegmentedPreview({ sample, detail }: { sample: string; detail: boolean }) {
+  const [active, setActive] = useState('en');
   return (
     <div id={detail ? 'comparison' : undefined} className="stages" inert={!detail}>
       <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: sample }} />
       <div className="stage new">
-        <BlogLanguageSwitcher
-          ariaLabel="Select blog language"
+        <SegmentedControl
+          ariaLabel="Select language"
+          value={active}
           options={[
-            { locale: 'en', label: 'English', available: true, isActive: active === 'en' },
-            { locale: 'th', label: 'ภาษาไทย', available: true, isActive: active === 'th' },
+            { value: 'en', label: 'EN', lang: 'en', ariaLabel: 'English' },
+            { value: 'th', label: 'ไทย', lang: 'th', ariaLabel: 'ภาษาไทย' },
           ]}
           onSelect={setActive}
         />
@@ -201,8 +202,8 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
         <SearchPreview state={state} sample={sample} />
       ) : detail && entry.id === 'Navbar' ? (
         <NavbarPreview dark={state.dark} />
-      ) : entry.id === 'BlogLanguageSwitcher' && sample ? (
-        <LanguagePreview sample={sample} detail={Boolean(detail)} />
+      ) : entry.id === 'SegmentedControl' && sample ? (
+        <SegmentedPreview sample={sample} detail={Boolean(detail)} />
       ) : detail && entry.category === 'Archives' && sample ? (
         <ArchivePreview
           key={entry.id}

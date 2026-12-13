@@ -75,8 +75,7 @@ export function createLocaleController(
     locale = next;
     for (const button of buttons) {
       const selected = button.dataset['locale'] === locale;
-      if (selected) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
+      button.setAttribute('aria-pressed', String(selected));
     }
     setStoredBlogLocalePreference(locale);
     status.hidden = true;

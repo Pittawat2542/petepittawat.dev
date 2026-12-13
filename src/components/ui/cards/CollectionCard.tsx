@@ -6,7 +6,7 @@ import { ItemList } from '../core/ItemList';
 import { ResourceIcon } from '../icons/ResourceIcon';
 import { Button } from '../navigation/Button';
 import Card from './Card';
-import CardCover from './CardCover';
+import Cover from './Cover';
 import CardDetailsTemplate, { type CardDetailsTemplateSection } from './CardDetailsTemplate';
 import '@/styles/components/collection-card.css';
 
@@ -86,7 +86,7 @@ export default function CollectionCard({
       className={`collection-card ${kind.toLowerCase()}-card`}
       media={
         <div className="card-art">
-          <CardCover spec={cover} priority={featured} />
+          <Cover spec={cover} priority={featured} />
         </div>
       }
       mediaBadges={<Badge>{kind}</Badge>}

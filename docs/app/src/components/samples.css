@@ -1638,7 +1638,7 @@
   }
 }
 
-.specimen .language-switcher__track {
+.specimen .segmented-control {
   --text-primary: var(--brand-on-background);
   --text-muted: var(--brand-muted);
   --accent: var(--brand-link);

@@ -38,7 +38,7 @@ export const screens = [
     name: 'Blog',
     path: '/blog/',
     summary: 'Pair language and sort with the title. Show the live post count beside search.',
-    parts: ['Container', 'Archive', 'ArchiveToolbar', 'BlogCard', 'BlogLanguageSwitcher'],
+    parts: ['Container', 'Archive', 'ArchiveToolbar', 'BlogCard', 'Cover', 'SegmentedControl'],
     mobile: 2532,
     desktop: 1990,
   },
@@ -49,7 +49,14 @@ export const screens = [
     path: '/blog/the-common-language-of-knowledge/',
     summary:
       'Separate the cover from the title and let readers switch languages next to the summary.',
-    parts: ['ArticleHero', 'ArticleBrief', 'ArticleRail', 'ArticleBody'],
+    parts: [
+      'ArticleHero',
+      'Cover',
+      'SegmentedControl',
+      'ArticleBrief',
+      'ArticleRail',
+      'ArticleBody',
+    ],
     mobile: 1450,
     desktop: 1160,
   },
@@ -60,7 +67,7 @@ export const screens = [
     path: '/th/blog/the-common-language-of-knowledge/',
     summary:
       'Localize navigation, date and reading time. Give Thai text room above and below each line.',
-    parts: ['BlogPostPage', 'ArticleMeta', 'FormattedDate', 'BlogLanguageSwitcher'],
+    parts: ['BlogPostPage', 'Cover', 'ArticleMeta', 'FormattedDate', 'SegmentedControl'],
     mobile: 1540,
     desktop: 1160,
   },

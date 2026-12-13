@@ -116,9 +116,8 @@ const schema = generateBlogPostSchema({
   <div class="article-container">
     <ArticleHero
       title={title}
-      excerpt={excerpt}
+      translationKey={languageState.key}
       lang={lang}
-      slug={slug}
       tags={tags}
       pubDate={pubDate}
       coverImage={coverImage}

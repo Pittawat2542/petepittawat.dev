@@ -1,3 +1,4 @@
+export { SegmentedControl } from './SegmentedControl';
 export { ItemList } from './ItemList';
 export { Badge } from './badge';
 export {
