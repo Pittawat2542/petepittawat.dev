@@ -276,7 +276,7 @@ Follow the header directly with the Spotlight cards from decision 30. Omit the i
 
 ## 32 · ResearchInterestCard
 
-Approved on 14 December 2026. Use A · Diagrams. Keep three equal cards in one row, with a muted diagram above each topic and question. At widths of 580px or less, let the row scroll horizontally with snap points and show part of the next card.
+Approved on 14 December 2026. Use A · Diagrams. Keep three equal cards in one row, with a muted diagram above each topic and question. At section widths of 580px or less, stack three compact horizontal cards. Center each diagram on the left with the topic and question on the right. Show all three cards without horizontal scrolling.
 
 - **Behavior shaping** — How can models learn useful new behaviors while preserving the ones they already have?
 - **Test-time scaling** — How can models balance exploration and exploitation on a fixed compute budget?

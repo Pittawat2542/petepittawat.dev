@@ -44,7 +44,7 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [31 · SelectedWorkSection](/philosophy/decisions/#31--selectedworksection) was approved on 14 December 2026. Place All publications and All projects in the section header above the Spotlight cards.
 
-[32 · ResearchInterestCard](/philosophy/decisions/#32--researchinterestcard) was approved on 14 December 2026. Keep Behavior shaping, Test-time scaling and Evaluation in one row with a diagram and a question each.
+[32 · ResearchInterestCard](/philosophy/decisions/#32--researchinterestcard) was approved on 14 December 2026. Show the three research interests in one row on wide screens. On mobile, stack compact cards with each diagram to the left of its topic and question.
 
 [33 · ResearchInterestsSection](/philosophy/decisions/#33--researchinterestssection) was approved on 14 December 2026. Place About me in the section header above the three diagram cards.
 

@@ -215,15 +215,24 @@ details[open] .question {
 }
 @container (max-width:580px) {
   .tiles .grid {
-    grid-template-columns: repeat(3, 85%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 10px;
-    scrollbar-width: thin;
+    grid-template-columns: minmax(0, 1fr);
   }
   .tiles .interest {
-    scroll-snap-align: start;
-    padding: 18px;
+    grid-template-columns: clamp(64px, 24cqw, 128px) minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 16px;
+  }
+  .tiles .illustration {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    height: auto;
+    margin: 0;
+  }
+  .tiles .illustration :is(path, circle) {
+    vector-effect: non-scaling-stroke;
+  }
+  .tiles .example {
+    grid-column: 1 / -1;
   }
 }
 @container (max-width:700px) {
@@ -265,7 +274,13 @@ details[open] .question {
   }
   .tiles .interest {
     padding: 12px;
-    gap: 8px;
+    column-gap: 12px;
+  }
+  .tiles .area {
+    font-size: 17px;
+  }
+  .tiles .question {
+    font-size: 15px;
   }
   .questions .question {
     font-size: 19px;
