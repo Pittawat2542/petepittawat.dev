@@ -88,11 +88,14 @@ test('site actions use one approved Button variant', async t => {
   const page = await open(t, '/');
   async function checkButtons() {
     const exceptions = await page.evaluate(() => {
-      // Menu controls and segmented language options have their own interaction patterns.
+      // Comboboxes and segmented options have their own interaction patterns.
       const controls = document.querySelectorAll('button, [role="button"], a.site-button');
       return [...controls]
         .filter(el => {
-          if (el.matches('[role="combobox"], [data-locale]')) return false;
+          if (
+            el.matches('[role="combobox"], .segmented-control[role="group"] > button[aria-pressed]')
+          )
+            return false;
           return (
             !el.classList.contains('site-button') ||
             ['primary', 'soft', 'subtle'].filter(name =>
@@ -113,6 +116,8 @@ test('site actions use one approved Button variant', async t => {
   await checkButtons();
   for (const route of [
     'blog',
+    'blog/flutter-key/',
+    'th/blog/flutter-key/',
     'projects',
     'publications',
     'talks',
@@ -176,6 +181,7 @@ test('article tags are navigable links and card badges are static labels', async
     reducedMotion: 'no-preference',
   });
   const linked = page.locator('.article-tags-inline a.site-button--subtle').first();
+  assert.equal(await linked.locator('.site-tag').count(), 1);
   async function feedback(el) {
     await Promise.all(el.getAnimations().map(animation => animation.finished));
     const style = getComputedStyle(el);
@@ -269,12 +275,127 @@ test('About and footer social links use small decorative brand marks', async t =
   }
 });
 
+test('both widget extraction articles expose all four photos through Figure', async t => {
+  const page = await open(t, '/blog/', 390);
+  // Inspect the generated markup without depending on the external photo host.
+  await page.route('https://images.unsplash.com/**', route => route.abort());
+  for (const prefix of ['', '/th']) {
+    await page.goto(prefix + '/blog/flutter-extract-as-a-widget-vs-extract-as-a-method/');
+    const article = page.locator('#post-article');
+    const images = article.locator('.mdx-figure__link[aria-haspopup="dialog"] img');
+    assert.equal(await images.count(), 4);
+    assert.match(await images.nth(2).getAttribute('src'), /photo-1509966756634-9c23dd6e6815/);
+    assert.doesNotMatch(await article.textContent(), /!\[More shots/);
+  }
+});
+
+test('lightbox scroll zoom stays under the pointer and supports panning and reset', async t => {
+  const page = await open(t, '/blog/flutter-key/', 1200);
+  await page.locator('.mdx-figure__link[aria-haspopup=dialog]').first().click();
+  const image = page.getByRole('dialog').locator('img');
+  await image.evaluate(el => el.decode());
+  const fitted = await image.boundingBox();
+  const scroll = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(300, 420);
+  await page.mouse.wheel(0, -340);
+  await page.waitForFunction(
+    width => document.querySelector('.figure-lightbox img').getBoundingClientRect().width > width,
+    fitted.width
+  );
+  const zoomed = await image.boundingBox();
+  assert.ok(Math.abs((300 - zoomed.x) / zoomed.width - (300 - fitted.x) / fitted.width) < 0.01);
+  await page.mouse.down();
+  await page.mouse.move(380, 420, { steps: 4 });
+  await page.mouse.up();
+  assert.ok(Math.abs((await image.boundingBox()).x - zoomed.x - 80) < 1);
+  await page.mouse.wheel(0, 800);
+  await page.waitForFunction(
+    width => document.querySelector('.figure-lightbox img').getBoundingClientRect().width === width,
+    fitted.width
+  );
+  assert.equal(await page.evaluate(() => window.scrollY), scroll);
+  await page.keyboard.press('Escape');
+  await image.waitFor({ state: 'detached' });
+});
+
+test('a two-finger pinch enlarges the figure without closing it', async t => {
+  const page = await open(t, '/blog/flutter-key/', 390, { hasTouch: true });
+  await page.locator('.mdx-figure__link[aria-haspopup=dialog]').first().tap();
+  const image = page.getByRole('dialog').locator('img');
+  await image.evaluate(el => el.decode());
+  const session = await page.context().newCDPSession(page);
+  const touch = (type, xs) =>
+    session.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: xs.map((x, id) => ({ id, x, y: 420 })),
+    });
+  await touch('touchStart', [145, 245]);
+  await touch('touchMove', [95, 295]);
+  await touch('touchEnd', []);
+  assert.ok((await image.boundingBox()).width > 700);
+  await page.getByRole('button', { name: 'Close image' }).tap();
+  await image.waitFor({ state: 'detached' });
+});
+
+test('active contents links use borderless glass and keep keyboard focus visible', async t => {
+  const page = await open(t, '/blog/flutter-key/', 1728);
+  const active = page.locator('.toc-link[aria-current="location"]');
+  await active.waitFor();
+  const surface = () =>
+    active.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [
+        style.borderWidth,
+        style.backgroundImage,
+        style.backdropFilter,
+        style.backgroundColor,
+      ];
+    });
+  for (const light of [false, true]) {
+    await page.evaluate(light => document.documentElement.classList.toggle('light', light), light);
+    const [border, gradient, blur, fill] = await surface();
+    assert.equal(border, '0px');
+    assert.match(gradient, /linear-gradient/);
+    assert.equal(blur, 'blur(14px)');
+    assert.match(fill, /0\.88/);
+  }
+  await page.locator('.toc-summary').focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await active.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  });
+  const [border, gradient, blur, fill] = await surface();
+  assert.deepEqual([border, gradient, blur], ['0px', 'none', 'none']);
+  assert.doesNotMatch(fill, /0\.88/);
+});
+
+test('article lightbox fills a phone, keeps the original image and dismisses on backdrop click', async t => {
+  const page = await open(t, '/blog/flutter-key/', 390);
+  const trigger = page.locator('.mdx-figure__link[aria-haspopup=dialog]').first();
+  const src = await trigger.locator('img').getAttribute('src');
+  await trigger.click();
+  const dialog = page.getByRole('dialog');
+  const image = dialog.locator('img');
+  await image.evaluate(el => el.decode());
+  assert.equal(await image.getAttribute('src'), new URL(src, page.url()).href);
+  assert.equal((await image.boundingBox()).width, 390);
+  await page.mouse.click(20, 90);
+  await dialog.waitFor({ state: 'detached' });
+  await page.locator('.mdx-figure__link:focus').waitFor();
+});
+
 test('archive counts and code languages use static badges in both article languages', async t => {
   const page = await open(t, '/tags/', 390);
   const counts = await page.locator('.topic-directory .site-badge').allTextContents();
   assert.ok(counts.length && counts.every(count => /^\d+ posts?$/.test(count)));
   for (const prefix of ['', '/th']) {
     await page.goto(prefix + '/blog/js-event-bubbling-capture/');
+    const copy = page
+      .getByRole('button', { name: prefix ? 'คัดลอกโค้ด' : 'Copy code to clipboard' })
+      .first();
+    await copy.locator('svg[data-icon="copy"]').waitFor();
     const label = page.locator('pre .code-lang-badge.site-badge').first();
     await label.waitFor({ state: 'attached' });
     assert.ok((await label.textContent()).trim());
@@ -1098,6 +1219,12 @@ for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
     }
     await language.click();
     await page.waitForURL('**/th/blog/flutter-whats-new-in-1-20/');
+    const published = page.locator('.article-meta time');
+    const date = new Date(await published.getAttribute('datetime'));
+    assert.equal(
+      await published.textContent(),
+      date.toLocaleDateString('th-TH', { dateStyle: 'medium', timeZone: 'UTC' })
+    );
     await checkArticleColumns(page);
     if (width < 960) await page.locator('#menu-toggle').click();
     assert.equal(
