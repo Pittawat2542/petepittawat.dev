@@ -11,18 +11,6 @@ export {
   DialogTitle,
   DialogTrigger,
 } from './dialog';
-export {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from './dropdown-menu';
 // Astro components such as Container are leaf-imported; this
 // barrel is limited to TypeScript/React primitives that `tsc` can resolve.
 export { Separator } from './separator';

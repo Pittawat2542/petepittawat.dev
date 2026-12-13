@@ -63,7 +63,7 @@ export type SelectProps = Field &
       }
   );
 
-export function SelectIndicator() {
+function SelectIndicator() {
   return <Check size={16} aria-hidden="true" className="select-check" />;
 }
 
