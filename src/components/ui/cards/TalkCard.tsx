@@ -6,14 +6,9 @@ import CollectionCard from './CollectionCard';
 
 export function TalkCard({ item, featured = false }: { item: Talk; featured?: boolean }) {
   const date = formatDate(item.date);
-  const mode = item.mode.trim() || 'Live';
-  const venue = /^on-site\s*:\s*(.+)$/i.exec(mode)?.[1];
+  const { mode, venue } = item;
   const location = venue ?? mode.charAt(0).toUpperCase() + mode.slice(1);
-  const LocationIcon = /^(virtual|online)\b/i.test(mode)
-    ? Video
-    : /^hybrid\b/i.test(mode)
-      ? MonitorSmartphone
-      : MapPin;
+  const LocationIcon = mode === 'online' ? Video : mode === 'hybrid' ? MonitorSmartphone : MapPin;
   const audience =
     item.audienceUrl && item.audience ? (
       <a href={item.audienceUrl} target="_blank" rel="noopener noreferrer">

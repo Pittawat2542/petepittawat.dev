@@ -446,6 +446,82 @@ test('archive sidebar collapses independently of mobile filters and preserves st
   assert.equal(await rail.locator('[data-topic="Web"]').getAttribute('aria-pressed'), 'true');
 });
 
+for (const [route, field, labels, values] of [
+  ['/projects/', 'type', ['Open Source', 'Research'], ['open source', 'research']],
+  ['/publications/', 'type', ['Journal', 'Preprint'], ['journal', 'preprint']],
+  [
+    '/talks/',
+    'audience',
+    ['1st Year CS Students', 'FOSSASIA Summit 2026'],
+    ['1st Year CS students', 'FOSSASIA Summit 2026'],
+  ],
+]) {
+  test(route + ' multi-select keeps original values and removes one choice at a time', async t => {
+    const page = await open(t, route);
+    const name = 'Filter by ' + field;
+    const trigger = page.getByRole('combobox', { name });
+    const menu = page.getByRole('listbox', { name });
+    await trigger.click();
+    for (const label of labels)
+      await menu.getByRole('option', { name: label, exact: true }).click();
+    await trigger.press('Escape');
+    assert.deepEqual(new URL(page.url()).searchParams.getAll(field), values);
+    await page.reload();
+    await page.locator('[data-static-listing][data-initialized]').waitFor();
+    const visible = () =>
+      page
+        .locator('[data-listing-item]:not([hidden])')
+        .evaluateAll(
+          (nodes, key) =>
+            [...new Set(nodes.map(node => JSON.parse(node.dataset.meta).fields[key]))].sort(),
+          field
+        );
+    assert.deepEqual(await visible(), [...values].sort());
+    await page.getByRole('button', { name: 'Remove ' + field + ' ' + labels[0] }).click();
+    assert.deepEqual(await visible(), values.slice(1));
+    await page.locator('[data-clear-all]').click();
+    assert.equal(new URL(page.url()).searchParams.has(field), false);
+  });
+}
+
+test('talk modes and venues are separate filters', async t => {
+  const page = await open(t, '/talks/');
+  await page.getByRole('combobox', { name: 'Filter by mode' }).click();
+  const menu = page.getByRole('listbox', { name: 'Filter by mode' });
+  await menu.waitFor();
+  assert.deepEqual(await menu.getByRole('option').allTextContents(), [
+    'All modes',
+    'Hybrid',
+    'On-site',
+    'Online',
+  ]);
+  await menu.getByRole('option', { name: 'On-site' }).click();
+  await page.getByRole('combobox', { name: 'Filter by venue' }).click();
+  await page.getByRole('option', { name: 'SIT, KMUTT' }).click();
+  assert.equal(await page.locator('[data-listing-item]:not([hidden])').count(), 2);
+  assert.equal(new URL(page.url()).searchParams.get('venue'), 'SIT, KMUTT');
+  assert.equal(new URL(page.url()).searchParams.get('mode'), 'on-site');
+});
+
+test('first archive Select click opens even when the browser leaves focus on main', async t => {
+  const page = await open(t, '/talks/');
+  for (const field of ['mode', 'year']) {
+    const name = 'Filter by ' + field;
+    const trigger = page.getByRole('combobox', { name });
+    const menu = page.getByRole('listbox', { name });
+    await page.locator('main').focus();
+    // Reproduce WebKit's button click behavior in Chromium.
+    await trigger.evaluate(button => {
+      button.addEventListener('mousedown', event => event.preventDefault(), { once: true });
+    });
+    await trigger.click();
+    await menu.waitFor();
+    assert.ok(await trigger.evaluate(button => button === document.activeElement));
+    await trigger.press('Escape');
+    await menu.waitFor({ state: 'hidden' });
+  }
+});
+
 test('archive years combine, survive reload and clear independently', async t => {
   const page = await open(t, '/projects/');
   const years = page.getByRole('combobox', { name: 'Filter by year' });
@@ -1521,6 +1597,52 @@ test('detail dialogs restore focus and survive reopening during exit', async t =
   await trigger.and(page.locator(':focus')).waitFor();
 });
 
+test('long publication topics keep multi-digit counts on one line', async t => {
+  const page = await open(t, '/publications/', 960);
+  const row = page.locator('[data-topic="Procedural Content Generation"]');
+  const count = row.locator('small');
+  assert.match(await count.innerText(), /^\d{2,}$/);
+  const lines = await count.evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getClientRects().length;
+  });
+  assert.equal(lines, 1);
+  assert.ok(await row.evaluate(el => el.scrollWidth <= el.clientWidth));
+});
+
+test('work archives keep Sort by beside the order switch with filters closed', async t => {
+  const page = await open(t, '/blog/');
+  assert.equal(await page.locator('[data-sort-by]').count(), 0);
+  for (const path of ['/projects/', '/publications/', '/talks/']) {
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await page.goto(path);
+    await page.locator('[data-toggle-filters]').click();
+    const sort = page.getByRole('group', { name: 'Sort by' });
+    assert.ok(await page.getByText('Sort', { exact: true }).isVisible());
+    const date = sort.getByRole('button', { name: 'Date' });
+    const title = sort.getByRole('button', { name: 'Title' });
+    assert.equal(await title.evaluate(el => getComputedStyle(el).opacity), '0');
+    const label = await page.locator('.archive-sort-label').boundingBox();
+    assert.ok(label.x + label.width <= (await date.boundingBox()).x);
+    await date.hover();
+    await title.click();
+    await page.getByRole('button', { name: 'A–Z', pressed: true }).waitFor();
+    await date.press('Enter');
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert.equal(await page.locator('.archive-rail').isVisible(), false);
+      const field = await sort.boundingBox();
+      const order = await page.locator('[data-order=newest]').boundingBox();
+      assert.ok(Math.abs(field.y + field.height / 2 - order.y - order.height / 2) < 2);
+      assert.ok(field.x + field.width <= order.x);
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    }
+    await title.click();
+    await page.getByRole('button', { name: 'A–Z', pressed: true }).waitFor();
+  }
+});
+
 test('Select sorts topics and marks the active listing option', async t => {
   const page = await open(t, '/tags/', 390);
   await page.getByRole('combobox', { name: 'Sort by', exact: true }).click();
@@ -1540,9 +1662,7 @@ test('Select sorts topics and marks the active listing option', async t => {
   await page.reload();
   assert.equal(await oldest.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('[data-featured-list]').isVisible(), false);
-  await page.locator('[data-toggle-filters]').click();
-  await page.getByRole('combobox', { name: 'Sort by' }).click();
-  await page.getByRole('option', { name: 'Title', exact: true }).click();
+  await page.getByRole('group', { name: 'Sort by' }).getByRole('button', { name: 'Title' }).click();
   await page.locator('.archive-sort').hover();
   await page.getByRole('button', { name: 'Z–A', exact: true }).click();
   assert.equal(new URL(page.url()).searchParams.get('sort'), 'title-za');

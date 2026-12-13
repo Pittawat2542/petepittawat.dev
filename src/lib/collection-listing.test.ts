@@ -51,7 +51,8 @@ test('publication and talk metadata use their collection-specific fields', () =>
       {
         title: 'Talk',
         date: new Date('2026-02-01T00:00:00Z'),
-        mode: 'Online',
+        mode: 'hybrid',
+        venue: 'Main Hall',
         audience: 'Developers',
         audienceUrl: null,
         resources: [],
@@ -60,6 +61,11 @@ test('publication and talk metadata use their collection-specific fields', () =>
     ],
   });
   assert.equal(talk?.meta.id, 'talk-talk-2026');
-  assert.equal(talk?.meta.search, 'talk developers online');
-  assert.deepEqual(talk?.meta.fields, { year: '2026', mode: 'Online', audience: 'Developers' });
+  assert.equal(talk?.meta.search, 'talk developers hybrid main hall');
+  assert.deepEqual(talk?.meta.fields, {
+    year: '2026',
+    mode: 'hybrid',
+    venue: 'Main Hall',
+    audience: 'Developers',
+  });
 });

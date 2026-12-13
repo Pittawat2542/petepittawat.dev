@@ -2,7 +2,7 @@ import 'astro:scripts/before-hydration.js';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import ArchiveSelect from '@/components/listing/ArchiveSelect';
-import { sortOptions, listingOptions, type ListingItem, type ListingState } from '@/lib/listing';
+import { allowsMultiple, listingOptions, type ListingItem, type ListingState } from '@/lib/listing';
 import { requiredElement } from './dom';
 
 // Replace only the activated static control. Cards and topic search need no React runtime.
@@ -22,26 +22,17 @@ export function mountArchiveSelect(
       <ArchiveSelect
         field={field}
         values={listingOptions(getItems(), [field])[field] ?? []}
-        value={
-          field === 'year'
-            ? state.years
-            : field === 'sort'
-              ? sortOptions(state.sort)[0].value
-              : selected?.length
-                ? selected
-                : 'all'
-        }
+        value={allowsMultiple(field) ? (selected ?? []) : (selected?.[0] ?? 'all')}
         onChange={value => {
-          if (Array.isArray(value)) state.years = value;
-          else if (field === 'sort') state.sort = value;
-          else state.filters[field] = value;
+          if (value === 'all' || !value.length) delete state.filters[field];
+          else state.filters[field] = Array.isArray(value) ? value : [value];
           render();
         }}
       />
     );
   }
   flushSync(update);
-  if (focused || document.activeElement === document.body) {
+  if (focused) {
     const trigger = requiredElement(host, '[role=combobox]');
     trigger.focus({ preventScroll: true });
     if (event instanceof KeyboardEvent)

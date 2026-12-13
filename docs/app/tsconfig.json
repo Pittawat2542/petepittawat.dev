@@ -7,5 +7,5 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["../../.astro/types.d.ts", "src/**/*"]
+  "include": ["../../src/env.d.ts", "src/**/*"]
 }

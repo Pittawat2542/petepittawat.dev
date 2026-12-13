@@ -1,6 +1,7 @@
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   archiveTopics,
+  filterLabel,
   sortOptions,
   titleOrder,
   type ListingItem,
@@ -56,6 +57,7 @@ export function createFilters(
     });
   }
 
+  const sortButtons = root.querySelectorAll<HTMLButtonElement>('[data-sort-by]');
   const orderButtons = root.querySelectorAll<HTMLButtonElement>('[data-order]');
   let pendingFrame = 0;
   const selects = Array.from(root.querySelectorAll<HTMLElement>('[data-field]'), host => {
@@ -72,6 +74,9 @@ export function createFilters(
       )
         return;
       event.preventDefault();
+      // WebKit can leave focus on <main> after a button click. Claim it before
+      // loading so we can tell if the user moves on while the module loads.
+      requiredElement(host, '[role=combobox]').focus({ preventScroll: true });
       loading = true;
       host.setAttribute('aria-busy', 'true');
       const errorMessage = requiredElement(root, '[data-select-error]');
@@ -90,20 +95,13 @@ export function createFilters(
     host.addEventListener('click', activate);
     host.addEventListener('keydown', activate);
     return () => {
-      if (update) update();
-      else if (field === 'year') {
-        const label = requiredElement(host, '.choice-value');
-        label.textContent = state.years.join(', ') || 'All years';
-        label.dataset['placeholder'] = String(!state.years.length);
-      } else
-        requiredElement(host, '.choice-value').textContent =
-          field === 'sort'
-            ? sortOptions(state.sort) === titleOrder
-              ? 'Title'
-              : 'Date'
-            : state.filters[field] && state.filters[field] !== 'all'
-              ? state.filters[field]
-              : 'All ' + field + 's';
+      if (update) return update();
+      const label = requiredElement(host, '.choice-value');
+      const selected = state.filters[field] ?? [];
+      label.textContent = selected.length
+        ? selected.map(value => filterLabel(field, value)).join(', ')
+        : 'All ' + field + 's';
+      label.dataset['placeholder'] = String(!selected.length);
     };
   });
   function syncRail(items: ListingItem[]) {
@@ -140,6 +138,10 @@ export function createFilters(
   }
   function syncControls() {
     const options = sortOptions(state.sort);
+    const sortBy = options === titleOrder ? 'title' : 'date';
+    for (const button of sortButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset['sortBy'] === sortBy));
+    }
     orderButtons.forEach((button, index) => {
       const option = options[index];
       if (!option) return;
@@ -153,10 +155,9 @@ export function createFilters(
     const tags = state.tags.filter(Boolean);
     const active = [
       ...tags.map(value => ({ key: 'tag', value })),
-      ...state.years.map(value => ({ key: 'year', value })),
-      ...Object.entries(state.filters)
-        .filter(([, v]) => v && v !== 'all')
-        .map(([key, value]) => ({ key, value })),
+      ...Object.entries(state.filters).flatMap(([key, values]) =>
+        values.map(value => ({ key, value }))
+      ),
     ];
     syncRail(getItems());
     requiredElement(root, '[data-clear-all]').hidden =
@@ -170,8 +171,9 @@ export function createFilters(
         button.className = buttonVariants({ variant: 'outline', size: 'sm' });
         button.dataset['removeKey'] = key;
         button.dataset['removeValue'] = value;
-        button.textContent = `${key === 'tag' ? '' : `${key}: `}${value} ×`;
-        button.setAttribute('aria-label', `Remove ${key} ${value}`);
+        const label = key === 'tag' ? value : filterLabel(key, value);
+        button.textContent = `${key === 'tag' ? '' : `${key}: `}${label} ×`;
+        button.setAttribute('aria-label', `Remove ${key} ${label}`);
         return button;
       })
     );
@@ -200,7 +202,6 @@ export function createFilters(
   function clearAll() {
     state.q = '';
     state.tags = [];
-    state.years = [];
     state.filters = {};
     state.sort = 'newest';
     if (!desktop.matches) expand(false);
@@ -212,6 +213,12 @@ export function createFilters(
   root.addEventListener('click', event => {
     const target = event.target as Element;
     const button = target.closest<HTMLElement>('button');
+    if (button?.dataset['sortBy']) {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      state.sort = button.dataset['sortBy'] === 'title' ? 'title-az' : 'newest';
+      render();
+      return;
+    }
     if (button?.dataset['order']) {
       state.sort = button.dataset['order'];
       render();
@@ -260,9 +267,13 @@ export function createFilters(
       const key = button.dataset['removeKey'];
       if (key === 'tag')
         state.tags = state.tags.filter(tag => tag !== button.dataset['removeValue']);
-      else if (key === 'year')
-        state.years = state.years.filter(year => year !== button.dataset['removeValue']);
-      else delete state.filters[key];
+      else {
+        const remaining = state.filters[key]?.filter(
+          value => value !== button.dataset['removeValue']
+        );
+        if (remaining?.length) state.filters[key] = remaining;
+        else delete state.filters[key];
+      }
       render();
       const nextChip = root.querySelector<HTMLElement>('[data-remove-key]');
       const topic = Array.from(topics.querySelectorAll('button')).find(

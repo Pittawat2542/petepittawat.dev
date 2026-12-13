@@ -21,8 +21,7 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
     const filtered =
       state.q.trim().length >= minQueryLength ||
       state.tags.some(Boolean) ||
-      state.years.length > 0 ||
-      Object.values(state.filters).some(value => value && value !== 'all');
+      Object.values(state.filters).some(values => values.length > 0);
     const showLead = !filtered && state.sort === 'newest' && matches.length > 0;
     const selected = new Set(matches.map(item => item.id));
     for (const [id, node] of nodes) {

@@ -1300,44 +1300,44 @@
     "generatedAt": "2026-12-12T17:48:13.003Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al": {
-    "hash": "6aa7ed48c0ff308cd6abff65cf9895386376b0d5852b3499c4356709317b6dfe",
-    "inputHash": "034238a39a57d5549cf8b97c97c8e1488e8a40990b2d55af46acfb9f6aafc022",
-    "generatedAt": "2026-12-12T17:46:52.189Z"
+    "hash": "636f24b2b5da2f9fd80de8b4c42f13aaa3c9521c0e13567681f4c3906c7fa6b4",
+    "inputHash": "d59bcf5022efea7e6e8ce5ff712b7c55b05ade96b8dfa9370469ead80b140087",
+    "generatedAt": "2026-12-13T04:59:34.852Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al:light": {
-    "hash": "c007cc2f4ac52a3d97811e08fda1749730647dddb943d909c063bc5127584d48",
-    "inputHash": "187ba5345d5e97223efa1b020b07686d4d1f5d43487cc640f3234986bf1d6a68",
-    "generatedAt": "2026-12-12T17:48:13.140Z"
+    "hash": "a6c17138ca67db304fc3e8d9543de2e48592dae349c62e09cdf6f8d60d21c94c",
+    "inputHash": "e3e8b31a8704398a89e36a54811656991945d1524348c47a9b932bb8d2b23cec",
+    "generatedAt": "2026-12-13T04:59:34.990Z"
   },
   "talks:2026-05-31-sit-hackathon-2026": {
-    "hash": "89a19f7c7ce222a1bd2ed305505b385ea1c827c4ae8058192b2e214912879612",
-    "inputHash": "789e88229a1e5863441bca605a2dc6dab8f4a7c063184c7b55748114ce145e15",
-    "generatedAt": "2026-12-12T17:46:52.483Z"
+    "hash": "1896c9010d810e3a6655bfa83ce5f8df0c6791e139433c48833fa225408914f1",
+    "inputHash": "cca70ef2dbcac6142dcf89c3a1e9d2af788ec78367fc9312f87cb4d98e311ffa",
+    "generatedAt": "2026-12-13T04:59:35.131Z"
   },
   "talks:2026-05-31-sit-hackathon-2026:light": {
-    "hash": "06f87316c3b4259b88ad1273179a6e67ce95069ecea56d5f9751b80ad3a5cf4d",
-    "inputHash": "7c8dfb9b87a20ca8516f2e0991415f61db1d9f3d944497ef5da84387852068dd",
-    "generatedAt": "2026-12-12T17:48:13.283Z"
+    "hash": "ca5ab1e074cf2f5cf8a631323ba4e93c5104e3847ea2b17698c0d17bbf1a4846",
+    "inputHash": "e40ca95605271733a0d542f2938cd8938cb24f71a152dab322e4adad4197f113",
+    "generatedAt": "2026-12-13T04:59:35.273Z"
   },
   "talks:2026-05-29-software-engineering-career-in-the-ai-first-era": {
-    "hash": "262217fcd213bf0a01c83efee5ea063a5042366bd5af8a6045dc92444263ee26",
-    "inputHash": "1a2f20fba3a0b882a18425d7c20cbe46f3c0172bf3d8e001b7175600f3c33cdd",
-    "generatedAt": "2026-12-12T17:46:52.662Z"
+    "hash": "ec7076e3bde5798a059885136dd84ecef540a3e557502911f501be7c01251e7a",
+    "inputHash": "1724d886facc1c5dae7088b96281a1a7a91532d14317059f5e19d4da49440a7b",
+    "generatedAt": "2026-12-13T04:59:35.419Z"
   },
   "talks:2026-05-29-software-engineering-career-in-the-ai-first-era:light": {
-    "hash": "bf3699cecf988c624324eafc051f1dd787dc034e72be1cafdeaaabb4daca47bb",
-    "inputHash": "fe84260463484847b963a05575c9daec52c48a631b99f161c189738a6f9bc9c3",
-    "generatedAt": "2026-12-12T17:48:13.427Z"
+    "hash": "55f1146ab0bc903488c0f716dfc6e7314dfa7ed049a6e4a27373d7f4fe0d91eb",
+    "inputHash": "d7b2d9665b31c0e7541c496f10f02262d8540b8f390b8e0345bb0f92c98068a0",
+    "generatedAt": "2026-12-13T04:59:35.565Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026": {
-    "hash": "a4cb202303206cbbf11357879938a5bd43d1a25d7137ca81af3e7743c19f0bee",
-    "inputHash": "80354dfd669a6a8d1679acb3433361504f940853f23e0d2a19a55c0766620bc4",
-    "generatedAt": "2026-12-12T17:46:52.807Z"
+    "hash": "7aa40edd301e7bc171bf8ff68aca6f1cc29e9231a9b23129d4d3c0d0368583c1",
+    "inputHash": "39f270e0619a2ced9efef34db4be8607b2394a6d469d0a91717e45c6e0ab256e",
+    "generatedAt": "2026-12-13T04:59:35.708Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026:light": {
-    "hash": "890ba7eea569fe771bc965a3b3fafdc07f9c8293aba39531487228be4bc2628b",
-    "inputHash": "69aa7f72286936168cf636f76dac8bc90f45be10a5642326a4fd353fede18a9d",
-    "generatedAt": "2026-12-12T17:48:13.567Z"
+    "hash": "bbc66a8e2e2549e5b81f2c76aaecbfb17819cefe3a2769811e341f7d27aeb065",
+    "inputHash": "7338be31b092dcf84ee7bc3155424761e945c340eb059915cea5841e88c22203",
+    "generatedAt": "2026-12-13T04:59:35.853Z"
   },
   "talks:2026-05-08-where-are-we-in-the-ai-world-from-ai-adoption-to-building-national-capability": {
     "hash": "7e0c57e5575a383b778f471d71b6d985afc2f2cdd45680ea24a0745ed878bc6e",

@@ -4,7 +4,8 @@
     "title": "Research Capability as the Foundation of Sovereign Al",
     "audience": "Connect the Dots 2026: Realizing Sovereign AI – Thailand’s LLM Direction",
     "audienceUrl": "https://bridge.bdi.or.th/events/ctd-18jun-ai-llm/",
-    "mode": "on-site: Grande Centre Point Lumphini",
+    "mode": "on-site",
+    "venue": "Grande Centre Point Lumphini",
     "resources": [
       {
         "label": "Event page",
@@ -18,7 +19,8 @@
     "title": "SIT Hackathon 2026",
     "audience": "1st Year CS students",
     "audienceUrl": null,
-    "mode": "on-site: SIT, KMUTT",
+    "mode": "on-site",
+    "venue": "SIT, KMUTT",
     "resources": [],
     "tags": ["Hackathon", "Judge", "Software Engineering"]
   },
@@ -27,7 +29,8 @@
     "title": "Software Engineering Career in the AI-First Era",
     "audience": "1st Year CS students",
     "audienceUrl": null,
-    "mode": "on-site: SIT, KMUTT",
+    "mode": "on-site",
+    "venue": "SIT, KMUTT",
     "resources": [{ "label": "Slide", "href": "/files/swe_ai_2026.pdf", "download": true }],
     "tags": ["Software Engineering", "AI Engineering", "Career Advice"]
   },
@@ -36,7 +39,8 @@
     "title": "SCBX AI Outlook 2026",
     "audience": "Press and general audience",
     "audienceUrl": null,
-    "mode": "on-site: SCBX NEXT TECH, Siam Paragon",
+    "mode": "on-site",
+    "venue": "SCBX NEXT TECH, Siam Paragon",
     "resources": [
       {
         "label": "AI Outlook 2026 (English/Thai)",
@@ -237,7 +241,7 @@
   {
     "date": "2025-02-27",
     "title": "SiData+ Journal Club: Typhoon T1 & Typhoon R1",
-    "audience": "Online",
+    "audience": "SiData+ Journal Club",
     "audienceUrl": "https://www.facebook.com/piyalitt/posts/pfbid023iNN7uHG8UDGEhdBDUNvx2nuuyGXVYPyirsQBYYLQ2kx8BYA1uZjXAh7gi7t7hMPl",
     "mode": "online",
     "resources": [],

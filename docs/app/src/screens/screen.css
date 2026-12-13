@@ -1073,6 +1073,13 @@ body {
   align-items: center;
   color: var(--brand-muted);
 }
+.archive-sort-label {
+  margin-right: 16px;
+  font-size: 14px;
+}
+.small .archive-sort-field .language > span {
+  padding-inline: 6px;
+}
 .archive-switch .icon {
   width: 16px;
   height: 16px;
@@ -1142,9 +1149,9 @@ body {
   grid-template-columns: 1fr auto;
   gap: 12px;
 }
-.small .archive-switches > .mobile {
-  align-items: center;
-  gap: 6px;
+#mock .topic-rail small {
+  flex: none;
+  white-space: nowrap;
 }
 .small .topic-rail:not(.open) {
   display: none;
@@ -1183,13 +1190,18 @@ body {
   #mock:not(.small) .archive-switch {
     --slot: 72px;
   }
+  #mock:not(.small) .archive-sort-field {
+    --slot: 52px;
+  }
   #mock:not(.small) .archive-switch:has([lang='th']) {
     --slot: 44px;
   }
-  #mock:not(.small) .archive-switch:has(+ .archive-switch:not(:hover)) {
+  #mock:not(.small)
+    .archive-switches
+    > .archive-switch:first-child:has(+ .archive-switch:not(:hover)) {
     transform: translateX(72px);
   }
-  #mock:not(.small) .archive-switch:last-child:not(:hover) {
+  #mock:not(.small) .archive-switch:first-child + .archive-switch:not(:hover) {
     clip-path: inset(0 0 0 var(--slot));
   }
   #mock:not(.small) .archive-switch .language {
@@ -1204,7 +1216,7 @@ body {
   #mock:not(.small) .archive-switch:hover .current {
     border-left: 1px solid var(--brand-border);
   }
-  #mock:not(.small) .archive-switch:not(:hover) .icon {
+  #mock:not(.small) .archive-switch:not(:hover) :is(.icon, .archive-sort-label) {
     transform: translateX(var(--slot));
   }
   #mock:not(.small) .archive-switch:not(:hover) .language > span:not(.current) {

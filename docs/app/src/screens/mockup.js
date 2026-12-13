@@ -185,8 +185,11 @@ export function mockup(id, screens, peteBrand, dark) {
       )
       .join('');
     return `<div class="archive-head"><h2>${isTopic ? '#AI' : title}</h2>
-      ${writing ? '<span class="mobile">' + icon('SlidersHorizontal') + ' Filters</span>' : ''}
-        <div class="archive-switches">${writing ? '' : '<span class="mobile">' + icon('SlidersHorizontal') + ' Filters</span>'}${writing ? '<span class="archive-switch">' + icon('Languages') + language + '</span>' : ''}<span class="archive-switch">${icon('ArrowDownWideNarrow')}<span class="language"><span class="current">Newest</span><span>Oldest</span></span></span></div>
+      <span class="mobile">${icon('SlidersHorizontal')} Filters</span>
+      <div class="archive-switches">
+        ${writing ? '<span class="archive-switch">' + icon('Languages') + language + '</span>' : '<span class="archive-switch archive-sort-field"><span class="archive-sort-label">Sort</span>' + icon('CalendarDays') + '<span class="language"><span class="current">Date</span><span>Title</span></span></span>'}
+        <span class="archive-switch">${icon('ArrowDownWideNarrow')}<span class="language"><span class="current">Newest</span><span>Oldest</span></span></span>
+      </div>
       </div>
       <div class="archive-actions">
         <span class="desktop archive-choice">${icon('SlidersHorizontal')} Hide filters</span>
@@ -195,8 +198,7 @@ export function mockup(id, screens, peteBrand, dark) {
       </div>
       <div class="archive-layout">
         <aside class="topic-rail ${id === 'filters' ? 'open' : ''}"><div class="archive-choice">${icon('Search')} Search topics</div>${rail}<strong>+ All topics</strong>
-        ${writing ? '' : '<b>Sort by</b><div class="archive-choice">Date ' + icon('ChevronDown') + '</div>'}
-        ${fields.map(field => `<b>${field}</b><div class="archive-choice">All ${field.toLowerCase()}s ${icon('ChevronDown')}</div>`).join('')}</aside>
+        ${fields.map(field => `<b>${field}</b><div class="archive-choice">All ${field === 'Project type' ? 'types' : field.toLowerCase() + 's'} ${icon('ChevronDown')}</div>`).join('')}</aside>
         <div>${isTopic ? '<div class="result-count"><b>AI ×</b></div>' : ''}
         ${isTopic ? '' : lead}<div class="archive-grid">${cards.map(([name, description, art]) => `<div class="citation">${art || ''}<h4>${name}</h4><p>${description}</p></div>`).join('')}</div></div>
       </div>`;
@@ -234,7 +236,7 @@ export function mockup(id, screens, peteBrand, dark) {
       ['Open Source', 3],
       ['AR', 2],
     ],
-    ['Year', 'Type'],
+    ['Year', 'Project type'],
     `<div class="feature">${projectCover('2026-typhoon-si-med-thinking-4b')}<div>
     <small>Research · 2026</small><h3>${project}</h3><p>A medical reasoning model from Typhoon and SiData+ that ranks possible diagnoses.</p>
     ${button('View details')}</div></div>`,
@@ -283,7 +285,7 @@ export function mockup(id, screens, peteBrand, dark) {
       ['Prompt Engineering', 7],
       ['Typhoon', 7],
     ],
-    ['Mode', 'Year', 'Audience'],
+    ['Mode', 'Venue', 'Year', 'Audience'],
     `<div class="citation"><small>June 18, 2026 · Panel</small><h3>${talk}</h3><p>Connect the Dots 2026 · Grande Centre Point Lumphini</p>${button('Event page', 'ArrowUpRight')}</div>`,
     [
       ['SIT Hackathon 2026', 'SIT, KMUTT · Judge'],

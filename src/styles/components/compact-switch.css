@@ -74,18 +74,17 @@
     --slot: var(--switch-width, var(--control-height));
     --reveal: var(--motion-duration-fast) var(--motion-spring-settle);
   }
-  /* Both switches open to the left. Reclaim the hidden sort slot without
-     changing the search column or letting it intercept language clicks. */
-  .archive-switch:has(.language-switcher) {
-    transition: translate var(--reveal);
+  /* Let the first switch occupy the hidden order slot. */
+  .archive-switches > .archive-switch:first-child {
+    transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
   }
-  .archive-switch:has(.language-switcher):not(:has(+ :hover, + * :focus-visible)) {
+  .archive-switches > .archive-switch:first-child:not(:has(+ :hover, + * :focus-visible)) {
     translate: var(--order-width) 0;
   }
-  .archive-switch:has(.archive-sort):not(:hover, :has(:focus-visible)) {
+  .archive-switch:first-child + .archive-switch:not(:hover, :has(:focus-visible)) {
     clip-path: inset(0 -0.5rem 0 var(--slot));
   }
-  .archive-switch > svg {
+  .archive-switch > :is(svg, .archive-sort-label) {
     translate: var(--space-1) 0;
     transition: translate var(--reveal);
   }
@@ -141,7 +140,7 @@
     & button:not([aria-current='true'], [aria-pressed='true']) {
       translate: -0.35rem 0;
     }
-    & > svg {
+    & > :is(svg, .archive-sort-label) {
       translate: calc(var(--slot) + var(--space-1)) 0;
     }
   }

@@ -88,6 +88,7 @@ interface ResearchTalk {
   readonly title: string;
   readonly audience: string;
   readonly mode: string;
+  readonly venue?: string | undefined;
   readonly tags: readonly string[];
 }
 
@@ -371,7 +372,7 @@ function resolveTalkArtifact(
     type: 'talk',
     title: talk.title,
     href: `/talks#talk-${slugify(talk.title)}-${year}`,
-    description: `${talk.audience} · ${talk.mode}`,
+    description: [talk.audience, talk.mode, talk.venue].filter(Boolean).join(' · '),
     meta: formatDateKey(talk.date),
     tags: talk.tags,
   };

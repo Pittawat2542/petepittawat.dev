@@ -90,7 +90,8 @@ const talkSchema = z.object({
   title: z.string(),
   audience: z.string(),
   audienceUrl: z.url().nullable(),
-  mode: z.string(),
+  mode: z.enum(['on-site', 'online', 'hybrid']),
+  venue: z.string().trim().min(1).optional(),
   resources: z.array(talkResourceSchema),
   tags: z.array(z.string()),
 });

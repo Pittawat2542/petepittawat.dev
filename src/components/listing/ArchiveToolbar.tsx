@@ -1,10 +1,16 @@
 import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import ArchiveSelect from './ArchiveSelect';
-import { ArrowDownWideNarrow, Languages, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowDownWideNarrow,
+  CalendarDays,
+  Languages,
+  SlidersHorizontal,
+  Type,
+} from 'lucide-react';
 import SearchInput from '@/components/ui/interaction/SearchInput';
 import BlogLanguageSwitcher from '@/components/ui/blog/BlogLanguageSwitcher';
-import { dateOrder, listingOptions } from '@/lib/listing';
+import { allowsMultiple, dateOrder, listingOptions } from '@/lib/listing';
 import type { ListingItem } from '@/lib/listing';
 
 export default function ArchiveToolbar({
@@ -24,7 +30,7 @@ export default function ArchiveToolbar({
   return (
     <div data-listing-toolbar className="archive-toolbar">
       <div className="archive-switches">
-        {kind === 'blog' && (
+        {kind === 'blog' ? (
           <div className="archive-switch">
             <Languages aria-hidden="true" size={16} />
             <BlogLanguageSwitcher
@@ -45,6 +51,27 @@ export default function ArchiveToolbar({
                 },
               ]}
             />
+          </div>
+        ) : (
+          <div className="archive-switch archive-sort-field">
+            <span className="archive-sort-label" aria-hidden="true">
+              Sort
+            </span>
+            <CalendarDays aria-hidden="true" size={16} />
+            <Type aria-hidden="true" size={16} />
+            <div className="compact-switch" role="group" aria-label="Sort by">
+              {['Date', 'Title'].map(label => (
+                <Button
+                  key={label}
+                  type="button"
+                  variant="subtle"
+                  aria-pressed={label === 'Date'}
+                  data-sort-by={label.toLowerCase()}
+                >
+                  {label}
+                </Button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -124,23 +151,17 @@ export default function ArchiveToolbar({
         </Button>
 
         <div className="editorial-filter-groups">
-          {kind !== 'blog' && (
-            <div className="editorial-filter-group">
-              <label htmlFor="listing-sort" className="editorial-control-label">
-                Sort by
-              </label>
-              <div data-field="sort">
-                <ArchiveSelect field="sort" value="newest" />
-              </div>
-            </div>
-          )}
           {Object.entries(listingOptions(items, fields)).map(([key, values]) => (
             <div key={key} className="editorial-filter-group">
               <label htmlFor={'listing-' + key} className="editorial-control-label">
                 {key === 'type' && kind === 'projects' ? 'Project type' : key}
               </label>
               <div data-field={key}>
-                <ArchiveSelect field={key} values={values} value={key === 'year' ? [] : 'all'} />
+                <ArchiveSelect
+                  field={key}
+                  values={values}
+                  value={allowsMultiple(key) ? [] : 'all'}
+                />
               </div>
             </div>
           ))}

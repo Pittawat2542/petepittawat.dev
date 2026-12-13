@@ -11,10 +11,44 @@ export interface ListingState {
   q: string;
   sort: string;
   tags: string[];
-  years: string[];
-  filters: Record<string, string>;
+  filters: Record<string, string[]>;
   locale: 'en' | 'th';
 }
+const filterFields = ['year', 'series', 'type', 'mode', 'venue', 'audience'] as const;
+
+export function allowsMultiple(field: string) {
+  return field === 'year' || field === 'type' || field === 'audience';
+}
+
+export function filterLabel(field: string, value: string) {
+  if (field === 'type' || field === 'audience') {
+    return value.replace(/(^|\s)[a-z]/g, letter => letter.toUpperCase());
+  }
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function readFilters(params: URLSearchParams): ListingState['filters'] {
+  const filters: ListingState['filters'] = {};
+  for (const field of filterFields) {
+    const values = [...new Set(params.getAll(field).filter(value => value && value !== 'all'))];
+    if (values.length) filters[field] = allowsMultiple(field) ? values : values.slice(0, 1);
+  }
+  // Older talk links encoded the venue in mode and used Online as an audience.
+  const venue = /^on-site:\s*(.+)$/i.exec(filters['mode']?.[0] ?? '')?.[1];
+  if (venue) {
+    filters['mode'] = ['on-site'];
+    filters['venue'] ??= [venue];
+  }
+  if (filters['audience']?.includes('Online')) {
+    filters['audience'] = [
+      ...new Set(
+        filters['audience'].map(value => (value === 'Online' ? 'SiData+ Journal Club' : value))
+      ),
+    ];
+  }
+  return filters;
+}
+
 export function readListingState(url: URL, initialTags: readonly string[] = []): ListingState {
   const p = url.searchParams;
   return {
@@ -23,10 +57,7 @@ export function readListingState(url: URL, initialTags: readonly string[] = []):
       ? (p.get('sort') ?? 'newest')
       : 'newest',
     tags: p.has('tag') ? p.getAll('tag') : [...initialTags],
-    years: [...new Set(p.getAll('year').filter(year => year && year !== 'all'))],
-    filters: Object.fromEntries(
-      ['series', 'type', 'mode', 'audience'].map(key => [key, p.get(key) ?? ''])
-    ),
+    filters: readFilters(p),
     locale: p.get('lang') === 'th' ? 'th' : 'en',
   };
 }
@@ -38,8 +69,7 @@ export function listingUrl(
 ) {
   const next = new URL(url);
   const p = next.searchParams;
-  for (const key of ['q', 'sort', 'tag', 'year', 'series', 'type', 'mode', 'audience'])
-    p.delete(key);
+  for (const key of ['q', 'sort', 'tag', ...filterFields]) p.delete(key);
   if (state.q.trim()) p.set('q', state.q.trim());
   if (state.sort !== 'newest') p.set('sort', state.sort);
   const tags = new Set(state.tags.filter(Boolean));
@@ -52,9 +82,8 @@ export function listingUrl(
     next.pathname = '/blog/';
   }
   for (const tag of [...tags].sort()) p.append('tag', tag);
-  for (const year of state.years) p.append('year', year);
-  for (const [key, value] of Object.entries(state.filters))
-    if (value && value !== 'all') p.set(key, value);
+  for (const [key, values] of Object.entries(state.filters))
+    for (const value of values) p.append(key, value);
   if (blog) p.set('lang', state.locale);
   return next;
 }
@@ -71,9 +100,8 @@ export function filterListing(
         item.search.includes(query) ||
         item.tags.some(tag => tag.toLowerCase().includes(query))) &&
       (!tags.length || item.tags.some(tag => tags.includes(tag))) &&
-      (!state.years.length || state.years.includes(item.fields['year'] ?? '')) &&
       Object.entries(state.filters).every(
-        ([key, value]) => !value || value === 'all' || item.fields[key] === value
+        ([key, values]) => !values.length || values.includes(item.fields[key] ?? '')
       )
   );
 }

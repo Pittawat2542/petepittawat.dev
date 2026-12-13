@@ -762,7 +762,7 @@
     "category": "Archives",
     "source": "src/components/listing/ArchiveToolbar.tsx",
     "before": "Sorting and topics are hidden behind Filters.",
-    "after": "Search all topics above the list or expand All topics to browse every option. Hover over the selected order or tab to it to see both choices. On mobile, both stay visible above search. Select Title in the sidebar for A–Z or Z–A."
+    "after": "Search all topics above the list or expand All topics to browse every option. Hover over either switch or tab to it to see both choices. On mobile, both stay visible above search. On Projects, Publications and Talks, switch between Date and Title beside the order switch. Title offers A–Z and Z–A."
   },
   {
     "id": "Archive",

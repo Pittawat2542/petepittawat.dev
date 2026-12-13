@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   archiveTopics,
+  filterLabel,
   buildSeriesIndex,
   listingOptions,
   listingHashTarget,
@@ -50,7 +51,6 @@ test('search, tag OR, and field AND filters preserve stable sorting', () => {
   );
   state.q = '';
   state.tags = ['AI', 'Web'];
-  state.years = [];
   state.filters = {};
   state.sort = 'oldest';
   assert.equal(selectListing(items, state).length, 3);
@@ -95,13 +95,13 @@ test('URL state preserves anchors and unrelated parameters and restores removed 
   );
   const state = readListingState(url);
   state.q = 'new';
-  state.years = ['2026'];
+  state.filters['year'] = ['2026'];
   const next = listingUrl(url, state, false);
   assert.equal(next.hash, url.hash);
   assert.equal(next.searchParams.get('utm_source'), 'test');
   assert.equal(next.searchParams.get('q'), 'new');
   assert.equal(next.searchParams.has('tag'), false);
-  state.years = [];
+  state.filters['year'] = [];
   assert.equal(listingUrl(next, state, false).searchParams.has('year'), false);
   assert.equal(readListingState(new URL('https://example.com/?sort=invalid')).sort, 'newest');
 });
@@ -180,17 +180,41 @@ test('topic search and expansion include topics beyond the first seven', () => {
 test('year choices match any selected year and intersect with topics and type', () => {
   const url = new URL('https://example.com/projects/?year=2025&year=2026&year=2026&tag=Web');
   const state = readListingState(url);
-  assert.deepEqual(state.years, ['2025', '2026']);
+  assert.deepEqual(state.filters['year'], ['2025', '2026']);
   assert.deepEqual(
     selectListing(items, state).map(item => item.id),
     ['c', 'a']
   );
   assert.deepEqual(readListingState(listingUrl(url, state, false)), state);
-  state.filters['type'] = 'paper';
+  state.filters['type'] = ['paper'];
   assert.deepEqual(
     selectListing(items, state).map(item => item.id),
     ['c']
   );
-  state.years = ['2025'];
+  state.filters['year'] = ['2025'];
   assert.equal(selectListing(items, state).length, 0);
+});
+
+test('multi-select fields match any value and intersect with other filters', () => {
+  const url = new URL('https://example.com/?type=project&type=paper&type=paper');
+  const state = readListingState(url);
+  assert.equal(selectListing(items, state).length, 3);
+  state.filters['year'] = ['2025'];
+  const next = listingUrl(url, state, false);
+  assert.deepEqual(next.searchParams.getAll('type'), ['project', 'paper']);
+  assert.deepEqual(
+    selectListing(items, readListingState(next)).map(item => item.id),
+    ['a']
+  );
+  assert.equal(filterLabel('type', 'open source'), 'Open Source');
+  assert.equal(filterLabel('audience', '1st Year CS students'), '1st Year CS Students');
+});
+
+test('old talk links keep the venue and audience after cleanup', () => {
+  const url = new URL('https://example.com/talks/?mode=on-site:+SIT,+KMUTT&audience=Online');
+  assert.deepEqual(readListingState(url).filters, {
+    mode: ['on-site'],
+    venue: ['SIT, KMUTT'],
+    audience: ['SiData+ Journal Club'],
+  });
 });

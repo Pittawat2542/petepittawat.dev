@@ -9,13 +9,13 @@ type Props = CollectionListingInput & { title: string };
 const props = Astro.props;
 const { kind } = props;
 const entries = buildCollectionListing(props);
-const fields = kind === 'talks' ? ['mode', 'year', 'audience'] : ['year', 'type'];
+const fields = kind === 'talks' ? ['mode', 'venue', 'year', 'audience'] : ['year', 'type'];
 const placeholder =
   kind === 'publications'
     ? 'Search titles, venues or authors'
     : kind === 'projects'
       ? 'Search projects, topics or collaborators'
-      : 'Search talks, topics or audiences';
+      : 'Search talks, topics, venues or audiences';
 ---
 
 <Archive

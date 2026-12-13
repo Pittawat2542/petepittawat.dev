@@ -77,7 +77,6 @@ function initListing(root: HTMLElement) {
     if (node.hidden) {
       state.q = '';
       state.tags = [];
-      state.years = [];
       state.filters = {};
       if (!render(false)) return;
     }

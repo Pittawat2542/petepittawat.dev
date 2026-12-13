@@ -135,7 +135,7 @@ export async function GET(_context: APIContext) {
         id: `talk:${talk.title}-${talk.date.toISOString()}`,
         type: 'talk',
         title: talk.title,
-        description: `${talk.audience} — ${talk.mode}`,
+        description: [talk.audience, talk.mode, talk.venue].filter(Boolean).join(' — '),
         path: `/talks#${anchor}`,
         tags: talk.tags,
         date: talk.date.toISOString(),

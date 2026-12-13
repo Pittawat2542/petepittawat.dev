@@ -40,9 +40,11 @@ export function collectionMetadata(input: CollectionItem): ListingItem {
       fields = {
         year: String(input.item.date.getUTCFullYear()),
         mode: input.item.mode,
+        ...(input.item.venue ? { venue: input.item.venue } : {}),
         audience: input.item.audience,
       };
       search = [input.item.title, input.item.audience, input.item.mode];
+      if (input.item.venue) search.push(input.item.venue);
       break;
   }
   return {

@@ -55,6 +55,18 @@
 .archive :is([data-listing-query], .editorial-results-info) {
   margin-bottom: var(--space-4);
 }
+.archive-sort-label {
+  margin-inline-end: var(--space-4);
+  font-size: var(--type-control);
+}
+.archive-sort-field {
+  --switch-width: 3.25rem;
+  --switch-mark: 2em;
+}
+.archive-sort-field:has([data-sort-by='date'][aria-pressed='true']) > svg:last-of-type,
+.archive-sort-field:has([data-sort-by='title'][aria-pressed='true']) > svg:first-of-type {
+  display: none;
+}
 .archive-switch:has(.archive-sort) {
   --switch-width: var(--order-width);
   --switch-mark: 2.75em;
@@ -95,6 +107,8 @@
   overflow-wrap: anywhere;
 }
 [data-topic] small {
+  flex: none;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   font-weight: 400;
@@ -134,8 +148,13 @@
   padding: 3px;
   margin-inline: -3px;
 }
-.archive-rail .choice-value {
-  text-transform: capitalize;
+[data-active-chips] {
+  min-width: 0;
+}
+[data-remove-key] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 .archive-results {
   grid-area: results;
@@ -151,27 +170,28 @@
   }
 }
 @media (width < 60rem) {
-  .archive[data-kind='blog'] .editorial-filter-toggle {
+  .archive .editorial-filter-toggle {
     grid-column: 1 / -1;
     justify-self: end;
     margin-inline-end: calc(-1 * var(--space-2));
   }
-  .archive:not([data-kind='blog']) {
-    grid-template-areas:
-      'heading heading'
-      'toggle switches'
-      'search count'
-      'rail rail'
-      'summary summary'
-      'results results';
+  .archive[data-kind='publications'] .archive-title {
+    font-size: min(9vw, var(--editorial-display));
   }
-  .archive:not([data-kind='blog']) .editorial-filter-toggle {
-    justify-self: start;
-    margin: var(--space-1) 0 var(--space-3) calc(-1 * var(--space-2));
+}
+@media (width < 23rem) {
+  .archive-sort-field {
+    --switch-width: 2.75rem;
   }
-  .archive:not([data-kind='blog']) .archive-switches {
-    grid-column: 1 / -1;
-    justify-self: end;
+  .archive-sort-field > svg {
+    display: none;
+  }
+  .archive-sort-label {
+    margin-inline-end: var(--space-1);
+  }
+  .archive-switches:has(.archive-sort-field) {
+    --order-width: 3.875rem;
+    gap: var(--space-1);
   }
 }
 @media (min-width: 60rem) {

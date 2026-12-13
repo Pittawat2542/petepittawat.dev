@@ -25,10 +25,11 @@ export function collectionSamples(id: string, sample: string) {
   const project = projects.find(item => item.title === 'Typhoon-Si Med-Thinking 4B');
   const talk = talks.find(item => item.date === '2026-06-18');
   const paper = publications.find(item => item.url === 'https://arxiv.org/abs/2609.39846');
-  if (!project || !talk || !paper) throw new Error('Missing collection card sample');
+  if (!project || talk?.mode !== 'on-site' || !paper)
+    throw new Error('Missing collection card sample');
   const cards = {
     ProjectCard: <ProjectCard item={project} />,
-    TalkCard: <TalkCard item={{ ...talk, date: new Date(talk.date) }} />,
+    TalkCard: <TalkCard item={{ ...talk, mode: talk.mode, date: new Date(talk.date) }} />,
     PublicationCard: <PublicationCard item={paper} />,
   };
   const examples = Object.entries(cards).filter(([key]) => id === 'CollectionCard' || id === key);
