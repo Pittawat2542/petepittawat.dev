@@ -1,3 +1,4 @@
+/* global profiles, renderActivity */
 // Last two sections of Research first, using its existing styles and data.
 document.body.insertAdjacentHTML(
   'afterbegin',

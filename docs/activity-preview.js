@@ -1,3 +1,4 @@
+/* exported activityExamples, renderActivity */
 function activityExamples() {
   return [
     {

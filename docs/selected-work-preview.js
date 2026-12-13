@@ -1,3 +1,4 @@
+/* exported renderSelectedWork */
 function renderSelectedWork(section, { dark, thai, full }) {
   const l = Number(thai);
   const template = document.createElement('template');

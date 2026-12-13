@@ -1,3 +1,4 @@
+/* global profiles, renderActivity, activityExamples, renderSelectedWork, renderInterests */
 const posts = [
   {
     slug: 'the-common-language-of-knowledge',

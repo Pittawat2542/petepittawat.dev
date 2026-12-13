@@ -1,3 +1,4 @@
+/* exported renderInterests */
 function renderInterests(section, l, showExamples, disclosure = false) {
   const drawings = document.createElement('template');
   drawings.innerHTML = `

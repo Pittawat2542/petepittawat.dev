@@ -1,3 +1,4 @@
+/* exported profiles */
 // Snapshot of the site's footer profiles for offline preview.
 const profiles = [
   [
