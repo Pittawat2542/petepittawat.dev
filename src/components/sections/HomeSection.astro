@@ -21,7 +21,7 @@ const Icon = icons[id];
 ---
 
 <section class="page-section" id={id} aria-labelledby={id + '-title'}>
-  <header>
+  <header class:list={{ multiple: links.length > 1 }}>
     <h2 id={id + '-title'}>
       <Icon size={28} aria-hidden="true" />
       <span>{title}</span>
@@ -54,8 +54,13 @@ const Icon = icons[id];
   header {
     margin-bottom: var(--space-6);
   }
+  header.multiple {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
   h2 {
-    flex: 1;
+    margin: 0;
+    flex: 1 1 auto;
     gap: var(--space-3);
     font: 700 var(--type-section-title)/1.18 var(--font-heading);
     letter-spacing: -0.025em;
@@ -81,6 +86,8 @@ const Icon = icons[id];
       left center/9px 4px repeat-x;
   }
   .actions {
+    flex: none;
+    max-width: 100%;
     flex-wrap: wrap;
     gap: 0 var(--gap-actions);
   }
@@ -96,14 +103,6 @@ const Icon = icons[id];
       transform: translateX(3px);
     }
   }
-  @container (max-width:760px) {
-    #work header {
-      display: block;
-    }
-    #work .actions {
-      margin-top: 8px;
-    }
-  }
   @container (max-width:650px) {
     header {
       margin-bottom: 16px;
@@ -117,17 +116,18 @@ const Icon = icons[id];
       height: 22px;
     }
   }
-  @container (max-width:640px) {
-    #interests header {
-      display: block;
+  @container (max-width:580px) {
+    header {
+      column-gap: var(--space-1);
     }
-    #interests .actions {
-      margin-top: 4px;
+    .actions :global(a) {
+      padding-inline: var(--space-2);
     }
   }
-  @container (max-width:480px) {
-    #writing header {
-      display: block;
+  @container (max-width:400px) {
+    .actions :global(a) {
+      padding-inline: var(--space-1);
+      gap: var(--space-1);
     }
   }
   @container (max-width:320px) {

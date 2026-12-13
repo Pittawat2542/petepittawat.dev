@@ -1555,6 +1555,34 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
   }
 });
 
+test('homepage section dots yield space to the header buttons', async t => {
+  for (const path of ['/', '/th/']) {
+    const page = await open(t, path, 768);
+    for (const width of [768, 600, 550, 390, 360, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const headers = await page.locator('main header .actions').evaluateAll(groups =>
+        groups.map(group => {
+          const header = group.parentElement;
+          const title = header.querySelector('h2').getBoundingClientRect();
+          const buttons = [...group.children].map(link => link.getBoundingClientRect());
+          return {
+            id: header.parentElement.id,
+            inline: buttons[0].top < title.bottom && buttons[0].left >= title.right,
+            together: buttons.every(button => button.top === buttons[0].top),
+            fits: header.scrollWidth <= header.clientWidth,
+          };
+        })
+      );
+      assert.equal(headers.length, 3);
+      for (const header of headers) {
+        const context = path + ' ' + width + ' ' + header.id;
+        assert.ok(header.fits && header.together, context);
+        if (header.id !== 'work' || width >= 550) assert.ok(header.inline, context);
+      }
+    }
+  }
+});
+
 test('homepage presents research first and stacks diagram cards on phones', async t => {
   const page = await open(t, '/', 1200);
   for (const path of ['/', '/th/']) {
