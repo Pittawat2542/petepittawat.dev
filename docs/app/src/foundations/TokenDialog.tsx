@@ -41,7 +41,7 @@ function TokenDialog({ label, css, filename, copy }: TokenProps) {
         </DialogBody>
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="subtle"
             id="download"
             href={'data:text/css;charset=utf-8,' + encodeURIComponent(css)}
             download={filename}

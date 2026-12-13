@@ -55,7 +55,7 @@ test('site actions use one approved Button variant', async t => {
           if (el.matches('[role="combobox"], .language-switcher__option')) return false;
           return (
             !el.classList.contains('site-button') ||
-            ['primary', 'soft', 'outline', 'subtle'].filter(name =>
+            ['primary', 'soft', 'subtle'].filter(name =>
               el.classList.contains('site-button--' + name)
             ).length !== 1
           );
@@ -103,7 +103,7 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
   }
   for (const button of [
     primary,
-    page.locator('.hero-actions .site-button--outline'),
+    page.locator('.hero-actions .site-button--subtle'),
     page.locator('#navbar-search'),
   ]) {
     const rest = await state(button);

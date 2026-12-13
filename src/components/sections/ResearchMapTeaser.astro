@@ -25,7 +25,7 @@ const { copy } = Astro.props as Props;
       </h2>
       <p class="research-map-teaser__description">{copy.description}</p>
       <a
-        class={buttonVariants({ variant: 'outline', className: 'research-map-teaser__link' })}
+        class={buttonVariants({ variant: 'subtle', className: 'research-map-teaser__link' })}
         href={copy.ctaHref}
       >
         <Compass className="research-map-teaser__link-icon" aria-hidden="true" />

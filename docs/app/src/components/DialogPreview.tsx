@@ -60,7 +60,7 @@ export function DialogPreview({
       <Dialog>
         {createPortal(
           <DialogTrigger asChild>
-            <Button variant="outline">
+            <Button variant="subtle">
               <PanelTopOpen size={16} aria-hidden="true" /> View details
             </Button>
           </DialogTrigger>,

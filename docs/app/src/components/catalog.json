@@ -5,7 +5,7 @@
     "category": "Core UI",
     "source": "src/components/ui/navigation/Button.tsx",
     "before": "Six button variants share a rectangular shape, with similar treatments for secondary and outline actions.",
-    "after": "Use Primary for the main action. Soft starts tinted and gains the primary gradient on hover or keyboard focus. Outline adds a border, and Subtle stays transparent until hovered.",
+    "after": "Use Primary for the main action. Soft starts tinted and gains the primary gradient on hover or keyboard focus. Subtle stays transparent until hovered.",
     "reference": "Button"
   },
   {

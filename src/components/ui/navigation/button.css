@@ -34,18 +34,11 @@ a.site-button:any-link,
   pointer-events: none;
 }
 
-.site-button--outline,
 .site-button--subtle {
   background: transparent;
-}
-.site-button--outline {
-  color: var(--text-primary);
-  border: 1px solid color-mix(in oklab, var(--brand-secondary) 65%, currentColor);
-}
-.site-button--subtle {
   color: var(--text-secondary);
 }
-:is(.site-button--outline, .site-button--subtle):is(
+.site-button--subtle:is(
     :hover,
     :active,
     [data-preview='hover'],

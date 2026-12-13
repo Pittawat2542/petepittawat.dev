@@ -19,15 +19,11 @@ type SearchResultListProps = {
   getHref: (item: AugmentedSearchItem) => string;
   onItemClick: (item: AugmentedSearchItem) => void;
   onActiveIndexChange: (index: number) => void;
-  query?: string;
   onTagClick?: (tag: string) => void;
 };
 
 export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps>(
-  (
-    { items, activeIndex, getHref, onItemClick, onActiveIndexChange, query = '', onTagClick },
-    ref
-  ) => {
+  ({ items, activeIndex, getHref, onItemClick, onActiveIndexChange, onTagClick }, ref) => {
     const renderTypeIcon = (type: SearchItemType) => {
       const meta = SEARCH_TYPE_META_MAP[type];
       const Icon = meta.Icon;
@@ -124,27 +120,22 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
                 className="mt-1 flex flex-wrap gap-3 px-4 pb-3 sm:ml-[calc(var(--result-meta-width)+var(--space-3))]"
                 role="gridcell"
               >
-                {item.tags.slice(0, 5).map(tag => {
-                  const cleanQuery = query.startsWith('#') ? query.slice(1).trim() : query.trim();
-                  const isMatched =
-                    cleanQuery && tag.toLowerCase().includes(cleanQuery.toLowerCase());
-                  return (
-                    <Button
-                      size="sm"
-                      key={tag}
-                      type="button"
-                      onClick={e => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        onTagClick?.(tag);
-                      }}
-                      variant={isMatched ? 'outline' : 'subtle'}
-                      className="min-w-0 wrap-anywhere"
-                    >
-                      #{tag}
-                    </Button>
-                  );
-                })}
+                {item.tags.slice(0, 5).map(tag => (
+                  <Button
+                    size="sm"
+                    key={tag}
+                    type="button"
+                    onClick={e => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onTagClick?.(tag);
+                    }}
+                    variant="subtle"
+                    className="min-w-0 wrap-anywhere"
+                  >
+                    #{tag}
+                  </Button>
+                ))}
               </div>
             )}
           </div>

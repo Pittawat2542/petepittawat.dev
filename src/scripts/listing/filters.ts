@@ -168,7 +168,7 @@ export function createFilters(
       ...active.map(({ key, value }) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = buttonVariants({ variant: 'outline', size: 'sm' });
+        button.className = buttonVariants({ variant: 'subtle', size: 'sm' });
         button.dataset['removeKey'] = key;
         button.dataset['removeValue'] = value;
         const label = key === 'tag' ? value : filterLabel(key, value);

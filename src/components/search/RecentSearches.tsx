@@ -22,7 +22,7 @@ const RecentSearchesComponent: FC<RecentSearchesProps> = ({ recent, onSelect, on
           type="button"
           size="sm"
           key={entry}
-          variant="outline"
+          variant="subtle"
           className="min-w-0 wrap-anywhere"
           onClick={() => {
             onSelect(entry);

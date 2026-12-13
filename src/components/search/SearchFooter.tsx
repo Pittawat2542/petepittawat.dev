@@ -53,7 +53,7 @@ const SearchFooterComponent: FC<SearchFooterProps> = ({
       </div>
       <div className="flex items-center gap-3">
         {onShowMore && (
-          <Button type="button" variant="outline" size="sm" onClick={onShowMore}>
+          <Button type="button" variant="subtle" size="sm" onClick={onShowMore}>
             Show more
           </Button>
         )}

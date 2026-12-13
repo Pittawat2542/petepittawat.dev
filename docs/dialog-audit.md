@@ -19,7 +19,7 @@ The public site and Design Library now use [core Dialog](../src/components/ui/co
 ```tsx
 <Dialog>
   <DialogTrigger asChild>
-    <Button variant="outline">View details</Button>
+    <Button variant="subtle">View details</Button>
   </DialogTrigger>
   <DialogContent>
     <DialogHeader closeLabel="Close details">

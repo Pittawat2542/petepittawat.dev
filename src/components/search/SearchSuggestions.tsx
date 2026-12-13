@@ -29,7 +29,7 @@ const SearchSuggestionsComponent: FC<SearchSuggestionsProps> = ({ suggestions })
 
       <div className="flex w-full max-w-xl flex-wrap justify-center gap-3">
         {suggestions.map(suggestion => (
-          <Button size="sm" variant="outline" key={suggestion.id} href={suggestion.localizedUrl}>
+          <Button size="sm" variant="subtle" key={suggestion.id} href={suggestion.localizedUrl}>
             {suggestion.title}
           </Button>
         ))}

@@ -98,7 +98,7 @@ const setupCopyButtons = () => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = buttonVariants({
-      variant: 'outline',
+      variant: 'subtle',
       size: 'sm',
       className: 'code-copy-button',
     });

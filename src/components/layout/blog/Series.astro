@@ -48,13 +48,13 @@ const progress = Math.round((currentPart / series.totalParts) * 100);
     {previousPost ? (
       <a
         href={getBlogPostDestination(previousPost)}
-        class={buttonVariants({ variant: 'outline', size: 'sm' })}
+        class={buttonVariants({ variant: 'subtle', size: 'sm' })}
       >
         <ChevronLeft className="h-4 w-4" />
         Previous
       </a>
     ) : (
-      <button type="button" disabled class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+      <button type="button" disabled class={buttonVariants({ variant: 'subtle', size: 'sm' })}>
         <ChevronLeft className="h-4 w-4" />
         Previous
       </button>
@@ -63,13 +63,13 @@ const progress = Math.round((currentPart / series.totalParts) * 100);
     {nextPost ? (
       <a
         href={getBlogPostDestination(nextPost)}
-        class={buttonVariants({ variant: 'outline', size: 'sm' })}
+        class={buttonVariants({ variant: 'subtle', size: 'sm' })}
       >
         Next
         <ChevronRight className="h-4 w-4" />
       </a>
     ) : (
-      <button type="button" disabled class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+      <button type="button" disabled class={buttonVariants({ variant: 'subtle', size: 'sm' })}>
         Next
         <ChevronRight className="h-4 w-4" />
       </button>

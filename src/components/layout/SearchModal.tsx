@@ -139,7 +139,6 @@ const SearchModalComponent: FC<SearchModalProps> = ({
               getHref={getHref}
               onItemClick={handleResultClick}
               onActiveIndexChange={setActiveIndex}
-              query={query}
               onTagClick={tag => {
                 setQuery('#' + tag);
               }}

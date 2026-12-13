@@ -57,7 +57,7 @@ export function createLocaleController(
       status.textContent = 'Could not load this language. ';
       const retry = document.createElement('button');
       retry.type = 'button';
-      retry.className = buttonVariants({ variant: 'outline', size: 'sm' });
+      retry.className = buttonVariants({ variant: 'subtle', size: 'sm' });
       retry.textContent = 'Retry';
       retry.addEventListener('click', () => {
         void select(next);
