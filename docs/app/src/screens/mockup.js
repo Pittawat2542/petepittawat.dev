@@ -56,8 +56,7 @@ export function mockup(id, dark) {
     .join('')}</div>`;
   const introHome = `<div class="landing"><div>
 <h2>Pittawat<br><em>Taveekitworachai</em></h2><p class="lead-copy">I study how language models acquire and express behavior.</p>
-<p>I’m a PhD student at NTU Singapore and collaborate with AI Singapore.</p>
-<div class="cluster">${button('View publications')} ${button('About me', 'ArrowUpRight', 'secondary')}</div></div>${portrait}</div>`;
+<p>PhD student at NTU Singapore</p></div>${portrait}</div>`;
   const home =
     introHome +
     stats +

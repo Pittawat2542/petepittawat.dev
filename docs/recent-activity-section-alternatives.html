@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RecentActivitySection · Home page proposals</title>
+    <link rel="icon" href="brand/pete-icon.svg" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/palette.css" />
+
+    <link rel="stylesheet" href="selected-work-preview.css" />
+
+    <link rel="stylesheet" href="activity-preview.css" />
+    <style>
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      h2 {
+        flex: 1;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        font: 600 16px/1.4 var(--font-body);
+        color: var(--blue);
+        text-decoration: none;
+      }
+      .more:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .more {
+        display: flex;
+        padding: 0 14px;
+        border: none;
+        background: transparent;
+        margin: 10px auto 0;
+      }
+      .more[aria-expanded='true'] svg {
+        transform: rotate(180deg);
+      }
+      .filters {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .filters button {
+        border: 1px solid transparent;
+        color: var(--text);
+        background: transparent;
+        padding: 6px 10px;
+      }
+      .filters button:hover,
+      .filters [aria-pressed='true'] {
+        background: var(--bg);
+        border-color: var(--line);
+        color: var(--blue);
+      }
+      .updates li[data-icon='FileText'] {
+        --tone: var(--blue);
+      }
+      .updates li[data-icon='Mic'] {
+        --tone: var(--violet);
+      }
+      .updates li[data-icon='CodeXml'] {
+        --tone: var(--success-text);
+      }
+      @container (max-width:800px) {
+        header {
+          display: block;
+        }
+        .filters {
+          margin-top: 8px;
+        }
+        .filters button {
+          padding: 4px 8px;
+        }
+      }
+      @container (max-width:400px) {
+        .filters {
+          gap: 2px;
+        }
+        .filters button {
+          padding: 4px 6px;
+          font-size: 13px;
+        }
+      }
+
+      .archive-card {
+        --reveal: var(--motion-duration-fast) var(--motion-spring-settle);
+        display: grid;
+        margin: 10px 0 0 162px;
+        border: 1px dashed var(--line);
+        border-radius: 14px;
+        corner-shape: squircle;
+        background: color-mix(in oklab, var(--blue) 3%, var(--bg));
+        color: var(--blue);
+        font: 600 15px/1.4 var(--font-body);
+      }
+      .archive-card > * {
+        grid-area: 1/1;
+      }
+      .prompt-label {
+        display: none;
+        pointer-events: none;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .prompt-label svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .destinations {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .destinations a {
+        display: flex;
+        position: relative;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 24px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .destinations a + a:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 1px;
+        height: 18px;
+        background: color-mix(in oklab, var(--blue) 25%, var(--bg));
+      }
+      .destinations a:is(:hover, :focus-visible) {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .destinations a:focus-visible {
+        outline-offset: -4px;
+        border-radius: 10px;
+      }
+      @container (max-width:720px) {
+        .archive-card {
+          margin: 14px 0 0 38px;
+        }
+      }
+      @container (max-width:850px) {
+        .destinations a {
+          padding: 0 clamp(6px, 2cqw, 14px);
+        }
+      }
+      @container (max-width:510px) {
+        .destinations {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .destinations a {
+          padding: 0 4px;
+          gap: 6px;
+          font-size: 14px;
+        }
+        .destinations a:nth-child(3):before {
+          display: none;
+        }
+      }
+      @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+        @container (min-width:721px) {
+          .prompt-label {
+            display: flex;
+            opacity: 0;
+            translate: -0.35rem 0;
+          }
+          .prompt-label,
+          .destinations a {
+            transition:
+              opacity var(--reveal),
+              translate var(--reveal);
+          }
+          .archive-card:not(:hover, :has(:focus-visible)) .prompt-label {
+            opacity: 1;
+            translate: 0;
+          }
+          .archive-card:not(:hover, :has(:focus-visible)) a {
+            opacity: 0;
+            pointer-events: none;
+            translate: 0.35rem 0;
+          }
+          .archive-card:not(:hover, :has(:focus-visible)) a:nth-child(-n + 2) {
+            translate: -0.35rem 0;
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .archive-card :is(.prompt-label, a) {
+          translate: none !important;
+          transition: opacity 100ms ease;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <symbol id="i-BookOpen" viewBox="0 0 24 24">
+        <path d="M12 5v16"></path>
+        <path
+          d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
+        ></path>
+      </symbol>
+      <symbol id="i-Boxes" viewBox="0 0 24 24">
+        <path
+          d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"
+        ></path>
+        <path d="m7 16.5-4.74-2.85"></path>
+        <path d="m7 16.5 5-3"></path>
+        <path d="M7 16.5v5.17"></path>
+        <path
+          d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"
+        ></path>
+        <path d="m17 16.5-5-3"></path>
+        <path d="m17 16.5 4.74-2.85"></path>
+        <path d="M17 16.5v5.17"></path>
+        <path
+          d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"
+        ></path>
+        <path d="M12 8 7.26 5.15"></path>
+        <path d="m12 8 4.74-2.85"></path>
+        <path d="M12 13.5V8"></path>
+      </symbol>
+      <symbol id="i-GraduationCap" viewBox="0 0 24 24">
+        <path
+          d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+        ></path>
+        <path d="M22 10v6"></path>
+        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+      </symbol>
+      <symbol id="i-Activity" viewBox="0 0 24 24">
+        <path
+          d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+        ></path>
+      </symbol>
+      <symbol id="i-ArrowUpRight" viewBox="0 0 24 24">
+        <path d="M7 7h10v10"></path>
+        <path d="M7 17 17 7"></path>
+      </symbol>
+      <symbol id="i-FileText" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        ></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path d="M10 9H8"></path>
+        <path d="M16 13H8"></path>
+        <path d="M16 17H8"></path>
+      </symbol>
+      <symbol id="i-Mic" viewBox="0 0 24 24">
+        <path d="M12 19v3"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+      </symbol>
+      <symbol id="i-CodeXml" viewBox="0 0 24 24">
+        <path d="m18 16 4-4-4-4"></path>
+        <path d="m6 8-4 4 4 4"></path>
+        <path d="m14.5 4-5 16"></path>
+      </symbol>
+    </svg>
+    <main>
+      <form>
+        <h1>RecentActivitySection</h1>
+        <select id="width" aria-label="Preview width">
+          <option value="1140">Full width</option>
+          <option value="768">Tablet · 768px</option>
+          <option value="600">Small tablet · 600px</option>
+          <option value="390">Phone · 390px</option>
+          <option value="320">Small phone · 320px</option>
+        </select>
+
+        <label><input type="checkbox" id="full" />Full titles</label
+        ><label><input type="checkbox" id="thai" />ไทย</label>
+        <label><input type="checkbox" id="dark" />Dark</label>
+      </form>
+      <nav aria-label="Section design">
+        <button>A · Latest three</button><button>B · Show more</button
+        ><button>C · Filter by type</button>
+      </nav>
+      <div id="note" aria-live="polite"></div>
+      <section aria-labelledby="title">
+        <div class="stage">
+          <header>
+            <h2 id="title">
+              <svg aria-hidden="true"><use href="#i-Activity" /></svg><span>Recent activity</span>
+            </h2>
+            <div class="filters" role="group" aria-labelledby="title" hidden>
+              <button>All</button><button>Papers</button><button>Events</button>
+            </div>
+          </header>
+          <ol class="updates" id="feed" aria-live="polite"></ol>
+          <div class="archive-card" role="group" aria-label="More activity">
+            <div class="prompt-label" aria-hidden="true">
+              <svg class="dots" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="4" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="20" cy="12" r="2" />
+              </svg>
+              <span>More activity</span>
+            </div>
+            <div class="destinations">
+              <a href="https://petepittawat.dev/blog/"
+                ><svg aria-hidden="true"><use href="#i-BookOpen" /></svg><span>Blogs</span></a
+              >
+              <a href="https://petepittawat.dev/projects/"
+                ><svg aria-hidden="true"><use href="#i-Boxes" /></svg><span>Projects</span></a
+              >
+              <a href="https://petepittawat.dev/publications/"
+                ><svg aria-hidden="true"><use href="#i-GraduationCap" /></svg
+                ><span>Publications</span></a
+              >
+              <a href="https://petepittawat.dev/talks/"
+                ><svg aria-hidden="true"><use href="#i-Mic" /></svg><span>Talks</span></a
+              >
+            </div>
+          </div>
+          <button class="more" aria-controls="feed" aria-expanded="false" hidden>
+            <span></span
+            ><svg class="chevron" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <script src="activity-preview.js"></script>
+    <script>
+      const examples = activityExamples();
+      examples.push(
+        {
+          icon: 'FileText',
+          date: '2026-06',
+          kind: ['Preprint', 'บทความวิจัย'],
+          name: 'Effective Reasoning with Code Interpreter',
+          long: 'Exploring Extrinsic and Intrinsic Properties for Effective Reasoning with Code Interpreter',
+          url: 'https://arxiv.org/abs/2606.16934',
+        },
+        {
+          icon: 'Mic',
+          date: '2026-05-29',
+          kind: ['Talk', 'บรรยาย'],
+          name: 'Software Engineering Career in the AI-First Era',
+          url: 'https://petepittawat.dev/files/swe_ai_2026.pdf',
+        },
+        {
+          icon: 'Mic',
+          date: '2026-05-28',
+          kind: ['Talk', 'บรรยาย'],
+          name: 'SCBX AI Outlook 2026',
+          url: 'https://www.scbx.com/en/scbx-exclusive/scbx-ai-outlook-2026/',
+        }
+      );
+      examples.sort((a, b) => b.date.localeCompare(a.date));
+      const buttons = [...document.querySelectorAll('nav button')];
+      const form = document.querySelector('form');
+      const section = document.querySelector('section');
+      const more = document.querySelector('.more');
+      const filters = document.querySelector('.filters');
+      const types = [...filters.children];
+      let current = 0,
+        expanded = false,
+        filter = 0;
+      function render() {
+        const { thai, dark, full, width } = form.elements;
+        const th = thai.checked;
+        document.documentElement.className = dark.checked ? 'dark' : 'light';
+        section.style.setProperty('--width', width.value + 'px');
+        section.lang = th ? 'th' : 'en';
+        section.querySelector('h2 span').textContent = th ? 'กิจกรรมล่าสุด' : 'Recent activity';
+        document.querySelector('#note').textContent = [
+          'Hover over More activity or tab into the card to browse four archives. On touch and small screens the links stay visible.',
+          'Start with three updates. Reveal older entries in place, then collapse the timeline again.',
+          'Switch between papers and events while keeping a single timeline.',
+        ][current];
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === current));
+        const card = section.querySelector('.archive-card');
+        card.hidden = current !== 0;
+        const label = th ? 'กิจกรรมเพิ่มเติม' : 'More activity';
+        card.setAttribute('aria-label', label);
+        card.querySelector('.prompt-label span').textContent = label;
+        const labels = th
+          ? ['บล็อก', 'โปรเจกต์', 'งานตีพิมพ์', 'การบรรยาย']
+          : ['Blogs', 'Projects', 'Publications', 'Talks'];
+        card
+          .querySelectorAll('a')
+          .forEach((link, i) => (link.querySelector('span').textContent = labels[i]));
+        more.hidden = current !== 1 || examples.length <= 3;
+        more.setAttribute('aria-expanded', expanded);
+        more.querySelector('span').textContent = expanded
+          ? th
+            ? 'แสดงน้อยลง'
+            : 'Show fewer'
+          : th
+            ? 'แสดงอีก 3 รายการ'
+            : 'Show 3 more';
+        filters.hidden = current !== 2;
+        types.forEach((b, i) => {
+          b.textContent = (th ? ['ทั้งหมด', 'งานวิจัย', 'กิจกรรม'] : ['All', 'Papers', 'Events'])[i];
+          b.setAttribute('aria-pressed', i === filter);
+        });
+        const visible =
+          current !== 2
+            ? expanded
+              ? examples
+              : examples.slice(0, 3)
+            : examples.filter(
+                item => filter === 0 || (filter === 1) === (item.icon === 'FileText')
+              );
+        renderActivity(section, 'essentials', th, full.checked, visible);
+      }
+      buttons.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            current = i;
+            expanded = false;
+            filter = 0;
+            render();
+          })
+      );
+      types.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            filter = i;
+            render();
+          })
+      );
+      more.onclick = () => {
+        expanded = !expanded;
+        render();
+      };
+      form.onchange = render;
+      render();
+    </script>
+  </body>
+</html>

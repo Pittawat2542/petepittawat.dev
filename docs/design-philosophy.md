@@ -22,11 +22,43 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [19 · Archive](/philosophy/decisions/#19--archive) and [20 · ArchiveToolbar](/philosophy/decisions/#20--archivetoolbar) were approved on 13 December 2026. Use Search First across the archives. Keep the match count beside search and the topic list steady as readers refine results.
 
-[21 · Footer](/philosophy/decisions/#21--footer) was approved on 13 December 2026. Group profile links by purpose and keep their names visible on phones.
+[21 · Footer](/philosophy/decisions/#21--footer) was superseded by decision 39 on 14 December 2026.
 
 [22 · SearchModal](/philosophy/decisions/#22--searchmodal) was approved on 13 December 2026. Use Compact for site search. Keep type filters in a menu and show the title and metadata in each result.
 
 [23 · Content and MDX](/philosophy/decisions/#23--content-and-mdx) was approved on 13 December 2026. Use the shared reading styles for English and Thai. Keep tables, code and equations readable in both themes.
+
+[24 · SectionHeader](/philosophy/decisions/#24--sectionheader) was approved on 14 December 2026. Use Contents (B2.1) with a section icon, centered dotted line and optional link directly on the page.
+
+[25 · SocialLinks](/philosophy/decisions/#25--sociallinks) was approved on 14 December 2026. Use Single row (D3.1) with compact profile cards, visible names and full-width rows that wrap on narrow screens.
+
+[26 · HeroPortrait](/philosophy/decisions/#26--heroportrait) was approved on 14 December 2026. Use the refined Orbit HD portrait with muted colors, gentle motion and interactive Browline glasses.
+
+[27 · HeroIntroduction](/philosophy/decisions/#27--herointroduction) was approved on 14 December 2026. Use Hello with Open columns for Solve and Explore. Size Orbit HD to the introduction.
+
+[28 · HeroAffiliations and responsive hero](/philosophy/decisions/#28--heroaffiliations-and-responsive-hero) was approved on 14 December 2026. Keep the NAIL and AARG links with the PhD role. Use Compact on desktop and tablet, List on small tablets and Portrait first on phones.
+
+[29 · Retire HeroActions](/philosophy/decisions/#29--retire-heroactions) was approved on 14 December 2026. End the hero with Solve and Explore. Leave navigation to the site menu and Selected Work.
+
+[30 · SelectedWorkCard](/philosophy/decisions/#30--selectedworkcard) was approved on 14 December 2026. Use Spotlight to feature Typhoon T1, followed by Prior Prompt Engineering and Themis.
+
+[31 · SelectedWorkSection](/philosophy/decisions/#31--selectedworksection) was approved on 14 December 2026. Place All publications and All projects in the section header above the Spotlight cards.
+
+[32 · ResearchInterestCard](/philosophy/decisions/#32--researchinterestcard) was approved on 14 December 2026. Keep Behavior shaping, Test-time scaling and Evaluation in one row with a diagram and a question each.
+
+[33 · ResearchInterestsSection](/philosophy/decisions/#33--researchinterestssection) was approved on 14 December 2026. Place About me in the section header above the three diagram cards.
+
+[34 · ActivityItem](/philosophy/decisions/#34--activityitem) was approved on 14 December 2026. Pair a dated icon timeline with compact cards showing only the category and title.
+
+[35 · RecentActivitySection](/philosophy/decisions/#35--recentactivitysection) was approved on 14 December 2026. Follow the latest three updates with a More activity card that reveals links to the four archives.
+
+[36 · LatestWritingSection](/philosophy/decisions/#36--latestwritingsection) was approved on 14 December 2026. Pair the newest post in a standard BlogCard with two compact BlogCards.
+
+[37 · ContactSection](/philosophy/decisions/#37--contactsection) was approved on 14 December 2026. Follow Get in touch with five accessible icon-only profile links that wrap on narrow screens.
+
+[38 · Homepage composition](/philosophy/decisions/#38--homepage-composition) was approved on 14 December 2026. Follow the hero with Research interests, Selected work, Latest writing, Recent activity and Get in touch.
+
+[39 · Utility footer](/philosophy/decisions/#39--utility-footer) was approved on 14 December 2026. Use B · Utility with the Browline mark, copyright, Thai Webring and Back to top. Add a single link to Get in touch only on pages without Contact.
 
 ## 1. Purposeful Storytelling
 

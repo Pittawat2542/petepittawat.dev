@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ResearchInterestsSection · Home page proposals</title>
+    <link rel="icon" href="brand/pete-icon.svg" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/palette.css" />
+
+    <link rel="stylesheet" href="selected-work-preview.css" />
+
+    <link rel="stylesheet" href="research-interest-preview.css" />
+    <style>
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      h2 {
+        flex: 1;
+      }
+      header button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--blue);
+        font: 600 16px/1.4 var(--font-body);
+        background: none;
+        border: none;
+        padding: 0;
+        min-height: 40px;
+        text-decoration: none;
+      }
+      header button:hover {
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      @container (max-width: 640px) {
+        header {
+          display: block;
+        }
+        header button {
+          margin-top: 4px;
+          font-size: 15px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="../src/components/ui/navigation/button.css" />
+    <link rel="stylesheet" href="section-header-preview.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <symbol id="i-Compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path
+          d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
+        ></path>
+      </symbol>
+    </svg>
+    <main>
+      <form>
+        <h1>ResearchInterestsSection</h1>
+        <select id="width" aria-label="Preview width">
+          <option value="1140">Full width</option>
+          <option value="768">Tablet · 768px</option>
+          <option value="600">Small tablet · 600px</option>
+          <option value="390">Phone · 390px</option>
+          <option value="320">Small phone · 320px</option>
+        </select>
+
+        <label><input type="checkbox" id="thai" />ไทย</label>
+        <label><input type="checkbox" id="dark" />Dark</label>
+      </form>
+      <nav aria-label="Section design">
+        <button>A · Title only</button><button>B · About me</button><button>C · Examples</button>
+      </nav>
+      <div id="note" aria-live="polite"></div>
+      <section aria-labelledby="title">
+        <div class="stage">
+          <header>
+            <h2 id="title">
+              <svg aria-hidden="true"><use href="#i-Compass" /></svg><span>Research interests</span>
+            </h2>
+            <a class="site-button site-button--subtle" href="https://petepittawat.dev/about/" hidden
+              ><span></span
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+            <button type="button" aria-controls="topics" hidden>
+              <span></span
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 12h14" />
+                <path class="vertical" d="M12 5v14" />
+              </svg>
+            </button>
+          </header>
+          <div class="grid" id="topics"></div>
+        </div>
+      </section>
+    </main>
+    <script src="research-interest-preview.js"></script>
+    <script>
+      const notes = [
+        'Let the three questions speak for themselves.',
+        'Give readers a path to your background and research groups.',
+        'Open all three examples together to compare how the questions play out in practice.',
+      ];
+      const about = document.querySelector('header a');
+      const toggle = document.querySelector('header button');
+      let expanded = false;
+      toggle.onclick = () => {
+        expanded = !expanded;
+        render();
+      };
+      const section = document.querySelector('section');
+      const buttons = [...document.querySelectorAll('nav button')];
+      const form = document.querySelector('form');
+
+      let current = 1;
+      function render() {
+        const { dark, thai } = form.elements;
+        const l = Number(thai.checked);
+        section.className = 'tiles';
+        section.lang = l ? 'th' : 'en';
+        section.style.setProperty('--width', form.querySelector('select').value + 'px');
+        document.documentElement.className = dark.checked ? 'dark' : 'light';
+        document.querySelector('#title span').textContent = l
+          ? 'ความสนใจด้านการวิจัย'
+          : 'Research interests';
+        document.querySelector('#note').textContent = notes[current];
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === current));
+        about.hidden = current !== 1;
+        about.querySelector('span').textContent = l ? 'เกี่ยวกับผม' : 'About me';
+        toggle.hidden = current !== 2;
+        toggle.setAttribute('aria-expanded', expanded);
+        toggle.querySelector('span').textContent = expanded
+          ? l
+            ? 'ซ่อนตัวอย่าง'
+            : 'Hide examples'
+          : l
+            ? 'ดูตัวอย่าง'
+            : 'Show examples';
+        toggle.querySelector('.vertical').style.display = expanded ? 'none' : '';
+        renderInterests(section, l, current === 2 && expanded);
+      }
+      buttons.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            expanded = false;
+            current = i;
+            render();
+          })
+      );
+      form.onchange = render;
+      render();
+    </script>
+  </body>
+</html>

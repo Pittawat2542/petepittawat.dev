@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ActivityItem · Home page proposals</title>
+    <link rel="icon" href="brand/pete-icon.svg" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/palette.css" />
+
+    <link rel="stylesheet" href="selected-work-preview.css" />
+
+    <link rel="stylesheet" href="activity-preview.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <symbol id="i-Activity" viewBox="0 0 24 24">
+        <path
+          d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+        ></path>
+      </symbol>
+      <symbol id="i-ArrowUpRight" viewBox="0 0 24 24">
+        <path d="M7 7h10v10"></path>
+        <path d="M7 17 17 7"></path>
+      </symbol>
+      <symbol id="i-FileText" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        ></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path d="M10 9H8"></path>
+        <path d="M16 13H8"></path>
+        <path d="M16 17H8"></path>
+      </symbol>
+      <symbol id="i-Mic" viewBox="0 0 24 24">
+        <path d="M12 19v3"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+      </symbol>
+      <symbol id="i-CodeXml" viewBox="0 0 24 24">
+        <path d="m18 16 4-4-4-4"></path>
+        <path d="m6 8-4 4 4 4"></path>
+        <path d="m14.5 4-5 16"></path>
+      </symbol>
+    </svg>
+    <main>
+      <form>
+        <h1>ActivityItem</h1>
+        <select id="width" aria-label="Preview width">
+          <option value="1140">Full width</option>
+          <option value="768">Tablet · 768px</option>
+          <option value="600">Small tablet · 600px</option>
+          <option value="390">Phone · 390px</option>
+          <option value="320">Small phone · 320px</option>
+        </select>
+
+        <label><input type="checkbox" id="full" />Full titles</label
+        ><label><input type="checkbox" id="thai" />ไทย</label>
+        <label><input type="checkbox" id="dark" />Dark</label>
+      </form>
+      <nav aria-label="Activity design">
+        <button>B1 · Icon rail</button><button>B2 · Date rail</button
+        ><button>B3 · Inset timeline</button>
+      </nav>
+      <div id="note" aria-live="polite"></div>
+      <section aria-labelledby="title">
+        <div class="stage">
+          <header>
+            <h2 id="title">
+              <svg aria-hidden="true"><use href="#i-Activity" /></svg><span>Recent activity</span>
+            </h2>
+          </header>
+          <ol class="updates"></ol>
+        </div>
+      </section>
+    </main>
+    <script src="activity-preview.js"></script>
+    <script>
+      const buttons = [...document.querySelectorAll('nav button')];
+      const form = document.querySelector('form');
+      const section = document.querySelector('section');
+      let current = 1;
+      function render() {
+        const { thai, dark, full, width } = form.elements;
+        document.documentElement.className = dark.checked ? 'dark' : 'light';
+        section.style.setProperty('--width', width.value + 'px');
+        section.lang = thai.checked ? 'th' : 'en';
+        section.querySelector('h2 span').textContent = thai.checked
+          ? 'กิจกรรมล่าสุด'
+          : 'Recent activity';
+        document.querySelector('#note').textContent = [
+          'Keep the original timeline icons outside each lightly tinted card.',
+          'Scan dates in the margin. On small screens they sit above each title.',
+          'Connect the icons through a tinted strip inside each card.',
+        ][current];
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === current));
+        renderActivity(section, ['rail', 'dated', 'inset'][current], thai.checked, full.checked);
+      }
+      buttons.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            current = i;
+            render();
+          })
+      );
+      form.onchange = render;
+      render();
+    </script>
+  </body>
+</html>

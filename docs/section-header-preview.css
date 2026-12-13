@@ -1,0 +1,27 @@
+/* Shared SectionHeader actions across the composition and standalone previews. */
+header .site-button--subtle {
+  --text-secondary: var(--text);
+  --text-primary: var(--ink);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  margin-block: 4px;
+}
+:root.light header .site-button--subtle {
+  --button-hover-fill: initial;
+}
+:root.dark header .site-button--subtle {
+  --button-hover-fill: var(--selection);
+}
+header .site-button--subtle > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  header .site-button--subtle > svg {
+    transition: transform var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+  header .site-button--subtle:is(:hover, :focus-visible) > svg {
+    transform: translateX(3px);
+  }
+}

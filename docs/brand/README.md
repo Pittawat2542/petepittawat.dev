@@ -198,7 +198,7 @@ Approved on 13 December 2026. Use the Search First layout in [ArchiveToolbar](/c
 
 ## 21 · Footer
 
-Approved on 13 December 2026. Use the compact profile directory in [Footer](/components/Footer/). Group Google Scholar and ORCID under Research and the other profiles under Elsewhere. Pair each brand icon with a visible name in a small Subtle button. On phones, place the groups side by side below the site logo and hide the tagline. Keep the original Thai Webring logo alongside its label.
+The [Footer](/components/Footer/) profile directory approved on 13 December 2026 was superseded by [39 · Utility footer](#39--utility-footer) on 14 December 2026. The directory grouped Google Scholar and ORCID under Research and the other profiles under Elsewhere. It paired each brand icon with a visible name in a small Subtle button. On phones, the groups appeared side by side below the site logo with the tagline hidden.
 
 ## 22 · SearchModal
 
@@ -211,3 +211,119 @@ Approved on 13 December 2026. Start with [Prose](/components/Prose/) for article
 Use the TL;DR variant of [Callout](/components/Callout/) for the article excerpt. Its violet summary icon and soft gradient distinguish it from information, tips, warnings and notes. Pair blue, green, amber and neutral tints with the matching icon when a title is present. Keep [Figure](/components/Figure/) images in their natural proportions with a centered caption. Use [Latex](/components/Latex/) inline or on a separate line and let long equations scroll within the column.
 
 Use [TableOfContents](/components/TableOfContents/) to show readers where they are. Indent subsections, highlight the current heading and keep the section count visible when the list is collapsed.
+
+## 24 · SectionHeader
+
+Approved on 14 December 2026. Use B2.1, Contents, for shared section headers. Vertically center the section’s Lucide icon, Anuphan heading, blue dotted line and optional action. Let the dots fill the remaining width. Place the optional description below in Krub. On narrow screens, keep the icon, heading and dots together and move the action below the description.
+
+Revised on 14 December 2026. Place the header directly on the page, flush with the content below. Remove the enclosing card, its border, gradient, blur and internal padding. Keep the spacing between the header and the content.
+
+Use the default-size Subtle button for every SectionHeader link. Keep the trailing arrow visible. On fine pointers, move the arrow 3px to the right on hover or keyboard focus and ease it back on exit. Keep the arrow still for touch and reduced motion.
+
+## 25 · SocialLinks
+
+Approved on 14 December 2026. Use D3.1, Single row, for SocialLinks. Pair each brand icon with its visible profile name on a compact card with a distinct tinted gradient. Size cards to their labels so even Google Scholar stays on one line. Show external-link arrows when space allows.
+
+Keep all profiles in one row when they fit. On narrower screens, wrap the cards in order and distribute the available width across each row. A lone card fills the last row.
+
+## 26 · HeroPortrait
+
+Approved on 14 December 2026. Use the refined Orbit HD design for the homepage portrait. Frame the circular photo with muted blue and violet rings, a soft glow and a sparse star field. Keep the orbit below Pete’s face. On hover, gently enlarge the portrait and expand the stars. Give the star and ringed planet a slight tilt.
+
+Activating the portrait toggles the Browline logo over Pete’s glasses. The star cycles through three muted palettes, and the planet toggles a miniature rocket. Support touch and keyboard activation. Provide a pause control for ambient motion and keep the interactions available with static visuals when visitors prefer reduced motion.
+
+## 27 · HeroIntroduction
+
+Approved on 14 December 2026. Use Hello with A · Open columns. Lead with “Hi, I’m Pete” and a hand-drawn underline beneath Pete. Place Pittawat Taveekitworachai directly below. Highlight “reason better” and “same amount of compute?” in Pittawat Blue.
+
+> How can we get language models to reason better with the same amount of compute?
+>
+> I study how to train models to decide when to spend more time reasoning.
+
+Present the two paths in open columns with thin top rules. Pair **Solve** with a straight arrow and “Solve familiar problems with less effort.” Pair **Explore** with a branching arrow and “Try different approaches when they’re unsure.”
+
+Scale Orbit HD with the height of the introduction within the available width. On phones, center a compact portrait above the greeting. Decision 28 updates the placement of the research approach and its responsive layout.
+
+## 28 · HeroAffiliations and responsive hero
+
+Approved on 14 December 2026. Show the PhD role at NTU Singapore below Pete’s full name. Use small icons and muted links for [NAIL](https://ntu-nail.github.io/people/) and [AARG](https://agents-lab.org/people/). Keep full group names accessible and place the links beside the role when space allows. Omit AI Singapore from the hero.
+
+Keep the research question beside the portrait on wide screens. Give the training statement, Solve and Explore their own full-width area below the introduction and portrait. Keep the copy and icons from decision 27.
+
+| Preview                                 | Layout             | Research approach                                                                                                               |
+| --------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop and tablet (1120px and 768px)   | A · Compact        | Place the statement, Solve and Explore in one row.                                                                              |
+| Small tablet (600px)                    | C · List           | Stack the two paths below the statement with icons in the margin.                                                               |
+| Phone and small phone (390px and 320px) | B · Portrait first | Center the portrait above the greeting. Give each path a row and place its description below the label on the smallest screens. |
+
+The preview uses the hero container width to switch to C at 700px and B below 480px. At 350px and below, each path stacks its label and description.
+
+## 29 · Retire HeroActions
+
+Approved on 14 December 2026. Omit the dedicated action row from HomeHero. Keep the research group links and Orbit interactions. Let visitors explore publications, projects and the biography through site navigation and follow links from Selected Work.
+
+## 30 · SelectedWorkCard
+
+Approved on 14 December 2026. Use Spotlight for Selected Work. Feature Typhoon T1 in a full-width card with the cover beside the summary and links to the model and paper. Below it, place Prior Prompt Engineering (EMNLP 2025) and Themis in two open columns with thin top rules. Link directly to the paper and GitHub repository, respectively.
+
+Show the work type or venue, year, title and a short contribution summary for each item. On narrow screens, move the featured cover above its summary and stack the supporting entries in the same order.
+
+## 31 · SelectedWorkSection
+
+Approved on 14 December 2026. Use A · Header links. Place All publications and All projects, in that order, at the right end of the SectionHeader dotted line. At section widths of 760px or less, move both links below the title within the header and let them wrap as needed.
+
+Follow the header directly with the Spotlight cards from decision 30. Omit the introductory paragraph and keep archive links in the header only.
+
+## 32 · ResearchInterestCard
+
+Approved on 14 December 2026. Use A · Diagrams. Keep three equal cards in one row, with a muted diagram above each topic and question. At widths of 580px or less, let the row scroll horizontally with snap points and show part of the next card.
+
+- **Behavior shaping** — How can models learn useful new behaviors while preserving the ones they already have?
+- **Test-time scaling** — How can models balance exploration and exploitation on a fixed compute budget?
+- **Evaluation** — How can we evaluate each decision an agent makes as conditions change?
+
+Use a blue learning curve, violet branching paths and a green decision checkpoint, respectively. The diagrams illustrate concepts and carry no quantitative claims.
+
+## 33 · ResearchInterestsSection
+
+Approved on 14 December 2026. Use B · About me. Place the About me link to `/about/` at the right end of the dotted rule in the Research interests header. At section widths of 640px or less, move the link below the title within the header.
+
+Follow the header directly with the three diagram cards from decision 32. Omit the introductory paragraph and examples toggle.
+
+## 34 · ActivityItem
+
+Approved on 14 December 2026. Use B2.6 · Essentials. Place the date beside a vertical timeline of connected category icons. Inside each compact outlined card, separate the colored category label and title with a thin vertical rule. Omit the venue and description. Show an external link arrow only when the item has a destination.
+
+At section widths of 720px or less, keep the icon rail, move the date above the card and stack the category above the title without a divider. Let long titles wrap.
+
+## 35 · RecentActivitySection
+
+Approved on 14 December 2026. Use A · Latest three. Follow the title-only header with the three most recent ActivityItem cards from decision 34. Align a fourth dashed More activity card with the entries. Keep the timeline at three entries.
+
+On hover or keyboard focus, use the language switcher’s horizontal slide and fade to reveal Blogs, Projects, Publications and Talks in that order, separated by vertical rules. Keep the links visible on touch devices and at section widths of 720px or less. Use two columns at 510px or less. With reduced motion, use only the fade.
+
+Pair each archive label with its Lucide icon from decision 07. Use BookOpen for Blogs, Boxes for Projects, GraduationCap for Publications and Mic for Talks. Keep the icons and labels together during the reveal.
+
+## 36 · LatestWritingSection
+
+Approved on 14 December 2026. Use B · Lead essay. Place All posts at the end of the dotted rule. Show the newest post in a standard BlogCard with its cover and excerpt, alongside two stacked compact BlogCards. At section widths of 700px or less, stack all three in publication order.
+
+Use the homepage’s language preference to select one version of each post. Keep the publisher link for externally hosted articles.
+
+## 37 · ContactSection
+
+Approved on 14 December 2026. Place five icon-only links under the Get in touch header in this order — Google Scholar, ORCID, GitHub, LinkedIn and Instagram. Omit the invitation, separate LinkedIn action, visible labels and outbound arrows. Give each link its profile name as an accessible label and tooltip.
+
+Use the tinted SocialLinks cards and wrapping behavior from decision 25. Center each icon, keep tap targets at least 48px high and share the full width of each row among its cards. The icon-only treatment is specific to ContactSection.
+
+## 38 · Homepage composition
+
+Approved on 14 December 2026. Use B · Research first. Follow the hero with Research interests, Selected work, Latest writing, Recent activity and Get in touch, in that order. Keep the same reading order on phones and in Thai.
+
+Keep Get in touch as the primary place to find profile links on the homepage.
+
+## 39 · Utility footer
+
+Approved on 14 December 2026. Use B · Utility in place of the profile directory from decision 21. Keep the five profile links in Get in touch. On pages without that section, add one Get in touch link to the homepage’s Contact section before Thai Webring.
+
+Below a fine divider, align the linked Browline mark and copyright on the left with the original Thai Webring logo and label and a Back to top link on the right. Stack the groups on smaller screens and let the links wrap. Keep English and Thai labels visible in both themes, with 44px minimum targets, visible keyboard focus and an immediate return to the top.

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HeroAffiliations · Home page proposals</title>
+    <link rel="icon" href="brand/pete-icon.svg" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/palette.css" />
+    <link rel="stylesheet" href="hero-preview.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-GraduationCap" viewBox="0 0 24 24">
+        <path
+          d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+        ></path>
+        <path d="M22 10v6"></path>
+        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+      </symbol>
+    </svg>
+    <main>
+      <form>
+        <h1>HeroAffiliations</h1>
+        <select id="size" aria-label="Preview width">
+          <option value="390">Phone · 390px</option>
+          <option value="320">Small phone · 320px</option>
+          <option value="600">Small tablet · 600px</option>
+          <option value="768">Tablet · 768px</option>
+          <option value="1120" selected>Full width</option>
+        </select>
+        <label><input type="checkbox" id="thai" />ไทย</label>
+        <label><input type="checkbox" id="dark" />Dark</label>
+        <label class="motion"><input type="checkbox" id="pause" />Pause motion</label>
+      </form>
+
+      <nav aria-label="Research layout">
+        <button>Approved · Auto</button><button>A · Compact</button
+        ><button>B · Portrait first</button><button>C · List</button>
+      </nav>
+      <p class="preview-note" aria-live="polite"></p>
+      <section lang="en">
+        <div class="hero">
+          <div class="intro">
+            <div class="personal">
+              <h2>
+                <span class="en">Hi, I’m </span><span class="th">สวัสดีครับ ผมชื่อ </span
+                ><b
+                  >Pete<svg aria-hidden="true" viewBox="0 0 160 16" preserveAspectRatio="none">
+                    <path d="M3 12Q52 0 156 6M47 13Q88 7 133 10" /></svg
+                ></b>
+              </h2>
+              <div class="byline">Pittawat Taveekitworachai</div>
+
+              <div class="affiliations">
+                <div class="position">
+                  <svg class="icon" aria-hidden="true"><use href="#i-GraduationCap" /></svg
+                  ><span class="en">PhD student at NTU Singapore</span
+                  ><span class="th">นักศึกษาปริญญาเอกที่ NTU สิงคโปร์</span>
+                </div>
+
+                <div class="groups" role="group" aria-label="Research groups">
+                  <a
+                    href="https://ntu-nail.github.io/people/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="NAIL — Nanyang Technological University AI Language Group"
+                    title="Nanyang Technological University AI Language Group"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 8 6 6"></path>
+                      <path d="m4 14 6-6 2-3"></path>
+                      <path d="M2 5h12"></path>
+                      <path d="M7 2h1"></path>
+                      <path d="m22 22-5-10-5 10"></path>
+                      <path d="M14 18h6"></path></svg
+                    >NAIL</a
+                  >
+                  <a
+                    href="https://agents-lab.org/people/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="AARG — Autonomous Agents Research Group"
+                    title="Autonomous Agents Research Group"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+                      <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+                      <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+                      <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+                      <path d="M12 12V8"></path></svg
+                    >AARG</a
+                  >
+                </div>
+              </div>
+              <p class="lead en">
+                How can we get language models to <strong>reason better</strong> with the
+                <strong>same amount of compute?</strong>
+              </p>
+              <p class="lead th">
+                เราจะทำให้โมเดลภาษา<strong>ให้เหตุผลได้ดีขึ้น</strong>โดยใช้<strong>ทรัพยากรในการคำนวณเท่าเดิม</strong>ได้อย่างไร?
+              </p>
+            </div>
+            <div class="orbit-box">
+              <iframe
+                title="Orbit HD portrait of Pete"
+                src="hero-portrait-alternatives.html#portrait"
+              ></iframe>
+            </div>
+          </div>
+          <div class="approach">
+            <div>
+              <p class="en">
+                I study how to train models to decide when to spend more time reasoning.
+              </p>
+              <p class="th">ผมศึกษาวิธีฝึกโมเดลให้ตัดสินใจได้ว่าเมื่อไรควรใช้เวลาคิดเพิ่ม</p>
+            </div>
+            <ul class="paths">
+              <li>
+                <h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+                  ><span class="en">Solve</span><span class="th">แก้โจทย์</span>
+                </h3>
+                <p class="en">Solve familiar problems with less effort.</p>
+                <p class="th">ใช้สิ่งที่รู้เพื่อแก้โจทย์ที่คุ้นเคยอย่างมีประสิทธิภาพ</p>
+              </li>
+              <li>
+                <h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3 12h4c6 0 4-7 10-7h4m-4-4 4 4-4 4M7 12c6 0 4 7 10 7h4m-4-4 4 4-4 4"
+                    /></svg
+                  ><span class="en">Explore</span><span class="th">สำรวจ</span>
+                </h3>
+                <p class="en">Try different approaches when they’re unsure.</p>
+                <p class="th">ลองหาวิธีอื่นเมื่อไม่แน่ใจในคำตอบ</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const buttons = [...document.querySelectorAll('nav button')];
+      const preview = document.querySelector('section');
+      const layouts = ['compact', 'portrait', 'rows'];
+      let selected = 0;
+      function updateLayout(width) {
+        const index = selected ? selected - 1 : width < 480 ? 1 : width <= 700 ? 2 : 0;
+        preview.className = layouts[index];
+        document.querySelector('.preview-note').textContent =
+          (selected ? 'Manual preview' : 'Approved layout') +
+          ' · ' +
+          buttons[index + 1].textContent;
+      }
+      function show(index) {
+        selected = index;
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+        updateLayout(preview.clientWidth);
+      }
+      new ResizeObserver(([entry]) => updateLayout(entry.contentRect.width)).observe(preview);
+      const frame = document.querySelector('iframe');
+      const form = document.querySelector('form');
+      function settings() {
+        const { thai, dark, pause } = form.elements;
+        document
+          .querySelector('section')
+          .style.setProperty('--width', form.querySelector('select').value + 'px');
+        document.documentElement.classList.toggle('dark', dark.checked);
+        document.querySelector('section').lang = thai.checked ? 'th' : 'en';
+        frame.contentWindow.postMessage(
+          { type: 'portrait-settings', dark: dark.checked, pause: pause.checked },
+          '*'
+        );
+      }
+      buttons.forEach((button, i) => (button.onclick = () => show(i)));
+      frame.onload = settings;
+      form.onchange = settings;
+      show(0);
+      settings();
+    </script>
+  </body>
+</html>
