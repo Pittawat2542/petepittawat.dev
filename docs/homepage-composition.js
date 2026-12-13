@@ -90,11 +90,6 @@ function motion() {
 }
 frame.onload = motion;
 find('#pause').onchange = motion;
-const topics = find('#topics');
-new ResizeObserver(() => {
-  if (topics.scrollWidth > topics.clientWidth) topics.tabIndex = 0;
-  else topics.removeAttribute('tabindex');
-}).observe(topics);
 const hero = find('#hero');
 new ResizeObserver(([entry]) => {
   const w = entry.contentRect.width;
@@ -192,15 +187,22 @@ find('#theme').onclick = () => {
 const mobile = find('#mobile');
 const menu = find('#menu');
 const narrow = matchMedia('(max-width: 920px)');
-function placeMenu() {
+function positionMenu() {
+  // Keep Tab order aligned with the visible controls on both layouts.
+  const focused = document.activeElement;
+  const inside = menu.contains(focused);
   mobile.setAttribute('aria-expanded', 'false');
   if (narrow.matches) mobile.after(menu);
   else find('#language').before(menu);
+  if (inside) (narrow.matches ? mobile : focused).focus();
 }
-narrow.addEventListener('change', placeMenu);
-placeMenu();
+positionMenu();
+narrow.addEventListener('change', positionMenu);
 mobile.onclick = () =>
   mobile.setAttribute('aria-expanded', String(mobile.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!event.target.closest('.mast')) mobile.setAttribute('aria-expanded', 'false');
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && mobile.getAttribute('aria-expanded') === 'true') {
     mobile.click();

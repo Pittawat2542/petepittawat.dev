@@ -375,7 +375,7 @@
   white-space: nowrap;
 }
 
-.compact li {
+:where(.updates).compact li {
   --track: 32px;
   --gap: 10px;
   --wash: color-mix(in oklab, var(--tone) 7%, var(--bg));
@@ -383,40 +383,40 @@
   gap: 12px;
   position: relative;
 }
-.compact li + li {
+:where(.updates).compact li + li {
   margin-top: var(--gap);
 }
-.compact li:not(:last-child):before,
-.compact li:not(:first-child):after {
+:where(.updates).compact li:not(:last-child):before,
+:where(.updates).compact li:not(:first-child):after {
   content: '';
   position: absolute;
   left: 133px;
   width: 2px;
   background: var(--line);
 }
-.compact li:not(:last-child):before {
+:where(.updates).compact li:not(:last-child):before {
   top: 50%;
   bottom: calc(-1 * var(--gap));
 }
-.compact li:not(:first-child):after {
+:where(.updates).compact li:not(:first-child):after {
   top: 0;
   bottom: 50%;
 }
-.compact time {
+:where(.updates).compact time {
   text-align: right;
   font-size: 14px;
 }
-.compact :is(.mark, .node) {
+:where(.updates).compact :is(.mark, .node) {
   margin: 0;
   justify-self: center;
   z-index: 1;
 }
-.compact .node {
+:where(.updates).compact .node {
   width: 10px;
   height: 10px;
   box-shadow: 0 0 0 4px var(--bg);
 }
-.compact .mark {
+:where(.updates).compact .mark {
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -424,24 +424,24 @@
   box-shadow: 0 0 0 4px var(--bg);
   corner-shape: round;
 }
-.compact .mark svg {
+:where(.updates).compact .mark svg {
   width: 16px;
   height: 16px;
 }
-.compact .entry {
+:where(.updates).compact .entry {
   padding: 12px 17px;
   border-radius: 14px;
 }
-.compact h3 {
+:where(.updates).compact h3 {
   font-size: 18px;
   margin: 0;
   line-height: 1.4;
   font-weight: 600;
 }
-.compact :is(a, strong) {
+:where(.updates).compact :is(a, strong) {
   font-weight: 600;
 }
-.compact .kind {
+:where(.updates).compact .kind {
   font-size: 14px;
 }
 .single .entry {
@@ -471,7 +471,7 @@
   color: var(--tone);
 }
 @container (max-width:720px) {
-  .compact li {
+  :where(.updates).compact li {
     grid-template-columns: var(--track) 1fr;
     gap: 4px 10px;
     --gap: 14px;
@@ -480,30 +480,30 @@
   .source li {
     --track: 28px;
   }
-  .compact time {
+  :where(.updates).compact time {
     grid-column: 2;
     text-align: left;
   }
-  .compact :is(.node, .mark) {
+  :where(.updates).compact :is(.node, .mark) {
     grid-area: 1/1;
   }
-  .compact .mark {
+  :where(.updates).compact .mark {
     width: 26px;
     height: 26px;
   }
-  .compact .entry {
+  :where(.updates).compact .entry {
     grid-column: 2;
     padding: 10px 12px;
   }
-  .compact li:not(:first-child):after {
+  :where(.updates).compact li:not(:first-child):after {
     display: none;
   }
-  .compact li:not(:last-child):before {
+  :where(.updates).compact li:not(:last-child):before {
     left: calc(var(--track) / 2 - 1px);
     top: 12px;
     bottom: -24px;
   }
-  .compact h3 {
+  :where(.updates).compact h3 {
     font-size: 17px;
   }
   .single .entry {
