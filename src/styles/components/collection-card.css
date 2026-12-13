@@ -197,13 +197,9 @@
   font-size: var(--type-control);
 }
 
-.publication-byline strong,
-.site-badge[data-publication-author-chip][data-owner] {
+.publication-byline strong {
   color: var(--card-accent, var(--color-accent-primary));
   font-weight: 700;
-}
-
-.publication-byline strong {
   display: inline-block;
   max-width: 100%;
   border-radius: 0.25rem;

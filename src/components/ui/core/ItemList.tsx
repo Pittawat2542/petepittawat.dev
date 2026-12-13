@@ -1,30 +1,22 @@
 import './item-list.css';
-import { Children, isValidElement, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Children, isValidElement, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/navigation/Button';
 import { resolveVisibleItemCount } from './itemOverflow';
 
 type ItemListProps = {
   children: ReactNode;
   className?: string | undefined;
-  viewportSafe?: boolean | undefined;
 } & (
   | { maxVisible?: never }
-  | ({
+  | {
       maxVisible: number | undefined;
       overflowPlacement?: 'inline' | 'pinned';
       minVisible?: number | undefined;
       featuredMaxVisible?: number;
       featured?: boolean;
       overflowLabel?: string;
-    } & (
-      | { renderOverflow: (hiddenCount: number) => ReactNode }
-      | {
-          overflowButtonProps: ButtonHTMLAttributes<HTMLButtonElement> & {
-            [key: `data-${string}`]: string | boolean;
-          };
-        }
-    ))
+      renderOverflow: (hiddenCount: number) => ReactNode;
+    }
 );
 
 function itemKey(child: ReactNode, index: number) {
@@ -38,13 +30,7 @@ export function ItemList({ children, className, ...props }: ItemListProps) {
 
   if (props.maxVisible === undefined) {
     return (
-      <div
-        className={cn(
-          'flex flex-wrap items-center gap-2',
-          props.viewportSafe && 'max-w-[calc(100vw-5rem)]',
-          className
-        )}
-      >
+      <div className={cn('flex flex-wrap items-center gap-2', className)}>
         {items.map((child, index) => (
           <div key={itemKey(child, index)} className="max-w-full min-w-0">
             {child}
@@ -60,7 +46,6 @@ export function ItemList({ children, className, ...props }: ItemListProps) {
     featuredMaxVisible,
     featured,
     overflowLabel = 'Show all items',
-    viewportSafe,
   } = props;
   const isPinned = props.overflowPlacement !== 'inline';
   const visibleCount = resolveVisibleItemCount(
@@ -97,20 +82,7 @@ export function ItemList({ children, className, ...props }: ItemListProps) {
   const renderedOverflow =
     hiddenCount > 0 || featuredMaxVisible !== undefined ? (
       <div data-card-overflow-more hidden={!hiddenCount} className={overflowWrapperClassName}>
-        {'renderOverflow' in props ? (
-          props.renderOverflow(hiddenCount)
-        ) : (
-          <Button
-            type="button"
-            variant="subtle"
-            size="sm"
-            className="whitespace-nowrap"
-            aria-label={`${overflowLabel}: ${hiddenCount} more`}
-            {...props.overflowButtonProps}
-          >
-            +{hiddenCount} more
-          </Button>
-        )}
+        {props.renderOverflow(hiddenCount)}
       </div>
     ) : null;
 
@@ -128,7 +100,6 @@ export function ItemList({ children, className, ...props }: ItemListProps) {
         className={cn(
           'relative -my-1 grid w-full max-w-full min-w-0 items-center py-1',
           pinnedGridClassName,
-          viewportSafe && 'max-w-[calc(100vw-5rem)]',
           className
         )}
       >
@@ -147,7 +118,6 @@ export function ItemList({ children, className, ...props }: ItemListProps) {
     <div
       className={cn(
         'relative -my-1 flex w-full max-w-full min-w-0 flex-wrap items-center gap-2 py-1',
-        viewportSafe && 'max-w-[calc(100vw-5rem)]',
         className
       )}
     >

@@ -1,5 +1,4 @@
 import type { CSSProperties, FC } from 'react';
-import '@/styles/components/blog-cover.css';
 
 import {
   getBlogCoverCssVariables,
@@ -9,11 +8,9 @@ import {
 } from '@/lib/blog-cover';
 import { cn } from '@/lib/utils';
 import { BlogCoverBackground } from './BlogCoverBackground';
-import { BlogCoverContent } from './BlogCoverContent';
 import { BlogCoverDecorations } from './BlogCoverDecorations';
 
 type BlogCoverVariant = 'hero' | 'card';
-type BlogCoverRenderMode = 'full' | 'background';
 
 export type BlogCoverProps = (BlogCoverSpecInput | { readonly spec: BlogCoverSpec }) & {
   readonly coverImageSrc?: string | undefined;
@@ -25,7 +22,6 @@ export type BlogCoverProps = (BlogCoverSpecInput | { readonly spec: BlogCoverSpe
   readonly imageSrcSet?: string | undefined;
   readonly imageSizes?: string | undefined;
   readonly variant: BlogCoverVariant;
-  readonly renderMode?: BlogCoverRenderMode | undefined;
   readonly className?: string | undefined;
 };
 
@@ -39,12 +35,11 @@ const BlogCover: FC<BlogCoverProps> = ({
   imageSrcSet,
   imageSizes,
   variant,
-  renderMode = 'full',
   className,
   ...source
 }) => {
   const spec = 'spec' in source ? source.spec : resolveBlogCoverSpec(source);
-  const { lang, excerpt } = spec;
+  const { lang } = spec;
   const style = getCoverStyle(spec);
   const coverImageAttributes = {
     ...(imageFetchPriority ? { fetchPriority: imageFetchPriority } : {}),
@@ -64,7 +59,6 @@ const BlogCover: FC<BlogCoverProps> = ({
       data-variant={variant}
       lang={lang}
       data-lang={lang}
-      data-render-mode={renderMode}
       data-has-raster-cover={coverImageSrc ? 'true' : 'false'}
       style={{ ...style, containerType: 'inline-size' }}
     >
@@ -88,9 +82,6 @@ const BlogCover: FC<BlogCoverProps> = ({
           <BlogCoverDecorations spec={spec} variant={variant} />
         </>
       )}
-      {renderMode === 'full' ? (
-        <BlogCoverContent spec={spec} excerpt={excerpt} variant={variant} />
-      ) : null}
     </div>
   );
 };

@@ -1,5 +1,4 @@
 import { Separator } from '@/components/ui/core/separator';
-import { BlogCardOverlays } from '@/components/ui/blog/BlogCardOverlays';
 import '@/styles/components/media-card.css';
 import { cn, createAccentStyle } from '@/lib/utils';
 import { featuredClasses } from './cardPresentation';
@@ -16,7 +15,6 @@ interface CardProps extends HTMLAttributes<HTMLElement> {
   readonly bodyClassName?: string | undefined;
   readonly mediaClassName?: string | undefined;
   readonly footerClassName?: string | undefined;
-  readonly overlayIntensity?: 'default' | 'subtle' | undefined;
   readonly href?: string | undefined;
   readonly target?: string | undefined;
   readonly rel?: string | undefined;
@@ -42,7 +40,6 @@ export default function Card({
   bodyClassName,
   mediaClassName,
   footerClassName,
-  overlayIntensity = 'subtle',
   children,
   style,
   ...rest
@@ -71,9 +68,6 @@ export default function Card({
       className={cn('card-surface media-card', featured && featuredClasses.card, className)}
       style={cardStyle}
     >
-      {overlayIntensity === 'default' && (
-        <BlogCardOverlays accent="var(--card-accent)" intensity={overlayIntensity} />
-      )}
       {hasMedia && (
         <div className={cn('media-card__media', mediaClassName)}>
           {media}
