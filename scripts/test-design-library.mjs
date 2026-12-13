@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 44);
+  assert.equal(components.length, 35);
   assert.equal(new Set(components.map(c => c.category)).size, 9);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -78,11 +78,12 @@ test('catalog coverage, static links and anchors', () => {
   }
 });
 test('site component frames render production markup and fit their reference width', async t => {
-  const page = await open(t, '/components/ArticleBrief/?mode=new');
+  const page = await open(t, '/components/ArticleBody/?mode=new');
+  assert.equal(new URL(page.url()).pathname, '/components/Prose/');
   const example = page.frameLocator('.site-example iframe');
-  await example.locator('.article-brief').waitFor();
+  await example.locator('.article-body').waitFor();
   await button(page, 'Dark mode').click();
-  await example.locator('html:not(.light) .article-brief').waitFor();
+  await example.locator('html:not(.light) .article-body').waitFor();
   for (const entry of components.filter(c => c.previewWidth || c.galleryWidth)) {
     const width = entry.previewWidth ?? entry.galleryWidth;
     await page.setViewportSize({ width, height: 800 });
@@ -93,6 +94,209 @@ test('site component frames render production markup and fit their reference wid
       entry.id
     );
   }
+});
+
+test('content controls render bilingual prose, notes, figures, formulas and section states', async t => {
+  const page = await open(t, '/components/Prose/?mode=new');
+  const frame = page.frameLocator('#comparison iframe');
+  async function pick(group, value) {
+    await button(page.getByRole('group', { name: group, exact: true }), value).click();
+  }
+  const go = id => visit(page, '/components/' + id + '/?mode=new');
+  await pick('Language', 'ไทย');
+  await frame.locator('html[lang="th"] h2').first().waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#comparison iframe[width="390"]').waitFor();
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('#comparison iframe[width="800"]').waitFor();
+  await pick('Viewport', 'Mobile');
+  await frame.locator('html[lang="th"] .article-body').waitFor();
+  assert.equal(
+    await frame
+      .locator('h2')
+      .first()
+      .evaluate(el => getComputedStyle(el).fontSize),
+    '24px'
+  );
+  await pick('Example', 'Data');
+  await frame.locator('#questions').waitFor({ state: 'detached' });
+  await frame.locator('pre .code-copy-button').waitFor();
+  await go('Callout');
+  for (const [choice, tone] of [
+    ['Warning', 'warn'],
+    ['Information', 'info'],
+    ['Note', 'note'],
+    ['Tip', 'tip'],
+  ]) {
+    await pick('Variant', choice);
+    await frame.locator('.callout.' + tone + ' svg').waitFor();
+  }
+  await pick('Icon', 'Hidden');
+  await frame.locator('.callout svg').waitFor({ state: 'detached' });
+  await pick('Title', 'Hidden');
+  await frame.locator('.callout:not([aria-label])').waitFor();
+  await go('Figure');
+  await pick('Ratio', '1:1');
+  await frame.locator('img[style*="aspect-ratio"]').waitFor();
+  await pick('Caption', 'Hidden');
+  await frame.locator('figcaption').waitFor({ state: 'detached' });
+  await go('Latex');
+  await pick('Formula', 'Long');
+  await frame.locator('.math-display .katex-display').waitFor();
+  await page.waitForFunction(
+    () => {
+      const math = document
+        .querySelector('#comparison iframe')
+        .contentDocument.querySelector('.math-display');
+      return math && math.scrollWidth > math.clientWidth;
+    },
+    null,
+    { timeout: 4000 }
+  );
+  await pick('Placement', 'Inline');
+  await frame.locator('.math-inline').waitFor();
+  assert.ok(await frame.locator('#mock').evaluate(el => el.scrollWidth <= el.clientWidth));
+  await go('TableOfContents');
+  await pick('Section', 'Evaluation');
+  await frame.locator('.toc-link--sub[aria-current]').waitFor();
+  await pick('Layout', 'Flat');
+  await frame.locator('.toc-link--main[href="#evaluation"][aria-current]').waitFor();
+  await frame.locator('summary').press('Enter');
+  await frame.locator('details:not([open])').waitFor();
+});
+
+test('Figure opens centered, uses the caption as its accessible name and restores focus', async t => {
+  const page = await open(t, '/components/Figure/?mode=new');
+  const frame = page.frameLocator('#comparison iframe');
+  const trigger = frame.locator('.mdx-figure__link[aria-haspopup=dialog]');
+  await trigger.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await dialog.waitFor();
+  assert.equal(
+    await dialog.locator('h2').textContent(),
+    await frame.locator('figcaption').textContent()
+  );
+  assert.equal(await dialog.locator('h2').isVisible(), false);
+  const { width, height } = page.viewportSize();
+  const image = dialog.locator('img');
+  await image.evaluate(el => el.decode());
+  const bounds = await image.boundingBox();
+  assert.ok(Math.abs(bounds.x + bounds.width / 2 - width / 2) < 1);
+  assert.ok(Math.abs(bounds.y + bounds.height / 2 - height / 2) < 1);
+  const close = await button(dialog, 'Close image').boundingBox();
+  assert.ok(close.y < 24 && width - close.x - close.width < 24);
+  await page.keyboard.press('+');
+  assert.ok((await image.boundingBox()).width > bounds.width);
+  await page.keyboard.press('0');
+  assert.equal((await image.boundingBox()).width, bounds.width);
+  await page.keyboard.press('Escape');
+  await frame.locator('.mdx-figure__link:focus').waitFor();
+  await trigger.click();
+  await button(dialog, 'Close image').click();
+  await dialog.waitFor({ state: 'detached' });
+});
+
+test('reader motion follows pointer input and leaves keyboard actions and zoom immediate', async t => {
+  const page = await open(t, '/components/Figure/?mode=new');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const frame = page.frameLocator('#comparison iframe');
+  const trigger = frame.locator('.mdx-figure__link[aria-haspopup]');
+  const dialog = page.locator('.figure-lightbox');
+  const image = dialog.locator('img');
+  await page.evaluate(() => {
+    window.figureMotion = [];
+    document.addEventListener('transitionrun', event => {
+      if (event.target.matches('.figure-lightbox img'))
+        window.figureMotion.push(event.propertyName);
+    });
+    document.addEventListener('animationstart', event => {
+      if (event.target.matches('.figure-lightbox')) window.figureMotion.push(event.animationName);
+    });
+  });
+  await trigger.press('Enter');
+  await image.waitFor();
+  assert.equal(await image.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  assert.deepEqual(await page.evaluate(() => window.figureMotion), []);
+  await trigger.click();
+  await page.waitForFunction(() => window.figureMotion.includes('scale'), null, { timeout: 3000 });
+  await button(dialog, 'Close image').click();
+  await dialog.waitFor({ state: 'detached' });
+  assert.ok(await page.evaluate(() => window.figureMotion.includes('figure-return')));
+  await frame.locator('.mdx-figure__link:not([data-expanded])').waitFor();
+  await trigger.click();
+  await image.waitFor();
+  await page.mouse.move(500, 400);
+  await page.mouse.wheel(0, -300);
+  await dialog.locator('img[data-zoomed]').waitFor();
+  assert.equal(await image.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+  await button(dialog, 'Close image').click();
+  await dialog.waitFor({ state: 'detached' });
+  assert.ok(await page.evaluate(() => window.figureMotion.includes('overlay-out')));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await trigger.click();
+  await image.waitFor();
+  assert.equal(await image.evaluate(el => el.getAnimations().length), 0);
+  await page.keyboard.press('Escape');
+
+  await page.goto('/preview/component/TableOfContents/');
+  const summary = page.locator('summary');
+  const duration = () =>
+    page.locator('.toc-summary__chevron').evaluate(el => getComputedStyle(el).transitionDuration);
+  await summary.click();
+  assert.equal(await duration(), '0s');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await summary.click();
+  assert.notEqual(await duration(), '0s');
+  await summary.press('Enter');
+  assert.equal(await duration(), '0s');
+  await page.locator('details:not([open])').waitFor();
+});
+
+test('highlighted code copies only the source and signals success or failure with icons', async t => {
+  const page = await open(t, '/components/Prose/?mode=new');
+  const palettes = [];
+  for (const theme of ['light', 'dark']) {
+    await page.goto('/preview/component/Prose/?Example=Data&theme=' + theme);
+    const block = page.locator('pre.astro-code');
+    const lines = block.locator('code > .line');
+    assert.equal(await lines.count(), 6);
+    assert.ok(
+      await lines.evaluateAll(rows =>
+        rows.every(row => getComputedStyle(row, '::before').content.includes('counter(code-line)'))
+      )
+    );
+    const colors = await block
+      .locator('code span[style]')
+      .evaluateAll(tokens => [...new Set(tokens.map(token => getComputedStyle(token).color))]);
+    assert.ok(colors.length >= 3);
+    palettes.push(colors);
+  }
+  assert.notDeepEqual(palettes[0], palettes[1]);
+  const copy = button(page, 'Copy code to clipboard');
+  await copy.locator('svg[data-icon="copy"]').waitFor();
+  assert.equal(await copy.textContent(), '');
+  const code = await page.locator('pre code').textContent();
+  assert.match(code, /^function accuracy/);
+  assert.ok(code.includes('}\n\naccuracy(7, 10)'));
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async writeText(text) {
+          if (window.copiedCode) throw new Error('Denied');
+          window.copiedCode = text;
+        },
+      },
+    });
+  });
+  await copy.press('Enter');
+  await copy.locator('svg[data-icon="copied"]').waitFor();
+  assert.equal(await page.evaluate(() => window.copiedCode), code);
+  assert.equal(await page.locator('[data-copy-status]').textContent(), 'Code copied');
+  await copy.click();
+  await copy.locator('svg[data-icon="error"]').waitFor();
+  await copy.locator('svg[data-icon="copy"]').waitFor();
 });
 
 test('reading controls respond to scroll inside the isolated preview', async t => {

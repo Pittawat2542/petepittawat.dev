@@ -1,3 +1,5 @@
+import { enableFigureLightbox } from '@/scripts/figure-lightbox';
+import { ContentControls } from './components/ContentControls';
 import { SearchPreview } from './components/SearchPreview';
 import { NavbarPreview } from './components/NavbarPreview';
 import { ArchivePreview } from './components/ArchivePreview';
@@ -135,9 +137,22 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
   };
   const gallery = detail ? undefined : galleryFrames[entry.id];
   const searchResults = entry.id === 'SearchResultList';
-  const frameWidth = searchResults
-    ? 700
-    : (entry.previewWidth ?? (!detail ? (entry.galleryWidth ?? gallery?.[0]) : undefined));
+  const content = detail && entry.category === 'Content & MDX';
+  const [choices, setChoices] = useState<Record<string, string>>({});
+  const contentValues =
+    entry.id === 'Prose'
+      ? { Viewport: state.device === 'mobile' ? 'Mobile' : 'Desktop', ...choices }
+      : choices;
+  const options = new URLSearchParams({ theme, ...(content ? contentValues : {}) });
+  if (!detail && entry.id === 'Prose') options.set('Example', 'Text');
+  const frameWidth =
+    content && entry.id === 'Prose'
+      ? contentValues.Viewport === 'Mobile'
+        ? 390
+        : 800
+      : searchResults
+        ? 700
+        : (entry.previewWidth ?? (!detail ? (entry.galleryWidth ?? gallery?.[0]) : undefined));
   useEffect(() => {
     if (!root.current) return;
     return bindMark(root.current);
@@ -148,6 +163,15 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
       data-category={entry.category}
       data-mode={state.mode}
     >
+      {content && (
+        <ContentControls
+          id={entry.id}
+          values={contentValues}
+          change={(name, value) => {
+            setChoices(previous => ({ ...previous, [name]: value }));
+          }}
+        />
+      )}
       {frameWidth ? (
         <div
           className="stages site-example"
@@ -163,7 +187,7 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
               src={
                 searchResults
                   ? '/preview/search/?example=results&theme=' + theme
-                  : (gallery?.[1] ?? '/preview/component/' + entry.id + '/?theme=' + theme)
+                  : (gallery?.[1] ?? '/preview/component/' + entry.id + '/?' + options.toString())
               }
             />
           </div>
@@ -278,7 +302,12 @@ function Mock({
       observer.disconnect();
       observer.observe(host);
       const mock = frame.contentDocument?.getElementById('mock');
-      if (mock) observer.observe(mock);
+      if (mock) {
+        observer.observe(mock);
+        if (detail && (entry.id === 'Figure' || entry.id === 'Prose')) {
+          enableFigureLightbox(mock.ownerDocument);
+        }
+      }
       resize();
     };
     frame.addEventListener('load', loaded);
@@ -287,7 +316,7 @@ function Mock({
       observer.disconnect();
       frame.removeEventListener('load', loaded);
     };
-  }, [width, detail, src, entry.kind]);
+  }, [width, detail, src, entry.kind, entry.id]);
   return (
     <div className="scaled" style={{ maxWidth: width }}>
       <iframe
@@ -342,7 +371,7 @@ export function Preview(props: Props) {
               <small key={v}>{v === 'current' ? 'Before · illustration' : 'Redesign'}</small>
             ))}
           </div>
-          <ComponentPreview {...props} />
+          <ComponentPreview key={e.id} {...props} />
           {detail && e.id === 'SelectItemGroup' && mode !== 'current' && <SelectGroupExamples />}
           {detail && e.id === 'SelectItem' && mode !== 'current' && <SelectItemStates />}
           {detail && (

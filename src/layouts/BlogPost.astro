@@ -1,7 +1,7 @@
 ---
 import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
 import type { CollectionEntry } from 'astro:content';
-import ArticleBrief from '@/components/layout/blog-post/ArticleBrief.astro';
+import Card from '@/components/ui/cards/Card';
 import Prose from '@/components/content/Prose.astro';
 import ArticleHero from '@/components/layout/blog-post/ArticleHero.astro';
 import ArticleRail from '@/components/layout/blog-post/ArticleRail.astro';
@@ -125,7 +125,12 @@ const schema = generateBlogPostSchema({
     />
 
     <div class="article-main">
-      <ArticleBrief excerpt={excerpt} />
+      {excerpt ? (
+        <Card className="article-brief" padding="none" aria-label="TL;DR">
+          <h2 class="article-brief__label">TL;DR</h2>
+          <p class="article-brief__copy">{excerpt}</p>
+        </Card>
+      ) : null}
       <ArticleRail languageState={languageState} languageHelperText={languageHelperText} />
       <Prose>
         <slot />
@@ -181,6 +186,44 @@ const schema = generateBlogPostSchema({
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
+    }
+  }
+
+  .article-brief {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--inset-card);
+    border-left: 2px solid var(--color-accent-primary);
+  }
+
+  .article-brief__label,
+  .article-brief__copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .article-brief__label {
+    margin: 0;
+    color: color-mix(in oklab, var(--accent-blog) 84%, var(--white) 20%);
+    font-size: var(--type-caption);
+    font-weight: 760;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .article-brief__copy {
+    margin: 0;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+    color: color-mix(in oklab, var(--white) 88%, transparent);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 720px) {
+    .article-brief {
+      padding: var(--space-4);
     }
   }
 </style>

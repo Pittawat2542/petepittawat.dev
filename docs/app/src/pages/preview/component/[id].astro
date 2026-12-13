@@ -5,19 +5,7 @@ import ReadingProgressBar from '@/components/layout/core/ReadingProgressBar.astr
 import ScrollTop from '@/components/layout/blog/ScrollTop.astro';
 import Container from '@/components/ui/core/Container.astro';
 import Card from '@/components/ui/cards/Card';
-import ArticleBrief from '@/components/layout/blog-post/ArticleBrief.astro';
-import ArticleBody from '@/components/layout/blog-post/ArticleBody.astro';
-import ArticleMeta from '@/components/layout/blog-post/ArticleMeta.astro';
-import ArticleHero from '@/components/layout/blog-post/ArticleHero.astro';
-import ArticleTagList from '@/components/layout/blog-post/ArticleTagList.astro';
-import ArticleRail from '@/components/layout/blog-post/ArticleRail.astro';
-import Toc from '@/components/layout/blog/Toc.astro';
-import { getBlogPostLanguageState, groupBlogPostsByTranslation } from '@/lib/blog-translations';
-import { estimateReadingMetrics } from '@/lib/reading-time';
-import Callout from '@/components/content/Callout';
-import FormattedDate from '@/components/content/FormattedDate';
-import RelatedPosts from '@/components/content/RelatedPosts';
-import Figure from '@/components/mdx/Figure';
+import ContentExample from '../../../components/ContentExample.astro';
 import Cover from '@/components/ui/cards/Cover';
 import { blogCardSpec } from '@/lib/card-visual';
 import { paper, project, talk } from '../../../components/records';
@@ -50,8 +38,7 @@ const english = posts.filter(post => post.data.lang === 'en');
 const current = english.find(post => !post.data.externalUrl);
 const nextPost = english.find(post => post.data.externalUrl);
 if (!current || !nextPost) throw new Error('Expected local and external blog examples');
-const { pubDate, excerpt, title, tags } = current.data;
-const { readingTimeMin } = estimateReadingMetrics(current.body);
+const content = catalog.some(entry => entry.id === id && entry.category === 'Content & MDX');
 const spec = blogCardSpec(current.data.translationId);
 
 const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
@@ -100,50 +87,7 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
           <Card>Research tools and evaluation guides</Card>
         </Container>
       )}
-      {id === 'ArticleBrief' && <ArticleBrief excerpt={excerpt} />}
-      {id === 'ArticleMeta' && <ArticleMeta pubDate={pubDate} readingTimeMin={readingTimeMin} />}
-      {id === 'ArticleHero' && (
-        <ArticleHero
-          translationKey={current.data.translationId}
-          {...current.data}
-          lang="en"
-          readingTimeMin={readingTimeMin}
-        />
-      )}
-      {id === 'ArticleTagList' && <ArticleTagList tags={tags} />}
-      {id === 'ArticleRail' && (
-        <ArticleRail
-          languageState={getBlogPostLanguageState(current, groupBlogPostsByTranslation(posts))}
-        />
-      )}
-      {id === 'Toc' && <Toc />}
-      {['ArticleRail', 'Toc', 'ArticleBody'].includes(id) && (
-        <ArticleBody>
-          <h2 id="questions">Research questions</h2>
-          <p>What changes when two models answer the same question?</p>
-          <h3 id="evaluation">Evaluation</h3>
-          <p>Compare the results on a small, shared set of examples.</p>
-          <h2 id="results">Results</h2>
-        </ArticleBody>
-      )}
-      {id === 'RelatedPosts' && (
-        <RelatedPosts suggestions={{ mode: 'topic-led', posts: [current, nextPost] }} />
-      )}
-      {id === 'Callout' && (
-        <ArticleBody>
-          <Callout type="tip" title="Tip">
-            Small tests can reveal where models disagree.
-          </Callout>
-        </ArticleBody>
-      )}
-      {id === 'FormattedDate' && <FormattedDate date={pubDate} />}
-      {id === 'Figure' && (
-        <Figure
-          src="/assets/src/content/blog/the-common-language-of-knowledge/cover.png"
-          alt={title}
-          caption={title}
-        />
-      )}
+      {content && <ContentExample id={id} />}
       {id === 'Cover' && (
         <div class="aspect-[1200/630] overflow-hidden rounded-xl">
           <Cover spec={spec} />
@@ -167,8 +111,5 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
     min-height: 10rem;
     align-content: center;
     overflow: hidden;
-  }
-  #mock > :global(time) {
-    text-align: center;
   }
 </style>

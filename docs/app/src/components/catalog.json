@@ -53,15 +53,6 @@
     "reference": "Tooltip"
   },
   {
-    "id": "Callout",
-    "title": "Callout",
-    "category": "Articles & MDX",
-    "source": "src/components/content/Callout.tsx",
-    "before": "A colored border and optional title icon distinguish notes, tips, warnings and information.",
-    "after": "Choose a tip, warning, note or information treatment. A title can include the matching icon.",
-    "previewWidth": 450
-  },
-  {
     "id": "SegmentedControl",
     "title": "Segmented control",
     "category": "Core UI",
@@ -178,15 +169,6 @@
     "previewWidth": 480
   },
   {
-    "id": "Figure",
-    "title": "Figure",
-    "category": "Articles & MDX",
-    "source": "src/components/mdx/Figure.tsx",
-    "before": "A responsive image sits above an optional centered caption in the article.",
-    "after": "Show a responsive image with an optional centered caption.",
-    "previewWidth": 490
-  },
-  {
     "id": "Textarea",
     "title": "Textarea",
     "reference": "Textarea",
@@ -211,15 +193,6 @@
         "after": "Keep the active result in view as readers move with the arrow keys. Enter opens the destination. Show the type icon beside the title and place the date and language cues below it."
       }
     ]
-  },
-  {
-    "id": "ArticleBrief",
-    "title": "ArticleBrief",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog-post/ArticleBrief.astro",
-    "before": "A blue rule and a short uppercase heading introduce the article excerpt.",
-    "after": "Pass the article excerpt to show a TL;DR card. Omit the excerpt to hide it.",
-    "previewWidth": 560
   },
   {
     "id": "Label",
@@ -363,100 +336,49 @@
     "galleryWidth": 450
   },
   {
-    "id": "ArticleHero",
-    "title": "ArticleHero",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog-post/ArticleHero.astro",
-    "before": "The title, return link, metadata and tags sit over a full-width cover.",
-    "after": "Place the title, return link, metadata and topic links over a supplied image or generated cover.",
-    "previewWidth": 960
-  },
-  {
-    "id": "ArticleBody",
-    "title": "ArticleBody",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog-post/ArticleBody.astro",
+    "id": "Prose",
+    "title": "Prose",
+    "category": "Content & MDX",
+    "source": "src/components/content/Prose.astro",
     "before": "The article wrapper styles headings, paragraphs, code samples, links and images for long reading.",
-    "after": "Use the article typography for paragraphs, headings, lists, tables and code.",
+    "after": "Preview article typography, tables and highlighted code. Copy a snippet without its line numbers.",
     "previewWidth": 580
   },
   {
-    "id": "ArticleMeta",
-    "title": "ArticleMeta",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog-post/ArticleMeta.astro",
-    "before": "Icons and centered dots separate the publication date, author and optional reading time.",
-    "after": "Show the publication date, author and optional reading time alongside their icons.",
+    "id": "Callout",
+    "title": "Callout",
+    "category": "Content & MDX",
+    "source": "src/components/content/Callout.tsx",
+    "before": "A colored border and optional title icon distinguish notes, tips, warnings and information.",
+    "after": "Choose a tip, warning, note or information treatment. A title can include the matching icon.",
+    "previewWidth": 450
+  },
+  {
+    "id": "Figure",
+    "title": "Figure",
+    "category": "Content & MDX",
+    "source": "src/components/mdx/Figure.tsx",
+    "before": "A responsive image sits above an optional centered caption in the article.",
+    "after": "Open the image full screen. Scroll or pinch to zoom, then drag to pan. Click the background or press Escape to close.",
     "previewWidth": 490
-  },
-  {
-    "id": "ArticleRail",
-    "title": "ArticleRail",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog-post/ArticleRail.astro",
-    "before": "Language options and a collapsible contents list sit beside the article on wide screens.",
-    "after": "Combine language choices and the table of contents in a reader tools card.",
-    "previewWidth": 420
-  },
-  {
-    "id": "ArticleTagList",
-    "title": "ArticleTagList",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog-post/ArticleTagList.astro",
-    "before": "Each hashtag links to a filtered archive from the article header.",
-    "after": "Each hashtag links to its topic archive. The links wrap when space runs out.",
-    "previewWidth": 360
-  },
-  {
-    "id": "Toc",
-    "title": "Toc",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog/Toc.astro",
-    "before": "A collapsible list tracks the current section and indents links to subheadings.",
-    "after": "Build a collapsible list from the article headings and track the current section.",
-    "previewWidth": 440
-  },
-  {
-    "id": "FormattedDate",
-    "title": "FormattedDate",
-    "category": "Articles & MDX",
-    "source": "src/components/content/FormattedDate.tsx",
-    "before": "The date uses an abbreviated US format regardless of the article language.",
-    "after": "Render a short US English date in a time element with an ISO timestamp.",
-    "previewWidth": 320
-  },
-  {
-    "id": "RelatedPosts",
-    "title": "RelatedPosts",
-    "category": "Articles & MDX",
-    "source": "src/components/content/RelatedPosts.tsx",
-    "before": "Cards suggest more reading and highlight the next installment when a series takes priority.",
-    "after": "Show related posts as blog cards. In a series, the first card identifies the next installment.",
-    "previewWidth": 880
   },
   {
     "id": "Latex",
     "title": "Latex",
-    "category": "Articles & MDX",
+    "category": "Content & MDX",
     "source": "src/components/content/Latex.astro",
     "before": "KaTeX renders formulas inline or centered on their own line.",
-    "after": "Give long equations a scrollable row with a numbered anchor for linking directly to the formula."
+    "after": "Render a formula inline with the surrounding text or center it on a separate line.",
+    "previewWidth": 450
   },
   {
-    "id": "BlogPost",
-    "title": "BlogPost",
-    "category": "Articles & MDX",
-    "source": "src/layouts/BlogPost.astro",
-    "before": "The article layout combines a cover, summary, reader tools, body and further reading.",
-    "after": "Keep the body aligned with the cover when reader tools move between the top and the side."
-  },
-  {
-    "id": "BlogPostPage",
-    "title": "BlogPostPage",
-    "category": "Articles & MDX",
-    "source": "src/components/pages/BlogPostPage.astro",
-    "before": "The page assembles a localized article, optional original source link and related reading.",
-    "after": "Place the external source just below the title and language. Show reading times for on-site posts."
+    "id": "TableOfContents",
+    "title": "TableOfContents",
+    "category": "Content & MDX",
+    "source": "src/components/layout/blog/Toc.astro",
+    "before": "A collapsible list tracks the current section and indents links to subheadings.",
+    "after": "Build a collapsible list from the article headings and track the current section.",
+    "previewWidth": 440
   },
   {
     "id": "ArchiveToolbar",

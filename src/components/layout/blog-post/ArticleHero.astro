@@ -4,8 +4,11 @@ import { buttonVariants } from '@/components/ui/navigation/Button';
 import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
 import Cover from '@/components/ui/cards/Cover';
 import { blogCardSpec } from '@/lib/card-visual';
-import ArticleMeta from './ArticleMeta.astro';
-import ArticleTagList from './ArticleTagList.astro';
+import { Separator } from '@/components/ui/core/separator';
+import { Calendar, CircleUser, Clock3 } from 'lucide-react';
+import FormattedDate from '@/components/content/FormattedDate';
+import { Tag } from '@/components/ui/core/Tag';
+import { slugifyTag } from '@/lib/slug';
 import type { ImageMetadata } from 'astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -52,8 +55,47 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
     </a>
     <h1 class="article-hero__title">{title}</h1>
     <div class="article-hero__meta-row">
-      <ArticleMeta pubDate={pubDate} readingTimeMin={readingTimeMin} />
-      {tags.length ? <ArticleTagList tags={tags} /> : null}
+      <div class="article-meta">
+        <div class="article-meta__item">
+          <span class="sr-only">{lang === 'th' ? 'เผยแพร่เมื่อ' : 'Published'}</span>
+          <Calendar className="article-meta__icon" aria-hidden="true" />
+          <span class="article-meta__text">
+            <FormattedDate date={pubDate} lang={lang} />
+          </span>
+        </div>
+        <Separator orientation="vertical" className="article-meta__divider" />
+        <div class="article-meta__item">
+          <span class="sr-only">{lang === 'th' ? 'ผู้เขียน' : 'Author'}</span>
+          <CircleUser className="article-meta__icon" aria-hidden="true" />
+          <span class="article-meta__text">Pete</span>
+        </div>
+        {typeof readingTimeMin === 'number' ? (
+          <>
+            <Separator orientation="vertical" className="article-meta__divider" />
+            <div class="article-meta__item">
+              <span class="sr-only">{lang === 'th' ? 'เวลาอ่าน' : 'Reading time'}</span>
+              <Clock3 className="article-meta__icon" aria-hidden="true" />
+              <span class="article-meta__text">
+                {lang === 'th' ? `อ่าน ${readingTimeMin} นาที` : `${readingTimeMin} min read`}
+              </span>
+            </div>
+          </>
+        ) : null}
+      </div>
+      {tags.length ? (
+        <ul class="article-tags-inline">
+          {tags.map(tag => (
+            <li>
+              <a
+                href={`/tags/${slugifyTag(tag)}`}
+                class={buttonVariants({ variant: 'subtle', size: 'sm', className: 'p-0 h-auto' })}
+              >
+                <Tag tag={tag} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   </div>
 </Card>
@@ -158,5 +200,46 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
     .article-hero__meta-row {
       gap: var(--space-3);
     }
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    font-size: var(--type-meta);
+    line-height: var(--leading-body);
+    color: color-mix(in oklab, var(--white) 78%, transparent);
+  }
+
+  .article-meta__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-icon);
+  }
+
+  .article-meta__icon {
+    width: 1rem;
+    height: 1rem;
+    opacity: 0.74;
+  }
+
+  .article-meta__text {
+    font-weight: 650;
+    color: color-mix(in oklab, var(--white) 92%, transparent);
+  }
+
+  .article-meta :global(.article-meta__divider) {
+    height: 1rem;
+  }
+
+  .article-tags-inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
   }
 </style>

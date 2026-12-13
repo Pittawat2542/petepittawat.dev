@@ -1794,3 +1794,24 @@
   height: auto;
   min-height: 16rem;
 }
+
+.specimen .content-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 24px;
+  padding: 16px;
+  background: var(--brand-background);
+  color: var(--brand-body);
+  font: 500 14px/1.55 var(--font-body);
+}
+.content-controls strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.content-controls p {
+  align-self: center;
+}
+.specimen[data-mode='current'] .content-controls {
+  display: none;
+}

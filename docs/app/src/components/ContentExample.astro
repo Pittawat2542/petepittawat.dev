@@ -1,0 +1,226 @@
+---
+import { Code } from 'astro:components';
+import Prose from '@/components/content/Prose.astro';
+import Latex from '@/components/content/Latex.astro';
+import TableOfContents from '@/components/layout/blog/Toc.astro';
+import Callout from '@/components/content/Callout';
+import Figure from '@/components/mdx/Figure';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const exampleCode = `function accuracy(hits, n) {
+  if (n === 0) return 0;
+  return hits / n;
+}
+
+accuracy(7, 10); // 0.7`;
+const image = '/assets/src/content/blog/the-common-language-of-knowledge/cover.png';
+const variants = [
+  ['Tip', 'tip', 'Start with a few questions you can check by hand.'],
+  ['Information', 'info', 'Both models answered the same ten questions.'],
+  ['Warning', 'warn', 'A small sample can exaggerate differences between models.'],
+  ['Note', 'note', 'Each answer changes the score by ten percentage points.'],
+] as const;
+const average = String.raw`\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i`;
+const long = String.raw`\operatorname{Var}(X) = \mathbb{E}\!\left[(X-\mathbb{E}[X])^2\right] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \frac{1}{n}\sum_{i=1}^{n}x_i^2-\left(\frac{1}{n}\sum_{i=1}^{n}x_i\right)^2`;
+---
+
+{id === 'Prose' &&
+  (['English', 'ไทย'] as const).map(language => {
+    const th = language === 'ไทย';
+    return (
+      <template data-language={language}>
+        <Prose>
+          <h2 data-example="Text" id="questions">
+            {th ? 'คำถามวิจัย' : 'Research questions'}
+          </h2>
+          <p data-example="Text">
+            {th
+              ? 'เมื่อถามคำถามเดียวกันเป็นภาษาไทยและภาษาอังกฤษ คำตอบของสองโมเดลต่างกันอย่างไร'
+              : 'What changes when two models answer the same questions in English and Thai?'}{' '}
+            <a href="#evaluation">{th ? 'ดูวิธีประเมิน' : 'See the evaluation method'}</a>
+          </p>
+          <h3 data-example="Text" id="evaluation">
+            {th ? 'การประเมิน' : 'Evaluation'}
+          </h3>
+          <ol data-example="Text">
+            <li>{th ? 'แปลคำถามสิบข้อ' : 'Translate ten questions.'}</li>
+            <li>{th ? 'เปรียบเทียบคำตอบแต่ละคู่' : 'Compare each pair of answers.'}</li>
+          </ol>
+          <h2 data-example="Data">{th ? 'ผลการทดสอบ' : 'Results'}</h2>
+          <table data-example="Data">
+            <thead>
+              <tr>
+                <th>{th ? 'โมเดล' : 'Model'}</th>
+                <th align="right">{th ? 'ภาษาอังกฤษ' : 'English'}</th>
+                <th align="right">{th ? 'ภาษาไทย' : 'Thai'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['A', '9/10', '7/10'],
+                ['B', '8/10', '8/10'],
+              ].map(([name, en, thai]) => (
+                <tr>
+                  <td>{name}</td>
+                  <td align="right">{en}</td>
+                  <td align="right">{thai}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p data-example="Data">
+            {th ? 'คำนวณค่า' : 'Compute'} <code>accuracy</code>{' '}
+            {th ? 'แยกตามภาษา' : 'separately for each language.'}
+          </p>
+          <Code
+            data-example="Data"
+            lang="javascript"
+            themes={{ light: 'github-light', dark: 'github-dark' }}
+            defaultColor="dark"
+            code={exampleCode}
+          />
+          <div data-example="Data">
+            <Latex formula="A = 7 / 10 = 0.7" />
+          </div>
+          <blockquote data-example="Text">
+            {th
+              ? 'ทั้งสองโมเดลตอบถูกทั้งหมดสิบหกข้อเท่ากัน'
+              : 'Both models answered sixteen questions correctly overall.'}
+          </blockquote>
+          <ul data-example="Text">
+            <li>{th ? 'โมเดล A ได้คะแนนภาษาอังกฤษสูงกว่า' : 'Model A scored higher in English.'}</li>
+            <li>{th ? 'โมเดล B ได้คะแนนภาษาไทยสูงกว่า' : 'Model B scored higher in Thai.'}</li>
+          </ul>
+          <div data-example="Media">
+            <Callout type="note" title={th ? 'ขนาดตัวอย่าง' : 'Sample size'}>
+              {th
+                ? 'คำตอบแต่ละข้อมีผลต่อคะแนนสิบจุดเปอร์เซ็นต์'
+                : 'Each answer changes the score by ten percentage points.'}
+            </Callout>
+            <hr />
+            <Figure
+              src={image}
+              alt={
+                th
+                  ? 'เส้นแสงเชื่อมโยงกันบนพื้นหลังรูปดวงดาว'
+                  : 'Streams of light connecting across a star field'
+              }
+              caption={
+                th ? 'เมื่อ AI กลายเป็นภาษากลางของความรู้' : 'How AI connects fields of knowledge'
+              }
+            />
+          </div>
+        </Prose>
+      </template>
+    );
+  })}
+{id === 'Callout' && (
+  <Prose>
+    {variants.map(([name, type, body]) => (
+      <template data-variant={name}>
+        <Callout type={type} title={name}>
+          {body}
+        </Callout>
+      </template>
+    ))}
+  </Prose>
+)}
+{id === 'Figure' && (
+  <Figure
+    src={image}
+    alt="Streams of light connecting across a star field"
+    caption="How AI connects fields of knowledge"
+  />
+)}
+{id === 'Latex' && (
+  <Prose>
+    {[
+      ['Short', average],
+      ['Long', long],
+    ].map(([name, formula]) => (
+      <template data-formula={name}>
+        <p>
+          We can write the {name === 'Short' ? 'mean' : 'variance'} as{' '}
+          <Latex inline formula={formula} />.
+        </p>
+        <Latex formula={formula} />
+      </template>
+    ))}
+  </Prose>
+)}
+{id === 'TableOfContents' && (
+  <>
+    <TableOfContents />
+    <article hidden>
+      <h2 id="questions">Research questions</h2>
+      <h3 id="evaluation">Evaluation</h3>
+      <h2 id="results">Results</h2>
+    </article>
+  </>
+)}
+<script is:inline>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const mock = document.getElementById('mock');
+    const language = params.get('Language') === 'ไทย' ? 'ไทย' : 'English';
+    document.documentElement.lang = language === 'ไทย' ? 'th' : 'en';
+    for (const name of ['Language', 'Variant', 'Formula']) {
+      const key = name.toLowerCase();
+      const items = [...mock.querySelectorAll('template[data-' + key + ']')];
+      if (!items.length) continue;
+      const choice = items.find(item => item.dataset[key] === params.get(name)) || items[0];
+      choice.replaceWith(choice.content);
+      items.forEach(item => item.remove());
+    }
+    const example = params.get('Example');
+    if (['Text', 'Data', 'Media'].includes(example)) {
+      mock.querySelectorAll('[data-example]').forEach(item => {
+        if (item.dataset.example !== example) item.remove();
+      });
+    }
+    const note = mock.querySelector('[role=note]');
+    if (note && params.get('Title') === 'Hidden') {
+      note.querySelector('.callout-title')?.remove();
+      note.removeAttribute('aria-label');
+    }
+    if (params.get('Icon') === 'Hidden') note?.querySelector('svg')?.remove();
+    if (params.get('Caption') === 'Hidden') mock.querySelector('figcaption')?.remove();
+    const ratio = params.get('Ratio');
+    if (['16:9', '4:3', '1:1'].includes(ratio)) {
+      const img = mock.querySelector('figure img');
+      img.style.aspectRatio = ratio.replace(':', '/');
+      img.style.objectFit = 'cover';
+    }
+    if (mock.querySelector('.math-inline')) {
+      if (params.get('Placement') === 'Inline') mock.querySelector('.math-display').remove();
+      else mock.querySelector('p').remove();
+    }
+    const details = mock.querySelector('details');
+    if (details) {
+      const section = params.get('Section') || 'Questions';
+      history.replaceState(null, '', '#' + section.toLowerCase());
+      details.open = true;
+      details.removeAttribute('data-reader-pane');
+      if (params.get('Layout') === 'Flat') {
+        const heading = mock.querySelector('h3');
+        const flat = document.createElement('h2');
+        flat.id = heading.id;
+        flat.textContent = heading.textContent;
+        heading.replaceWith(flat);
+      }
+    }
+  })();
+</script>
+<script>
+  import '@/scripts/blog-post';
+  import { enableFigureLightbox } from '@/scripts/figure-lightbox';
+  if (window === window.top) enableFigureLightbox(document);
+</script>
+<style>
+  :global(#mock > .mdx-figure) {
+    margin: 0;
+  }
+</style>
