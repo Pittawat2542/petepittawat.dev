@@ -3,12 +3,21 @@ const progress = document.querySelector<HTMLElement>('[data-reading-progress]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const nativeProgress = window.CSS.supports('animation-timeline', 'scroll()');
 let frame = 0;
+let footerVisible = false;
+const footer = document.querySelector('.site-footer');
+if (button && footer) {
+  // Hand off to the inline return link without reserving space for a second button.
+  new IntersectionObserver(([entry]) => {
+    footerVisible = Boolean(entry?.isIntersecting);
+    scheduleUpdate();
+  }).observe(footer);
+}
 
 function update() {
   frame = 0;
   const y = Math.max(0, window.scrollY);
   if (button) {
-    const visible = y > 200;
+    const visible = y > 200 && !footerVisible;
     button.dataset['visible'] = String(visible);
     button.inert = !visible;
     button.setAttribute('aria-hidden', String(!visible));

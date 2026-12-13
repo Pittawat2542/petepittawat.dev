@@ -1,214 +1,210 @@
 ---
-import { ArrowUpRight } from 'lucide-react';
-import SiteLogo from '@/components/header/SiteLogo.astro';
+import { ArrowUp } from 'lucide-react';
 import Container from '@/components/ui/core/Container.astro';
-import { Separator } from '@/components/ui/core/separator';
-import BrandIcon from '@/components/ui/icons/BrandIcon';
-import { Button } from '@/components/ui/navigation/Button';
 import { getSiteCopy, type SiteLocale } from '@/data/site/copy';
 import { SITE_CONFIG } from '@/lib/constants';
-import { socialLinks } from './footer-social-links';
+import browline from '@/assets/images/browline.svg?inline';
 // Original mark from https://webring.wonderful.software/webring.white.svg
 import webringLogo from '@/assets/images/webring.white.svg?inline';
 
 interface Props {
   readonly locale?: SiteLocale;
+  readonly hasContact?: boolean;
 }
-const { locale = 'en' } = Astro.props;
+const { locale = 'en', hasContact = false } = Astro.props;
 const { footer } = getSiteCopy(locale);
-const groups = ['research', 'elsewhere'] as const;
-const year = new Date().getFullYear();
+const home = locale === 'th' ? '/th/' : '/';
 ---
 
 <footer class="site-footer" style="view-transition-name: site-footer;">
-  <Container aria-label={footer.siteSummaryLabel}>
-    <div class="site-footer__main">
-      <div class="site-footer__brand">
-        <SiteLogo />
-        <p>{footer.title}</p>
-      </div>
-      {groups.map(group => (
-        <nav class="site-footer__group" aria-label={footer[group]}>
-          <h2>{footer[group]}</h2>
-          {socialLinks
-            .filter(link => link.group === group)
-            .map(({ href, label, brandIcon }) => (
-              <Button
-                href={href}
-                variant="subtle"
-                size="sm"
-                className="site-footer__social-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                autoIcon={false}
-              >
-                <BrandIcon icon={brandIcon} size="sm" />
-                <span>{label}</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </Button>
-            ))}
-        </nav>
-      ))}
+  <Container class="site-footer__main">
+    <div class="identity">
+      <a class="home" href={home} aria-label={footer.homeLabel}>
+        <img src={browline} alt="" width="44" height="16" />
+      </a>
+      <span>
+        © 2020–{new Date().getFullYear()} {SITE_CONFIG.author}
+      </span>
     </div>
-    <Separator />
-    <div class="site-footer__bottom">
-      <p>
-        © 2020–{year} {SITE_CONFIG.author}. <span>{footer.copyrightLabel}</span>
-      </p>
-      <Button
+    <nav aria-label={footer.siteSummaryLabel}>
+      {!hasContact && <a href={home + '#contact'}>{footer.contactLabel}</a>}
+      <a
+        class="webring"
         href="https://webring.wonderful.software#petepittawat.dev"
         target="_blank"
         rel="noopener noreferrer"
-        variant="subtle"
-        size="sm"
-        className="site-footer__webring-link"
-        autoIcon={false}
       >
         <img alt="" width="24" height="24" src={webringLogo} />
-        <span>{footer.webringLabel}</span>
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </Button>
-    </div>
+        {footer.webringLabel}
+      </a>
+      <a class="site-footer__top" href="#top">
+        {footer.backToTopLabel}
+        <ArrowUp size={16} aria-hidden="true" />
+      </a>
+    </nav>
   </Container>
 </footer>
 
-<style is:global>
-  .site-footer {
-    container: footer / inline-size;
-    padding-inline: var(--site-chrome-padding-x);
-    border-top: 1px solid var(--site-chrome-border);
-    background: var(--brand-nav-gradient), var(--surface-page);
-    color: var(--text-secondary);
-  }
-  .site-footer__main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-3) var(--space-8);
-    padding-block: var(--space-6);
-  }
-  .site-footer__brand {
-    grid-row: span 2;
-  }
-  .site-footer .site-logo {
-    width: var(--space-8);
-    height: var(--space-8);
-  }
-  .site-footer .site-logo__title {
-    font-size: var(--type-body);
-  }
-  .site-footer__brand p {
-    max-width: 40ch;
-    margin: var(--space-1) 0 0;
-    font-size: var(--type-control);
-    line-height: var(--leading-body);
-    text-wrap: balance;
-  }
-  .site-footer__group {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  .site-footer__group h2 {
-    min-width: 6.25rem;
-    margin: 0;
-    font: 600 var(--type-field)/var(--leading-control) var(--font-heading);
-    color: var(--color-accent-primary);
-  }
-  .site-footer .site-button {
-    padding-inline: var(--space-3);
-    font-family: var(--font-heading);
-    white-space: nowrap;
-  }
-  .site-footer__social-link .brand-icon,
-  .site-footer__social-link > svg {
-    color: var(--text-muted);
-  }
-  .site-footer__social-link:is(:hover, :focus-visible) .brand-icon {
-    color: inherit;
-  }
-  .site-footer__social-link > svg {
-    opacity: 0;
-  }
-  .site-footer__social-link:is(:hover, :focus-visible) > svg {
-    opacity: 1;
-    color: var(--color-accent-primary);
-  }
-  .site-footer__bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-3);
-    padding-block: var(--space-3);
-    color: var(--text-muted);
-    font-size: var(--type-field-sm);
-    line-height: var(--leading-body);
-  }
-  .site-footer__bottom p {
-    margin: 0;
-  }
-  .site-footer__webring-link {
-    margin-inline-end: calc(-1 * var(--space-3));
-  }
-  .site-footer__webring-link img {
-    width: var(--space-6);
-    height: var(--space-6);
-    background: var(--brand-dark-raised);
-    border-radius: var(--space-2);
-    padding: var(--space-1);
-  }
+<script>
+  document
+    .querySelector<HTMLAnchorElement>('.site-footer__top')
+    ?.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const animate =
+        event.detail > 0 &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        !document.querySelector('.orbit.paused');
+      if (animate) {
+        const arrow = (event.currentTarget as HTMLAnchorElement).querySelector('svg');
+        arrow?.animate(
+          [
+            { transform: 'translateY(0)' },
+            { transform: 'translateY(-5px)', offset: 0.4 },
+            { transform: 'translateY(0)' },
+          ],
+          { duration: 240, easing: 'ease-out' }
+        );
+      }
+      document
+        .querySelector<HTMLElement>('#site-header .site-logo-link')
+        ?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'instant' });
+    });
+</script>
 
-  @container footer (width < 52rem) {
-    .site-footer__main {
-      grid-template-columns: 1.3fr 1fr 0.8fr;
-      gap: var(--space-5);
-      align-items: start;
-    }
-    .site-footer__brand {
-      grid-row: auto;
-    }
-    .site-footer__group {
+<style>
+  .site-footer {
+    padding-inline: var(--site-chrome-padding-x);
+    color: var(--text-muted);
+    font: 500 var(--type-control)/var(--leading-body) var(--font-body);
+  }
+  .site-footer :global(.site-footer__main),
+  .identity,
+  nav,
+  a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+  }
+  .site-footer :global(.site-footer__main) {
+    padding-block: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--border-default);
+  }
+  .identity {
+    column-gap: var(--space-3);
+  }
+  nav {
+    margin-inline-start: auto;
+    justify-content: flex-end;
+  }
+  a {
+    min-height: var(--control-height);
+    min-width: var(--control-height);
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: var(--gap-icon);
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-control);
+  }
+  a:hover {
+    color: var(--color-accent-primary);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 3px;
+  }
+  .home img {
+    width: 100%;
+    height: auto;
+  }
+  :global(html:not(.light)) .home img {
+    filter: brightness(1.7);
+  }
+  :global(html.light) .webring img {
+    filter: invert(1);
+  }
+  @media (max-width: 800px) {
+    .site-footer :global(.site-footer__main) {
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-3);
     }
-    .site-footer__social-link {
-      margin-inline: calc(-1 * var(--space-3));
-    }
-  }
-  @container footer (width < 41rem) {
-    .site-footer__main {
-      grid-template-columns: 1.1fr 0.9fr;
-      padding-block: var(--space-4) var(--space-5);
-      gap: var(--space-3) var(--space-4);
-    }
-    .site-footer__brand {
-      grid-column: 1/-1;
-    }
-    .site-footer__brand p,
-    .site-footer__social-link > svg {
-      display: none;
-    }
-    .site-footer__bottom {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      padding-block: var(--space-2) var(--space-4);
-      gap: var(--space-2);
-    }
-    .site-footer__webring-link {
-      margin-inline: calc(-1 * var(--space-3)) 0;
-    }
-    .site-footer__bottom p span {
-      display: block;
-    }
-  }
-  @container footer (width < 19rem) {
-    .site-footer__group .site-button {
+    .identity {
       font-size: var(--type-field-sm);
-      gap: var(--space-1);
     }
-    .site-footer__main {
-      column-gap: var(--space-2);
+    nav {
+      column-gap: var(--space-4);
+    }
+  }
+  @media (max-width: 480px) {
+    .identity {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    nav {
+      font-size: var(--type-field-sm);
+    }
+  }
+  .home {
+    width: 44px;
+    position: relative;
+  }
+  /* The lens centers are at x=42 and x=102 in the 124 × 46 Browline mark. */
+  .home::before,
+  .home::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3px);
+    left: calc(33.87% - 2.5px);
+    width: 5px;
+    height: 6px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 33% 28%, var(--surface-page) 0.8px, transparent 1px),
+      var(--text-primary);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .home::after {
+    left: calc(82.26% - 2.5px);
+  }
+  .home:is(:focus-visible, :active)::before,
+  .home:is(:focus-visible, :active)::after {
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home:hover::before,
+    .home:hover::after {
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :global(body:not(:has(.orbit.paused))) .home:hover::before,
+    :global(body:not(:has(.orbit.paused))) .home:hover::after {
+      animation: browline-peek 540ms ease-in-out;
+    }
+  }
+  @keyframes browline-peek {
+    from {
+      opacity: 0;
+      transform: translateY(1px) scaleY(0.65);
+    }
+    24%,
+    48% {
+      opacity: 1;
+      transform: translateX(1px);
+    }
+    64% {
+      transform: scaleY(0.16);
+    }
+    82%,
+    to {
+      transform: none;
     }
   }
 </style>

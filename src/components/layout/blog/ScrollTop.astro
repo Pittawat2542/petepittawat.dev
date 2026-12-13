@@ -1,15 +1,20 @@
 ---
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import { ArrowUp } from 'lucide-react';
+import { getSiteCopy, type SiteLocale } from '@/data/site/copy';
+interface Props {
+  locale?: SiteLocale;
+}
+const { footer } = getSiteCopy(Astro.props.locale ?? 'en');
 ---
 
 <button
   type="button"
   data-scroll-top
-  aria-label="Back to top"
+  aria-label={footer.backToTopLabel}
   aria-hidden="true"
   inert
-  title="Scroll to top"
+  title={footer.backToTopLabel}
   data-single-child
   class={buttonVariants({ className: 'pointer-events-none z-30 opacity-0', size: 'lg' })}
   data-visible="false"
@@ -18,12 +23,10 @@ import { ArrowUp } from 'lucide-react';
 </button>
 
 <style>
-  /* Keep the return control above the footer when it enters the viewport. */
   [data-scroll-top] {
-    position: sticky;
+    position: fixed;
     display: flex;
     bottom: max(var(--space-5), env(safe-area-inset-bottom));
-    margin-block: var(--space-2);
-    margin-inline: auto max(var(--space-5), env(safe-area-inset-right));
+    inset-inline-end: max(var(--space-5), env(safe-area-inset-right));
   }
 </style>

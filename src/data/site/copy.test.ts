@@ -26,7 +26,7 @@ test('returns translated Thai copy for the Thai locale', () => {
 
   assert.equal(thaiCopy.nav.links.find(link => link.key === 'about')?.label, 'เกี่ยวกับ');
   assert.equal(thaiCopy.home.hero.title, 'สวัสดีครับ ผมพีท');
-  assert.equal(thaiCopy.footer.title, 'งานวิจัย วิศวกรรม และบันทึกจากภาคสนามที่เล่าให้ชัด');
+  assert.equal(thaiCopy.footer.backToTopLabel, 'กลับขึ้นด้านบน');
   assert.equal(thaiCopy.home.hero.ctaHeading, 'สำรวจผลงาน');
   assert.equal('primaryCtas' in thaiCopy.home.hero, false);
   assert.equal(thaiCopy.home.selectedOutput.cards[0]?.href, '/blog');

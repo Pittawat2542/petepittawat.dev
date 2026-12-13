@@ -44,12 +44,11 @@ export interface SiteCopy {
     readonly links: readonly SiteNavLink[];
   };
   readonly footer: {
-    readonly title: string;
     readonly webringLabel: string;
     readonly siteSummaryLabel: string;
-    readonly research: string;
-    readonly elsewhere: string;
-    readonly copyrightLabel: string;
+    readonly homeLabel: string;
+    readonly contactLabel: string;
+    readonly backToTopLabel: string;
   };
   readonly home: {
     readonly hero: {
@@ -303,12 +302,11 @@ const siteCopyEn: SiteCopy = {
     ],
   },
   footer: {
-    title: 'Research, engineering, and clear notes from the field.',
     webringLabel: 'Thai Webring',
     siteSummaryLabel: 'Site summary',
-    research: 'Research',
-    elsewhere: 'Elsewhere',
-    copyrightLabel: 'All rights reserved.',
+    homeLabel: 'Home',
+    contactLabel: 'Get in touch',
+    backToTopLabel: 'Back to top',
   },
   home: {
     hero: {
@@ -539,12 +537,11 @@ const siteCopyTh: SiteCopy = {
     ],
   },
   footer: {
-    title: 'งานวิจัย วิศวกรรม และบันทึกจากภาคสนามที่เล่าให้ชัด',
     webringLabel: 'วงแหวนเว็บไทย',
     siteSummaryLabel: 'สรุปข้อมูลเว็บไซต์',
-    research: 'งานวิจัย',
-    elsewhere: 'ช่องทางอื่น ๆ',
-    copyrightLabel: 'สงวนลิขสิทธิ์ทั้งหมด',
+    homeLabel: 'หน้าแรก',
+    contactLabel: 'ติดต่อผม',
+    backToTopLabel: 'กลับขึ้นด้านบน',
   },
   home: {
     hero: {
