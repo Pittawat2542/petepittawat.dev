@@ -48,7 +48,8 @@ export interface SiteCopy {
     readonly title: string;
     readonly webringLabel: string;
     readonly siteSummaryLabel: string;
-    readonly externalProfilesLabel: string;
+    readonly research: string;
+    readonly elsewhere: string;
     readonly copyrightLabel: string;
   };
   readonly home: {
@@ -332,7 +333,8 @@ const siteCopyEn: SiteCopy = {
     title: 'Research, engineering, and clear notes from the field.',
     webringLabel: 'Thai Webring',
     siteSummaryLabel: 'Site summary',
-    externalProfilesLabel: 'External profiles',
+    research: 'Research',
+    elsewhere: 'Elsewhere',
     copyrightLabel: 'All rights reserved.',
   },
   home: {
@@ -606,7 +608,8 @@ const siteCopyTh: SiteCopy = {
     title: 'งานวิจัย วิศวกรรม และบันทึกจากภาคสนามที่เล่าให้ชัด',
     webringLabel: 'วงแหวนเว็บไทย',
     siteSummaryLabel: 'สรุปข้อมูลเว็บไซต์',
-    externalProfilesLabel: 'โปรไฟล์ภายนอก',
+    research: 'งานวิจัย',
+    elsewhere: 'ช่องทางอื่น ๆ',
     copyrightLabel: 'สงวนลิขสิทธิ์ทั้งหมด',
   },
   home: {

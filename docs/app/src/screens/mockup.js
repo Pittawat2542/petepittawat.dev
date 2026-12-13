@@ -23,7 +23,7 @@ export function mockup(id, screens, peteBrand, dark) {
 ${icon(dark ? 'Sun' : 'Moon')}
 <span class="mobile">${id === 'menu' ? icon('X') : icon('Menu')}</span></div>
 ${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
-  const footer = `<div class="foot">${wordmark}<div><b>Research</b><p>Google Scholar ↗\u3000ORCID ↗</p></div><div><b>Social</b><p>GitHub ↗\u3000LinkedIn ↗\u3000Instagram ↗</p></div></div><div class="foot-meta">© 2026 Pittawat Taveekitworachai<span>Thai Webring ↗</span></div>`;
+  const footer = '<div data-screen-footer></div>';
   const button = (text, ic = 'ArrowRight', style = 'primary') =>
     `<span class="action ${style}">${text}${icon(ic)}</span>`;
   const chips = (values, selected) =>
@@ -399,7 +399,7 @@ ${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
   if (id in page)
     return (
       header +
-      `<div class="wrap">${page[id]}${['article', 'thai', 'filters'].includes(id) ? '' : footer}</div>`
+      `<div class="wrap">${page[id]}</div>${['article', 'thai', 'filters'].includes(id) ? '' : footer}`
     );
   if (id === 'menu') return header;
   const overlay = (base, title, body, actions) =>

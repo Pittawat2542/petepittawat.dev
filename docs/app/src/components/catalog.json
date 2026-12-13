@@ -329,23 +329,8 @@
     "category": "Navigation",
     "source": "src/components/layout/core/Footer.astro",
     "before": "The footer centers the site identity and profile links above copyright and webring details.",
-    "after": "Group research profiles separately from social links and align both groups beside the site name."
-  },
-  {
-    "id": "FooterSocialLink",
-    "title": "FooterSocialLink",
-    "category": "Navigation",
-    "source": "src/components/layout/core/FooterSocialLink.astro",
-    "before": "Profile links show brand icons on phones and add text labels on larger screens.",
-    "after": "Keep the service name visible on phones and use a consistent arrow for external destinations."
-  },
-  {
-    "id": "FooterWebringLink",
-    "title": "FooterWebringLink",
-    "category": "Navigation",
-    "source": "src/components/layout/core/FooterWebringLink.astro",
-    "before": "A remote logo, label and external link icon lead to the software webring.",
-    "after": "Pair a ring icon with a label that identifies the Thai developer community."
+    "after": "Group Google Scholar and ORCID under Research, with GitHub, LinkedIn and Instagram under Elsewhere. Keep the Thai Webring and copyright below the separator.",
+    "usage": "Use small Subtle buttons with a BrandIcon and a visible profile name. The desktop rows become two columns on phones. Hover or focus a desktop link to reveal its external arrow."
   },
   {
     "id": "ScrollTop",

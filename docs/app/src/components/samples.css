@@ -1826,3 +1826,20 @@
     padding: 0.5em;
   }
 }
+
+#comparison.footer-preview .stage {
+  height: auto;
+  min-height: 310px;
+  padding-block: var(--space-8);
+  gap: var(--space-6);
+}
+.footer-example {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  color: var(--brand-muted);
+  font-family: var(--font-body);
+}
+.footer-example .scaled {
+  margin-top: var(--space-3);
+}

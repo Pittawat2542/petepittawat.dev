@@ -272,6 +272,12 @@ Below 960px the bar floats above the page. Its native popover works without Java
 
 The site defaults to dark and restores a saved light theme before paint. Each library example starts with the library theme and keeps its own changes local.
 
+## Footer
+
+The site and library share [Footer](../src/components/layout/core/Footer.astro). Assign each [profile](../src/components/layout/core/footer-social-links.ts) to Research or Elsewhere. Keep the profile name visible beside its small BrandIcon inside a Subtle Button. Use the original [Thai Webring logo](../src/assets/images/webring.white.svg) for the community link.
+
+The footer responds to its container width. Profile rows become columns on tablets. On phones the site logo sits above both columns and the tagline disappears. Keep the sticky Back to top control before the footer so it clears the links.
+
 ## Editorial component contracts
 
 - Prefer semantic surfaces (`--surface-card`, `--surface-overlay`, `--surface-selected`) and shared radii (`--radius-control`, `--radius-card`, `--radius-dialog`) over per-component palettes or arbitrary rounding.

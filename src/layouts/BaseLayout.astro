@@ -110,8 +110,8 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
       <PageBackdrop variant={type === 'article' ? 'article' : 'landing'} />
       <slot />
     </main>
-    <Footer locale={lang} />
     <ScrollTop />
+    <Footer locale={lang} />
     <RevealController />
   </body>
 </html>

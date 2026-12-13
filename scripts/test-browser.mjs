@@ -1791,3 +1791,49 @@ test('mobile menu transitions only for pointer input with motion enabled', async
   await menu.waitFor();
   assert.equal(await menu.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
 });
+
+test('Footer groups profiles and keeps the return control above the footer', async t => {
+  const page = await open(t, '/blog/');
+  const footer = page.locator('.site-footer');
+  const groups = footer.locator('nav');
+  const buttons = 'a[data-variant="subtle"][data-size="sm"]';
+  assert.deepEqual(await groups.first().locator(buttons).allInnerTexts(), [
+    'Google Scholar',
+    'ORCID',
+  ]);
+  assert.deepEqual(await groups.last().locator(buttons).allInnerTexts(), [
+    'GitHub',
+    'LinkedIn',
+    'Instagram',
+  ]);
+  await footer.locator('.site-footer__social-link').first().hover();
+  assert.equal(
+    await footer
+      .locator('.site-footer__social-link > svg')
+      .first()
+      .evaluate(el => getComputedStyle(el).opacity),
+    '1'
+  );
+  for (const width of [1200, 899, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    if (width === 320) await page.goto('/th/blog/agentic-workflows/');
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    });
+    const top = page.locator('[data-scroll-top][data-visible="true"]');
+    await top.waitFor();
+    const box = await top.boundingBox();
+    assert.ok(box.y + box.height <= (await footer.boundingBox()).y);
+    assert.ok(await footer.evaluate(el => el.scrollWidth <= el.clientWidth));
+    const research = await groups.first().boundingBox();
+    const elsewhere = await groups.last().boundingBox();
+    if (width <= 768) assert.ok(research.x + research.width <= elsewhere.x);
+    else assert.ok(research.y + research.height <= elsewhere.y);
+    assert.ok(
+      await footer
+        .locator('a[href="https://webring.wonderful.software#petepittawat.dev"] img')
+        .evaluate(img => img.naturalWidth > 0)
+    );
+  }
+});

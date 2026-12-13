@@ -27,7 +27,7 @@ export const screens = [
     path: '/about/',
     summary:
       'Bring the portrait and affiliations together. Use a contents row to jump between work and milestones.',
-    parts: ['Navbar', 'FooterSocialLink', 'BasicCard'],
+    parts: ['Navbar', 'Footer', 'BasicCard'],
     mobile: 6912,
     desktop: 3724,
   },

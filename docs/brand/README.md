@@ -195,3 +195,7 @@ Approved on 13 December 2026. Use [Archive](/components/Archive/) for posts, top
 ## 20 · ArchiveToolbar
 
 Approved on 13 December 2026. Use the Search First layout in [ArchiveToolbar](/components/ArchiveToolbar/). Place the live count to the right of search and align the filter toggle with the sidebar. Use a minimal badge for the number of active filters. Search every topic, make the entire All topics row tappable and allow multiple topics and years. Reveal alternate language and sort choices on hover or keyboard focus. Show both choices on small screens and touch devices.
+
+## 21 · Footer
+
+Approved on 13 December 2026. Use the compact profile directory in [Footer](/components/Footer/). Group Google Scholar and ORCID under Research and the other profiles under Elsewhere. Pair each brand icon with a visible name in a small Subtle button. On phones, place the groups side by side below the site logo and hide the tagline. Keep the original Thai Webring logo alongside its label.

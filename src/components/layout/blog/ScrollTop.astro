@@ -12,8 +12,18 @@ import { ArrowUp } from 'lucide-react';
   title="Scroll to top"
   data-single-child
   class={buttonVariants({ className: 'pointer-events-none z-30 opacity-0', size: 'lg' })}
-  style="position:fixed;right:max(1.25rem, env(safe-area-inset-right));bottom:max(1.25rem, env(safe-area-inset-bottom))"
   data-visible="false"
 >
   <ArrowUp className="h-5 w-5" aria-hidden="true" />
 </button>
+
+<style>
+  /* Keep the return control above the footer when it enters the viewport. */
+  [data-scroll-top] {
+    position: sticky;
+    display: flex;
+    bottom: max(var(--space-5), env(safe-area-inset-bottom));
+    margin-block: var(--space-2);
+    margin-inline: auto max(var(--space-5), env(safe-area-inset-right));
+  }
+</style>

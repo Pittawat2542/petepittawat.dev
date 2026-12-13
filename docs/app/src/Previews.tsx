@@ -139,7 +139,30 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
       data-category={entry.category}
       data-mode={state.mode}
     >
-      {detail && entry.id === 'Navbar' ? (
+      {detail && entry.id === 'Footer' && sample ? (
+        <div id="comparison" className="stages footer-preview">
+          <div
+            style={{ display: 'contents' }}
+            dangerouslySetInnerHTML={{ __html: sample.split('<div class="stage new"')[0] }}
+          />
+          <div className="stage new">
+            {[1200, 390].map(width => (
+              <div className="footer-example" key={width}>
+                <small>{width === 1200 ? 'Desktop' : 'Mobile'}</small>
+                <Mock
+                  entry={entry}
+                  width={width}
+                  detail
+                  interactive
+                  src={
+                    '/preview/footer/' + state.lang + '/?theme=' + (state.dark ? 'dark' : 'light')
+                  }
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : detail && entry.id === 'Navbar' ? (
         <NavbarPreview dark={state.dark} />
       ) : detail && entry.id === 'BlogLanguageSwitcher' && sample ? (
         <LanguagePreview sample={sample} />
@@ -178,11 +201,13 @@ function Mock({
   src,
   width,
   detail,
+  interactive = false,
 }: {
   entry: Entry;
   src: string;
   width: number;
   detail: boolean;
+  interactive?: boolean;
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
@@ -219,9 +244,13 @@ function Mock({
         ref={ref}
         width={width}
         src={src}
-        title={entry.title + ' redesign'}
+        title={
+          interactive
+            ? (width === 1200 ? 'Desktop ' : 'Mobile ') + entry.title
+            : entry.title + ' redesign'
+        }
         loading={detail ? 'eager' : 'lazy'}
-        tabIndex={-1}
+        tabIndex={interactive ? undefined : -1}
       />
     </div>
   );

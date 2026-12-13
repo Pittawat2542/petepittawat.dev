@@ -1,4 +1,5 @@
 ---
+import Footer from '@/components/layout/core/Footer.astro';
 import '../../base.css';
 import '../../screens/screen.css';
 import icons from '../../icons.svg?raw';
@@ -13,6 +14,9 @@ import icons from '../../icons.svg?raw';
   <body>
     <Fragment set:html={icons} />
     <div id="mock"></div>
+    <template id="footer">
+      <Footer />
+    </template>
     <script is:inline src="/assets/src/scripts/browline.js"></script>
     <script is:inline src="/assets/brand/identity.js"></script>
     <script>
@@ -21,10 +25,16 @@ import icons from '../../icons.svg?raw';
       const query = new URLSearchParams(location.search);
       const id = screens.find(s => s.id === query.get('id'))?.id ?? 'home';
       document.documentElement.classList.toggle('dark', query.has('dark'));
+      document.documentElement.classList.toggle('light', !query.has('dark'));
       const root = document.querySelector('#mock')!;
       root.classList.toggle('small', query.get('device') === 'mobile' || id === 'menu');
       root.setAttribute('lang', id === 'thai' ? 'th' : 'en');
       root.innerHTML = mockup(id, screens, Reflect.get(window, 'peteBrand'), query.has('dark'));
+      const placeholder = root.querySelector('[data-screen-footer]');
+      if (placeholder) {
+        const template = document.querySelector<HTMLTemplateElement>('#footer')!;
+        placeholder.replaceWith(template.content);
+      }
       declare const browlineMotion: { bindLogo: (trigger: Element | null, mark: Element) => void };
       for (const mark of root.querySelectorAll('.site-mark'))
         browlineMotion.bindLogo(mark.parentElement, mark);

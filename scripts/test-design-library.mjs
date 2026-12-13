@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 76);
+  assert.equal(components.length, 74);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -211,7 +211,7 @@ test('all screen widths, reference frames and approved component examples', asyn
   }
 });
 
-test('approved form and archive decisions link to the interactive components', async t => {
+test('approved form, archive and footer decisions link to the interactive components', async t => {
   const page = await open(t, '/philosophy/decisions/');
   for (const [index, name] of [
     'Input',
@@ -222,6 +222,7 @@ test('approved form and archive decisions link to the interactive components', a
     'Combobox',
     'Archive',
     'ArchiveToolbar',
+    'Footer',
   ].entries()) {
     const heading = page.locator('[id="' + (13 + index) + '--' + name.toLowerCase() + '"]');
     assert.equal(await heading.locator('+ p a').getAttribute('href'), '/components/' + name + '/');
@@ -1791,4 +1792,22 @@ test('Navbar consolidates old links and previews the mobile menu', async t => {
     await visit(page, '/components/' + id + '/');
     await page.waitForURL('**/components/Navbar/');
   }
+});
+
+test('Footer previews both layouts and languages from legacy links', async t => {
+  const page = await open(t, '/components/FooterSocialLink/?mode=new');
+  await page.waitForURL('**/components/Footer/?mode=new');
+  const previews = ['Desktop', 'Mobile'].map(size =>
+    page.frameLocator('iframe[title="' + size + ' Footer"]')
+  );
+  for (const preview of previews) {
+    await preview.getByRole('navigation', { name: 'Research' }).waitFor();
+    assert.equal(await preview.locator('.site-footer__social-link').count(), 5);
+  }
+  await button(page, 'ไทย').click();
+  for (const preview of previews) {
+    await preview.getByRole('navigation', { name: 'งานวิจัย' }).waitFor();
+  }
+  await visit(page, '/components/FooterWebringLink/');
+  await page.waitForURL('**/components/Footer/');
 });

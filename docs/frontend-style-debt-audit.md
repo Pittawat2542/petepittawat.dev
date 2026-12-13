@@ -70,18 +70,6 @@ Remaining review target:
 - keep exceptions limited to fixed-canvas generation code, embedded article assets, and non-runtime content illustrations
 - prefer semantic utilities for repeated roles instead of adding new component-local token aliases
 
-### `src/components/layout/core/Footer.astro`
-
-Why it is risky:
-
-- it uses `:global(...)` to style icon classes inside a scoped style block
-- the pattern is valid, but it deserves review because it can spread global-style habits into other shared shells
-
-Cleanup target:
-
-- keep the documented `:global(.site-footer__icon)` escape local to the footer class namespace
-- avoid moving footer icon styling into shared/global CSS unless another footer-like surface actually reuses it
-
 ### `src/components/header/MobileMenu.astro`
 
 Why it is risky:
@@ -129,7 +117,7 @@ Cleanup target:
 2. Keep runtime typography on the shared `--type-*` scale and update the architecture test allowlist only for real exceptions.
 3. Review `src/components/layout/blog/Toc.astro` for whether its global style block can be scoped in a later focused pass.
 4. Keep `src/components/content/RelatedPosts.tsx` paired with `src/styles/components/related-posts.css`.
-5. Keep the documented footer icon escape local to `src/components/layout/core/Footer.astro`.
+5. Keep footer overrides for shared buttons and icons under the `.site-footer` namespace.
 6. Review `src/components/header/MobileMenu.astro` only when adding new menu states or behavior.
 7. Keep `src/components/header/SiteLogo.astro` self-contained.
 8. Review `src/styles/components/*` when a stylesheet gains a second unrelated responsibility.

@@ -124,8 +124,6 @@ p {
 .block-title,
 .feature,
 .work-row,
-.foot,
-.foot-meta,
 .landing,
 .jump,
 .intro,
@@ -518,21 +516,28 @@ p {
   color: var(--brand-link);
   margin-left: auto;
 }
-.foot,
-.foot-meta {
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--ds-space-5);
-  border-top: 1px solid var(--brand-border);
-  margin-top: var(--preview-gap-section);
-  padding-top: var(--ds-padding-8);
-  font-size: 16px;
+/* The screen illustrations run without the site's Tailwind reset and utilities. */
+#mock .site-footer {
+  --site-chrome-padding-x: var(--preview-page-gutter);
 }
-.foot-meta {
-  font-size: 14px;
-  margin-top: var(--ds-margin-8);
-  padding-top: var(--ds-padding-4);
-  color: var(--brand-muted);
+#mock .site-footer > section {
+  max-width: var(--content-width);
+  margin: auto;
+}
+#mock .site-footer .site-rule {
+  height: 1px;
+}
+#mock .site-footer__group h2 {
+  font-size: var(--type-field);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+#mock .site-footer__bottom p {
+  margin: 0;
+  color: var(--text-muted);
+}
+#mock .site-footer a {
+  text-decoration: none;
 }
 .jump,
 .reader-tools {
@@ -960,14 +965,9 @@ mark {
   gap: var(--ds-space-3);
 }
 .small .feature,
-.small .foot,
-.small .foot-meta,
 .small .filterbox {
   flex-direction: column;
   align-items: stretch;
-}
-.small .foot-meta {
-  gap: var(--ds-space-2);
 }
 .small .feature,
 .small .citation {

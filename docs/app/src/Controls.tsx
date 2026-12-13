@@ -266,8 +266,11 @@ export function Toolbar({
       </div>
     );
   }
+  const showLanguage = entry?.id === 'typography' || entry?.id === 'Footer';
   const hasFilters =
-    !entry || (kind !== 'components' && (entry.id !== 'menu' || state.mode === 'both'));
+    !entry ||
+    showLanguage ||
+    (kind !== 'components' && (entry.id !== 'menu' || state.mode === 'both'));
   const controls = (
     <>
       {!entry && (
@@ -292,8 +295,7 @@ export function Toolbar({
         segment('Device', 'device', state.device, { desktop: 'Desktop', mobile: 'Mobile' })}
       {entry?.id === 'colors' &&
         segment('Color format', 'format', state.format, { hex: 'HEX', rgb: 'RGB' })}
-      {entry?.id === 'typography' &&
-        segment('Language', 'lang', state.lang, { en: 'English', th: 'ไทย' })}
+      {showLanguage && segment('Language', 'lang', state.lang, { en: 'English', th: 'ไทย' })}
       {entry?.kind === 'screens' && state.mode === 'both' && (
         <button
           className="tool"
