@@ -1,6 +1,6 @@
 # Static listing performance
 
-Blog, tag, project, publication, and talk cards render during the Astro build. The browser reads compact filter metadata and moves existing card nodes; it does not hydrate cards or calculate artwork. One native dialog per listing clones inert, build-rendered detail templates. Search loads React, Radix, its styles, and the shared index only after search intent.
+Blog, tag, project, publication, and talk cards render during the Astro build. The browser reads compact filter metadata and moves existing card nodes; it does not hydrate cards or calculate artwork. The first details request loads a shared Radix dialog for the listing. It reuses the card cover and clones the build-rendered body and footer from an inert template. Search loads its own controls, styles and index on demand.
 
 English blog cards are present in the HTML. Thai cards use one shared fragment whose directory name hashes the rendered HTML, including its asset URLs. URL language preferences take precedence over storage. Failed language and search requests leave a retry control. No runtime server is needed; the GitHub Pages workflow and custom domain are retained.
 
@@ -24,7 +24,7 @@ Measurements on 2026-10-12, compared with commit `5b06bc7`:
 | Blog HTML                                         |  62.5 KiB gzip | about 41.3 KiB gzip |
 | Blog cover downloads, summed largest variants     |  Original PNGs |       95.7% smaller |
 
-Publication/project/talk HTML grows because complete dialog contents now ship as inert templates. Removing hydration and the vendor bundle still reduces startup downloads. Original image sources, social previews, and downloadable resources remain available.
+Publication/project/talk HTML grows because dialog bodies and resources ship as inert templates. Removing hydration and the vendor bundle still reduces startup downloads. Original image sources, social previews, and downloadable resources remain available.
 
 Cover transforms are cached across listing, tag, homepage, and article builds. Widths are 400, 800, and 1200 pixels, capped at source resolution, using WebP quality 80. The initial featured cover is eager; later covers are lazy and use [`sizes="auto"`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/sizes) to follow their actual layout, with fallback sizes for older browsers. Full-width article hero hints match their preloads. Cards after the first grid row use `content-visibility: auto` and remembered intrinsic block sizes. Wrapper padding reserves space for focus rings.
 
@@ -67,7 +67,7 @@ Browser checks covered search/filter empty states and clearing, sort typeahead, 
 
 ## Static interaction ownership
 
-The listing entry point coordinates filtering, ordering, URL and locale state, menus, and the native details dialog through modules in `src/scripts/listing/`. Project, talk, and publication cards render native links and separate `data-details-trigger` buttons. The details controller populates one dialog from an inert template, updates the trigger's `aria-expanded` state, and restores focus when the dialog closes.
+The listing entry point coordinates filtering, ordering, URL and locale state, menus, and the lazy-loaded Radix details dialog through modules in `src/scripts/listing/`. Project, talk, and publication cards render native links and separate `data-details-trigger` buttons. The details controller populates one dialog from an inert template, updates the trigger's `aria-expanded` state, and restores focus when the dialog closes.
 
 Featured presentation belongs to the card subsystem: shared class names are used during the build and by `updateCardPresentation`, and adaptive overflow rows publish normal and featured limits from their props. Collection inputs are discriminated by kind so unrelated item schemas cannot be mixed. The former React listing/explorer and filter-hook implementations have been removed.
 

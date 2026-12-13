@@ -74,4 +74,4 @@ This philosophy is a living artifact. Revisit it whenever we introduce a new sur
 - Controls use 10px squircle corners, cards and menus 18px, dialogs 22px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
 - Selected controls use a blue-tinted surface and border. Keyboard focus uses a separate blue ring. Ordinary content cards have no elevation or lift; actionable arrows may shift slightly.
 - Use the default spring (240ms) for movement, settle (150ms) for color and exits, and accent (360ms) for occasional brand gestures. Focus and reading progress follow input immediately. See the [motion catalog](/foundations/motion/). The signature illustration may use slower orbital motion; reduced-motion mode retains its complete static composition and accessible labels.
-- Preserve the bilingual reading experience, static HTML, deferred search, native listing dialogs and build performance budgets when refining the design.
+- Preserve the bilingual reading experience, static HTML, deferred search, on-demand Radix dialogs and build performance budgets when refining the design.
