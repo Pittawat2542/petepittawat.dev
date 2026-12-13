@@ -84,7 +84,7 @@
   border-top-color: color-mix(in oklab, var(--white) 7%, transparent);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),
-    rgba(8, 14, 28, 0.34);
+    color-mix(in oklab, var(--color-canvas) 34%, transparent);
 }
 
 /* Titles stay readable when the archive is arranged in columns. */

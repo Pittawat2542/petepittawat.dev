@@ -55,7 +55,10 @@ export function BlogCard({
   const Arrow = externalUrl ? ArrowUpRight : ArrowRight;
 
   const date = (
-    <time className="blog-card__detail type-meta text-white/75" dateTime={pubDate.toISOString()}>
+    <time
+      className="blog-card__detail type-meta text-(--text-secondary)"
+      dateTime={pubDate.toISOString()}
+    >
       <Calendar size={15} aria-hidden="true" />
       {pubDate.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-US', {
         year: 'numeric',
@@ -74,7 +77,10 @@ export function BlogCard({
 
   const action = (
     <span
-      className={cn('blog-card__detail text-sm font-semibold text-white', !compact && 'ml-auto')}
+      className={cn(
+        'blog-card__detail text-card-foreground text-sm font-semibold',
+        !compact && 'ml-auto'
+      )}
     >
       <span>{externalUrl ? 'Read externally' : lang === 'th' ? 'อ่านบทความ' : 'Read article'}</span>
       <Arrow className="blog-card__arrow" size={17} aria-hidden="true" />
@@ -142,7 +148,7 @@ export function BlogCard({
         footer={
           <div
             className={cn(
-              'blog-card__footer type-meta text-white/75',
+              'blog-card__footer type-meta text-(--text-secondary)',
               compact && 'blog-card__compact-row'
             )}
           >
@@ -166,13 +172,16 @@ export function BlogCard({
         >
           <h3
             lang={lang}
-            className={cn('type-card-title font-semibold text-white', compact && 'line-clamp-3')}
+            className={cn(
+              'type-card-title text-card-foreground font-semibold',
+              compact && 'line-clamp-3'
+            )}
           >
             {title}
           </h3>
           {compact ? badge : date}
           {!compact && (
-            <div className="blog-card__excerpt type-body text-left text-white/68">
+            <div className="blog-card__excerpt type-body text-muted-foreground text-left">
               <p lang={lang} className="line-clamp-3">
                 {excerpt}
               </p>
