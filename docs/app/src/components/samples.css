@@ -1720,23 +1720,3 @@
     }
   }
 }
-
-/* Radix portals render outside the scoped specimen. */
-.site-dialog-overlay {
-  --color-overlay-backdrop: var(--overlay-backdrop);
-}
-.site-dialog.card-demo-dialog:not(.search-dialog) {
-  --panel-background: var(--preview-panel-gradient), var(--preview-panel);
-  --text-primary: var(--brand-on-surface);
-  --text-secondary: var(--brand-body);
-  --card-accent: var(--brand-link);
-  --border-default: var(--brand-border);
-  --shadow-overlay: var(--overlay-shadow);
-  padding: 0;
-  width: min(34rem, calc(100vw - 2rem));
-}
-.card-demo-dialog .row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}

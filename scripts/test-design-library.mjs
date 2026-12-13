@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 83);
+  assert.equal(components.length, 82);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -88,10 +88,7 @@ test('keyboard search, filters, bookmarks, history and component variants', asyn
   await page.getByRole('combobox', { name: 'Collection' }).click();
   await page.getByRole('option', { name: 'Components', exact: true }).click();
   await page.keyboard.press('Escape');
-  assert.equal(
-    await page.evaluate(() => document.activeElement.getAttribute('aria-label')),
-    'Search'
-  );
+  await button(page, 'Search').and(page.locator(':focus')).waitFor();
   await visit(page, '/components/');
   assert.equal(await page.locator('article.card').count(), components.length);
   await page.getByRole('combobox', { name: 'Category' }).click();
@@ -197,7 +194,10 @@ test('all screen widths, reference frames and approved component examples', asyn
     await visit(page, '/foundations/' + name + '/');
     const frame = page.frameLocator('.foundation').last();
     await frame.locator('#' + name).waitFor();
+    await frame.locator('#tokens').click();
     assert.ok((await frame.locator('#code').textContent()).includes('--ds-'), name);
+    await frame.getByRole('button', { name: 'Close CSS tokens' }).click();
+    await frame.getByRole('dialog').waitFor({ state: 'hidden' });
     for (const link of await frame
       .locator('#' + name + ' a')
       .evaluateAll(links => links.map(a => a.pathname))) {
@@ -946,6 +946,36 @@ test('BlogCard compares three layouts with localized content, generated art and 
   await page.waitForURL('**/components/BlogCard/?mode=new');
 });
 
+test('Library search respects active dialogs, nested Escape and saved input', async t => {
+  const page = await open(t, '/components/CollectionCard/?mode=new', 390);
+  const dialog = page.getByRole('dialog');
+  for (const trigger of [
+    button(page, 'Navigation'),
+    page.locator('#comparison .media-card__details'),
+  ]) {
+    await trigger.click();
+    await dialog.waitFor();
+    await page.keyboard.press('Control+k');
+    assert.equal(await page.locator('[data-slot="dialog-content"]').count(), 1);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+  }
+  await page.keyboard.press('Control+k');
+  const field = dialog.getByRole('searchbox');
+  await field.and(page.locator(':focus')).waitFor();
+  await field.fill('button');
+  const select = dialog.getByRole('combobox', { name: 'Collection' });
+  await select.click();
+  await page.keyboard.press('Escape');
+  assert.equal(await select.getAttribute('aria-expanded'), 'false');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await button(page, 'Search').click();
+  assert.equal(await field.inputValue(), 'button');
+  await visit(page, '/components/SearchDialogContent/?mode=new');
+  await page.waitForURL('**/components/SearchModal/?mode=new');
+});
+
 test('Dialog traps focus, dismisses outside and restores the opener', async t => {
   const page = await open(t, '/components/Dialog/?mode=new');
   const trigger = page.locator('#comparison').getByRole('button', { name: 'View details' });
@@ -961,6 +991,12 @@ test('Dialog traps focus, dismisses outside and restores the opener', async t =>
     await dialog.evaluate(node => getComputedStyle(node).backgroundImage),
     /linear-gradient/
   );
+  const body = dialog.locator('.dialog-body');
+  await body.locator('p').evaluate(p => {
+    p.textContent = p.textContent.repeat(50);
+  });
+  assert.ok(await body.evaluate(el => el.scrollHeight > el.clientHeight));
+  assert.ok(await dialog.evaluate(el => el.scrollHeight === el.clientHeight));
   const close = button(dialog, 'Close details');
   await close.focus();
   await page.keyboard.press('Shift+Tab');
@@ -1003,7 +1039,7 @@ test('Card links and details work with keyboard and pointer', async t => {
   await dialog.waitFor();
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
-  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await trigger.and(page.locator(':focus')).waitFor();
   await trigger.click();
   await dialog.getByRole('button', { name: 'Close details' }).click();
   await dialog.waitFor({ state: 'hidden' });
@@ -1169,7 +1205,7 @@ test('Collection cards default to direct links with topics and cover in details'
   const page = await open(t, '/components/CollectionCard/?mode=new');
   const main = page.locator('#comparison');
   const card = main.locator('.collection-card');
-  const dialog = main.getByRole('dialog');
+  const dialog = page.getByRole('dialog');
   for (const kind of ['Project', 'Publication', 'Talk']) {
     await button(main, kind).click();
     await button(main, 'Standard').click();
@@ -1278,7 +1314,9 @@ test('component part links open the corresponding parent example', async t => {
   await page.waitForURL('**/components/Card/');
   for (const [parent, part, count] of [
     ['DropdownMenu', 'DropdownMenuRadioItem', 14],
-    ['Dialog', 'DialogTitle', 6],
+    ['Dialog', 'DialogTitle', 8],
+    ['Dialog', 'DialogBody', 8],
+    ['Dialog', 'DialogFooter', 8],
     ['Card', 'CardDetailsTemplate', 3],
     ['Select', 'SelectItem', 2],
     ['Select', 'SelectItemGroup', 2],

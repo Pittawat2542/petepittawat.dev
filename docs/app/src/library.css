@@ -17,9 +17,6 @@ h3,
 p {
   margin: 0;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
-}
 .wrap {
   width: min(1360px, 92%);
   margin: auto;
@@ -159,6 +156,7 @@ nav a:hover,
   gap: 12px;
 }
 .mast nav a,
+.library-dialog nav a,
 .links a,
 .editorial nav a {
   padding: 10px 12px;
@@ -190,24 +188,10 @@ kbd {
 .library-compact {
   display: none;
 }
-dialog {
-  background: var(--preview-panel-gradient), var(--preview-panel);
-  -webkit-backdrop-filter: var(--preview-panel-filter);
-  backdrop-filter: var(--preview-panel-filter);
-  color: inherit;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-dialog);
-  box-shadow: var(--overlay-shadow);
-  width: min(620px, 94vw);
-  padding: 20px;
-  max-height: 90dvh;
+.library-dialog {
+  --dialog-width: 38rem;
 }
-dialog::backdrop {
-  background: var(--overlay-backdrop);
-  -webkit-backdrop-filter: var(--preview-panel-filter);
-  backdrop-filter: var(--preview-panel-filter);
-}
-dialog .line {
+.library-dialog .line {
   margin-bottom: 12px;
 }
 .searchbox input {
@@ -234,7 +218,7 @@ dialog .line {
   margin: 14px 8px;
 }
 .filters,
-.mast dialog nav {
+.library-dialog nav {
   display: flex;
   flex-direction: column;
   align-items: stretch;

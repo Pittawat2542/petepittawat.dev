@@ -42,9 +42,6 @@ h3,
 p {
   margin: 0;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
-}
 h1,
 h2,
 h3 {
@@ -1140,20 +1137,8 @@ dd {
     transform: translateX(3px);
   }
 }
-dialog {
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  width: min(94vw, 590px);
-  padding: var(--ds-padding-6);
-  box-shadow: var(--overlay-shadow);
-}
-dialog::backdrop {
-  background: var(--overlay-backdrop);
-}
-dialog h2 {
-  font-size: 23px;
+#export {
+  --dialog-width: 38rem;
 }
 #export pre {
   margin: var(--ds-margin-5) 0;
@@ -1350,10 +1335,10 @@ dialog h2 {
   .small {
     flex-shrink: 0;
   }
-  #export {
-    padding: var(--ds-padding-4);
+  #export > div {
+    padding-inline: var(--ds-padding-4);
   }
-  #export .row:last-child button {
+  #export .dialog-footer .site-button {
     padding: 0 var(--ds-padding-2);
     font-size: 13px;
   }
@@ -1377,7 +1362,7 @@ dialog h2 {
   #contrast strong {
     font-size: 13px;
   }
-  #export .row:last-child button .icon {
+  #export .dialog-footer .site-button .icon {
     display: none;
   }
 }
@@ -1398,7 +1383,7 @@ dialog h2 {
 @media print {
   .segment,
   .related,
-  dialog,
+  .site-dialog,
   #play {
     display: none !important;
   }

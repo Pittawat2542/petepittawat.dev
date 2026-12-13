@@ -15,7 +15,7 @@ export function CollectionPreview({ sample, dark }: { sample: string; dark: bool
   const [design, setDesign] = useState('Direct links');
   const [state, setState] = useState('Rest');
   const [art, setArt] = useState(true);
-  // Override the system media query in both the card and its inert dialog template.
+  // Override the system media query for the card and its dialog cover.
   const card = cards[kind]?.replaceAll('(prefers-color-scheme: light)', dark ? 'not all' : 'all');
   const root = useRef<HTMLDivElement>(null);
   const item = useRef<HTMLDivElement>(null);
@@ -137,14 +137,6 @@ export function CollectionPreview({ sample, dark }: { sample: string; dark: bool
           </tbody>
         </table>
       </section>
-      <dialog
-        data-listing-dialog
-        className="static-listing-dialog"
-        id="collection-details"
-        aria-label="Item details"
-      >
-        <div data-dialog-content />
-      </dialog>
     </div>
   );
 }

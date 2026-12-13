@@ -23,7 +23,7 @@ import {
   type Entry,
 } from './catalog';
 import { useLibrary, type Library as State } from './state';
-import { Header, Save, Toolbar } from './Controls';
+import { Header, Save, Toolbar, hasOpenDialog } from './Controls';
 import { Preview } from './Previews';
 
 type Props = {
@@ -218,7 +218,7 @@ function Browser({
         event.metaKey ||
         event.ctrlKey ||
         event.shiftKey ||
-        document.querySelector('dialog[open], .site-dialog') ||
+        hasOpenDialog() ||
         (event.target instanceof Element &&
           event.target.closest('input,select,textarea,.choice,[contenteditable]'))
       )

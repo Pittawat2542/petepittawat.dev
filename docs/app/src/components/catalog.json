@@ -228,7 +228,7 @@
       {
         "id": "DialogTitle",
         "before": "The dialog title uses a compact semibold heading with tight line spacing.",
-        "after": "Add a small content-type label above a balanced title with room for two lines."
+        "after": "Give the dialog a short, descriptive title that can wrap on narrow screens."
       },
       {
         "id": "DialogDescription",
@@ -236,9 +236,21 @@
         "after": "Start with what the reader can do and give the instructions a short line length."
       },
       {
+        "id": "DialogBody",
+        "source": "src/components/ui/core/dialog.tsx",
+        "before": "Long content scrolls with the panel.",
+        "after": "Put long content in DialogBody to keep the title and actions in reach. On short screens the whole panel can scroll."
+      },
+      {
+        "id": "DialogFooter",
+        "source": "src/components/ui/core/dialog.tsx",
+        "before": "Actions follow the last paragraph.",
+        "after": "Group actions below the scrolling body and let them wrap on narrow screens."
+      },
+      {
         "id": "DialogClose",
         "before": "The close primitive delegates its shape and label to the calling component.",
-        "after": "Use a consistent 44px close target with a visible Escape hint when a keyboard is available."
+        "after": "DialogHeader includes a close button. Set closeLabel to name it or pass false to supply a custom action with DialogClose."
       }
     ]
   },
@@ -574,14 +586,6 @@
     "source": "src/components/search/SearchSkeleton.tsx",
     "before": "Six pulsing rows with two placeholder bars each stand in for search results.",
     "after": "Match the icon, title and metadata positions of loaded rows and announce loading once."
-  },
-  {
-    "id": "SearchDialogContent",
-    "title": "SearchDialogContent",
-    "category": "Search",
-    "source": "src/components/search/SearchDialogContent.tsx",
-    "before": "The dialog provides a screen reader title, navigation instructions and focus restoration on close.",
-    "after": "Make the Site search heading visible and place a short keyboard hint directly beneath it."
   },
   {
     "id": "SearchTriggers",

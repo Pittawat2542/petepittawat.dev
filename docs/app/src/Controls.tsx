@@ -1,5 +1,13 @@
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogHeader,
+  DialogBody,
+} from '@/components/ui/core/dialog';
 import { Select, SelectItem } from '../../../src/components/ui/forms/select';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Bookmark,
   LayoutGrid,
@@ -9,12 +17,15 @@ import {
   Search,
   SlidersHorizontal,
   Sun,
-  X,
 } from 'lucide-react';
 import { catalog, collections, keys, matches, url, type Entry, type Collection } from './catalog';
 import type { Library } from './state';
 
-function Drawer({
+export function hasOpenDialog() {
+  return Boolean(document.querySelector('[data-slot="dialog-content"]'));
+}
+
+function LibraryDialog({
   name,
   trigger,
   children,
@@ -25,23 +36,13 @@ function Drawer({
   children: ReactNode;
   shortcut?: boolean;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  function open() {
-    const el = dialog.current;
-    if (!el) return;
-    el.showModal();
-    el.querySelector('input')?.focus();
-  }
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!shortcut) return;
     function keyboard(e: KeyboardEvent) {
-      if (
-        (e.metaKey || e.ctrlKey) &&
-        e.key.toLowerCase() === 'k' &&
-        !document.querySelector('.site-dialog')
-      ) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        open();
+        if (!hasOpenDialog()) setOpen(true);
       }
     }
     document.addEventListener('keydown', keyboard);
@@ -50,105 +51,119 @@ function Drawer({
     };
   }, [shortcut]);
   return (
-    <>
-      <button className="tool" aria-label={name} aria-haspopup="dialog" onClick={open}>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger className="tool" aria-label={name}>
         {trigger}
-      </button>
-      <dialog
-        ref={dialog}
-        closedby="any"
-        onKeyDown={event => {
-          if (event.key === 'Escape') {
+      </DialogTrigger>
+      <DialogContent
+        className="library-dialog"
+        aria-describedby={undefined}
+        onOpenAutoFocus={event => {
+          const input = (event.target as HTMLElement).querySelector('input[type="search"]');
+          if (input instanceof HTMLInputElement) {
             event.preventDefault();
-            dialog.current?.close();
+            input.focus();
           }
         }}
-        aria-label={name}
-        onClick={e => {
-          if ((e.target as Element).closest('a')) dialog.current?.close();
+        onEscapeKeyDown={event => {
+          // Radix handles Escape in capture, before the select can close its menu.
+          if (document.activeElement?.closest('.choice')?.querySelector(':popover-open'))
+            event.preventDefault();
+        }}
+        onClick={event => {
+          if ((event.target as Element).closest('a')) setOpen(false);
         }}
       >
-        <div className="line">
-          <strong>{name}</strong>
-          <button className="tool" aria-label="Close" onClick={() => dialog.current?.close()}>
-            <X />
-          </button>
-        </div>
-        {children}
-      </dialog>
-    </>
+        <DialogHeader closeLabel={'Close ' + name}>
+          <DialogTitle>{name}</DialogTitle>
+        </DialogHeader>
+        <DialogBody>{children}</DialogBody>
+      </DialogContent>
+    </Dialog>
   );
 }
 
-function SearchBox({ guide }: { guide: Entry[] }) {
+function LibrarySearch({ guide }: { guide: Entry[] }) {
   const [q, setQ] = useState(''),
     [filter, setFilter] = useState('');
   const results = [...guide, ...catalog].filter(
     e => (!filter || filter === e.kind) && matches(e, q)
   );
   return (
-    <div
-      className="searchbox"
-      onKeyDown={e => {
-        if (
-          (e.target instanceof Element && e.target.closest('.choice')) ||
-          e.nativeEvent.isComposing
-        )
-          return;
-        const links = [...e.currentTarget.querySelectorAll('a')];
-        const i = links.findIndex(link => link === e.target);
-        if (e.key === 'Enter' && e.target instanceof HTMLInputElement) links[0]?.click();
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (e.key === 'ArrowUp' && i === 0) e.currentTarget.querySelector('input')?.focus();
-          else links[i + (e.key === 'ArrowUp' ? -1 : 1)]?.focus();
-        }
-      }}
+    <LibraryDialog
+      name="Search"
+      shortcut
+      trigger={
+        <>
+          <Search />
+          <span>Search</span>
+          <kbd>⌘ K</kbd>
+        </>
+      }
     >
-      <div className="line">
-        <input
-          type="search"
-          aria-label="Search library"
-          placeholder="Find a component, screen or principle…"
-          value={q}
-          onChange={e => {
-            setQ(e.target.value);
-          }}
-        />
-        <Select
-          wrapperClassName="library-select"
-          aria-label="Collection"
-          value={filter}
-          onValueChange={setFilter}
-        >
-          <SelectItem value="">All</SelectItem>
-          {keys.map(k => (
-            <SelectItem value={k} key={k}>
-              {collections[k]}
-            </SelectItem>
-          ))}
-        </Select>
+      <div
+        className="searchbox"
+        onKeyDown={e => {
+          if (
+            (e.target instanceof Element && e.target.closest('.choice')) ||
+            e.nativeEvent.isComposing
+          )
+            return;
+          const links = [...e.currentTarget.querySelectorAll('a')];
+          const i = links.findIndex(link => link === e.target);
+          if (e.key === 'Enter' && e.target instanceof HTMLInputElement) links[0]?.click();
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (e.key === 'ArrowUp' && i === 0) e.currentTarget.querySelector('input')?.focus();
+            else links[i + (e.key === 'ArrowUp' ? -1 : 1)]?.focus();
+          }
+        }}
+      >
+        <div className="line">
+          <input
+            type="search"
+            aria-label="Search library"
+            placeholder="Find a component, screen or principle…"
+            value={q}
+            onChange={e => {
+              setQ(e.target.value);
+            }}
+          />
+          <Select
+            wrapperClassName="library-select"
+            aria-label="Collection"
+            value={filter}
+            onValueChange={setFilter}
+          >
+            <SelectItem value="">All</SelectItem>
+            {keys.map(k => (
+              <SelectItem value={k} key={k}>
+                {collections[k]}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
+        <div className="results">
+          {keys.map(k => {
+            const items = results.filter(e => e.kind === k);
+            return (
+              items.length > 0 && (
+                <section key={k}>
+                  <h3>{collections[k]}</h3>
+                  {items.map(e => (
+                    <a key={e.id} href={url(e)}>
+                      {e.title}
+                      <small>{e.category}</small>
+                    </a>
+                  ))}
+                </section>
+              )
+            );
+          })}
+          {!results.length && <p role="status">No matches. Try a shorter term or choose All.</p>}
+        </div>
       </div>
-      <div className="results">
-        {keys.map(k => {
-          const items = results.filter(e => e.kind === k);
-          return (
-            items.length > 0 && (
-              <section key={k}>
-                <h3>{collections[k]}</h3>
-                {items.map(e => (
-                  <a key={e.id} href={url(e)}>
-                    {e.title}
-                    <small>{e.category}</small>
-                  </a>
-                ))}
-              </section>
-            )
-          );
-        })}
-        {!results.length && <p role="status">No matches. Try a shorter term or choose All.</p>}
-      </div>
-    </div>
+    </LibraryDialog>
   );
 }
 type Props = { kind: Collection | ''; state: Library; guide: Entry[] };
@@ -166,9 +181,9 @@ export function Header({ kind, state, guide }: Props) {
     <header className="mast">
       <div className="wrap line">
         <div className="library-compact">
-          <Drawer name="Navigation" trigger={<Menu />}>
+          <LibraryDialog name="Navigation" trigger={<Menu />}>
             {nav}
-          </Drawer>
+          </LibraryDialog>
         </div>
         <a className="identity" href="/">
           <img src="/assets/brand/pete-icon.svg" alt="" width="36" height="36" />
@@ -176,19 +191,7 @@ export function Header({ kind, state, guide }: Props) {
         </a>
         <div className="library-wide">{nav}</div>
         <div className="tools">
-          <Drawer
-            name="Search"
-            shortcut
-            trigger={
-              <>
-                <Search />
-                <span>Search</span>
-                <kbd>⌘ K</kbd>
-              </>
-            }
-          >
-            <SearchBox guide={guide} />
-          </Drawer>
+          <LibrarySearch guide={guide} />
           <a className="tool" href="/components/?category=Saved" aria-label="Saved components">
             <Bookmark fill={state.saved.size ? 'currentColor' : 'none'} />
           </a>
@@ -326,9 +329,9 @@ export function Toolbar({
         <>
           <div className="library-wide">{controls}</div>
           <div className="library-compact">
-            <Drawer name="Filters" trigger={<SlidersHorizontal />}>
+            <LibraryDialog name="Filters" trigger={<SlidersHorizontal />}>
               <div className="filters">{controls}</div>
-            </Drawer>
+            </LibraryDialog>
           </div>
         </>
       )}

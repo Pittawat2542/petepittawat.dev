@@ -1,8 +1,10 @@
-/* global browlineMotion, peteBrand, getComputedStyle, URLSearchParams, location, URL, Blob */
+import 'astro:scripts/before-hydration.js';
+import { mountTokenDialog } from './TokenDialog';
+/* global browlineMotion, peteBrand, getComputedStyle, URLSearchParams, location */
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const root = document.documentElement;
-const dialog = $('#export');
+const renderTokens = mountTokenDialog($('#token-dialog'));
 const toast = $('#toast');
 
 const params = new URLSearchParams(location.search);
@@ -15,15 +17,6 @@ const state = {
 const dark = params.has('dark');
 for (const section of all('main > section')) section.hidden = section.id !== params.get('id');
 
-dialog.querySelector('button').onclick = () => dialog.close();
-dialog.onclick = e => {
-  const r = dialog.getBoundingClientRect();
-  if (
-    e.target === dialog &&
-    (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-  )
-    dialog.close();
-};
 let toastTimer;
 function notify(message) {
   toast.textContent = message;
@@ -39,7 +32,7 @@ async function copy(value, message) {
     const focused = document.activeElement;
     field.value = value;
     field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    (dialog.open ? dialog : document.body).append(field);
+    ($('#export') ?? document.body).append(field);
     field.select();
     let ok = false;
     try {
@@ -306,7 +299,6 @@ function updateLogoHint() {
 browlineMotion.reducedMotion.addEventListener('change', updateLogoHint);
 updateLogoHint();
 
-let exportName = '';
 function render() {
   const current = state.version === 'current',
     mobile = state.size === 'mobile',
@@ -540,7 +532,7 @@ function render() {
       '&device=' +
       state.size;
   }
-  exportName =
+  const filename =
     'petepittawat-' +
     (current ? 'current' : 'redesign') +
     '-' +
@@ -550,8 +542,7 @@ function render() {
     '-' +
     state.lang +
     '.css';
-  $('#export-info').textContent = label + ' · Resolved values for this frame.';
-  $('#code').textContent =
+  const tokenCss =
     '/* ' +
     label +
     ' */\n:root {\n' +
@@ -589,6 +580,7 @@ function render() {
   }
 }
 `;
+  renderTokens({ label, css: tokenCss, filename, copy: () => copy(tokenCss, 'CSS copied') });
 }
 function refresh() {
   render();
@@ -597,19 +589,6 @@ matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)').ad
   'change',
   refresh
 );
-$('#tokens').onclick = () => {
-  window.frameElement?.scrollIntoView({ block: 'center' });
-  dialog.showModal();
-};
-$('#copy').onclick = () => copy($('#code').textContent, 'CSS copied');
-$('#download').onclick = () => {
-  const link = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([$('#code').textContent], { type: 'text/css' }));
-  link.download = exportName;
-  link.href = url;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-};
 for (const b of all('#filters button:enabled')) {
   b.onclick = () => {
     for (const other of all('#filters button:enabled'))

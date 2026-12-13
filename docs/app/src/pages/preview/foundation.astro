@@ -15,9 +15,7 @@ import sections from '../../foundations/sections.html?raw';
   <body>
     <Fragment set:html={icons} />
     <main>
-      <button class="outline" id="tokens" aria-haspopup="dialog">
-        CSS tokens
-      </button>
+      <div id="token-dialog"></div>
       <Fragment set:html={sections} />
     </main>
     <script is:inline src="/assets/src/scripts/browline.js"></script>

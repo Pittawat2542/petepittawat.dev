@@ -47,14 +47,14 @@
   border-radius: var(--radius-card);
   text-align: start;
 }
-.collection-preview .card-cover {
+:is(.collection-preview, [data-listing-dialog]) .card-cover {
   display: block;
   position: relative;
   height: 100%;
   --cover-background: var(--cover-light-background);
   --cover-overlay: none;
 }
-.specimen.dark .collection-preview .card-cover {
+.dark :is(.collection-preview, [data-listing-dialog]) .card-cover {
   --cover-background: var(--cover-dark-background);
   --cover-overlay: '';
 }
@@ -96,53 +96,44 @@
   background: var(--brand-selection);
   color: var(--brand-on-selection);
 }
-.collection-preview dialog {
-  margin: auto;
-  width: min(36rem, 92vw);
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-}
-.collection-preview dialog:not([open]) {
-  display: none;
-}
-.collection-preview :is(.collection-card, dialog) [hidden] {
-  display: none;
-}
-.collection-preview :is(.collection-card, dialog) .flex {
-  display: flex;
-}
-.collection-preview :is(.collection-card, dialog) .inline-flex:not([hidden]) {
-  display: inline-flex;
-}
-.collection-preview :is(.collection-card, dialog) .grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-}
-.collection-preview :is(.collection-card, dialog) .flex-wrap {
-  flex-wrap: wrap;
-}
-.collection-preview :is(.collection-card, dialog) .gap-2 {
-  gap: 0.5rem;
-}
-.collection-preview :is(.collection-card, dialog) .items-center {
-  align-items: center;
-}
-.collection-preview :is(.collection-card, dialog) .max-w-full {
-  max-width: 100%;
-}
-.collection-preview .capitalize {
-  text-transform: capitalize;
-}
-.collection-preview .site-button > svg {
-  width: 1rem;
-  height: 1rem;
-}
+:is(.collection-preview .collection-card, [data-listing-dialog]) {
+  & [hidden] {
+    display: none;
+  }
+  & .flex {
+    display: flex;
+  }
+  & .inline-flex:not([hidden]) {
+    display: inline-flex;
+  }
+  & .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  & .flex-wrap {
+    flex-wrap: wrap;
+  }
+  & .gap-2 {
+    gap: 0.5rem;
+  }
+  & .items-center {
+    align-items: center;
+  }
+  & .max-w-full {
+    max-width: 100%;
+  }
+  & .capitalize {
+    text-transform: capitalize;
+  }
+  & .site-button > svg {
+    width: 1rem;
+    height: 1rem;
+  }
 
-.collection-preview [data-card-overflow-item] {
-  min-width: 0;
+  & [data-card-overflow-item] {
+    min-width: 0;
+  }
 }
 .collection-preview .media-card__footer > .site-rule {
   position: absolute;
