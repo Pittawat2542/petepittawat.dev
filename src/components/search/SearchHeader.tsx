@@ -2,93 +2,96 @@ import { Tooltip } from '@/components/ui/core/tooltip';
 import { Button } from '@/components/ui/navigation/Button';
 import type { SearchItemType } from './types';
 
-import { X } from 'lucide-react';
+import { LayoutGrid, SlidersHorizontal, X } from 'lucide-react';
 import type { FC } from 'react';
-import { RecentSearches } from './RecentSearches';
-import { SearchFilterChips } from './SearchFilterChips';
+import { SEARCH_TYPE_META } from './types';
+import { Badge } from '@/components/ui/core/badge';
+import { Select, SelectItem } from '@/components/ui/forms/select';
 import SearchInput, { type SearchFieldProps } from '@/components/ui/interaction/SearchInput';
-import { DialogClose } from '@/components/ui/core/dialog';
+import { DialogClose, DialogHeader } from '@/components/ui/core/dialog';
 import { memo } from 'react';
 
 interface SearchHeaderProps {
   readonly fieldProps: SearchFieldProps;
   readonly query: string;
   readonly onQueryChange: (query: string) => void;
+  readonly filtersDisabled: boolean;
   readonly typeFilter: Set<SearchItemType>;
   readonly countsByType: Map<SearchItemType, number>;
-  readonly onToggleType: (type: SearchItemType) => void;
-  readonly onSelectAllTypes: () => void;
-  readonly showRecent: boolean;
-  readonly recent: readonly string[];
-  readonly onSelectFromRecent: (value: string) => void;
-  readonly onClearRecent: () => void;
+  readonly onTypesChange: (types: SearchItemType[]) => void;
 }
 
 const SearchHeaderComponent: FC<SearchHeaderProps> = ({
   fieldProps,
   query,
   onQueryChange,
+  filtersDisabled,
   typeFilter,
   countsByType,
-  onToggleType,
-  onSelectAllTypes,
-  showRecent,
-  recent,
-  onSelectFromRecent,
-  onClearRecent,
+  onTypesChange,
 }) => {
+  const all = typeFilter.size === SEARCH_TYPE_META.length;
   return (
-    <div className="p-4 md:p-5 lg:p-6">
-      <div className="flex items-center gap-3">
-        <div className="flex-1">
-          <SearchInput
-            fieldProps={fieldProps}
-            value={query}
-            onChange={onQueryChange}
-            placeholder="Search posts, projects, publications, talks..."
-            ariaLabel="Universal search"
-            size="lg"
-          />
-        </div>
-        <Tooltip content="Close search (Esc)" side="bottom">
-          <DialogClose asChild>
-            <Button type="button" variant="subtle" aria-label="Close search">
-              <X size={16} aria-hidden="true" />
-            </Button>
-          </DialogClose>
-        </Tooltip>
+    <DialogHeader closeLabel={false} className="search-modal__header">
+      <div className="min-w-0 flex-1">
+        <SearchInput
+          fieldProps={fieldProps}
+          value={query}
+          onChange={onQueryChange}
+          placeholder="Search or type # for tags"
+          ariaLabel="Universal search"
+        />
       </div>
-
-      <SearchFilterChips
-        activeTypes={typeFilter}
-        counts={countsByType}
-        onToggle={onToggleType}
-        onSelectAll={onSelectAllTypes}
-      />
-
-      {showRecent && (
-        <RecentSearches recent={recent} onSelect={onSelectFromRecent} onClear={onClearRecent} />
-      )}
-    </div>
+      <Select
+        disabled={filtersDisabled}
+        multiple
+        value={all ? ['all'] : [...typeFilter]}
+        aria-label={all ? 'Filters' : 'Filters, ' + typeFilter.size + ' selected'}
+        trigger={
+          <Button type="button" variant="subtle" className="search-filters">
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            <span className="hidden sm:inline">Filters</span>
+            {!all && <Badge variant="minimal">{typeFilter.size}</Badge>}
+          </Button>
+        }
+        onValueChange={values => {
+          const reset = !all && values.includes('all');
+          onTypesChange(
+            reset ? [] : SEARCH_TYPE_META.map(({ key }) => key).filter(key => values.includes(key))
+          );
+        }}
+      >
+        <SelectItem
+          value="all"
+          icon={<LayoutGrid size={18} />}
+          trailing={
+            <Badge variant="minimal">
+              {Array.from(countsByType.values()).reduce((sum, n) => sum + n, 0)}
+            </Badge>
+          }
+        >
+          All
+        </SelectItem>
+        {SEARCH_TYPE_META.map(({ key, label, Icon }) => (
+          <SelectItem
+            key={key}
+            value={key}
+            icon={<Icon size={18} />}
+            trailing={<Badge variant="minimal">{countsByType.get(key) ?? 0}</Badge>}
+          >
+            {label}
+          </SelectItem>
+        ))}
+      </Select>
+      <Tooltip content="Close search (Esc)" side="bottom">
+        <DialogClose asChild>
+          <Button type="button" variant="subtle" aria-label="Close search">
+            <X size={16} aria-hidden="true" />
+          </Button>
+        </DialogClose>
+      </Tooltip>
+    </DialogHeader>
   );
 };
 
-// Memoize the component with custom comparison
-export const SearchHeader = memo(SearchHeaderComponent, (prevProps, nextProps) => {
-  return (
-    prevProps.fieldProps === nextProps.fieldProps &&
-    prevProps.query === nextProps.query &&
-    prevProps.typeFilter === nextProps.typeFilter &&
-    prevProps.countsByType === nextProps.countsByType &&
-    prevProps.showRecent === nextProps.showRecent &&
-    prevProps.recent === nextProps.recent &&
-    prevProps.onQueryChange === nextProps.onQueryChange &&
-    prevProps.onToggleType === nextProps.onToggleType &&
-    prevProps.onSelectAllTypes === nextProps.onSelectAllTypes &&
-    prevProps.onSelectFromRecent === nextProps.onSelectFromRecent &&
-    prevProps.onClearRecent === nextProps.onClearRecent
-  );
-});
-
-SearchHeader.displayName = 'SearchHeader';
-export default SearchHeader;
+export const SearchHeader = memo(SearchHeaderComponent);

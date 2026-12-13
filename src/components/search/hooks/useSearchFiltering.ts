@@ -14,15 +14,14 @@ export function useSearchFiltering(
   activeLocale: SearchLocale
 ) {
   const trimmed = query.trim();
-  const base = useMemo(() => items.filter(item => typeFilter.has(item.type)), [items, typeFilter]);
-  const filtered = useMemo<AugmentedSearchItem[]>(() => {
+  const ranked = useMemo<AugmentedSearchItem[]>(() => {
     if (trimmed === '#') return [];
     if (!trimmed) {
-      return base.map(item => resolveSearchItem(item, activeLocale));
+      return items.map(item => resolveSearchItem(item, activeLocale));
     }
 
     const matches: MatchResult[] = [];
-    for (const item of base) {
+    for (const item of items) {
       const result = scoreItem(item, trimmed, activeLocale);
       if (result) matches.push(result);
     }
@@ -36,15 +35,20 @@ export function useSearchFiltering(
         Number(a.item.isFallback) - Number(b.item.isFallback)
     );
     return matches.map(match => ({ ...match.item, __titlePositions: match.titlePositions }));
-  }, [activeLocale, base, trimmed]);
+  }, [activeLocale, items, trimmed]);
+
+  const filtered = useMemo(
+    () => ranked.filter(item => typeFilter.has(item.type)),
+    [ranked, typeFilter]
+  );
 
   const countsByType = useMemo(() => {
     const map = new Map<SearchItemType, number>();
-    for (const item of items) {
+    for (const item of trimmed === '#' ? items : ranked) {
       map.set(item.type, (map.get(item.type) ?? 0) + 1);
     }
     return map;
-  }, [items]);
+  }, [items, ranked, trimmed]);
 
   const suggestions = useMemo(
     () =>
@@ -55,7 +59,11 @@ export function useSearchFiltering(
   const tagSuggestions = useMemo(() => {
     if (!trimmed.startsWith('#')) return [];
     const term = trimmed.slice(1).trim().toLowerCase();
-    const candidates = term ? filtered : base.map(item => resolveSearchItem(item, activeLocale));
+    const candidates = term
+      ? filtered
+      : items
+          .filter(item => typeFilter.has(item.type))
+          .map(item => resolveSearchItem(item, activeLocale));
     const counts = new Map<string, number>();
     for (const item of candidates) {
       for (const tag of item.tags ?? []) {
@@ -68,7 +76,7 @@ export function useSearchFiltering(
     return Array.from(counts, ([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
       .slice(0, 15);
-  }, [activeLocale, base, filtered, trimmed]);
+  }, [activeLocale, items, typeFilter, filtered, trimmed]);
 
   return {
     filtered,

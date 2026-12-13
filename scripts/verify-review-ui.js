@@ -32,13 +32,12 @@ export default async function verifyReviewUi(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await check('search filter owns Enter', async () => {
     await openSearch();
-    const filter = page.getByRole('button', { name: /^Blog \d/ });
+    const filter = page.getByRole('combobox', { name: 'Filters', exact: true });
     await filter.press('Enter');
+    await page.keyboard.press('b');
+    await page.keyboard.press('Enter');
+    await page.getByRole('option', { name: /^Blog \d/, selected: true }).waitFor({ timeout: 2000 });
     assert(page.url() === origin + '/', 'Enter on filter navigated');
-    assert(
-      (await filter.getAttribute('aria-pressed', { timeout: 2000 })) === 'false',
-      'filter stayed active'
-    );
   });
 
   await check('search opens only displayed results and supports more', async () => {

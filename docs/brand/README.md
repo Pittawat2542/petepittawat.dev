@@ -199,3 +199,7 @@ Approved on 13 December 2026. Use the Search First layout in [ArchiveToolbar](/c
 ## 21 · Footer
 
 Approved on 13 December 2026. Use the compact profile directory in [Footer](/components/Footer/). Group Google Scholar and ORCID under Research and the other profiles under Elsewhere. Pair each brand icon with a visible name in a small Subtle button. On phones, place the groups side by side below the site logo and hide the tagline. Keep the original Thai Webring logo alongside its label.
+
+## 22 · SearchModal
+
+Approved on 13 December 2026. Use Compact in [SearchModal](/components/SearchModal/). Pair the 46px search field with a Filters menu that shows match counts by type. Show the number of selected types on the trigger. Keep the type icon, highlighted title and metadata together in each row. Use the arrow keys to move and Enter to open the active result. Type # to search by topic.

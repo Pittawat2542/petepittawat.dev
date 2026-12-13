@@ -12,10 +12,13 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
+  type ReactElement,
 } from 'react';
 import { cn } from '../../../lib/utils';
 import { Input } from './input';
+import { Slot } from '@radix-ui/react-slot';
 
 type Item = {
   value: string;
@@ -39,6 +42,7 @@ type Field = {
   disabled?: boolean;
   required?: boolean;
   inline?: boolean;
+  trigger?: ReactElement;
   onFocus?: () => void;
   onPointerEnter?: () => void;
 };
@@ -511,6 +515,11 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
     onKeyDown: keyboard,
     onFocus: props.onFocus,
   };
+  const toggle = (event: MouseEvent<HTMLElement>) => {
+    event.currentTarget.focus();
+    if (open) close();
+    else show();
+  };
   const chips = multiple && selected.length > 0 ? <SelectedValues items={selected} /> : null;
   const wrapper = cn('glass-input glass-select', props.wrapperClassName);
   return (
@@ -558,18 +567,13 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
               setActive(undefined);
             }}
           />
+        ) : props.trigger ? (
+          <Slot {...common} onClick={toggle}>
+            {props.trigger}
+          </Slot>
         ) : (
           <div className={wrapper}>
-            <button
-              {...common}
-              type="button"
-              className="choice-trigger"
-              onClick={e => {
-                e.currentTarget.focus();
-                if (open) close();
-                else show();
-              }}
-            >
+            <button {...common} type="button" className="choice-trigger" onClick={toggle}>
               {chips ?? (
                 <>
                   {selected.length === 1 && selected[0]?.icon && (

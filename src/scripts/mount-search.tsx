@@ -15,6 +15,6 @@ export function mountSearch() {
   const style = document.createElement('style');
   style.textContent = searchStyles;
   document.head.append(style);
-  createRoot(host).render(<SearchModal hideTriggers />);
+  createRoot(host).render(<SearchModal />);
   mounted = true;
 }

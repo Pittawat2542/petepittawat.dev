@@ -1,3 +1,4 @@
+import { ItemList } from '@/components/ui/core/ItemList';
 import { Button } from '@/components/ui/navigation/Button';
 import { Clock } from 'lucide-react';
 import type { FC } from 'react';
@@ -13,7 +14,7 @@ const RecentSearchesComponent: FC<RecentSearchesProps> = ({ recent, onSelect, on
   if (recent.length === 0) return null;
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3">
+    <ItemList className="px-6 pt-5">
       <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
         <Clock size={12} /> Recent:
       </span>
@@ -41,7 +42,7 @@ const RecentSearchesComponent: FC<RecentSearchesProps> = ({ recent, onSelect, on
       >
         Clear
       </Button>
-    </div>
+    </ItemList>
   );
 };
 

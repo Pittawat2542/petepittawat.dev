@@ -28,11 +28,6 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
   const restoreFocus = useCallback(() => {
     opener.current?.focus();
   }, []);
-  const [query, setQueryValue] = useState('');
-  const [visibleLimit, setVisibleLimit] = useState(resultBatchSize);
-  const [typeFilter, setTypeFilter] = useState<Set<SearchItemType>>(ensureAllTypes);
-  const activeLocale = getActiveSearchLocale();
-
   // Initialize auto-open
   useEffect(() => {
     if (autoOpen) setOpen(true);
@@ -44,30 +39,10 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
     if (openKey !== undefined) setOpen(true);
   }, [openKey]);
 
-  // Focused hooks for each responsibility
-  const { items, loaded, failed, retry } = useSearchData(open);
-  const { recent, saveRecent, clearRecent } = useRecentSearches(open);
-  const { filtered, countsByType, suggestions, tagSuggestions } = useSearchFiltering(
-    items,
-    query,
-    typeFilter,
-    activeLocale
-  );
-
-  // Handle item selection
-  const handleItemSelected = useCallback(
-    (item: { type: string; title: string }) => {
-      saveRecent(item.type !== 'page' ? item.title : query);
-      setOpen(false);
-      setQueryValue('');
-      setVisibleLimit(resultBatchSize);
-    },
-    [query, saveRecent]
-  );
-
-  const visibleResults = loaded && query.trim() ? filtered.slice(0, visibleLimit) : [];
-  const { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
-    useSearchNavigation(visibleResults, handleItemSelected);
+  const data = useSearchData(open);
+  const history = useRecentSearches(open);
+  const session = useSearchSession({ open, setOpen, restoreFocus, data, history });
+  const { inputRef } = session.refs;
 
   // The header handles both Ctrl/Cmd+K and search button clicks.
   useEffect(() => {
@@ -88,6 +63,57 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
     };
   }, [rememberOpener, inputRef]);
 
+  return session;
+}
+
+type SearchSession = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  restoreFocus: () => void;
+  data: ReturnType<typeof useSearchData>;
+  history: ReturnType<typeof useRecentSearches>;
+  initialQuery?: string;
+  initialTypes?: Set<SearchItemType>;
+};
+
+export function useSearchSession({
+  open,
+  setOpen,
+  restoreFocus,
+  data,
+  history,
+  initialQuery = '',
+  initialTypes,
+}: SearchSession) {
+  const { items, loaded, failed, retry } = data;
+  const { recent, saveRecent, clearRecent } = history;
+  const [query, setQueryValue] = useState(initialQuery);
+  const [visibleLimit, setVisibleLimit] = useState(resultBatchSize);
+  const [typeFilter, setTypeFilter] = useState<Set<SearchItemType>>(initialTypes ?? ensureAllTypes);
+  const activeLocale = getActiveSearchLocale();
+
+  const { filtered, countsByType, suggestions, tagSuggestions } = useSearchFiltering(
+    items,
+    query,
+    typeFilter,
+    activeLocale
+  );
+
+  // Handle item selection
+  const handleItemSelected = useCallback(
+    (item: { type: string; title: string }) => {
+      saveRecent(item.type !== 'page' ? item.title : query);
+      setOpen(false);
+      setQueryValue('');
+      setVisibleLimit(resultBatchSize);
+    },
+    [query, saveRecent, setOpen]
+  );
+
+  const visibleResults = loaded && query.trim() ? filtered.slice(0, visibleLimit) : [];
+  const { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
+    useSearchNavigation(visibleResults, handleItemSelected);
+
   const resetResults = useCallback(() => {
     setVisibleLimit(resultBatchSize);
     setActiveIndex(0);
@@ -107,32 +133,20 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
     inputRef.current?.focus({ preventScroll: true });
   };
 
-  // Type filter management
-  const toggleType = useCallback(
-    (type: SearchItemType) => {
+  const changeTypes = useCallback(
+    (types: SearchItemType[]) => {
       resetResults();
-      setTypeFilter(prev => {
-        const next = new Set(prev);
-        if (next.has(type)) next.delete(type);
-        else next.add(type);
-        if (next.size === 0) next.add(type);
-        return next;
-      });
+      setTypeFilter(types.length ? new Set(types) : ensureAllTypes());
     },
     [resetResults]
   );
-
-  const selectAllTypes = useCallback(() => {
-    resetResults();
-    setTypeFilter(ensureAllTypes());
-  }, [resetResults]);
 
   const handleOpenChange = useCallback(
     (next: boolean) => {
       setOpen(next);
       if (!next) setQuery('');
     },
-    [setQuery]
+    [setQuery, setOpen]
   );
 
   const handleResultClick = useCallback(
@@ -142,7 +156,7 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
       setQueryValue('');
       setOpen(false);
     },
-    [query, saveRecent, resetResults]
+    [query, saveRecent, resetResults, setOpen]
   );
 
   return {
@@ -167,8 +181,7 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
       restoreFocus,
       setQuery,
       setActiveIndex,
-      toggleType,
-      selectAllTypes,
+      changeTypes,
       clearRecent,
       setQueryFromRecent: setQuery,
       handleOpenChange,

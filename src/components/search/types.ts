@@ -56,18 +56,3 @@ export const SEARCH_TYPE_META: SearchTypeMeta[] = [
 export const SEARCH_TYPE_META_MAP = Object.fromEntries(
   SEARCH_TYPE_META.map(meta => [meta.key, meta])
 ) as Record<SearchItemType, SearchTypeMeta>;
-
-export function typeAccentClasses(type: SearchItemType) {
-  switch (type) {
-    case 'blog':
-      return 'bg-[color:var(--accent-blog)]/15 text-[color:var(--accent-blog)]';
-    case 'project':
-      return 'bg-[color:var(--accent-projects)]/15 text-[color:var(--accent-projects)]';
-    case 'publication':
-      return 'bg-[color:var(--accent-publications)]/15 text-[color:var(--accent-publications)]';
-    case 'talk':
-      return 'bg-[color:var(--accent-talks)]/15 text-[color:var(--accent-talks)]';
-    default:
-      return 'bg-muted text-muted-foreground';
-  }
-}

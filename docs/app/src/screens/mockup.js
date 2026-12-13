@@ -425,19 +425,7 @@ ${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
       `<h3>${talk}</h3><div class="facts"><div>Date <strong>June 18, 2026</strong></div><div>Venue <strong>Grande Centre Point Lumphini</strong></div><div>Event <strong>Connect the Dots 2026</strong></div></div>${chips(['Panel', 'AI research', 'Sovereign AI'])}`,
       button('Event page', 'ArrowUpRight')
     );
-  const start = id === 'search',
-    noMatch = id === 'empty';
-  const field = `<div class="field"><svg class="icon" aria-hidden="true"><use href="#i-Search"/></svg> ${start ? 'Search the site…' : noMatch ? 'Zürich' : 'Typhoon'}${start ? '' : icon('X')}</div>`;
-  const matches = start
-    ? `<h4>Recent searches</h4>${row(icon('History'), 'Typhoon', '', 'X')}<h4>Go to</h4>${row(icon('BookOpen'), 'Blog') + row(icon('Boxes'), 'Projects') + row(icon('Mic'), 'Talks')}`
-    : noMatch
-      ? `<div class="nothing">${plate('SearchX')}<h3>No results for “Zürich”</h3><p>Check the spelling or try another keyword.</p>${button('Clear search', 'X')}</div>`
-      : `<small>Writing</small><div class="selected">${row(icon('BookOpen'), '<mark>Typhoon</mark> T1 — Our Experiment Towards State-of-the-Art Reasoning Model', 'Blog · English · Jan 23, 2025', 'CornerDownLeft')}</div><small>Projects</small>${row(icon('Boxes'), '<mark>Typhoon</mark> Application Week', 'Project · 2025') + row(icon('Boxes'), '<mark>Typhoon</mark> T1', 'Project · 2025')}`;
-  return overlay(
-    home,
-    'Site search',
-    field + chips(['All', 'Blog', 'Projects', 'Papers', 'Talks', 'Pages'], 'All') + matches,
-    '<span>↑ ↓ Move\u3000 ↵ Open\u3000 Esc Close</span>' +
-      (id === 'results' ? '<b>50 of 70 · More</b>' : '')
-  );
+  const example = id === 'search' ? 'history' : id === 'empty' ? 'empty' : 'results';
+  return `<div class="behind" aria-hidden="true">${header}<div class="wrap">${home}</div></div>
+    <iframe class="search-screen" title="Site search" tabindex="-1" src="/preview/search/?screen=1&example=${example}&theme=${dark ? 'dark' : 'light'}"></iframe>`;
 }

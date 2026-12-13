@@ -285,6 +285,12 @@ test('search hints open on hover and keyboard focus and dismiss independently', 
   await input.focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
+  assert.ok(
+    await dialog
+      .getByRole('combobox', { name: 'Filters' })
+      .evaluate(el => document.activeElement === el)
+  );
+  await page.keyboard.press('Tab');
   assert.ok(await close.evaluate(el => document.activeElement === el));
   await tip.waitFor();
   assert.match(await tip.textContent(), /Esc/);
@@ -583,7 +589,7 @@ test('archive, tag and universal search share the approved field', async t => {
   await checkField('[data-topic-query]', 46);
   await page.keyboard.press('Escape');
   const query = await search(page, '#');
-  await checkField('[role="dialog"]', 54);
+  await checkField('[role="dialog"]', 46);
   await page.locator('[role="dialog"] .glass-input .lucide-tag').waitFor();
   await page.getByRole('dialog').getByRole('button', { name: 'Clear search', exact: true }).click();
   assert.equal(await query.inputValue(), '');
@@ -685,9 +691,9 @@ test('Thai archive search uses Thai results and readable phone titles', async t 
   const row = page.getByRole('row').first();
   assert.match(await row.getByRole('link').getAttribute('href'), /^\/th\/blog\//);
   const heading = await row.getByRole('heading').boundingBox();
-  assert.ok(heading.width > 300, 'title should have most of the row');
+  assert.ok(heading.width > 245, 'title should have most of the row');
   const date = await row.getByText(/^\d{4}-\d\d-\d\d$/).boundingBox();
-  assert.ok(date.height < 25 && date.y < heading.y, 'date should fit one line above title');
+  assert.ok(date.height < 25 && date.y > heading.y, 'date should fit one line below title');
 });
 
 test('research and search lead to original articles and local permalinks remain useful', async t => {
@@ -1836,4 +1842,26 @@ test('Footer groups profiles and keeps the return control above the footer', asy
         .evaluate(img => img.naturalWidth > 0)
     );
   }
+});
+
+test('site search retries a failed index request without losing the query', async t => {
+  const page = await open(t, '/', 390);
+  let offline = true;
+  await page.route('**/search.json', route =>
+    offline ? route.fulfill({ status: 503 }) : route.continue()
+  );
+  await page.reload();
+  const input = await search(page, 'Flutter');
+  const dialog = page.getByRole('dialog', { name: 'Site Search' });
+  await dialog.getByRole('alert').waitFor();
+  offline = false;
+  await dialog.getByRole('button', { name: 'Retry' }).click();
+  await dialog.getByRole('row').first().waitFor();
+  assert.equal(await input.inputValue(), 'Flutter');
+  assert.ok(await input.evaluate(el => el === document.activeElement));
+  await input.fill('z'.repeat(120));
+  await dialog.getByRole('button', { name: 'Edit search' }).waitFor();
+  assert.ok(
+    await dialog.locator('.search-modal__content').evaluate(el => el.scrollWidth <= el.clientWidth)
+  );
 });

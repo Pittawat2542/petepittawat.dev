@@ -1,3 +1,5 @@
+import { Tag as TopicTag } from '@/components/ui/core/Tag';
+import { ItemList } from '@/components/ui/core/ItemList';
 import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
@@ -20,22 +22,6 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
   onTagSelect,
   query,
 }) => {
-  if (!tags.length) {
-    return (
-      <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-        <div className="text-muted-foreground mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5">
-          <Tag size={20} aria-hidden="true" />
-        </div>
-        <h3 className="mb-1 text-sm font-semibold text-white/95">
-          No tags match &ldquo;{query.slice(1)}&rdquo;
-        </h3>
-        <p className="text-muted-foreground max-w-[280px] text-xs leading-relaxed">
-          Try typing a different technology name or delete the hashtag to search normally.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="flex flex-col bg-white/[0.01] px-6 py-8">
       <div className="text-muted-foreground mb-4 flex items-center gap-2">
@@ -45,7 +31,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
         </h3>
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <ItemList>
         {tags.map(tag => (
           <Button
             size="sm"
@@ -57,11 +43,13 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
             variant="subtle"
             className="min-w-0 wrap-anywhere"
           >
-            <span className="min-w-0 text-left">#{tag.name}</span>
-            <Badge className="shrink-0 tabular-nums">{tag.count}</Badge>
+            <TopicTag tag={tag.name} />
+            <Badge variant="minimal" className="shrink-0 tabular-nums">
+              {tag.count}
+            </Badge>
           </Button>
         ))}
-      </div>
+      </ItemList>
     </div>
   );
 };

@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 74);
+  assert.equal(components.length, 64);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -211,7 +211,7 @@ test('all screen widths, reference frames and approved component examples', asyn
   }
 });
 
-test('approved form, archive and footer decisions link to the interactive components', async t => {
+test('approved form, archive, footer and search decisions link to the interactive components', async t => {
   const page = await open(t, '/philosophy/decisions/');
   for (const [index, name] of [
     'Input',
@@ -223,6 +223,7 @@ test('approved form, archive and footer decisions link to the interactive compon
     'Archive',
     'ArchiveToolbar',
     'Footer',
+    'SearchModal',
   ].entries()) {
     const heading = page.locator('[id="' + (13 + index) + '--' + name.toLowerCase() + '"]');
     assert.equal(await heading.locator('+ p a').getAttribute('href'), '/components/' + name + '/');
@@ -1810,4 +1811,79 @@ test('Footer previews both layouts and languages from legacy links', async t => 
   }
   await visit(page, '/components/FooterWebringLink/');
   await page.waitForURL('**/components/Footer/');
+});
+
+test('SearchModal shares the site dialog across eight example states', async t => {
+  const page = await open(t, '/components/SearchHeader/?mode=new');
+  await page.waitForURL('**/components/SearchModal/?mode=new');
+  const controls = page.getByRole('group', { name: 'Search state' });
+  const demo = page.frameLocator('iframe[title="Interactive site search"]');
+  const input = demo.getByRole('combobox', { name: 'Universal search' });
+  await demo.getByText('Suggested pages').waitFor();
+  await button(controls, 'With history').click();
+  await button(demo, 'Use recent search AI').click();
+  await demo.getByRole('row').first().waitFor();
+  await button(demo, 'Clear search').click();
+  await button(demo, 'Clear recent searches').click();
+  await button(demo, 'Use recent search AI').waitFor({ state: 'hidden' });
+  await button(controls, 'Results').click();
+  await demo.getByRole('row').nth(3).waitFor();
+  await input.press('ArrowDown');
+  const second = demo.getByRole('row').nth(1);
+  assert.equal(await input.getAttribute('aria-activedescendant'), await second.getAttribute('id'));
+  const title = await second.getByRole('heading').textContent();
+  await input.press('Enter');
+  await demo.getByText('Opened ' + title).waitFor();
+  await button(controls, 'Filtered').click();
+  await demo.getByText('2 results').waitFor();
+  await demo.getByRole('combobox', { name: 'Filters, 2 selected' }).click();
+  assert.equal(await demo.getByRole('option').locator('.choice-icon svg').count(), 6);
+  await demo.getByRole('option', { name: 'All 5' }).click();
+  await demo.getByText('5 results').waitFor();
+  const blog = demo.getByRole('option', { name: 'Blog 1' });
+  await blog.click();
+  assert.equal(await blog.getAttribute('aria-selected'), 'true');
+  await demo.getByRole('option', { name: 'Talks 1' }).click();
+  await page.keyboard.press('Escape');
+  await demo.getByRole('combobox', { name: 'Filters, 2 selected' }).waitFor();
+  await demo.getByText('2 results').waitFor();
+  await button(controls, 'Tag search').click();
+  await demo.getByRole('button', { name: /^#Agents / }).click();
+  assert.equal(await input.inputValue(), '#Agents');
+  await button(controls, 'No matches').click();
+  await demo.getByRole('status').filter({ hasText: '1 result for “Flutter”' }).waitFor();
+  await button(demo, 'Clear filters').click();
+  await demo.getByText('1 result').waitFor();
+  assert.equal(await input.inputValue(), 'Flutter');
+  await input.fill('#evaluation');
+  await button(demo, 'Search without #').click();
+  assert.equal(await input.inputValue(), 'evaluation');
+  await demo.getByRole('row').first().waitFor();
+  await input.fill('nonesuchzzz');
+  await button(demo, 'Edit search').click();
+  assert.ok(
+    await input.evaluate(
+      el =>
+        el === document.activeElement &&
+        el.selectionStart === 0 &&
+        el.selectionEnd === el.value.length
+    )
+  );
+  await button(controls, 'Loading').click();
+  await demo.getByText('Loading search results').waitFor({ state: 'attached' });
+  await button(controls, 'Error').click();
+  await demo.getByRole('alert').filter({ hasText: 'Search couldn’t load' }).waitFor();
+  assert.ok(await demo.getByRole('combobox', { name: 'Filters' }).isDisabled());
+  await button(demo, 'Retry').click();
+  await demo.getByText('5 results').waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const dialog = demo.getByRole('dialog');
+  assert.equal(await dialog.locator('.glass-input').evaluate(el => el.offsetHeight), 46);
+  assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+  await input.press('Escape');
+  await button(demo, 'Open search').click();
+  await dialog.waitFor();
+  await visit(page, '/components/SearchResultList/');
+  await page.waitForURL('**/components/SearchModal/#SearchResultList');
+  await page.locator('#SearchResultList').waitFor();
 });

@@ -298,7 +298,10 @@ function Browser({
               </p>
             )}
             {entry.subcomponents.map(part => (
-              <details key={part.id} open={entry.id === 'Select' ? true : undefined}>
+              <details
+                key={part.id}
+                open={entry.id === 'Select' || entry.id === 'SearchModal' ? true : undefined}
+              >
                 <summary>{part.title ?? part.id}</summary>
                 <div id={part.id}>
                   <Preview

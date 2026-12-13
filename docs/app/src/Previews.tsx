@@ -1,3 +1,4 @@
+import { SearchPreview } from './components/SearchPreview';
 import { NavbarPreview } from './components/NavbarPreview';
 import { ArchivePreview } from './components/ArchivePreview';
 import BlogLanguageSwitcher from '../../../src/components/ui/blog/BlogLanguageSwitcher';
@@ -162,6 +163,8 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
             ))}
           </div>
         </div>
+      ) : detail && entry.id === 'SearchModal' && sample ? (
+        <SearchPreview state={state} sample={sample} />
       ) : detail && entry.id === 'Navbar' ? (
         <NavbarPreview dark={state.dark} />
       ) : detail && entry.id === 'BlogLanguageSwitcher' && sample ? (

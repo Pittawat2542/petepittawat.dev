@@ -286,7 +286,16 @@
     "category": "Search",
     "source": "src/components/layout/SearchModal.tsx",
     "before": "The search dialog combines suggestions, type filters, keyboard navigation and results across the site.",
-    "after": "Group matches by content type and give the active result a blue edge and Enter indicator."
+    "after": "Compact places Filters beside the search field. Choose one or more content types or select All to reset. Use # to find topics.",
+    "usage": "Compact · Approved 13 December 2026. Choose a state, then type AI or # to explore the sample index. Use ↑ and ↓ to move, Enter to open a sample destination and Esc to close.",
+    "subcomponents": [
+      {
+        "id": "SearchResultList",
+        "source": "src/components/search/SearchResultList.tsx",
+        "before": "Result rows combine highlighted titles, descriptions, type badges, dates, language cues and clickable tags.",
+        "after": "Keep the active result in view as readers move with the arrow keys. Enter opens the destination. Show the type icon beside the title and place the date and language cues below it."
+      }
+    ]
   },
   {
     "id": "ArticleBrief",
@@ -476,86 +485,6 @@
     "source": "src/components/common/RevealController.astro",
     "before": "Sections fade and slide into place once as they enter the viewport.",
     "after": "Keep text still and fade in only the section rule, skipping animation for reduced motion."
-  },
-  {
-    "id": "SearchHeader",
-    "title": "SearchHeader",
-    "category": "Search",
-    "source": "src/components/search/SearchHeader.tsx",
-    "before": "The search field and close button sit above type filters and recent queries.",
-    "after": "Keep the field and close button fixed, then collapse filters into a counted menu on phones."
-  },
-  {
-    "id": "SearchFilterChips",
-    "title": "SearchFilterChips",
-    "category": "Search",
-    "source": "src/components/search/SearchFilterChips.tsx",
-    "before": "Buttons show counts for five content types and let readers select multiple types or all.",
-    "after": "Add a checkmark to selected types and align counts using equal-width digits."
-  },
-  {
-    "id": "SearchResultList",
-    "title": "SearchResultList",
-    "category": "Search",
-    "source": "src/components/search/SearchResultList.tsx",
-    "before": "Result rows combine highlighted titles, descriptions, type badges, dates, language cues and clickable tags.",
-    "after": "Lead with the title and move type, language and date to one quieter line beneath it."
-  },
-  {
-    "id": "SearchSuggestions",
-    "title": "SearchSuggestions",
-    "category": "Search",
-    "source": "src/components/search/SearchSuggestions.tsx",
-    "before": "A compass illustration and a cluster of page links welcome readers before they type.",
-    "after": "Replace the introductory paragraph with a short list of destinations, each with a recognizable section icon."
-  },
-  {
-    "id": "RecentSearches",
-    "title": "RecentSearches",
-    "category": "Search",
-    "source": "src/components/search/RecentSearches.tsx",
-    "before": "Recent queries appear as reusable buttons with one control to clear the entire history.",
-    "after": "Give each query a separate remove button and keep Clear all beside the heading."
-  },
-  {
-    "id": "SearchFooter",
-    "title": "SearchFooter",
-    "category": "Search",
-    "source": "src/components/search/SearchFooter.tsx",
-    "before": "Keyboard hints share the footer with a result count and an optional Show more button.",
-    "after": "Group the count with Show more and shorten keyboard hints to Move, Open and Close."
-  },
-  {
-    "id": "SearchTagSuggestions",
-    "title": "SearchTagSuggestions",
-    "category": "Search",
-    "source": "src/components/search/SearchTagSuggestions.tsx",
-    "before": "Queries beginning with a hash show matching tag buttons and their result counts.",
-    "after": "Highlight the matching letters within each tag and right-align counts in a single list."
-  },
-  {
-    "id": "SearchEmptyState",
-    "title": "SearchEmptyState",
-    "category": "Search",
-    "source": "src/components/search/SearchEmptyState.tsx",
-    "before": "An inbox icon, general advice and suggested page links appear when no results match.",
-    "after": "Echo the search term and offer to clear active filters while keeping the query."
-  },
-  {
-    "id": "SearchSkeleton",
-    "title": "SearchSkeleton",
-    "category": "Search",
-    "source": "src/components/search/SearchSkeleton.tsx",
-    "before": "Six pulsing rows with two placeholder bars each stand in for search results.",
-    "after": "Match the icon, title and metadata positions of loaded rows and announce loading once."
-  },
-  {
-    "id": "SearchTriggers",
-    "title": "SearchTriggers",
-    "category": "Search",
-    "source": "src/components/search/SearchTriggers.tsx",
-    "before": "A desktop button includes a shortcut on large screens. The mobile trigger shows only the search icon.",
-    "after": "Match the header search button and display the keyboard shortcut for the current platform."
   },
   {
     "id": "BlogCover",

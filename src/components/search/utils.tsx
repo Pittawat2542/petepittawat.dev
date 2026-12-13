@@ -197,6 +197,7 @@ export function buildHref(item: AugmentedSearchItem) {
     typeof window === 'undefined' ||
     item.type === 'page' ||
     item.type === 'blog' ||
+    item.localizedUrl.startsWith('#') ||
     !item.localizedUrl.includes('#')
   ) {
     return item.localizedUrl;
