@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Include shared components when building the isolated design library. */
+@source '../components';
 
 @plugin '@tailwindcss/typography';
 @plugin 'tailwindcss-animate';

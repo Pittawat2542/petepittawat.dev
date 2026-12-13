@@ -1,4 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { ArchivePreview } from './components/ArchivePreview';
+import BlogLanguageSwitcher from '../../../src/components/ui/blog/BlogLanguageSwitcher';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Bookmark, Check, MousePointer2, Search, Star } from 'lucide-react';
 import { CollectionPreview } from './components/CollectionPreview';
 import { BlogCardPreview } from './components/BlogCardPreview';
@@ -98,6 +100,27 @@ function FoundationArt({ id, old }: { id: string; old: boolean }) {
     </div>
   );
 }
+function LanguagePreview({ sample }: { sample: string }) {
+  const [active, setActive] = useState<'en' | 'th'>('en');
+  return (
+    <div id="comparison" className="stages">
+      <div
+        style={{ display: 'contents' }}
+        dangerouslySetInnerHTML={{ __html: sample.split('<div class="stage new"')[0] }}
+      />
+      <div className="stage new">
+        <BlogLanguageSwitcher
+          ariaLabel="Select blog language"
+          options={[
+            { locale: 'en', label: 'English', available: true, isActive: active === 'en' },
+            { locale: 'th', label: 'ภาษาไทย', available: true, isActive: active === 'th' },
+          ]}
+          onSelect={setActive}
+        />
+      </div>
+    </div>
+  );
+}
 function ComponentPreview({ entry, sample, state, detail }: Props) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -115,9 +138,18 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
       data-category={entry.category}
       data-mode={state.mode}
     >
-      {detail &&
-      sample &&
-      ['CollectionCard', 'ProjectCard', 'TalkCard', 'PublicationCard'].includes(entry.id) ? (
+      {detail && entry.id === 'BlogLanguageSwitcher' && sample ? (
+        <LanguagePreview sample={sample} />
+      ) : detail && entry.category === 'Archives' && sample ? (
+        <ArchivePreview
+          key={entry.id}
+          sample={sample}
+          dark={state.dark}
+          toolbarOnly={entry.id === 'ArchiveToolbar'}
+        />
+      ) : detail &&
+        sample &&
+        ['CollectionCard', 'ProjectCard', 'TalkCard', 'PublicationCard'].includes(entry.id) ? (
         <CollectionPreview key={entry.id} sample={sample} dark={state.dark} />
       ) : detail && entry.id === 'BlogCard' ? (
         <BlogCardPreview dark={state.dark} />

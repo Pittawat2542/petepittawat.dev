@@ -1,0 +1,69 @@
+---
+import WorkArchive from '@/components/listing/WorkArchive.astro';
+import { SITE_CONFIG } from '@/lib/constants';
+import projects from '@/content/projects/projects.json';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@/styles/components/editorial-interactions.css';
+import '@fontsource/anuphan/600.css';
+import '@fontsource/anuphan/700.css';
+import '@fontsource/krub/400.css';
+import '@fontsource/krub/600.css';
+const items = projects.map(project => ({
+  ...project,
+  links: project.links.map(link => ({ ...link, href: new URL(link.href, SITE_CONFIG.url).href })),
+}));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Archive example</title>
+    <script is:inline>
+      const options = new URLSearchParams(location.search);
+      document.documentElement.classList.toggle('light', options.get('theme') === 'light');
+      document.documentElement.classList.toggle('toolbar-only', options.get('view') === 'toolbar');
+    </script>
+  </head>
+  <body class="page-theme page-theme--projects">
+    <main>
+      <WorkArchive title="Projects" kind="projects" items={items} />
+    </main>
+    <script>
+      for (const source of document.querySelectorAll<HTMLSourceElement>('picture source')) {
+        source.media = document.documentElement.classList.contains('light') ? 'all' : 'not all';
+      }
+    </script>
+  </body>
+</html>
+<style is:global>
+  :root {
+    --nav-height: 0px;
+    color-scheme: dark;
+  }
+  :root.light {
+    color-scheme: light;
+    --color-canvas: var(--brand-light-canvas);
+    --color-canvas-ink: var(--brand-light-ink);
+    --color-canvas-soft: var(--brand-light-body);
+    --color-canvas-muted: var(--brand-light-muted);
+    --color-surface: var(--brand-light-surface);
+    --color-surface-raised: var(--brand-light-raised);
+    --color-border: var(--brand-light-border);
+    --color-accent-primary: var(--brand-primary);
+    --surface-selected: var(--brand-light-selection);
+  }
+  main {
+    padding: clamp(12px, 3vw, 32px);
+  }
+  .toolbar-only [data-listing-content] {
+    display: none;
+  }
+  .light .media-card {
+    background: var(--color-surface);
+  }
+  .light .media-card__footer {
+    background: transparent;
+  }
+</style>

@@ -1720,3 +1720,23 @@
     }
   }
 }
+
+#comparison.archive-preview {
+  .stage {
+    height: auto;
+    min-width: 0;
+  }
+  iframe {
+    width: 100%;
+    height: min(78vh, 54rem);
+    min-height: 30rem;
+    border: 0;
+  }
+}
+
+.specimen .language-switcher__track {
+  --text-primary: var(--brand-on-background);
+  --text-muted: var(--brand-muted);
+  --accent: var(--brand-link);
+  --border-default: var(--brand-border);
+}

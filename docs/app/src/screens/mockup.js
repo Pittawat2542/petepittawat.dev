@@ -173,85 +173,123 @@ export function mockup(id, screens, peteBrand, dark) {
         'Intelligent Computer Entertainment Lab'
       ) + row('2018 – 2022', 'B.Sc. Computer Science · KMUTT')
     );
-  const language = `<span class="language">${thai ? 'English\u3000<b>✓ ภาษาไทย</b>' : '<b>✓ English</b>\u3000<span lang="th">ไทย</span>'}</span>`;
-  function filters(count, noun, writing = false) {
-    return `<div class="filters"><div><svg class="icon" aria-hidden="true"><use href="#i-Search"/></svg> Search ${noun}…</div><span><svg class="icon" aria-hidden="true"><use href="#i-ArrowDownWideNarrow"/></svg> Newest <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></span><span class="${id === 'filters' ? 'here' : ''}"><svg class="icon" aria-hidden="true"><use href="#i-SlidersHorizontal"/></svg> Filters</span>${writing ? language : ''}</div>
-${id === 'filters' ? '<div class="filterbox"><div><b>Topics</b>All tags <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></div><div><b>Year</b>All years <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></div><div><b>Type</b>All types <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></div></div>' : ''}
-<div class="result-count">${id === 'topic' ? '<b># AI\u3000×</b>' : ''}${count} ${noun}<span><svg class="icon" aria-hidden="true"><use href="#i-LayoutGrid"/></svg>\u3000<svg class="icon" aria-hidden="true"><use href="#i-List"/></svg></span></div>`;
+  const language = `<span class="language"><span class="${thai ? '' : 'current'}">EN</span><span lang="th" class="${thai ? 'current' : ''}">ไทย</span></span>`;
+  function archive(title, count, noun, shortcuts, fields, lead, cards) {
+    const isTopic = id === 'topic' && noun === 'posts';
+    const writing = noun === 'posts';
+    const topics = [['All ' + noun, count], ...shortcuts];
+    const rail = topics
+      .map(
+        ([name, total], i) =>
+          `<div class="${isTopic ? (name === 'AI' ? 'here' : '') : i === 0 ? 'here' : ''}">${name}<small>${total}</small></div>`
+      )
+      .join('');
+    return `<div class="archive-head"><h2>${isTopic ? '#AI' : title}</h2>
+      ${writing ? '<span class="mobile">' + icon('SlidersHorizontal') + ' Filters</span>' : ''}
+        <div class="archive-switches">${writing ? '' : '<span class="mobile">' + icon('SlidersHorizontal') + ' Filters</span>'}${writing ? '<span class="archive-switch">' + icon('Languages') + language + '</span>' : ''}<span class="archive-switch">${icon('ArrowDownWideNarrow')}<span class="language"><span class="current">Newest</span><span>Oldest</span></span></span></div>
+      </div>
+      <div class="archive-actions">
+        <span class="desktop archive-choice">${icon('SlidersHorizontal')} Hide filters</span>
+        <div class="archive-choice">${icon('Search')} Search ${noun}…</div>
+        <small>${isTopic ? 9 : count} ${noun}</small>
+      </div>
+      <div class="archive-layout">
+        <aside class="topic-rail ${id === 'filters' ? 'open' : ''}"><div class="archive-choice">${icon('Search')} Search topics</div>${rail}<strong>+ All topics</strong>
+        ${writing ? '' : '<b>Sort by</b><div class="archive-choice">Date ' + icon('ChevronDown') + '</div>'}
+        ${fields.map(field => `<b>${field}</b><div class="archive-choice">All ${field.toLowerCase()}s ${icon('ChevronDown')}</div>`).join('')}</aside>
+        <div>${isTopic ? '<div class="result-count"><b>AI ×</b></div>' : ''}
+        ${isTopic ? '' : lead}<div class="archive-grid">${cards.map(([name, description, art]) => `<div class="citation">${art || ''}<h4>${name}</h4><p>${description}</p></div>`).join('')}</div></div>
+      </div>`;
   }
-  const blog =
-    intro(
-      'Field notes',
-      id === 'topic' ? '#AI' : 'Blog',
-      id === 'topic'
-        ? '← All topics'
-        : 'Essays and tutorials on AI, programming and software craft.',
-      plate(id === 'topic' ? 'Hash' : 'BookOpen')
-    ) +
-    filters(id === 'topic' ? '9 of 60' : 60, 'posts', true) +
-    `<div class="feature">${image}<div><small>AI · Philosophy</small><h3>${essay}</h3><p>When AI Becomes the Lingua Franca of Understanding</p>
-<div class="meta">English\u3000·\u3000May 3, 2026\u3000·\u30009 min read</div>${button('Read essay')}</div></div>` +
-    block('2026', row(...articles[1])) +
-    block(
-      '2025',
-      articles
-        .slice(2)
-        .map(a => row(...a))
-        .join('')
-    );
-  const projects =
-    intro(
-      'Selected work',
-      'Projects',
-      'Research tools, open models and prototypes.',
-      plate('Boxes')
-    ) +
-    filters(29, 'projects') +
-    `<div class="feature"><img src="${artwork('projects/2026-typhoon-si-med-thinking-4b')}" alt="" width="600" height="360"><div>
-<small>Research · 2026</small><h3>${project}</h3><p>A medical reasoning model from Typhoon and SiData+ that ranks possible diagnoses.</p>
-${chips(['Reasoning', 'Medical', 'Open source'])}${button('View model', 'ArrowUpRight')}</div></div>` +
-    block(
-      '2025',
-      row('Evaluation', 'BenchING', 'Structured Output Benchmark for LLMs') +
-        row('Open source', 'Themis', 'Evaluation platform for LLM experiments') +
-        row('Open source', 'Thoth', 'A graphical tool for labeling datasets') +
-        row('Research', 'Typhoon T1', 'Open Thai Reasoning Model')
-    );
+  const blog = archive(
+    'Blog',
+    60,
+    'posts',
+    [
+      ['Flutter', 29],
+      ['AI', 9],
+      ['Dart', 8],
+      ['Computer Science', 7],
+      ['News', 5],
+    ],
+    ['Year'],
+    `<div class="feature">${image}<div><small>AI · Philosophy</small><h3>${essay}</h3><p>When AI Becomes the Lingua Franca of Understanding</p>${button('Read essay')}</div></div>`,
+    [
+      [workflow, 'AI · Engineering', cover('agentic-workflows')],
+      [articles[1][1], articles[1][2]],
+    ]
+  );
+  const projectCover = name =>
+    `<img class="cover" alt="" src="/visual/cards/projects/${name}${dark ? '' : '.light'}.webp">`;
+  const projects = archive(
+    'Projects',
+    29,
+    'projects',
+    [
+      ['Web', 8],
+      ['Events', 4],
+      ['PCG', 4],
+      ['Education', 3],
+      ['Mobile', 3],
+      ['Open Source', 3],
+      ['AR', 2],
+    ],
+    ['Year', 'Type'],
+    `<div class="feature">${projectCover('2026-typhoon-si-med-thinking-4b')}<div>
+    <small>Research · 2026</small><h3>${project}</h3><p>A medical reasoning model from Typhoon and SiData+ that ranks possible diagnoses.</p>
+    ${button('View details')}</div></div>`,
+    [
+      [
+        'BenchING',
+        'Structured Output Benchmark for LLMs',
+        projectCover('2025-benching-structured-output-benchmark-for-llms'),
+      ],
+      ['OpenRLHF', 'Open source · 2025', projectCover('2025-openrlhf-contributor')],
+      ['Themis', 'Evaluation platform for LLM experiments', projectCover('2025-themis')],
+      ['Thoth', 'A graphical tool for labeling datasets', projectCover('2025-thoth')],
+    ]
+  );
   const publications =
-    intro(
-      'Research record',
+    archive(
       'Publications',
-      'Papers on reasoning, evaluation and language models.',
-      plate('GraduationCap')
-    ) +
-    filters(41, 'papers') +
-    block(
-      '2026',
-      `<div class="citation"><small>arXiv\u3000·\u3000Preprint</small><h3>${paper}</h3>
-<p>Patomporn Payoungkhamdee, Napat Laosaengpha, Jenta Wonglertsakul, <b>Pittawat Taveekitworachai</b> and 7 more authors</p>
-<div class="cluster">${button('Read paper', 'ArrowUpRight')}${button('Details', 'PanelTopOpen', 'secondary')}</div></div>` +
-        row(
-          'arXiv',
+      41,
+      'papers',
+      [
+        ['Large Language Models', 34],
+        ['Prompt Engineering', 18],
+        ['LLM Evaluation', 17],
+      ],
+      ['Year', 'Type'],
+      `<div class="citation"><small>arXiv · Preprint</small><h3>${paper}</h3><p>Patomporn Payoungkhamdee, Napat Laosaengpha, Jenta Wonglertsakul, <b>Pittawat Taveekitworachai</b> and 7 more authors</p>${button('Read paper', 'ArrowUpRight')}</div>`,
+      [
+        [
           'When a Kindergartener Solves Calculus',
-          'Measuring capability leakage in role-prompted reasoning models'
-        )
+          'Measuring capability leakage in role-prompted reasoning models',
+        ],
+        ['Prior Prompt Engineering for Reinforcement Fine-Tuning', 'Preprint · 2025'],
+      ]
     ) +
-    block('2025', row('Preprint', 'Prior Prompt Engineering for Reinforcement Fine-Tuning')) +
     block(
       'Academic service',
       row('2026', 'ACM CIKM Workshop LASS', 'Reviewer') +
         row('2026', 'ACL ARR', 'Reviewer · May, August')
     );
-  const talks =
-    intro('Speaking', 'Talks', 'Invited sessions, panels and practical workshops.', plate('Mic')) +
-    filters(33, 'talks') +
-    `<div class="citation"><small><svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg> June 18, 2026\u3000·\u3000Panel</small><h3>${talk}</h3><p>Connect the Dots 2026 · Grande Centre Point Lumphini</p>${button('Event page', 'ArrowUpRight')}</div>` +
-    block(
-      'May 2026',
-      row('May 31', 'SIT Hackathon 2026', 'SIT, KMUTT · Judge') +
-        row('May 29', 'Software Engineering Career in the AI-First Era', 'SIT, KMUTT · Slides') +
-        row('May 28', 'SCBX AI Outlook 2026', 'SCBX NEXT TECH · Recording')
-    );
+  const talks = archive(
+    'Talks',
+    33,
+    'talks',
+    [
+      ['Large Language Models', 16],
+      ['Prompt Engineering', 7],
+      ['Typhoon', 7],
+    ],
+    ['Mode', 'Year', 'Audience'],
+    `<div class="citation"><small>June 18, 2026 · Panel</small><h3>${talk}</h3><p>Connect the Dots 2026 · Grande Centre Point Lumphini</p>${button('Event page', 'ArrowUpRight')}</div>`,
+    [
+      ['SIT Hackathon 2026', 'SIT, KMUTT · Judge'],
+      ['Software Engineering Career in the AI-First Era', 'SIT, KMUTT · Slides'],
+    ]
+  );
   const topics = [
     ['Agents', 1],
     ['AI', 9],

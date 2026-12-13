@@ -1021,3 +1021,209 @@ mark {
 body {
   overflow: hidden;
 }
+
+.archive-head,
+.topic-rail > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.archive-head {
+  margin-block: 36px 16px;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+#mock .archive-actions small,
+#mock .topic-rail small {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--brand-body);
+}
+.archive-head > .mobile {
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+.archive-actions {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.archive-actions > * {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.archive-head .archive-switches {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 20px;
+}
+.small .archive-actions > .desktop {
+  display: none;
+}
+.archive-switch {
+  display: inline-flex;
+  align-items: center;
+  color: var(--brand-muted);
+}
+.archive-switch .icon {
+  width: 16px;
+  height: 16px;
+}
+.small .archive-head .archive-switches {
+  width: 100%;
+  gap: 12px;
+  justify-content: space-between;
+}
+.archive-actions .archive-choice {
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--brand-muted);
+  border-radius: var(--preview-radius-control);
+}
+.archive-layout,
+.archive-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+}
+.archive-layout .result-count {
+  margin: 0 0 16px;
+}
+.archive-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.archive-grid .cover {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border-radius: var(--preview-radius-control);
+  margin-bottom: 14px;
+}
+.topic-rail b {
+  display: block;
+  margin: 16px 0 10px;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.topic-rail > div {
+  padding: 10px 12px;
+  border-radius: var(--preview-radius-control);
+}
+.topic-rail > .archive-choice:first-child {
+  justify-content: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.topic-rail strong {
+  display: block;
+  padding: 10px 12px;
+  color: var(--brand-link);
+}
+.archive-choice {
+  border: 1px solid var(--brand-border);
+}
+.small .archive-layout,
+.small .archive-grid {
+  display: block;
+}
+.small .archive-actions {
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+.small .archive-switches > .mobile {
+  align-items: center;
+  gap: 6px;
+}
+.small .topic-rail:not(.open) {
+  display: none;
+}
+.small .topic-rail.open,
+.small .archive-grid .citation {
+  margin-bottom: 18px;
+}
+
+#mock .language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: none;
+  padding: 0;
+  border: 0;
+  color: var(--brand-muted);
+  font-size: 14px;
+}
+.language > span {
+  padding: 0 12px;
+}
+.language > span + span {
+  border-left: 1px solid var(--brand-border);
+}
+.language .current {
+  color: var(--brand-on-background);
+  text-decoration: underline var(--brand-link) 2px;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  #mock:not(.small) .archive-switches {
+    gap: 24px;
+  }
+  #mock:not(.small) .archive-switch {
+    --slot: 72px;
+  }
+  #mock:not(.small) .archive-switch:has([lang='th']) {
+    --slot: 44px;
+  }
+  #mock:not(.small) .archive-switch:has(+ .archive-switch:not(:hover)) {
+    transform: translateX(72px);
+  }
+  #mock:not(.small) .archive-switch:last-child:not(:hover) {
+    clip-path: inset(0 0 0 var(--slot));
+  }
+  #mock:not(.small) .archive-switch .language {
+    flex-direction: row-reverse;
+  }
+  #mock:not(.small) .archive-switch .language > span {
+    width: var(--slot);
+    padding: 0;
+    text-align: center;
+    border-left: 0;
+  }
+  #mock:not(.small) .archive-switch:hover .current {
+    border-left: 1px solid var(--brand-border);
+  }
+  #mock:not(.small) .archive-switch:not(:hover) .icon {
+    transform: translateX(var(--slot));
+  }
+  #mock:not(.small) .archive-switch:not(:hover) .language > span:not(.current) {
+    visibility: hidden;
+  }
+  #mock:not(.small) .archive-switch:not(:hover) .language .current {
+    position: relative;
+    text-decoration: none;
+    border: 0;
+  }
+  #mock:not(.small) .archive-switch:not(:hover) .language .current::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 35%;
+    width: 6px;
+    height: 6px;
+    border: solid var(--brand-muted);
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+}

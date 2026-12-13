@@ -20,6 +20,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [13 · Input](/philosophy/decisions/#13--input), [14 · Textarea](/philosophy/decisions/#14--textarea), [15 · Label](/philosophy/decisions/#15--label) and [16 · Switch](/philosophy/decisions/#16--switch) were approved on 12 December 2026. Use the shared form controls for text entry, search, field labels and binary settings.
 
+[19 · Archive](/philosophy/decisions/#19--archive) and [20 · ArchiveToolbar](/philosophy/decisions/#20--archivetoolbar) were approved on 13 December 2026. Use Search First across the archives. Keep the match count beside search and the topic list steady as readers refine results.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”

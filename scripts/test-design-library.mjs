@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 82);
+  assert.equal(components.length, 79);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -211,7 +211,7 @@ test('all screen widths, reference frames and approved component examples', asyn
   }
 });
 
-test('approved form decisions link to the interactive components', async t => {
+test('approved form and archive decisions link to the interactive components', async t => {
   const page = await open(t, '/philosophy/decisions/');
   for (const [index, name] of [
     'Input',
@@ -220,6 +220,8 @@ test('approved form decisions link to the interactive components', async t => {
     'Switch',
     'Select',
     'Combobox',
+    'Archive',
+    'ArchiveToolbar',
   ].entries()) {
     const heading = page.locator('[id="' + (13 + index) + '--' + name.toLowerCase() + '"]');
     assert.equal(await heading.locator('+ p a').getAttribute('href'), '/components/' + name + '/');
@@ -1737,4 +1739,20 @@ test('Select animates pointer transitions and keeps keyboard and reduced motion 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await trigger.click();
   assert.equal(await panel.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+});
+
+test('archive preview filters, recovers and fits a phone', async t => {
+  const page = await open(t, '/components/Archive/', 390);
+  const preview = page.frameLocator('.archive-preview iframe');
+  const lead = preview.locator('[data-featured-list]');
+  await lead.waitFor();
+  await preview.locator('[data-toggle-filters]').click();
+  await preview.getByRole('searchbox', { name: 'Search topics' }).fill('web');
+  await preview.locator('[data-topic="Web"]').click();
+  assert.equal(await lead.isVisible(), false);
+  assert.equal(await preview.locator('[data-grid-list] > li:visible').count(), 8);
+  await preview.getByRole('searchbox').fill('missing-nonexistent');
+  await preview.getByRole('button', { name: 'Clear search and filters' }).click();
+  await lead.waitFor();
+  assert.ok(await preview.locator('body').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
 });

@@ -14,7 +14,7 @@
     "category": "Core UI",
     "source": "src/components/ui/core/badge.tsx",
     "before": "Compact labels use the same rounded corners in solid, outlined and destructive variants.",
-    "after": "Use Subtle for everyday labels, Primary for emphasis and Outline for a clear edge. Add a status tone when the label communicates an outcome.",
+    "after": "Use Subtle for everyday labels, Primary for emphasis and Outline for a clear edge. Use Minimal for inline counts beside a control label. Add a status tone when the label communicates an outcome.",
     "reference": "Badge"
   },
   {
@@ -154,7 +154,7 @@
     "category": "Blog",
     "source": "src/components/ui/blog/BlogLanguageSwitcher.tsx",
     "before": "The toolbar and reading rail show active, available and unavailable translations.",
-    "after": "Label the choices “English” and “ไทย” and mark the active edition with a check."
+    "after": "Keep EN and ไทย side by side. A short underline marks the current language. Each option retains a full language name for screen readers."
   },
   {
     "id": "Input",
@@ -756,44 +756,22 @@
     "after": "Place the external source just below the title and language. Show reading times for on-site posts."
   },
   {
-    "id": "ListingToolbar",
-    "title": "ListingToolbar",
-    "category": "Listings",
-    "source": "src/components/listing/ListingToolbar.tsx",
-    "before": "A search field and result count sit above collapsible sorting, tag and category controls.",
-    "after": "Keep sorting beside search and show applied filters as removable chips directly below the field."
+    "id": "ArchiveToolbar",
+    "title": "ArchiveToolbar",
+    "usage": "Search First · Approved 13 December 2026",
+    "category": "Archives",
+    "source": "src/components/listing/ArchiveToolbar.tsx",
+    "before": "Sorting and topics are hidden behind Filters.",
+    "after": "Search all topics above the list or expand All topics to browse every option. Hover over the selected order or tab to it to see both choices. On mobile, both stay visible above search. Select Title in the sidebar for A–Z or Z–A."
   },
   {
-    "id": "ListingShell",
-    "title": "ListingShell",
-    "category": "Listings",
-    "source": "src/components/listing/ListingShell.astro",
-    "before": "The shared archive frame contains controls, results, an empty message and an item details dialog.",
-    "after": "Place a Reset filters button directly beneath the empty message so readers can recover in one step."
-  },
-  {
-    "id": "CollectionListing",
-    "title": "CollectionListing",
-    "category": "Listings",
-    "source": "src/components/listing/CollectionListing.astro",
-    "before": "Projects, talks and publications share a featured item and a grid with collection-specific filters.",
-    "after": "Offer a compact list view with aligned dates for comparing projects, talks or papers."
-  },
-  {
-    "id": "BlogListing",
-    "title": "BlogListing",
-    "category": "Listings",
-    "source": "src/components/listing/BlogListing.astro",
-    "before": "The archive starts in English and can load Thai posts while supporting preset tag filters.",
-    "after": "Put the selected language and active topic beside the matching post count above the archive."
-  },
-  {
-    "id": "BlogListingContent",
-    "title": "BlogListingContent",
-    "category": "Listings",
-    "source": "src/components/listing/BlogListingContent.astro",
-    "before": "The first matching blog post leads a grid of the remaining articles.",
-    "after": "Pair the lead story with a wide cover and group the remaining posts under year headings."
+    "id": "Archive",
+    "title": "Archive",
+    "usage": "Search First · Approved 13 December 2026",
+    "category": "Archives",
+    "source": "src/components/listing/Archive.astro",
+    "before": "A large introduction precedes the archive. The first match always gets a larger card.",
+    "after": "Check the live count to the right of search, then browse the latest project and a two-column grid. Choose a topic to compare matches. Use the redesign view to see the full sidebar."
   },
   {
     "id": "PublicationMeta",

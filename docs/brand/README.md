@@ -187,3 +187,11 @@ Approved on 12 December 2026. Compose [Select](/components/Select/) with SelectI
 ## 18 · Combobox
 
 Approved on 12 December 2026. Use [Combobox](/components/Combobox/) for searchable choices. Reuse the Select item states, keyboard navigation and grouped choices. Show selected values with their icons when collapsed. Keep the list open while selecting multiple values.
+
+## 19 · Archive
+
+Approved on 13 December 2026. Use [Archive](/components/Archive/) for posts, topic pages, projects, publications and talks. In the default newest-first view, feature the latest item above a two-column grid. Give filtered matches equal space. Keep topic search in place as selected filters wrap above the results. Preserve selections when readers hide the sidebar.
+
+## 20 · ArchiveToolbar
+
+Approved on 13 December 2026. Use the Search First layout in [ArchiveToolbar](/components/ArchiveToolbar/). Place the live count to the right of search and align the filter toggle with the sidebar. Use a minimal badge for the number of active filters. Search every topic, make the entire All topics row tappable and allow multiple topics and years. Reveal alternate language and sort choices on hover or keyboard focus. Show both choices on small screens and touch devices.
