@@ -56,7 +56,7 @@ test('directories and archives share one page heading and keep the glow off arti
 
 test('page and section headings stand alone without decorative labels', async t => {
   const page = await open(t, '/', 390);
-  await page.getByRole('heading', { name: 'Explore my work' }).waitFor({ state: 'attached' });
+  await page.getByRole('heading', { name: 'Selected work' }).waitFor({ state: 'attached' });
   for (const path of ['/', '/about/', '/tags/', '/tags/ai/', '/series/', '/404.html']) {
     await page.goto(path);
     assert.equal(
@@ -123,8 +123,8 @@ test('site actions use one approved Button variant', async t => {
 });
 
 test('buttons lift on hover and settle on press while respecting reduced motion', async t => {
-  const page = await open(t, '/', 1280, { reducedMotion: 'no-preference' });
-  const primary = page.locator('.hero-actions .site-button--primary');
+  const page = await open(t, '/404.html', 1280, { reducedMotion: 'no-preference' });
+  const primary = page.locator('main .site-button--primary').first();
   async function state(button) {
     return button.evaluate(async el => {
       await Promise.all(el.getAnimations().map(animation => animation.finished));
@@ -137,11 +137,7 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
       };
     });
   }
-  for (const button of [
-    primary,
-    page.locator('.hero-actions .site-button--subtle'),
-    page.locator('#navbar-search'),
-  ]) {
+  for (const button of [primary, page.locator('#navbar-theme'), page.locator('#navbar-search')]) {
     const rest = await state(button);
     await button.hover();
     const hover = await state(button);
@@ -1002,11 +998,13 @@ test('Only featured cards highlight View details when hovering the title', async
   }
 });
 
-test('Featured BlogCard fits complete excerpt lines below a top-aligned heading', async t => {
+test('Lead BlogCards fit complete excerpt lines below a top-aligned heading', async t => {
   const page = await open(t, '/');
   for (const path of ['/', '/blog/']) {
     if (path !== '/') await page.goto(path);
-    const card = page.locator('.blog-card--featured-essay').first();
+    const card = page
+      .locator(path === '/' ? '#latest-blog .blog-card' : '.blog-card--featured-essay')
+      .first();
     await card.locator('p').evaluate(p => {
       p.textContent = (p.textContent + ' ').repeat(8);
     });
@@ -1350,7 +1348,7 @@ test('reduced motion keeps the logo and portrait orbit still', async t => {
   assert.ok(await page.locator('.hero-avatar__image').isVisible());
   assert.ok(
     await page
-      .locator('.hero-aspect-star')
+      .locator('.orbit .spin, .orbit .flash, .orbit .comet')
       .evaluateAll(stars => stars.length > 0 && stars.every(el => el.getAnimations().length === 0))
   );
 });
@@ -1422,20 +1420,13 @@ for (const width of [390, 1200]) {
       assert.equal((await page.locator('#mobile-menu').boundingBox()).y, header.y + header.height);
       await page.keyboard.press('Escape');
     }
-    await checkType('.hero-lead', 'Noto Serif', mobile ? 21 : 28, 1.43);
-    await checkType('.hero-summary', 'Krub', mobile ? 16 : 18, 1.55);
-    await checkType('.hero-topic', 'Krub', mobile ? 14 : 16, 1.55);
-    await checkType('#latest-writing-title', 'Anuphan', mobile ? 24 : 32, 1.14);
+    await checkType('#hero .lead', 'Anuphan', mobile ? 19 : 26.264, 1.32);
+    await checkType('#hero .paths p', 'Krub', mobile ? 15 : 16, 1.5);
+    await checkType('#writing-title', 'Anuphan', mobile ? 24 : 32, 1.18);
+    assert.equal(await page.locator('main header .site-button--subtle').count(), 4);
     assert.equal(
-      await page.locator('.hero-actions').evaluate(el => getComputedStyle(el).gap),
+      await page.locator('#work .actions').evaluate(el => getComputedStyle(el).columnGap),
       '12px'
-    );
-    assert.equal(
-      await page
-        .locator('.hero-actions a')
-        .first()
-        .evaluate(el => getComputedStyle(el).gap),
-      '8px'
     );
     assert.equal(
       await page
@@ -1524,7 +1515,7 @@ test('approved corners, panel backgrounds and navigation icons', async t => {
 test('site cards share surfaces and fit narrow and wide layouts', async t => {
   const page = await open(t, '/', 390);
   for (const [path, selectors] of [
-    ['/', ['.hero-cta-card', '.research-practice__pillar']],
+    ['/', ['#latest-blog .blog-card']],
     ['/about/', ['.about-hero__profile']],
     ['/series/', ['.series-directory article']],
     ['/tags/', ['.topic-directory a']],
@@ -1564,15 +1555,91 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
   }
 });
 
-test('homepage cards align their headings and actions across the row', async t => {
+test('homepage presents research first and stacks diagram cards on phones', async t => {
   const page = await open(t, '/', 1200);
-  for (const part of ['title', 'description', 'link']) {
-    const tops = await page
-      .locator('.hero-cta-card__' + part)
-      .evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
-    assert.equal(tops.length, 3);
-    assert.equal(new Set(tops).size, 1, part);
+  for (const path of ['/', '/th/']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    assert.deepEqual(
+      await page.locator('main > section').evaluateAll(nodes => nodes.map(el => el.id)),
+      ['hero', 'interests', 'work', 'writing', 'activity', 'contact']
+    );
+    assert.equal(await page.locator('#latest-blog .blog-card').count(), 3);
+    assert.equal(await page.locator('#activity li').count(), 3);
+    assert.equal(await page.locator('#activity .destinations a svg').count(), 4);
+    assert.deepEqual(
+      await page
+        .locator('#contact nav a')
+        .evaluateAll(nodes => nodes.map(el => el.getAttribute('aria-label'))),
+      ['Google Scholar', 'ORCID', 'GitHub', 'LinkedIn', 'Instagram']
+    );
+    for (const width of [1200, 768, 600, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const items = await page.locator('.interest').evaluateAll(nodes =>
+        nodes.map(el => {
+          const rect = selector => el.querySelector(selector).getBoundingClientRect();
+          return {
+            top: el.getBoundingClientRect().top,
+            inline: rect('svg').right <= rect('h3').left,
+            fits: el.scrollWidth <= el.clientWidth,
+          };
+        })
+      );
+      assert.equal(items.length, 3);
+      assert.ok(items.every(item => item.fits && item.inline === width <= 600));
+      assert.equal(new Set(items.map(item => item.top)).size, width <= 600 ? 3 : 1);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+    }
   }
+});
+test('Orbit controls work with the keyboard and pause ambient motion', async t => {
+  const page = await open(t, '/', 1200, { reducedMotion: 'no-preference' });
+  const orbit = page.locator('.orbit');
+  await orbit.locator('.face').press('Enter');
+  await orbit.locator('.star').press('Space');
+  await orbit.locator('.planet').press('Enter');
+  assert.equal(await orbit.getAttribute('data-sky'), '1');
+  assert.equal(await orbit.locator('[aria-pressed=true]').count(), 2);
+  await orbit.locator('.pause').press('Space');
+  assert.equal(
+    await orbit
+      .locator('.spin')
+      .first()
+      .evaluate(el => getComputedStyle(el).animationPlayState),
+    'paused'
+  );
+  await page.locator('.updates a').last().focus();
+  await page.keyboard.press('Tab');
+  await page.waitForFunction(
+    () => getComputedStyle(document.querySelector('.destinations a')).opacity === '1'
+  );
+});
+
+test('homepage keeps all four archive links available on touch and uses static localized routes', async t => {
+  const page = await open(t, '/', 1024, { hasTouch: true });
+  const links = page.locator('#activity .destinations a');
+  assert.deepEqual(
+    await links.evaluateAll(nodes => nodes.map(a => [a.pathname, getComputedStyle(a).opacity])),
+    [
+      ['/blog/', '1'],
+      ['/projects/', '1'],
+      ['/publications/', '1'],
+      ['/talks/', '1'],
+    ]
+  );
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const target of ['.face', '.planet']) {
+    const button = page.locator('.orbit ' + target);
+    await button.tap();
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+  }
+  await page.locator('.home-language').tap();
+  await page.waitForURL('**/th/');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'th');
+  const staticPage = await open(t, '/th/', 390, { javaScriptEnabled: false });
+  assert.equal(await staticPage.locator('#latest-blog .blog-card').count(), 3);
+  assert.equal(await staticPage.locator('.home-language').getAttribute('href'), '/');
+  assert.equal(await staticPage.locator('.interest').count(), 3);
 });
 
 test('Search First pairs language with sort and the live count with search', async t => {
@@ -1855,6 +1922,7 @@ test('Select sorts topics and marks the active listing option', async t => {
   );
   await page.goto(origin + '/projects/');
   const oldest = page.getByRole('button', { name: 'Oldest', exact: true });
+  await page.locator('.archive-sort').hover();
   await oldest.press('Enter');
   assert.equal(new URL(page.url()).searchParams.get('sort'), 'oldest');
   await page.reload();
@@ -1933,7 +2001,7 @@ test('responsive navbar shares one search trigger and current section', async t 
 test('navbar highlights only the current link and remembers the visitor theme', async t => {
   const page = await open(t, '/blog/');
   const links = page.locator('#nav-list a');
-  assert.equal(await links.locator('svg').count(), 6);
+  assert.equal(await links.locator('svg').count(), 5);
   const active = page.locator('#nav-list a[aria-current]');
   await links.nth(1).hover();
   const style = link =>
