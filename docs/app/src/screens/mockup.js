@@ -1,28 +1,7 @@
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 // Each mockup represents one state of the proposal. Preview controls live outside the simulated screen.
-export function mockup(id, screens, peteBrand, dark) {
+export function mockup(id, dark) {
   const thai = id === 'thai';
-  const labels = thai
-    ? ['บล็อก', 'โปรเจกต์', 'งานวิจัย', 'ผลงานตีพิมพ์', 'งานบรรยาย', 'เกี่ยวกับ']
-    : ['Blog', 'Projects', 'Research', 'Publications', 'Talks', 'About'];
-  const route = screens.find(s => s.id === id).path;
-  const active =
-    route.startsWith('/tags') || thai || id === 'series' ? 'blog' : route.split('/')[1];
-  const mark = peteBrand.motionIcon('site-mark');
-  const wordmark = `<b class="wordmark">${mark}petepittawat.dev</b>`;
-  const navIcons = ['BookOpen', 'Boxes', 'BrainCircuit', 'GraduationCap', 'Mic', 'CircleUser'];
-  const destinations = labels
-    .map(
-      (label, i) =>
-        `<span class="${['blog', 'projects', 'research', 'publications', 'talks', 'about'][i] === active ? 'here' : ''}">${icon(navIcons[i])}${label}</span>`
-    )
-    .join('');
-  const header = `<div class="sitebar"><div class="nav-row">${wordmark}
-<div class="desktop nav-items">${destinations}</div>
-<span class="query">${icon('Search')} <span class="desktop">${thai ? 'ค้นหา' : 'Search'}</span> <kbd class="desktop">⌘ K</kbd></span>
-${icon(dark ? 'Sun' : 'Moon')}
-<span class="mobile">${id === 'menu' ? icon('X') : icon('Menu')}</span></div>
-${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
   const footer = '<div data-screen-footer></div>';
   const button = (text, ic = 'ArrowRight', style = 'primary') =>
     `<span class="action ${style}">${text}${icon(ic)}</span>`;
@@ -38,7 +17,7 @@ ${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
     `<div class="intro"><div><div class="eyebrow">${label}</div><h2>${title}</h2><p>${copy}</p></div>${art}</div>`;
   const plate = name => `<span class="plate">${icon(name)}</span>`;
   const portrait = `<div class="portrait"><span class="glow" aria-hidden="true"></span><img width="300" height="300" src="/assets/src/assets/images/profile.jpg" alt="Pittawat Taveekitworachai"><i></i><i></i><i></i></div>`;
-  const artwork = path => `/assets/public/visual/cards/${path}${dark ? '' : '.light'}.webp`;
+  const artwork = path => `/visual/cards/${path}${dark ? '' : '.light'}.webp`;
   const cover = name =>
     `<img class="cover" src="${artwork('blog/' + name)}" alt="" width="640" height="360">`;
   const image = cover('the-common-language-of-knowledge');
@@ -397,13 +376,10 @@ ${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
     external: article(true),
   };
   if (id in page)
-    return (
-      header +
-      `<div class="wrap">${page[id]}</div>${['article', 'thai', 'filters'].includes(id) ? '' : footer}`
-    );
-  if (id === 'menu') return header;
+    return `<div class="wrap">${page[id]}</div>${['article', 'thai', 'filters'].includes(id) ? '' : footer}`;
+  if (id === 'menu') return '';
   const overlay = (base, title, body, actions) =>
-    `<div class="behind" aria-hidden="true">${header}<div class="wrap">${base}</div></div><div class="shade"><div class="sheet"><div class="sheet-top">${title}<svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></div><div class="sheet-body">${body}</div><div class="sheet-foot">${actions}</div></div></div>`;
+    `<div class="behind" aria-hidden="true"><div class="wrap">${base}</div></div><div class="shade"><div class="sheet"><div class="sheet-top">${title}<svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></div><div class="sheet-body">${body}</div><div class="sheet-foot">${actions}</div></div></div>`;
   if (id === 'project')
     return overlay(
       projects,
@@ -426,6 +402,6 @@ ${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
       button('Event page', 'ArrowUpRight')
     );
   const example = id === 'search' ? 'history' : id === 'empty' ? 'empty' : 'results';
-  return `<div class="behind" aria-hidden="true">${header}<div class="wrap">${home}</div></div>
+  return `<div class="behind" aria-hidden="true"><div class="wrap">${home}</div></div>
     <iframe class="search-screen" title="Site search" tabindex="-1" src="/preview/search/?screen=1&example=${example}&theme=${dark ? 'dark' : 'light'}"></iframe>`;
 }

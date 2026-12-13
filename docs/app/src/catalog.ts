@@ -33,6 +33,8 @@ export type Entry = {
   parts?: string[];
   subcomponents?: { id: string; title?: string; source?: string; before: string; after: string }[];
   path?: string;
+  previewWidth?: number;
+  galleryWidth?: number;
   desktop?: number;
   mobile?: number;
 };

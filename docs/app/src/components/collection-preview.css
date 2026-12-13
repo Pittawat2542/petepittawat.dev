@@ -47,18 +47,18 @@
   border-radius: var(--radius-card);
   text-align: start;
 }
-:is(.collection-preview, [data-listing-dialog]) .card-cover {
+:is(.collection-preview, .blog-preview, [data-listing-dialog]) .card-cover {
   display: block;
   position: relative;
   height: 100%;
   --cover-background: var(--cover-light-background);
   --cover-overlay: none;
 }
-.dark :is(.collection-preview, [data-listing-dialog]) .card-cover {
+.dark :is(.collection-preview, .blog-preview, [data-listing-dialog]) .card-cover {
   --cover-background: var(--cover-dark-background);
   --cover-overlay: '';
 }
-.collection-preview .card-cover img {
+:is(.collection-preview, .blog-preview) .card-cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;

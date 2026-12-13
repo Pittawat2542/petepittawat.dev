@@ -58,95 +58,8 @@
     "category": "Articles & MDX",
     "source": "src/components/content/Callout.tsx",
     "before": "A colored border and optional title icon distinguish notes, tips, warnings and information.",
-    "after": "Pair each icon with a visible type label and move the accent to the left edge."
-  },
-  {
-    "id": "AuthorChipCloud",
-    "title": "AuthorChipCloud",
-    "category": "Publications",
-    "source": "src/components/ui/publication/AuthorList.tsx",
-    "before": "The publication dialog wraps all author chips and tints Pittawat’s name.",
-    "after": "List authors in publication order with aligned initials so readers can scan long names on phones."
-  },
-  {
-    "id": "DropdownMenu",
-    "title": "DropdownMenu",
-    "category": "Overlays",
-    "source": "src/components/ui/core/dropdown-menu.tsx",
-    "before": "A Radix menu opens a floating list of commands and settings.",
-    "after": "Group related commands, align icons and separate settings from navigation with a labeled rule.",
-    "subcomponents": [
-      {
-        "id": "DropdownMenuTrigger",
-        "before": "The caller provides a button to toggle the menu.",
-        "after": "Display the selected option in the trigger and rotate the chevron while the menu is open."
-      },
-      {
-        "id": "DropdownMenuContent",
-        "before": "The menu floats below the trigger with a height limit and optional collision handling.",
-        "after": "Match the trigger’s minimum width and flip above it automatically near the bottom edge."
-      },
-      {
-        "id": "DropdownMenuItem",
-        "before": "A compact rounded row places its label next to optional content.",
-        "after": "Pair a leading icon with a full-width highlight on hover and keyboard focus."
-      },
-      {
-        "id": "DropdownMenuCheckboxItem",
-        "before": "A checkmark appears in the leading gutter only when an option is selected.",
-        "after": "Keep a visible checkbox for every item so readers can tell that multiple selections are possible."
-      },
-      {
-        "id": "DropdownMenuRadioItem",
-        "before": "A single-choice item uses a custom row without a built-in selection indicator.",
-        "after": "Use the same checkmark as Select and tint the active row."
-      },
-      {
-        "id": "DropdownMenuLabel",
-        "before": "A small semibold label can share the inset used by the items below it.",
-        "after": "Give each group a short uppercase heading aligned with its item labels."
-      },
-      {
-        "id": "DropdownMenuSeparator",
-        "before": "A fine inset border divides groups of commands.",
-        "after": "Increase vertical spacing at group boundaries and align the rule with the menu’s text."
-      },
-      {
-        "id": "DropdownMenuShortcut",
-        "before": "Compact text with wide letter spacing sits at the far edge of the row.",
-        "after": "Place each key in a small keycap and right-align shortcuts across the menu."
-      },
-      {
-        "id": "DropdownMenuGroup",
-        "before": "Related items share a group without a default visual treatment.",
-        "after": "Give each group a descriptive heading and align commands in a common icon column."
-      },
-      {
-        "id": "DropdownMenuPortal",
-        "before": "The menu renders outside its parent container so nearby elements won’t clip it.",
-        "after": "Keep the menu visually connected to its trigger with a short gap and a matching focus border."
-      },
-      {
-        "id": "DropdownMenuSub",
-        "before": "A submenu associates a parent item with a nested set of choices.",
-        "after": "Keep the parent highlighted while its submenu is open and show the current choice in the child panel."
-      },
-      {
-        "id": "DropdownMenuSubTrigger",
-        "before": "A right-facing chevron indicates a row that opens more choices.",
-        "after": "Show the current value between the row name and chevron so the setting is visible before opening."
-      },
-      {
-        "id": "DropdownMenuSubContent",
-        "before": "A narrow nested panel holds another set of menu items.",
-        "after": "On small screens, show the choices in the parent panel with a labeled back row."
-      },
-      {
-        "id": "DropdownMenuRadioGroup",
-        "before": "A radio group manages a single choice among several menu items.",
-        "after": "Label the group with its purpose and align the checkmarks with other menu choices."
-      }
-    ]
+    "after": "Choose a tip, warning, note or information treatment. A title can include the matching icon.",
+    "previewWidth": 450
   },
   {
     "id": "BlogLanguageSwitcher",
@@ -178,7 +91,7 @@
     "category": "Forms",
     "source": "src/pages/tags/index.astro",
     "before": "Topics uses a native sort field.",
-    "after": "Open the list to choose one or more values. Use DropdownMenu for actions such as saving or copying a link.",
+    "after": "Choose one or more values. Use Combobox when readers need to search the options.",
     "subcomponents": [
       {
         "id": "SelectItemGroup",
@@ -261,7 +174,8 @@
     "category": "Navigation",
     "source": "src/components/layout/core/ReadingProgressBar.astro",
     "before": "A thin blue line along the top tracks scrolling across the entire page.",
-    "after": "Track only the article body so the bar reaches completion before suggested reading and footer links."
+    "after": "Scroll the preview to see reading progress across the page.",
+    "previewWidth": 480
   },
   {
     "id": "Figure",
@@ -269,7 +183,8 @@
     "category": "Articles & MDX",
     "source": "src/components/mdx/Figure.tsx",
     "before": "A responsive image sits above an optional centered caption in the article.",
-    "after": "Left-align the caption, add a figure number and offer a full-size view for detailed diagrams."
+    "after": "Show a responsive image with an optional centered caption.",
+    "previewWidth": 490
   },
   {
     "id": "Textarea",
@@ -303,7 +218,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog-post/ArticleBrief.astro",
     "before": "A blue rule and a short uppercase heading introduce the article excerpt.",
-    "after": "Use a localized Summary label and set the excerpt in larger serif type."
+    "after": "Pass the article excerpt to show a TL;DR card. Omit the excerpt to hide it.",
+    "previewWidth": 560
   },
   {
     "id": "Label",
@@ -347,7 +263,8 @@
     "category": "Navigation",
     "source": "src/components/layout/blog/ScrollTop.astro",
     "before": "A floating up arrow appears after the reader scrolls down 200 pixels.",
-    "after": "Add a Top label beside the arrow and move keyboard focus to the main heading on return."
+    "after": "Scroll down more than 200 pixels to reveal the button. Activate it to return to the top.",
+    "previewWidth": 480
   },
   {
     "id": "Container",
@@ -356,7 +273,8 @@
     "source": "src/components/ui/core/Container.astro",
     "before": "A centered section fills the available width up to the site’s 72rem limit.",
     "after": "Use the same 67rem column and responsive gutters for page and article content.",
-    "usage": "Container centers its contents and limits the reading width. The page layout supplies the outer gutters. Use a Card inside it to group related content or present a collection item."
+    "usage": "Container centers its contents and limits the reading width. The page layout supplies the outer gutters. Use a Card inside it to group related content or present a collection item.",
+    "previewWidth": 1280
   },
   {
     "id": "Card",
@@ -396,7 +314,8 @@
     "category": "Container",
     "source": "src/components/ui/cards/BlogCard.tsx",
     "before": "The whole card links to a post and shows its cover, language, excerpt and date.",
-    "after": "Compare a cover above the headline, a thumbnail on the left, and a text-only layout. Each card is a single link."
+    "after": "Compare a cover above the headline, a thumbnail on the left, and a text-only layout. Each card is a single link.",
+    "galleryWidth": 450
   },
   {
     "id": "CollectionCard",
@@ -404,7 +323,8 @@
     "category": "Container",
     "source": "src/components/ui/cards/CollectionCard.tsx",
     "before": "Project, talk and publication cards previously arranged their own labels, actions and details.",
-    "after": "Compare the shared layout across projects, talks and publications. Follow a resource link directly or open details for tags and the full record."
+    "after": "Compare the shared layout across projects, talks and publications. Follow a resource link directly or open details for tags and the full record.",
+    "galleryWidth": 450
   },
   {
     "id": "ProjectCard",
@@ -412,7 +332,8 @@
     "category": "Container",
     "source": "src/components/ui/cards/ProjectCard.tsx",
     "before": "Projects combine artwork, summary, contributor roles, topic tags and resource links.",
-    "after": "Lead with the outcome. Open details for the full summary, role, collaborators and links."
+    "after": "Lead with the outcome. Open details for the full summary, role, collaborators and links.",
+    "galleryWidth": 450
   },
   {
     "id": "TalkCard",
@@ -420,7 +341,8 @@
     "category": "Container",
     "source": "src/components/ui/cards/TalkCard.tsx",
     "before": "Each talk shows its date, format, audience, tags and available resources.",
-    "after": "Show the date, format and audience below the title. Keep slides and recordings within reach."
+    "after": "Show the date, format and audience below the title. Keep slides and recordings within reach.",
+    "galleryWidth": 450
   },
   {
     "id": "PublicationCard",
@@ -428,7 +350,8 @@
     "category": "Container",
     "source": "src/components/ui/publication/PublicationCard.tsx",
     "before": "Artwork, type, year, authors, venue, tags and links surround the paper title.",
-    "after": "Show up to three authors in full. For longer lists, keep the first author and highlight Pittawat in publication order. Open details for the full byline, abstract and resources."
+    "after": "Show up to three authors in full. For longer lists, keep the first author and highlight Pittawat in publication order. Open details for the full byline, abstract and resources.",
+    "galleryWidth": 450
   },
   {
     "id": "BaseLayout",
@@ -452,15 +375,8 @@
     "category": "Layout",
     "source": "src/components/layout/core/EditorialPageHero.astro",
     "before": "The page title and serif introduction sit beside an optional collection index on wide screens.",
-    "after": "Turn index entries into section links and offer a compact disclosure on narrow screens."
-  },
-  {
-    "id": "ThemedPageHero",
-    "title": "ThemedPageHero",
-    "category": "Layout",
-    "source": "src/components/layout/core/ThemedPageHero.astro",
-    "before": "A section badge, title and actions sit over animated beams, gradients and a grid.",
-    "after": "Place a soft blue glow behind the illustration and keep the action button solid."
+    "after": "Introduce a collection with an eyebrow, a title and a subtitle. Add an optional index in the support slot.",
+    "previewWidth": 780
   },
   {
     "id": "PageBackdrop",
@@ -468,7 +384,8 @@
     "category": "Layout",
     "source": "src/components/layout/core/PageBackdrop.astro",
     "before": "A fixed background fills landing and article pages with the same solid color.",
-    "after": "Fade a blue gradient from the top right of landing pages. Keep article backgrounds solid."
+    "after": "Fade a blue gradient from the top right of landing pages. Keep article backgrounds solid.",
+    "previewWidth": 720
   },
   {
     "id": "BaseHead",
@@ -484,7 +401,8 @@
     "category": "Layout",
     "source": "src/components/common/RevealController.astro",
     "before": "Sections fade and slide into place once as they enter the viewport.",
-    "after": "Keep text still and fade in only the section rule, skipping animation for reduced motion."
+    "after": "Scroll to reveal each section once. Reduced motion shows the content immediately.",
+    "previewWidth": 480
   },
   {
     "id": "BlogCover",
@@ -492,15 +410,8 @@
     "category": "Blog",
     "source": "src/components/ui/blog/BlogCover.tsx",
     "before": "Hero and card covers use supplied images or generated graphics with optional text.",
-    "after": "Reserve a consistent title area across image and generated covers, including long Thai headlines."
-  },
-  {
-    "id": "BlogCardOverlays",
-    "title": "Blog card overlays",
-    "category": "Blog",
-    "source": "src/components/ui/blog/BlogCardOverlays.tsx",
-    "before": "Three decorative gradient layers tint the card and add a halo.",
-    "after": "Use one dark gradient behind the labels to protect text contrast and preserve image color."
+    "after": "Show the supplied cover image or a generated background behind the article heading.",
+    "previewWidth": 560
   },
   {
     "id": "BlogCoverBackground",
@@ -508,15 +419,8 @@
     "category": "Blog",
     "source": "src/components/ui/blog/BlogCoverBackground.tsx",
     "before": "Layered gradients and a tilted grid form the background of generated covers.",
-    "after": "Use the secondary background with a blue highlight near the illustration."
-  },
-  {
-    "id": "BlogCoverContent",
-    "title": "BlogCoverContent",
-    "category": "Blog",
-    "source": "src/components/ui/blog/BlogCoverContent.tsx",
-    "before": "Cover text combines topic, language, headline and optional date, excerpt and site signature.",
-    "after": "Combine topic and language above the headline, then show the date once below it."
+    "after": "Layer gradients and a grid using colors from the cover theme.",
+    "previewWidth": 560
   },
   {
     "id": "BlogCoverDecorations",
@@ -524,7 +428,8 @@
     "category": "Blog",
     "source": "src/components/ui/blog/BlogCoverDecorations.tsx",
     "before": "Each generated cover uses a repeatable arrangement of SVG shapes based on its theme.",
-    "after": "Cluster fine blue lines at one edge so the title can wrap without crossing the artwork."
+    "after": "Generate repeatable SVG shapes from the cover theme.",
+    "previewWidth": 560
   },
   {
     "id": "ArticleHero",
@@ -532,7 +437,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog-post/ArticleHero.astro",
     "before": "The title, return link, metadata and tags sit over a full-width cover.",
-    "after": "Give the title the secondary background and place the artwork alongside it on wide screens."
+    "after": "Place the title, return link, metadata and topic links over a supplied image or generated cover.",
+    "previewWidth": 960
   },
   {
     "id": "ArticleBody",
@@ -540,7 +446,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog-post/ArticleBody.astro",
     "before": "The article wrapper styles headings, paragraphs, code samples, links and images for long reading.",
-    "after": "Give each section heading a copyable link that appears on pointer hover or keyboard focus."
+    "after": "Use the article typography for paragraphs, headings, lists, tables and code.",
+    "previewWidth": 580
   },
   {
     "id": "ArticleMeta",
@@ -548,7 +455,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog-post/ArticleMeta.astro",
     "before": "Icons and centered dots separate the publication date, author and optional reading time.",
-    "after": "Start with the byline, follow with the localized date and reserve the clock icon for reading time."
+    "after": "Show the publication date, author and optional reading time alongside their icons.",
+    "previewWidth": 490
   },
   {
     "id": "ArticleRail",
@@ -556,7 +464,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog-post/ArticleRail.astro",
     "before": "Language options and a collapsible contents list sit beside the article on wide screens.",
-    "after": "On phones, place the language switcher and a Contents button in one compact row."
+    "after": "Combine language choices and the table of contents in a reader tools card.",
+    "previewWidth": 420
   },
   {
     "id": "ArticleTagList",
@@ -564,7 +473,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog-post/ArticleTagList.astro",
     "before": "Each hashtag links to a filtered archive from the article header.",
-    "after": "Show two topic links and let readers expand the remaining tags with a numbered button."
+    "after": "Each hashtag links to its topic archive. The links wrap when space runs out.",
+    "previewWidth": 360
   },
   {
     "id": "Toc",
@@ -572,23 +482,8 @@
     "category": "Articles & MDX",
     "source": "src/components/layout/blog/Toc.astro",
     "before": "A collapsible list tracks the current section and indents links to subheadings.",
-    "after": "Number the main sections and show the current heading in the collapsed summary."
-  },
-  {
-    "id": "Series",
-    "title": "Series",
-    "category": "Articles & MDX",
-    "source": "src/components/layout/blog/Series.astro",
-    "before": "A progress bar, previous and next links, and an expandable index guide readers through a series.",
-    "after": "Name the next article directly on its link and mark each installment on a segmented progress bar."
-  },
-  {
-    "id": "Prose",
-    "title": "Prose",
-    "category": "Articles & MDX",
-    "source": "src/components/content/Prose.tsx",
-    "before": "A dark typography preset lets text span the full width of its parent.",
-    "after": "Let paragraphs, tables and figures use the full article width."
+    "after": "Build a collapsible list from the article headings and track the current section.",
+    "previewWidth": 440
   },
   {
     "id": "FormattedDate",
@@ -596,7 +491,8 @@
     "category": "Articles & MDX",
     "source": "src/components/content/FormattedDate.tsx",
     "before": "The date uses an abbreviated US format regardless of the article language.",
-    "after": "Match the month and year format to the article language while preserving the machine-readable date."
+    "after": "Render a short US English date in a time element with an ISO timestamp.",
+    "previewWidth": 320
   },
   {
     "id": "RelatedPosts",
@@ -604,7 +500,8 @@
     "category": "Articles & MDX",
     "source": "src/components/content/RelatedPosts.tsx",
     "before": "Cards suggest more reading and highlight the next installment when a series takes priority.",
-    "after": "Lead with one complete recommendation and list the other titles as compact links with reading times."
+    "after": "Show related posts as blog cards. In a series, the first card identifies the next installment.",
+    "previewWidth": 880
   },
   {
     "id": "Latex",
@@ -613,22 +510,6 @@
     "source": "src/components/content/Latex.astro",
     "before": "KaTeX renders formulas inline or centered on their own line.",
     "after": "Give long equations a scrollable row with a numbered anchor for linking directly to the formula."
-  },
-  {
-    "id": "CodeSandbox",
-    "title": "CodeSandbox",
-    "category": "Articles & MDX",
-    "source": "src/components/mdx/CodeSandbox.astro",
-    "before": "A lazy-loading frame embeds a dark CodeSandbox preview inside an article.",
-    "after": "Show a named example with a Run button and a separate link to open the editor."
-  },
-  {
-    "id": "YouTube",
-    "title": "YouTube",
-    "category": "Articles & MDX",
-    "source": "src/components/mdx/YouTube.tsx",
-    "before": "A widescreen frame embeds YouTube videos using the privacy-enhanced player.",
-    "after": "Show a poster, title and play button, then load the video when the reader presses play."
   },
   {
     "id": "BlogPost",
@@ -670,7 +551,8 @@
     "category": "Publications",
     "source": "src/components/ui/publication/PublicationMeta.tsx",
     "before": "Type, venue and year appear in three similarly styled accent chips.",
-    "after": "Highlight the venue, align the year alongside it and retain one badge for publication type."
+    "after": "Show the year and venue with icons. Add the publication type as an optional badge.",
+    "previewWidth": 410
   },
   {
     "id": "AuthorList",
@@ -678,14 +560,7 @@
     "category": "Publications",
     "source": "src/components/ui/publication/AuthorList.tsx",
     "before": "A comma-separated byline emphasizes Pittawat’s name in bold and preserves author order.",
-    "after": "Keep full names together when wrapping and emphasize Pittawat with blue semibold text."
-  },
-  {
-    "id": "AuthorChipList",
-    "title": "AuthorChipList",
-    "category": "Publications",
-    "source": "src/components/ui/publication/AuthorList.tsx",
-    "before": "A compact row highlights Pittawat and can open the remaining authors in a dialog.",
-    "after": "Label the overflow button “3 more authors” and reveal names inline in publication order."
+    "after": "Keep publication order and emphasize Pittawat in bold. Compact bylines shorten long lists.",
+    "previewWidth": 560
   }
 ]

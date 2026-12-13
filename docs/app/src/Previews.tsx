@@ -8,7 +8,9 @@ import { CollectionPreview } from './components/CollectionPreview';
 import { BlogCardPreview } from './components/BlogCardPreview';
 import { DialogPreview } from './components/DialogPreview';
 import { componentParents } from './catalog';
-import { examples, bindMark } from './components/examples.js';
+import { CorePreview, coreIds } from './components/CorePreview';
+import { CardPreview } from './components/CardPreview';
+import { bindMark } from './components/examples.js';
 import {
   FormPreview,
   isFormPreview,
@@ -102,14 +104,11 @@ function FoundationArt({ id, old }: { id: string; old: boolean }) {
     </div>
   );
 }
-function LanguagePreview({ sample }: { sample: string }) {
+function LanguagePreview({ sample, detail }: { sample: string; detail: boolean }) {
   const [active, setActive] = useState<'en' | 'th'>('en');
   return (
-    <div id="comparison" className="stages">
-      <div
-        style={{ display: 'contents' }}
-        dangerouslySetInnerHTML={{ __html: sample.split('<div class="stage new"')[0] }}
-      />
+    <div id={detail ? 'comparison' : undefined} className="stages" inert={!detail}>
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: sample }} />
       <div className="stage new">
         <BlogLanguageSwitcher
           ariaLabel="Select blog language"
@@ -125,14 +124,22 @@ function LanguagePreview({ sample }: { sample: string }) {
 }
 function ComponentPreview({ entry, sample, state, detail }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const theme = state.dark ? 'dark' : 'light';
+  const galleryFrames: Record<string, [number, string]> = {
+    Footer: [900, '/preview/footer/' + state.lang + '/?theme=' + theme],
+    Navbar: [390, '/preview/navbar/?mobile&theme=' + theme],
+    Archive: [960, '/preview/archive/?theme=' + theme],
+    ArchiveToolbar: [720, '/preview/archive/?view=toolbar&theme=' + theme],
+    SearchModal: [700, '/preview/search/?example=results&theme=' + theme],
+  };
+  const gallery = detail ? undefined : galleryFrames[entry.id];
+  const searchResults = entry.id === 'SearchResultList';
+  const frameWidth = searchResults
+    ? 700
+    : (entry.previewWidth ?? (!detail ? (entry.galleryWidth ?? gallery?.[0]) : undefined));
   useEffect(() => {
     if (!root.current) return;
-    const unbind = bindMark(root.current);
-    const cleanup = detail ? examples(root.current, entry.id, entry.reference) : undefined;
-    return () => {
-      unbind?.();
-      cleanup?.();
-    };
+    return bindMark(root.current);
   }, [detail, entry]);
   return (
     <div
@@ -140,12 +147,39 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
       data-category={entry.category}
       data-mode={state.mode}
     >
-      {detail && entry.id === 'Footer' && sample ? (
+      {frameWidth ? (
+        <div
+          className="stages site-example"
+          id={detail && !componentParents.has(entry.id) ? 'comparison' : undefined}
+        >
+          <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: sample ?? '' }} />
+          <div className="stage new" inert={!detail}>
+            <Mock
+              entry={entry}
+              width={frameWidth}
+              detail={Boolean(detail)}
+              interactive={Boolean(detail)}
+              src={
+                searchResults
+                  ? '/preview/search/?example=results&theme=' + theme
+                  : (gallery?.[1] ?? '/preview/component/' + entry.id + '/?theme=' + theme)
+              }
+            />
+          </div>
+        </div>
+      ) : coreIds.includes(entry.id) ? (
+        <CorePreview key={entry.id} id={entry.id} before={sample ?? ''} detail={Boolean(detail)} />
+      ) : ['Card', 'BasicCard', 'FeaturedCard', 'CardDetailsTemplate'].includes(entry.id) ? (
+        <CardPreview
+          key={entry.id}
+          root={root}
+          id={entry.id}
+          before={sample ?? ''}
+          detail={Boolean(detail)}
+        />
+      ) : detail && entry.id === 'Footer' && sample ? (
         <div id="comparison" className="stages footer-preview">
-          <div
-            style={{ display: 'contents' }}
-            dangerouslySetInnerHTML={{ __html: sample.split('<div class="stage new"')[0] }}
-          />
+          <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: sample }} />
           <div className="stage new">
             {[1200, 390].map(width => (
               <div className="footer-example" key={width}>
@@ -167,8 +201,8 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
         <SearchPreview state={state} sample={sample} />
       ) : detail && entry.id === 'Navbar' ? (
         <NavbarPreview dark={state.dark} />
-      ) : detail && entry.id === 'BlogLanguageSwitcher' && sample ? (
-        <LanguagePreview sample={sample} />
+      ) : entry.id === 'BlogLanguageSwitcher' && sample ? (
+        <LanguagePreview sample={sample} detail={Boolean(detail)} />
       ) : detail && entry.category === 'Archives' && sample ? (
         <ArchivePreview
           key={entry.id}
@@ -180,10 +214,10 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
         sample &&
         ['CollectionCard', 'ProjectCard', 'TalkCard', 'PublicationCard'].includes(entry.id) ? (
         <CollectionPreview key={entry.id} sample={sample} dark={state.dark} />
-      ) : detail && entry.id === 'BlogCard' ? (
-        <BlogCardPreview dark={state.dark} />
-      ) : detail && isFormPreview(entry.id) ? (
-        <FormPreview key={entry.id} name={entry.id} library={state} />
+      ) : detail && entry.id === 'BlogCard' && sample ? (
+        <BlogCardPreview sample={sample} dark={state.dark} />
+      ) : isFormPreview(entry.id) ? (
+        <FormPreview key={entry.id} name={entry.id} library={state} detail={Boolean(detail)} />
       ) : (
         <div
           id={detail && !componentParents.has(entry.id) ? 'comparison' : undefined}
@@ -219,9 +253,21 @@ function Mock({
     const host = frame.parentElement;
     const resize = () => {
       const mock = frame.contentDocument?.getElementById('mock');
-      const scale = Math.min(host.clientWidth / width, 1);
-      const height = detail && mock ? mock.offsetHeight : width === 390 ? 844 : 900;
+      const galleryStage = !detail && entry.kind === 'components' ? host.parentElement : null;
+      const height =
+        (detail || entry.kind === 'components') && mock
+          ? Number(mock.dataset.viewport) || mock.offsetHeight
+          : width === 390
+            ? 844
+            : 900;
+      const scale = Math.min(
+        host.clientWidth / width,
+        1,
+        galleryStage && height ? galleryStage.clientHeight / height : 1
+      );
       frame.style.transform = 'scale(' + scale + ')';
+      if (galleryStage)
+        frame.style.left = Math.max(0, (host.clientWidth - width * scale) / 2) + 'px';
       frame.height = String(height);
       host.style.height = height * scale + 'px';
     };
@@ -240,7 +286,7 @@ function Mock({
       observer.disconnect();
       frame.removeEventListener('load', loaded);
     };
-  }, [width, detail, src]);
+  }, [width, detail, src, entry.kind]);
   return (
     <div className="scaled" style={{ maxWidth: width }}>
       <iframe
@@ -248,11 +294,11 @@ function Mock({
         width={width}
         src={src}
         title={
-          interactive
+          entry.id === 'Footer' && interactive
             ? (width === 1200 ? 'Desktop ' : 'Mobile ') + entry.title
-            : entry.title + ' redesign'
+            : entry.title + (entry.kind === 'components' ? ' preview' : ' redesign')
         }
-        loading={detail ? 'eager' : 'lazy'}
+        loading={detail && !componentParents.has(entry.id) ? 'eager' : 'lazy'}
         tabIndex={interactive ? undefined : -1}
       />
     </div>
@@ -320,7 +366,7 @@ export function Preview(props: Props) {
             });
             if (s.dark) query.set('dark', '1');
             const src =
-              '/preview/' + (e.kind === 'screens' ? 'screen' : 'foundation') + '/?' + query;
+              '/preview/' + (e.kind === 'screens' ? 'screen/' + e.id : 'foundation') + '/?' + query;
             return (
               <div key={v}>
                 <small>

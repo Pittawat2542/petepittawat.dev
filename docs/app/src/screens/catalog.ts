@@ -212,7 +212,7 @@ export const screens = [
     path: '/publications/',
     summary:
       'Start with the citation and abstract. Keep the author list compact and add a citation action.',
-    parts: ['CardDetailsTemplate', 'AuthorChipList', 'ItemList'],
+    parts: ['CardDetailsTemplate', 'AuthorList', 'ItemList'],
     mobile: 844,
     desktop: 800,
   },

@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 64);
+  assert.equal(components.length, 54);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -77,6 +77,40 @@ test('catalog coverage, static links and anchors', () => {
     }
   }
 });
+test('site component frames render production markup and fit their reference width', async t => {
+  const page = await open(t, '/components/ArticleBrief/?mode=new');
+  const example = page.frameLocator('.site-example iframe');
+  await example.locator('.article-brief').waitFor();
+  await button(page, 'Dark mode').click();
+  await example.locator('html:not(.light) .article-brief').waitFor();
+  for (const entry of components.filter(c => c.previewWidth || c.galleryWidth)) {
+    const width = entry.previewWidth ?? entry.galleryWidth;
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/preview/component/' + entry.id + '/?theme=light');
+    await page.locator('#mock > :visible, #mock > astro-island > :visible').first().waitFor();
+    assert.ok(
+      await page.locator('#mock').evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+      entry.id
+    );
+  }
+});
+
+test('reading controls respond to scroll inside the isolated preview', async t => {
+  const page = await open(t, '/components/ScrollTop/?mode=new');
+  const frame = page.frameLocator('#comparison iframe');
+  const progress = frame.getByRole('progressbar');
+  await frame.locator('#mock').evaluate(el => el.ownerDocument.defaultView.scrollTo(0, 300));
+  await frame.locator('[data-scroll-top][data-visible=true]').waitFor();
+  assert.ok(Number(await progress.getAttribute('aria-valuenow')) > 0);
+  await button(frame, 'Back to top').click();
+  // At zero the progress bar has scaleX(0), so it has no visible width.
+  await frame.locator('[data-reading-progress][aria-valuenow="0"]').waitFor({ state: 'attached' });
+  assert.equal(
+    await frame.locator('#mock').evaluate(el => el.ownerDocument.defaultView.scrollY),
+    0
+  );
+});
+
 test('keyboard search, filters, bookmarks, history and component variants', async t => {
   const page = await open(t, '/');
   await button(page, 'Search').focus();
@@ -175,8 +209,8 @@ test('all screen widths, reference frames and approved component examples', asyn
   const page = await open(t, '/screens/');
   for (const screen of screens) {
     for (const device of screen.desktop ? ['desktop', 'mobile'] : ['mobile']) {
-      await page.goto('/preview/screen/?id=' + screen.id + '&device=' + device);
-      await page.locator('#mock > *').first().waitFor({ state: 'attached' });
+      await page.goto('/preview/screen/' + screen.id + '/?device=' + device);
+      await page.locator('#mock #site-nav').waitFor();
       assert.equal(
         await page.locator('#mock').evaluate(el => el.offsetWidth),
         device === 'mobile' ? 390 : 1200
@@ -508,10 +542,10 @@ test('Core and Forms hover feedback reverses and respects reduced motion', async
   for (const side of ['Top', 'Left', 'Right', 'Bottom']) {
     await button(page, side).click();
     await trigger.hover();
-    const hint = page.locator('.stage.new .site-tip.' + side.toLowerCase());
+    const hint = page.locator('[data-slot=tooltip-content][data-side=' + side.toLowerCase() + ']');
     assert.equal(await settled(hint, 'opacity'), '1');
     await page.keyboard.press('Escape');
-    assert.equal(await settled(hint, 'opacity'), '0');
+    await hint.waitFor({ state: 'hidden' });
   }
 });
 
@@ -865,8 +899,8 @@ test('Linked card highlight eases on hover and press without moving content', as
 test('BlogCard compares three layouts with localized content, generated art and link states', async t => {
   const page = await open(t, '/components/BlogCard/?mode=new');
   const main = page.locator('.blog-preview .stage.new');
-  const card = main.locator('a.blog-option');
-  const choices = page.locator('.blog-options .blog-option');
+  const card = main.locator('a.blog-card');
+  const choices = page.locator('.blog-options .blog-card');
   assert.equal(await choices.count(), 3);
   const tag = card.locator('.site-tag');
   assert.equal(await tag.innerText(), '#AI');
@@ -882,33 +916,35 @@ test('BlogCard compares three layouts with localized content, generated art and 
   await card.locator('img').waitFor();
   const mask = () => card.locator('.card-art').evaluate(el => getComputedStyle(el).maskImage);
   assert.match(await mask(), /linear-gradient/);
-  assert.equal(await card.getAttribute('href'), '/screens/article/');
+  assert.equal(await card.getAttribute('href'), '/blog/the-common-language-of-knowledge/');
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 844 });
     for (const name of ['Standard', 'Featured', 'Compact']) {
       await button(main, name).click();
-      assert.equal(await card.getAttribute('data-layout'), name);
-      assert.equal(await card.locator('.blog-option-cover').count(), name === 'Compact' ? 0 : 1);
-      if (name === 'Featured') assert.match(await mask(), /to right/);
-      await card.locator('.blog-option-meta .lucide-calendar').waitFor();
+      assert.equal(await main.locator('ul').getAttribute('data-layout'), name);
+      assert.equal(await card.locator('.media-card__media').count(), name === 'Compact' ? 0 : 1);
+      if (name === 'Featured') assert.equal((await mask()).includes('to right'), width === 1360);
+      await card.locator('.lucide-calendar').waitFor();
       if (name === 'Compact') {
-        const calendar = await card.locator('.blog-option-meta .lucide-calendar').boundingBox();
-        const clock = await card.locator('.blog-option-meta .lucide-clock-3').boundingBox();
-        const action = await card.locator('.blog-card__compact-row b').boundingBox();
+        const calendar = await card.locator('.lucide-calendar').boundingBox();
+        const clock = await card.locator('.lucide-clock-3').boundingBox();
+        const action = await card.locator('.blog-card__action .blog-card__detail').boundingBox();
         assert.ok(Math.abs(action.y + action.height / 2 - calendar.y - calendar.height / 2) < 1);
         assert.ok(action.x > clock.x + clock.width);
-        const label = await card.locator('.blog-card__action b > span').boundingBox();
+        const label = await card
+          .locator('.blog-card__action .blog-card__detail > span')
+          .boundingBox();
         assert.equal(label.width > 1, width === 1360);
         if (width === 390) assert.equal(action.width, action.height);
         assert.ok(clock.x > calendar.x && Math.abs(clock.y - calendar.y) < 1);
         const badge = await card.locator('.site-badge').boundingBox();
         const box = await card.boundingBox();
-        const heading = await card.locator('strong').boundingBox();
+        const heading = await card.locator('h3').boundingBox();
         assert.ok(box.x + box.width - badge.x - badge.width < 24);
         assert.ok(badge.y - box.y < 24);
         assert.ok(heading.x + heading.width <= badge.x);
       } else {
-        const cover = await card.locator('.blog-option-cover').boundingBox();
+        const cover = await card.locator('.media-card__media').boundingBox();
         const badge = await card.locator('.media-card__badges .site-badge').boundingBox();
         assert.ok(Math.abs(cover.x + cover.width - badge.x - badge.width - 12) < 1);
         assert.ok(Math.abs(badge.y - cover.y - 12) < 1);
@@ -922,9 +958,13 @@ test('BlogCard compares three layouts with localized content, generated art and 
   }
   await button(main, 'Featured').click();
   await button(main, 'Fallback').click();
-  await card.locator('.blog-option-cover svg').waitFor();
+  assert.ok(await card.locator('.card-cover img').isHidden());
+  assert.match(
+    await card.locator('.card-cover').evaluate(el => getComputedStyle(el).backgroundImage),
+    /gradient/
+  );
   await button(main, 'ไทย').click();
-  assert.equal(await card.getAttribute('href'), '/screens/thai/');
+  assert.equal(await card.getAttribute('href'), '/th/blog/the-common-language-of-knowledge/');
   await main.getByLabel('Series').check();
   await card.getByText(/2\/5/).waitFor();
   await main.getByLabel('External').check();
@@ -935,14 +975,14 @@ test('BlogCard compares three layouts with localized content, generated art and 
     assert.equal(await page.locator('.blog-options [data-state="' + state + '"]').count(), 3);
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await card.locator('strong').hover();
+  await card.locator('h3').hover();
   const arrow = card.locator('.blog-card__arrow');
   await page.waitForFunction(
     () =>
       getComputedStyle(document.querySelector('.blog-preview .stage.new .blog-card__arrow'))
         .translate === '3px -3px' &&
-      getComputedStyle(document.querySelector('.blog-preview .stage.new .blog-cover-root'))
-        .scale === '1.035'
+      getComputedStyle(document.querySelector('.blog-preview .stage.new .card-cover')).scale ===
+        '1.035'
   );
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await arrow.evaluate(el => getComputedStyle(el).translate), 'none');
@@ -1089,7 +1129,7 @@ test('ItemList transitions reverse on pointer input and skip keyboard and reduce
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const list = page.getByRole('group', { name: 'Inline, Resources' });
   const toggle = list.getByRole('button');
-  const item = list.locator('.item-extra').first();
+  const item = list.locator('[data-card-overflow-item]').nth(1);
   const properties = () =>
     item.evaluate(el =>
       el
@@ -1135,7 +1175,9 @@ test('ItemList variants wrap, place ghost controls and expand independently', as
         assert.ok(await more.evaluate(el => el.classList.contains('site-button--subtle')));
         if (width === 1280) {
           const gap = await more.evaluate(
-            el => el.parentElement.getBoundingClientRect().right - el.getBoundingClientRect().right
+            el =>
+              el.closest('.item-list-demo').getBoundingClientRect().right -
+              el.getBoundingClientRect().right
           );
           assert.equal(gap < 1, variant === 'Pinned');
         }
@@ -1194,7 +1236,7 @@ test('Preview theme selects card and dialog artwork independently of the system'
       await page.emulateMedia({ colorScheme: dark ? 'light' : 'dark' });
       await theme.click();
       if (kind === 'Blog') {
-        await checkCover(main.locator('.stage.new .blog-option img'), dark);
+        await checkCover(main.locator('.stage.new .blog-card img'), dark);
       } else {
         const src = await checkCover(main.locator('.collection-card .card-cover img'), dark);
         await main.locator('.media-card__details').click();
@@ -1310,14 +1352,13 @@ test('Card actions open details on touch screens', async t => {
 });
 
 test('component part links open the corresponding parent example', async t => {
-  const page = await open(t, '/components/DropdownMenu/');
+  const page = await open(t, '/components/Card/');
   await page.goto('/components/MediaContentCard/?mode=new#CardDetailsTemplate');
   await page.waitForURL('**/components/Card/?mode=new#CardDetailsTemplate');
   await page.locator('#CardDetailsTemplate .stage.new').waitFor();
   await page.goto('/components/CardHeader/');
   await page.waitForURL('**/components/Card/');
   for (const [parent, part, count] of [
-    ['DropdownMenu', 'DropdownMenuRadioItem', 14],
     ['Dialog', 'DialogTitle', 8],
     ['Dialog', 'DialogBody', 8],
     ['Dialog', 'DialogFooter', 8],

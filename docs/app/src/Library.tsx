@@ -291,12 +291,6 @@ function Browser({
         {entry.subcomponents && (
           <section className="component-parts">
             <h2>Composition and examples</h2>
-            {entry.id === 'DropdownMenu' && (
-              <p>
-                For choices, use <a href="/components/Select/">Select</a> or a searchable{' '}
-                <a href="/components/Combobox/">Combobox</a>.
-              </p>
-            )}
             {entry.subcomponents.map(part => (
               <details
                 key={part.id}

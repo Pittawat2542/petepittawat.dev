@@ -16,10 +16,7 @@ export function SearchPreview({ sample, state }: { sample: string; state: Librar
   const query = new URLSearchParams({ theme: state.dark ? 'dark' : 'light', example });
   return (
     <div id="comparison" className="stages search-preview">
-      <div
-        style={{ display: 'contents' }}
-        dangerouslySetInnerHTML={{ __html: sample.split('<div class="stage new"')[0] }}
-      />
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: sample }} />
       <div className="stage new">
         <div role="group" aria-label="Search state">
           {examples.map(([id, label]) => (

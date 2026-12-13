@@ -13,10 +13,7 @@ export function ArchivePreview({
   });
   return (
     <div id="comparison" className="stages archive-preview">
-      <div
-        style={{ display: 'contents' }}
-        dangerouslySetInnerHTML={{ __html: sample.split('<div class="stage new"')[0] }}
-      />
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: sample }} />
       <div className="stage new">
         <iframe
           title={toolbarOnly ? 'Archive controls' : 'Interactive project archive'}

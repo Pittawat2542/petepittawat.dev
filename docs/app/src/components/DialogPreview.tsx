@@ -88,7 +88,7 @@ export function DialogPreview({
       title="Research tools"
       cover={
         <img
-          src={`/assets/public/visual/cards/projects/2026-typhoon-si-med-thinking-4b${dark ? '' : '.light'}.webp`}
+          src={`/visual/cards/projects/2026-typhoon-si-med-thinking-4b${dark ? '' : '.light'}.webp`}
           alt=""
         />
       }

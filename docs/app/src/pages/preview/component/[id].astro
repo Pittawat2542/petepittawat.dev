@@ -1,0 +1,199 @@
+---
+import { catalog } from '../../../catalog';
+import { blogSamples } from '../../../components/blogSamples';
+import RevealController from '@/components/common/RevealController.astro';
+import ReadingProgressBar from '@/components/layout/core/ReadingProgressBar.astro';
+import ScrollTop from '@/components/layout/blog/ScrollTop.astro';
+import Container from '@/components/ui/core/Container.astro';
+import Card from '@/components/ui/cards/Card';
+import EditorialPageHero from '@/components/layout/core/EditorialPageHero.astro';
+import PageBackdrop from '@/components/layout/core/PageBackdrop.astro';
+import ArticleBrief from '@/components/layout/blog-post/ArticleBrief.astro';
+import ArticleBody from '@/components/layout/blog-post/ArticleBody.astro';
+import ArticleMeta from '@/components/layout/blog-post/ArticleMeta.astro';
+import ArticleHero from '@/components/layout/blog-post/ArticleHero.astro';
+import ArticleTagList from '@/components/layout/blog-post/ArticleTagList.astro';
+import ArticleRail from '@/components/layout/blog-post/ArticleRail.astro';
+import Toc from '@/components/layout/blog/Toc.astro';
+import { getBlogPostLanguageState, groupBlogPostsByTranslation } from '@/lib/blog-translations';
+import { estimateReadingMetrics } from '@/lib/reading-time';
+import Callout from '@/components/content/Callout';
+import FormattedDate from '@/components/content/FormattedDate';
+import RelatedPosts from '@/components/content/RelatedPosts';
+import Figure from '@/components/mdx/Figure';
+import BlogCover from '@/components/ui/blog/BlogCover';
+import { BlogCoverBackground } from '@/components/ui/blog/BlogCoverBackground';
+import { BlogCoverDecorations } from '@/components/ui/blog/BlogCoverDecorations';
+import { resolveBlogCoverSpec, getBlogCoverCssVariables } from '@/lib/blog-cover';
+import { AuthorList } from '@/components/ui/publication/AuthorList';
+import PublicationMeta from '@/components/ui/publication/PublicationMeta';
+import { paper, project, talk } from '../../../components/records';
+import ProjectCard from '@/components/ui/cards/ProjectCard';
+import TalkCard from '@/components/ui/cards/TalkCard';
+import PublicationCard from '@/components/ui/publication/PublicationCard';
+import { BlogCard } from '@/components/ui/cards/BlogCard';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@fontsource/anuphan/600.css';
+import '@fontsource/krub/400.css';
+import '@fontsource/krub/600.css';
+
+export function getStaticPaths() {
+  return catalog
+    .filter(entry => entry.previewWidth || entry.galleryWidth)
+    .map(({ id }) => ({ params: { id } }));
+}
+const { id } = Astro.params;
+const posts = blogSamples().map(post => ({
+  ...post,
+  data: {
+    ...post.data,
+    lang: post.data.lang === 'th' ? ('th' as const) : ('en' as const),
+    pubDate: new Date(post.data.pubDate),
+    tags: ['AI'],
+  },
+}));
+const english = posts.filter(post => post.data.lang === 'en');
+const current = english.find(post => !post.data.externalUrl);
+const nextPost = english.find(post => post.data.externalUrl);
+if (!current || !nextPost) throw new Error('Expected local and external blog examples');
+const { pubDate, excerpt, title, tags } = current.data;
+const { readingTimeMin } = estimateReadingMetrics(current.body);
+const spec = resolveBlogCoverSpec({ ...current.data, lang: 'en' });
+
+const authors = paper.authors;
+const scrollExample = ['ScrollTop', 'ReadingProgressBar', 'RevealController'].includes(id);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/assets/brand/pete-icon.svg" />
+    <title>{id} preview</title>
+    <script is:inline>
+      document.documentElement.classList.toggle(
+        'light',
+        new URLSearchParams(location.search).get('theme') === 'light'
+      );
+    </script>
+  </head>
+  <body class="page-theme page-theme--blog">
+    <main id="mock" data-viewport={scrollExample ? 360 : undefined}>
+      {scrollExample && (
+        <>
+          <ReadingProgressBar />
+          <p>Scroll to explore the reading controls.</p>
+          {[current, nextPost].map(post => (
+            <section class="reveal grid gap-6 py-6">
+              <h2 class="type-card-title">{post.data.title}</h2>
+              <BlogCover variant="card" {...post.data} lang="en" />
+              <p>{post.data.excerpt}</p>
+            </section>
+          ))}
+        </>
+      )}
+      {id === 'BlogCard' && (
+        <ul>
+          <BlogCard post={current} />
+        </ul>
+      )}
+      {(id === 'ProjectCard' || id === 'CollectionCard') && <ProjectCard item={project} />}
+      {id === 'TalkCard' && <TalkCard item={talk} />}
+      {id === 'PublicationCard' && <PublicationCard item={paper} />}
+      {id === 'Container' && (
+        <Container>
+          <Card>Research tools and evaluation guides</Card>
+        </Container>
+      )}
+      {id === 'EditorialPageHero' && (
+        <EditorialPageHero title="Research" subtitle="Language models and evaluation methods." />
+      )}
+      {id === 'PageBackdrop' && (
+        <div class="relative isolate h-72">
+          <PageBackdrop />
+        </div>
+      )}
+      {id === 'ArticleBrief' && <ArticleBrief excerpt={excerpt} />}
+      {id === 'ArticleMeta' && <ArticleMeta pubDate={pubDate} readingTimeMin={readingTimeMin} />}
+      {id === 'ArticleHero' && (
+        <ArticleHero {...current.data} lang="en" readingTimeMin={readingTimeMin} />
+      )}
+      {id === 'ArticleTagList' && <ArticleTagList tags={tags} />}
+      {id === 'ArticleRail' && (
+        <ArticleRail
+          languageState={getBlogPostLanguageState(current, groupBlogPostsByTranslation(posts))}
+        />
+      )}
+      {id === 'Toc' && <Toc />}
+      {['ArticleRail', 'Toc', 'ArticleBody'].includes(id) && (
+        <ArticleBody>
+          <h2 id="questions">Research questions</h2>
+          <p>What changes when two models answer the same question?</p>
+          <h3 id="evaluation">Evaluation</h3>
+          <p>Compare the results on a small, shared set of examples.</p>
+          <h2 id="results">Results</h2>
+        </ArticleBody>
+      )}
+      {id === 'RelatedPosts' && (
+        <RelatedPosts suggestions={{ mode: 'topic-led', posts: [current, nextPost] }} />
+      )}
+      {id === 'Callout' && (
+        <ArticleBody>
+          <Callout type="tip" title="Tip">
+            Small tests can reveal where models disagree.
+          </Callout>
+        </ArticleBody>
+      )}
+      {id === 'FormattedDate' && <FormattedDate date={pubDate} />}
+      {id === 'Figure' && (
+        <Figure
+          src="/assets/src/content/blog/the-common-language-of-knowledge/cover.png"
+          alt={title}
+          caption={title}
+        />
+      )}
+      {id === 'AuthorList' && (
+        <div>
+          <AuthorList authors={authors} />
+        </div>
+      )}
+      {id === 'PublicationMeta' && (
+        <div class="collection-card__meta flex flex-wrap gap-3">
+          <PublicationMeta item={paper} showType />
+        </div>
+      )}
+      {id === 'BlogCover' && <BlogCover spec={spec} variant="card" />}
+      {['BlogCoverBackground', 'BlogCoverDecorations'].includes(id) && (
+        <div
+          class="blog-cover-root relative isolate aspect-[1200/630] w-full overflow-hidden rounded-xl bg-slate-900 text-white"
+          data-variant="card"
+          style={getBlogCoverCssVariables(spec.theme)}
+        >
+          {id === 'BlogCoverBackground' && <BlogCoverBackground variant="card" />}
+          {id === 'BlogCoverDecorations' && <BlogCoverDecorations spec={spec} variant="card" />}
+        </div>
+      )}
+    </main>
+    {scrollExample && <ScrollTop />}
+    <RevealController />
+    <script>
+      import '@/scripts/scroll-controls';
+      for (const source of document.querySelectorAll<HTMLSourceElement>('picture source'))
+        source.media = document.documentElement.classList.contains('light') ? 'all' : 'not all';
+    </script>
+  </body>
+</html>
+<style>
+  #mock {
+    padding: 1.5rem;
+    display: grid;
+    gap: 1rem;
+    min-height: 10rem;
+    align-content: center;
+    overflow: hidden;
+  }
+  #mock > :global(time) {
+    text-align: center;
+  }
+</style>

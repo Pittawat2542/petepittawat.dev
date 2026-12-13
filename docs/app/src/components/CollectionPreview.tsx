@@ -1,3 +1,5 @@
+import { Picker } from './PreviewControls';
+import { Button } from '@/components/ui/navigation/Button';
 import { useEffect, useRef, useState } from 'react';
 import { createDetails } from '../../../../src/scripts/listing/details';
 import { updateCardPresentation } from '../../../../src/components/ui/cards/cardPresentation';
@@ -32,49 +34,10 @@ export function CollectionPreview({ sample, dark }: { sample: string; dark: bool
       <div className="stage new">
         <div className="collection-controls">
           {kinds.length > 1 && (
-            <div className="size-picker" role="group" aria-label="Content">
-              {kinds.map(name => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={kind === name}
-                  onClick={() => {
-                    setKind(name);
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
+            <Picker label="Content" options={kinds} selected={kind} change={setKind} />
           )}
-          <div className="size-picker" role="group" aria-label="Layout">
-            {layouts.map(name => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={layout === name}
-                onClick={() => {
-                  setLayout(name);
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <div className="size-picker" role="group" aria-label="Card design">
-            {designs.map(name => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={design === name}
-                onClick={() => {
-                  setDesign(name);
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
+          <Picker label="Layout" options={layouts} selected={layout} change={setLayout} />
+          <Picker label="Card design" options={designs} selected={design} change={setDesign} />
           <label>
             <input
               type="checkbox"
@@ -118,8 +81,9 @@ export function CollectionPreview({ sample, dark }: { sample: string; dark: bool
                 <th scope="row">{variant}</th>
                 {states.map(name => (
                   <td key={name}>
-                    <button
-                      className="site-button site-button--subtle site-button--sm"
+                    <Button
+                      variant="subtle"
+                      size="sm"
                       type="button"
                       aria-pressed={state === name && layout === variant}
                       aria-label={variant + ' ' + name}
@@ -129,7 +93,7 @@ export function CollectionPreview({ sample, dark }: { sample: string; dark: bool
                       }}
                     >
                       {name}
-                    </button>
+                    </Button>
                   </td>
                 ))}
               </tr>

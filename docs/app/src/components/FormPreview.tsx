@@ -335,7 +335,15 @@ function Field({
   );
 }
 
-export function FormPreview({ name, library }: { name: Name; library: Library }) {
+export function FormPreview({
+  name,
+  library,
+  detail,
+}: {
+  name: Name;
+  library: Library;
+  detail: boolean;
+}) {
   const input = name === 'Input';
   const mode = inputModes.find(([key]) => key === library.params.get('input'))?.[0] ?? 'default';
   const search = input && (mode === 'search' || mode === 'tag');
@@ -349,8 +357,8 @@ export function FormPreview({ name, library }: { name: Name; library: Library })
   const columns = input ? sizes : variants;
   const initial = search ? (mode === 'tag' ? 'Tag' : 'Rest') : 'Valid';
   return (
-    <div id="comparison" className="stages form-preview">
-      {input && (
+    <div id={detail ? 'comparison' : undefined} inert={!detail} className="stages form-preview">
+      {detail && input && (
         <div className="input-modes">
           <div className="size-picker" role="group" aria-label="Input variant">
             {inputModes.map(([key, label]) => (
@@ -394,90 +402,92 @@ export function FormPreview({ name, library }: { name: Name; library: Library })
           </div>
         );
       })}
-      <div className="extra">
-        <section className="state-sheet new">
-          <div className="state-heading">
-            <h3>{name} states · Approved</h3>
-            {input && mode === 'icons' && (
-              <div className="size-picker" role="group" aria-label="Icons">
-                {variants.map(option => (
-                  <button
-                    key={option}
-                    aria-pressed={option === fieldVariant}
-                    onClick={() => {
-                      setIcons(option);
-                    }}
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
-            )}
-            <button
-              className="reset-demo"
-              onClick={() => {
-                reset(revision + 1);
-                setIcons('Both');
-              }}
-            >
-              Reset
-            </button>
-          </div>
-          <div
-            className="sample"
-            key={mode + revision}
-            style={{ '--columns': columns.length } as CSSProperties}
-          >
-            <div className="state-row">
-              <b>State</b>
-              {columns.map(column => (
-                <div className="state-cell" key={column}>
-                  {column}
+      {detail && (
+        <div className="extra">
+          <section className="state-sheet new">
+            <div className="state-heading">
+              <h3>{name} states · Approved</h3>
+              {input && mode === 'icons' && (
+                <div className="size-picker" role="group" aria-label="Icons">
+                  {variants.map(option => (
+                    <button
+                      key={option}
+                      aria-pressed={option === fieldVariant}
+                      onClick={() => {
+                        setIcons(option);
+                      }}
+                    >
+                      {option}
+                    </button>
+                  ))}
                 </div>
-              ))}
+              )}
+              <button
+                className="reset-demo"
+                onClick={() => {
+                  reset(revision + 1);
+                  setIcons('Both');
+                }}
+              >
+                Reset
+              </button>
             </div>
-            {(search ? [...fields, 'Tag'] : states).map(state => (
-              <div className="state-row" key={state}>
-                <b>{state}</b>
+            <div
+              className="sample"
+              key={mode + revision}
+              style={{ '--columns': columns.length } as CSSProperties}
+            >
+              <div className="state-row">
+                <b>State</b>
                 {columns.map(column => (
-                  <div
-                    key={column}
-                    className="state-cell"
-                    data-preview={state}
-                    data-size={input ? column : undefined}
-                    role="group"
-                    aria-label={column + ', ' + state}
-                  >
-                    <small aria-hidden="true">{column}</small>
-                    {(state === 'At limit' && column !== 'Limited') ||
-                    (state === 'Invalid' && name === 'Label' && column !== 'Required') ? (
-                      '—'
-                    ) : toggle ? (
-                      <Toggle
-                        initial={column === 'On'}
-                        old={false}
-                        disabled={state === 'Disabled'}
-                      />
-                    ) : (
-                      <Field
-                        name={name}
-                        fieldSize={column === 'Small' ? 'sm' : column === 'Large' ? 'lg' : 'md'}
-                        variant={input ? fieldVariant : column}
-                        state={state}
-                      />
-                    )}
+                  <div className="state-cell" key={column}>
+                    {column}
                   </div>
                 ))}
               </div>
-            ))}
-          </div>
-          <p>
-            {search
-              ? 'Start with # to search by tag. Press Escape or use the clear button to reset the query.'
-              : note}
-          </p>
-        </section>
-      </div>
+              {(search ? [...fields, 'Tag'] : states).map(state => (
+                <div className="state-row" key={state}>
+                  <b>{state}</b>
+                  {columns.map(column => (
+                    <div
+                      key={column}
+                      className="state-cell"
+                      data-preview={state}
+                      data-size={input ? column : undefined}
+                      role="group"
+                      aria-label={column + ', ' + state}
+                    >
+                      <small aria-hidden="true">{column}</small>
+                      {(state === 'At limit' && column !== 'Limited') ||
+                      (state === 'Invalid' && name === 'Label' && column !== 'Required') ? (
+                        '—'
+                      ) : toggle ? (
+                        <Toggle
+                          initial={column === 'On'}
+                          old={false}
+                          disabled={state === 'Disabled'}
+                        />
+                      ) : (
+                        <Field
+                          name={name}
+                          fieldSize={column === 'Small' ? 'sm' : column === 'Large' ? 'lg' : 'md'}
+                          variant={input ? fieldVariant : column}
+                          state={state}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <p>
+              {search
+                ? 'Start with # to search by tag. Press Escape or use the clear button to reset the query.'
+                : note}
+            </p>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
