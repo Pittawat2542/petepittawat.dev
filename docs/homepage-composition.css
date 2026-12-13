@@ -258,6 +258,64 @@ footer.wrap img {
 .dark footer.wrap .home img {
   filter: brightness(1.7);
 }
+.utility-footer.wrap nav {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+.utility-footer .home {
+  position: relative;
+}
+/* The lens centers are at x=42 and x=102 in the 124 × 46 Browline mark. */
+.utility-footer .home::before,
+.utility-footer .home::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(33.87% - 2.5px);
+  width: 5px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, var(--bg) 0.8px, transparent 1px), var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.utility-footer .home::after {
+  left: calc(82.26% - 2.5px);
+}
+.utility-footer .home:is(:focus-visible, :active)::before,
+.utility-footer .home:is(:focus-visible, :active)::after {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .utility-footer .home:hover::before,
+  .utility-footer .home:hover::after {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(:has(#pause:checked)) .utility-footer .home:hover::before,
+  body:not(:has(#pause:checked)) .utility-footer .home:hover::after {
+    animation: browline-peek 540ms ease-in-out;
+  }
+}
+@keyframes browline-peek {
+  from {
+    opacity: 0;
+    transform: translateY(1px) scaleY(0.65);
+  }
+  24%,
+  48% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+  64% {
+    transform: scaleY(0.16);
+  }
+  82%,
+  to {
+    transform: none;
+  }
+}
 footer.wrap .identity {
   gap: 12px;
 }

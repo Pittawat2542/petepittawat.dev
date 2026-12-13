@@ -106,7 +106,7 @@ function compose() {
 window.onhashchange = () => {
   if (Object.hasOwn(orders, location.hash.slice(1))) compose();
 };
-for (const logo of document.querySelectorAll('.logo, footer.wrap .home, footer.wrap .up')) {
+for (const logo of document.querySelectorAll('.logo, footer.wrap .home')) {
   logo.onclick = event => {
     event.preventDefault();
     find('.mast .logo').focus({ preventScroll: true });
