@@ -314,17 +314,3 @@
     text-decoration: underline;
   }
 }
-.site-header__actions .home-language {
-  min-width: var(--control-height);
-  padding-inline: var(--space-2);
-}
-@media (width < 1230px) {
-  .home-language + .search-trigger kbd {
-    display: none;
-  }
-}
-@media (width < 420px) {
-  .site-header:has(.home-language) .site-logo__title {
-    display: none;
-  }
-}

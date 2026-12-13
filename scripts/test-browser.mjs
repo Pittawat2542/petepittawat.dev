@@ -1645,7 +1645,7 @@ test('Orbit controls work with the keyboard and pause ambient motion', async t =
 });
 
 test('homepage keeps all four archive links available on touch and uses static localized routes', async t => {
-  const page = await open(t, '/', 1024, { hasTouch: true });
+  const page = await open(t, '/', 1024, { hasTouch: true, locale: 'th-TH' });
   const links = page.locator('#activity .destinations a');
   assert.deepEqual(
     await links.evaluateAll(nodes => nodes.map(a => [a.pathname, getComputedStyle(a).opacity])),
@@ -1662,12 +1662,12 @@ test('homepage keeps all four archive links available on touch and uses static l
     await button.tap();
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
   }
-  await page.locator('.home-language').tap();
-  await page.waitForURL('**/th/');
-  assert.equal(await page.locator('html').getAttribute('lang'), 'th');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await page.locator('#site-header a[hreflang]').count(), 0);
   const staticPage = await open(t, '/th/', 390, { javaScriptEnabled: false });
   assert.equal(await staticPage.locator('#latest-blog .blog-card').count(), 3);
-  assert.equal(await staticPage.locator('.home-language').getAttribute('href'), '/');
+  assert.equal(await staticPage.locator('html').getAttribute('lang'), 'th');
+  assert.equal(await staticPage.locator('#site-header a[hreflang]').count(), 0);
   assert.equal(await staticPage.locator('.interest').count(), 3);
 });
 

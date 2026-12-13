@@ -50,17 +50,6 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
       <NavLinks links={links} activeSection={activeSection} />
 
       <div class="site-header__actions">
-        {path === '/' && (
-          <Button
-            className="home-language"
-            variant="subtle"
-            href={locale === 'th' ? '/' : '/th/'}
-            lang={locale === 'th' ? 'en' : 'th'}
-            hrefLang={locale === 'th' ? 'en' : 'th'}
-          >
-            {locale === 'th' ? 'EN' : 'ไทย'}
-          </Button>
-        )}
         <Button
           id="navbar-search"
           type="button"
