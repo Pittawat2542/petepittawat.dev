@@ -1,0 +1,62 @@
+.mdx-figure,
+.article-body .mdx-figure {
+  margin-block: var(--space-6);
+}
+.mdx-figure img,
+.article-body .mdx-figure img {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  corner-shape: squircle;
+  border: 1px solid var(--border-default);
+}
+.mdx-figure figcaption {
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--type-meta);
+  line-height: var(--leading-body);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.mdx-figure__link {
+  display: block;
+  position: relative;
+  border-radius: var(--radius-card);
+  cursor: zoom-in;
+}
+.mdx-figure__link[data-expanded] {
+  opacity: 0;
+}
+.mdx-figure__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.mdx-figure__link > svg {
+  position: absolute;
+  inset: var(--space-3) var(--space-3) auto auto;
+  box-sizing: content-box;
+  padding: var(--space-2);
+  background: var(--surface-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mdx-figure__link:not(:hover, :focus-visible) > svg {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mdx-figure__link:not(:focus-visible) > svg {
+    transition:
+      opacity var(--motion-duration-fast) ease,
+      transform var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+  .mdx-figure__link:not(:hover, :focus-visible) > svg {
+    transform: translate(-3px, 3px) scale(0.94);
+  }
+}

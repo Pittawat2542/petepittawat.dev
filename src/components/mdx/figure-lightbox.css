@@ -1,0 +1,95 @@
+.site-dialog.figure-lightbox {
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+}
+
+.figure-lightbox .site-button {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--space-3));
+  right: calc(env(safe-area-inset-right) + var(--space-3));
+  z-index: 1;
+  --button-height: 2.75rem;
+  color: var(--brand-on-solid);
+  background: var(--color-overlay-backdrop);
+  border-radius: 50%;
+}
+.figure-lightbox .site-button:hover {
+  color: var(--brand-on-solid);
+  background: var(--brand-dark-canvas);
+}
+
+.figure-lightbox__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+  cursor: zoom-out;
+}
+.figure-lightbox__stage img {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--figure-ratio)));
+  height: auto;
+  max-height: 100cqh;
+  max-width: 100cqw;
+  object-fit: contain;
+}
+
+/* Radix watches the content animation to keep the portal mounted through exit. */
+.site-dialog.figure-lightbox[data-state],
+.site-dialog-overlay:has(+ .figure-lightbox:not([data-motion])) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .figure-lightbox[data-motion][data-state='open'] .site-button {
+    animation: overlay-in var(--motion-duration-fast) ease;
+  }
+  .figure-lightbox[data-motion][data-state='closed'] {
+    animation: figure-return var(--motion-duration-fast) ease;
+  }
+  .figure-lightbox[data-motion][data-state='closed']:has([data-zoomed]),
+  .figure-lightbox[data-motion][data-state='closed'] .site-button {
+    animation: overlay-out var(--motion-duration-fast) ease;
+  }
+
+  /* Zoom writes transform directly. The thumbnail transition owns only translate and scale. */
+  .figure-lightbox[data-motion] .figure-lightbox__stage img:not([data-zoomed]) {
+    transition:
+      translate var(--motion-duration-normal) var(--motion-ease-decelerate),
+      scale var(--motion-duration-normal) var(--motion-ease-decelerate);
+  }
+  .figure-lightbox[data-motion][data-state='closed']
+    .figure-lightbox__stage
+    img:not([data-zoomed]) {
+    transition-duration: var(--motion-duration-fast);
+    translate: var(--thumbnail-offset);
+    scale: var(--thumbnail-scale);
+  }
+  @starting-style {
+    .figure-lightbox[data-motion][data-state='open'] .figure-lightbox__stage img {
+      translate: var(--thumbnail-offset);
+      scale: var(--thumbnail-scale);
+    }
+  }
+}
+
+/* Keep the image opaque until it overlaps the thumbnail again. */
+@keyframes figure-return {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

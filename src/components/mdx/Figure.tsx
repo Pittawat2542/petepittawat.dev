@@ -1,3 +1,5 @@
+import './figure.css';
+import { Maximize2 } from 'lucide-react';
 import { memo, type FC, type ReactNode } from 'react';
 
 interface FigureProps {
@@ -15,9 +17,9 @@ const FigureComponent: FC<FigureProps> = ({ src, alt = '', caption, className = 
   const height = typeof src === 'object' ? src.height : undefined;
 
   return (
-    <>
-      <figure className={`mdx-figure ${className}`.trim()}>
-        {imageSrc && (
+    <figure className={`mdx-figure ${className}`.trim()}>
+      {imageSrc && (
+        <a href={imageSrc} className="mdx-figure__link">
           <img
             src={imageSrc}
             alt={alt}
@@ -26,32 +28,12 @@ const FigureComponent: FC<FigureProps> = ({ src, alt = '', caption, className = 
             loading="lazy"
             decoding="async"
           />
-        )}
-        {caption && <figcaption>{caption}</figcaption>}
-        {children}
-      </figure>
-
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-          .mdx-figure { 
-            margin: 1.5rem 0; 
-          }
-          .mdx-figure img { 
-            width: 100%; 
-            height: auto; 
-            border-radius: 0.75rem; 
-          }
-          .mdx-figure figcaption { 
-            margin-top: 0.5rem; 
-            color: rgb(148 163 184); 
-            font-size: var(--type-body-sm);
-            text-align: center; 
-          }
-        `,
-        }}
-      />
-    </>
+          <Maximize2 size={16} aria-hidden="true" />
+        </a>
+      )}
+      {caption && <figcaption>{caption}</figcaption>}
+      {children}
+    </figure>
   );
 };
 
