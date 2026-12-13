@@ -1,16 +1,19 @@
 .card-details-modal {
+  --dialog-width: 52rem;
   --details-inset: clamp(1rem, 4vw, 1.5rem);
-  display: flex;
-  flex-direction: column;
   max-height: 86dvh;
-  overflow-y: auto;
   overflow-wrap: anywhere;
   text-align: start;
   color: var(--text-primary);
   font-family: var(--font-body);
 }
 
+.card-details-sections {
+  display: contents;
+}
+
 .card-details-modal > header {
+  display: block;
   position: relative;
   padding: clamp(5rem, 16dvh, 9rem) var(--details-inset) 0;
 }
@@ -20,7 +23,7 @@
   padding-bottom: var(--space-3);
 }
 
-.card-details-modal:has(.publication-byline) > .card-details-modal__body {
+.card-details-modal:has(.publication-byline) .card-details-modal__body {
   padding-top: var(--space-2);
 }
 
@@ -77,13 +80,11 @@
   min-height: min(6rem, 18dvh);
   gap: var(--space-4);
   padding: 0.875rem var(--details-inset) var(--details-inset);
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .card-details-modal__tags,
-.card-details-modal > footer,
-.card-details-modal > footer > div {
+.card-details-modal footer,
+.card-details-modal footer > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -113,30 +114,24 @@
   min-width: 0;
 }
 
-.card-details-modal > footer {
+.card-details-modal footer {
   padding: 0.875rem var(--details-inset);
-  border-top: 1px solid var(--border-default);
-  justify-content: space-between;
   max-height: 30dvh;
   overflow-y: auto;
 }
 
-.card-details-modal > :is(header, footer) {
-  flex: none;
-}
-
-.card-details-modal > footer > div {
+.card-details-modal footer > div {
   min-width: 0;
 }
 
-.card-details-modal > footer .site-button {
+.card-details-modal footer .site-button {
   min-height: 2.375rem;
   padding-inline: 0.875rem;
 }
 
 /* Let long titles and actions scroll with the body on short screens. */
 @media (max-height: 36rem) {
-  .card-details-modal > :is(.card-details-modal__body, footer) {
+  .card-details-modal :is(.card-details-modal__body, footer) {
     overflow: visible;
     max-height: none;
     flex: none;

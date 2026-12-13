@@ -5,6 +5,5 @@
 
 export * from './useSearchData';
 export * from './useRecentSearches';
-export * from './useKeyboardShortcut';
 export * from './useSearchFiltering';
 export * from './useSearchNavigation';

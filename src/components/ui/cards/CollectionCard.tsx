@@ -127,7 +127,6 @@ export default function CollectionCard({
       {children}
       <CardDetailsTemplate
         accent={accent}
-        cover={cover}
         tags={tags}
         title={title}
         metadata={detailsMetadata}

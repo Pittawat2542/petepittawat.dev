@@ -1,8 +1,13 @@
 import { Separator } from '@/components/ui/core/separator';
 import { Button } from '@/components/ui/navigation/Button';
-import { Dialog } from '@/components/ui/core/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogBody,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/core/dialog';
 import type { FC } from 'react';
-import { SearchDialogContent } from '@/components/search/SearchDialogContent';
 import { SearchEmptyState } from '@/components/search/SearchEmptyState';
 import { SearchHeader } from '@/components/search/SearchHeader';
 import { SearchResultList } from '@/components/search/SearchResultList';
@@ -72,7 +77,18 @@ const SearchModalComponent: FC<SearchModalProps> = ({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <SearchTriggers hideTriggers={hideTriggers} />
-      <SearchDialogContent onClose={restoreFocus}>
+      <DialogContent
+        className="search-modal"
+        onCloseAutoFocus={event => {
+          event.preventDefault();
+          restoreFocus();
+        }}
+      >
+        <DialogTitle className="sr-only">Site Search</DialogTitle>
+        <DialogDescription className="sr-only">
+          Type to search posts, projects, publications, talks, and pages. Use arrow keys to navigate
+          results.
+        </DialogDescription>
         <SearchHeader
           fieldProps={{
             ref: inputRef,
@@ -95,7 +111,7 @@ const SearchModalComponent: FC<SearchModalProps> = ({
           onClearRecent={clearRecent}
         />
         <Separator />
-        <div className="search-modal__content" role="presentation">
+        <DialogBody className="search-modal__content" role="presentation">
           {failed ? (
             <p role="alert" className="p-6 text-white">
               Search could not load.{' '}
@@ -129,21 +145,18 @@ const SearchModalComponent: FC<SearchModalProps> = ({
               }}
             />
           )}
-        </div>
+        </DialogBody>
         {loaded && (
-          <>
-            <Separator />
-            <SearchFooter
-              resultCount={hasQuery ? filtered.length : 0}
-              visibleCount={visibleResults.length}
-              {...(hasMore && { onShowMore: showMore })}
-              hasQuery={hasQuery}
-              isTagSearch={isTagSearch}
-              tagCount={tagSuggestions.length}
-            />
-          </>
+          <SearchFooter
+            resultCount={hasQuery ? filtered.length : 0}
+            visibleCount={visibleResults.length}
+            {...(hasMore && { onShowMore: showMore })}
+            hasQuery={hasQuery}
+            isTagSearch={isTagSearch}
+            tagCount={tagSuggestions.length}
+          />
         )}
-      </SearchDialogContent>
+      </DialogContent>
     </Dialog>
   );
 };

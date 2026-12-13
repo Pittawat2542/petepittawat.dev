@@ -7,14 +7,8 @@
 import type { SearchItemType } from './types';
 import { ensureAllTypes, getActiveSearchLocale } from './utils';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SEARCH_OPEN_EVENT } from '@/scripts/openSearch';
-import {
-  useSearchData,
-  useRecentSearches,
-  useKeyboardShortcut,
-  useSearchFiltering,
-  useSearchNavigation,
-} from './hooks';
+import { SEARCH_OPEN_EVENT, searchReturnTarget } from '@/scripts/openSearch';
+import { useSearchData, useRecentSearches, useSearchFiltering, useSearchNavigation } from './hooks';
 
 const resultBatchSize = 50;
 
@@ -50,22 +44,6 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
     if (openKey !== undefined) setOpen(true);
   }, [openKey]);
 
-  useEffect(() => {
-    const openRequestedSearch = () => {
-      rememberOpener();
-      delete document.documentElement.dataset['searchRequested'];
-      setOpen(true);
-    };
-
-    window.addEventListener(SEARCH_OPEN_EVENT, openRequestedSearch);
-    if (document.documentElement.dataset['searchRequested'] === 'true') {
-      openRequestedSearch();
-    }
-    return () => {
-      window.removeEventListener(SEARCH_OPEN_EVENT, openRequestedSearch);
-    };
-  }, [rememberOpener]);
-
   // Focused hooks for each responsibility
   const { items, loaded, failed, retry } = useSearchData(open);
   const { recent, saveRecent, clearRecent } = useRecentSearches(open);
@@ -74,22 +52,6 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
     query,
     typeFilter,
     activeLocale
-  );
-
-  // Keyboard shortcut: Cmd/Ctrl+K to open search
-  useKeyboardShortcut(
-    'k',
-    () => {
-      rememberOpener();
-      setOpen(true);
-      setTimeout(() => {
-        const el = document.querySelector(
-          'input[aria-label="Universal search"]'
-        ) as HTMLInputElement | null;
-        el?.focus();
-      }, 0);
-    },
-    { ctrl: true, meta: true }
   );
 
   // Handle item selection
@@ -106,6 +68,25 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
   const visibleResults = loaded && query.trim() ? filtered.slice(0, visibleLimit) : [];
   const { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
     useSearchNavigation(visibleResults, handleItemSelected);
+
+  // The header handles both Ctrl/Cmd+K and search button clicks.
+  useEffect(() => {
+    const openRequestedSearch = () => {
+      if (searchReturnTarget) opener.current = searchReturnTarget;
+      else rememberOpener();
+      delete document.documentElement.dataset['searchRequested'];
+      setOpen(true);
+      inputRef.current?.focus();
+    };
+
+    window.addEventListener(SEARCH_OPEN_EVENT, openRequestedSearch);
+    if (document.documentElement.dataset['searchRequested'] === 'true') {
+      openRequestedSearch();
+    }
+    return () => {
+      window.removeEventListener(SEARCH_OPEN_EVENT, openRequestedSearch);
+    };
+  }, [rememberOpener, inputRef]);
 
   const resetResults = useCallback(() => {
     setVisibleLimit(resultBatchSize);

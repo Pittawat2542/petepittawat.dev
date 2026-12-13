@@ -2,7 +2,6 @@
  * Search components
  */
 export { default as RecentSearches } from './RecentSearches';
-export { default as SearchDialogContent } from './SearchDialogContent';
 export { default as SearchEmptyState } from './SearchEmptyState';
 export { default as SearchFilterChips } from './SearchFilterChips';
 export { default as SearchHeader } from './SearchHeader';

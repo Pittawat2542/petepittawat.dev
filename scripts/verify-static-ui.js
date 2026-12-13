@@ -104,7 +104,9 @@ export default async function verifyStaticUi(page) {
       await trigger.focus();
       await trigger.press('Enter');
       const dialog = page.locator('[data-listing-dialog]');
-      assert(await dialog.evaluate(el => el.open), 'keyboard activation did not open details');
+      const close = dialog.getByRole('button', { name: 'Close details' });
+      await close.and(page.locator(':focus')).waitFor();
+      assert(await dialog.isVisible(), 'keyboard activation did not open details');
       assert(
         (await trigger.getAttribute('aria-controls')) === (await dialog.getAttribute('id')),
         'trigger references the wrong dialog'
@@ -114,11 +116,11 @@ export default async function verifyStaticUi(page) {
         'trigger does not reflect open state'
       );
       assert(
-        await dialog.locator('[data-close-details]').evaluate(el => el === document.activeElement),
+        await close.evaluate(el => el === document.activeElement),
         'close button did not receive focus'
       );
       assert(
-        (await page.evaluate(() => document.documentElement.style.overflow)) === 'hidden',
+        (await page.evaluate(() => getComputedStyle(document.body).overflow)) === 'hidden',
         'page scroll was not locked'
       );
       await page.keyboard.press('Escape');
@@ -126,21 +128,24 @@ export default async function verifyStaticUi(page) {
         el => el.getAttribute('aria-expanded') === 'false',
         await trigger.elementHandle()
       );
-      assert(!(await dialog.evaluate(el => el.open)), 'Escape did not close details');
+      await dialog.waitFor({ state: 'detached' });
+      await trigger.and(page.locator(':focus')).waitFor();
       assert(await trigger.evaluate(el => el === document.activeElement), 'focus was not restored');
       assert(
         (await trigger.getAttribute('aria-expanded')) === 'false',
         'closed state was not restored'
       );
       assert(
-        (await page.evaluate(() => document.documentElement.style.overflow)) === '',
+        (await page.evaluate(() => getComputedStyle(document.body).overflow)) !== 'hidden',
         'scroll lock leaked after close'
       );
       await trigger.click();
-      await dialog.locator('[data-close-details]').click();
+      await close.click();
+      await dialog.waitFor({ state: 'detached' });
       await trigger.click();
+      await close.waitFor();
       await page.mouse.click(2, 2);
-      assert(!(await dialog.evaluate(el => el.open)), 'backdrop did not dismiss details');
+      await dialog.waitFor({ state: 'detached' });
       const link = page.locator('[data-listing-item] a:not([data-details-trigger])').first();
       const canceled = await link.evaluate(el => {
         let prevented;
@@ -156,14 +161,14 @@ export default async function verifyStaticUi(page) {
         return prevented;
       });
       assert(canceled === false, 'resource link was intercepted by the dialog controller');
-      assert(!(await dialog.evaluate(el => el.open)), 'resource link opened details');
+      assert(!(await dialog.isVisible()), 'resource link opened details');
       const card = page.locator('[data-featured-list] .media-card');
       assert(!(await card.getAttribute('role')), 'interactive resources nested inside a button');
       assert(!(await card.locator('a[data-details-trigger]').count()), 'resource opens a dialog');
       const details = card.getByRole('button', { name: /^View details/i });
       assert(await details.isVisible(), 'missing explicit details button');
       await details.press('Space');
-      assert(await dialog.evaluate(el => el.open), 'Space did not open details');
+      await close.waitFor();
       await page.keyboard.press('Escape');
     });
   }
@@ -174,9 +179,12 @@ export default async function verifyStaticUi(page) {
       .first()
       .getAttribute('id');
     await page.goto(`${origin}/publications/?q=unmatched#${id}`);
+    const dialog = page.locator('[data-listing-dialog]');
+    await dialog.waitFor();
     assert(
-      await page.locator('[data-listing-dialog]').evaluate(el => el.open),
-      'deep link did not open details'
+      (await dialog.locator('h3').innerText()) ===
+        (await page.locator(`[id="${id}"] h3`).first().innerText()),
+      'deep link opened the wrong details'
     );
     assert(
       await page.locator(`[id="${id}"]`).isVisible(),

@@ -1,21 +1,45 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { ComponentProps } from 'react';
 import { cn } from '../../../lib/utils';
+import { Button } from '../navigation/Button';
+import { X } from 'lucide-react';
 import '../../../styles/components/dialog-surface.css';
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
-const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
-function DialogOverlay({ className, ...props }: ComponentProps<typeof DialogPrimitive.Overlay>) {
+export function DialogHeader({
+  className,
+  children,
+  closeLabel = 'Close',
+  ...props
+}: ComponentProps<'header'> & { closeLabel?: string | false }) {
   return (
-    <DialogPrimitive.Overlay
-      data-slot="dialog-overlay"
-      className={cn('site-dialog-overlay', className)}
-      {...props}
-    />
+    <header className={cn('dialog-header', className)} {...props}>
+      {children}
+      {closeLabel && (
+        <DialogClose asChild>
+          <Button
+            type="button"
+            variant="subtle"
+            aria-label={closeLabel}
+            title={closeLabel + ' (Esc)'}
+          >
+            <X size={16} aria-hidden="true" />
+          </Button>
+        </DialogClose>
+      )}
+    </header>
   );
+}
+
+export function DialogBody({ className, ...props }: ComponentProps<'div'>) {
+  return <div className={cn('dialog-body', className)} {...props} />;
+}
+
+export function DialogFooter({ className, ...props }: ComponentProps<'footer'>) {
+  return <footer className={cn('dialog-footer', className)} {...props} />;
 }
 
 function DialogContent({
@@ -24,8 +48,8 @@ function DialogContent({
   ...props
 }: ComponentProps<typeof DialogPrimitive.Content>) {
   return (
-    <DialogPortal>
-      <DialogOverlay />
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay data-slot="dialog-overlay" className="site-dialog-overlay" />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn('site-dialog no-hover-lift focus-visible:outline-none', className)}
@@ -33,20 +57,12 @@ function DialogContent({
       >
         {children}
       </DialogPrimitive.Content>
-    </DialogPortal>
+    </DialogPrimitive.Portal>
   );
 }
 
-const DialogHeader = ({ className, ...props }: ComponentProps<'div'>) => (
-  <div className={cn('flex flex-col space-y-2 text-left', className)} {...props} />
-);
 function DialogTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>) {
-  return (
-    <DialogPrimitive.Title
-      className={cn('text-lg leading-none font-semibold tracking-tight', className)}
-      {...props}
-    />
-  );
+  return <DialogPrimitive.Title className={cn('dialog-title', className)} {...props} />;
 }
 
 function DialogDescription({
@@ -61,12 +77,4 @@ function DialogDescription({
   );
 }
 
-export {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-};
+export { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose };

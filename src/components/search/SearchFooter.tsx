@@ -1,3 +1,4 @@
+import { DialogFooter } from '@/components/ui/core/dialog';
 import { Button } from '@/components/ui/navigation/Button';
 import type { FC } from 'react';
 import { memo } from 'react';
@@ -23,7 +24,7 @@ const SearchFooterComponent: FC<SearchFooterProps> = ({
   const showTagCount = isTagSearch && resultCount === 0;
 
   return (
-    <footer className="search-modal__footer" aria-label="Search navigation help">
+    <DialogFooter className="search-modal__footer" aria-label="Search navigation help">
       <div className="hidden flex-wrap items-center gap-4 sm:flex">
         <span className="flex items-center gap-2">
           <kbd className="type-micro inline-flex h-5 items-center justify-center rounded border border-white/10 bg-white/5 px-2 font-mono font-medium text-white/70">
@@ -65,7 +66,7 @@ const SearchFooterComponent: FC<SearchFooterProps> = ({
                 : `${resultCount} ${resultCount === 1 ? 'result' : 'results'}`)}
         </span>
       </div>
-    </footer>
+    </DialogFooter>
   );
 };
 

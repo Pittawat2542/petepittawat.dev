@@ -79,7 +79,7 @@ function initListing(root: HTMLElement) {
         ? 'instant'
         : 'smooth',
     });
-    if (root.dataset['kind'] === 'publications') details?.open(node);
+    if (root.dataset['kind'] === 'publications') void details?.open(node);
   }
 
   function restore() {

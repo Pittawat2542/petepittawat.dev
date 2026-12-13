@@ -1283,14 +1283,31 @@ test('Search and listing dialogs blur the backdrop and dismiss on outside clicks
   const details = page.locator('[data-listing-dialog]');
   await details.waitFor();
   assert.equal(
-    await details.evaluate(el => getComputedStyle(el, '::backdrop').backdropFilter),
+    await page.locator('.site-dialog-overlay').evaluate(el => getComputedStyle(el).backdropFilter),
     'blur(14px)'
   );
   await details.locator('h3').click();
   assert.ok(await details.isVisible());
   await page.mouse.click(10, 10);
   await details.waitFor({ state: 'hidden' });
-  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await trigger.and(page.locator(':focus')).waitFor();
+});
+
+test('search takes over from card details and returns focus to the card', async t => {
+  const page = await open(t, '/projects/');
+  const trigger = page.locator('button[data-details-trigger]:visible').first();
+  for (let i = 0; i < 2; i++) {
+    await trigger.click();
+    await page.getByRole('button', { name: 'Close details' }).and(page.locator(':focus')).waitFor();
+    await page.keyboard.press('Control+k');
+    await page
+      .getByRole('combobox', { name: 'Universal search' })
+      .and(page.locator(':focus'))
+      .waitFor();
+    assert.equal(await page.getByRole('dialog').count(), 1);
+    await page.keyboard.press('Escape');
+    await trigger.and(page.locator(':focus')).waitFor();
+  }
 });
 
 test('detail dialogs restore focus and survive reopening during exit', async t => {
@@ -1298,20 +1315,18 @@ test('detail dialogs restore focus and survive reopening during exit', async t =
   const trigger = page.locator('button[data-details-trigger]:visible').first();
   await trigger.click();
   const dialog = page.locator('[data-listing-dialog]');
-  assert.equal(
-    await dialog.evaluate(el => getComputedStyle(el).transitionDuration.split(', ')[1]),
-    '0.24s'
-  );
-  await dialog.evaluate(el => el.close());
-  await trigger.focus();
-  await trigger.press('Enter');
+  await dialog.getByRole('button', { name: 'Close details' }).waitFor();
+  assert.equal(await dialog.evaluate(el => getComputedStyle(el).animationName), 'dialog-in');
+  await page.keyboard.press('Escape');
+  await page.locator('[data-listing-dialog][data-state="closed"]').waitFor();
+  // Trigger the next request while the outgoing overlay still captures pointer events.
+  await trigger.evaluate(el => el.click());
+  await page.locator('[data-listing-dialog][data-state="open"]').waitFor();
   await dialog.evaluate(el => Promise.allSettled(el.getAnimations().map(a => a.finished)));
   assert.ok(await dialog.locator('h3').first().isVisible());
   await page.keyboard.press('Escape');
-  await page
-    .locator('[data-listing-dialog] [data-dialog-content]:empty')
-    .waitFor({ state: 'attached' });
-  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await dialog.waitFor({ state: 'detached' });
+  await trigger.and(page.locator(':focus')).waitFor();
 });
 
 test('Select sorts topics and marks the active listing option', async t => {

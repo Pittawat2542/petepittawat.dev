@@ -2,6 +2,9 @@ export { ItemList } from './ItemList';
 export { Badge } from './badge';
 export {
   Dialog,
+  DialogHeader,
+  DialogBody,
+  DialogFooter,
   DialogClose,
   DialogContent,
   DialogDescription,

@@ -16,3 +16,5 @@ declare module '/@react-refresh' {
 
   export default RefreshRuntime;
 }
+
+declare module 'astro:scripts/before-hydration.js';
