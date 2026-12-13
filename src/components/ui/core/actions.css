@@ -1,9 +1,9 @@
 /* Buttons and static badges share a primary fill. Only buttons have interaction states. */
 .site-button {
-  --action-shadow: 0 4px 10px -3px rgb(3 12 35 / 28%), 0 2px 4px -2px rgb(3 12 35 / 20%);
+  --action-shadow: 0 4px 12px -4px rgb(3 12 35 / 18%);
   transition:
-    translate var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle),
+    translate var(--motion-duration-fast) ease-out,
+    box-shadow var(--motion-duration-fast) ease,
     scale var(--motion-duration-normal) var(--motion-spring-default),
     color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle),
     background-color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle);
@@ -26,9 +26,7 @@
       [data-preview='pressed']
     ):not(:where(:disabled, [aria-disabled='true'], [data-preview='disabled']))
 ) {
-  --action-shadow:
-    0 6px 16px -5px color-mix(in srgb, var(--brand-primary) 65%, transparent),
-    0 2px 4px -2px rgb(3 12 35 / 30%);
+  --action-shadow: 0 6px 16px -5px color-mix(in srgb, var(--brand-primary) 40%, transparent);
   --action-opacity: calc(100% - var(--button-transparency, 32%));
   --action-color: var(--badge-solid, var(--brand-primary));
   --action-fill: color-mix(in oklab, var(--action-color) 88%, black);
@@ -69,7 +67,7 @@
   ):not(:active, :disabled, [aria-disabled='true']) {
   box-shadow: var(--action-shadow);
   @media (prefers-reduced-motion: no-preference) {
-    translate: 0 var(--action-lift, -2px);
+    translate: 0 var(--action-lift, calc(-1 * var(--motion-hover-lift)));
   }
 }
 :is(.site-button--primary, .site-button--soft):is(
@@ -114,10 +112,10 @@
 /* Keep the bottom edge clickable while the surface rises. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(a, button, span).site-button::after {
-    transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
+    transition: translate var(--motion-duration-fast) ease-out;
   }
   :is(a, button, span).site-button:hover:not(:active)::after {
-    translate: 0 2px;
+    translate: 0 var(--motion-hover-lift);
   }
   :is(a, button, span).site-button:active::after {
     transition-duration: var(--motion-duration-press);

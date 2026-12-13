@@ -66,6 +66,7 @@
 
   /* Motion. Keep the design values available to the offline CSS exporter. */
   --motion-time-press: 90ms;
+  --motion-hover-lift: 3px;
   --motion-time-fast: 150ms;
   --motion-time-normal: 240ms;
   --motion-time-slow: 300ms;

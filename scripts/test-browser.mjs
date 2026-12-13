@@ -109,7 +109,7 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
     const rest = await state(button);
     await button.hover();
     const hover = await state(button);
-    assert.equal(hover.y, rest.y - 2);
+    assert.equal(hover.y, rest.y - 3);
     assert.notEqual(hover.shadow, 'none');
     await page.mouse.down();
     const pressed = await state(button);
@@ -141,10 +141,16 @@ test('article tags are navigable links and card badges are static labels', async
     const style = getComputedStyle(el);
     return [style.translate, style.boxShadow, style.backgroundColor];
   }
+  await linked.scrollIntoViewIfNeeded();
+  const top = (await linked.boundingBox()).y;
   const rest = await linked.evaluate(feedback);
   await linked.hover();
   const hover = await linked.evaluate(feedback);
-  assert.equal(hover[0], '0px -2px');
+  // The tag travels with the hero card, so measure their combined movement.
+  await linked.evaluate(async el => {
+    await Promise.all(el.closest('.card-surface').getAnimations().map(a => a.finished));
+  });
+  assert.equal((await linked.boundingBox()).y, top - 3);
   assert.notEqual(hover[1], 'none');
   assert.notEqual(hover[2], rest[2]);
   const destination = await linked.getAttribute('href');
@@ -759,7 +765,32 @@ test('Generated card covers retain a fallback without JavaScript when images fai
   }
 });
 
-test('Linked cards and nested actions use the input hover tint and focus border', async t => {
+test('Linked cards lift on hover in both themes and settle on press', async t => {
+  const page = await open(t, '/', 1440, { reducedMotion: 'no-preference' });
+  const card = page.locator('a.card-surface').first();
+  const position = () =>
+    card.evaluate(async el => {
+      await Promise.all(el.getAnimations().map(animation => animation.finished));
+      return el.getBoundingClientRect().top;
+    });
+  await card.scrollIntoViewIfNeeded();
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate(theme => {
+      document.documentElement.classList.remove('dark', 'light');
+      document.documentElement.classList.add(theme);
+    }, theme);
+    const top = await position();
+    await card.hover();
+    assert.equal(await position(), top - 3);
+    await page.mouse.down();
+    assert.equal(await position(), top);
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    assert.equal(await position(), top);
+  }
+});
+
+test('Linked cards and nested actions gain a shadow without movement under reduced motion', async t => {
   const page = await open(t, '/blog/');
   for (const route of ['/blog/', '/projects/']) {
     if (route !== '/blog/') await page.goto(route);
@@ -777,7 +808,8 @@ test('Linked cards and nested actions use the input hover tint and focus border'
     const hover = await appearance();
     assert.notEqual(hover.fill, rest.fill);
     assert.notEqual(hover.border, rest.border);
-    assert.equal(hover.shadow, 'none');
+    assert.notEqual(hover.shadow, rest.shadow);
+    assert.equal(await card.evaluate(el => getComputedStyle(el).translate), 'none');
     await page.mouse.move(1, 1);
     await target.focus();
     assert.deepEqual(await appearance(), { ...rest, border: hover.border });
