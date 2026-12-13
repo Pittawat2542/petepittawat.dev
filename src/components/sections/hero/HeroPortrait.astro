@@ -1,83 +1,576 @@
 ---
 import { Image } from 'astro:assets';
+import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import profileImage from '@/assets/images/profile.jpg';
-import HeroAspectOrbit from '@/components/sections/hero/HeroAspectOrbit.astro';
-import HeroGalaxy from '@/components/sections/hero/HeroGalaxy.astro';
+import mark from '@/assets/images/browline.svg';
+interface Props {
+  th: boolean;
+}
+const { th } = Astro.props;
+// Seed the star field once per render so both locales use the same sky.
+let seed = 371;
+function random() {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+}
+const stars = Array.from({ length: 100 }, (_, i) => {
+  const angle = random() * Math.PI * 2,
+    distance = 125 + random() * 52;
+  return {
+    cx: (180 + Math.cos(angle) * distance).toFixed(2),
+    cy: (180 + Math.sin(angle) * distance).toFixed(2),
+    r: (0.45 + random() * 1.15).toFixed(2),
+    fill: ['var(--ice)', 'var(--violet)', 'var(--sky)', 'var(--spark)'][i % 4],
+    opacity: (0.24 + random() * 0.48).toFixed(2),
+    delay: i % 7 === 0 ? (-random() * 3).toFixed(2) + 's' : undefined,
+  };
+});
 ---
 
-<div class="relative order-first flex w-full max-w-[22rem] flex-col items-center self-center py-5 md:order-none md:col-start-2 md:row-start-1 md:max-w-[27rem] md:justify-self-center md:py-2">
-  <div class="hero-avatar group relative mx-auto w-full max-w-[9rem] overflow-visible md:mx-0 md:max-w-[20.8rem]">
-    <HeroGalaxy />
-    <HeroAspectOrbit />
+<div class="art orbit">
+  <div class="portrait">
     <Image
       src={profileImage}
       alt="Pittawat (Pete) Taveekitworachai"
       loading="eager"
       fetchpriority="high"
-      decoding="async"
-      widths={[224, 384, 448, 640]}
-      sizes="(min-width: 768px) 20.8rem, 9rem"
-      class="hero-avatar__image avatar-round no-cv relative mx-auto w-full max-w-[9rem] object-cover ring-2 ring-[color:var(--white)]/15 group-hover:ring-[color:var(--accent)]/60 md:mx-0 md:max-w-[20.8rem]"
+      widths={[160, 224, 384, 448, 640]}
+      sizes="(max-width:519px) 30vw, (max-width:1000px) 24vw, 270px"
+      class="photo hero-avatar__image"
     />
+    <img class="shades" src={mark.src} alt="" />
   </div>
+  <svg class="field" viewBox="0 0 360 360" aria-hidden="true">
+    <defs>
+      <linearGradient id="prism">
+        <stop stop-color="var(--violet)" />
+        <stop offset=".32" stop-color="var(--ice)" />
+        <stop offset=".55" stop-color="white" />
+        <stop offset=".75" stop-color="var(--ice)" />
+        <stop offset="1" stop-color="var(--sky)" />
+      </linearGradient>
+      <radialGradient id="moon" cx=".28" cy=".22" r=".8">
+        <stop stop-color="white" />
+        <stop offset=".28" stop-color="var(--ice)" />
+        <stop offset=".78" stop-color="var(--sky)" />
+        <stop offset="1" stop-color="#272474" />
+      </radialGradient>
+      <path id="glint" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9" />
+    </defs>
+    <g>
+      {stars.map(({ cx, cy, r, fill, opacity, delay }) => (
+        <circle
+          {cx}
+          {cy}
+          {r}
+          {fill}
+          {opacity}
+          class={delay ? 'flash' : undefined}
+          style={delay ? { '--delay': delay } : undefined}
+        />
+      ))}
+    </g>
+    <g class="spin reverse" fill="none" stroke="var(--sky)">
+      <circle
+        cx="180"
+        cy="180"
+        r="146"
+        stroke-dasharray=".6 5.3"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        opacity=".55"
+      />
+      <circle cx="180" cy="180" r="158" stroke-dasharray="54 32 3 90 120 58" opacity=".35" />
+      <circle cx="180" cy="180" r="131" stroke-dasharray="95 12 10 100" opacity=".6" />
+    </g>
+    <g class="spin">
+      <circle cx="106" cy="54" r="7" fill="url(#moon)" />
+      <circle cx="271" cy="295" r="5" fill="var(--gold)" />
+      <circle cx="29" cy="133" r="3.5" fill="var(--violet)" />
+      <circle cx="150" cy="309" r="4" fill="var(--ice)" />
+    </g>
+    <g fill="var(--spark)">
+      <use href="#glint" x="57" y="94" class="flash" />
+      <use href="#glint" x="323" y="234" class="flash" style="--delay: -1.7s" />
+      <use href="#glint" x="123" y="323" class="flash" style="--delay: -2.5s" />
+    </g>
+  </svg>
+  <svg class="back" viewBox="0 0 360 360" aria-hidden="true">
+    <g transform="rotate(-24 180 180)" fill="none" stroke="url(#prism)">
+      <ellipse cx="180" cy="180" rx="179" ry="82" stroke-width="1.6" />
+      <ellipse cx="180" cy="180" rx="172" ry="77" opacity=".65" />
+    </g>
+  </svg>
+  <svg class="front" viewBox="0 0 360 360" aria-hidden="true">
+    <g transform="rotate(-24 180 180)" fill="none">
+      <path
+        id="arc"
+        d="M1 180A179 82 0 0 0 359 180"
+        stroke="url(#prism)"
+        stroke-width="2"
+        pathLength="400"
+      />
+      <use href="#arc" stroke-width="6" opacity=".35" style="filter: blur(3px)" />
+      <path d="M8 180A172 77 0 0 0 352 180" stroke="url(#prism)" opacity=".75" />
+      <use
+        href="#arc"
+        stroke="white"
+        stroke-width="2"
+        class="comet"
+        stroke-linecap="round"
+        stroke-dasharray="13 387"
+        stroke-dashoffset="-120"
+      />
+    </g>
+  </svg>
+  <button
+    type="button"
+    class={buttonVariants({ variant: 'subtle', className: 'face' })}
+    aria-label={th ? 'สลับแว่นตาโลโก้ของพีท' : 'Toggle Pete’s Browline logo glasses'}
+    aria-pressed="false"
+  ></button>
+  <button
+    type="button"
+    class={buttonVariants({ variant: 'subtle', className: 'star' })}
+    aria-label={th ? 'เปลี่ยนสีท้องฟ้า' : 'Change the sky colors'}
+  >
+    <svg viewBox="0 0 60 60" aria-hidden="true">
+      <path
+        class="shine"
+        fill="var(--gold)"
+        d="M30 7Q32 27 49 30Q32 33 30 53Q28 33 11 30Q28 27 30 7Z"
+      />
+      <path fill="white" d="M30 17Q31 29 40 30Q31 31 30 43Q29 31 20 30Q29 29 30 17" />
+      <use href="#glint" x="46" y="11" fill="var(--ice)" class="flash" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class={buttonVariants({ variant: 'subtle', className: 'planet' })}
+    aria-label={th ? 'สลับการปล่อยจรวด' : 'Toggle rocket launch'}
+    aria-pressed="false"
+  >
+    <svg viewBox="0 0 60 60" aria-hidden="true">
+      <defs>
+        <radialGradient id="saturn" cx=".3" cy=".18" r=".86">
+          <stop stop-color="#f7e6c4" />
+          <stop offset=".4" stop-color="#e1ad79" />
+          <stop offset=".75" stop-color="#bf7880" />
+          <stop offset="1" stop-color="#745d8b" />
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-23 30 30)">
+        <ellipse cx="30" cy="30" rx="28" ry="7" stroke="#dbac96" fill="none" stroke-width="3" />
+        <circle cx="30" cy="30" r="17" fill="url(#saturn)" />
+        <path d="M2 30a28 7 0 0 0 56 0" stroke="#f6dfbf" fill="none" stroke-width="3" />
+        <path d="M15 22q15 7 30 0" stroke="#fff" opacity=".45" fill="none" stroke-width="2" />
+      </g>
+    </svg>
+  </button>
+  <svg class="ship" viewBox="0 0 48 48" aria-hidden="true">
+    <g transform="rotate(41 24 24)" stroke-linejoin="round">
+      <path fill="#ffae37" d="M19 32L24 47L29 32" />
+      <path fill="#ff5e68" d="M16 20L9 36L24 30L39 36L32 20" />
+      <path d="M24 2Q10 15 18 33H30Q38 15 24 2" fill="white" stroke="#3655b9" stroke-width="1.5" />
+      <circle cx="24" cy="19" r="4" fill="#33c9ff" stroke="#3655b9" />
+    </g>
+  </svg>
+  <button
+    type="button"
+    class={buttonVariants({ variant: 'subtle', className: 'pause' })}
+    aria-pressed="false"
+    aria-label={th ? 'หยุดภาพเคลื่อนไหวชั่วคราว' : 'Pause motion'}
+  >
+    <svg class="stop" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3 2h4v12H3zm6 0h4v12H9z" />
+    </svg>
+    <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3 1l11 7-11 7z" />
+    </svg>
+  </button>
+  <span class="sr-only" role="status"></span>
 </div>
 
 <script>
-  import '@/scripts/homeHeroAspectLabels';
+  function enableOrbit() {
+    const orbit = document.querySelector<HTMLElement>('.orbit');
+    if (!orbit || orbit.dataset['ready']) return;
+    orbit.dataset['ready'] = 'true';
+    const names =
+      document.documentElement.lang === 'th'
+        ? ['ฟ้ายามพลบค่ำ', 'อาทิตย์อัสดง', 'แสงเหนือ']
+        : ['Blue hour', 'Solar sunset', 'Northern lights'];
+    orbit.querySelector('.star')?.addEventListener('click', () => {
+      const sky = (Number(orbit.dataset['sky'] || 0) + 1) % names.length;
+      orbit.dataset['sky'] = String(sky);
+      orbit.querySelector('[role=status]')!.textContent = names[sky]!;
+    });
+    for (const [target, state] of [
+      ['face', 'cool'],
+      ['planet', 'launched'],
+      ['pause', 'paused'],
+    ] as const) {
+      const control = orbit.querySelector('.' + target)!;
+      control.addEventListener('click', () =>
+        control.setAttribute('aria-pressed', String(orbit.classList.toggle(state)))
+      );
+    }
+  }
+  enableOrbit();
+  document.addEventListener('astro:page-load', enableOrbit);
 </script>
-
 <style>
-  .hero-avatar {
-    --orbit-radius-limit: min(5.5rem, 28vw);
-    width: 100%;
+  .art {
+    width: 96%;
+    aspect-ratio: 1;
+    position: relative;
     isolation: isolate;
+    color: var(--color-accent-primary);
+  }
+  .photo,
+  .art svg,
+  .art:before,
+  .art:after {
+    position: absolute;
+  }
+  .photo {
+    object-fit: cover;
+    display: block;
+  }
+  .art svg {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .orbit {
+    --ice: #82b9cc;
+    --sky: #607fc1;
+    --violet: #998abb;
+    --gold: #ddb578;
+    --spark: var(--color-accent-primary);
+    touch-action: manipulation;
+  }
+  :global(html:not(.light)) .orbit {
+    --spark: white;
+  }
+  .orbit[data-sky='1'] {
+    --ice: #e5bd8b;
+    --sky: #c67e85;
+    --violet: #936ea2;
+  }
+  .orbit[data-sky='2'] {
+    --ice: #b2cc94;
+    --sky: #529f93;
+    --violet: #638abb;
   }
 
-  @media (min-width: 768px) {
-    .hero-avatar {
-      --orbit-radius-limit: 14rem;
+  .orbit:before,
+  .orbit:after {
+    content: '';
+    border-radius: 50%;
+    corner-shape: round;
+    z-index: -2;
+  }
+  .orbit:before {
+    inset: 3%;
+    background: conic-gradient(
+      from 40deg,
+      var(--ice),
+      var(--sky),
+      var(--violet),
+      var(--sky),
+      var(--ice)
+    );
+    filter: blur(22px);
+    opacity: 0.2;
+    mask-image: radial-gradient(closest-side, black 55%, transparent);
+  }
+  .orbit:after {
+    inset: 17%;
+    background: conic-gradient(
+      from 25deg,
+      var(--ice),
+      var(--sky),
+      var(--violet),
+      var(--ice),
+      var(--sky),
+      var(--ice)
+    );
+    box-shadow: 0 0 24px color-mix(in srgb, var(--sky) 24%, transparent);
+  }
+  .orbit .portrait {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    inset: 18%;
+    width: 64%;
+    height: 64%;
+    border-radius: 50%;
+    corner-shape: round;
+    box-shadow: 0 0 0 2px var(--surface-page);
+  }
+  .orbit .back {
+    z-index: -1;
+  }
+  .orbit .field {
+    z-index: -3;
+  }
+  .orbit button,
+  .orbit button:hover {
+    position: absolute;
+    display: block;
+    padding: 0;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    corner-shape: round;
+    border: 0;
+    background: transparent;
+    aspect-ratio: 1;
+    z-index: 2;
+  }
+  .orbit .photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .orbit .shades {
+    position: absolute;
+    width: 24.7%;
+    left: 40%;
+    top: 28%;
+    opacity: 0;
+    filter: drop-shadow(0 1px 1px #10192d88) drop-shadow(0 0 0.5px white);
+    transition: opacity 140ms ease;
+  }
+  .orbit.cool .shades {
+    opacity: 1;
+  }
+  .orbit .field,
+  .orbit .back,
+  .orbit .front {
+    opacity: 0.8;
+  }
+  .orbit:has(.face:focus-visible)::before {
+    opacity: 0.36;
+  }
+  .orbit button:active {
+    opacity: 0.88;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit {
+      --settle: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .orbit .shades {
+      transform: translateY(-48%) scale(0.96);
+      transition:
+        transform 160ms ease,
+        opacity 120ms ease;
+    }
+    .orbit.cool .shades {
+      transform: translateY(0);
+      transition:
+        transform 280ms var(--settle),
+        opacity 140ms ease;
+    }
+    .orbit .portrait,
+    .orbit button svg,
+    .orbit .field,
+    .orbit:before {
+      transition:
+        transform 260ms var(--settle),
+        opacity 200ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .orbit:has(.face:hover) .portrait {
+        transform: scale(1.018);
+      }
+      .orbit:has(.face:hover) .field {
+        transform: scale(1.045) rotate(2deg);
+        opacity: 1;
+      }
+      .orbit:has(.face:hover):before {
+        opacity: 0.36;
+      }
+      .orbit .star:hover svg {
+        transform: rotate(14deg) scale(1.09);
+      }
+      .orbit .planet:hover svg {
+        transform: rotate(-9deg) scale(1.09);
+      }
+    }
+    .orbit button:active svg,
+    .orbit:has(.face:active) .portrait {
+      transform: scale(0.98);
+      transition-duration: 120ms;
     }
   }
-
-  .hero-avatar__image {
-    transition-property: transform, box-shadow, filter, border-color;
-    transition-duration: var(--motion-duration-normal);
-    transition-timing-function: var(--motion-spring-default);
-    animation: hero-avatar-image-enter 760ms var(--motion-ease-decelerate) 140ms backwards;
+  .orbit .star,
+  .orbit .planet {
+    width: 16%;
+    transform: translate(-50%, -50%);
   }
-
-  .hero-avatar:hover .hero-avatar__image,
-  .hero-avatar:focus-within .hero-avatar__image {
-    transform: translate3d(0, -0.12rem, 0) scale(1.01);
-    box-shadow: 0 0 0 1px var(--border-selected);
-    filter: saturate(110%) contrast(101%);
+  .orbit .star {
+    left: 77%;
+    top: 15%;
   }
-
-  @keyframes hero-avatar-image-enter {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 1rem, 0) scale(0.94);
-      filter: saturate(82%) contrast(96%);
+  .orbit .planet {
+    left: 14%;
+    top: 74%;
+  }
+  .orbit .face {
+    width: 64%;
+    left: 18%;
+    top: 18%;
+  }
+  .shine {
+    filter: drop-shadow(0 0 2px var(--gold));
+  }
+  .planet svg {
+    filter: drop-shadow(0 2px 6px #5824be55);
+  }
+  .orbit .ship {
+    display: none;
+  }
+  .orbit.launched .ship {
+    display: block;
+  }
+  .orbit .ship {
+    width: 13%;
+    height: 13%;
+    left: 75%;
+    top: 71%;
+    z-index: 1;
+  }
+  .orbit .spin {
+    transform-origin: 180px 180px;
+  }
+  .orbit .flash {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
     }
+  }
+  @keyframes shimmer {
+    0%,
     100% {
+      opacity: 0.32;
+    }
+    50% {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: saturate(100%) contrast(100%);
+    }
+  }
+  @keyframes streak {
+    to {
+      stroke-dashoffset: -400;
+    }
+  }
+  @keyframes fly {
+    from {
+      transform: rotate(0);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit .spin,
+    .orbit:after {
+      animation: turn 60s linear infinite;
+    }
+    .orbit .reverse {
+      animation-direction: reverse;
+      animation-duration: 90s;
+    }
+    .orbit .flash {
+      animation: shimmer 5s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .orbit .comet {
+      animation: streak 14s linear infinite;
+    }
+    .orbit .ship {
+      transform-origin: -192% -162%;
+      animation: fly 9s ease-in-out infinite;
+    }
+    .orbit.paused :is(.spin, .flash, .comet, .ship),
+    .orbit.paused:after {
+      animation-play-state: paused;
+    }
+  }
+  @container portrait (max-width:230px) {
+    .orbit :is(.star, .planet) svg {
+      width: min(22cqw, 100%);
+      height: min(22cqw, 100%);
+      margin: auto;
+    }
+    .orbit .planet {
+      left: max(14%, 21px);
+    }
+    .orbit .star {
+      top: max(15%, 21px);
+    }
+    .orbit .face {
+      z-index: 3;
+      inset: 27%;
+      width: 46%;
     }
   }
 
+  .orbit {
+    margin: auto;
+  }
+  .orbit button {
+    cursor: pointer;
+    --action-lift: 0px;
+    --action-shadow: none;
+    --button-hover-fill: transparent;
+    translate: none;
+    scale: 1;
+  }
+  .orbit button::after {
+    display: none;
+  }
+  .orbit .pause {
+    right: 0;
+    bottom: 0;
+    color: var(--text-secondary);
+    display: grid;
+    place-items: center;
+  }
+  .orbit .pause svg {
+    position: static;
+    width: 16px;
+    height: 16px;
+  }
+  .orbit .pause:hover {
+    background: var(--color-surface);
+    display: grid;
+  }
+  .orbit .pause .play,
+  .orbit.paused .pause .stop {
+    display: none;
+  }
+  .orbit.paused .pause .play {
+    display: block;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hero-avatar__image {
-      animation: none;
-      transition: none;
-      transform: none;
+    .orbit button.pause {
+      display: none;
     }
-
-    .hero-avatar:hover .hero-avatar__image,
-    .hero-avatar:focus-within .hero-avatar__image {
-      transform: none;
-      box-shadow: none;
-      filter: none;
+  }
+  @media (scripting: none) {
+    .orbit button {
+      display: none;
+    }
+    .orbit :is(.spin, .flash, .comet, .ship),
+    .orbit:after {
+      animation: none;
     }
   }
 </style>

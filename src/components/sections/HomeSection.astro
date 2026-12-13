@@ -1,0 +1,138 @@
+---
+import { getSiteCopy } from '@/data/site/copy';
+import { ArrowRight, Compass, Layers, Activity, BookOpen, Mail } from 'lucide-react';
+import { Button } from '@/components/ui/navigation/Button';
+const icons = {
+  interests: Compass,
+  work: Layers,
+  writing: BookOpen,
+  activity: Activity,
+  contact: Mail,
+};
+interface Props {
+  id: keyof typeof icons;
+  th: boolean;
+
+  links?: { href: string; label: string }[];
+}
+const { id, links = [] } = Astro.props;
+const title = getSiteCopy(Astro.props.th ? 'th' : 'en').home[id];
+const Icon = icons[id];
+---
+
+<section class="page-section" id={id} aria-labelledby={id + '-title'}>
+  <header>
+    <h2 id={id + '-title'}>
+      <Icon size={28} aria-hidden="true" />
+      <span>{title}</span>
+    </h2>
+    {links.length > 0 && (
+      <div class="actions">
+        {links.map(({ href, label }) => (
+          <Button variant="subtle" href={href}>
+            <span>{label}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Button>
+        ))}
+      </div>
+    )}
+  </header>
+  <slot />
+</section>
+<style>
+  section {
+    container-type: inline-size;
+    scroll-margin-top: calc(var(--nav-height) + var(--space-8));
+  }
+  header,
+  h2,
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  header {
+    margin-bottom: var(--space-6);
+  }
+  h2 {
+    flex: 1;
+    gap: var(--space-3);
+    font: 700 var(--type-section-title)/1.18 var(--font-heading);
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+  h2:lang(th) {
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+  h2 :global(svg) {
+    color: var(--color-accent-primary);
+    flex: none;
+  }
+  h2:after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    background: radial-gradient(
+        circle,
+        color-mix(in oklab, var(--color-accent-primary) 55%, transparent) 1.4px,
+        transparent 1.6px
+      )
+      left center/9px 4px repeat-x;
+  }
+  .actions {
+    flex-wrap: wrap;
+    gap: 0 var(--gap-actions);
+  }
+  .actions :global(a) {
+    white-space: nowrap;
+    margin-block: 4px;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .actions :global(svg) {
+      transition: transform var(--motion-duration-fast) var(--motion-spring-settle);
+    }
+    .actions :global(a:is(:hover, :focus-visible) svg) {
+      transform: translateX(3px);
+    }
+  }
+  @container (max-width:760px) {
+    #work header {
+      display: block;
+    }
+    #work .actions {
+      margin-top: 8px;
+    }
+  }
+  @container (max-width:650px) {
+    header {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: var(--type-home-support);
+      gap: 8px;
+    }
+    h2 :global(svg) {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  @container (max-width:640px) {
+    #interests header {
+      display: block;
+    }
+    #interests .actions {
+      margin-top: 4px;
+    }
+  }
+  @container (max-width:480px) {
+    #writing header {
+      display: block;
+    }
+  }
+  @container (max-width:320px) {
+    h2 {
+      font-size: var(--type-home-statement);
+    }
+  }
+</style>

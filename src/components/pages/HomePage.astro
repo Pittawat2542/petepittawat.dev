@@ -1,0 +1,56 @@
+---
+import { SITE_CONFIG } from '@/lib/constants';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ResearchInterests from '@/components/sections/ResearchInterests.astro';
+import SelectedWork from '@/components/sections/SelectedWork.astro';
+import BlogSection from '@/components/sections/BlogSection.astro';
+import RecentActivity from '@/components/sections/RecentActivity.astro';
+import ContactSection from '@/components/sections/ContactSection.astro';
+import { getSiteCopy, type SiteLocale } from '@/data/site/copy';
+import {
+  getPreferredBlogPosts,
+  groupBlogPostsByTranslation,
+  getBlogPostDestination,
+} from '@/lib/blog-translations';
+import { getBlogPosts, getPublications, getTalks, getProjects } from '@/lib/content';
+import { recentActivity } from '@/lib/home-activity';
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const th = locale === 'th';
+const [blog, publications, projects, talks] = await Promise.all([
+  getBlogPosts(),
+  getPublications(),
+  getProjects(),
+  getTalks(),
+]);
+const posts = getPreferredBlogPosts(groupBlogPostsByTranslation(blog), locale).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const events = recentActivity({
+  projects,
+  publications,
+  talks,
+  posts: posts.map(post => ({
+    title: post.data.title,
+    pubDate: post.data.pubDate,
+    href: getBlogPostDestination(post),
+  })),
+});
+---
+
+<BaseLayout
+  title={SITE_CONFIG.title}
+  description={getSiteCopy(locale).meta.description}
+  lang={locale}
+  alternateLanguages={[{ lang: th ? 'en' : 'th', href: th ? '/' : '/th/' }]}
+>
+  <HeroSection th={th} />
+  <ResearchInterests th={th} />
+  <SelectedWork th={th} projects={projects} publications={publications} />
+  <BlogSection th={th} posts={posts} />
+  <RecentActivity th={th} events={events} />
+  <ContactSection th={th} />
+</BaseLayout>

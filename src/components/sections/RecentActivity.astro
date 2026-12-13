@@ -1,0 +1,329 @@
+---
+import HomeSection from './HomeSection.astro';
+import {
+  BookOpen,
+  Boxes,
+  GraduationCap,
+  Mic,
+  ArrowUpRight,
+  FileText,
+  Ellipsis,
+  CodeXml,
+} from 'lucide-react';
+import type { Activity } from '@/lib/home-activity';
+interface Props {
+  th: boolean;
+  events: Activity[];
+}
+const { th, events } = Astro.props;
+const types = {
+  preprint: [FileText, 'Preprint', 'บทความวิจัย'],
+  publication: [GraduationCap, 'Publication', 'งานตีพิมพ์'],
+  project: [Boxes, 'Project', 'โปรเจกต์'],
+  post: [BookOpen, 'Blog', 'บล็อก'],
+  talk: [Mic, 'Talk', 'การบรรยาย'],
+  panel: [Mic, 'Panel', 'เสวนา'],
+  judge: [CodeXml, 'Judge', 'กรรมการ'],
+} as const;
+const archives = [
+  { Icon: BookOpen, label: th ? 'บล็อก' : 'Blogs', href: th ? '/blog/?lang=th' : '/blog/' },
+  { Icon: Boxes, label: th ? 'โปรเจกต์' : 'Projects', href: '/projects/' },
+  { Icon: GraduationCap, label: th ? 'งานตีพิมพ์' : 'Publications', href: '/publications/' },
+  { Icon: Mic, label: th ? 'การบรรยาย' : 'Talks', href: '/talks/' },
+];
+const more = th ? 'กิจกรรมเพิ่มเติม' : 'More activity';
+function format(date: string) {
+  return new Intl.DateTimeFormat(th ? 'th-TH' : 'en-GB', {
+    year: 'numeric',
+    month: date.length > 4 ? 'short' : undefined,
+    day: date.length > 7 ? 'numeric' : undefined,
+    timeZone: 'UTC',
+  }).format(new Date(date));
+}
+---
+
+<HomeSection th={th} id="activity">
+  <ol class="updates">
+    {events.map(({ date, kind, href, title }) => {
+      const [Icon, en, thai] = types[kind];
+      return (
+        <li data-kind={kind}>
+          <time datetime={date}>{format(date)}</time>
+          <span class="mark">
+            <Icon size={16} aria-hidden="true" />
+          </span>
+          <div class="entry">
+            <span class="kind">{th ? thai : en}</span>
+            <h3>
+              {href ? (
+                <a href={href}>
+                  {title} <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ) : (
+                title
+              )}
+            </h3>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+  <nav class="archive-card" aria-label={more}>
+    <div class="prompt-label" aria-hidden="true">
+      <Ellipsis size={18} />
+      {more}
+    </div>
+    <div class="destinations">
+      {archives.map(({ Icon, label, href }) => (
+        <a href={href}>
+          <Icon size={18} aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</HomeSection>
+<style>
+  .updates {
+    --track: 32px;
+    --gap: 10px;
+  }
+  li {
+    --tone: var(--color-accent-primary);
+    display: grid;
+    grid-template-columns: 106px var(--track) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    position: relative;
+  }
+  li:is([data-kind='panel'], [data-kind='talk']) {
+    --tone: var(--color-accent-violet);
+  }
+  li:is([data-kind='project'], [data-kind='judge']) {
+    --tone: var(--color-accent-mint);
+  }
+  li + li {
+    margin-top: var(--gap);
+  }
+  li:not(:last-child):before,
+  li + li:after {
+    content: '';
+    position: absolute;
+    left: 133px;
+    width: 2px;
+    background: var(--border-default);
+  }
+  li:not(:last-child):before {
+    top: 50%;
+    bottom: calc(-1 * var(--gap));
+  }
+  li + li:after {
+    top: 0;
+    bottom: 50%;
+  }
+  time {
+    font: 500 var(--type-control)/1.5 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    color: var(--tone);
+    background: color-mix(in oklab, var(--tone) 9%, var(--surface-page));
+    width: 30px;
+    height: 30px;
+    justify-self: center;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--surface-page);
+  }
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 12px 17px;
+    border: 1px solid var(--border-default);
+    border-radius: 14px;
+    corner-shape: squircle;
+  }
+  .kind {
+    color: var(--tone);
+    font: 600 var(--type-control)/1.5 var(--font-body);
+    border-right: 1px solid var(--border-default);
+  }
+  h3 {
+    font: 600 var(--type-body)/1.4 var(--font-heading);
+    overflow-wrap: anywhere;
+  }
+  .entry a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .entry a:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .entry :global(svg) {
+    display: inline;
+    vertical-align: middle;
+    color: var(--tone);
+  }
+  .entry:has(a:is(:hover, :focus-visible)) {
+    color: var(--tone);
+    border-color: var(--tone);
+  }
+  @container (max-width:720px) {
+    li {
+      --track: 28px;
+      --gap: 14px;
+      grid-template-columns: var(--track) minmax(0, 1fr);
+      gap: 4px 10px;
+    }
+    li + li:after {
+      display: none;
+    }
+    li:not(:last-child):before {
+      left: 13px;
+      top: 12px;
+      bottom: -24px;
+    }
+    .mark {
+      grid-area: 1/1;
+      width: 26px;
+      height: 26px;
+    }
+    time {
+      text-align: left;
+      grid-column: 2;
+    }
+    .entry {
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+      padding: 10px 12px;
+    }
+    .kind {
+      border: 0;
+    }
+    h3 {
+      font-size: var(--type-home-topic);
+    }
+  }
+  .archive-card {
+    --reveal: var(--motion-duration-fast) var(--motion-spring-settle);
+    display: grid;
+    margin: 10px 0 0 162px;
+    border: 1px dashed var(--border-default);
+    border-radius: 14px;
+    corner-shape: squircle;
+    background: color-mix(in oklab, var(--color-accent-primary) 3%, var(--surface-page));
+    color: var(--color-accent-primary);
+    font: 600 var(--type-field)/1.4 var(--font-body);
+  }
+  .archive-card > * {
+    grid-area: 1/1;
+  }
+  .prompt-label {
+    display: none;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .destinations {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .destinations a {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .destinations a + a:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 18px;
+    background: color-mix(in oklab, var(--color-accent-primary) 25%, var(--surface-page));
+  }
+  .destinations a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .destinations a:focus-visible {
+    outline-offset: -4px;
+    border-radius: 10px;
+  }
+  @container (max-width:720px) {
+    .archive-card {
+      margin: 14px 0 0 38px;
+    }
+  }
+  @container (max-width:850px) {
+    .destinations a {
+      padding: 0 clamp(6px, 2cqw, 14px);
+    }
+  }
+  @container (max-width:510px) {
+    .destinations {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .destinations a {
+      padding: 0 4px;
+      gap: 6px;
+      font-size: var(--type-control);
+    }
+    .destinations a:nth-child(3):before {
+      display: none;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+    @container (min-width:721px) {
+      .prompt-label {
+        display: flex;
+        opacity: 0;
+        translate: -0.35rem 0;
+      }
+      .prompt-label,
+      .destinations a {
+        transition:
+          opacity var(--reveal),
+          translate var(--reveal);
+      }
+      .archive-card:not(:hover, :has(:focus-visible)) .prompt-label {
+        opacity: 1;
+        translate: 0;
+      }
+      .archive-card:not(:hover, :has(:focus-visible)) a {
+        opacity: 0;
+        pointer-events: none;
+        translate: 0.35rem 0;
+      }
+      .archive-card:not(:hover, :has(:focus-visible)) a:nth-child(-n + 2) {
+        translate: -0.35rem 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .archive-card :is(.prompt-label, a) {
+      translate: none !important;
+      transition: opacity 100ms ease;
+    }
+  }
+</style>

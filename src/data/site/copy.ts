@@ -12,10 +12,7 @@ const researchAffiliations = [
 export type SiteLocale = 'en' | 'th';
 
 export type SiteNavLinkKey = 'home' | 'blog' | 'projects' | 'publications' | 'talks' | 'about';
-export type HeroTopicIcon = 'brain' | 'activity' | 'bar-chart-3' | 'network';
-export type HomeStatIcon = 'blog' | 'publication' | 'talk';
 export type ResearchThemeIcon = 'activity' | 'layers' | 'shield-check' | 'globe';
-export type ResearchPillarIcon = 'activity' | 'chart-column' | 'brain-circuit' | 'network';
 
 export interface SiteNavLink {
   readonly key: SiteNavLinkKey;
@@ -27,12 +24,6 @@ export interface ResearchTheme {
   readonly title: string;
   readonly description: string;
   readonly icon: ResearchThemeIcon;
-}
-
-export interface ResearchPillar {
-  readonly title: string;
-  readonly description: string;
-  readonly icon: ResearchPillarIcon;
 }
 
 export interface SiteCopy {
@@ -50,46 +41,11 @@ export interface SiteCopy {
     readonly backToTopLabel: string;
   };
   readonly home: {
-    readonly hero: {
-      readonly title: string;
-      readonly intro: string;
-      readonly summary: string;
-      readonly publicationsLink: string;
-      readonly aboutLink: string;
-      readonly ctaHeading: string;
-      readonly topics: readonly {
-        readonly label: string;
-        readonly icon: HeroTopicIcon;
-      }[];
-    };
-    readonly researchInPractice: {
-      readonly title: string;
-      readonly titleAccent: string;
-      readonly body: string;
-      readonly ctaLabel: string;
-      readonly ctaHref: string;
-      readonly pillars: readonly ResearchPillar[];
-    };
-    readonly selectedOutput: {
-      readonly title: string;
-      readonly description: string;
-      readonly cards: readonly {
-        readonly key: 'posts' | 'publications' | 'talks';
-        readonly href: string;
-        readonly ariaLabel: string;
-        readonly title: string;
-        readonly linkText: string;
-        readonly accentBgColor: string;
-        readonly description: string;
-        readonly icon: HomeStatIcon;
-      }[];
-    };
-    readonly blogSection: {
-      readonly title: string;
-      readonly description: string;
-      readonly browseLabel: string;
-      readonly emptyLabel: string;
-    };
+    readonly interests: string;
+    readonly work: string;
+    readonly writing: string;
+    readonly activity: string;
+    readonly contact: string;
   };
   readonly about: {
     readonly intro: {
@@ -238,52 +194,6 @@ const researchThemesTh: readonly ResearchTheme[] = [
   },
 ] as const;
 
-const researchPillars: readonly ResearchPillar[] = [
-  {
-    title: 'Behavior Shaping',
-    description: 'Post-training, prompting, and feedback changing model behavior.',
-    icon: 'activity',
-  },
-  {
-    title: 'Evaluation',
-    description: 'Tests that expose failure modes before real-world use.',
-    icon: 'chart-column',
-  },
-  {
-    title: 'Reasoning Models',
-    description: 'Open models and analyses for Thai, medical, and domain reasoning.',
-    icon: 'brain-circuit',
-  },
-  {
-    title: 'Agentic Systems',
-    description: 'Tools and workflows that turn research into usable systems.',
-    icon: 'network',
-  },
-] as const;
-
-const researchPillarsTh: readonly ResearchPillar[] = [
-  {
-    title: 'การกำหนดพฤติกรรม',
-    description: 'Post-training การพรอมป์ต และ feedback ที่เปลี่ยนพฤติกรรมของโมเดล',
-    icon: 'activity',
-  },
-  {
-    title: 'การประเมินผล',
-    description: 'การทดสอบที่เปิดเผย failure mode ก่อนนำไปใช้งานจริง',
-    icon: 'chart-column',
-  },
-  {
-    title: 'โมเดลให้เหตุผล',
-    description: 'โมเดลแบบเปิดและการวิเคราะห์สำหรับภาษาไทย การแพทย์ และโดเมนเฉพาะ',
-    icon: 'brain-circuit',
-  },
-  {
-    title: 'ระบบ Agentic',
-    description: 'เครื่องมือและ workflow ที่เปลี่ยนงานวิจัยให้เป็นระบบที่ใช้งานได้',
-    icon: 'network',
-  },
-] as const;
-
 const siteCopyEn: SiteCopy = {
   meta: {
     siteTitle: 'PETEPITTAWAT.DEV',
@@ -307,75 +217,11 @@ const siteCopyEn: SiteCopy = {
     backToTopLabel: 'Back to top',
   },
   home: {
-    hero: {
-      title: "Hi, I'm Pete",
-      intro: 'I study how language models acquire and express behavior.',
-      summary: 'I’m a PhD student at NTU Singapore and collaborate with AI Singapore.',
-      publicationsLink: 'View publications',
-      aboutLink: 'About me',
-      ctaHeading: 'Explore my work',
-      topics: [
-        { label: 'Reasoning Models', icon: 'brain' },
-        { label: 'Post-Training', icon: 'activity' },
-        { label: 'Evaluation', icon: 'bar-chart-3' },
-        { label: 'Agentic Systems', icon: 'network' },
-      ],
-    },
-    researchInPractice: {
-      title: 'Understanding and building',
-      titleAccent: 'reasoning systems.',
-      body: 'My work studies model behavior, evaluation, and systems: how models reason, where they fail, and how we can shape and measure reasoning to build more capable and trustworthy AI.',
-      ctaLabel: 'Learn more about me',
-      ctaHref: '/about',
-      pillars: researchPillars,
-    },
-    selectedOutput: {
-      title: 'What I publish, ship, and share',
-      description:
-        'Writing, research, and talks that document how model behavior changes under real constraints.',
-      cards: [
-        {
-          key: 'posts',
-          href: '/blog',
-          ariaLabel: 'Explore blog posts',
-          title: 'Blog posts',
-          linkText: 'Explore {count} blog posts',
-          accentBgColor: 'var(--accent-blog)',
-          description:
-            'Essays, technical notes, and field observations on language models, agent workflows, and software practice.',
-          icon: 'blog',
-        },
-        {
-          key: 'publications',
-          href: '/publications',
-          ariaLabel: 'Explore publications',
-          title: 'Publications',
-          linkText: 'Explore {count} publications',
-          accentBgColor: 'var(--accent-publications)',
-          description:
-            'Papers on prompting, reasoning, evaluation, game-related LLM work, and applied AI systems.',
-          icon: 'publication',
-        },
-        {
-          key: 'talks',
-          href: '/talks',
-          ariaLabel: 'Explore talks',
-          title: 'Talks',
-          linkText: 'Explore {count} talks',
-          accentBgColor: 'var(--accent-talks)',
-          description:
-            'Conference talks, invited lectures, and workshops on reasoning models, evaluation, and AI engineering.',
-          icon: 'talk',
-        },
-      ],
-    },
-    blogSection: {
-      title: 'Field notes on AI systems',
-      description:
-        'Essays on model behavior, evaluation, agentic workflows, and the engineering details behind reliable AI.',
-      browseLabel: 'Browse all essays',
-      emptyLabel: 'No posts yet. New writing will appear here.',
-    },
+    interests: 'Research interests',
+    work: 'Selected work',
+    writing: 'Latest writing',
+    activity: 'Recent activity',
+    contact: 'Get in touch',
   },
   about: {
     intro: {
@@ -541,74 +387,11 @@ const siteCopyTh: SiteCopy = {
     backToTopLabel: 'กลับขึ้นด้านบน',
   },
   home: {
-    hero: {
-      title: 'สวัสดีครับ ผมพีท',
-      intro: 'ผมศึกษาว่าโมเดลภาษาเรียนรู้และแสดงพฤติกรรมออกมาอย่างไร',
-      summary: 'ผมเรียนปริญญาเอกที่ NTU สิงคโปร์ และทำวิจัยร่วมกับ AI Singapore',
-      publicationsLink: 'ดูผลงานตีพิมพ์',
-      aboutLink: 'เกี่ยวกับผม',
-      ctaHeading: 'สำรวจผลงาน',
-      topics: [
-        { label: 'Reasoning Models', icon: 'brain' },
-        { label: 'Post-Training', icon: 'activity' },
-        { label: 'Evaluation', icon: 'bar-chart-3' },
-        { label: 'Agentic Systems', icon: 'network' },
-      ],
-    },
-    researchInPractice: {
-      title: 'ทำความเข้าใจและสร้าง',
-      titleAccent: 'ระบบให้เหตุผล',
-      body: 'งานของผมศึกษาพฤติกรรมโมเดล การประเมินผล และระบบ AI ตั้งแต่ว่าโมเดลให้เหตุผลอย่างไร ล้มเหลวตรงไหน ไปจนถึงเราจะกำหนดและวัด reasoning เพื่อสร้าง AI ที่เก่งขึ้นและน่าเชื่อถือขึ้นได้อย่างไร',
-      ctaLabel: 'ดูแนวทางงานวิจัยเพิ่มเติม',
-      ctaHref: '/about',
-      pillars: researchPillarsTh,
-    },
-    selectedOutput: {
-      title: 'สิ่งที่ผมเผยแพร่ สร้าง และแบ่งปัน',
-      description: 'งานเขียน งานวิจัย และงานบรรยายที่บันทึกว่า พฤติกรรมของโมเดลเปลี่ยนไปอย่างไรเมื่อเจอข้อจำกัดจริง',
-      cards: [
-        {
-          key: 'posts',
-          href: '/blog',
-          ariaLabel: 'สำรวจบทความบล็อก',
-          title: 'บทความบล็อก',
-          linkText: 'สำรวจบทความ {count} รายการ',
-          accentBgColor: 'var(--accent-blog)',
-          description:
-            'บทความ ความเห็นเชิงเทคนิค และบันทึกภาคสนามเกี่ยวกับโมเดลภาษา agent workflow และการพัฒนาซอฟต์แวร์',
-          icon: 'blog',
-        },
-        {
-          key: 'publications',
-          href: '/publications',
-          ariaLabel: 'สำรวจผลงานตีพิมพ์',
-          title: 'ผลงานตีพิมพ์',
-          linkText: 'สำรวจผลงานตีพิมพ์ {count} รายการ',
-          accentBgColor: 'var(--accent-publications)',
-          description:
-            'งานตีพิมพ์ด้าน prompting reasoning evaluation งาน LLM ที่เกี่ยวกับเกม และระบบ AI ประยุกต์',
-          icon: 'publication',
-        },
-        {
-          key: 'talks',
-          href: '/talks',
-          ariaLabel: 'สำรวจงานบรรยาย',
-          title: 'งานบรรยาย',
-          linkText: 'สำรวจงานบรรยาย {count} รายการ',
-          accentBgColor: 'var(--accent-talks)',
-          description:
-            'งานบรรยายในงานประชุม บรรยายรับเชิญ และเวิร์กช็อปด้านโมเดลให้เหตุผล การประเมินผล และ AI engineering',
-          icon: 'talk',
-        },
-      ],
-    },
-    blogSection: {
-      title: 'บันทึกล่าสุดจากวงจรวิจัยและวิศวกรรม',
-      description:
-        'บทความใหม่เกี่ยวกับพฤติกรรมของโมเดล การประเมินผล agentic workflow และรายละเอียดเชิงปฏิบัติที่เจอระหว่างการลงมือสร้างจริง',
-      browseLabel: 'ดูบทความทั้งหมด',
-      emptyLabel: 'ยังไม่มีบทความใหม่ในตอนนี้ งานเขียนถัดไปจะปรากฏที่นี่',
-    },
+    interests: 'ความสนใจด้านการวิจัย',
+    work: 'ผลงานคัดสรร',
+    writing: 'บทความล่าสุด',
+    activity: 'กิจกรรมล่าสุด',
+    contact: 'ติดต่อผม',
   },
   about: {
     intro: {

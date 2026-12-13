@@ -113,6 +113,12 @@
   --type-section-title: 2rem;
   --type-page-title: 3.75rem;
   --type-home-display: 4.3125rem;
+  --type-home-question: clamp(1.375rem, 2.45cqw, 1.75rem);
+  --type-home-path: 1.1875rem;
+  --type-home-statement: 1.3125rem;
+  --type-home-topic: 1.0625rem;
+  --type-home-feature: 2.125rem;
+  --type-home-support: 1.5rem;
   --type-home-lead: 1.75rem;
   --type-editorial-lead: var(--type-home-lead);
   --type-article-title: 2.625rem;
@@ -399,6 +405,7 @@
     --type-section-title: 1.5rem;
     --type-card-title: 1.125rem;
     --type-home-display: 2.4375rem;
+    --type-home-feature: 1.75rem;
     --type-home-lead: 1.3125rem;
     --type-article-title: 1.75rem;
     --type-prose: 1.125rem;

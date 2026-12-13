@@ -203,16 +203,7 @@
   :where(body *) {
     corner-shape: var(--corner-shape);
   }
-  :where(
-    .avatar-round,
-    .hero-galaxy,
-    .hero-galaxy *,
-    .hero-aspect-star,
-    .hero-aspect-star__core,
-    .hero-aspect-star__spark,
-    .rounded-full,
-    .current-work-list__dot
-  ) {
+  :where(.avatar-round, .rounded-full, .current-work-list__dot) {
     corner-shape: round;
   }
 }
@@ -526,18 +517,6 @@
 
   .skip-link:focus {
     transform: translateY(0);
-  }
-
-  .hero-text-gradient-blue {
-    background: -webkit-linear-gradient(#caf4ff, #5ab2ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .hero-text-gradient-orange {
-    background: -webkit-linear-gradient(#ffec9e, #ffaf61);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
   }
 
   /* Smooth scrolling */

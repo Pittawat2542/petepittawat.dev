@@ -53,7 +53,7 @@
 }
 .site-header .site-nav__link,
 .menu-toggle {
-  --button-hover-fill: color-mix(in oklab, currentColor 10%, transparent);
+  --button-hover-fill: color-mix(in oklab, var(--text-primary) 10%, transparent);
 }
 .site-header .site-nav__link:hover::after {
   translate: none;
@@ -312,5 +312,19 @@
 @media (forced-colors: active) {
   .site-nav__link[aria-current] {
     text-decoration: underline;
+  }
+}
+.site-header__actions .home-language {
+  min-width: var(--control-height);
+  padding-inline: var(--space-2);
+}
+@media (width < 1230px) {
+  .home-language + .search-trigger kbd {
+    display: none;
+  }
+}
+@media (width < 420px) {
+  .site-header:has(.home-language) .site-logo__title {
+    display: none;
   }
 }

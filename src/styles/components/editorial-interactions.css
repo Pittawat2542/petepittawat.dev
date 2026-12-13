@@ -1,22 +1,17 @@
 /* Feedback for actionable elements; static content stays still. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.hero-cta-card, .topic-directory a, .series-directory a, .academic-services__entry) {
+  :is(.topic-directory a, .series-directory a, .academic-services__entry) {
     transition:
       color var(--motion-duration-fast) var(--motion-spring-settle),
       border-color var(--motion-duration-fast) var(--motion-spring-settle),
       background-color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
-  :is(.hero-cta-card__title, .topic-directory__name, .series-directory h3) {
+  :is(.topic-directory__name, .series-directory h3) {
     transition: color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
-  :is(
-    .hero-cta-card__arrow,
-    .research-practice__link-icon,
-    .topic-directory a > svg,
-    .series-directory a > svg
-  ) {
+  :is(.topic-directory a > svg, .series-directory a > svg) {
     translate: var(--editorial-arrow-shift, 0px) 0;
     transition:
       translate var(--motion-duration-fast) var(--motion-spring-default),
@@ -24,12 +19,7 @@
       color var(--motion-duration-fast) var(--motion-spring-settle);
   }
 
-  :is(
-    .hero-cta-card,
-    .research-practice__link,
-    .topic-directory a,
-    .series-directory a
-  ):focus-visible {
+  :is(.topic-directory a, .series-directory a):focus-visible {
     --editorial-arrow-shift: 3px;
   }
 
@@ -40,7 +30,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.hero-cta-card, .research-practice__link, .topic-directory a, .series-directory a):hover {
+  :is(.topic-directory a, .series-directory a):hover {
     --editorial-arrow-shift: 3px;
   }
 }
