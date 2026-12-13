@@ -58,7 +58,7 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [38 · Homepage composition](/philosophy/decisions/#38--homepage-composition) was approved on 14 December 2026. Follow the hero with Research interests, Selected work, Latest writing, Recent activity and Get in touch.
 
-[39 · Utility footer](/philosophy/decisions/#39--utility-footer) was approved on 14 December 2026. Use B · Utility with the Browline mark, copyright, Thai Webring and Back to top. Add a single link to Get in touch only on pages without Contact.
+[39 · Utility footer](/philosophy/decisions/#39--utility-footer) was approved on 14 December 2026. Use B · Utility with the Browline mark, copyright, Thai Webring and Back to top. Keep Get in touch on the homepage only.
 
 ## 1. Purposeful Storytelling
 

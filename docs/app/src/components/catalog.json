@@ -228,7 +228,7 @@
     "source": "src/components/layout/core/Footer.astro",
     "before": "The footer centers the site identity and profile links above copyright and webring details.",
     "after": "Keep the Browline mark and copyright on the left. Align Thai Webring and Back to top on the right, including on smaller screens.",
-    "usage": "Link to Get in touch only on pages without Contact. Hover the glasses for a blink. Click Back to top to scroll smoothly. Keyboard activation, reduced motion and paused motion return immediately."
+    "usage": "Use the same footer on every page. Hover the glasses for a blink. Click Back to top to scroll smoothly. Keyboard activation, reduced motion and paused motion return immediately."
   },
   {
     "id": "ScrollTop",

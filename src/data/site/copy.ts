@@ -47,7 +47,6 @@ export interface SiteCopy {
     readonly webringLabel: string;
     readonly siteSummaryLabel: string;
     readonly homeLabel: string;
-    readonly contactLabel: string;
     readonly backToTopLabel: string;
   };
   readonly home: {
@@ -305,7 +304,6 @@ const siteCopyEn: SiteCopy = {
     webringLabel: 'Thai Webring',
     siteSummaryLabel: 'Site summary',
     homeLabel: 'Home',
-    contactLabel: 'Get in touch',
     backToTopLabel: 'Back to top',
   },
   home: {
@@ -540,7 +538,6 @@ const siteCopyTh: SiteCopy = {
     webringLabel: 'วงแหวนเว็บไทย',
     siteSummaryLabel: 'สรุปข้อมูลเว็บไซต์',
     homeLabel: 'หน้าแรก',
-    contactLabel: 'ติดต่อผม',
     backToTopLabel: 'กลับขึ้นด้านบน',
   },
   home: {

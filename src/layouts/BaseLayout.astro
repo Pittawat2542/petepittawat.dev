@@ -113,7 +113,7 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
       <slot />
     </main>
     <ScrollTop locale={lang} />
-    <Footer locale={lang} hasContact={['/', '/th/', '/th'].includes(Astro.url.pathname)} />
+    <Footer locale={lang} />
   </body>
 </html>
 

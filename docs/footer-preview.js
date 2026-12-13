@@ -155,11 +155,7 @@ function render() {
   });
   renderActivity(find('#activity'), 'essentials', thai, false);
   find('#contact').hidden = other.checked;
-  find('.contact-link').hidden = !other.checked;
-  find('.contact-link').textContent = find('#contact-title span').textContent = t(
-    'Get in touch',
-    'ติดต่อผม'
-  );
+  find('#contact-title span').textContent = t('Get in touch', 'ติดต่อผม');
   find('.profiles').setAttribute('aria-label', t('My profiles', 'โปรไฟล์ของผม'));
   find('.ring span').textContent = t('Thai Webring', 'วงแหวนเว็บไทย');
   find('footer nav').setAttribute('aria-label', t('Footer', 'ท้ายหน้า'));

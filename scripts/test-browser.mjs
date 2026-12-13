@@ -1999,9 +1999,8 @@ test('Utility footer keeps localized links aligned and hands off the floating co
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       const contact = footer.locator('a[href$="#contact"]');
-      assert.equal(await contact.count(), path === home ? 0 : 1);
+      assert.equal(await contact.count(), 0);
       if (path === home) assert.equal(await page.locator('#contact a').count(), 5);
-      else assert.equal(await contact.getAttribute('href'), home + '#contact');
       assert.equal(await footer.locator('.home').getAttribute('href'), home);
       assert.equal(
         await footer.locator('.site-footer__top').innerText(),

@@ -324,7 +324,7 @@ Keep Get in touch as the primary place to find profile links on the homepage.
 
 ## 39 · Utility footer
 
-Approved on 14 December 2026. Use B · Utility in place of the profile directory from decision 21. Keep the five profile links in Get in touch. On pages without that section, add one Get in touch link to the homepage’s Contact section before Thai Webring.
+Approved on 14 December 2026. Use B · Utility in place of the profile directory from decision 21. Keep Get in touch and its five profile links on the homepage. Use the same footer on every page.
 
 Below a fine divider, align the linked Browline mark and copyright on the left with the original Thai Webring logo and label and a Back to top link on the right. On smaller screens, keep the identity on the left and right-align the links on the next row, including when they wrap. Keep English and Thai labels visible in both themes, with 44px minimum targets and visible keyboard focus.
 

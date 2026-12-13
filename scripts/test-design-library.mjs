@@ -2083,18 +2083,12 @@ test('Footer previews both layouts and languages from legacy links', async t => 
   );
   for (const preview of previews) {
     await preview.getByRole('link', { name: 'Back to top' }).waitFor();
-    assert.equal(
-      await preview.getByRole('link', { name: 'Get in touch' }).getAttribute('href'),
-      '/#contact'
-    );
+    assert.equal(await preview.getByRole('link', { name: 'Get in touch' }).count(), 0);
   }
   await button(page, 'ไทย').click();
   for (const preview of previews) {
     await preview.getByRole('link', { name: 'กลับขึ้นด้านบน' }).waitFor();
-    assert.equal(
-      await preview.getByRole('link', { name: 'ติดต่อผม' }).getAttribute('href'),
-      '/th/#contact'
-    );
+    assert.equal(await preview.getByRole('link', { name: 'ติดต่อผม' }).count(), 0);
   }
   await visit(page, '/components/FooterWebringLink/');
   await page.waitForURL('**/components/Footer/');

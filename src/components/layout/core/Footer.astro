@@ -9,9 +9,8 @@ import webringLogo from '@/assets/images/webring.white.svg?inline';
 
 interface Props {
   readonly locale?: SiteLocale;
-  readonly hasContact?: boolean;
 }
-const { locale = 'en', hasContact = false } = Astro.props;
+const { locale = 'en' } = Astro.props;
 const { footer } = getSiteCopy(locale);
 const home = locale === 'th' ? '/th/' : '/';
 ---
@@ -27,7 +26,6 @@ const home = locale === 'th' ? '/th/' : '/';
       </span>
     </div>
     <nav aria-label={footer.siteSummaryLabel}>
-      {!hasContact && <a href={home + '#contact'}>{footer.contactLabel}</a>}
       <a
         class="webring"
         href="https://webring.wonderful.software#petepittawat.dev"
