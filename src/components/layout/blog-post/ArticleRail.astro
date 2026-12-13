@@ -37,7 +37,11 @@ const { languageHelperText, languageState } = Astro.props as Props;
     {languageHelperText && <p class="language-helper">{languageHelperText}</p>}
   </div>
 
-  <Toc title="Contents" selector="#post-article" levels={[2, 3]} />
+  <Toc
+    title={languageState.current.data.lang === 'th' ? 'สารบัญ' : 'Contents'}
+    selector="#post-article"
+    levels={[2, 3]}
+  />
 </Card>
 
 <style>

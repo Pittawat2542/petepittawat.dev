@@ -7,23 +7,6 @@ function getHeadingOffset() {
   return window.matchMedia('(max-width: 720px)').matches ? 108 : 144;
 }
 
-function renderTocIcon(depth: 'main' | 'sub') {
-  if (depth === 'sub') {
-    return `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    `;
-  }
-
-  return `
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <circle cx="12" cy="12" r="5"></circle>
-    </svg>
-  `;
-}
-
 function setActiveLink(navEl: HTMLElement, activeId: string | null) {
   const links = navEl.querySelectorAll('.toc-link');
   links.forEach(link => {
@@ -59,6 +42,11 @@ export function initToc(navEl: HTMLElement) {
     return;
   }
 
+  // Restoring the saved reading pane and using the keyboard should be immediate.
+  details?.querySelector('summary')?.addEventListener('click', event => {
+    details.toggleAttribute('data-motion', event.detail > 0);
+  });
+
   const selector = levels.map(level => `h${level}`).join(',');
   const headingElements = Array.from(article.querySelectorAll(selector)).filter(
     heading => heading instanceof HTMLHeadingElement && heading.textContent.trim()
@@ -75,7 +63,10 @@ export function initToc(navEl: HTMLElement) {
   if (!items.length) return;
 
   if (count instanceof HTMLElement) {
-    count.textContent = `${items.length} ${items.length === 1 ? 'section' : 'sections'}`;
+    count.textContent =
+      document.documentElement.lang === 'th'
+        ? `${items.length} หัวข้อ`
+        : `${items.length} ${items.length === 1 ? 'section' : 'sections'}`;
   }
 
   list.innerHTML = '';
@@ -98,18 +89,25 @@ export function initToc(navEl: HTMLElement) {
     link.className = `toc-link${item.depth === 'sub' ? ' toc-link--sub' : ' toc-link--main'}`;
     link.dataset['headingId'] = item.id;
 
-    const icon = document.createElement('span');
-    icon.className = 'toc-icon';
-    icon.innerHTML = renderTocIcon(item.depth);
-
     const text = document.createElement('span');
     text.className = 'toc-link__text';
     text.textContent = item.text;
 
-    link.append(icon, text);
+    link.append(text);
     li.appendChild(link);
     list.appendChild(li);
   });
+
+  // An outline without a visible reading pane follows its fragment links.
+  if (article.hasAttribute('hidden')) {
+    const syncFragment = () => {
+      const fragment = window.location.hash.slice(1);
+      setActiveLink(navEl, fragment.length ? fragment : (items[0]?.id ?? null));
+    };
+    window.addEventListener('hashchange', syncFragment);
+    syncFragment();
+    return;
+  }
 
   const syncActiveLink = () => {
     const activeId = getActiveHeadingId(

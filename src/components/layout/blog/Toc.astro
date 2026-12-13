@@ -15,7 +15,7 @@ const { title = 'Contents', selector = 'article', levels = [2, 3] } = Astro.prop
 
 <nav
   class="toc-root"
-  aria-label="Table of contents"
+  aria-label={title === 'Contents' ? 'Table of contents' : title}
   data-selector={selector}
   data-levels={JSON.stringify(levels)}
   hidden
