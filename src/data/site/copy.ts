@@ -54,7 +54,6 @@ export interface SiteCopy {
   };
   readonly home: {
     readonly hero: {
-      readonly kicker: string;
       readonly title: string;
       readonly intro: string;
       readonly summary: string;
@@ -67,7 +66,6 @@ export interface SiteCopy {
       }[];
     };
     readonly researchInPractice: {
-      readonly eyebrow: string;
       readonly title: string;
       readonly titleAccent: string;
       readonly body: string;
@@ -76,7 +74,6 @@ export interface SiteCopy {
       readonly pillars: readonly ResearchPillar[];
     };
     readonly researchMapTeaser: {
-      readonly eyebrow: string;
       readonly title: string;
       readonly description: string;
       readonly ctaLabel: string;
@@ -87,7 +84,6 @@ export interface SiteCopy {
       }[];
     };
     readonly selectedOutput: {
-      readonly eyebrow: string;
       readonly title: string;
       readonly description: string;
       readonly cards: readonly {
@@ -102,7 +98,6 @@ export interface SiteCopy {
       }[];
     };
     readonly blogSection: {
-      readonly eyebrow: string;
       readonly title: string;
       readonly description: string;
       readonly browseLabel: string;
@@ -111,7 +106,6 @@ export interface SiteCopy {
   };
   readonly about: {
     readonly intro: {
-      readonly eyebrow: string;
       readonly title: string;
       readonly subtitle: string;
       readonly role: string;
@@ -123,7 +117,6 @@ export interface SiteCopy {
     readonly proofPoints: {
       readonly title: string;
       readonly items: readonly {
-        readonly label: string;
         readonly value: string;
         readonly hint: string;
       }[];
@@ -145,7 +138,6 @@ export interface SiteCopy {
     readonly milestones: {
       readonly title: string;
       readonly description: string;
-      readonly spotlightTitle: string;
       readonly educationTitle: string;
       readonly extendedTimelineLabel: string;
       readonly educationEntries: readonly {
@@ -339,7 +331,6 @@ const siteCopyEn: SiteCopy = {
   },
   home: {
     hero: {
-      kicker: 'Research x Engineering x Design',
       title: "Hi, I'm Pete",
       intro: 'I study how language models acquire and express behavior.',
       summary: 'I’m a PhD student at NTU Singapore and collaborate with AI Singapore.',
@@ -354,7 +345,6 @@ const siteCopyEn: SiteCopy = {
       ],
     },
     researchInPractice: {
-      eyebrow: 'Research focus',
       title: 'Understanding and building',
       titleAccent: 'reasoning systems.',
       body: 'My work studies model behavior, evaluation, and systems: how models reason, where they fail, and how we can shape and measure reasoning to build more capable and trustworthy AI.',
@@ -363,7 +353,6 @@ const siteCopyEn: SiteCopy = {
       pillars: researchPillars,
     },
     researchMapTeaser: {
-      eyebrow: 'Research map',
       title: 'Follow the threads across papers, talks, projects, and writing',
       description:
         'A guided view of the main research directions behind the archive: behavior shaping, evaluation, reasoning models, and agentic systems.',
@@ -382,7 +371,6 @@ const siteCopyEn: SiteCopy = {
       ],
     },
     selectedOutput: {
-      eyebrow: 'Selected output',
       title: 'What I publish, ship, and share',
       description:
         'Writing, research, and talks that document how model behavior changes under real constraints.',
@@ -423,7 +411,6 @@ const siteCopyEn: SiteCopy = {
       ],
     },
     blogSection: {
-      eyebrow: 'Latest writing',
       title: 'Field notes on AI systems',
       description:
         'Essays on model behavior, evaluation, agentic workflows, and the engineering details behind reliable AI.',
@@ -433,7 +420,6 @@ const siteCopyEn: SiteCopy = {
   },
   about: {
     intro: {
-      eyebrow: 'Researcher, builder, communicator',
       title: 'About Pete',
       subtitle: 'I study how language models reason and where that reasoning breaks down.',
       role: 'PhD student at NTU',
@@ -447,17 +433,14 @@ const siteCopyEn: SiteCopy = {
       title: 'At a glance',
       items: [
         {
-          label: 'Research',
           value: 'Model behavior',
           hint: 'I test how training and prompts change the answers a model gives.',
         },
         {
-          label: 'Engineering',
           value: 'Evaluation tools',
           hint: 'I build prototypes and datasets that other teams can use to repeat experiments.',
         },
         {
-          label: 'Communication',
           value: 'Talks and writing',
           hint: 'I share what worked, what failed, and how to reproduce the results.',
         },
@@ -495,7 +478,6 @@ const siteCopyEn: SiteCopy = {
       title: 'Selected milestones',
       description:
         'A short view of the education, work, and research moments that shaped how I approach language models and systems-building.',
-      spotlightTitle: 'Spotlight milestones',
       educationTitle: 'Education',
       extendedTimelineLabel: 'Read the extended timeline',
       educationEntries: [
@@ -614,7 +596,6 @@ const siteCopyTh: SiteCopy = {
   },
   home: {
     hero: {
-      kicker: 'วิจัย x วิศวกรรม x ออกแบบ',
       title: 'สวัสดีครับ ผมพีท',
       intro: 'ผมศึกษาว่าโมเดลภาษาเรียนรู้และแสดงพฤติกรรมออกมาอย่างไร',
       summary: 'ผมเรียนปริญญาเอกที่ NTU สิงคโปร์ และทำวิจัยร่วมกับ AI Singapore',
@@ -629,7 +610,6 @@ const siteCopyTh: SiteCopy = {
       ],
     },
     researchInPractice: {
-      eyebrow: '01 โฟกัสงานวิจัย',
       title: 'ทำความเข้าใจและสร้าง',
       titleAccent: 'ระบบให้เหตุผล',
       body: 'งานของผมศึกษาพฤติกรรมโมเดล การประเมินผล และระบบ AI ตั้งแต่ว่าโมเดลให้เหตุผลอย่างไร ล้มเหลวตรงไหน ไปจนถึงเราจะกำหนดและวัด reasoning เพื่อสร้าง AI ที่เก่งขึ้นและน่าเชื่อถือขึ้นได้อย่างไร',
@@ -638,7 +618,6 @@ const siteCopyTh: SiteCopy = {
       pillars: researchPillarsTh,
     },
     researchMapTeaser: {
-      eyebrow: 'แผนที่งานวิจัย',
       title: 'ติดตามธีมหลักจากงานตีพิมพ์ งานบรรยาย โปรเจกต์ และบันทึก',
       description:
         'มุมมองแบบมีไกด์ของทิศทางงานวิจัยหลัก ได้แก่ การกำหนดพฤติกรรม การประเมินผล โมเดลให้เหตุผล และระบบ agentic',
@@ -656,7 +635,6 @@ const siteCopyTh: SiteCopy = {
       ],
     },
     selectedOutput: {
-      eyebrow: 'ผลงานที่เผยแพร่',
       title: 'สิ่งที่ผมเผยแพร่ สร้าง และแบ่งปัน',
       description: 'งานเขียน งานวิจัย และงานบรรยายที่บันทึกว่า พฤติกรรมของโมเดลเปลี่ยนไปอย่างไรเมื่อเจอข้อจำกัดจริง',
       cards: [
@@ -696,7 +674,6 @@ const siteCopyTh: SiteCopy = {
       ],
     },
     blogSection: {
-      eyebrow: 'งานเขียนล่าสุด',
       title: 'บันทึกล่าสุดจากวงจรวิจัยและวิศวกรรม',
       description:
         'บทความใหม่เกี่ยวกับพฤติกรรมของโมเดล การประเมินผล agentic workflow และรายละเอียดเชิงปฏิบัติที่เจอระหว่างการลงมือสร้างจริง',
@@ -706,7 +683,6 @@ const siteCopyTh: SiteCopy = {
   },
   about: {
     intro: {
-      eyebrow: 'นักวิจัย นักสร้างระบบ และผู้สื่อสารเชิงเทคนิค',
       title: 'เกี่ยวกับพีท',
       subtitle: 'ผมศึกษาว่าโมเดลภาษาให้เหตุผลอย่างไร และมักพลาดตรงไหน',
       role: 'นักศึกษาปริญญาเอกที่ NTU',
@@ -720,17 +696,14 @@ const siteCopyTh: SiteCopy = {
       title: 'ภาพรวมแบบสั้น',
       items: [
         {
-          label: 'งานวิจัย',
           value: 'พฤติกรรมของโมเดล',
           hint: 'ผมทดสอบว่าการฝึกโมเดลและการเขียนพรอมต์ส่งผลต่อคำตอบอย่างไร',
         },
         {
-          label: 'งานวิศวกรรม',
           value: 'เครื่องมือประเมินผล',
           hint: 'ผมสร้างต้นแบบและชุดข้อมูลที่ทีมอื่นนำไปทดลองซ้ำได้',
         },
         {
-          label: 'การสื่อสาร',
           value: 'งานบรรยายและบทความ',
           hint: 'ผมเล่าทั้งสิ่งที่ได้ผล สิ่งที่พลาด และวิธีทดลองซ้ำ',
         },
@@ -768,7 +741,6 @@ const siteCopyTh: SiteCopy = {
       title: 'หมุดหมายสำคัญ',
       description:
         'มุมมองแบบย่อของช่วงการศึกษา งาน และจุดเปลี่ยนที่หล่อหลอมวิธีคิดของผมต่อภาษาโมเดลและการสร้างระบบ',
-      spotlightTitle: 'หมุดหมายสำคัญ',
       educationTitle: 'การศึกษา',
       extendedTimelineLabel: 'ดูไทม์ไลน์แบบเต็ม',
       educationEntries: [

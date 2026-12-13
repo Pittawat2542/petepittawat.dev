@@ -243,20 +243,6 @@
   .panel .field {
     box-shadow: none;
   }
-  .page-demo {
-    width: 19em;
-    max-width: 100%;
-    font-size: 0.88em;
-    gap: var(--ds-space-2);
-    padding: var(--ds-padding-3) var(--ds-padding-4);
-    :where(.current) & {
-      gap: 0.45em;
-      padding: 0.85em 1em;
-    }
-  }
-  .page-demo .blue {
-    font-size: 0.93em;
-  }
   .title {
     font-size: 1.24em;
     line-height: 1.22;
@@ -1216,19 +1202,13 @@
     backdrop-filter: var(--brand-nav-filter);
   }
   .rule,
-  .fade-line,
-  .blue-line {
+  .fade-line {
     height: 1px;
     width: 100%;
     background: var(--border);
   }
   .fade-line {
     background: linear-gradient(to right, var(--accent), transparent);
-  }
-  .blue-line {
-    height: 0.22em;
-    background: var(--primary);
-    border-radius: 9px;
   }
   .lines {
     flex: auto;
@@ -1375,7 +1355,6 @@
     }
     background: var(--wash);
   }
-  .backdrop,
   .old-hero,
   .cover,
   .video,
@@ -1407,7 +1386,6 @@
     height: 2.4em;
     stroke-width: 1.4;
   }
-  .new .backdrop,
   .stage.intro {
     background: var(--brand-page-glow), var(--brand-background);
   }
@@ -1424,13 +1402,6 @@
     filter: var(--brand-orbit-blur);
     opacity: 0.5;
     z-index: -1;
-  }
-  .faded {
-    opacity: 0.6;
-  }
-  .social {
-    justify-content: center;
-    min-height: 9em;
   }
   .cover {
     background: var(--soft);

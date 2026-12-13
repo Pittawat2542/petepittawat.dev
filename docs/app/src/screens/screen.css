@@ -97,8 +97,7 @@ p {
   color: var(--brand-link);
   font-weight: 590;
 }
-#mock small,
-.eyebrow {
+#mock small {
   display: block;
   color: var(--brand-link);
   font-size: 15px;
@@ -173,18 +172,6 @@ p {
 }
 .landing > div:first-child {
   max-width: 620px;
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  letter-spacing: 0.12em;
-}
-.eyebrow:before {
-  content: '';
-  width: 28px;
-  height: 3px;
-  background: var(--brand-primary);
 }
 #mock .landing h2 {
   font-size: 69px;
@@ -761,7 +748,6 @@ mark {
   width: 1.23em;
   height: 1.23em;
 }
-.small .eyebrow,
 .small small {
   font-size: 12px;
   letter-spacing: 0.08em;

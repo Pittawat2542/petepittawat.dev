@@ -12,29 +12,6 @@
   min-width: 0;
 }
 
-.about-page :is(.about-hero__eyebrow, .eyebrow, .proof-card__label) {
-  margin: 0;
-  color: var(--color-canvas-muted);
-  font-size: var(--type-meta);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: var(--leading-body);
-  text-transform: uppercase;
-}
-
-.about-page .about-hero__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.about-page .about-hero__eyebrow-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--color-accent-mint);
-}
-
 .about-page .about-hero__title {
   margin: 0;
   color: var(--text-primary);

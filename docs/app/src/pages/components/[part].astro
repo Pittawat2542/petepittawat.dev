@@ -1,16 +1,35 @@
 ---
 import { alias, componentParents, componentRedirects } from '../../catalog';
 export function getStaticPaths() {
-  return [...componentParents.keys(), ...componentRedirects.keys()].map(part => {
+  const components = [...componentParents.keys(), ...componentRedirects.keys()].map(part => {
     const target = componentRedirects.get(part) ?? part;
     return {
       params: { part },
-      props: { parent: alias(part), anchor: componentParents.has(target) ? target : '' },
+      props: {
+        target: '/components/' + alias(part) + '/',
+        anchor: componentParents.has(target) ? target : '',
+      },
     };
   });
+  const retired = {
+    EditorialPageHero: '/foundations/typography/',
+    PageHeader: '/foundations/typography/',
+    BaseLayout: '/screens/home/',
+    BaseHead: '/screens/home/',
+    PageWithHero: '/screens/topics/',
+    PageBackdrop: '/foundations/layout/',
+    RevealController: '/foundations/motion/',
+  };
+  return [
+    ...components,
+    ...Object.entries(retired).map(([part, target]) => ({
+      params: { part },
+      props: { target, anchor: '' },
+    })),
+  ];
 }
 const hash = Astro.props.anchor ? '#' + Astro.props.anchor : '';
-const target = '/components/' + Astro.props.parent + '/';
+const { target } = Astro.props;
 ---
 
 <html lang="en">

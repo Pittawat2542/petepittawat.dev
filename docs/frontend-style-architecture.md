@@ -154,7 +154,7 @@ Font sizes must communicate intent, not isolated pixel matching.
 Use these project-level typography APIs for runtime UI:
 
 - standard Tailwind text utilities (`text-xs`, `text-sm`, `text-base`, etc.), which are backed by the project scale in `src/styles/global.css`
-- semantic type utilities such as `type-eyebrow`, `type-meta`, `type-body`, `type-prose`, `type-card-title`, `type-section-title`, `type-page-title`, and `type-home-display`
+- semantic type utilities such as `type-meta`, `type-body`, `type-prose`, `type-card-title`, `type-section-title`, `type-page-title`, and `type-home-display`
 - component-local `font-size: var(--type-*)` declarations when the component owns a distinctive visual surface
 
 Do not add raw runtime font sizes:

@@ -1,6 +1,6 @@
 ---
 import { Button } from '@/components/ui/navigation/Button';
-import '@/styles/components/editorial-page-hero.css';
+import '@/styles/components/page-intro.css';
 import Card from '@/components/ui/cards/Card';
 import ArchiveToolbar from './ArchiveToolbar';
 import '@/styles/components/editorial-listing.css';
@@ -37,9 +37,7 @@ const initialCount = selectListing(items, readListingState(Astro.url, initialTag
   data-locale-url={localeUrl}
   class="archive"
 >
-  {Astro.props.title && (
-    <h1 class="editorial-page-hero__title archive-title">{Astro.props.title}</h1>
-  )}
+  {Astro.props.title && <h1 class="page-title">{Astro.props.title}</h1>}
 
   <ArchiveToolbar
     items={items}

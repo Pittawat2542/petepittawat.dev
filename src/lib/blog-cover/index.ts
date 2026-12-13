@@ -50,7 +50,6 @@ export interface BlogCoverSpec {
   ogImagePath: string;
   manifestKey: string;
   localeLabel: string;
-  eyebrowLabel: string;
   publishedLabel?: string | undefined;
 }
 
@@ -284,7 +283,6 @@ export function resolveBlogCoverSpec(input: BlogCoverSpecInput): BlogCoverSpec {
     ogImagePath,
     manifestKey: getBlogOgManifestKey({ lang: input.lang, routeSlug }),
     localeLabel: input.lang === 'th' ? 'ฉบับภาษาไทย' : 'ENGLISH EDITION',
-    eyebrowLabel: input.lang === 'th' ? 'บันทึกภาคสนาม' : 'FIELD NOTES',
     publishedLabel: formatPublishedLabel(input.pubDate, input.lang),
   };
 }

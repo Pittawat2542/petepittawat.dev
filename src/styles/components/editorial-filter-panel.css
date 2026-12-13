@@ -15,7 +15,7 @@
   align-items: center;
   column-gap: var(--space-3);
 }
-.archive .archive-title {
+.archive .page-title {
   grid-area: heading;
   justify-self: start;
   margin: 0;
@@ -175,7 +175,7 @@
     justify-self: end;
     margin-inline-end: calc(-1 * var(--space-2));
   }
-  .archive[data-kind='publications'] .archive-title {
+  .archive[data-kind='publications'] .page-title {
     font-size: min(9vw, var(--editorial-display));
   }
 }
@@ -205,7 +205,7 @@
     grid-template-rows: auto auto auto 1fr;
     column-gap: var(--blog-index-grid-gap);
   }
-  .archive .archive-title {
+  .archive .page-title {
     width: max-content;
   }
   .archive-switches {

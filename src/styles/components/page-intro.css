@@ -1,0 +1,38 @@
+/* Shared editorial introduction, derived from the Research map. */
+.page-intro {
+  min-width: 0;
+  padding-block: var(--page-intro-top) var(--page-intro-bottom);
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.page-title {
+  margin: 0 0 var(--space-5);
+  color: var(--text-primary);
+  font-size: var(--editorial-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: var(--leading-title);
+  overflow-wrap: anywhere;
+}
+
+.page-title::after {
+  content: '.';
+  color: var(--color-accent-primary);
+}
+
+.page-subtitle {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--editorial-serif);
+  font-size: var(--type-editorial-lead);
+  letter-spacing: normal;
+  line-height: var(--leading-lead);
+  text-wrap: pretty;
+}
+
+@media (max-width: 639px) {
+  .page-title {
+    margin-bottom: var(--space-3);
+  }
+}

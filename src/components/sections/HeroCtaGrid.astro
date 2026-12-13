@@ -25,12 +25,9 @@ const ctas = copy.cards.map(config => ({
 ---
 
 <section class="hero-cta" aria-labelledby="hero-cta-title">
-  <div class="hero-cta__heading-row">
-    <h2 id="hero-cta-title" class="section-eyebrow hero-cta__heading">
-      <span class="section-eyebrow__dot" aria-hidden="true"></span>
-      {heading}
-    </h2>
-  </div>
+  <h2 id="hero-cta-title" class="sr-only">
+    {heading}
+  </h2>
 
   <ul class="hero-cta__grid">
     {ctas.map(({ href, title, description, ctaLabel, Icon, accentBgColor }) => (
@@ -50,16 +47,7 @@ const ctas = copy.cards.map(config => ({
 
 <style>
   .hero-cta {
-    --hero-cta-shell-gap: var(--inset-row);
     width: 100%;
-  }
-
-  .hero-cta__heading-row {
-    margin-bottom: var(--hero-cta-shell-gap);
-  }
-
-  .hero-cta__heading {
-    margin: 0;
   }
 
   .hero-cta__grid {
@@ -77,12 +65,6 @@ const ctas = copy.cards.map(config => ({
   @media (min-width: 768px) {
     .hero-cta__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 767px) {
-    .hero-cta__heading-row {
-      margin-bottom: var(--space-4);
     }
   }
 </style>

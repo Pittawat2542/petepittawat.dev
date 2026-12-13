@@ -2,9 +2,7 @@
 import BaseHead from '@/components/layout/core/BaseHead.astro';
 import Footer from '@/components/layout/core/Footer.astro';
 import Navbar from '@/components/layout/core/Navbar.astro';
-import PageBackdrop from '@/components/layout/core/PageBackdrop.astro';
 import ScrollTop from '@/components/layout/blog/ScrollTop.astro';
-import RevealController from '@/components/common/RevealController.astro';
 import { serializeCssVariables } from '@/lib/blog-cover';
 import '@/styles/components/editorial-interactions.css';
 
@@ -106,16 +104,20 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
     <script>
       import '@/scripts/components/header.ts';
     </script>
-    <main id="main-content" tabindex="-1" class="page-shell" style="view-transition-name: page;">
-      <PageBackdrop variant={type === 'article' ? 'article' : 'landing'} />
+    <main
+      id="main-content"
+      tabindex="-1"
+      class:list={['page-shell', { 'page-shell--landing': type !== 'article' }]}
+      style="view-transition-name: page;"
+    >
       <slot />
     </main>
     <ScrollTop />
     <Footer locale={lang} />
-    <RevealController />
   </body>
 </html>
 
 <script>
+  import '@/scripts/reveal';
   import '@/scripts/scroll-controls';
 </script>

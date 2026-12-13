@@ -8,7 +8,6 @@ interface Props {
   milestones: {
     title: string;
     description: string;
-    spotlightTitle: string;
     educationTitle: string;
     extendedTimelineLabel: string;
     educationEntries: ReadonlyArray<{
@@ -35,7 +34,6 @@ const { milestones, spotlightTimeline, timeline } = Astro.props as Props;
 
   <div class="milestones-grid">
     <Card padding="compact" className="spotlight-card">
-      <span class="eyebrow">{milestones.spotlightTitle}</span>
       <ol class="milestone-timeline">
         {spotlightTimeline.map(item => (
           <li>

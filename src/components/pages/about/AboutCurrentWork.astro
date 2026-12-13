@@ -29,7 +29,6 @@ const { currentWork } = Astro.props as Props;
   <div class="current-work-grid">
     <Card padding="compact" className="current-work-card current-work-card--primary">
       <div class="current-work-card__body">
-        <span class="eyebrow text-[color:var(--accent)]">Current focus</span>
         <ul class="current-work-list">
           {currentWork.items.map(point => (
             <li>

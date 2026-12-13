@@ -153,10 +153,10 @@ function renderSampleCard(
   return `<section class="sample-card">
     <header class="sample-meta">
       <div>
-        <p class="sample-kicker">${escapeHtml(spec.theme.motif.toUpperCase())} / ${escapeHtml(patternId)}</p>
         <h2>${escapeHtml(spec.title)}</h2>
       </div>
       <dl>
+        <div><dt>Pattern</dt><dd>${escapeHtml(spec.theme.motif)} / ${escapeHtml(patternId)}</dd></div>
         <div><dt>Theme</dt><dd>${escapeHtml(spec.theme.id)}</dd></div>
         <div><dt>Locale</dt><dd>${escapeHtml(spec.lang.toUpperCase())}</dd></div>
         <div><dt>Primary tag</dt><dd>${escapeHtml(spec.primaryTag ?? 'n/a')}</dd></div>
@@ -229,13 +229,6 @@ function renderAuditHtml(cards: readonly string[]) {
         justify-content: space-between;
         gap: 24px;
         margin: 0 0 18px;
-      }
-      .sample-kicker {
-        margin: 0 0 6px;
-        color: var(--muted);
-        font-size: 0.76rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
       }
       .sample-meta h2 {
         margin: 0;
@@ -350,8 +343,7 @@ function renderAuditSvg(spec: BlogCoverSpec, viewport: BlogCoverViewport) {
     })
     .join('\n');
 
-  const eyebrowY = contentTop + chipHeight + height * 0.056;
-  const titleTop = eyebrowY + height * (viewport.variant === 'card' ? 0.094 : 0.112);
+  const titleTop = contentTop + chipHeight + height * (viewport.variant === 'card' ? 0.094 : 0.112);
   const titleLines = layout.lines
     .map((line, index) => {
       const y = titleTop + index * layout.lineHeight;
@@ -383,7 +375,6 @@ function renderAuditSvg(spec: BlogCoverSpec, viewport: BlogCoverViewport) {
   <rect x="${round(panelX + 1.5)}" y="${round(panelY + 1.5)}" width="${round(panelWidth - 3)}" height="${round(panelHeight - 3)}" rx="${round(width * 0.026)}" fill="transparent" stroke="rgba(255,255,255,0.04)" />
   <g opacity="0.96">${decoration.layers.map(layer => renderDecorationLayer(layer, spec)).join('\n')}</g>
   ${chipSvg}
-  <text x="${round(contentX)}" y="${round(eyebrowY)}" fill="rgba(231,240,255,0.74)" font-family="${fontStacks.ui}" font-size="16" font-weight="650" letter-spacing="0.18em">${escapeXml(spec.eyebrowLabel)}</text>
   ${titleLines}
   ${
     viewport.variant !== 'card'

@@ -78,9 +78,6 @@ const archiveLinks = [
   <Container className="research-page">
     <header class="research-hero">
       <div class="research-hero__copy">
-        <p class="research-eyebrow">
-          <span aria-hidden="true"></span> Research map
-        </p>
         <h1>
           {pageCopy.title}
           <span aria-hidden="true">.</span>
@@ -118,7 +115,6 @@ const archiveLinks = [
     </header>
 
     <nav class="research-archive" aria-label="Browse the full archive">
-      <p class="research-eyebrow">Across the archive</p>
       <ul>
         {archiveLinks.map(({ label, count, href, icon: Icon }) => (
           <li>
@@ -138,12 +134,9 @@ const archiveLinks = [
         <h2>Follow a research thread</h2>
         <p>Start with a question. Explore the work behind it.</p>
       </div>
-      {themes.map((theme, themeIndex) => (
+      {themes.map(theme => (
         <section id={theme.id} class="research-theme" aria-labelledby={`${theme.id}-title`}>
           <div class="research-map-theme__header">
-            <p class="research-map-theme__kicker">
-              Theme {String(themeIndex + 1).padStart(2, '0')}
-            </p>
             <h3 id={`${theme.id}-title`} class="research-map-theme__title">
               {theme.title}
             </h3>
@@ -162,10 +155,7 @@ const archiveLinks = [
                 className="research-map-theme__start"
                 href={theme.startHere.href}
               >
-                <span>
-                  <span class="research-map-theme__start-label">Suggested starting point</span>
-                  <span class="research-map-theme__start-title">{theme.startHere.title}</span>
-                </span>
+                <span class="research-map-theme__start-title">{theme.startHere.title}</span>
                 <ArrowRight className="research-map-theme__start-icon" aria-hidden="true" />
               </Card>
             ) : null}
@@ -199,7 +189,6 @@ const archiveLinks = [
     </div>
     <Card as="aside" padding="none" className="research-continue" aria-label="Continue exploring">
       <div>
-        <p class="research-eyebrow">Keep exploring</p>
         <h2>The ideas continue in the writing.</h2>
         <p>Field notes, experiments, and lessons from building with language models.</p>
       </div>

@@ -14,7 +14,9 @@ import {
 } from '@/lib/blog-translations';
 import { estimateReadingMetrics } from '@/lib/reading-time';
 import { getAllSeries } from '@/lib/series';
-import PageWithHero from '@/layouts/PageWithHero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/core/Container.astro';
+import '@/styles/components/page-intro.css';
 
 const allPosts = getPreferredBlogPosts(
   groupBlogPostsByTranslation(await getCollection('blog')),
@@ -30,80 +32,21 @@ allSeries.sort((a, b) => {
 });
 ---
 
-<PageWithHero
+<BaseLayout
   title={`${SITE_CONFIG.title} - Series`}
   description={`${SITE_CONFIG.description} - Explore multi-part blog series`}
-  hero={{
-    title: 'Blog Series',
-    subtitle:
-      'Ideas worth following further. Multi-part guides and connected essays from the archive.',
-    page: 'blog',
-  }}
+  page="blog"
 >
-  <div class="directory-toolbar">
-    <p>{allSeries.length} series in the archive</p>
-    <a
-      class={buttonVariants({ variant: 'subtle', className: 'series-directory__link', size: 'sm' })}
-      href="/blog"
-    >
-      All posts <ArrowRight aria-hidden="true" />
-    </a>
-  </div>
-  <div class="series-directory">
-    {allSeries.length > 0 ? (
-      allSeries.map(series => {
-        const firstPost = series.posts[0];
-        const lastPost = series.posts[series.posts.length - 1];
-        const totalReadingTime = series.posts.reduce(
-          (total, post) => total + estimateReadingMetrics(post.body || '').readingTimeMin,
-          0
-        );
-        return (
-          <Card as="article">
-            <header>
-              <h2>{series.title}</h2>
-              {series.description && <p>{series.description}</p>}
-              <div class="series-directory__meta">
-                <Badge>
-                  {`${series.totalParts} ${series.totalParts === 1 ? 'part' : 'parts'}`}
-                </Badge>
-                <span>~{totalReadingTime} min total</span>
-                <span>Updated {lastPost && <FormattedDate date={lastPost.data.pubDate} />}</span>
-              </div>
-            </header>
-            <ol>
-              {series.posts.map((post, index) => (
-                <li>
-                  <a href={getBlogPostDestination(post)}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3>{post.data.title}</h3>
-                      <FormattedDate date={post.data.pubDate} />
-                    </div>
-                    <ArrowRight aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ol>
-            {firstPost && (
-              <a
-                class={buttonVariants({
-                  variant: 'subtle',
-                  className: 'series-directory__link',
-                  size: 'sm',
-                })}
-                href={getBlogPostDestination(firstPost)}
-              >
-                Start reading <ArrowRight aria-hidden="true" />
-              </a>
-            )}
-          </Card>
-        );
-      })
-    ) : (
-      <Card as="article">
-        <h2>More threads to follow, soon.</h2>
-        <p>In the meantime, explore individual essays, tutorials, and field notes.</p>
+  <Container>
+    <header class="page-intro">
+      <h1 class="page-title">Blog Series</h1>
+      <p class="page-subtitle">
+        Ideas worth following further. Multi-part guides and connected essays from the archive.
+      </p>
+    </header>
+    <div class="mt-8">
+      <div class="directory-toolbar">
+        <p>{allSeries.length} series in the archive</p>
         <a
           class={buttonVariants({
             variant: 'subtle',
@@ -112,9 +55,79 @@ allSeries.sort((a, b) => {
           })}
           href="/blog"
         >
-          Browse the writing <ArrowRight aria-hidden="true" />
+          All posts <ArrowRight aria-hidden="true" />
         </a>
-      </Card>
-    )}
-  </div>
-</PageWithHero>
+      </div>
+      <div class="series-directory">
+        {allSeries.length > 0 ? (
+          allSeries.map(series => {
+            const firstPost = series.posts[0];
+            const lastPost = series.posts[series.posts.length - 1];
+            const totalReadingTime = series.posts.reduce(
+              (total, post) => total + estimateReadingMetrics(post.body || '').readingTimeMin,
+              0
+            );
+            return (
+              <Card as="article">
+                <header>
+                  <h2>{series.title}</h2>
+                  {series.description && <p>{series.description}</p>}
+                  <div class="series-directory__meta">
+                    <Badge>
+                      {`${series.totalParts} ${series.totalParts === 1 ? 'part' : 'parts'}`}
+                    </Badge>
+                    <span>~{totalReadingTime} min total</span>
+                    <span>
+                      Updated {lastPost && <FormattedDate date={lastPost.data.pubDate} />}
+                    </span>
+                  </div>
+                </header>
+                <ol>
+                  {series.posts.map((post, index) => (
+                    <li>
+                      <a href={getBlogPostDestination(post)}>
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        <div>
+                          <h3>{post.data.title}</h3>
+                          <FormattedDate date={post.data.pubDate} />
+                        </div>
+                        <ArrowRight aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                {firstPost && (
+                  <a
+                    class={buttonVariants({
+                      variant: 'subtle',
+                      className: 'series-directory__link',
+                      size: 'sm',
+                    })}
+                    href={getBlogPostDestination(firstPost)}
+                  >
+                    Start reading <ArrowRight aria-hidden="true" />
+                  </a>
+                )}
+              </Card>
+            );
+          })
+        ) : (
+          <Card as="article">
+            <h2>More threads to follow, soon.</h2>
+            <p>In the meantime, explore individual essays, tutorials, and field notes.</p>
+            <a
+              class={buttonVariants({
+                variant: 'subtle',
+                className: 'series-directory__link',
+                size: 'sm',
+              })}
+              href="/blog"
+            >
+              Browse the writing <ArrowRight aria-hidden="true" />
+            </a>
+          </Card>
+        )}
+      </div>
+    </div>
+  </Container>
+</BaseLayout>

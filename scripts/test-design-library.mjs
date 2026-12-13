@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 54);
+  assert.equal(components.length, 48);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -619,10 +619,9 @@ test('touch switch drags can be cancelled without toggling', async t => {
   assert.equal(await track.getAttribute('aria-checked'), 'false');
 });
 
-test('Container groups layout primitives and card compositions under readable labels', async t => {
+test('Layout and Cards have separate galleries and preserve old links', async t => {
   const page = await open(t, '/components/?category=Container', 390);
   const labels = [
-    'Page container',
     'Card',
     'Blog card',
     'Collection card',
@@ -634,6 +633,20 @@ test('Container groups layout primitives and card compositions under readable la
   assert.deepEqual(await captions.allTextContents(), labels);
   await visit(page, '/components/?category=Cards');
   assert.deepEqual(await captions.allTextContents(), labels);
+  await visit(page, '/components/?category=Layout');
+  assert.deepEqual(await captions.allTextContents(), ['Page container']);
+  for (const [oldId, target] of Object.entries({
+    EditorialPageHero: '/foundations/typography/',
+    PageHeader: '/foundations/typography/',
+    PageWithHero: '/screens/topics/',
+    BaseLayout: '/screens/home/',
+    BaseHead: '/screens/home/',
+    PageBackdrop: '/foundations/layout/',
+    RevealController: '/foundations/motion/',
+  })) {
+    await page.goto('/components/' + oldId + '/?mode=new');
+    await page.waitForURL('**' + target + '?mode=new');
+  }
   for (const legacy of ['GlassCard', 'Panel']) {
     await page.goto('/components/' + legacy + '/?mode=new');
     await page.waitForURL('**/components/Card/?mode=new#BasicCard');
@@ -701,7 +714,7 @@ test('Top media fills the card to its inside edges and leaves the body inset', a
       );
     }
   }
-  await visit(page, '/components/?mode=new&category=Container');
+  await visit(page, '/components/?mode=new&category=Cards');
   const preview = page.locator('.gallery .stage.new:has(.card-copy)');
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 844 });

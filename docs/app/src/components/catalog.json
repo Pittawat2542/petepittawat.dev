@@ -269,7 +269,7 @@
   {
     "id": "Container",
     "title": "Page container",
-    "category": "Container",
+    "category": "Layout",
     "source": "src/components/ui/core/Container.astro",
     "before": "A centered section fills the available width up to the site’s 72rem limit.",
     "after": "Use the same 67rem column and responsive gutters for page and article content.",
@@ -279,7 +279,7 @@
   {
     "id": "Card",
     "title": "Card",
-    "category": "Container",
+    "category": "Cards",
     "source": "src/components/ui/cards/MediaContentCard.tsx",
     "before": "A shared shell arranges artwork, optional badges, body content and footer actions.",
     "after": "Place media across the top by default. For a horizontal card, fill the left edge from top to bottom and keep the text and actions inset on the right.",
@@ -311,7 +311,7 @@
     "id": "BlogCard",
     "title": "Blog card",
     "usage": "Compare the same article across three layouts. Try English and Thai articles, generated covers and series badges. Hover anywhere on a card to move the reading arrow.",
-    "category": "Container",
+    "category": "Cards",
     "source": "src/components/ui/cards/BlogCard.tsx",
     "before": "The whole card links to a post and shows its cover, language, excerpt and date.",
     "after": "Compare a cover above the headline, a thumbnail on the left, and a text-only layout. Each card is a single link.",
@@ -320,7 +320,7 @@
   {
     "id": "CollectionCard",
     "title": "Collection card",
-    "category": "Container",
+    "category": "Cards",
     "source": "src/components/ui/cards/CollectionCard.tsx",
     "before": "Project, talk and publication cards previously arranged their own labels, actions and details.",
     "after": "Compare the shared layout across projects, talks and publications. Follow a resource link directly or open details for tags and the full record.",
@@ -329,7 +329,7 @@
   {
     "id": "ProjectCard",
     "title": "Project card",
-    "category": "Container",
+    "category": "Cards",
     "source": "src/components/ui/cards/ProjectCard.tsx",
     "before": "Projects combine artwork, summary, contributor roles, topic tags and resource links.",
     "after": "Lead with the outcome. Open details for the full summary, role, collaborators and links.",
@@ -338,7 +338,7 @@
   {
     "id": "TalkCard",
     "title": "Talk card",
-    "category": "Container",
+    "category": "Cards",
     "source": "src/components/ui/cards/TalkCard.tsx",
     "before": "Each talk shows its date, format, audience, tags and available resources.",
     "after": "Show the date, format and audience below the title. Keep slides and recordings within reach.",
@@ -347,62 +347,11 @@
   {
     "id": "PublicationCard",
     "title": "Publication card",
-    "category": "Container",
+    "category": "Cards",
     "source": "src/components/ui/publication/PublicationCard.tsx",
     "before": "Artwork, type, year, authors, venue, tags and links surround the paper title.",
     "after": "Show up to three authors in full. For longer lists, keep the first author and highlight Pittawat in publication order. Open details for the full byline, abstract and resources.",
     "galleryWidth": 450
-  },
-  {
-    "id": "BaseLayout",
-    "title": "BaseLayout",
-    "category": "Layout",
-    "source": "src/layouts/BaseLayout.astro",
-    "before": "The shared page frame includes a skip link, navigation, main content, footer and scroll controls.",
-    "after": "Add a second skip link so keyboard users can jump directly to the footer and profile links."
-  },
-  {
-    "id": "PageWithHero",
-    "title": "PageWithHero",
-    "category": "Layout",
-    "source": "src/layouts/PageWithHero.astro",
-    "before": "A common introduction labeled Field notes precedes the page content and optional full-width section.",
-    "after": "Use a section-specific label and add a jump link to the first content block."
-  },
-  {
-    "id": "EditorialPageHero",
-    "title": "EditorialPageHero",
-    "category": "Layout",
-    "source": "src/components/layout/core/EditorialPageHero.astro",
-    "before": "The page title and serif introduction sit beside an optional collection index on wide screens.",
-    "after": "Introduce a collection with an eyebrow, a title and a subtitle. Add an optional index in the support slot.",
-    "previewWidth": 780
-  },
-  {
-    "id": "PageBackdrop",
-    "title": "PageBackdrop",
-    "category": "Layout",
-    "source": "src/components/layout/core/PageBackdrop.astro",
-    "before": "A fixed background fills landing and article pages with the same solid color.",
-    "after": "Fade a blue gradient from the top right of landing pages. Keep article backgrounds solid.",
-    "previewWidth": 720
-  },
-  {
-    "id": "BaseHead",
-    "title": "BaseHead",
-    "category": "Layout",
-    "source": "src/components/layout/core/BaseHead.astro",
-    "before": "The document head loads fonts and styles and supplies page metadata for search and social previews.",
-    "after": "Give shared links a localized preview image with the page title, site mark and a bright blue rule."
-  },
-  {
-    "id": "RevealController",
-    "title": "RevealController",
-    "category": "Layout",
-    "source": "src/components/common/RevealController.astro",
-    "before": "Sections fade and slide into place once as they enter the viewport.",
-    "after": "Scroll to reveal each section once. Reduced motion shows the content immediately.",
-    "previewWidth": 480
   },
   {
     "id": "BlogCover",

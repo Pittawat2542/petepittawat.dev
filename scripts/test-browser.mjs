@@ -37,6 +37,46 @@ async function open(t, path, width = 1440, options = {}) {
   return page;
 }
 
+test('directories and archives share one page heading and keep the glow off articles', async t => {
+  const page = await open(t, '/tags/', 390);
+  const background = () =>
+    page.locator('main').evaluate(el => getComputedStyle(el, '::before').backgroundImage);
+  assert.match(await background(), /radial-gradient/);
+  for (const path of ['/tags/', '/tags/ai/', '/series/', '/404.html', '/blog/', '/projects/']) {
+    await page.goto(path);
+    assert.equal(await page.locator('main h1').count(), 1, path);
+    await page.locator('h1.page-title').waitFor();
+    const archive = path === '/blog/' || path === '/projects/';
+    assert.equal(await page.locator('.page-subtitle').count(), archive ? 0 : 1, path);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
+  }
+  await page.goto('/blog/the-common-language-of-knowledge/');
+  assert.equal(await background(), 'none');
+});
+
+test('page and section headings stand alone without decorative labels', async t => {
+  const page = await open(t, '/', 390);
+  await page.getByRole('heading', { name: 'Explore my work' }).waitFor({ state: 'attached' });
+  for (const path of [
+    '/',
+    '/research/',
+    '/about/',
+    '/tags/',
+    '/tags/ai/',
+    '/series/',
+    '/404.html',
+  ]) {
+    await page.goto(path);
+    assert.equal(
+      await page.locator('main [class*="eyebrow"], main [class*="kicker"]').count(),
+      0,
+      path
+    );
+    assert.equal(await page.locator('main h1').count(), 1, path);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
+  }
+});
+
 async function search(page, query) {
   await page.getByRole('button', { name: 'Open search' }).click();
   const input = page.getByRole('combobox', { name: 'Universal search' });
@@ -1279,7 +1319,7 @@ for (const width of [390, 1200]) {
     );
 
     await page.goto('/projects/');
-    await checkType('.editorial-page-hero__title', 'Anuphan', mobile ? 40 : 60, 1.14);
+    await checkType('.page-title', 'Anuphan', mobile ? 40 : 60, 1.14);
     await checkType('[data-featured-list] h3', 'Anuphan', mobile ? 18 : 22, 1.14);
     assert.equal(
       await page
@@ -1429,7 +1469,7 @@ test('Search First pairs language with sort and the live count with search', asy
     const orderIcon = await icons.last().boundingBox();
     assert.ok(box.x + box.width <= orderIcon.x);
     const search = await page.locator('[data-listing-query]').boundingBox();
-    const title = await page.locator('.archive-title').boundingBox();
+    const title = await page.locator('.page-title').boundingBox();
     const count = await page.locator('[data-results-count]').boundingBox();
     const toggle = await page.locator('[data-toggle-filters]').boundingBox();
     const sort = await page.locator('.archive-sort').boundingBox();

@@ -24,10 +24,6 @@ const compactPosts = posts.slice(1, 3);
 <Container className="latest-writing reveal page-section" aria-labelledby="latest-writing-title">
   <div class="latest-writing__header">
     <div class="latest-writing__intro">
-      <div class="section-eyebrow latest-writing__eyebrow">
-        <span class="section-eyebrow__dot"></span>
-        {copy.eyebrow}
-      </div>
       <h2 id="latest-writing-title" class="latest-writing__title">
         {copy.title}
       </h2>
@@ -76,10 +72,6 @@ const compactPosts = posts.slice(1, 3);
   .latest-writing__intro {
     max-width: 66rem;
     min-width: 0;
-  }
-
-  .latest-writing__eyebrow {
-    margin-bottom: var(--inset-row);
   }
 
   .latest-writing__title {

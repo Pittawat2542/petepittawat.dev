@@ -13,8 +13,8 @@ export function mockup(id, dark) {
       .join('')}</div>`;
   const block = (name, body, link = '') =>
     `<div class="block"><div class="block-title"><h3>${name}</h3>${link ? `<b>${link} <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></b>` : ''}</div>${body}</div>`;
-  const intro = (label, title, copy, art = '') =>
-    `<div class="intro"><div><div class="eyebrow">${label}</div><h2>${title}</h2><p>${copy}</p></div>${art}</div>`;
+  const intro = (title, copy, art = '') =>
+    `<div class="intro"><div><h2>${title}</h2><p>${copy}</p></div>${art}</div>`;
   const plate = name => `<span class="plate">${icon(name)}</span>`;
   const portrait = `<div class="portrait"><span class="glow" aria-hidden="true"></span><img width="300" height="300" src="/assets/src/assets/images/profile.jpg" alt="Pittawat Taveekitworachai"><i></i><i></i><i></i></div>`;
   const artwork = path => `/visual/cards/${path}${dark ? '' : '.light'}.webp`;
@@ -86,7 +86,7 @@ export function mockup(id, dark) {
         `<div>${plate(ic)}<div><strong>${count}</strong> ${label}</div><svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></div>`
     )
     .join('')}</div>`;
-  const introHome = `<div class="landing"><div><div class="eyebrow">Research &amp; engineering</div>
+  const introHome = `<div class="landing"><div>
 <h2>Pittawat<br><em>Taveekitworachai</em></h2><p class="lead-copy">I study how language models acquire and express behavior.</p>
 <p>I’m a PhD student at NTU Singapore and collaborate with AI Singapore.</p>
 <div class="cluster">${button('Explore research')} ${button('About me', 'ArrowUpRight', 'secondary')}</div></div>${portrait}</div>`;
@@ -104,12 +104,7 @@ export function mockup(id, dark) {
       'All posts'
     );
   const research =
-    intro(
-      'Research map',
-      'Research',
-      'Making language models more reliable in practice.',
-      plate('BrainCircuit')
-    ) +
+    intro('Research', 'Making language models more reliable in practice.', plate('BrainCircuit')) +
     focus +
     stats +
     directions
@@ -123,7 +118,7 @@ export function mockup(id, dark) {
       .join('') +
     block('Continue reading', row(articles[0][0], essay), 'Browse the blog');
   const about =
-    `<div class="landing bio"><div><div class="eyebrow">PhD student · NTU Singapore</div>
+    `<div class="landing bio"><div>
 <h2>About Pete</h2><p class="lead-copy">I study how language models reason and where that reasoning breaks down.</p>
 <p>I collaborate with AI Singapore and build tools to test how models behave outside the lab.</p>
 <div class="cluster">${button('Google Scholar', 'ArrowUpRight')}${button('GitHub', 'ArrowUpRight', 'secondary')}</div></div>${portrait}</div>
@@ -307,18 +302,13 @@ export function mockup(id, dark) {
     ['Workflow', 1],
   ];
   const directory =
-    intro('Field notes', 'Topics', '24 topics across 60 posts', plate('Tags')) +
+    intro('Topics', '24 topics across 60 posts', plate('Tags')) +
     `<div class="jump">Sort by\u3000 <b>✓ Most posts</b>\u3000Name</div><div class="topics">${topics
       .sort((a, b) => b[1] - a[1])
       .map(([t, n]) => `<div><b>#</b>${t}<span>${n}</span></div>`)
       .join('')}</div>`;
   const series =
-    intro(
-      'Field notes',
-      'Blog series',
-      'Multi-part guides and connected essays.',
-      plate('LibraryBig')
-    ) +
+    intro('Blog series', 'Multi-part guides and connected essays.', plate('LibraryBig')) +
     `<div class="citation"><h3>No series yet</h3><p>Explore the latest essays and tutorials while the first series takes shape.</p>${button('Browse all posts')}</div>` +
     block(
       'Recent writing',

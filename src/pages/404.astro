@@ -1,7 +1,7 @@
 ---
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import EditorialPageHero from '@/components/layout/core/EditorialPageHero.astro';
+import '@/styles/components/page-intro.css';
 import Container from '@/components/ui/core/Container.astro';
 import { ArrowRight, Search } from 'lucide-react';
 Astro.response.status = 404;
@@ -15,11 +15,10 @@ const destinations = [
 
 <BaseLayout title="404 - Page Not Found" description="The page you were looking for doesn't exist.">
   <Container>
-    <EditorialPageHero
-      eyebrow="A small detour"
-      title="404"
-      subtitle="This page is missing. There is still plenty to explore."
-    />
+    <header class="page-intro">
+      <h1 class="page-title">404</h1>
+      <p class="page-subtitle">This page is missing. There is still plenty to explore.</p>
+    </header>
     <nav class="recovery-actions" aria-label="Find your way">
       <a href="/" class={buttonVariants()}>
         Go to homepage <ArrowRight aria-hidden="true" />

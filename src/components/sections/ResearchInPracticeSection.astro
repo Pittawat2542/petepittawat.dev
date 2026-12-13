@@ -35,10 +35,6 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
 <Container className="reveal page-section">
   <section id="about" class="research-practice" aria-labelledby="research-practice-title">
     <div class="research-practice__intro">
-      <p class="section-eyebrow research-practice__eyebrow">
-        <span class="section-eyebrow__dot" aria-hidden="true"></span>
-        {copy.eyebrow}
-      </p>
       <h2 id="research-practice-title" class="research-practice__title">
         <span>{copy.title}</span>
         <span class="research-practice__title-accent">{copy.titleAccent}</span>
@@ -77,7 +73,7 @@ const pillarItems = copy.pillars.map((pillar, index) => ({
   .research-practice__title {
     display: grid;
     gap: var(--space-1);
-    margin: var(--space-4) 0;
+    margin: 0 0 var(--space-4);
     color: var(--text-primary);
     font-family: var(--editorial-serif);
     font-size: var(--type-section-title);

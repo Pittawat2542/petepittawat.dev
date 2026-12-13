@@ -1,13 +1,10 @@
 ---
 import { catalog } from '../../../catalog';
 import { blogSamples } from '../../../components/blogSamples';
-import RevealController from '@/components/common/RevealController.astro';
 import ReadingProgressBar from '@/components/layout/core/ReadingProgressBar.astro';
 import ScrollTop from '@/components/layout/blog/ScrollTop.astro';
 import Container from '@/components/ui/core/Container.astro';
 import Card from '@/components/ui/cards/Card';
-import EditorialPageHero from '@/components/layout/core/EditorialPageHero.astro';
-import PageBackdrop from '@/components/layout/core/PageBackdrop.astro';
 import ArticleBrief from '@/components/layout/blog-post/ArticleBrief.astro';
 import ArticleBody from '@/components/layout/blog-post/ArticleBody.astro';
 import ArticleMeta from '@/components/layout/blog-post/ArticleMeta.astro';
@@ -62,7 +59,7 @@ const { readingTimeMin } = estimateReadingMetrics(current.body);
 const spec = resolveBlogCoverSpec({ ...current.data, lang: 'en' });
 
 const authors = paper.authors;
-const scrollExample = ['ScrollTop', 'ReadingProgressBar', 'RevealController'].includes(id);
+const scrollExample = ['ScrollTop', 'ReadingProgressBar'].includes(id);
 ---
 
 <!doctype html>
@@ -105,14 +102,6 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar', 'RevealController'].in
         <Container>
           <Card>Research tools and evaluation guides</Card>
         </Container>
-      )}
-      {id === 'EditorialPageHero' && (
-        <EditorialPageHero title="Research" subtitle="Language models and evaluation methods." />
-      )}
-      {id === 'PageBackdrop' && (
-        <div class="relative isolate h-72">
-          <PageBackdrop />
-        </div>
       )}
       {id === 'ArticleBrief' && <ArticleBrief excerpt={excerpt} />}
       {id === 'ArticleMeta' && <ArticleMeta pubDate={pubDate} readingTimeMin={readingTimeMin} />}
@@ -176,8 +165,8 @@ const scrollExample = ['ScrollTop', 'ReadingProgressBar', 'RevealController'].in
       )}
     </main>
     {scrollExample && <ScrollTop />}
-    <RevealController />
     <script>
+      import '@/scripts/reveal';
       import '@/scripts/scroll-controls';
       for (const source of document.querySelectorAll<HTMLSourceElement>('picture source'))
         source.media = document.documentElement.classList.contains('light') ? 'all' : 'not all';

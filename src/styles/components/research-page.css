@@ -14,31 +14,12 @@
   border-radius: var(--radius-control);
 }
 
-.research-eyebrow,
-.research-index__heading,
-.research-map-theme__kicker,
-.research-map-theme__start-label {
+.research-index__heading {
   font-size: var(--type-meta);
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: var(--leading-body);
   text-transform: uppercase;
-}
-
-.research-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0;
-  color: var(--research-muted);
-}
-
-.research-eyebrow > span {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--color-accent-mint);
-  box-shadow: 0 0 16px color-mix(in oklab, var(--color-accent-mint) 35%, transparent);
 }
 
 .research-hero {
@@ -52,7 +33,7 @@
   display: flex;
   align-items: baseline;
   gap: 0;
-  margin: var(--space-4) 0 var(--space-5);
+  margin: 0 0 var(--space-5);
   color: var(--text-primary);
   font-size: var(--type-page-title);
   font-weight: 700;
@@ -185,8 +166,6 @@
 }
 
 .research-archive {
-  display: grid;
-  gap: var(--space-5);
   padding-block: var(--space-6);
   border-block: 1px solid var(--research-rule);
 }
@@ -257,21 +236,6 @@
   scroll-margin-top: calc(var(--nav-height) + var(--space-8));
 }
 
-.research-map-theme__kicker {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-4);
-  color: var(--theme-color);
-}
-
-.research-map-theme__kicker::before {
-  content: '';
-  width: 1.5rem;
-  height: 1px;
-  background: currentColor;
-}
-
 .research-map-theme__title {
   margin: 0;
   color: var(--text-primary);
@@ -310,13 +274,6 @@
   gap: var(--space-4);
   margin-top: var(--space-6);
   border-left: 2px solid var(--theme-color);
-}
-
-.research-map-theme__start-label {
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--theme-color);
-  font-size: var(--type-caption);
 }
 
 .research-map-theme__start-title {
@@ -402,7 +359,7 @@
 }
 
 .research-continue h2 {
-  margin: var(--space-3) 0;
+  margin: 0 0 var(--space-3);
   font-family: var(--editorial-serif);
   font-size: var(--type-editorial-lead);
   font-weight: 400;
@@ -453,12 +410,7 @@
 }
 
 @media (min-width: 1024px) {
-  .research-archive {
-    grid-template-columns: 12rem minmax(0, 1fr);
-    align-items: center;
-  }
-
-  .research-archive li {
+  .research-archive li + li {
     border-left: 1px solid var(--research-rule);
     padding-left: var(--space-6);
   }

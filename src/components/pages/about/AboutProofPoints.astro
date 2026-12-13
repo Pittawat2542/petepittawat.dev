@@ -6,7 +6,6 @@ interface Props {
   proofPoints: {
     title: string;
     items: ReadonlyArray<{
-      label: string;
       value: string;
       hint: string;
     }>;
@@ -34,8 +33,7 @@ const proofIcons = [FlaskConical, Workflow, BookOpenText] as const;
             <Icon className="h-8 w-8" />
           </div>
           <div class="proof-card__content">
-            <p class="proof-card__label">{item.label}</p>
-            <p class="proof-card__value">{item.value}</p>
+            <h3 class="proof-card__value">{item.value}</h3>
             <p class="proof-card__hint">{item.hint}</p>
           </div>
         </Card>

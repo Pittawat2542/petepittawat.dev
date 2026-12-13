@@ -126,14 +126,6 @@
   line-height: var(--leading-body);
 }
 
-@utility type-eyebrow {
-  font-size: var(--type-meta);
-  line-height: var(--leading-body);
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
 @utility type-control {
   font-size: var(--type-control);
   line-height: var(--leading-control);
@@ -219,10 +211,6 @@
     .hero-aspect-star__core,
     .hero-aspect-star__spark,
     .rounded-full,
-    .section-eyebrow__dot,
-    .editorial-page-hero__eyebrow-dot,
-    .research-eyebrow > span,
-    .about-hero__eyebrow-dot,
     .current-work-list__dot
   ) {
     corner-shape: round;
@@ -698,6 +686,15 @@
     margin-inline: auto;
     margin-bottom: var(--space-section);
     padding: calc(var(--nav-height) + var(--space-8)) var(--page-gutter) 0;
+  }
+  .page-shell--landing::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 50vw) auto;
+    height: clamp(21rem, 42vw, 36rem);
+    z-index: -2;
+    pointer-events: none;
+    background-image: var(--brand-page-glow);
   }
   .page-section {
     margin-top: var(--space-section);
@@ -1310,26 +1307,6 @@ body.page-theme .glass-section::before {
   filter: blur(40px);
   pointer-events: none;
   z-index: -1;
-}
-
-.section-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0;
-  color: var(--color-canvas-muted);
-  font-size: var(--type-meta);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: var(--leading-body);
-  text-transform: uppercase;
-}
-.section-eyebrow__dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--color-accent-mint);
 }
 
 /* Avatar helpers: keep profile images perfectly round */
