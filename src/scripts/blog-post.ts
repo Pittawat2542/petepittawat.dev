@@ -28,6 +28,7 @@ function detectLanguage(preEl: Element, codeEl: HTMLElement) {
 
   const alias = {
     js: 'JavaScript',
+    javascript: 'JavaScript',
     jsx: 'JSX',
     ts: 'TypeScript',
     tsx: 'TSX',
@@ -81,8 +82,14 @@ function detectLanguage(preEl: Element, codeEl: HTMLElement) {
 }
 
 const setupCopyButtons = () => {
-  const article = document.querySelector('article');
-  if (!article) return;
+  const article = document.querySelector('#post-article');
+  const icons = document.querySelector<HTMLTemplateElement>('#code-copy-icons')?.content;
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  if (!article || !icons || !status) return;
+  const labels =
+    document.documentElement.lang === 'th'
+      ? { copy: 'คัดลอกโค้ด', copied: 'คัดลอกโค้ดแล้ว', error: 'คัดลอกโค้ดไม่สำเร็จ' }
+      : { copy: 'Copy code to clipboard', copied: 'Code copied', error: 'Could not copy code' };
   const blocks = article.querySelectorAll('pre > code');
   blocks.forEach(code => {
     if (!(code instanceof HTMLElement)) {
@@ -102,26 +109,32 @@ const setupCopyButtons = () => {
       size: 'sm',
       className: 'code-copy-button',
     });
-    btn.ariaLabel = 'Copy code to clipboard';
-    btn.textContent = 'Copy';
-    btn.addEventListener('click', async () => {
+    btn.dataset['singleChild'] = 'true';
+    btn.ariaLabel = labels.copy;
+    function showIcon(state: keyof typeof labels) {
+      const icon = icons?.querySelector(`[data-icon="${state}"]`);
+      if (icon) btn.replaceChildren(icon.cloneNode(true));
+      btn.title = labels[state];
+      btn.dataset['state'] = state;
+    }
+    showIcon('copy');
+    let reset: number | undefined;
+    btn.addEventListener('click', async event => {
+      btn.toggleAttribute('data-motion', event.detail > 0);
+      window.clearTimeout(reset);
+      status.textContent = '';
+      let state: 'copied' | 'error';
       try {
-        await navigator.clipboard.writeText(code.textContent || '');
-        btn.dataset['state'] = 'copied';
-        btn.textContent = 'Copied!';
-        setTimeout(() => {
-          delete btn.dataset['state'];
-          btn.textContent = 'Copy';
-        }, 1200);
-      } catch (err) {
-        console.warn('Failed to copy to clipboard:', err);
-        btn.dataset['state'] = 'error';
-        btn.textContent = 'Error';
-        setTimeout(() => {
-          delete btn.dataset['state'];
-          btn.textContent = 'Copy';
-        }, 1200);
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        state = 'copied';
+      } catch {
+        state = 'error';
       }
+      showIcon(state);
+      status.textContent = labels[state];
+      reset = window.setTimeout(() => {
+        showIcon('copy');
+      }, 1500);
     });
     pre.appendChild(btn);
 
@@ -182,6 +195,13 @@ const setupReaderPane = () => {
 };
 
 const onReady = () => {
+  document.querySelectorAll('.article-body table').forEach(table => {
+    if (table.parentElement?.classList.contains('table-scroll')) return;
+    const scroll = document.createElement('div');
+    scroll.className = 'table-scroll';
+    table.before(scroll);
+    scroll.append(table);
+  });
   setupCopyButtons();
   improveImages();
   setupReaderPane();

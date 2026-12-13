@@ -2,7 +2,7 @@
 import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
 import type { CollectionEntry } from 'astro:content';
 import ArticleBrief from '@/components/layout/blog-post/ArticleBrief.astro';
-import ArticleBody from '@/components/layout/blog-post/ArticleBody.astro';
+import Prose from '@/components/content/Prose.astro';
 import ArticleHero from '@/components/layout/blog-post/ArticleHero.astro';
 import ArticleRail from '@/components/layout/blog-post/ArticleRail.astro';
 import ReadingProgressBar from '@/components/layout/core/ReadingProgressBar.astro';
@@ -127,9 +127,9 @@ const schema = generateBlogPostSchema({
     <div class="article-main">
       <ArticleBrief excerpt={excerpt} />
       <ArticleRail languageState={languageState} languageHelperText={languageHelperText} />
-      <ArticleBody>
+      <Prose>
         <slot />
-      </ArticleBody>
+      </Prose>
     </div>
   </div>
 

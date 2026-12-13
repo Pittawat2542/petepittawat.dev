@@ -1,21 +1,36 @@
 ---
+import 'katex/dist/katex.min.css';
 import katex from 'katex';
 
 const { formula = '', inline = false } = Astro.props;
-const html = katex.renderToString(formula, { throwOnError: false });
+const html = katex.renderToString(formula, { throwOnError: false, displayMode: !inline });
 ---
 
 {inline ? (
-  <span set:html={html} />
+  <span class="math-inline" set:html={html} />
 ) : (
-  <div class="text-center">
-    <span set:html={html} />
-  </div>
+  <div class="math-display" set:html={html} />
 )}
 
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.css"
-  integrity="sha256-eWx5+Ln/4QEwm3H6JDSdOCqf8sVk3uyk51Q2xUFtTAE="
-  crossorigin="anonymous"
-/>
+<style>
+  .math-inline {
+    font-size: 0.9em;
+  }
+  .math-inline :global(.katex-html) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .math-display {
+    overflow-x: auto;
+    margin-block: var(--space-6);
+    padding-block: var(--space-2);
+    color: var(--text-primary);
+  }
+  .math-display :global(.katex-display) {
+    margin: 0;
+    min-width: max-content;
+  }
+</style>

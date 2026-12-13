@@ -1,0 +1,39 @@
+.callout {
+  --tone: var(--accent);
+  margin-block: var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--surface-page));
+  background: color-mix(in oklab, var(--tone) 7%, var(--surface-page));
+  color: var(--text-primary);
+  corner-shape: squircle;
+}
+.callout.note {
+  --tone: var(--text-secondary);
+}
+.callout.tip {
+  --tone: var(--color-accent-mint);
+}
+.callout.warn {
+  --tone: var(--color-accent-warm);
+}
+.callout .callout-title {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-icon);
+  font-weight: 600;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--tone);
+  margin-bottom: var(--space-2);
+}
+.callout-title svg {
+  flex-shrink: 0;
+}
+.callout > :first-child,
+.callout .callout-title + p {
+  margin-top: 0;
+}
+.callout > :last-child {
+  margin-bottom: 0;
+}

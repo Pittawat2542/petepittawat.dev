@@ -1,0 +1,19 @@
+---
+import { Copy, Check, CircleAlert } from 'lucide-react';
+import '@/components/ui/navigation/button.css';
+import '@/components/ui/core/badge.css';
+import '@/components/ui/core/surfaces.css';
+import '@/styles/components/prose.css';
+---
+
+<div class="article-body-container">
+  <article id="post-article" class="article-body prose">
+    <slot />
+  </article>
+  <template id="code-copy-icons">
+    <Copy data-icon="copy" aria-hidden="true" />
+    <Check data-icon="copied" aria-hidden="true" />
+    <CircleAlert data-icon="error" aria-hidden="true" />
+  </template>
+  <span class="sr-only" role="status" data-copy-status></span>
+</div>

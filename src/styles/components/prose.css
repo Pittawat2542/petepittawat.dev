@@ -1,73 +1,213 @@
-/* Shared prose overflow and code treatments. Imported by ArticleBody. */
-
-.prose pre {
-  position: relative;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  background: color-mix(in oklab, var(--black) 86%, var(--accent) 4%);
-  border: 1px solid color-mix(in oklab, var(--white) 14%, transparent);
-
-  border-radius: var(--radius-card);
-  padding-top: var(--space-8);
-}
-.prose code {
-  word-break: break-word;
-  white-space: pre-wrap;
-}
-.prose :not(pre) > code {
-  display: inline-block;
-  max-inline-size: 100%;
-  background: color-mix(in oklab, var(--white) 7%, transparent);
-  border: 1px solid color-mix(in oklab, var(--white) 16%, transparent);
-  padding: 0 0;
-  border-radius: var(--radius-control);
-}
-.prose pre code {
-  display: block;
-}
-.prose table {
-  display: block;
+.article-body-container {
+  min-width: 0;
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
-/* Prose callouts */
-.prose .callout {
-  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3);
-  border-radius: var(--radius-card);
-  border: 1px solid color-mix(in oklab, var(--white) 14%, transparent);
-  background: color-mix(in oklab, var(--white) 6%, transparent);
-  margin: var(--space-4) 0;
+.article-body.prose {
+  --tw-prose-body: var(--text-secondary);
+  --tw-prose-headings: var(--text-primary);
+  --tw-prose-bold: var(--text-primary);
+  --tw-prose-links: var(--accent);
+  --tw-prose-counters: var(--accent);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-quotes: var(--text-secondary);
+  --tw-prose-code: var(--text-primary);
+  --tw-prose-captions: var(--text-secondary);
+  --tw-prose-th-borders: var(--border-default);
+  --tw-prose-td-borders: var(--border-default);
+  max-width: none;
+  font-family: var(--font-body);
+  font-size: var(--type-prose);
+  line-height: var(--leading-prose);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
-.prose .callout > .callout-title {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-icon);
+
+.article-body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
+  line-height: var(--leading-title);
+  letter-spacing: normal;
+  margin-block: var(--space-8) var(--space-4);
+  scroll-margin-top: 9rem;
+}
+.article-body h1 {
+  font-size: var(--type-article-title);
+}
+.article-body h2 {
+  font-size: var(--type-section-title);
+}
+.article-body h3 {
+  font-size: var(--type-card-title);
+}
+.article-body :is(h4, h5, h6) {
+  font-size: var(--type-prose);
+  font-weight: 700;
+}
+.article-body :is(p, ol, ul) {
+  margin-block: var(--space-4);
+}
+.article-body :is(ol, ul) {
+  padding-inline-start: var(--space-6);
+}
+.article-body li + li {
+  margin-top: var(--space-2);
+}
+.article-body ol li::marker {
   font-weight: 600;
-  margin-bottom: var(--space-1);
 }
-.prose .callout.tip {
-  border-color: color-mix(in oklab, var(--color-accent-mint) 55%, transparent);
-}
-.prose .callout.info {
-  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
-}
-.prose .callout.warn {
-  border-color: color-mix(in oklab, var(--color-accent-warm) 55%, transparent);
-}
-.prose .callout.note {
-  border-color: color-mix(in oklab, var(--accent-blog) 55%, transparent);
-}
-
-/* Keep links identifiable in prose on touch screens and without color. */
-.prose a {
+.article-body a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-
-.prose a:hover,
-.prose a:focus-visible {
+.article-body a:is(:hover, :focus-visible) {
   text-decoration-thickness: 2px;
+}
+.article-body a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.article-body blockquote {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: var(--space-4);
+  margin: var(--space-6) 0;
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+.article-body hr {
+  border: 0;
+  height: 1px;
+  margin-block: var(--space-stack);
+}
+.article-body img {
+  border-radius: var(--radius-card);
+}
+
+/* Keep wide data inside the reading column without stretching narrow tables' cells apart. */
+.article-body table {
+  width: 100%;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums;
+  margin-block: var(--space-6);
+  border-collapse: collapse;
+}
+.article-body thead {
+  background: var(--surface-panel-strong);
+}
+.article-body table :is(th, td) {
+  color: var(--text-primary);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+  text-align: start;
+  overflow-wrap: normal;
+}
+.article-body table [align='right'] {
+  text-align: right;
+}
+.article-body table [align='center'] {
+  text-align: center;
+}
+.article-body .table-scroll {
+  overflow-x: auto;
+  margin-block: var(--space-6);
+}
+.article-body .table-scroll table {
+  margin: 0;
+}
+.article-body :not(pre) > code {
+  background: var(--surface-panel-strong);
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: calc(var(--radius-control) / 2);
+}
+.article-body code::before,
+.article-body code::after {
+  content: none;
+}
+.article-body pre {
+  position: relative;
+  margin: var(--space-6) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  overflow: auto;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  scrollbar-width: thin;
+}
+.article-body pre.astro-code {
+  background: var(--surface-panel) !important;
+}
+.light .article-body .astro-code code span[style] {
+  color: var(--shiki-light) !important;
+}
+.article-body pre.has-copy {
+  padding-top: calc(var(--control-height) + 2 * var(--space-3));
+}
+.article-body pre code {
+  display: block;
+  counter-reset: code-line;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  white-space: pre;
+}
+/* Count Shiki's line spans, including empty lines. Generated numbers stay out of copied code. */
+.article-body pre code > .line::before {
+  counter-increment: code-line;
+  content: counter(code-line);
+  display: inline-block;
+  position: sticky;
+  left: 0;
+  box-sizing: content-box;
+  min-width: 2ch;
+  padding-inline-end: var(--space-3);
+  margin-inline-end: var(--space-3);
+  border-inline-end: 1px solid var(--border-default);
+  background: var(--surface-panel);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  user-select: none;
+}
+.article-body :is(.code-lang-badge, .code-copy-button) {
+  position: absolute;
+  top: var(--space-3);
+}
+.article-body .code-lang-badge {
+  left: var(--space-4);
+}
+.article-body .code-copy-button {
+  right: var(--space-3);
+}
+.article-body .code-copy-button[data-state='copied'] {
+  color: var(--color-accent-mint);
+}
+.article-body .code-copy-button[data-state='error'] {
+  color: var(--color-accent-rose);
+}
+.article-body > :first-child {
+  margin-top: 0;
+}
+.article-body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .article-body .code-copy-button[data-motion] > svg {
+    animation: code-feedback var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+}
+@keyframes code-feedback {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
