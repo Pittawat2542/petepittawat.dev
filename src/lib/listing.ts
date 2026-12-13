@@ -11,6 +11,7 @@ export interface ListingState {
   q: string;
   sort: string;
   tags: string[];
+  years: string[];
   filters: Record<string, string>;
   locale: 'en' | 'th';
 }
@@ -22,8 +23,9 @@ export function readListingState(url: URL, initialTags: readonly string[] = []):
       ? (p.get('sort') ?? 'newest')
       : 'newest',
     tags: p.has('tag') ? p.getAll('tag') : [...initialTags],
+    years: [...new Set(p.getAll('year').filter(year => year && year !== 'all'))],
     filters: Object.fromEntries(
-      ['year', 'series', 'type', 'mode', 'audience'].map(key => [key, p.get(key) ?? ''])
+      ['series', 'type', 'mode', 'audience'].map(key => [key, p.get(key) ?? ''])
     ),
     locale: p.get('lang') === 'th' ? 'th' : 'en',
   };
@@ -50,35 +52,81 @@ export function listingUrl(
     next.pathname = '/blog/';
   }
   for (const tag of [...tags].sort()) p.append('tag', tag);
+  for (const year of state.years) p.append('year', year);
   for (const [key, value] of Object.entries(state.filters))
     if (value && value !== 'all') p.set(key, value);
   if (blog) p.set('lang', state.locale);
   return next;
 }
-export function selectListing(
+export function filterListing(
   items: readonly ListingItem[],
   state: ListingState,
   minQueryLength = 1
 ) {
   const query = state.q.trim().toLowerCase();
   const tags = state.tags.filter(Boolean);
-  return items
-    .filter(
-      item =>
-        (query.length < minQueryLength || item.search.includes(query)) &&
-        (!tags.length || item.tags.some(tag => tags.includes(tag))) &&
-        Object.entries(state.filters).every(
-          ([key, value]) => !value || value === 'all' || item.fields[key] === value
-        )
-    )
-    .sort((a, b) => {
-      if (state.sort === 'title-az') return a.title.localeCompare(b.title);
-      if (state.sort === 'title-za') return b.title.localeCompare(a.title);
-      return (
-        (state.sort === 'oldest' ? a.date - b.date : b.date - a.date) ||
-        a.title.localeCompare(b.title)
-      );
-    });
+  return items.filter(
+    item =>
+      (query.length < minQueryLength ||
+        item.search.includes(query) ||
+        item.tags.some(tag => tag.toLowerCase().includes(query))) &&
+      (!tags.length || item.tags.some(tag => tags.includes(tag))) &&
+      (!state.years.length || state.years.includes(item.fields['year'] ?? '')) &&
+      Object.entries(state.filters).every(
+        ([key, value]) => !value || value === 'all' || item.fields[key] === value
+      )
+  );
+}
+export function selectListing(
+  items: readonly ListingItem[],
+  state: ListingState,
+  minQueryLength = 1
+) {
+  return filterListing(items, state, minQueryLength).sort((a, b) => {
+    if (state.sort === 'title-az') return a.title.localeCompare(b.title);
+    if (state.sort === 'title-za') return b.title.localeCompare(a.title);
+    return (
+      (state.sort === 'oldest' ? a.date - b.date : b.date - a.date) ||
+      a.title.localeCompare(b.title)
+    );
+  });
+}
+// Keep the shortcuts in place while counts follow the query and field selection.
+export function archiveTopics(
+  items: readonly ListingItem[],
+  state: ListingState,
+  minQueryLength: number,
+  query = '',
+  expanded = false
+) {
+  const base = filterListing(items, { ...state, tags: [] }, minQueryLength);
+  const counts = listingTagCounts(base);
+  const all = Object.entries(listingTagCounts(items))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([tag]) => tag);
+  const term = query.trim().toLowerCase();
+  const popular = new Set([...all.slice(0, 7), ...state.tags]);
+  const visible =
+    term || expanded
+      ? all.filter(tag => tag.toLowerCase().includes(term)).sort((a, b) => a.localeCompare(b))
+      : [...popular];
+  return {
+    total: base.length,
+    expandable: !term && all.some(tag => !popular.has(tag)),
+    topics: visible.map(tag => ({ tag, count: counts[tag] ?? 0 })),
+  };
+}
+
+export const dateOrder = [
+  { value: 'newest', label: 'Newest' },
+  { value: 'oldest', label: 'Oldest' },
+] as const;
+export const titleOrder = [
+  { value: 'title-az', label: 'A–Z' },
+  { value: 'title-za', label: 'Z–A' },
+] as const;
+export function sortOptions(sort: string) {
+  return sort.startsWith('title-') ? titleOrder : dateOrder;
 }
 export function listingOptions(items: readonly ListingItem[], fields: readonly string[]) {
   return Object.fromEntries(

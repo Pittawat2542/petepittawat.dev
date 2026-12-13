@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import BlogListing from '@/components/listing/BlogListing.astro';
+import BlogArchive from '@/components/listing/BlogArchive.astro';
 import { SITE_CONFIG } from '@/lib/constants';
 import { createTagSlugMap } from '@/lib/slug';
 import PageWithHero from '@/layouts/PageWithHero.astro';
@@ -36,7 +36,7 @@ const selectedTag = map[params.tag] ?? params.tag;
       ← All tags
     </a>
   </div>
-  <BlogListing initialTags={[selectedTag]} />
+  <BlogArchive initialTags={[selectedTag]} />
 
   <!-- SR summary for quick context -->
   <p class="sr-only">Posts tagged with {selectedTag}.</p>

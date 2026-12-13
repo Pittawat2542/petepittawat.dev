@@ -1,0 +1,148 @@
+.compact-switch {
+  --button-hover-fill: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font: 600 var(--type-control)/var(--leading-body) var(--font-heading);
+}
+
+.compact-switch > :is(button, span, a) {
+  display: inline-grid;
+  place-items: center;
+  width: var(--switch-width, var(--control-height));
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.compact-switch > :is([aria-current='true'], [aria-pressed='true'], :hover, :focus-visible) {
+  color: var(--text-primary);
+}
+
+.compact-switch > *[aria-disabled] {
+  color: var(--text-subtle);
+  cursor: not-allowed;
+}
+
+.compact-switch > *:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.compact-switch::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  height: 1em;
+  width: 1px;
+  background: var(--border-default);
+  pointer-events: none;
+}
+
+/* Keep the selected mark narrow while preserving both full touch targets. */
+.compact-switch:has(:is([aria-current='true'], [aria-pressed='true']))::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(25% - var(--switch-mark, 1.5em) / 2);
+  bottom: var(--space-1);
+  width: var(--switch-mark, 1.5em);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transition: transform var(--motion-duration-normal) var(--motion-spring-default);
+  pointer-events: none;
+}
+
+.compact-switch:has(> :last-child:is([aria-current='true'], [aria-pressed='true']))::before {
+  transform: translateX(var(--switch-width, var(--control-height)));
+}
+
+/* Keep both buttons in the tab order and reserve both slots during disclosure.
+   Touch and hybrid devices always show the complete switch. */
+@media (min-width: 60rem) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .archive-switches {
+    gap: var(--space-6);
+    padding-inline-end: var(--space-1);
+  }
+  .archive-switch {
+    position: relative;
+    --slot: var(--switch-width, var(--control-height));
+    --reveal: var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+  /* Both switches open to the left. Reclaim the hidden sort slot without
+     changing the search column or letting it intercept language clicks. */
+  .archive-switch:has(.language-switcher) {
+    transition: translate var(--reveal);
+  }
+  .archive-switch:has(.language-switcher):not(:has(+ :hover, + * :focus-visible)) {
+    translate: var(--order-width) 0;
+  }
+  .archive-switch:has(.archive-sort):not(:hover, :has(:focus-visible)) {
+    clip-path: inset(0 -0.5rem 0 var(--slot));
+  }
+  .archive-switch > svg {
+    translate: var(--space-1) 0;
+    transition: translate var(--reveal);
+  }
+  .archive-switch::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    translate: var(--space-1) -2px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--reveal);
+  }
+  .archive-switch .compact-switch > button,
+  .archive-switch .compact-switch::after {
+    transition:
+      opacity var(--reveal),
+      translate var(--reveal);
+  }
+  /* At rest the selected label occupies the right slot. On pointer entry keep
+     that order until exit. Keyboard navigation follows the DOM order. */
+  .archive-switch:is(
+      :hover[data-reverse],
+      :not(:hover):has(
+        button:first-child[aria-current='true'],
+        button:first-child[aria-pressed='true']
+      )
+    ):not(:has(:focus-visible))
+    .compact-switch {
+    flex-direction: row-reverse;
+
+    &::before {
+      transform: translateX(var(--slot));
+    }
+    &:has(> :last-child:is([aria-current='true'], [aria-pressed='true']))::before {
+      transform: none;
+    }
+  }
+  .archive-switch:not(:hover, :has(:focus-visible)) {
+    &::after {
+      opacity: 1;
+    }
+    & .compact-switch::before,
+    & .compact-switch::after,
+    & button:not([aria-current='true'], [aria-pressed='true']) {
+      opacity: 0;
+      pointer-events: none;
+    }
+    & button:not([aria-current='true'], [aria-pressed='true']) {
+      translate: -0.35rem 0;
+    }
+    & > svg {
+      translate: calc(var(--slot) + var(--space-1)) 0;
+    }
+  }
+}

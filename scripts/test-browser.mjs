@@ -403,35 +403,80 @@ test('exact page names outrank fuzzy matches in Thai archives', async t => {
   );
 });
 
-test('archive toolbar aligns controls and keeps the result count compact', async t => {
+test('archive sidebar collapses independently of mobile filters and preserves state', async t => {
   const page = await open(t, '/projects/');
-  const toolbar = page.locator('[data-listing-toolbar]');
-  await toolbar.locator('[data-toggle-filters]').click();
-  await toolbar.locator('#listing-sort').waitFor();
-  for (const width of [1320, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    const layout = await toolbar.evaluate(el => {
-      const style = getComputedStyle(el);
-      const search = el.querySelector('[data-listing-query] .glass-input');
-      const count = el.querySelector('[data-results-count]');
-      return {
-        height: search.offsetHeight,
-        heights: [
-          ...el.querySelectorAll('[data-toggle-filters], .glass-select, .choice-search'),
-        ].map(control => control.offsetHeight),
-        compact:
-          parseFloat(getComputedStyle(count).fontSize) <
-          parseFloat(getComputedStyle(search).fontSize),
-        surface: [style.borderWidth, style.padding, style.backgroundColor],
-      };
-    });
-    assert.deepEqual(layout.surface, ['0px', '0px', 'rgba(0, 0, 0, 0)']);
-    assert.ok(layout.compact);
-    assert.ok(
-      layout.heights.every(height => height === layout.height),
-      JSON.stringify(layout)
-    );
-  }
+  const rail = page.locator('.archive-rail');
+  const toggle = page.locator('[data-toggle-filters]');
+  const lead = page.locator('[data-featured-list]');
+  const cards = page.locator('[data-grid-list] > li');
+  const left = await rail.boundingBox();
+  assert.ok(left.x + left.width <= (await lead.boundingBox()).x);
+  assert.equal((await cards.first().boundingBox()).y, (await cards.nth(1).boundingBox()).y);
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  const width = (await lead.boundingBox()).width;
+  await toggle.press('Enter');
+  assert.equal(await rail.isVisible(), false);
+  assert.ok((await lead.boundingBox()).width > width);
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  await toggle.press('Space');
+  await rail.waitFor();
+  await page.getByRole('combobox', { name: 'Filter by year' }).click();
+  await page.getByRole('option', { name: '2026' }).click();
+  assert.equal(await page.locator('[data-topic=""] small').innerText(), '1');
+  assert.equal(await lead.isVisible(), false);
+  await toggle.click();
+  assert.equal(await rail.isVisible(), false);
+  await page.locator('[data-remove-key=year]').waitFor();
+  await toggle.click();
+  assert.equal(await page.locator('#listing-year').textContent(), '2026');
+  await toggle.click();
+  await page.locator('[data-clear-all]').click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await rail.isVisible(), false);
+  await toggle.click();
+  await rail.locator('[data-topic="Web"]').click();
+  assert.equal(await rail.isVisible(), false);
+  assert.equal(await toggle.evaluate(el => document.activeElement === el), true);
+  assert.equal(new URL(page.url()).searchParams.get('tag'), 'Web');
+  assert.equal(await page.locator('[data-results-count]').innerText(), '8 projects');
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  await page.setViewportSize({ width: 1320, height: 900 });
+  await page.getByRole('button', { name: /Show filters/ }).click();
+  await rail.waitFor();
+  assert.equal(await rail.locator('[data-topic="Web"]').getAttribute('aria-pressed'), 'true');
+});
+
+test('archive years combine, survive reload and clear independently', async t => {
+  const page = await open(t, '/projects/');
+  const years = page.getByRole('combobox', { name: 'Filter by year' });
+  const menu = page.getByRole('listbox', { name: 'Filter by year' });
+  await years.click();
+  await menu.getByRole('option', { name: '2026' }).click();
+  await menu.getByRole('option', { name: '2025' }).click();
+  assert.equal(await menu.getByRole('option', { selected: true }).count(), 2);
+  await years.press('Escape');
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('year'), ['2026', '2025']);
+  await page.reload();
+  await page.locator('[data-static-listing][data-initialized]').waitFor();
+  assert.equal(await page.locator('[data-remove-key=year]').count(), 2);
+  const visibleYears = () =>
+    page
+      .locator('[data-listing-item]:not([hidden])')
+      .evaluateAll(nodes => [
+        ...new Set(nodes.map(node => JSON.parse(node.dataset.meta).fields.year)),
+      ]);
+  assert.deepEqual(await visibleYears(), ['2026', '2025']);
+  await years.click();
+  await menu.waitFor();
+  assert.equal(await menu.getByRole('option', { selected: true }).count(), 2);
+  await years.press('Escape');
+  await page.getByRole('button', { name: 'Remove year 2026' }).click();
+  assert.deepEqual(await visibleYears(), ['2025']);
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('year'), ['2025']);
+  await page.locator('[data-clear-all]').click();
+  await years.getByText('All years').waitFor();
+  assert.ok(!new URL(page.url()).searchParams.has('year'));
+  await page.locator('[data-featured-list]').waitFor();
 });
 
 test('archive, tag and universal search share the approved field', async t => {
@@ -459,9 +504,7 @@ test('archive, tag and universal search share the approved field', async t => {
     assert.match(await field.evaluate(el => getComputedStyle(el).backdropFilter), /blur\(/);
   }
   await checkField('[data-listing-query]', 46);
-  await page.locator('[data-toggle-filters]').click();
-  await page.getByRole('combobox', { name: 'Search tags' }).click();
-  await checkField('.editorial-filter-group--tags', 46, '1');
+  await checkField('[data-topic-query]', 46);
   await page.keyboard.press('Escape');
   const query = await search(page, '#');
   await checkField('[role="dialog"]', 54);
@@ -471,47 +514,92 @@ test('archive, tag and universal search share the approved field', async t => {
   assert.ok(await query.evaluate(el => el === document.activeElement));
 });
 
-test('archive tags use the searchable multi-select and restore choices from the URL', async t => {
+test('topic search covers the entire archive and All topics expands inline', async t => {
+  const page = await open(t, '/projects/');
+  const search = page.getByRole('searchbox', { name: 'Search topics' });
+  const more = page.locator('[data-more-topics]');
+  const rows = page.locator('[data-topic]:not([data-topic=""])');
+  const all = await page
+    .locator('[data-listing-item]')
+    .evaluateAll(items =>
+      [...new Set(items.flatMap(item => JSON.parse(item.dataset.meta).tags))].sort((a, b) =>
+        a.localeCompare(b)
+      )
+    );
+  assert.equal(await rows.count(), 7);
+  assert.equal(await page.locator('[data-topic="Medical"]').count(), 0);
+  await search.fill('MEDIC');
+  assert.deepEqual(await rows.evaluateAll(nodes => nodes.map(n => n.dataset.topic)), ['Medical']);
+  assert.equal(await page.locator('[data-results-count]').textContent(), '29 projects');
+  await search.fill('not-a-real-topic');
+  await page.getByText('No matching topics').waitFor();
+  await page.locator('[data-topic-query] [data-clear-query]').click();
+  await more.click();
+  assert.deepEqual(await rows.evaluateAll(nodes => nodes.map(n => n.dataset.topic)), all);
+  await more.click();
+  assert.equal(await rows.count(), 7);
+});
+test('topic search stays anchored when active filters wrap and clear', async t => {
+  const page = await open(t, '/blog/?lang=en', 960);
+  const search = page.locator('[data-topic-query] input');
+  const position = await search.boundingBox();
+  const badge = page.locator('[data-active-count]');
+  const topics = await page
+    .locator('[data-topic]:not([data-topic=""])')
+    .evaluateAll(nodes => nodes.map(node => node.dataset.topic));
+  for (const topic of topics) {
+    await page.locator('[data-topic="' + topic + '"]').click();
+    assert.deepEqual(await search.boundingBox(), position);
+  }
+  assert.ok((await page.locator('[data-active-chips]').boundingBox()).height > 44);
+  assert.equal(await badge.getAttribute('data-variant'), 'minimal');
+  assert.equal(await badge.innerText(), String(topics.length));
+  await page.locator('[data-clear-all]').click();
+  assert.deepEqual(await search.boundingBox(), position);
+  assert.equal(await badge.isVisible(), false);
+});
+
+test('All topics responds to taps across the full row on mobile', async t => {
+  const page = await open(t, '/blog/', 390, { hasTouch: true });
+  await page.locator('[data-toggle-filters]').tap();
+  const more = page.locator('[data-more-topics]');
+  const topic = await page.locator('[data-topic]').first().boundingBox();
+  for (const expanded of ['true', 'false']) {
+    const box = await more.boundingBox();
+    assert.ok(Math.abs(box.x - topic.x) < 1 && Math.abs(box.width - topic.width) < 1);
+    assert.ok(box.height >= 44);
+    await more.tap({ position: { x: box.width - 8, y: box.height / 2 } });
+    assert.equal(await more.getAttribute('aria-expanded'), expanded);
+  }
+});
+
+test('topic toggles restore multiple choices from the URL on mobile', async t => {
   const page = await open(t, '/projects/', 390);
-  const toggle = page.getByRole('button', { name: 'Toggle filters' });
-  const tags = page.getByRole('combobox', { name: 'Search tags' });
-  const clearTags = page.getByRole('button', { name: 'Clear tags' });
+  const toggle = page.locator('[data-toggle-filters]');
   await toggle.click();
-  await tags.click();
-  assert.equal(await clearTags.count(), 0);
-  const list = page.getByRole('listbox', { name: 'Search tags' });
-  const labels = await list.locator('[data-option-label]').allTextContents();
-  assert.ok(labels.length > 2);
-  await tags.fill(labels[0]);
-  await tags.press('Enter');
-  await clearTags.waitFor();
-  await list.getByRole('option').nth(1).click();
-  assert.equal(await list.locator('[aria-selected=true] .choice-mark').count(), 2);
-  assert.deepEqual(new URL(page.url()).searchParams.getAll('tag'), labels.slice(0, 2).sort());
-  await tags.press('Escape');
-  const chips = page.locator('.choice-chip');
-  assert.deepEqual(await chips.allTextContents(), labels.slice(0, 2));
+  await page.getByRole('searchbox', { name: 'Search topics' }).fill('medical');
+  await page.locator('[data-topic="Medical"]').click();
+  await toggle.click();
+  await page.locator('[data-topic-query] [data-clear-query]').click();
+  await page.locator('[data-topic="Web"]').click();
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('tag'), ['Medical', 'Web']);
   await page.reload();
   await toggle.click();
-  await tags.waitFor();
-  assert.deepEqual(await chips.allTextContents(), labels.slice(0, 2));
-  await clearTags.click();
-  await clearTags.waitFor({ state: 'hidden' });
-  assert.equal(await chips.count(), 0);
+  assert.equal(await page.locator('[data-topic][aria-pressed=true]').count(), 2);
+  await page.locator('[data-topic=""]').click();
   assert.ok(!new URL(page.url()).searchParams.has('tag'));
 });
 
 test('opening search from a filter closes the menu and restores its trigger', async t => {
   const page = await open(t, '/projects/');
-  await page.locator('[data-toggle-filters]').click();
-  const trigger = page.getByRole('combobox', { name: 'Search tags' });
+  const trigger = page.getByRole('combobox', { name: 'Filter by type' });
   await trigger.click();
-  await page.locator('#listing-tags:focus').waitFor();
+  await page.locator('.choice-panel:popover-open').waitFor();
   await page.keyboard.press('Control+k');
   await page.getByRole('dialog', { name: 'Site Search' }).waitFor();
   assert.equal(await page.locator('.choice-panel:popover-open').count(), 0);
   await page.keyboard.press('Escape');
-  await page.locator('#listing-tags:focus').waitFor();
+  await page.locator('#listing-type:focus').waitFor();
 });
 
 test('Thai archive search uses Thai results and readable phone titles', async t => {
@@ -1213,6 +1301,113 @@ test('homepage cards align their headings and actions across the row', async t =
   }
 });
 
+test('Search First pairs language with sort and the live count with search', async t => {
+  const page = await open(t, '/blog/?lang=en');
+  const track = page.locator('.language-switcher__track');
+  const english = track.getByRole('button', { name: 'English' });
+  const thai = track.getByRole('button', { name: 'ภาษาไทย' });
+  for (const width of [1440, 960, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const box = await track.boundingBox();
+    assert.ok(box.width <= 96);
+    const icons = page.locator('.archive-switch > svg[aria-hidden="true"]');
+    assert.equal(await icons.count(), 2);
+    const orderIcon = await icons.last().boundingBox();
+    assert.ok(box.x + box.width <= orderIcon.x);
+    const search = await page.locator('[data-listing-query]').boundingBox();
+    const title = await page.locator('.archive-title').boundingBox();
+    const count = await page.locator('[data-results-count]').boundingBox();
+    const toggle = await page.locator('[data-toggle-filters]').boundingBox();
+    const sort = await page.locator('.archive-sort').boundingBox();
+    assert.ok(count.x >= search.x + search.width);
+    assert.ok(Math.abs(count.y + count.height / 2 - search.y - search.height / 2) < 2);
+    assert.ok(sort.y + sort.height <= search.y);
+    assert.ok(Math.abs(box.y - sort.y) < 2);
+    assert.ok(orderIcon.x < sort.x + sort.width && sort.x + sort.width <= width);
+    if (width >= 960) {
+      assert.ok(Math.abs(toggle.y - search.y) < 2);
+      assert.ok(Math.abs(toggle.height - search.height) < 2);
+      assert.ok(Math.abs(title.y + title.height / 2 - sort.y - sort.height / 2) < 2);
+      const results = await page.locator('.archive-results').boundingBox();
+      const topics = await page.locator('[data-topic-query]').boundingBox();
+      const selected = await page.locator('[data-topic=""]').boundingBox();
+      const lead = await page.locator('[data-featured-list]').boundingBox();
+      assert.ok(Math.abs(topics.x - title.x) < 2);
+      assert.ok(Math.abs(topics.x - selected.x) < 2);
+      assert.ok(Math.abs(topics.width - selected.width) < 2);
+      assert.ok(Math.abs(topics.y - lead.y) < 2);
+      assert.ok(Math.abs(search.x - results.x) < 2);
+      assert.ok(Math.abs(toggle.width - topics.width) < 2);
+      assert.ok(Math.abs(count.x + count.width - results.x - results.width) < 2);
+    } else {
+      assert.ok(title.x + title.width < toggle.x);
+      assert.ok(toggle.y + toggle.height <= box.y);
+      assert.ok(search.width >= width - 120);
+    }
+    for (const button of [english, thai]) {
+      const bounds = await button.boundingBox();
+      assert.ok(bounds.width >= 44 && bounds.height >= 44);
+    }
+  }
+  assert.equal(await english.innerText(), 'EN');
+  assert.equal(await thai.innerText(), 'ไทย');
+  await thai.press('Enter');
+  await track.locator('[aria-current=true][data-locale=th]').waitFor();
+  assert.equal(await english.getAttribute('aria-current'), null);
+});
+
+test('archive reveals each switch independently on hover and keyboard focus', async t => {
+  const page = await open(t, '/blog/?lang=en');
+  const english = page.locator('[data-locale=en]');
+  const thai = page.locator('[data-locale=th]');
+  const newest = page.locator('[data-order=newest]');
+  const oldest = page.locator('[data-order=oldest]');
+  const opacity = button => button.evaluate(el => getComputedStyle(el).opacity);
+  const search = page.locator('[data-listing-query]');
+  const before = await search.boundingBox();
+  const language = await english.boundingBox();
+  const order = await newest.boundingBox();
+  const results = await page.locator('.archive-results').boundingBox();
+  assert.ok(Math.abs(order.x + order.width - results.x - results.width) <= 5);
+  const orderIcon = await page.locator('.archive-switch > svg').last().boundingBox();
+  const gap = orderIcon.x - (language.x + language.width);
+  assert.ok(gap >= 16 && gap <= 32);
+  assert.equal(await opacity(thai), '0');
+  assert.equal(await opacity(oldest), '0');
+  await newest.hover();
+  assert.deepEqual(await newest.boundingBox(), order);
+  assert.ok((await oldest.boundingBox()).x < order.x);
+  assert.equal(await opacity(oldest), '1');
+  assert.equal(await opacity(thai), '0');
+  await oldest.click();
+  await page.mouse.move(0, 0);
+  assert.equal(await opacity(newest), '0');
+  assert.equal(await opacity(oldest), '1');
+  assert.deepEqual(await english.boundingBox(), language);
+  assert.deepEqual(await oldest.boundingBox(), order);
+  assert.deepEqual(await search.boundingBox(), before);
+  await page.locator('[data-toggle-filters]').focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Shift+Tab');
+  assert.ok(await english.evaluate(el => el.matches(':focus-visible')));
+  assert.equal(await opacity(thai), '1');
+  await page.keyboard.press('Tab');
+  assert.ok(await thai.evaluate(el => el.matches(':focus-visible')));
+  await page.keyboard.press('Tab');
+  assert.equal(await opacity(thai), '0');
+  assert.equal(await opacity(newest), '1');
+  await page.keyboard.press('Enter');
+  assert.equal(await newest.getAttribute('aria-pressed'), 'true');
+});
+
+test('wide touchscreens show both archive choices without hover', async t => {
+  const page = await open(t, '/blog/?lang=en', 1280, { hasTouch: true });
+  for (const button of await page.locator('.archive-switch button').all()) {
+    assert.equal(await button.evaluate(el => getComputedStyle(el).opacity), '1');
+  }
+  await page.locator('[data-order=oldest]').tap();
+  assert.equal(await page.locator('[data-order=oldest]').getAttribute('aria-pressed'), 'true');
+});
+
 test('archive controls use the shared springs and respect motion changes', async t => {
   const page = await open(t, '/blog/?lang=en', 1280, { reducedMotion: 'no-preference' });
   const timing = (selector, pseudo) =>
@@ -1230,25 +1425,22 @@ test('archive controls use the shared springs and respect motion changes', async
   assert.equal(cover[0], '0.3s');
   assert.match(cover[1], /^linear\(/);
   assert.doesNotMatch(cover[1], /1\.0[1-9]/);
+  await page.locator('.language-switcher__track').hover();
   await page.locator('[data-locale="th"]').click();
   await page.waitForFunction(
     () =>
       getComputedStyle(document.querySelector('.language-switcher__track'), '::before')
-        .transform !== 'none'
+        .transform === 'none'
   );
-  await page.locator('[data-toggle-filters]').click();
-  const sort = page.getByRole('combobox', { name: 'Sort results' });
-  await sort.waitFor();
-  const rebuilt = page.locator(
-    '.editorial-filter-groups .editorial-filter-group:not(:first-child) [role="option"]'
-  );
-  assert.ok((await rebuilt.count()) > 1);
-  assert.equal(await rebuilt.locator('.choice-text + svg').count(), await rebuilt.count());
+  await page.locator('[data-featured-list] [href^="/th/blog/"]').waitFor();
+  assert.ok((await page.locator('[data-field=year] [role=option]').count()) > 1);
+  await page.goto('/tags/');
+  const sort = page.getByRole('combobox', { name: 'Sort by', exact: true });
   await sort.click();
-  await page.getByRole('listbox', { name: 'Sort results' }).waitFor();
+  await page.getByRole('listbox').waitFor();
   assert.ok(await sort.evaluate(el => el === document.activeElement));
   assert.equal(await sort.getAttribute('aria-activedescendant'), null);
-  assert.equal((await timing('#listing-sort > svg'))[0], '0.18s');
+  assert.equal((await timing('#topic-sort > svg'))[0], '0.18s');
   assert.equal(await sort.getAttribute('aria-expanded'), 'true');
   const chevron = sort.locator(':scope > svg');
   const transform = await chevron.evaluate(async el => {
@@ -1259,7 +1451,7 @@ test('archive controls use the shared springs and respect motion changes', async
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await sort.click();
-  const menu = page.getByRole('listbox', { name: 'Sort results' });
+  const menu = page.getByRole('listbox');
   await menu.waitFor();
   assert.equal(await menu.evaluate(el => el.getAnimations().length), 0);
   assert.equal(await menu.evaluate(el => getComputedStyle(el).opacity), '1');
@@ -1342,15 +1534,37 @@ test('Select sorts topics and marks the active listing option', async t => {
     counts.toSorted((a, b) => b - a)
   );
   await page.goto(origin + '/projects/');
+  const oldest = page.getByRole('button', { name: 'Oldest', exact: true });
+  await oldest.press('Enter');
+  assert.equal(new URL(page.url()).searchParams.get('sort'), 'oldest');
+  await page.reload();
+  assert.equal(await oldest.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('[data-featured-list]').isVisible(), false);
   await page.locator('[data-toggle-filters]').click();
-  const trigger = page.getByRole('combobox', { name: 'Sort results' });
-  await trigger.press('ArrowDown');
-  const options = page.getByRole('listbox', { name: 'Sort results' });
-  await options.locator('[aria-selected=true][data-active=true]').waitFor();
-  assert.ok(await trigger.evaluate(el => el === document.activeElement));
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
-  await trigger.click();
-  await options.getByRole('option', { name: 'Oldest', selected: true }).locator('svg').waitFor();
-  assert.equal(await options.locator('svg:visible').count(), 1);
+  await page.getByRole('combobox', { name: 'Sort by' }).click();
+  await page.getByRole('option', { name: 'Title', exact: true }).click();
+  await page.locator('.archive-sort').hover();
+  await page.getByRole('button', { name: 'Z–A', exact: true }).click();
+  assert.equal(new URL(page.url()).searchParams.get('sort'), 'title-za');
+  await page.reload();
+  await page.getByRole('button', { name: 'Z–A', pressed: true }).waitFor();
+  await page.locator('[data-clear-all]').click();
+  await page.getByRole('button', { name: 'Newest', pressed: true }).waitFor();
+  assert.equal(await page.locator('[data-featured-list]').isVisible(), true);
+});
+
+test('blog date switch changes order directly and keeps the archive controls in place', async t => {
+  const page = await open(t, '/blog/?lang=en', 390);
+  const group = page.getByRole('group', { name: 'Sort results' });
+  const newest = group.getByRole('button', { name: 'Newest' });
+  const oldest = group.getByRole('button', { name: 'Oldest' });
+  const before = await newest.boundingBox();
+  await oldest.click();
+  assert.equal(await oldest.getAttribute('aria-pressed'), 'true');
+  assert.equal(await newest.getAttribute('aria-pressed'), 'false');
+  assert.deepEqual(await newest.boundingBox(), before);
+  assert.equal(await page.locator('[data-featured-list]').isVisible(), false);
+  await newest.press('Space');
+  assert.equal(await page.locator('[data-featured-list]').isVisible(), true);
+  assert.ok(!new URL(page.url()).searchParams.has('sort'));
 });

@@ -18,6 +18,12 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
 
   function render(state: ListingState) {
     const matches = selectListing(items, state, minQueryLength);
+    const filtered =
+      state.q.trim().length >= minQueryLength ||
+      state.tags.some(Boolean) ||
+      state.years.length > 0 ||
+      Object.values(state.filters).some(value => value && value !== 'all');
+    const showLead = !filtered && state.sort === 'newest' && matches.length > 0;
     const selected = new Set(matches.map(item => item.id));
     for (const [id, node] of nodes) {
       const hidden = !selected.has(id);
@@ -30,19 +36,17 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
     matches.forEach(({ id }, index) => {
       const node = nodes.get(id);
       if (!node) return;
-      const parent = index === 0 ? featured : grid;
+      const lead = showLead && index === 0;
+      const parent = lead ? featured : grid;
       const reference = previous ? previous.nextSibling : parent.firstChild;
       if (node !== reference) parent.insertBefore(node, reference);
-      updateCardPresentation(node, index === 0);
-      if (index > 0) previous = node;
+      updateCardPresentation(node, lead);
+      if (!lead) previous = node;
     });
-    featured.hidden = !matches.length;
+    featured.hidden = !showLead;
     empty.hidden = Boolean(matches.length);
-    const filtered =
-      state.q ||
-      state.tags.some(Boolean) ||
-      Object.values(state.filters).some(value => value && value !== 'all');
-    count.textContent = `${matches.length} of ${items.length} ${filtered ? 'matching' : 'total'} results`;
+    const noun = root.dataset['kind'] === 'blog' ? 'posts' : (root.dataset['kind'] ?? 'results');
+    count.textContent = matches.length + ' ' + (matches.length === 1 ? noun.slice(0, -1) : noun);
   }
 
   return { items, nodes, render };

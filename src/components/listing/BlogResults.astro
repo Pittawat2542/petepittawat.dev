@@ -11,12 +11,17 @@ const selected = selectListing(
   entries.map(entry => entry.meta),
   readListingState(new URL('https://local.invalid'), initialTags)
 );
-const featuredId = selected[0]?.id;
+const featuredId = initialTags.length ? undefined : selected[0]?.id;
 const visibleIds = new Set(selected.map(item => item.id));
 const featured = entries.find(entry => entry.meta.id === featuredId);
 ---
 
-<ul class="blog-index__featured" data-featured-list aria-label="Featured blog post">
+<ul
+  hidden={!featured}
+  class="blog-index__featured"
+  data-featured-list
+  aria-label="Featured blog post"
+>
   {featured && (
     <BlogCard
       post={featured.post}

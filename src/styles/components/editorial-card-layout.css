@@ -1,33 +1,5 @@
 /* Listing-specific media card layout adaptations. */
 
-@container filter-pane (min-width: 46rem) {
-  .editorial-filter-panel__filters {
-    grid-template-columns: 1.4fr 1fr;
-    align-items: start;
-  }
-
-  .editorial-filter-groups {
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  }
-
-  .editorial-filter-groups + .editorial-filter-group--tags {
-    border-inline-start: 1px solid var(--filter-pane-divider);
-    padding-inline-start: var(--filter-pane-section-gap);
-  }
-}
-
-@media (min-width: 720px) {
-  .editorial-filter-toggle,
-  .language-switcher__track--toolbar {
-    width: auto;
-  }
-
-  .language-switcher__option--toolbar {
-    min-width: 4.75rem;
-    flex: 0 0 auto;
-  }
-}
-
 @media (min-width: 1024px) {
   .blog-index__featured .blog-card--featured-essay {
     display: grid;

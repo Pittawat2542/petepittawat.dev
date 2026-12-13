@@ -4,7 +4,7 @@ import {
   resolveBlogLocalePreference,
 } from '@/lib/blog-locale-preference';
 import { createDetails } from './listing/details';
-import { requiredElement } from './listing/dom';
+import { requiredData, requiredElement } from './listing/dom';
 import { createFilters } from './listing/filters';
 import { createLocaleController } from './listing/locale';
 import { readResults } from './listing/results';
@@ -30,7 +30,14 @@ function initListing(root: HTMLElement) {
 
   const state = readLocation();
   let results = readResults(root, content);
-  const filters = createFilters(toolbar, state, render, () => results.items, blog);
+  const filters = createFilters(
+    toolbar,
+    state,
+    render,
+    () => results.items,
+    requiredData(root, 'kind')
+  );
+  requiredElement(root, '[data-reset-results]').addEventListener('click', filters.clearAll);
   const details = blog ? undefined : createDetails(root);
   const language = blog
     ? createLocaleController(root, content, state, swapped => {
@@ -70,6 +77,7 @@ function initListing(root: HTMLElement) {
     if (node.hidden) {
       state.q = '';
       state.tags = [];
+      state.years = [];
       state.filters = {};
       if (!render(false)) return;
     }

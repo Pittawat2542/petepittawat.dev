@@ -1,9 +1,9 @@
 ---
 import { SITE_CONFIG } from '@/lib/constants';
-import CollectionListing from '@/components/listing/CollectionListing.astro';
+import WorkArchive from '@/components/listing/WorkArchive.astro';
 import academicServices from '@/data/services/academic.json';
 import AcademicServices from '@/components/sections/AcademicServices.astro';
-import EditorialPageHero from '@/components/layout/core/EditorialPageHero.astro';
+
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/ui/core/Container.astro';
 import { siteCopyEn } from '@/data/site/copy';
@@ -19,19 +19,7 @@ const publications = await getPublications();
   page="publications"
 >
   <Container className="page-stack">
-    <EditorialPageHero
-      eyebrow="Research Record"
-      title={pageCopy.title}
-      subtitle={pageCopy.heroSubtitle}
-    >
-      <div slot="support" class="listing-hero-support" aria-label="Publication themes">
-        <span class="listing-hero-support__item">Reasoning models</span>
-        <span class="listing-hero-support__item">Evaluation</span>
-        <span class="listing-hero-support__item">Thai NLP</span>
-      </div>
-    </EditorialPageHero>
-    <h2 class="sr-only">Publication archive</h2>
-    <CollectionListing kind="publications" items={publications} />
+    <WorkArchive title={pageCopy.title} kind="publications" items={publications} />
     <AcademicServices
       data={academicServices}
       title={pageCopy.academicServicesTitle}

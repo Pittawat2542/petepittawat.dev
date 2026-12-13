@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  archiveTopics,
   buildSeriesIndex,
   listingOptions,
   listingHashTarget,
@@ -49,6 +50,7 @@ test('search, tag OR, and field AND filters preserve stable sorting', () => {
   );
   state.q = '';
   state.tags = ['AI', 'Web'];
+  state.years = [];
   state.filters = {};
   state.sort = 'oldest';
   assert.equal(selectListing(items, state).length, 3);
@@ -93,13 +95,13 @@ test('URL state preserves anchors and unrelated parameters and restores removed 
   );
   const state = readListingState(url);
   state.q = 'new';
-  state.filters = { year: '2026' };
+  state.years = ['2026'];
   const next = listingUrl(url, state, false);
   assert.equal(next.hash, url.hash);
   assert.equal(next.searchParams.get('utm_source'), 'test');
   assert.equal(next.searchParams.get('q'), 'new');
   assert.equal(next.searchParams.has('tag'), false);
-  state.filters = {};
+  state.years = [];
   assert.equal(listingUrl(next, state, false).searchParams.has('year'), false);
   assert.equal(readListingState(new URL('https://example.com/?sort=invalid')).sort, 'newest');
 });
@@ -136,4 +138,59 @@ test('publication deep links accept both current and previous search anchors', (
   assert.equal(listingHashTarget('pub-paper-2026'), 'publication-paper-2026');
   assert.equal(listingHashTarget('publication-paper-2026'), 'publication-paper-2026');
   assert.equal(listingHashTarget('project-paper-2026'), 'project-paper-2026');
+});
+
+test('topic counts respect search and year while allowing a different topic', () => {
+  const state = readListingState(new URL('https://example.com/?year=2026&tag=Web'));
+  assert.deepEqual(archiveTopics(items, state, 2), {
+    expandable: false,
+    total: 2,
+    topics: [
+      { tag: 'AI', count: 2 },
+      { tag: 'Web', count: 1 },
+    ],
+  });
+  state.q = 'beta';
+  assert.deepEqual(archiveTopics(items, state, 2), {
+    expandable: false,
+    total: 1,
+    topics: [
+      { tag: 'AI', count: 1 },
+      { tag: 'Web', count: 0 },
+    ],
+  });
+});
+
+test('topic search and expansion include topics beyond the first seven', () => {
+  const example = items[0];
+  assert.ok(example);
+  const many = Array.from({ length: 12 }, (_, i) => ({
+    ...example,
+    tags: ['Topic ' + String(i).padStart(2, '0')],
+  }));
+  const state = readListingState(new URL('https://example.org/'));
+  assert.equal(archiveTopics(many, state, 2).topics.length, 7);
+  assert.equal(archiveTopics(many, state, 2, '', true).topics.length, 12);
+  assert.deepEqual(archiveTopics(many, state, 2, ' tOpIc 11 ').topics, [
+    { tag: 'Topic 11', count: 1 },
+  ]);
+  assert.deepEqual(archiveTopics(many, state, 2, 'missing').topics, []);
+});
+
+test('year choices match any selected year and intersect with topics and type', () => {
+  const url = new URL('https://example.com/projects/?year=2025&year=2026&year=2026&tag=Web');
+  const state = readListingState(url);
+  assert.deepEqual(state.years, ['2025', '2026']);
+  assert.deepEqual(
+    selectListing(items, state).map(item => item.id),
+    ['c', 'a']
+  );
+  assert.deepEqual(readListingState(listingUrl(url, state, false)), state);
+  state.filters['type'] = 'paper';
+  assert.deepEqual(
+    selectListing(items, state).map(item => item.id),
+    ['c']
+  );
+  state.years = ['2025'];
+  assert.equal(selectListing(items, state).length, 0);
 });

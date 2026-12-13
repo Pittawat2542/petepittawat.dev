@@ -17,14 +17,11 @@ const { languageHelperText, languageState } = Astro.props as Props;
 <Card as="aside" padding="none" className="article-rail-sidebar" aria-label="Reader tools">
   <BlogLanguageSwitcher
     ariaLabel="Select reading language"
-    variant="rail"
-    tone="editorial"
     helperText={languageHelperText}
     options={[
       {
         locale: 'en',
         label: languages.en,
-        shortLabel: 'EN',
         href: languageState.availability.en.href,
         available: languageState.availability.en.available,
         isActive: languageState.availability.en.isCurrent,
@@ -35,7 +32,6 @@ const { languageHelperText, languageState } = Astro.props as Props;
       {
         locale: 'th',
         label: languages.th,
-        shortLabel: 'TH',
         href: languageState.availability.th.href,
         available: languageState.availability.th.available,
         isActive: languageState.availability.th.isCurrent,

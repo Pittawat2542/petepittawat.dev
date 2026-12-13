@@ -58,43 +58,48 @@ export default async function verifyStaticUi(page) {
       'back-to-top remains active at the top'
     );
   });
-  await check('publication citations retain author credit when featured and restored', async () => {
-    await page.goto(`${origin}/publications/`);
-    const cards = page.locator('.publication-card');
-    assert(
-      !(await cards.locator('[data-card-overflow-more]').count()),
-      'unexpected overflow counter'
-    );
-    const bylines = cards.locator('.publication-byline');
-    assert((await bylines.count()) === (await cards.count()), 'missing publication citations');
-    assert(
-      (await bylines.locator('strong').count()) === (await cards.count()),
-      'missing author highlight'
-    );
-    const citation = page
-      .locator('[data-grid-list] .publication-card')
-      .filter({ hasText: /et\s+al\./ })
-      .first();
-    const title = await citation.locator('h3').innerText();
-    const authors = await citation.locator('.publication-byline').innerText();
-    const query = page.locator('[data-listing-query] input');
-    await query.fill(title);
-    const featured = page.locator('[data-featured-list]');
-    await featured.getByRole('heading', { name: title, exact: true }).waitFor();
-    assert(
-      (await featured.locator('.publication-byline').innerText()) === authors,
-      'citation changed on promotion'
-    );
-    await query.fill('');
-    await page
-      .locator('[data-grid-list]')
-      .getByRole('heading', { name: title, exact: true })
-      .waitFor();
-    assert(
-      (await citation.locator('.publication-byline').innerText()) === authors,
-      'citation changed on demotion'
-    );
-  });
+  await check(
+    'publication citations retain author credit when filtering and restoring',
+    async () => {
+      await page.goto(`${origin}/publications/`);
+      const cards = page.locator('.publication-card');
+      assert(
+        !(await cards.locator('[data-card-overflow-more]').count()),
+        'unexpected overflow counter'
+      );
+      const bylines = cards.locator('.publication-byline');
+      assert((await bylines.count()) === (await cards.count()), 'missing publication citations');
+      assert(
+        (await bylines.locator('strong').count()) === (await cards.count()),
+        'missing author highlight'
+      );
+      const citation = page
+        .locator('[data-grid-list] .publication-card')
+        .filter({ hasText: /et\s+al\./ })
+        .first();
+      const title = await citation.locator('h3').innerText();
+      const authors = await citation.locator('.publication-byline').innerText();
+      const query = page.locator('[data-listing-query] input');
+      await query.fill(title);
+      const featured = page.locator('[data-featured-list]');
+      await featured.waitFor({ state: 'hidden' });
+      await citation.waitFor();
+      assert(
+        (await citation.locator('.publication-byline').innerText()) === authors,
+        'citation changed when filtered'
+      );
+      await query.fill('');
+      await featured.waitFor();
+      await page
+        .locator('[data-grid-list]')
+        .getByRole('heading', { name: title, exact: true })
+        .waitFor();
+      assert(
+        (await citation.locator('.publication-byline').innerText()) === authors,
+        'citation changed after clearing search'
+      );
+    }
+  );
   for (const route of ['projects', 'publications', 'talks']) {
     await check(`${route} details have one dialog owner and restore focus`, async () => {
       await page.goto(`${origin}/${route}/`);
@@ -203,10 +208,16 @@ export default async function verifyStaticUi(page) {
     );
     await page.reload();
     assert((await input.inputValue()) === 'zzzz-unmatched', 'URL query was not restored');
-    await page.locator('[data-clear-query]').click();
-    await page.locator('[data-toggle-filters]').click();
-    await page.getByRole('combobox', { name: 'Sort results' }).click();
-    await page.getByRole('option', { name: 'Oldest' }).click();
+    await page.locator('[data-reset-results]').click();
+    assert((await input.inputValue()) === '', 'reset retained the query');
+    await page.locator('[data-topic]:not([data-topic=""])').first().click();
+    await page.locator('[data-featured-list]').waitFor({ state: 'hidden' });
+    assert(new URL(page.url()).searchParams.has('tag'), 'topic shortcut did not filter');
+    await page.locator('[data-clear-all]').click();
+    await page.locator('[data-featured-list]').waitFor();
+    await page.locator('.archive-sort').hover();
+    await page.getByRole('button', { name: 'Oldest', exact: true }).click();
+    await page.locator('[data-featured-list]').waitFor({ state: 'hidden' });
     const dates = await page
       .locator('[data-listing-item]:not([hidden])')
       .evaluateAll(nodes => nodes.map(node => JSON.parse(node.dataset['meta']).date));
@@ -214,9 +225,8 @@ export default async function verifyStaticUi(page) {
       dates.every((date, i) => !i || date >= dates[i - 1]),
       'oldest sorting is incorrect'
     );
-    const tagTrigger = page.getByRole('combobox', { name: 'Search tags' });
-    await tagTrigger.click();
-    await page.getByRole('option').first().click();
+    await page.locator('[data-more-topics]').click();
+    await page.locator('[data-topic="Medical"]').click();
     assert(new URL(page.url()).searchParams.has('tag'), 'selected tag was not written to the URL');
     await page.keyboard.press('Escape');
     await page.locator('[data-clear-all]:visible').first().click();
@@ -240,6 +250,7 @@ export default async function verifyStaticUi(page) {
   });
   await check('language switching preserves featured presentation and URL preference', async () => {
     await page.goto(`${origin}/blog/?lang=en`);
+    await page.locator('.language-switcher__track').hover();
     await page.locator('[data-locale="th"]').click();
     await page.waitForFunction(
       () =>
@@ -269,16 +280,17 @@ export default async function verifyStaticUi(page) {
     );
     const title = await page.locator('[data-grid-list] [data-listing-item] h3').first().innerText();
     await page.locator('[data-listing-query] input').fill(title);
+    await page.locator('[data-featured-list]').waitFor({ state: 'hidden' });
     await page
-      .locator('[data-featured-list]')
+      .locator('[data-grid-list]')
       .getByRole('heading', { name: title, exact: true })
       .waitFor();
     assert(
-      (await page.locator('[data-featured-list] .blog-card--featured-essay').count()) === 1,
-      'filtered blog card was not promoted'
+      !(await page.locator('.blog-card--featured-essay:visible').count()),
+      'search promoted a match'
     );
-
     await page.locator('[data-listing-query] input').fill('');
+    await page.locator('[data-featured-list]').waitFor();
     await page
       .locator('[data-grid-list]')
       .getByRole('heading', { name: title, exact: true })

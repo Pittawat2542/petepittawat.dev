@@ -1,4 +1,10 @@
-/* Static listing enhancements share the existing editorial visual system. */
+[data-listing-content]:has(+ [data-listing-empty]:not([hidden])) {
+  display: none;
+}
+[data-listing-empty] {
+  margin-top: var(--space-6);
+  text-align: center;
+}
 @media (scripting: none) {
   [data-listing-toolbar] {
     display: none;
@@ -33,28 +39,5 @@
 @supports not (content-visibility: auto) {
   [data-grid-list] > [data-listing-item] {
     contain: layout style;
-  }
-}
-
-@media (max-width: 639px) {
-  [data-listing-toolbar] > div:first-child {
-    gap: var(--space-3);
-  }
-
-  [data-listing-toolbar] .static-toolbar-tools {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  [data-listing-content] {
-    margin-top: var(--space-3);
-  }
-}
-
-@media (min-width: 640px) {
-  .static-toolbar-tools {
-    display: flex;
-    flex-wrap: wrap;
   }
 }

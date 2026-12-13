@@ -75,8 +75,6 @@ export function createLocaleController(
     locale = next;
     for (const button of buttons) {
       const selected = button.dataset['locale'] === locale;
-      button.classList.toggle('language-switcher__option--active-editorial', selected);
-      button.classList.toggle('language-switcher__option--available-editorial', !selected);
       if (selected) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     }

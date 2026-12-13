@@ -121,7 +121,7 @@
   container: collection / inline-size;
 }
 
-@container collection (min-width: 54rem) {
+@container collection (min-width: 42rem) {
   .collection-card.media-card--featured {
     --card-fade: to right;
     --card-art-inset: 0 -2rem 0 0;

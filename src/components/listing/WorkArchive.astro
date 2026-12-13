@@ -1,0 +1,56 @@
+---
+import Archive from './Archive.astro';
+import ProjectCard from '@/components/ui/cards/ProjectCard';
+import TalkCard from '@/components/ui/cards/TalkCard';
+import PublicationCard from '@/components/ui/publication/PublicationCard';
+import { buildCollectionListing } from '@/lib/collection-listing';
+import type { CollectionListingInput } from '@/lib/collection-listing';
+type Props = CollectionListingInput & { title: string };
+const props = Astro.props;
+const { kind } = props;
+const entries = buildCollectionListing(props);
+const fields = kind === 'talks' ? ['mode', 'year', 'audience'] : ['year', 'type'];
+const placeholder =
+  kind === 'publications'
+    ? 'Search titles, venues or authors'
+    : kind === 'projects'
+      ? 'Search projects, topics or collaborators'
+      : 'Search talks, topics or audiences';
+---
+
+<Archive
+  title={props.title}
+  items={entries.map(entry => entry.meta)}
+  kind={kind}
+  fields={fields}
+  placeholder={placeholder}
+  emptyTitle={`No matching ${kind}`}
+  emptyCopy="Try a broader search, remove a tag, or reset the filters."
+>
+  {[true, false].map(featured => (
+    <ul
+      class={featured ? 'editorial-listing__featured' : 'editorial-listing__grid'}
+      data-featured-list={featured ? '' : undefined}
+      data-grid-list={featured ? undefined : ''}
+      aria-label={featured ? 'Latest ' + kind : kind}
+    >
+      {(featured ? entries.slice(0, 1) : entries.slice(1)).map(entry => (
+        <li
+          id={entry.meta.id}
+          data-listing-item
+          data-featured={String(featured)}
+          data-meta={JSON.stringify(entry.meta)}
+          class="editorial-listing__item target-highlight"
+        >
+          {entry.kind === 'projects' ? (
+            <ProjectCard item={entry.item} featured={featured} />
+          ) : entry.kind === 'talks' ? (
+            <TalkCard item={entry.item} featured={featured} />
+          ) : (
+            <PublicationCard item={entry.item} featured={featured} />
+          )}
+        </li>
+      ))}
+    </ul>
+  ))}
+</Archive>

@@ -1,29 +1,9 @@
-/* Editorial toolbar controls: filter toggle and language switcher. */
-
-.language-switcher__track--editorial {
-  border: 1px solid var(--filter-pane-control-border);
-  background: var(--filter-pane-control-surface);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  box-shadow: var(--listing-control-shadow);
-}
+/* Archive filter controls. */
 
 .site-button.editorial-filter-toggle {
-  --button-height: var(--field-height);
+  --button-height: var(--control-height);
+  padding-inline: var(--space-2);
 }
-.editorial-filter-toggle {
-  width: 100%;
-  flex-shrink: 0;
-  align-self: center;
-}
-.editorial-filter-toggle[aria-expanded='true'] {
-  background-color: var(--surface-selected);
-}
-.language-switcher__option:focus-visible {
-  outline: none;
-  box-shadow: var(--listing-control-shadow-hover), var(--listing-control-focus-ring);
-}
-
 .editorial-control-label {
   color: var(--filter-pane-label);
   font-size: var(--type-meta);
@@ -35,5 +15,6 @@
 
 .editorial-results-info {
   font-size: var(--type-control);
-  color: var(--filter-pane-label);
+  color: var(--text-secondary);
+  font-weight: 600;
 }

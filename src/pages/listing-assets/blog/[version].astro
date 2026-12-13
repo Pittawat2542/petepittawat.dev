@@ -1,6 +1,6 @@
 ---
 import { blogFragmentPath, buildBlogListing } from '@/lib/listing-build';
-import BlogListingContent from '@/components/listing/BlogListingContent.astro';
+import BlogResults from '@/components/listing/BlogResults.astro';
 export const partial = true;
 export async function getStaticPaths() {
   const url = blogFragmentPath('th');
@@ -9,4 +9,4 @@ export async function getStaticPaths() {
 const entries = await buildBlogListing('th');
 ---
 
-<BlogListingContent entries={entries} />
+<BlogResults entries={entries} />
