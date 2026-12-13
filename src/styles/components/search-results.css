@@ -17,7 +17,7 @@
 }
 .search-result__meta {
   margin-top: 2px;
-  font-size: 0.75rem;
+  font-size: var(--type-caption-lg);
   line-height: 1.5;
   color: var(--text-muted);
 }
