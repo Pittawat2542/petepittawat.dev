@@ -203,3 +203,11 @@ Approved on 13 December 2026. Use the compact profile directory in [Footer](/com
 ## 22 · SearchModal
 
 Approved on 13 December 2026. Use Compact in [SearchModal](/components/SearchModal/). Pair the 46px search field with a Filters menu that shows match counts by type. Show the number of selected types on the trigger. Keep the type icon, highlighted title and metadata together in each row. Use the arrow keys to move and Enter to open the active result. Type # to search by topic.
+
+## 23 · Content and MDX
+
+Approved on 13 December 2026. Start with [Prose](/components/Prose/) for article text. Use Anuphan for headings and Krub for paragraphs. Keep links underlined and mark quotations with a blue rule. Use subtle table headers, thin row separators and right alignment for numeric columns. Give code samples a language badge and a copy button.
+
+Use [Callout](/components/Callout/) for information, tips, warnings and notes. Pair blue, green, amber and neutral tints with the matching icon when a title is present. Keep [Figure](/components/Figure/) images in their natural proportions with a centered caption. Use [Latex](/components/Latex/) inline or on a separate line and let long equations scroll within the column.
+
+Use [TableOfContents](/components/TableOfContents/) to show readers where they are. Indent subsections, highlight the current heading and keep the section count visible when the list is collapsed.

@@ -26,6 +26,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [22 · SearchModal](/philosophy/decisions/#22--searchmodal) was approved on 13 December 2026. Use Compact for site search. Keep type filters in a menu and show the title and metadata in each result.
 
+[23 · Content and MDX](/philosophy/decisions/#23--content-and-mdx) was approved on 13 December 2026. Use the shared reading styles for English and Thai. Keep tables, code and equations readable in both themes.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”

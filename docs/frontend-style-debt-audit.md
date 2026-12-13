@@ -27,7 +27,7 @@ What changed:
 - the layout now keeps article shell placement, the back link, the main grid, and related-section placement
 - hero visuals live with `src/components/layout/blog-post/ArticleHero.astro`
 - rail visuals live with `src/components/layout/blog-post/ArticleRail.astro`
-- prose and code-block visuals live with `src/components/layout/blog-post/ArticleBody.astro`
+- prose and code-block visuals live with `src/components/content/Prose.astro`
 - article panels use `src/components/ui/cards/Card.tsx` and the shared `src/styles/components/card-surface.css`
 
 Remaining review target:
@@ -44,7 +44,7 @@ These files participate in the blog-post ownership boundary:
 - `src/components/content/RelatedPosts.tsx`
 - `src/components/layout/blog-post/ArticleHero.astro`
 - `src/components/layout/blog-post/ArticleRail.astro`
-- `src/components/layout/blog-post/ArticleBody.astro`
+- `src/components/content/Prose.astro`
 
 Cleanup target:
 
