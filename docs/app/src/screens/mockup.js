@@ -3,17 +3,26 @@ const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}
 export function mockup(id, screens, peteBrand, dark) {
   const thai = id === 'thai';
   const labels = thai
-    ? ['บทความ', 'โครงการ', 'งานวิจัย', 'งานตีพิมพ์', 'การบรรยาย', 'เกี่ยวกับ']
+    ? ['บล็อก', 'โปรเจกต์', 'งานวิจัย', 'ผลงานตีพิมพ์', 'งานบรรยาย', 'เกี่ยวกับ']
     : ['Blog', 'Projects', 'Research', 'Publications', 'Talks', 'About'];
   const route = screens.find(s => s.id === id).path;
   const active =
     route.startsWith('/tags') || thai || id === 'series' ? 'blog' : route.split('/')[1];
   const mark = peteBrand.motionIcon('site-mark');
   const wordmark = `<b class="wordmark">${mark}petepittawat.dev</b>`;
-  const header = `<div class="sitebar">${wordmark}
-<div class="desktop nav-items">${labels.map((label, i) => `<span class="${['blog', 'projects', 'research', 'publications', 'talks', 'about'][i] === active ? 'here' : ''}">${label}</span>`).join('')}</div>
-<span class="query"><svg class="icon" aria-hidden="true"><use href="#i-Search"/></svg> <span class="desktop">${thai ? 'ค้นหา' : 'Search'}</span> <kbd class="desktop">⌘ K</kbd></span>
-<span class="mobile">${id === 'menu' ? icon('X') : icon('Menu')}</span></div>`;
+  const navIcons = ['BookOpen', 'Boxes', 'BrainCircuit', 'GraduationCap', 'Mic', 'CircleUser'];
+  const destinations = labels
+    .map(
+      (label, i) =>
+        `<span class="${['blog', 'projects', 'research', 'publications', 'talks', 'about'][i] === active ? 'here' : ''}">${icon(navIcons[i])}${label}</span>`
+    )
+    .join('');
+  const header = `<div class="sitebar"><div class="nav-row">${wordmark}
+<div class="desktop nav-items">${destinations}</div>
+<span class="query">${icon('Search')} <span class="desktop">${thai ? 'ค้นหา' : 'Search'}</span> <kbd class="desktop">⌘ K</kbd></span>
+${icon(dark ? 'Sun' : 'Moon')}
+<span class="mobile">${id === 'menu' ? icon('X') : icon('Menu')}</span></div>
+${id === 'menu' ? '<div class="menu">' + destinations + '</div>' : ''}</div>`;
   const footer = `<div class="foot">${wordmark}<div><b>Research</b><p>Google Scholar ↗\u3000ORCID ↗</p></div><div><b>Social</b><p>GitHub ↗\u3000LinkedIn ↗\u3000Instagram ↗</p></div></div><div class="foot-meta">© 2026 Pittawat Taveekitworachai<span>Thai Webring ↗</span></div>`;
   const button = (text, ic = 'ArrowRight', style = 'primary') =>
     `<span class="action ${style}">${text}${icon(ic)}</span>`;
@@ -392,11 +401,7 @@ export function mockup(id, screens, peteBrand, dark) {
       header +
       `<div class="wrap">${page[id]}${['article', 'thai', 'filters'].includes(id) ? '' : footer}</div>`
     );
-  if (id === 'menu')
-    return (
-      header +
-      `<div class="menu">${labels.map((t, i) => `<div class="${i === 0 ? 'here' : ''}">${icon(['BookOpen', 'Boxes', 'BrainCircuit', 'GraduationCap', 'Mic', 'CircleUser'][i])}${t}${i === 0 ? icon('Check') : ''}</div>`).join('')}</div>`
-    );
+  if (id === 'menu') return header;
   const overlay = (base, title, body, actions) =>
     `<div class="behind" aria-hidden="true">${header}<div class="wrap">${base}</div></div><div class="shade"><div class="sheet"><div class="sheet-top">${title}<svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></div><div class="sheet-body">${body}</div><div class="sheet-foot">${actions}</div></div></div>`;
   if (id === 'project')

@@ -26,9 +26,13 @@ export function createMenuController(): MenuController {
     inactiveBackground.clear();
     root.style.overflow = previousOverflow;
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open menu');
+    toggle.setAttribute('aria-label', toggle.dataset['openLabel'] ?? 'Open menu');
     focusTarget?.focus({ preventScroll: true });
     lastFocusedLink = undefined;
+  }
+
+  function enableMotion() {
+    toggle?.toggleAttribute('data-motion', true);
   }
 
   function handleToggle() {
@@ -54,7 +58,7 @@ export function createMenuController(): MenuController {
       inactiveBackground.add(element);
     }
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Close menu');
+    toggle.setAttribute('aria-label', toggle.dataset['closeLabel'] ?? 'Close menu');
     links[0]?.focus();
   }
 
@@ -67,7 +71,9 @@ export function createMenuController(): MenuController {
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (!isOpen || !toggle) return;
+    if (!toggle) return;
+    toggle.removeAttribute('data-motion');
+    if (!isOpen) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       close(toggle);
@@ -96,6 +102,7 @@ export function createMenuController(): MenuController {
   return {
     init() {
       if (!menu || typeof menu.showPopover !== 'function') return;
+      toggle?.addEventListener('pointerdown', enableMotion);
       toggle?.setAttribute('aria-expanded', 'false');
       menu?.addEventListener('toggle', handleToggle);
       handleToggle();
@@ -106,6 +113,7 @@ export function createMenuController(): MenuController {
       window.addEventListener(SEARCH_OPEN_EVENT, handleOpenSearch);
     },
     cleanup() {
+      toggle?.removeEventListener('pointerdown', enableMotion);
       menu?.removeEventListener('toggle', handleToggle);
       menu?.removeEventListener('click', handleNavigation);
       menu?.removeEventListener('focusin', handleFocus);

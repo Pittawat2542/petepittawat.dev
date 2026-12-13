@@ -193,12 +193,13 @@
     ]
   },
   {
-    "id": "Header",
-    "title": "Header",
+    "id": "Navbar",
+    "title": "Navbar",
     "category": "Navigation",
-    "source": "src/components/layout/core/Header.astro",
+    "source": "src/components/layout/core/Navbar.astro",
     "before": "A fixed navigation bar centers section links between the home mark and search controls.",
-    "after": "Match the page language and highlight the active section in blue. Blur the page behind the navigation to keep labels clear during scrolling."
+    "after": "Pair each section with an icon. Use the Subtle button fill for hover and selection, and underline the current section in Pittawat Blue. On phones, float the rounded menu above the page.",
+    "usage": "Choose a link to change the active section. Try the theme switch and mobile menu. Search opens the search screen in the library. The site remembers the chosen theme across pages."
   },
   {
     "id": "Dialog",
@@ -288,14 +289,6 @@
     "after": "Group matches by content type and give the active result a blue edge and Enter indicator."
   },
   {
-    "id": "SiteLogo",
-    "title": "SiteLogo",
-    "category": "Navigation",
-    "source": "src/components/header/SiteLogo.astro",
-    "before": "The home link pairs an orbital mark with an optional title that can appear on focus.",
-    "after": "On hover, one P splits into two. Both turn clockwise to form the glasses beside the lowercase wordmark."
-  },
-  {
     "id": "ArticleBrief",
     "title": "ArticleBrief",
     "category": "Articles & MDX",
@@ -311,14 +304,6 @@
     "source": "src/components/ui/forms/label.tsx",
     "before": "A medium-weight text label dims when its associated field is disabled.",
     "after": "Mark required fields with a raised red asterisk immediately after the label. Leave optional labels unmarked."
-  },
-  {
-    "id": "MobileMenu",
-    "title": "MobileMenu",
-    "category": "Navigation",
-    "source": "src/components/header/MobileMenu.astro",
-    "before": "A menu button opens a vertical list of section links with icons and an active underline.",
-    "after": "Highlight the current row with a blue tint and a checkmark beside its label."
   },
   {
     "id": "Separator",
@@ -337,14 +322,6 @@
     "before": "A single-color SVG defaults to 24px and uses the surrounding text color.",
     "after": "Use Small beside text, Default for standalone marks and Large for emphasis. A tile adds space around the mark without changing its size.",
     "reference": "ItemMedia"
-  },
-  {
-    "id": "SearchButton",
-    "title": "SearchButton",
-    "category": "Navigation",
-    "source": "src/components/header/SearchButton.astro",
-    "before": "The header shows a magnifying glass and puts the desktop shortcut in a tooltip.",
-    "after": "Show a Search label and shortcut on desktop, keeping a single large icon button on phones."
   },
   {
     "id": "Footer",

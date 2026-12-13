@@ -1,0 +1,54 @@
+---
+import Navbar from '@/components/layout/core/Navbar.astro';
+import { siteCopyEn } from '@/data/site/copy';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@fontsource/anuphan/400.css';
+import '@fontsource/anuphan/600.css';
+import '@fontsource/krub/600.css';
+
+const links = siteCopyEn.nav.links.map(link => ({ ...link, href: '/screens/' + link.key + '/' }));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Navbar preview</title>
+    <script is:inline>
+      document.documentElement.classList.toggle(
+        'light',
+        new URLSearchParams(location.search).get('theme') === 'light'
+      );
+    </script>
+  </head>
+  <body>
+    <Navbar locale="en" links={links} pathname="/blog/" />
+    <script>
+      import { createMenuController } from '@/scripts/components/header/menuController';
+      const menu = document.querySelector<HTMLElement>('#mobile-menu')!;
+      createMenuController().init();
+      if (new URLSearchParams(location.search).has('mobile')) menu.showPopover();
+      const nav = document.querySelector('#site-nav')!;
+      nav.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest('a');
+        if (!link) return;
+        event.preventDefault();
+        for (const item of nav.querySelectorAll<HTMLAnchorElement>('a.site-nav__link')) {
+          if (item.href === link.href) item.setAttribute('aria-current', 'page');
+          else item.removeAttribute('aria-current');
+        }
+      });
+      document.getElementById('navbar-search')?.addEventListener('click', () => {
+        window.parent.location.assign('/screens/search/');
+      });
+    </script>
+  </body>
+</html>
+<style is:global>
+  html,
+  body {
+    min-height: 100%;
+    background: var(--brand-page-glow), var(--surface-page);
+  }
+</style>

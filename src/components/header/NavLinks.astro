@@ -1,0 +1,33 @@
+---
+import { buttonVariants } from '@/components/ui/navigation/Button';
+import type { SiteNavLink } from '@/data/site/copy';
+import { navIcons } from './navIcons';
+
+interface Props {
+  links: readonly SiteNavLink[];
+  activeSection: string;
+  mobile?: boolean;
+}
+const { links, activeSection, mobile } = Astro.props;
+---
+
+<ul
+  id={mobile ? undefined : 'nav-list'}
+  class={mobile ? 'mobile-menu-panel__list' : 'site-nav__links'}
+>
+  {links.map(({ href, label, key }) => {
+    const Icon = navIcons[key];
+    return (
+      <li>
+        <a
+          href={href}
+          aria-current={key === activeSection ? 'page' : undefined}
+          class={buttonVariants({ variant: 'subtle', className: 'site-nav__link' })}
+        >
+          <Icon size={mobile ? 20 : 16} aria-hidden="true" />
+          <span>{label}</span>
+        </a>
+      </li>
+    );
+  })}
+</ul>

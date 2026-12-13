@@ -1,0 +1,125 @@
+---
+import SiteLogo from '@/components/header/SiteLogo.astro';
+import { Button } from '@/components/ui/navigation/Button';
+import NavLinks from '@/components/header/NavLinks.astro';
+import { Moon, Search, Sun } from 'lucide-react';
+import MobileMenu from '@/components/header/MobileMenu.astro';
+import '@/styles/components/site-header.css';
+
+import { getSiteCopy, type SiteNavLink } from '@/data/site/copy';
+
+interface Props {
+  locale: 'en' | 'th';
+  pathname?: string;
+  links?: readonly SiteNavLink[];
+}
+
+const { locale, pathname = Astro.url.pathname } = Astro.props;
+const searchLabel = locale === 'th' ? 'ค้นหา' : 'Search';
+
+const path = pathname
+  .replace(/\/index\.html$/, '/')
+  .replace(/\.html$/, '')
+  .replace(/^\/th\//, '/');
+const section = path.split('/')[1] ?? '';
+const activeSection = section === 'tags' || section === 'series' ? 'blog' : section;
+const links = (Astro.props.links ?? getSiteCopy(locale).nav.links).filter(
+  link => link.key !== 'home'
+);
+const light = locale === 'th' ? 'เปลี่ยนเป็นโหมดสว่าง' : 'Switch to light theme';
+const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดมืด' : 'Switch to dark theme';
+---
+
+<header
+  id="site-header"
+  class="site-header"
+  data-scrolled="false"
+  style="view-transition-name: site-header;"
+>
+  <div class="site-header__container" id="site-nav-shell" data-scrolled="false">
+    <nav
+      id="site-nav"
+      aria-label={locale === 'th' ? 'เมนูหลัก' : 'Primary'}
+      data-scrolled="false"
+      class="site-header__nav"
+    >
+      <div class="site-header__brand">
+        <SiteLogo class="site-header__brand-link" />
+      </div>
+
+      <NavLinks links={links} activeSection={activeSection} />
+
+      <div class="site-header__actions">
+        <Button
+          id="navbar-search"
+          type="button"
+          variant="subtle"
+          className="search-trigger"
+          aria-label={locale === 'th' ? 'เปิดการค้นหา' : 'Open search'}
+          aria-keyshortcuts="Meta+k Control+k"
+          title={`${searchLabel} (⌘/Ctrl + K)`}
+        >
+          <Search size={18} aria-hidden="true" />
+          <span>{searchLabel}</span>
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </Button>
+        <Button
+          id="navbar-theme"
+          type="button"
+          variant="subtle"
+          aria-label={light}
+          data-light-label={light}
+          data-dark-label={dark}
+        >
+          <span class="navbar-icons" data-button-icon aria-hidden="true">
+            <Sun size={20} />
+            <Moon size={20} />
+          </span>
+        </Button>
+        <MobileMenu locale={locale}>
+          <NavLinks links={links} activeSection={activeSection} mobile />
+        </MobileMenu>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const shortcut = document.querySelector('#navbar-search kbd');
+  if (shortcut && /Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
+
+  const root = document.documentElement;
+  const theme = document.querySelector<HTMLButtonElement>('#navbar-theme')!;
+  function updateThemeLabel() {
+    const label = root.classList.contains('light')
+      ? theme.dataset['darkLabel']
+      : theme.dataset['lightLabel'];
+    if (!label) return;
+    theme.title = label;
+    theme.setAttribute('aria-label', label);
+  }
+  updateThemeLabel();
+  if (root.hasAttribute('data-save-theme')) {
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      try {
+        root.classList.toggle('light', localStorage.getItem('site-theme') === 'light');
+        updateThemeLabel();
+      } catch {
+        /* Keep the page's theme when storage is unavailable. */
+      }
+    });
+  }
+  theme.addEventListener('click', event => {
+    theme.toggleAttribute('data-motion', event.detail > 0);
+    const light = root.classList.toggle('light');
+    updateThemeLabel();
+    if (root.hasAttribute('data-save-theme')) {
+      try {
+        localStorage.setItem('site-theme', light ? 'light' : 'dark');
+      } catch {
+        /* Storage may be unavailable. */
+      }
+    }
+  });
+</script>

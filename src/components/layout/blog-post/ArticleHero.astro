@@ -106,7 +106,12 @@ const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefine
     transform: scale(1.025);
   }
 
+  /* The image has a dark scrim in both themes. */
   .article-hero__content {
+    color-scheme: dark;
+    --white: var(--brand-dark-ink);
+    --text-primary: var(--brand-dark-ink);
+    --text-secondary: var(--brand-dark-body);
     position: relative;
     z-index: 3;
     display: grid;

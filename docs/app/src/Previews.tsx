@@ -1,3 +1,4 @@
+import { NavbarPreview } from './components/NavbarPreview';
 import { ArchivePreview } from './components/ArchivePreview';
 import BlogLanguageSwitcher from '../../../src/components/ui/blog/BlogLanguageSwitcher';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -138,7 +139,9 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
       data-category={entry.category}
       data-mode={state.mode}
     >
-      {detail && entry.id === 'BlogLanguageSwitcher' && sample ? (
+      {detail && entry.id === 'Navbar' ? (
+        <NavbarPreview dark={state.dark} />
+      ) : detail && entry.id === 'BlogLanguageSwitcher' && sample ? (
         <LanguagePreview sample={sample} />
       ) : detail && entry.category === 'Archives' && sample ? (
         <ArchivePreview

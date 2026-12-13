@@ -1207,6 +1207,15 @@
     width: 100%;
     font-size: 0.9em;
   }
+  .navbar-current {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    align-self: stretch;
+    padding-inline: 0.6em;
+    background: color-mix(in oklab, currentColor 10%, transparent);
+    box-shadow: inset 0 calc(-1 * var(--nav-active-rule-height)) var(--brand-primary);
+  }
   .new .nav {
     min-height: var(--preview-nav-height);
     background: var(--brand-nav-gradient), var(--brand-nav-background);
@@ -1739,4 +1748,81 @@
   --text-muted: var(--brand-muted);
   --accent: var(--brand-link);
   --border-default: var(--brand-border);
+}
+
+@scope (.navbar-preview) {
+  :scope#comparison .stage {
+    height: auto;
+    align-items: start;
+    padding-block: 2rem;
+  }
+  .sample.stack {
+    align-items: center;
+  }
+  .sample > small {
+    margin-block: 0.75rem 0.25rem;
+  }
+  .sample > .nav {
+    font-size: min(1.7cqw, 15px);
+    gap: 0.4em;
+    padding-inline: 0.8em;
+  }
+  .nav .row {
+    gap: 0.3em;
+  }
+  svg:not(.mark) {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .active {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+  .navbar-examples {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    color: var(--brand-muted);
+    font-family: var(--font-body);
+  }
+  .navbar-desktop {
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+  }
+  .navbar-examples iframe {
+    border: 0;
+    max-width: 100%;
+  }
+  .navbar-desktop iframe {
+    transform-origin: top left;
+    max-width: none;
+  }
+  .navbar-examples > iframe {
+    height: 270px;
+    border-radius: var(--radius-card);
+  }
+  @container (width <= 320px) {
+    .navbar-examples > iframe {
+      height: 390px;
+    }
+  }
+
+  details {
+    width: min(100%, 23rem);
+  }
+  summary.nav {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+  }
+  details[open] .lucide-menu,
+  details:not([open]) .lucide-x {
+    display: none;
+  }
+  .panel.menu {
+    width: 100%;
+    padding: 0.5em;
+  }
 }

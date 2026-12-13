@@ -128,7 +128,7 @@ createServer(async (req, res) => {
     if (!path.startsWith(root + '/')) throw new Error('Invalid path');
     if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
     let bytes = await readFile(path);
-    if (delayHeader && /Header\.astro.*\.js$/.test(path))
+    if (delayHeader && /(?:Navbar|Header)\.astro.*\.js$/.test(path))
       bytes = Buffer.from(
         'await new Promise(resolve => setTimeout(resolve, 4000));\n' + bytes.toString()
       );

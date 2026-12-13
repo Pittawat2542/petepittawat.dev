@@ -1,7 +1,7 @@
 ---
 import BaseHead from '@/components/layout/core/BaseHead.astro';
 import Footer from '@/components/layout/core/Footer.astro';
-import Header from '@/components/layout/core/Header.astro';
+import Navbar from '@/components/layout/core/Navbar.astro';
 import PageBackdrop from '@/components/layout/core/PageBackdrop.astro';
 import ScrollTop from '@/components/layout/blog/ScrollTop.astro';
 import RevealController from '@/components/common/RevealController.astro';
@@ -44,11 +44,18 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
 ---
 
 <!doctype html>
-<html
-  lang={lang}
-  style="background:var(--surface-page);color:var(--text-primary);color-scheme: dark;"
->
+<html lang={lang} data-save-theme style="background:var(--surface-page);color:var(--text-primary);">
   <head>
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          'light',
+          localStorage.getItem('site-theme') === 'light'
+        );
+      } catch {
+        /* Keep the default theme when storage is unavailable. */
+      }
+    </script>
     <BaseHead
       title={title}
       description={description}
@@ -67,7 +74,38 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
     <a class="skip-link" href="#main-content">
       Skip to main content
     </a>
-    <Header />
+    <Navbar locale={lang} />
+    <div id="search-modal-host"></div>
+
+    <script is:inline>
+      (() => {
+        const remember = event => {
+          const click =
+            event.type === 'click' &&
+            event.target.closest?.('#navbar-search, button[aria-label="Open search"]');
+          const shortcut =
+            event.type === 'keydown' &&
+            (event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === 'k';
+          if (!click && !shortcut) return;
+          event.preventDefault();
+          document.documentElement.dataset.searchRequested = 'true';
+        };
+        document.addEventListener('click', remember);
+        document.addEventListener('keydown', remember);
+        window.addEventListener(
+          'site:search-ready',
+          () => {
+            document.removeEventListener('click', remember);
+            document.removeEventListener('keydown', remember);
+          },
+          { once: true }
+        );
+      })();
+    </script>
+    <script>
+      import '@/scripts/components/header.ts';
+    </script>
     <main id="main-content" tabindex="-1" class="page-shell" style="view-transition-name: page;">
       <PageBackdrop variant={type === 'article' ? 'article' : 'landing'} />
       <slot />

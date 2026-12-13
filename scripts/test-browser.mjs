@@ -104,7 +104,7 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
   for (const button of [
     primary,
     page.locator('.hero-actions .site-button--outline'),
-    page.locator('#open-search-desktop'),
+    page.locator('#navbar-search'),
   ]) {
     const rest = await state(button);
     await button.hover();
@@ -1016,7 +1016,7 @@ for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
     await language.click();
     await page.waitForURL('**/th/blog/flutter-whats-new-in-1-20/');
     await checkArticleColumns(page);
-    if (width < 960) await page.getByRole('button', { name: 'Open menu' }).click();
+    if (width < 960) await page.locator('#menu-toggle').click();
     assert.equal(
       await page.locator('header a[aria-current]:visible').getAttribute('href'),
       '/blog'
@@ -1270,7 +1270,7 @@ for (const width of [390, 1200]) {
 
 test('approved corners, panel backgrounds and navigation icons', async t => {
   const page = await open(t, '/blog/');
-  const control = page.locator('#open-search-desktop');
+  const control = page.locator('#navbar-search');
   const card = page.locator('.media-card:visible').first();
   await control.click();
   const dialog = page.locator('.search-modal');
@@ -1535,7 +1535,7 @@ test('archive controls use the shared springs and respect motion changes', async
 
 test('Search and listing dialogs blur the backdrop and dismiss on outside clicks', async t => {
   const page = await open(t, '/projects/', 1280, { reducedMotion: 'no-preference' });
-  const search = page.locator('#open-search-desktop');
+  const search = page.locator('#navbar-search');
   await search.click();
   const panel = page.getByRole('dialog', { name: 'Site Search' });
   await panel.waitFor();
@@ -1545,7 +1545,7 @@ test('Search and listing dialogs blur the backdrop and dismiss on outside clicks
   );
   await page.mouse.click(10, 10);
   await panel.waitFor({ state: 'hidden' });
-  await page.waitForFunction(() => document.activeElement?.id === 'open-search-desktop');
+  await page.waitForFunction(() => document.activeElement?.id === 'navbar-search');
   const trigger = page.locator('button[data-details-trigger]:visible').first();
   await trigger.click();
   const details = page.locator('[data-listing-dialog]');
@@ -1687,4 +1687,107 @@ test('blog date switch changes order directly and keeps the archive controls in 
   await newest.press('Space');
   assert.equal(await page.locator('[data-featured-list]').isVisible(), true);
   assert.ok(!new URL(page.url()).searchParams.has('sort'));
+});
+
+test('responsive navbar shares one search trigger and current section', async t => {
+  const page = await open(t, '/blog/');
+  const search = page.locator('#site-nav .search-trigger');
+  assert.equal(await search.count(), 1);
+  for (const width of [1200, 1100, 960, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await search.locator('kbd').isVisible(), width >= 1100);
+    assert.equal(await search.locator('span').isVisible(), width >= 960);
+    assert.ok(
+      await page.locator('#site-nav').evaluate(nav => {
+        const bounds = nav.getBoundingClientRect();
+        return [...nav.querySelectorAll('a, button')].every(control => {
+          const rect = control.getBoundingClientRect();
+          return !rect.width || (rect.left >= bounds.left && rect.right <= bounds.right);
+        });
+      })
+    );
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#menu-toggle').click();
+  const current = page.locator('#mobile-menu [aria-current="page"]');
+  await current.waitFor();
+  assert.equal(await current.innerText(), 'Blog');
+  assert.equal(await current.evaluate(el => getComputedStyle(el).borderRadius), '10px');
+  assert.deepEqual(
+    await current.evaluate(el => {
+      const line = getComputedStyle(el, '::before');
+      return [line.borderRadius, line.left, line.right];
+    }),
+    ['0px', '10px', '10px']
+  );
+  assert.equal(
+    await page
+      .locator('#mobile-menu ul')
+      .evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length),
+    2
+  );
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.activeElement?.id === 'menu-toggle');
+  await search.click();
+  await page.locator('.search-modal').waitFor();
+});
+
+test('navbar highlights only the current link and remembers the visitor theme', async t => {
+  const page = await open(t, '/blog/');
+  const links = page.locator('#nav-list a');
+  assert.equal(await links.locator('svg').count(), 6);
+  const active = page.locator('#nav-list a[aria-current]');
+  await links.nth(1).hover();
+  const style = link =>
+    link.evaluate(el => {
+      const css = getComputedStyle(el);
+      return [css.backgroundColor, css.borderRadius, getComputedStyle(el, '::before').boxShadow];
+    });
+  const [fill, radius, rule] = await style(active);
+  assert.equal(radius, '0px');
+  assert.match(rule, /44, 97, 206/);
+  assert.deepEqual(await style(links.nth(1)), [fill, '0px', 'none']);
+  assert.equal(
+    (await active.boundingBox()).height,
+    (await page.locator('#site-nav').boundingBox()).height
+  );
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await page.goto('/th/blog/agentic-workflows/');
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(
+    await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme),
+    'light'
+  );
+  for (const width of [960, 1000, 1100, 1150, 1160, 1200]) {
+    await page.setViewportSize({ width, height: 844 });
+    const nav = await page.locator('#site-nav').boundingBox();
+    const theme = await page.locator('#navbar-theme').boundingBox();
+    assert.ok(theme.x + theme.width <= nav.x + nav.width, 'Thai navbar at ' + width);
+  }
+  await page.locator('#navbar-theme').click();
+  assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark');
+});
+
+test('mobile menu transitions only for pointer input with motion enabled', async t => {
+  const page = await open(t, '/blog/', 390, { reducedMotion: 'no-preference' });
+  const toggle = page.locator('#menu-toggle');
+  const menu = page.locator('#mobile-menu');
+  await page.evaluate(() => {
+    document.querySelector('#mobile-menu').addEventListener('transitionrun', event => {
+      if (event.target.id === 'mobile-menu' && event.propertyName === 'transform')
+        event.target.dataset.transitioned = 'true';
+    });
+  });
+  await toggle.click();
+  await page.locator('#mobile-menu[data-transitioned]').waitFor();
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+  await toggle.press('Enter');
+  await menu.waitFor();
+  assert.equal(await menu.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await toggle.click();
+  await menu.waitFor();
+  assert.equal(await menu.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
 });

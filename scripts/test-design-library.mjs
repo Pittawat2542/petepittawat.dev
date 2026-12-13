@@ -50,7 +50,7 @@ async function visit(page, path) {
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 test('catalog coverage, static links and anchors', () => {
-  assert.equal(components.length, 79);
+  assert.equal(components.length, 76);
   assert.equal(new Set(components.map(c => c.category)).size, 11);
   assert.equal(screens.length, 22);
   assert.equal(readdirSync(dist + '/foundations').length, 10);
@@ -121,7 +121,7 @@ test('legacy links, screen sync and relationships', async t => {
     });
   await page.waitForFunction(() => document.querySelectorAll('.scroll')[1].scrollTop > 100);
   await button(page, 'Sync scroll').click();
-  await page.locator('.links a[href^="/components/Header/"]').click();
+  await page.locator('.links a[href^="/components/Navbar/"]').click();
   await page.locator('.links a[href^="/screens/home/"]').waitFor();
   await visit(page, '/shared-components.html#item=Chip');
   await page.waitForURL(/components\/Badge/);
@@ -1755,4 +1755,40 @@ test('archive preview filters, recovers and fits a phone', async t => {
   await preview.getByRole('button', { name: 'Clear search and filters' }).click();
   await lead.waitFor();
   assert.ok(await preview.locator('body').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+});
+
+test('Navbar consolidates old links and previews the mobile menu', async t => {
+  const page = await open(t, '/components/Header/?mode=new');
+  await page.waitForURL('**/components/Navbar/?mode=new');
+  const preview = page.locator('.navbar-preview .new');
+  const mobile = page.frameLocator('iframe[title="Mobile navbar"]');
+  const desktop = page.frameLocator('iframe[title="Desktop navbar"]');
+  const menu = mobile.locator('#mobile-menu');
+  await menu.waitFor();
+  assert.equal(await menu.locator('[aria-current]').innerText(), 'Blog');
+  await desktop.locator('#nav-list a').nth(1).click();
+  assert.equal(await desktop.locator('#nav-list [aria-current]').innerText(), 'Projects');
+  await desktop.locator('#navbar-theme').click();
+  assert.equal(
+    await desktop.locator('html').evaluate(el => getComputedStyle(el).colorScheme),
+    'dark'
+  );
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(
+      await preview.evaluate(
+        stage =>
+          stage.scrollHeight <= stage.clientHeight + 1 && stage.scrollWidth <= stage.clientWidth + 1
+      ),
+      'All navbar states fit at ' + width
+    );
+  }
+  await mobile.locator('#menu-toggle').click();
+  await menu.waitFor({ state: 'hidden' });
+  await mobile.locator('#menu-toggle').click();
+  await menu.waitFor();
+  for (const id of ['MobileMenu', 'SearchButton', 'SiteLogo']) {
+    await visit(page, '/components/' + id + '/');
+    await page.waitForURL('**/components/Navbar/');
+  }
 });

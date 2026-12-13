@@ -264,6 +264,14 @@ If the same class of issue continues to slip through, escalate to automation-fir
 - Debt inventory and cleanup plan: [frontend-style-debt-audit.md](./frontend-style-debt-audit.md)
 - [Design Library](./app/README.md) and [design philosophy source](./design-philosophy.md)
 
+## Navbar
+
+The site and the interactive library preview render the same [Navbar](../src/components/layout/core/Navbar.astro). Keep labels and routes in site copy and pair them with [section icons](../src/components/header/navIcons.ts). Both layouts use the Subtle button treatment. The current link keeps its tint and a 3px primary rule. Desktop links fill the bar height and mobile links use the control radius.
+
+Below 960px the bar floats above the page. Its native popover works without JavaScript. Pointer input fades and scales the menu from the toggle. Keyboard and reduced-motion interactions skip that transition. Keep the surface opaque when the visitor requests reduced transparency.
+
+The site defaults to dark and restores a saved light theme before paint. Each library example starts with the library theme and keeps its own changes local.
+
 ## Editorial component contracts
 
 - Prefer semantic surfaces (`--surface-card`, `--surface-overlay`, `--surface-selected`) and shared radii (`--radius-control`, `--radius-card`, `--radius-dialog`) over per-component palettes or arbitrary rounding.

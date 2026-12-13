@@ -60,6 +60,10 @@ export const componentParents = new Map(
   components.flatMap(c => c.subcomponents?.map(part => [part.id, c.id] as const) ?? [])
 );
 export const componentRedirects = new Map([
+  ['Header', 'Navbar'],
+  ['MobileMenu', 'Navbar'],
+  ['SearchButton', 'Navbar'],
+  ['SiteLogo', 'Navbar'],
   ['SearchDialogContent', 'SearchModal'],
   ['DialogCloseButton', 'DialogClose'],
   ['GlassCard', 'BasicCard'],

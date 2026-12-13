@@ -197,8 +197,8 @@
   --nav-bg-scrolled: var(--site-chrome-bg-strong);
   --nav-link-color: var(--site-chrome-link-color);
   --nav-link-color-active: var(--site-chrome-link-color-active);
-  --nav-hover-rule: color-mix(in oklab, var(--white, #f9fafb) 42%, transparent);
-  --nav-active-rule: color-mix(in oklab, var(--accent) 82%, var(--white) 12%);
+  --nav-active-rule: var(--brand-primary);
+  --nav-inset: 0px;
   --nav-active-rule-height: 3px;
   --nav-focus-ring: var(--site-chrome-focus-ring);
 
@@ -352,6 +352,30 @@
   --media-card-muted-strong: color-mix(in oklab, var(--white) 78%, transparent);
   --media-card-accent-soft: color-mix(in oklab, var(--card-accent, var(--accent)) 12%, transparent);
   --media-card-accent-line: color-mix(in oklab, var(--card-accent, var(--accent)) 30%, transparent);
+}
+
+:root.light {
+  color-scheme: light;
+  --color-canvas: var(--brand-light-canvas);
+  --color-canvas-ink: var(--brand-light-ink);
+  --color-canvas-soft: var(--brand-light-body);
+  --color-canvas-muted: var(--brand-light-muted);
+  --color-surface: var(--brand-light-surface);
+  --color-surface-raised: var(--brand-light-raised);
+  --border: var(--brand-light-border);
+  --color-accent-primary: var(--brand-primary);
+  --color-accent-cyan: var(--brand-light-cyan);
+  --color-accent-mint: var(--brand-light-mint);
+  --color-accent-warm: var(--brand-light-amber);
+  --color-accent-violet: var(--brand-light-violet);
+  --color-accent-gold: var(--brand-light-gold);
+  --color-accent-rose: var(--brand-light-rose);
+  --surface-selected: var(--brand-light-selection);
+}
+@media (width < 960px) {
+  :root {
+    --nav-inset: var(--radius-control);
+  }
 }
 
 @media (width < 68.75rem) {
