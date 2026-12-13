@@ -14,8 +14,9 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
 <HomeSection th={th} id="contact">
   <nav class="profiles" aria-label={th ? 'โปรไฟล์ของผม' : 'My profiles'}>
     {profiles.map(({ href, label, brandIcon }) => (
-      <a href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
-        <BrandIcon icon={brandIcon} size="lg" />
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        <BrandIcon icon={brandIcon} size="sm" />
+        {label}
       </a>
     ))}
   </nav>
@@ -32,22 +33,24 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px;
-    flex: 1 0 128px;
+    padding: var(--space-2) var(--space-4);
     justify-content: center;
-    min-height: 48px;
+    min-height: 40px;
     white-space: nowrap;
     border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--surface-page));
-    border-radius: 14px;
+    border-radius: var(--radius-control);
     corner-shape: squircle;
     background: linear-gradient(
       145deg,
       color-mix(in oklab, var(--tone) 13%, var(--surface-page)),
       var(--surface-page)
     );
-    font: 600 var(--type-field-lg)/1.5 var(--font-body);
-    color: var(--tone);
+    font: 600 var(--type-control)/1.5 var(--font-body);
+    color: var(--text-primary);
     text-decoration: none;
+  }
+  .profiles :global(.brand-icon) {
+    color: var(--tone);
   }
   .profiles a:nth-child(2) {
     --tone: var(--color-accent-mint);
@@ -62,12 +65,19 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
     --tone: var(--color-accent-rose);
   }
   .profiles a:is(:focus-visible, :hover) {
-    color: var(--tone);
     border-color: var(--tone);
+  }
+  @media (any-pointer: coarse) {
+    .profiles a {
+      min-height: 44px;
+    }
   }
   @container (max-width:680px) {
     .profiles {
       gap: 8px;
+    }
+    .profiles a {
+      padding-inline: var(--space-3);
     }
   }
 </style>

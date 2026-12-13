@@ -1595,12 +1595,13 @@ test('homepage presents research first and stacks diagram cards on phones', asyn
     assert.equal(await page.locator('#latest-blog .blog-card').count(), 3);
     assert.equal(await page.locator('#activity li').count(), 3);
     assert.equal(await page.locator('#activity .destinations a svg').count(), 4);
-    assert.deepEqual(
-      await page
-        .locator('#contact nav a')
-        .evaluateAll(nodes => nodes.map(el => el.getAttribute('aria-label'))),
-      ['Google Scholar', 'ORCID', 'GitHub', 'LinkedIn', 'Instagram']
-    );
+    assert.deepEqual(await page.locator('#contact nav a').allInnerTexts(), [
+      'Google Scholar',
+      'ORCID',
+      'GitHub',
+      'LinkedIn',
+      'Instagram',
+    ]);
     for (const width of [1200, 768, 600, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       const items = await page.locator('.interest').evaluateAll(nodes =>
