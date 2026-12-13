@@ -1,16 +1,10 @@
 /* Shared SectionHeader actions across the composition and standalone previews. */
 header .site-button--subtle {
   --text-secondary: var(--text);
-  --text-primary: var(--ink);
+  --button-hover-fill: initial;
   flex-wrap: nowrap;
   white-space: nowrap;
   margin-block: 4px;
-}
-:root.light header .site-button--subtle {
-  --button-hover-fill: initial;
-}
-:root.dark header .site-button--subtle {
-  --button-hover-fill: var(--selection);
 }
 header .site-button--subtle > svg {
   width: 16px;
