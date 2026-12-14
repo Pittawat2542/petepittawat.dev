@@ -26,6 +26,29 @@ Use `node scripts/browser/compare.mjs BASE_DIST CANDIDATE_DIST` with two indepen
 
 Use the design library route `/preview/thai-article/` to check full-length Thai prose, figures and headings against real MDX. The catalog comparison frames intentionally show short excerpts.
 
+## CSS hierarchy
+
+Start with [BaseHead](../src/components/layout/core/BaseHead.astro) for the public site. It imports [tokens.css](../src/styles/tokens.css), which imports [brand.css](../src/styles/brand.css), then [global.css](../src/styles/global.css) and the font files.
+
+1. **Brand** defines palette primitives, theme colors and artwork gradients. The metadata generator also reads this file.
+2. **Tokens** assign roles to those values and define type, spacing, shape, elevation and motion. Theme, viewport and user preference rules override the defaults.
+3. **Global CSS** maps tokens into Tailwind, defines shared utilities and handles document defaults, the page shell, keyboard focus and reduced motion.
+4. **Feature and component CSS** loads through the component that renders the UI. Shared styles live in [styles/components](../src/styles/components). Imported CSS is global even when imported by an Astro component. An Astro `<style>` block scopes its selectors to the component markup.
+5. **Other entry points** have their own imports. [Search](../src/components/search/search.css) loads on demand. The [design library](app/src/base.css) imports the shared tokens and preview foundations. Only some previews import the full site stylesheet. [Social images](../scripts/blog-og.css) have a separate fixed canvas.
+
+### Cascade order
+
+For normal author declarations, layer priority increases from `properties` through `theme`, `base`, `components` and `utilities`. Unlayered rules win over those layers. Important declarations reverse layer priority. Within the same layer, check selector specificity and source order. Astro scoping adds selector specificity without creating another layer.
+
+The page shell and several element defaults live in the utilities layer. Most component rules are unlayered. [Badge](../src/components/ui/core/badge.css) and [form fields](../src/styles/components/glass-input.css) establish the layer order because Astro can emit them before the global stylesheet. A component that needs a utility in an isolated preview can use `@reference` and `@apply`, as [BrandIcon](../src/components/ui/core/brand-icon.css) does.
+
+### Finding a rule by name
+
+- [Archive](../src/components/listing/Archive.astro) imports [archive.css](../src/styles/components/archive.css) followed by [archive-states.css](../src/styles/components/archive-states.css). The first file orders results, layout, controls, switches and featured blog card rules. The second handles visibility, rendering and featured title sizing. Use `archive-*` for shared layout, `archive-blog-*` and `archive-work-*` for the two card lists. Keep `data-*` hooks stable for filtering and navigation.
+- [Post directories](../src/styles/components/post-directories.css) own tag and series links. [Card interactions](../src/styles/components/card-interactions.css) own hover, focus and press feedback. [Media cards](../src/styles/components/media-card.css) own media, badges, body and footer layout.
+- [AboutPage.css](../src/components/pages/about/AboutPage.css) loads before individual About sections. Homepage sections combine scoped styles with adjacent stylesheets for rules that reach across component boundaries. The activity archive links and 404 star links have independent layouts.
+- Before deleting a rule, check generated markup, JavaScript class and dataset changes, library samples and the [foundation exporter](app/src/foundations/specimen.js). It constructs token names at runtime. A missing literal reference alone cannot establish that a token is unused.
+
 ## Goals
 
 - Keep style ownership obvious.
