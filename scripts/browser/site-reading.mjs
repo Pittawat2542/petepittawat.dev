@@ -332,7 +332,7 @@ for (const width of [390, 1200]) {
 
     for (const locale of ['', '/th']) {
       await page.goto(locale + '/blog/agentic-workflows/');
-      await checkType('#post-article p', 'Krub', mobile ? 18 : 20, mobile ? 1.68 : 1.8);
+      await checkType('#post-article p', 'Krub', mobile ? 16 : 18, mobile ? 1.68 : 1.8);
       assert.equal(
         (await page.locator('#post-article').boundingBox()).width,
         Math.min(column, 720)

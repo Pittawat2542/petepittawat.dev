@@ -182,6 +182,7 @@
   --type-body: var(--size-body);
   --type-body-lg: var(--type-body);
   --type-prose: var(--type-body);
+  --type-reading-size-large: var(--size-large);
   --type-code: var(--size-field);
   --type-code-meta: var(--size-caption);
   --type-card-title: var(--size-subtitle);
