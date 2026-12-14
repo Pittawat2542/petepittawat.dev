@@ -162,13 +162,28 @@ function tagBackground(key: string, tags: readonly string[], light: boolean) {
   return { sky, colors, topics, random };
 }
 
+// Match specific subjects before broader tags shared by many talks.
+const talkGlyphs: [RegExp, string][] = [
+  [/career advice/, 'M-30 15H-10V-5H10V-25H30M10-25H30V-5'],
+  [/visual novels/, 'M-28 0H-16V-14H0V-30H16V-2H30V14H14V28H-14V14H-28Z'],
+  [/medical/, 'M-30-10H-10V-30H10V-10H30V10H10V30H-10V10H-30Z'],
+  [/agent/, 'M-30-16H30V22H-30ZM0-16V-30M-10-30H10M-12-4V10M12-4V10'],
+  [/game|level generation|procedural/, 'M-30-15H30V15H-30ZM-22 0H-6M-14-8V8M8 4H14M16-5H22'],
+  [
+    /research|sovereign|national capability/,
+    'M-16-30H16M-8-30V0H-18V12H-28V26H28V12H18V0H8V-30M-18 12H18',
+  ],
+  [/reinforcement|training|reasoning/, 'M-28 26V8H-16V26ZM-6 26V-8H6V26ZM16 26V-26H28V26Z'],
+  [/prompt/, 'M-30-20H30V14H0V24H-14V14H-30ZM-16-4H16'],
+  [/judge/, 'M-20-26H20V0H12V10H-12V0H-20ZM0 10V25M-16 25H16M-20-20H-30V-5H-20M20-20H30V-5H20'],
+  [/open source/, 'M-24-24H24V24H-24ZM-12-12H12V12H-12ZM-34 0H-24M24 0H34M0-34V-24M0 24V34'],
+];
+
 export function talkDecoration(key: string, tags: readonly string[], light: boolean) {
   const { sky, colors, random, topics } = tagBackground(key, tags, light);
-  const glyph = topics.includes('career advice')
-    ? 'M-30 15H-10V-5H10V-25H30M10-25H30V-5'
-    : topics.includes('visual novels')
-      ? 'M-28 0H-16V-14H0V-30H16V-2H30V14H14V28H-14V14H-28Z'
-      : 'M-8-20H-20V-8H-32V8H-20V20H-8M8-20H20V-8H32V8H20V20H8';
+  const glyph =
+    talkGlyphs.find(([pattern]) => topics.some(topic => pattern.test(topic)))?.[1] ??
+    'M-8-20H-20V-8H-32V8H-20V20H-8M8-20H20V-8H32V8H20V20H8';
   const positions = [
     [138, 176],
     [148, 423],

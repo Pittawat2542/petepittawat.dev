@@ -1380,24 +1380,24 @@
     "generatedAt": "2026-12-12T17:48:13.862Z"
   },
   "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows": {
-    "hash": "c3b738e2ab9e75a6a964e2f8b5af38c268ada82f9d344d0a0e91f09ae7507128",
-    "inputHash": "cdfba90630100645b3577341b97956e6ae0454b953bbedd245a84322e00473df",
-    "generatedAt": "2026-12-12T17:46:53.245Z"
+    "hash": "f1b1f5cb301f94735dab52ab8d5bbeca6ffbbb18f92363110041beb7e39970f0",
+    "inputHash": "fb8b1b335194de0883fce2ade131698becbcbd92de3673f7ee90704a6cd275da",
+    "generatedAt": "2026-12-14T07:47:01.442Z"
   },
   "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows:light": {
-    "hash": "c4464ebb771fe238d122bc464f58225fc6ec07529b2ce7d8ac201e8834bf8244",
-    "inputHash": "de75c7b3c26bae50a1c7ef7b4b75ea00e8ef69555f9f395fdecb6e863449689d",
-    "generatedAt": "2026-12-12T17:48:13.999Z"
+    "hash": "91ea4188089e03de5ac1d70e8a5c5b3bfc6cf1c3e2d9b160b91b168d90b3ef98",
+    "inputHash": "3327b815f3ecf03940297ef4913ebb8f279891c95e5f4332c8201eebacd41075",
+    "generatedAt": "2026-12-14T07:47:01.592Z"
   },
   "talks:2026-02-26-agentic-ai-with-context-engineering": {
-    "hash": "d22c37601f014825b598efe5c9f2bff1838c2adfbcf67dc0c63b8a17aaaccf44",
-    "inputHash": "fc32f2a79ec7e3c3600bb882b014b4205f4246354d97ec43d952f19efb4db1fe",
-    "generatedAt": "2026-12-12T17:46:53.393Z"
+    "hash": "9b8c1846c0a8a71665d058c4552cb01e89ebb66b74a3a6320166519668a0d3c4",
+    "inputHash": "20825b7bc4f8bc4cdc682f3d78542dac6bb46a3055ac2ac419b245848454d59a",
+    "generatedAt": "2026-12-14T07:47:01.737Z"
   },
   "talks:2026-02-26-agentic-ai-with-context-engineering:light": {
-    "hash": "302aee34828b4c95baa9774eca724550c1762ef4b79de38212e7d853351b768b",
-    "inputHash": "5d71fad01768afc4124bee50655d442c120524bd573dd335067aa0dce5ef32e2",
-    "generatedAt": "2026-12-12T17:48:14.151Z"
+    "hash": "0237bb1a81fc01574c1f1d59e6b2b7b0193f2d7b7021838b1c4817cab3d336a8",
+    "inputHash": "5536516dcc2d924a643964d1722133c3f77cdb102fe599de635d2969fe861a21",
+    "generatedAt": "2026-12-14T07:47:01.880Z"
   },
   "talks:2026-02-18-global-south-research-posters-showcase-prior-prompt-engineering-for-reinforcement-fine-tuning": {
     "hash": "34f6da43e88640c7ceb67677c3f323828c5d03040e1915564d1f35eb494f991c",
@@ -1440,14 +1440,14 @@
     "generatedAt": "2026-12-12T17:48:14.772Z"
   },
   "talks:2025-07-31-agentic-ai-with-context-engineering": {
-    "hash": "b814a68c90cf801c422a1607426a6b0cc6d1d70727b05fdd854089495f739a42",
-    "inputHash": "1bc8a672e3424d90ab419dc50324f34a87f807973c02e803a6b3a2e3f8642f2c",
-    "generatedAt": "2026-12-12T17:46:54.159Z"
+    "hash": "0c3d6af36cf678cfa684724810e98a85fc0efacdc9cac4a90584307ae027b572",
+    "inputHash": "17472950a1eaac4ddb210ae33270af14aa0f38a9bf0774049c7f3c43bca2d50b",
+    "generatedAt": "2026-12-14T07:47:02.049Z"
   },
   "talks:2025-07-31-agentic-ai-with-context-engineering:light": {
-    "hash": "a8216dc307a4ebab1afdd8f6cd4f8d04437aae53b9f1e1ada0bf21ab25b0d583",
-    "inputHash": "2ba53de10df16a300d606b50500e23e714289c50eb39454cb7a32b31e8bd9e62",
-    "generatedAt": "2026-12-12T17:48:14.913Z"
+    "hash": "a8241bbddb7cc7cc54fba077f35620465e31ae39402f051b6c4e81a25e1e9691",
+    "inputHash": "cc6bba5c4e49773d181390791302fb0a48c36dd497b791fc1a460e7f85b4b8e5",
+    "generatedAt": "2026-12-14T07:47:02.216Z"
   },
   "talks:2025-06-27-judge": {
     "hash": "bd58419a06f4747df6e2632eeb4fec24d567ba6a9517fccb0e57fdd7160a1625",
@@ -1470,24 +1470,24 @@
     "generatedAt": "2026-12-14T07:44:16.538Z"
   },
   "talks:2025-05-07-how-to-train-your-reasoning-models": {
-    "hash": "a69da4b7a8411b3c95ba12d8444e36a7e2230492f027ffe20ac55fb616f42c2f",
-    "inputHash": "380bddaf4355e6122b7fc3f1d2b4e4f9ee20a61512f2933340084964a249fce1",
-    "generatedAt": "2026-12-12T17:46:54.608Z"
+    "hash": "6c21f3c07b8ca04a83b64b342236af2868a260995e1be353694ced6a970b8b16",
+    "inputHash": "63b09a743cddd8dff78d13128288e541191204b9f74b432399ca77aca992105d",
+    "generatedAt": "2026-12-14T07:47:02.366Z"
   },
   "talks:2025-05-07-how-to-train-your-reasoning-models:light": {
-    "hash": "00a8662b159f11bfc345316043b2fe748396e9f57a631f5002ada6392c5797be",
-    "inputHash": "76d6e045f51835a52250146906f2783de3edb2d3d62a2064b03138cb42dabd7f",
-    "generatedAt": "2026-12-12T17:48:15.358Z"
+    "hash": "ece2fdb6583a1b766ffbbad015a68e2c190e6a1775c0b007f404678de0678f26",
+    "inputHash": "254d2c9d15509cc08c6c358dfc783e54a3e16b5f2dde5cb92a7d680cd1ad41df",
+    "generatedAt": "2026-12-14T07:47:02.512Z"
   },
   "talks:2025-03-20-typhoon-2-typhoon-t1-and-typhoon-r1": {
-    "hash": "d183ef08cf41ee4ba3475212184b2f0ae3bfed9aa1eeeecf675e045473e8a088",
-    "inputHash": "c333751868a383c9403fbdd6aee7d20202f4cea20f58666265c822cf60745e50",
-    "generatedAt": "2026-12-12T17:46:54.774Z"
+    "hash": "c66f456f5144c8adcab4e50afb1079db107c0ee1393419d407011f50efeba876",
+    "inputHash": "44bee981572cbdf3da48b56e68a6cb35ab9f62396d4b6ad2f40aad0a24150fe8",
+    "generatedAt": "2026-12-14T07:47:02.655Z"
   },
   "talks:2025-03-20-typhoon-2-typhoon-t1-and-typhoon-r1:light": {
-    "hash": "790467d1f5ee04a92d0a79291ea454ff0c7e979718327fe50ea58af7d7da83fc",
-    "inputHash": "fef6524e564d3a854227e1b03fdd278c5da4657a96a20f1a0d8575167f57531d",
-    "generatedAt": "2026-12-12T17:48:15.516Z"
+    "hash": "aac2018ba6a68d6e938b4e1bb4f2d583d07554b9e3ffc90a3df74425ff71cbb1",
+    "inputHash": "ac1977a0b10cadac7c0f1bc76c99581838bf1eea5b0e76e0146c6797008d8cde",
+    "generatedAt": "2026-12-14T07:47:02.799Z"
   },
   "talks:2025-03-15-open-source-typhoon-democratizing-advanced-ai": {
     "hash": "4948a5225e096ead0342c0a41110071bfd927c25cd681315cea9170a069e8a69",
@@ -1500,34 +1500,34 @@
     "generatedAt": "2026-12-12T17:48:15.739Z"
   },
   "talks:2025-02-27-sidata-journal-club-typhoon-t1-typhoon-r1": {
-    "hash": "88e5e6109ea6c256e4c581058feb73b15421361d3b0fd379b9dab03b8ae25119",
-    "inputHash": "1a771dbb4068826271528e9aeb279da02d268bd05176ff26521cdfa98284c6b2",
-    "generatedAt": "2026-12-12T17:46:55.065Z"
+    "hash": "23e623766d85ace74eacdd59e88bc521ae6e3571d57f2091740f5651d9d83611",
+    "inputHash": "321c458bee0ab26139c973f5ddc71b446a7caa81137060ef0ec1c8b15086d575",
+    "generatedAt": "2026-12-14T07:47:02.954Z"
   },
   "talks:2025-02-27-sidata-journal-club-typhoon-t1-typhoon-r1:light": {
-    "hash": "95fd5ae891c219e5bc7b2e36d0c2151f1c19d776f5b8ea0b3998ceab2653b075",
-    "inputHash": "453c27bb4c115376b75499b3fcff0ddb9b608cceb7e4dbf27e0495b40c324268",
-    "generatedAt": "2026-12-12T17:48:15.880Z"
+    "hash": "4b27edb58ca7462cd0f2d05f033ab87e22c1a029ef6f076d29dbd970ea71a61f",
+    "inputHash": "e42e1d970b610a7f73972f0cbe2b0ff05b5127fe1b59c3c7031c0c81063a5b64",
+    "generatedAt": "2026-12-14T07:47:03.106Z"
   },
   "talks:2025-02-03-from-text-to-thought-how-modern-ai-models-learn-to-reason": {
-    "hash": "d0dad01bad56e322fa9da3da5a5abe0f17f442be86fbaaaddda740eaa508850a",
-    "inputHash": "3b301ff84ae684e7d64bebfe2562da37ee4db67893f78dd561e5f9a2668b3a37",
-    "generatedAt": "2026-12-12T17:46:55.206Z"
+    "hash": "9125d32803ad2caddfc45f0f983904f4fba075ddd0fe7812baba60c5d6fb8048",
+    "inputHash": "2a01162dbccade85c42b9bae8c3a5a8e2e0fb8a11f43e845d6b5ac847e9f1f01",
+    "generatedAt": "2026-12-14T07:47:03.248Z"
   },
   "talks:2025-02-03-from-text-to-thought-how-modern-ai-models-learn-to-reason:light": {
-    "hash": "19255cf21ce3def2b4c0e6d5ff2802c26c5b0de77cb92d6e31cd9a3414a16e42",
-    "inputHash": "84010e7ef47c3367ef356b651bb6750d30ba832a1fd31a6c1c5f61862b3ab613",
-    "generatedAt": "2026-12-12T17:48:16.024Z"
+    "hash": "5acaa1dbd3fb22d170dd27dc68e3f9dd9be85976cd162d36e6cff404f0431b74",
+    "inputHash": "fc5312c10cb96c8656e959778682e1d3265a88471e47060e58afe654bb68c1ba",
+    "generatedAt": "2026-12-14T07:47:03.390Z"
   },
   "talks:2025-01-23-introducing-typhoon-t1-first-south-east-asia-open-reasoning-model": {
-    "hash": "bbd995e8d29494ca0e2ecaacc83834559d79d86a273a8144d22b1d4c52f867e4",
-    "inputHash": "edb4c58200ee139f5516669f264408d283fc41583b790903e6d84c3b21588d0d",
-    "generatedAt": "2026-12-12T17:46:55.357Z"
+    "hash": "470d4a9e56e614964fa2b68c323fbadc6f4d60d1af514157bc7582a344e32dce",
+    "inputHash": "10dbffc256184b067dbb76db7b8cb14d194a5257c4821836b5f3f2716a64534f",
+    "generatedAt": "2026-12-14T07:47:03.540Z"
   },
   "talks:2025-01-23-introducing-typhoon-t1-first-south-east-asia-open-reasoning-model:light": {
-    "hash": "e25a3c47e4945a0f4d473152643e50fffa32f066cef27b91dc263a64ce9ed599",
-    "inputHash": "bab4ed3d8f0efd5c7a090329e7bf48ef061b8cedb00e06f851c2694f6f612d77",
-    "generatedAt": "2026-12-12T17:48:16.169Z"
+    "hash": "ab79c0498a857b32c566aed74b4cd48250648275d3daaf58234c966a4914477e",
+    "inputHash": "f44f2941932e873aeaee0013d8e81ecd6c0ef5860f30e6cdf3435ec1fc5ffd3e",
+    "generatedAt": "2026-12-14T07:47:03.692Z"
   },
   "talks:2024-08-06-prompt-engineering-for-science-birds-level-generation-and-beyond": {
     "hash": "87140835a50245caaa64ad04fb2d4a013ae7d2d94ad198f4a805343080e6159a",
