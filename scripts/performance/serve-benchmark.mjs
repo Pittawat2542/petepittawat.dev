@@ -125,7 +125,7 @@ createServer(async (req, res) => {
         ? url.pathname.slice('/__nojs'.length)
         : url.pathname;
     let path = resolve(join(root, decodeURIComponent(relative)));
-    if (!path.startsWith(root + '/')) throw new Error('Invalid path');
+    if (path !== root && !path.startsWith(root + '/')) throw new Error('Invalid path');
     if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
     let bytes = await readFile(path);
     if (delayHeader && /(?:Navbar|Header)\.astro.*\.js$/.test(path))
