@@ -1006,7 +1006,7 @@ test('Linked cards and nested actions gain a shadow without movement under reduc
   }
 });
 
-test('Only featured cards highlight View details when hovering the title', async t => {
+test('Collection cards highlight View details only on direct hover', async t => {
   const page = await open(t, '/projects/');
   for (const featured of [true, false]) {
     const card = page
@@ -1025,12 +1025,16 @@ test('Only featured cards highlight View details when hovering the title', async
     await page.mouse.move(1, 1);
     const rest = await fill();
     await card.locator('h3').first().hover();
-    const grouped = await fill();
-    assert.equal(grouped !== rest, featured);
-    if (featured) {
-      await details.hover();
-      assert.equal(await fill(), grouped);
-    }
+    assert.equal(await fill(), rest);
+    await details.hover();
+    assert.notEqual(await fill(), rest);
+
+    await card.locator('.media-card__media').click();
+    const dialog = page.locator('[data-listing-dialog]');
+    await dialog.waitFor();
+    assert.equal(await details.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
   }
 });
 

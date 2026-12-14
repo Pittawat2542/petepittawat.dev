@@ -82,7 +82,6 @@ export default function CollectionCard({
     <Card
       accent={accent}
       featured={featured}
-      data-hover-group={featured || undefined}
       className={`collection-card ${kind.toLowerCase()}-card`}
       media={
         <div className="card-art">
@@ -100,7 +99,6 @@ export default function CollectionCard({
             variant="subtle"
             size="sm"
             className="media-card__details"
-            data-group-hover
             data-details-trigger
             aria-label={`View details for ${title}`}
           >

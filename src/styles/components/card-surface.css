@@ -72,7 +72,13 @@ a.card-surface:hover {
     --card-highlight: var(--card-hover-highlight, 0.12);
   }
 
-  .card-surface:is(a[href], button:enabled, [role='button'], .media-card--featured):hover,
+  .card-surface:is(
+      a[href],
+      button:enabled,
+      [role='button'],
+      .media-card--featured,
+      .collection-card
+    ):hover,
   .card-surface:has(:is(a[href], button:enabled):hover) {
     --card-shadow-opacity: 18%;
     --card-elevation: 0 12px 28px -8px rgb(0 0 0 / 48%);

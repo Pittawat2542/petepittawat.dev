@@ -13,8 +13,6 @@ export function updateCardPresentation(node: HTMLElement, featured: boolean) {
   node.dataset['featured'] = String(featured);
   const card = node.querySelector<HTMLElement>('.media-card');
   card?.classList.toggle(featuredClasses.card, featured);
-  if (card?.classList.contains('collection-card'))
-    card.toggleAttribute('data-hover-group', featured);
   const animate = !document.activeElement?.matches(':focus-visible');
   for (const row of node.querySelectorAll<HTMLElement>('[data-adaptive-overflow]')) {
     const total = Number(row.dataset['adaptiveOverflow']);

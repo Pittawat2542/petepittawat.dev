@@ -5,6 +5,10 @@
   overflow-wrap: anywhere;
 }
 
+.collection-card:has([data-details-trigger][aria-haspopup]) {
+  cursor: pointer;
+}
+
 .collection-card .media-card__body {
   min-width: 0;
   gap: var(--space-3);
@@ -165,8 +169,7 @@
     transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
   }
   @media (hover: hover) and (pointer: fine) {
-    .collection-card .media-card__details:hover svg,
-    .collection-card[data-hover-group]:hover [data-group-hover] svg {
+    .collection-card .media-card__details:hover svg {
       translate: 3px 0;
     }
   }

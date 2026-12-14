@@ -44,9 +44,9 @@ export function createDetails(root: HTMLElement) {
     dismiss = undefined;
   }
 
-  async function open(node: HTMLElement, trigger?: HTMLButtonElement) {
+  async function open(node: HTMLElement) {
     if (active || !node.querySelector('[data-details-template]')) return;
-    const opener = trigger ?? node.querySelector<HTMLElement>('.media-card__details');
+    const opener = node.querySelector<HTMLButtonElement>('button[data-details-trigger]');
     if (!opener) return;
     node.querySelector('[data-details-error]')?.remove();
     active = opener;
@@ -70,14 +70,25 @@ export function createDetails(root: HTMLElement) {
     }
   }
 
-  // Native buttons provide click, Enter and Space activation. Leave links alone.
   root.addEventListener(
     'click',
     event => {
-      if (!(event.target instanceof Element)) return;
-      const trigger = event.target.closest<HTMLButtonElement>('button[data-details-trigger]');
-      const node = trigger?.closest<HTMLElement>('[data-listing-item]');
-      if (trigger && node) void open(node, trigger);
+      const target = event.target;
+      if (event.defaultPrevented || !(target instanceof Element)) return;
+      const card = target.closest('.collection-card');
+      if (!card || target.closest('a, button:not([data-details-trigger])')) return;
+
+      // Allow selecting card text without opening the dialog.
+      const selection = window.getSelection();
+      if (
+        !selection?.isCollapsed &&
+        selection?.containsNode(card, true) &&
+        !target.closest('[data-details-trigger]')
+      )
+        return;
+
+      const node = card.closest<HTMLElement>('[data-listing-item]');
+      if (node) void open(node);
     },
     options
   );
