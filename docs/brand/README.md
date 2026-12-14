@@ -366,6 +366,6 @@ Let the stars twinkle gently. On hover, the planets drift and the compass rotate
 
 ## 45 · AboutPersonal
 
-Approved on 14 December 2026. Use [Interlude](../about-personal-alternatives.html#interlude) under “Beyond research”. Center “I want to contribute to the world _and experience it._” above the Earthrise illustration. Set the closing phrase in blue italics. Place the paragraph about _eudaimonia_ below the scene. Give both text blocks the full section width and let them wrap naturally on phones.
+Approved on 14 December 2026. Use Interlude under “Beyond research”. Center “I want to contribute to the world _and experience it._” above the Earthrise illustration. Set the closing phrase in blue italics. Place the paragraph about _eudaimonia_ below the scene. Give both text blocks the full section width and let them wrap naturally on phones.
 
 Let the astronaut walk across the lunar surface, leaving footprints as the terrain, mountains, Earth and stars move at different speeds. On hover, slow the scene to 20% and show one event at normal speed. Cycle through a comet, a satellite, a whale constellation and a flying saucer on successive hovers. Resume full speed from the current position on pointer exit. Respect reduced motion and provide a pause control.

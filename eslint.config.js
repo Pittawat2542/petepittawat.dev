@@ -131,14 +131,6 @@ export default [
       'no-var': 'error',
     },
   },
-  // The standalone HTML studies load shared helpers as classic scripts.
-  {
-    files: ['docs/*-preview.js', 'docs/homepage-composition.js'],
-    languageOptions: {
-      sourceType: 'script',
-      globals: { location: 'readonly', URLSearchParams: 'readonly' },
-    },
-  },
   {
     files: ['**/*.astro'],
     languageOptions: {
