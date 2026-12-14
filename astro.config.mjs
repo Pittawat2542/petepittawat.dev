@@ -24,12 +24,6 @@ export default defineConfig({
 		}),
 	],
 	compressHTML: true,
-	// Performance optimizations
-	prefetch: {
-		// Avoid prefetching non-critical routes/assets on first paint
-		prefetchAll: false,
-		defaultStrategy: 'hover',
-	},
 	build: {
 		format: 'directory', // Use directory format for GitHub Pages compatibility
 		concurrency: 4, // Parallel builds for better performance

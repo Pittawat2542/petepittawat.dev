@@ -202,11 +202,11 @@ const siteCopyEn: SiteCopy = {
   nav: {
     links: [
       { key: 'home', href: '/', label: 'Home' },
-      { key: 'blog', href: '/blog', label: 'Blog' },
-      { key: 'projects', href: '/projects', label: 'Projects' },
-      { key: 'publications', href: '/publications', label: 'Publications' },
-      { key: 'talks', href: '/talks', label: 'Talks' },
-      { key: 'about', href: '/about', label: 'About' },
+      { key: 'blog', href: '/blog/', label: 'Blog' },
+      { key: 'projects', href: '/projects/', label: 'Projects' },
+      { key: 'publications', href: '/publications/', label: 'Publications' },
+      { key: 'talks', href: '/talks/', label: 'Talks' },
+      { key: 'about', href: '/about/', label: 'About' },
     ],
   },
   footer: {
@@ -316,7 +316,7 @@ const siteCopyEn: SiteCopy = {
       searchDescription: 'Homepage overview, recent writing, and current research directions.',
     },
     about: {
-      path: '/about',
+      path: '/about/',
       title: 'About',
       heroTitle: 'About Pete',
       heroSubtitle:
@@ -327,12 +327,12 @@ const siteCopyEn: SiteCopy = {
         'Background, research themes, milestones, collaborations, and longer biographical context.',
     },
     blog: {
-      path: '/blog',
+      path: '/blog/',
       title: 'Blog',
       searchDescription: 'Articles, essays, and technical notes.',
     },
     projects: {
-      path: '/projects',
+      path: '/projects/',
       title: 'Projects',
       heroSubtitle:
         'Selected research systems, evaluation tooling, and prototypes across reasoning, healthcare, language technology, and developer workflows.',
@@ -341,7 +341,7 @@ const siteCopyEn: SiteCopy = {
       searchDescription: 'Selected research systems, tooling, and prototypes.',
     },
     publications: {
-      path: '/publications',
+      path: '/publications/',
       title: 'Publications',
       heroSubtitle:
         'Papers on prompting, reasoning, evaluation, generative systems, and applied AI across research and domain collaborations.',
@@ -351,7 +351,7 @@ const siteCopyEn: SiteCopy = {
       academicServicesTitle: 'Academic service',
     },
     talks: {
-      path: '/talks',
+      path: '/talks/',
       title: 'Talks',
       heroSubtitle:
         'Conference talks, invited lectures, and workshops on language models, reasoning, prompting, and AI engineering.',
@@ -371,11 +371,11 @@ const siteCopyTh: SiteCopy = {
   nav: {
     links: [
       { key: 'home', href: '/', label: 'หน้าแรก' },
-      { key: 'blog', href: '/blog', label: 'บล็อก' },
-      { key: 'projects', href: '/projects', label: 'โปรเจกต์' },
-      { key: 'publications', href: '/publications', label: 'ผลงานตีพิมพ์' },
-      { key: 'talks', href: '/talks', label: 'งานบรรยาย' },
-      { key: 'about', href: '/about', label: 'เกี่ยวกับ' },
+      { key: 'blog', href: '/blog/', label: 'บล็อก' },
+      { key: 'projects', href: '/projects/', label: 'โปรเจกต์' },
+      { key: 'publications', href: '/publications/', label: 'ผลงานตีพิมพ์' },
+      { key: 'talks', href: '/talks/', label: 'งานบรรยาย' },
+      { key: 'about', href: '/about/', label: 'เกี่ยวกับ' },
     ],
   },
   footer: {
@@ -485,7 +485,7 @@ const siteCopyTh: SiteCopy = {
       searchDescription: 'ภาพรวมหน้าแรก งานเขียนล่าสุด และทิศทางการวิจัยในปัจจุบัน',
     },
     about: {
-      path: '/about',
+      path: '/about/',
       title: 'เกี่ยวกับ',
       heroTitle: 'เกี่ยวกับพีท',
       heroSubtitle: 'ผมทำงานคร่อมระหว่างโมเดลภาษา การประเมินผล การสร้างระบบ และการสื่อสารเชิงเทคนิค',
@@ -493,12 +493,12 @@ const siteCopyTh: SiteCopy = {
       searchDescription: 'ภูมิหลัง ธีมวิจัย หมุดหมายสำคัญ ความร่วมมือ และบริบทเชิงชีวประวัติที่ละเอียดขึ้น',
     },
     blog: {
-      path: '/blog',
+      path: '/blog/',
       title: 'บล็อก',
       searchDescription: 'บทความ ข้อเขียน และบันทึกเชิงเทคนิค',
     },
     projects: {
-      path: '/projects',
+      path: '/projects/',
       title: 'โปรเจกต์',
       heroSubtitle:
         'คัดเลือกโปรเจกต์ด้านระบบวิจัย เครื่องมือประเมินผล และต้นแบบที่ครอบคลุม reasoning เฮลท์แคร์ language technology และ workflow สำหรับนักพัฒนา',
@@ -507,7 +507,7 @@ const siteCopyTh: SiteCopy = {
       searchDescription: 'โปรเจกต์ระบบวิจัย เครื่องมือ และต้นแบบที่คัดเลือกมา',
     },
     publications: {
-      path: '/publications',
+      path: '/publications/',
       title: 'ผลงานตีพิมพ์',
       heroSubtitle:
         'งานตีพิมพ์ด้าน prompting reasoning evaluation ระบบเชิงกำเนิด และ AI ประยุกต์ที่เกิดจากทั้งงานวิจัยและความร่วมมือเฉพาะโดเมน',
@@ -517,7 +517,7 @@ const siteCopyTh: SiteCopy = {
       academicServicesTitle: 'งานรับใช้วิชาการ',
     },
     talks: {
-      path: '/talks',
+      path: '/talks/',
       title: 'งานบรรยาย',
       heroSubtitle:
         'งานบรรยายในงานประชุม บรรยายรับเชิญ และเวิร์กช็อปด้านโมเดลภาษา reasoning prompting และ AI engineering',

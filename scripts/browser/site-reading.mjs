@@ -85,7 +85,7 @@ for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
     if (width < 960) await page.locator('#menu-toggle').click();
     assert.equal(
       await page.locator('header a[aria-current]:visible').getAttribute('href'),
-      '/blog'
+      '/blog/'
     );
   });
 }
@@ -118,14 +118,14 @@ test('mobile navigation works without scripting', async t => {
   await page.getByRole('button', { name: 'Open menu' }).click();
   const links = page.locator('header a:visible');
   const paths = await links.evaluateAll(nodes => nodes.map(link => link.pathname));
-  for (const path of ['/blog', '/projects', '/publications', '/talks', '/about'])
+  for (const path of ['/blog/', '/projects/', '/publications/', '/talks/', '/about/'])
     assert.ok(paths.includes(path), path + ' unreachable');
-  assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog');
+  assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog/');
   await page.getByRole('link', { name: 'Blog', exact: true }).click();
-  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/blog');
+  await page.waitForURL(url => url.pathname === '/blog/');
   await page.goto('/series/');
   await page.getByRole('button', { name: 'Open menu' }).press('Enter');
-  assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog');
+  assert.equal(await page.locator('header [aria-current]:visible').getAttribute('href'), '/blog/');
 });
 
 test('collection summaries, tags and overflow actions fit above the next card section', async t => {

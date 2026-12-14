@@ -192,7 +192,7 @@ test('article tags are navigable links and card badges are static labels', async
   const destination = await linked.getAttribute('href');
   assert.match(destination, /^\/tags\//);
   await linked.press('Enter');
-  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === destination);
+  await page.waitForURL(url => url.pathname === destination);
   await page.goto('/blog/');
   const label = page.locator('.media-card__badges span.site-badge').first();
   assert.equal(await label.evaluate(el => el.tabIndex), -1);

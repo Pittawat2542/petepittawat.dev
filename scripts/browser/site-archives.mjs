@@ -7,11 +7,11 @@ test('archive page selections open a complete listing with mouse or keyboard', a
     const input = await search(page, title);
     const first = page.getByRole('row').first().getByRole('link');
     await first.waitFor();
-    const path = '/' + title.toLowerCase();
+    const path = '/' + title.toLowerCase() + '/';
     assert.equal(await first.getAttribute('href'), path);
     if (title === 'Projects') await first.click();
     else await input.press('Enter');
-    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === path && !url.search);
+    await page.waitForURL(url => url.pathname === path && !url.search);
     await page.locator('[data-static-listing][data-initialized]').waitFor();
     assert.equal(await page.locator('[data-listing-item][hidden]').count(), 0);
   }
@@ -31,7 +31,7 @@ test('exact page names outrank fuzzy matches in Thai archives', async t => {
   await search(page, 'Talks');
   assert.equal(
     await page.getByRole('row').first().getByRole('link').getAttribute('href'),
-    '/talks'
+    '/talks/'
   );
 });
 

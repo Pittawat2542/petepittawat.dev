@@ -288,28 +288,6 @@
  */
   /* Fonts are loaded via <BaseHead /> with preconnect+preload for performance. */
 
-  @media (prefers-reduced-motion: no-preference) {
-    @view-transition {
-      navigation: auto;
-    }
-  }
-
-  /* Crossfade the viewport so different document heights never stretch the content. */
-  ::view-transition-group(root) {
-    animation-duration: var(--motion-duration-fast);
-    animation-timing-function: linear;
-  }
-
-  /* Show the destination navigation immediately, including its active link. */
-  ::view-transition-group(site-header) {
-    z-index: 5;
-    animation-duration: 0s;
-  }
-
-  :root[data-motion-paused]::view-transition-group(*) {
-    animation-duration: 0s;
-  }
-
   body {
     font-family: var(--font-body);
     font-size: var(--type-body);

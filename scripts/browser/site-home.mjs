@@ -39,7 +39,7 @@ test('approved corners, panel backgrounds and navigation icons', async t => {
     publications: 'graduation-cap',
     talks: 'mic',
   })) {
-    const link = page.locator(`#mobile-menu a[href="/${path}"]`);
+    const link = page.locator(`#mobile-menu a[href="/${path}/"]`);
     assert.ok(await link.locator(`svg.lucide-${icon}[aria-hidden="true"]`).isVisible(), path);
     assert.ok((await link.innerText()).trim());
   }
@@ -196,7 +196,7 @@ test('Light navbar hover is blue and keeps the current page underlined', async t
   await page.evaluate(() => localStorage.setItem('site-theme', 'light'));
   await page.reload();
   const current = page.locator('#nav-list [aria-current="page"]');
-  const link = page.locator('#nav-list a[href="/publications"]');
+  const link = page.locator('#nav-list a[href="/publications/"]');
   const fill = target => target.evaluate(el => getComputedStyle(el).backgroundColor);
   const rest = await fill(link);
   const tint = await fill(page.locator('.archive-rail [data-topic][aria-pressed="true"]').first());

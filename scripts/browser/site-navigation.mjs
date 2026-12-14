@@ -1,6 +1,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { open, search } from './site.mjs';
+test('primary navigation links go directly to static pages and preserve back navigation', async t => {
+  const page = await open(t, '/', 1440, { reducedMotion: 'no-preference' });
+  for (const selector of ['#nav-list', '#mobile-menu']) {
+    const paths = await page
+      .locator(selector + ' a')
+      .evaluateAll(links => links.map(a => a.pathname));
+    assert.deepEqual(paths, ['/blog/', '/projects/', '/publications/', '/talks/', '/about/']);
+  }
+  await page.locator('#nav-list a[href="/blog/"]').click();
+  await page.waitForURL('**/blog/');
+  assert.equal(await page.locator('#nav-list [aria-current]').innerText(), 'Blog');
+  await page.goBack();
+  assert.equal(new URL(page.url()).pathname, '/');
+});
+
 test('responsive navbar shares one search trigger and current section', async t => {
   const page = await open(t, '/blog/');
   const search = page.locator('#site-nav .search-trigger');

@@ -66,6 +66,22 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
       lang={lang}
       alternateLanguages={alternateLanguages}
     />
+    <!-- Prepare internal pages on deliberate hover or press, including newly filtered cards. -->
+    <script is:inline type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "selector_matches": "a[href$='/']:not([download], [target], [aria-current])" }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     <slot name="head" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>

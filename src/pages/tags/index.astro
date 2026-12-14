@@ -38,7 +38,7 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
       <ul class="topic-directory" data-topic-directory>
         {tags.map(([name, count]) => (
           <li data-name={name} data-count={count}>
-            <Card as="a" padding="compact" href={`/tags/${slugifyTag(name)}`}>
+            <Card as="a" padding="compact" href={`/tags/${slugifyTag(name)}/`}>
               <span class="topic-directory__name">
                 <span aria-hidden="true">#</span>
                 {name}

@@ -34,7 +34,7 @@ const { availability } = languageState;
 
 <div class="article-hero">
   <div class="article-bar">
-    <Button href={th ? '/blog/?lang=th' : '/blog'} variant="subtle">
+    <Button href={th ? '/blog/?lang=th' : '/blog/'} variant="subtle">
       <ArrowLeft size={18} aria-hidden="true" /> <span>{t('allPosts')}</span>
     </Button>
     <div class="reading-language">
@@ -60,7 +60,7 @@ const { availability } = languageState;
   <div class="article-intro">
     <div class="article-tags-inline">
       {tags.map(tag => (
-        <a href={`/tags/${slugifyTag(tag)}`} class={buttonVariants({ variant: 'subtle' })}>
+        <a href={`/tags/${slugifyTag(tag)}/`} class={buttonVariants({ variant: 'subtle' })}>
           <Tag tag={tag} />
         </a>
       ))}

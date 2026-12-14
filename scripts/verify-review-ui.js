@@ -140,7 +140,7 @@ export default async function verifyReviewUi(page) {
     await page.setViewportSize({ width: 960, height: 844 });
     await page.waitForFunction(
       () =>
-        document.activeElement?.getAttribute('href') === '/blog' &&
+        document.activeElement?.getAttribute('href') === '/blog/' &&
         document.activeElement.closest('#nav-list')
     );
     assert(

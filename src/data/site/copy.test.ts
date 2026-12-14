@@ -8,7 +8,7 @@ test('returns the canonical English site copy for the default locale', () => {
 
   assert.equal(copy.home.interests, 'Research interests');
   assert.equal(copy.nav.links.find(link => link.key === 'about')?.label, 'About');
-  assert.equal(copy.listingPages.projects.path, '/projects');
+  assert.equal(copy.listingPages.projects.path, '/projects/');
   assert.equal(copy.about.intro.title, 'About Pete');
   assert.equal(copy.about.proofPoints.items.length, 3);
   assert.equal(copy.about.focusAreas.items.length, 4);

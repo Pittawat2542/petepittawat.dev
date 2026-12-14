@@ -30,12 +30,7 @@ const light = locale === 'th' ? 'เปลี่ยนเป็นโหมด�
 const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดมืด' : 'Switch to dark theme';
 ---
 
-<header
-  id="site-header"
-  class="site-header"
-  data-scrolled="false"
-  style="view-transition-name: site-header;"
->
+<header id="site-header" class="site-header" data-scrolled="false">
   <div class="site-header__container" id="site-nav-shell">
     <nav
       id="site-nav"
@@ -110,14 +105,17 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
   updateThemeLabel();
   if (root.hasAttribute('data-save-theme')) {
     document.addEventListener('listing:locale', syncCardArtwork);
-    window.addEventListener('pageshow', event => {
-      if (!event.persisted) return;
+    function restoreTheme() {
       try {
         root.classList.toggle('light', localStorage.getItem('site-theme') === 'light');
         updateThemeLabel();
       } catch {
         /* Keep the page's theme when storage is unavailable. */
       }
+    }
+    document.addEventListener('prerenderingchange', restoreTheme, { once: true });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) restoreTheme();
     });
   }
   theme.addEventListener('click', event => {
