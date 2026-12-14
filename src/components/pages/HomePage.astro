@@ -2,6 +2,11 @@
 import '@/styles/components/summit.css';
 import { SITE_CONFIG } from '@/lib/constants';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import headingLatin from '@fontsource/anuphan/files/anuphan-latin-700-normal.woff2?url';
+import headingThai from '@fontsource/anuphan/files/anuphan-thai-700-normal.woff2?url';
+import leadLatin from '@fontsource/anuphan/files/anuphan-latin-600-normal.woff2?url';
+import leadThai from '@fontsource/anuphan/files/anuphan-thai-600-normal.woff2?url';
+import bodyThai from '@fontsource/krub/files/krub-thai-400-normal.woff2?url';
 import HeroSection from '@/components/sections/HeroSection.astro';
 import ResearchInterests from '@/components/sections/ResearchInterests.astro';
 import SelectedWork from '@/components/sections/SelectedWork.astro';
@@ -51,6 +56,13 @@ const events = recentActivity({
   <div id="summit" aria-hidden="true">
     <div class="summit-stars"></div>
   </div>
+  <Fragment slot="head">
+    {(th ? [headingThai, bodyThai, headingLatin, leadThai] : [headingLatin, leadLatin]).map(
+      href => (
+        <link rel="preload" as="font" href={href} type="font/woff2" crossorigin="anonymous" />
+      )
+    )}
+  </Fragment>
   <HeroSection th={th} />
   <ResearchInterests th={th} />
   <SelectedWork th={th} projects={projects} publications={publications} />

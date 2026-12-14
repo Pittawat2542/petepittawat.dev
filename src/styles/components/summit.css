@@ -23,6 +23,13 @@ main:has(> #summit)::before {
   z-index: -3;
   overflow: clip;
 }
+/* Keep wide, masked backgrounds separate from the moving portrait during scroll. */
+@media (min-width: 60rem) {
+  .summit-stars,
+  .summit-art {
+    transform: translateZ(0);
+  }
+}
 .summit-stars::before {
   content: '';
   position: absolute;

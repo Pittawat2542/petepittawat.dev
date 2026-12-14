@@ -407,6 +407,9 @@ const { th } = Astro.props;
     h1 {
       font-size: min(12cqw, max(var(--type-home-display), 3.5rem));
     }
+    h1:lang(th) b {
+      display: inline-block;
+    }
     .affiliations,
     .position,
     .groups {
