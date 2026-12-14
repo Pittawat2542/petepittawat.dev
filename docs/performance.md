@@ -102,6 +102,8 @@ pnpm run build
 pnpm run test:browser
 ```
 
+The site and design library suites each run up to four tests at a time, capped by the CPU parallelism Node reports. Tests share a browser and preview server but use separate browser contexts. Set `BROWSER_CONCURRENCY=1` to run serially when debugging, or pass another positive integer to override the limit.
+
 Set `BUILD_DIR` to preview an alternate output directory. The suite includes English and Thai content, keyboard and focus behavior, reduced motion, navigation without JavaScript, and article layout at 390, 768, 1280, and 1440 pixels.
 
 ### Firefox and WebKit checks

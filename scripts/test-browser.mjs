@@ -1,9 +1,13 @@
-import './browser/site-layout.mjs';
-import './browser/site-archives.mjs';
-import './browser/site-cards.mjs';
-import './browser/blog-og.mjs';
-import './browser/site-reading.mjs';
-import './browser/site-home.mjs';
-import './browser/site-filters.mjs';
-import './browser/site-navigation.mjs';
-import './browser/site-regressions.mjs';
+import { browserSuite } from './browser/fixture.mjs';
+
+browserSuite('Site', async () => {
+  await import('./browser/site-layout.mjs');
+  await import('./browser/site-archives.mjs');
+  await import('./browser/site-cards.mjs');
+  await import('./browser/blog-og.mjs');
+  await import('./browser/site-reading.mjs');
+  await import('./browser/site-home.mjs');
+  await import('./browser/site-filters.mjs');
+  await import('./browser/site-navigation.mjs');
+  await import('./browser/site-regressions.mjs');
+});

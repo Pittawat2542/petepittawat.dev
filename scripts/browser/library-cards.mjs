@@ -562,11 +562,21 @@ test('ItemList transitions reverse on pointer input and skip keyboard and reduce
     );
   const settle = () =>
     item.evaluate(el => Promise.allSettled(el.getAnimations().map(a => a.finished)));
-  await toggle.click();
-  assert.deepEqual(await properties(), ['opacity', 'transform']);
+  // A short transition can finish before Playwright returns from click().
+  const clickAndRecord = async () => {
+    await item.evaluate(el => {
+      window.itemTransitions = [];
+      el.ontransitionrun = event => {
+        if (event.target === el) window.itemTransitions.push(event.propertyName);
+      };
+    });
+    await toggle.click();
+    await page.waitForFunction(() => window.itemTransitions.length > 0);
+    return page.evaluate(() => window.itemTransitions.sort());
+  };
+  assert.deepEqual(await clickAndRecord(), ['opacity', 'transform']);
   await settle();
-  await toggle.click();
-  assert.deepEqual(await properties(), ['display', 'opacity', 'transform']);
+  assert.deepEqual(await clickAndRecord(), ['display', 'opacity', 'transform']);
   assert.ok(await item.evaluate(el => el.inert));
   await toggle.evaluate(el =>
     el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))

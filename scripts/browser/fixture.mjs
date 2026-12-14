@@ -1,7 +1,19 @@
 import { existsSync } from 'node:fs';
-import { before, after } from 'node:test';
+import { availableParallelism } from 'node:os';
+import process from 'node:process';
+import { before, after, describe } from 'node:test';
 import { preview } from 'astro';
 import { chromium, firefox, webkit } from 'playwright';
+
+// Each test owns its browser context. Register the tests and shared preview
+// hooks inside one suite so parallel tests still use a single browser.
+export function browserSuite(name, register) {
+  const concurrency = Number(
+    process.env.BROWSER_CONCURRENCY ?? Math.min(4, availableParallelism())
+  );
+  describe(name, { concurrency }, register);
+}
+
 export function launch() {
   if (process.env.SITE_BROWSER === 'firefox') return firefox.launch();
   if (process.env.SITE_BROWSER === 'webkit') return webkit.launch();
