@@ -56,3 +56,9 @@ jobs:
         with:
           name: visual-comparisons
           path: candidate/output/playwright/compare/
+      - if: failure() && matrix.suite == 'library'
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-traces
+          path: candidate/output/playwright/traces/
+          if-no-files-found: ignore

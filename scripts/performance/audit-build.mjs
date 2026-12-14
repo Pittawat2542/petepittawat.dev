@@ -1,3 +1,4 @@
+import { checkInternalLinks } from './internal-links.mjs';
 import assert from 'node:assert/strict';
 import { blogCardSources } from '../asset-manifest.ts';
 import { getCardVisualPath } from '../../src/lib/card-visual/index.ts';
@@ -166,6 +167,7 @@ console.log(
   JSON.stringify(
     {
       routes: report,
+      checkedHtmlFiles: await checkInternalLinks(root),
       checkedArticlePages: articleRoutes.length,
       checkedSearchAnchors,
       largestCoverDownloadReductionPercent: +(

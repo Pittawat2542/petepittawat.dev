@@ -24,3 +24,29 @@ export function start(library) {
   });
   return fixture;
 }
+
+export async function testPage(fixture, t, library, width, options = {}) {
+  const page = await fixture.browser.newPage({
+    baseURL: fixture.origin,
+    viewport: { width, height: library ? 900 : 844 },
+    reducedMotion: 'reduce',
+    ...options,
+  });
+  page.setDefaultTimeout(library ? 6000 : 5000);
+  if (process.env.CI) await page.context().tracing.start({ screenshots: true, snapshots: true });
+  t.after(async () => {
+    try {
+      if (process.env.CI)
+        await page
+          .context()
+          .tracing.stop(
+            t.passed
+              ? {}
+              : { path: 'output/playwright/traces/' + t.name.replace(/[^a-z0-9-]/gi, '_') + '.zip' }
+          );
+    } finally {
+      await page.close();
+    }
+  });
+  return page;
+}

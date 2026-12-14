@@ -1,13 +1,8 @@
-import { start } from './fixture.mjs';
+import { start, testPage } from './fixture.mjs';
 import assert from 'node:assert/strict';
 export const fixture = start(true);
 export async function open(t, path, width = 1360) {
-  const page = await fixture.browser.newPage({
-    baseURL: fixture.origin,
-    viewport: { width, height: 900 },
-    reducedMotion: 'reduce',
-  });
-  page.setDefaultTimeout(6000);
+  const page = await testPage(fixture, t, true, width);
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   page.on('console', m => {
@@ -17,7 +12,6 @@ export async function open(t, path, width = 1360) {
     if (r.status() >= 400) errors.push(r.url());
   });
   t.after(async () => {
-    await page.close();
     assert.deepEqual(errors, []);
   });
   await visit(page, path);

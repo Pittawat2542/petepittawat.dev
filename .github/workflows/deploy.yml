@@ -39,6 +39,12 @@ jobs:
       - run: pnpm run type-check
       - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm run test:browser
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-traces
+          path: output/playwright/traces/
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
