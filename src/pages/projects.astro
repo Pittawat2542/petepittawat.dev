@@ -1,19 +1,6 @@
 ---
-import { SITE_CONFIG } from '@/lib/constants';
-import WorkArchive from '@/components/listing/WorkArchive.astro';
-
-import ListingLayout from '@/layouts/ListingLayout.astro';
-import { siteCopyEn } from '@/data/site/copy';
+import WorkArchivePage from '@/components/pages/WorkArchivePage.astro';
 import { getProjects } from '@/lib/content';
-
-const pageCopy = siteCopyEn.listingPages.projects;
-const projects = await getProjects();
 ---
 
-<ListingLayout
-  title={`${SITE_CONFIG.title} - ${pageCopy.title}`}
-  description={pageCopy.metaDescription || SITE_CONFIG.description}
-  page="projects"
->
-  <WorkArchive title={pageCopy.title} kind="projects" items={projects} />
-</ListingLayout>
+<WorkArchivePage kind="projects" items={await getProjects()} />

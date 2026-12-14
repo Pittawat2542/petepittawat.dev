@@ -1,21 +1,10 @@
 ---
-import { SITE_CONFIG } from '@/lib/constants';
-import WorkArchive from '@/components/listing/WorkArchive.astro';
+import WorkArchivePage from '@/components/pages/WorkArchivePage.astro';
 import AcademicServices from '@/components/sections/AcademicServices.astro';
-
-import ListingLayout from '@/layouts/ListingLayout.astro';
 import { siteCopyEn } from '@/data/site/copy';
 import { getPublications } from '@/lib/content';
-
-const pageCopy = siteCopyEn.listingPages.publications;
-const publications = await getPublications();
 ---
 
-<ListingLayout
-  title={`${SITE_CONFIG.title} - ${pageCopy.title}`}
-  description={pageCopy.metaDescription || SITE_CONFIG.description}
-  page="publications"
->
-  <WorkArchive title={pageCopy.title} kind="publications" items={publications} />
-  <AcademicServices title={pageCopy.academicServicesTitle} />
-</ListingLayout>
+<WorkArchivePage kind="publications" items={await getPublications()}>
+  <AcademicServices title={siteCopyEn.listingPages.publications.academicServicesTitle} />
+</WorkArchivePage>

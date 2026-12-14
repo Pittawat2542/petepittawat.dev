@@ -1,0 +1,20 @@
+---
+import WorkArchive from '@/components/listing/WorkArchive.astro';
+import { siteCopyEn } from '@/data/site/copy';
+import ListingLayout from '@/layouts/ListingLayout.astro';
+import type { CollectionListingInput } from '@/lib/collection-listing';
+import { SITE_CONFIG } from '@/lib/constants';
+
+type Props = CollectionListingInput;
+const archive = Astro.props;
+const { title, metaDescription } = siteCopyEn.listingPages[archive.kind];
+---
+
+<ListingLayout
+  title={`${SITE_CONFIG.title} - ${title}`}
+  description={metaDescription || SITE_CONFIG.description}
+  page={archive.kind}
+>
+  <WorkArchive {title} {...archive} />
+  <slot />
+</ListingLayout>
