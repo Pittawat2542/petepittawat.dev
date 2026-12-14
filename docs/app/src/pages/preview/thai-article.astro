@@ -14,13 +14,13 @@ import '../../base.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{frontmatter.title}</title>
+    <title>{frontmatter['title']}</title>
   </head>
   <body>
     <main id="main-content" class="page-shell">
       <ReadingProgressBar lang="th" />
-      <h1>{frontmatter.title}</h1>
-      <ArticleReading lang="th" excerpt={frontmatter.excerpt} headings={getHeadings()}>
+      <h1>{frontmatter['title']}</h1>
+      <ArticleReading lang="th" excerpt={frontmatter['excerpt']} headings={getHeadings()}>
         <Content />
       </ArticleReading>
     </main>
