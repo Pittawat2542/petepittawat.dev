@@ -1,20 +1,8 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
-
-const root = new URL('../../', import.meta.url).pathname;
-
-function runtimeFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    const path = join(directory, entry.name);
-    // Content illustrations and generated artwork have their own fixed canvas scale.
-    if (entry.isDirectory()) {
-      return ['src/content', 'src/assets'].includes(relative(root, path)) ? [] : runtimeFiles(path);
-    }
-    return /\.(astro|css|tsx)$/.test(entry.name) ? [path] : [];
-  });
-}
+import { root, runtimeFiles } from './runtime-files.ts';
 
 const roles = new Set(
   [...readFileSync(join(root, 'src/styles/tokens.css'), 'utf8').matchAll(/(--type-[\w-]+):/g)].map(

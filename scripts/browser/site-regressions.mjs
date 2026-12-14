@@ -121,3 +121,32 @@ test('status text, borders and solid fills have contrast in both site themes', a
     await checkColors(page);
   }
 });
+
+test('article tips and information headings use the accessible status text colors', async t => {
+  for (const [path, kind, role] of [
+    ['/blog/flutter-version-number/', 'tip', 'success'],
+    [
+      '/blog/review-line-developer-day-2020-the-past-and-future-of-machine-learning-research/',
+      'info',
+      'info',
+    ],
+  ]) {
+    const page = await open(t, path);
+    const title = page.locator('.callout.' + kind + ' .callout-title').first();
+    for (const light of [true, false]) {
+      const pair = await title.evaluate(
+        (el, { light, role }) => {
+          document.documentElement.classList.toggle('light', light);
+          const probe = document.createElement('span');
+          probe.style.color = 'var(--text-' + role + ')';
+          document.body.append(probe);
+          const colors = [getComputedStyle(el).color, getComputedStyle(probe).color];
+          probe.remove();
+          return colors;
+        },
+        { light, role }
+      );
+      assert.equal(pair[0], pair[1], kind);
+    }
+  }
+});
