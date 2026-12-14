@@ -207,7 +207,7 @@
 .publication-byline:has(.publication-byline__count) > span {
   display: block;
   text-wrap: balance;
-  line-height: 1.8;
+  line-height: var(--leading-prose);
 }
 
 .publication-byline__portrait,
@@ -219,7 +219,7 @@
   display: inline-block;
   width: 20px;
   height: 20px;
-  margin-inline-end: 5px;
+  margin-inline-end: var(--space-1);
   border-radius: 50%;
   vertical-align: -5px;
   object-fit: cover;
@@ -228,12 +228,12 @@
 .publication-byline__count {
   display: inline-block;
   white-space: nowrap;
-  margin-inline-start: 6px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  margin-inline-start: var(--space-1-5);
+  padding: var(--space-half) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-caption-lg);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: var(--leading-heading);
   vertical-align: 1px;
   color: color-mix(in oklab, var(--card-accent) 75%, var(--text-primary));
   background: color-mix(in oklab, var(--card-accent) 10%, transparent);

@@ -168,7 +168,7 @@ const { th } = Astro.props;
     );
   }
   .area {
-    font: 600 clamp(1.3125rem, 2.1vw, 1.5625rem)/var(--leading-control) var(--font-heading);
+    font: 600 var(--type-home-topic-title)/var(--leading-control) var(--font-heading);
     letter-spacing: -0.025em;
     text-wrap: balance;
     color: var(--text-primary);
@@ -227,7 +227,7 @@ const { th } = Astro.props;
       margin: var(--space-1-5) 0 0;
       max-width: none;
       text-wrap: pretty;
-      line-height: 1.5;
+      line-height: var(--leading-body);
     }
   }
 </style>

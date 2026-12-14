@@ -193,6 +193,7 @@
   --type-home-question: clamp(var(--size-subtitle), 2.45cqw, var(--size-lead));
   --type-home-path: 1.1875rem;
   --type-home-statement: var(--size-statement);
+  --type-home-topic-title: clamp(var(--size-statement), 2.1vw, 1.5625rem);
   --type-home-topic: var(--size-medium);
   --type-home-feature: 2.125rem;
   --type-home-support: var(--size-heading);

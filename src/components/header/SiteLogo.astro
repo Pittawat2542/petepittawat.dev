@@ -13,7 +13,7 @@ const letter =
 
 <a
   href={Astro.props.locale === 'th' ? '/th/' : '/'}
-  aria-label={Astro.props.locale === 'th' ? 'ไปหน้าแรก' : 'Go to homepage'}
+  aria-label={`${SITE_CONFIG.title.toLowerCase()} — ${Astro.props.locale === 'th' ? 'ไปหน้าแรก' : 'Go to homepage'}`}
   class:list={['site-logo-link', className]}
 >
   <svg class="site-logo" viewBox="0 0 160 160" data-step="60" aria-hidden="true">
