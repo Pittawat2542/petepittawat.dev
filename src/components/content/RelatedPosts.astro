@@ -32,6 +32,7 @@ function reason(post: BlogPost) {
     <ul class="article-related-list">
       {posts.map((post, index) => (
         <BlogCard
+          locale={th ? 'th' : 'en'}
           {post}
           reason={reason(post)}
           presentation={index === 0 ? 'standard' : 'compact'}

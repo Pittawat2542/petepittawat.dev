@@ -19,6 +19,7 @@ const series = buildSeriesIndex(posts);
   <ul id="latest-blog">
     {posts.slice(0, 3).map((post, i) => (
       <BlogCard
+        locale={th ? 'th' : 'en'}
         post={post}
         seriesInfo={series.get(post.id)}
         presentation={i === 0 ? 'standard' : 'compact'}

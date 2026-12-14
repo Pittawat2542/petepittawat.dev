@@ -44,7 +44,7 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
       class="site-header__nav"
     >
       <div class="site-header__brand">
-        <SiteLogo class="site-header__brand-link" />
+        <SiteLogo locale={locale} class="site-header__brand-link" />
       </div>
 
       <NavLinks links={links} activeSection={activeSection} />

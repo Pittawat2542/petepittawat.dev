@@ -90,7 +90,7 @@ const schema = generateBlogPostSchema({
   page="blog"
   themeVariables={coverThemeVariables}
 >
-  {!externalUrl && <ReadingProgressBar />}
+  {!externalUrl && <ReadingProgressBar lang={lang} />}
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </Fragment>

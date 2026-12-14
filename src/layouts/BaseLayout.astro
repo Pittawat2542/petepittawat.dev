@@ -70,7 +70,7 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
 
   <body data-page={pageKey || undefined} class:list={bodyClasses} style={bodyStyle}>
     <a class="skip-link" href="#main-content">
-      Skip to main content
+      {lang === 'th' ? 'ข้ามไปยังเนื้อหาหลัก' : 'Skip to main content'}
     </a>
     <Navbar locale={lang} />
     <div id="search-modal-host"></div>

@@ -3,7 +3,7 @@
   class="fixed top-0 left-0 z-50 h-1 w-full origin-left bg-[color:var(--accent)]"
   style="transform:scaleX(0)"
   role="progressbar"
-  aria-label="Reading progress"
+  aria-label={Astro.props.lang === 'th' ? 'ความคืบหน้าในการอ่าน' : 'Reading progress'}
   aria-valuemin="0"
   aria-valuemax="100"
   aria-valuenow="0"

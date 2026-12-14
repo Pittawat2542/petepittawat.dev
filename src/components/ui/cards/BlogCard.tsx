@@ -19,6 +19,7 @@ import Card from './Card';
 import { featuredClasses } from './cardPresentation';
 
 interface BlogCardProps {
+  readonly locale?: 'en' | 'th';
   readonly post: BlogPost;
   readonly presentation?: 'standard' | 'featured' | 'compact';
   readonly listingMeta?: ListingItem;
@@ -32,6 +33,7 @@ interface BlogCardProps {
 
 export function BlogCard({
   post,
+  locale,
   presentation = 'standard',
   className,
   style,
@@ -143,7 +145,11 @@ export function BlogCard({
         href={getBlogPostDestination(post)}
         target={externalUrl ? '_blank' : undefined}
         rel={externalUrl ? 'noopener noreferrer' : undefined}
-        aria-label={`Read ${externalUrl ? 'external ' : ''}blog post: ${title}`}
+        aria-label={
+          (locale ?? lang) === 'th'
+            ? `อ่านบทความ${externalUrl ? 'จากเว็บไซต์ภายนอก' : ''} ${title}`
+            : `Read ${externalUrl ? 'external ' : ''}blog post: ${title}`
+        }
         media={
           !compact && (
             <div className="card-art">
