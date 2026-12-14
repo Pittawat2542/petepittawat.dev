@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -38 360 276" fill="none">
+  <defs>
+    <linearGradient id="ring">
+      <stop stop-color="#bd9aff"/>
+      <stop offset=".55" stop-color="#709aff"/>
+      <stop offset="1" stop-color="#7ce5ff"/>
+    </linearGradient>
+    <clipPath id="portrait">
+      <circle cx="180" cy="100" r="93"/>
+    </clipPath>
+    <path id="shine" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11Z"/>
+  </defs>
+  <circle cx="180" cy="100" r="97" stroke="url(#ring)" stroke-width="2"/>
+  <image href="../images/profile.jpg" x="87" y="7" width="186" height="186" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait)"/>
+  <g transform="rotate(-17 180 100)">
+    <path d="M100 70C-86 102 42 144 180 144S446 102 260 70" stroke="url(#ring)" stroke-width="3"/>
+    <path d="M104 59C-116 98 16 157 180 157S476 98 256 59" stroke="#9acfff" stroke-width="1.7" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <circle cx="64" cy="128" r="5" fill="#76e0ff"/>
+    <circle cx="307" cy="130" r="9" fill="#a999ff"/>
+  </g>
+  <use href="#shine" x="273" y="30" fill="#ffce62"/>
+  <use href="#shine" x="289" y="147" fill="#93cfff"/>
+  <use href="#shine" x="67" y="72" fill="#ffce62"/>
+</svg>

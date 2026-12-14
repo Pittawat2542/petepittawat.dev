@@ -2,6 +2,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { pageOgEntries, pageOgImagePath } from '../src/lib/page-og.ts';
+import { pageArtwork } from './page-artwork.ts';
 import { readIllustration } from './read-illustration.ts';
 import { createSocialRenderer, socialArtwork } from './blog-og.ts';
 import { CONTENT_IMAGE_VERSION } from './content-image.ts';
@@ -34,11 +36,14 @@ async function generate() {
     })
   );
 
-  const updatedManifest: OgManifest = {};
+  const pagesOnly = process.argv.includes('--pages-only');
+  const updatedManifest: OgManifest = pagesOnly
+    ? Object.fromEntries(Object.entries(manifest).filter(([key]) => !key.startsWith('page:')))
+    : {};
   let generatedCount = 0;
   let skippedCount = 0;
 
-  for (const { file, frontmatter } of posts) {
+  for (const { file, frontmatter } of pagesOnly ? [] : posts) {
     const art = await readIllustration(frontmatter.translationKey);
     const source =
       art === undefined
@@ -63,6 +68,36 @@ async function generate() {
     );
     const currentHash = createPostHash(frontmatter, sourceHash);
     const inputHash = createPostHash(frontmatter, sourceHash, 'blog-input-v1');
+    await sync(manifestKey, outPath, social, currentHash, inputHash);
+  }
+
+  const tags = posts.flatMap(({ frontmatter }) => frontmatter.tags);
+  for (const [route, title] of pageOgEntries(tags)) {
+    const svg = await pageArtwork(route);
+    const social: ReturnType<typeof socialArtwork> = {
+      title,
+      lang: route === 'th' ? 'th' : 'en',
+      published: '',
+      tags: [],
+      vector: true,
+      src: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'),
+    };
+    const hash = crypto
+      .createHash('sha256')
+      .update(RENDER_VERSION)
+      .update(renderer.hash)
+      .update(JSON.stringify(social))
+      .digest('hex');
+    await sync(`page:${route}`, path.join(PUBLIC_DIR, pageOgImagePath(route)), social, hash, hash);
+  }
+
+  async function sync(
+    manifestKey: string,
+    outPath: string,
+    social: ReturnType<typeof socialArtwork>,
+    currentHash: string,
+    inputHash: string
+  ) {
     const previous = manifest[manifestKey];
     const unchangedInput = previous?.inputHash === inputHash;
     const fileExists = await exists(outPath);

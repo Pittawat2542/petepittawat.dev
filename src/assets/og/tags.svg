@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 255" fill="none">
+  <defs>
+    <path id="star" d="M0-19Q2-2 18 0Q2 2 0 19Q-2 2-18 0Q-2-2 0-19Z" fill="#ffd070"/>
+    <circle id="node" r="8" fill="#11274d" stroke="#95ceff" stroke-width="4"/>
+  </defs>
+  <ellipse cx="160" cy="128" rx="142" ry="75" transform="rotate(-26 160 128)" stroke="#92baff" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <path d="M50 148L92 84L154 116L218 52L270 113L214 178L154 116L109 203L50 148Z" stroke="#87baff" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#node" x="50" y="148"/>
+  <use href="#node" x="92" y="84"/>
+  <use href="#node" x="214" y="178"/>
+  <use href="#node" x="270" y="113"/>
+  <use href="#star" x="109" y="203"/>
+  <use href="#star" x="218" y="52"/>
+  <g transform="translate(154 116) scale(1.55)">
+    <use href="#star"/>
+  </g>
+  <path d="M41 60h18m-9-9v18m195 128h14m-7-7v14" stroke="#c0a6ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

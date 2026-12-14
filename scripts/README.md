@@ -63,6 +63,13 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
   design tokens, topic colors, and local Fontsource fonts. It uses the shared
   illustration when available and the post's `coverImage` otherwise. Both use
   the same layout with a localized title and publication date, tags, wordmark and author.
+  Section pages, the Thai homepage, the 404 page and each blog tag use the same
+  renderer with illustrations selected in `scripts/page-artwork.ts`. The section
+  SVGs in `src/assets/og/` adapt the Summit archive sketches, observatory,
+  About portrait orbit and 404 planet for standalone use. Tags reuse content
+  illustrations and default to the Topics constellation. Add section titles in
+  `src/lib/page-og.ts`. Run `node scripts/generate-og.ts --pages-only` to update
+  these previews without touching article images.
   Run `pnpm exec playwright install --only-shell chromium` once before generating
   new previews. A single offline Chromium page renders changed inputs. Cached
   builds skip launching Chromium. Changes to the embedded CSS, logo

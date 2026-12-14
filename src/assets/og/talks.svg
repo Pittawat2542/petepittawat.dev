@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 168 140" color="#ff99bf" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none">
+  <path fill="currentColor" fill-opacity=".18" d="M52 85L44 105H82L73 91"/>
+  <path d="M36 105H95"/>
+  <g transform="rotate(32 64 66)">
+    <path fill="currentColor" fill-opacity=".18" d="M18 63Q64 115 110 63Z"/>
+    <path d="M18 63Q29 58 49 54M79 54Q99 58 110 63M43 63L64 34L85 63"/>
+    <circle fill="currentColor" stroke="none" cx="64" cy="34" r="4.5"/>
+    <path d="M53 25Q64 14 75 25M45 17Q64-2 83 17"/>
+  </g>
+  <path fill="#ffc662" stroke="none" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" transform="translate(116 29) scale(1.18)"/>
+  <path stroke-dasharray="1 6" opacity=".6" d="M14 78Q2 28 61 16M105 99Q132 89 128 57"/>
+  <path d="M-4 0H4M0-4V4" transform="translate(34 30)"/>
+  <circle fill="currentColor" stroke="none" cx="121" cy="84" r="2.8"/>
+</svg>

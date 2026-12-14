@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 168 140" color="#74edd1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none">
+  <path fill="currentColor" fill-opacity=".18" d="M17 74L72 48L127 74L72 101Z"/>
+  <path d="M17 74V85L72 112L127 85V74M72 101V112"/>
+  <path stroke-dasharray="1 6" opacity=".6" d="M43 53V74L72 88L101 74V53"/>
+  <path fill="#132440" d="M43 28L72 13L101 28V58L72 73L43 58Z"/>
+  <path fill="currentColor" fill-opacity=".18" d="M43 28L72 43L101 28V58L72 73L43 58Z"/>
+  <path d="M72 43V73"/>
+  <path fill="#ffc662" stroke="none" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" transform="translate(119 26) scale(1.16)"/>
+  <path d="M-4 0H4M0-4V4" transform="translate(24 48) scale(1.25)"/>
+</svg>
