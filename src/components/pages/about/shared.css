@@ -1,0 +1,78 @@
+.about-page :is(.about-hero__summary, .proof-card__content, .journey-card__group) {
+  display: grid;
+  gap: var(--space-4);
+}
+.about-page p {
+  margin: 0;
+  color: var(--color-canvas-muted);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.about-page a:not(.site-button):hover {
+  color: var(--color-accent-primary);
+}
+.about-page :is(a:not(.site-button), summary):focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 4px;
+}
+.about-page .section-block {
+  display: grid;
+  gap: var(--space-6);
+  scroll-margin-top: calc(var(--nav-height) + var(--space-8));
+}
+.about-page .section-heading {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--editorial-rule);
+}
+.about-page .section-heading h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--type-section-title);
+  font-weight: 600;
+  line-height: var(--leading-title);
+  letter-spacing: -0.035em;
+}
+.about-page
+  :is(.proof-grid, .themes-grid, .current-work-grid, .milestones-grid, .background-principles) {
+  display: grid;
+  gap: var(--space-6);
+}
+.about-page
+  :is(
+    .proof-card,
+    .theme-card,
+    .current-work-card,
+    .spotlight-card,
+    .journey-card,
+    .background-band
+  ) {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.about-page :is(.proof-card__icon, .theme-card__icon, .background-principle__icon) {
+  color: var(--color-accent-primary);
+}
+.about-page :is(.proof-card__icon, .theme-card__icon, .background-principle__icon) svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.about-page :is(.theme-card h3, .current-work-card h3, .journey-card h3, .background-principle h3) {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  line-height: var(--leading-body);
+}
+.about-page :is(.spotlight-card__title, .journey-card__header p, .timeline-details__title) {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+@media (min-width: 960px) {
+  .about-page :is(.proof-grid, .current-work-grid, .background-principles) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}

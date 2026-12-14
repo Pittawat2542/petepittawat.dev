@@ -103,6 +103,7 @@ try {
     ['/blog/', 1440, 'dark', 'search']
   );
   for (const job of jobs) {
+    if (process.env.COMPARE_ROUTE && job[0] !== process.env.COMPARE_ROUTE) continue;
     const key = job.join('-').replaceAll('/', '_');
     // Chrome may sample a scaled WebP differently on its first raster pass.
     for (let attempt = 0; attempt < 3; attempt++) {

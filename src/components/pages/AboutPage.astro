@@ -1,4 +1,5 @@
 ---
+import './about/shared.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '@/lib/constants';
 import Container from '@/components/ui/core/Container.astro';
@@ -10,7 +11,6 @@ import AboutProofPoints from '@/components/pages/about/AboutProofPoints.astro';
 import AboutThemes from '@/components/pages/about/AboutThemes.astro';
 import { siteCopyEn } from '@/data/site/copy';
 import { getAboutTimeline } from '@/lib/content';
-import '@/styles/components/about-page.css';
 
 const aboutCopy = siteCopyEn.about;
 const aboutPage = siteCopyEn.listingPages.about;

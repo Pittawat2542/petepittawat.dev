@@ -1,0 +1,27 @@
+.about-page .current-work-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-icon);
+}
+.about-page .current-work-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-page .current-work-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--color-canvas-muted);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.about-page .current-work-list__dot {
+  flex-shrink: 0;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+}

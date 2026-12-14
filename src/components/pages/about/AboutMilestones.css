@@ -1,0 +1,32 @@
+.about-page .milestone-timeline {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0 0 0 var(--space-4);
+  border-left: 1px solid var(--editorial-rule);
+  list-style: none;
+}
+.about-page .spotlight-card {
+  contain: layout style paint;
+}
+.about-page .timeline-details {
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--editorial-rule);
+}
+.about-page .timeline-details summary {
+  padding-block: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--type-control);
+  cursor: pointer;
+}
+.about-page .timeline-details ol {
+  display: grid;
+  gap: var(--space-4);
+  padding-left: var(--space-5);
+}
+@media (min-width: 960px) {
+  .about-page .milestones-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}

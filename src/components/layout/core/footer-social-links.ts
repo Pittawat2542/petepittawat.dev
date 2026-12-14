@@ -1,4 +1,4 @@
-import { profiles } from '@/data/site/profiles';
+import { profiles } from '../../../data/site/profiles.ts';
 import type { SimpleIcon } from 'simple-icons';
 import { siGithub, siGooglescholar, siInstagram, siOrcid } from 'simple-icons';
 
