@@ -1,0 +1,225 @@
+/* Keep the archive grid and sticky filters independent of the artwork. */
+main:has(> .listing-horizon) {
+  --sky-star: #b8dfff;
+  --ending: clamp(106px, 11vw, 156px);
+  margin-bottom: 0;
+}
+.light main:has(> .listing-horizon) {
+  --sky-star: #3565ad;
+}
+.page-theme--blog main:has(> .listing-horizon) {
+  --horizon-ink: var(--color-accent-warm);
+  --grain: url('../../assets/summit/writing.svg');
+  --horizon-x: 64%;
+}
+.page-theme--projects main:has(> .listing-horizon) {
+  --horizon-ink: var(--color-accent-mint);
+  --grain: url('../../assets/summit/work.svg');
+  --horizon-x: 24%;
+}
+.page-theme--publications main:has(> .listing-horizon) {
+  --horizon-ink: var(--color-accent-violet);
+  --grain: url('../../assets/summit/interests.svg');
+  --horizon-x: 68%;
+}
+.page-theme--talks main:has(> .listing-horizon) {
+  --horizon-ink: var(--color-accent-rose);
+  --grain: url('../../assets/summit/activity.svg');
+  --horizon-x: 33%;
+}
+.archive .page-title {
+  position: relative;
+}
+.archive-sketch {
+  position: absolute;
+  pointer-events: none;
+  color: var(--horizon-ink);
+  left: calc(100% + 0.24em);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.2em;
+  height: 1.12em;
+  opacity: 0.83;
+  --sky-star: var(--surface-page);
+}
+.archive-sketch svg {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 34rem) {
+  .archive-sketch {
+    width: 0.93em;
+    height: 0.93em;
+  }
+}
+.listing-sky,
+.listing-edges,
+.listing-horizon {
+  pointer-events: none;
+}
+.listing-sky,
+.listing-edges {
+  position: absolute;
+  z-index: -1;
+}
+.listing-sky {
+  inset: 0 calc(50% - 50vw) auto;
+  color: var(--horizon-ink);
+  height: clamp(23rem, 50vw, 39rem);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, currentColor 6%, transparent),
+    transparent 32% 68%,
+    color-mix(in oklab, currentColor 6%, transparent)
+  );
+  mask-image: linear-gradient(black 35%, transparent);
+}
+
+.listing-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask-image: var(--grain), linear-gradient(90deg, black, transparent 33% 67%, black);
+  mask-composite: intersect;
+  opacity: 0.16;
+}
+.listing-edges {
+  inset: 14rem calc(50% - 50vw) var(--ending);
+  --strip: max(var(--page-gutter), calc((100vw - var(--content-width)) / 2));
+  mask-image:
+    linear-gradient(
+      90deg,
+      black,
+      transparent var(--strip),
+      transparent calc(100% - var(--strip)),
+      black
+    ),
+    linear-gradient(transparent, black 10rem, black calc(100% - 6rem), transparent);
+  mask-composite: intersect;
+}
+.listing-edges::before,
+.listing-edges::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--horizon-ink);
+  mask: var(--grain) center top;
+  opacity: 0.12;
+}
+.listing-edges::after {
+  background: var(--sky-star);
+  mask: url('../../assets/summit/stars.svg') center top/1440px 3000px;
+  opacity: 0.44;
+}
+.listing-horizon {
+  display: block;
+  position: relative;
+  height: var(--ending);
+  margin-inline: calc(50% - 50vw);
+  /* Let the sky rise behind the last row while keeping the wide mobile ridge contained. */
+  overflow: clip visible;
+  z-index: -1;
+  margin-top: var(--space-4);
+  --skyline: color-mix(in oklab, var(--sky-star) 19%, var(--surface-page));
+  --ridge: color-mix(in oklab, var(--sky-star) 11%, var(--surface-page));
+  --near: color-mix(in oklab, var(--sky-star) 6%, var(--surface-page));
+
+  --spark: #ffe3ad;
+}
+.light main .listing-horizon {
+  --spark: var(--horizon-ink);
+}
+.listing-horizon::before,
+.listing-horizon::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -125% 0 0;
+}
+.listing-horizon::before {
+  background:
+    radial-gradient(
+      ellipse 58% 78% at var(--horizon-x) 84%,
+      color-mix(in oklab, var(--horizon-ink) 14%, transparent),
+      color-mix(in oklab, var(--horizon-ink) 5%, transparent) 48%,
+      transparent
+    ),
+    linear-gradient(transparent 8%, color-mix(in oklab, var(--sky-star) 7%, transparent));
+}
+.listing-horizon::after {
+  background: var(--sky-star);
+  mask-image:
+    url('../../assets/summit/contact.svg'), linear-gradient(transparent 22%, #0003 43%, black 74%);
+  mask-size:
+    max(820px, 100%) 100%,
+    100% 100%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+  opacity: 0.42;
+}
+/* The ridge itself separates the last result from the footer. */
+@media screen and (forced-colors: none) and (not (prefers-reduced-transparency: reduce)) {
+  main:has(> .listing-horizon) ~ .site-footer .site-footer__main {
+    border-top-color: transparent;
+  }
+}
+.listing-horizon .hills {
+  position: absolute;
+  width: 100%;
+  height: 75%;
+  bottom: 0;
+}
+.listing-horizon .celestial {
+  position: absolute;
+  left: var(--horizon-x);
+  transform: translateX(-50%);
+  color: color-mix(in oklab, var(--horizon-ink) 68%, var(--ridge));
+  fill: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.listing-horizon .comet {
+  height: 63%;
+  top: 9%;
+}
+.listing-horizon .rover {
+  height: 50%;
+  bottom: 13%;
+}
+.listing-horizon .planet {
+  height: 56%;
+  top: 10%;
+}
+.listing-horizon .satellite {
+  height: 65%;
+  top: 9%;
+}
+@media (max-width: 40rem) {
+  .listing-horizon .hills {
+    width: 150%;
+    right: -7%;
+  }
+  .listing-horizon .rover {
+    bottom: 10%;
+  }
+  .page-theme--blog .listing-horizon {
+    --horizon-x: 52%;
+  }
+  .listing-edges::before {
+    opacity: 0.16;
+    mask-position: 8px center;
+  }
+}
+@media print, (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .archive-sketch,
+  .listing-sky,
+  .listing-edges,
+  .listing-horizon {
+    display: none;
+  }
+  main:has(> .listing-horizon) {
+    margin-bottom: var(--space-section);
+  }
+}

@@ -1,0 +1,145 @@
+---
+import Hills from '@/components/sections/summit/Hills.astro';
+import type { ListingKind } from '@/lib/collection-listing';
+interface Props {
+  kind: ListingKind;
+}
+const { kind } = Astro.props;
+const treeScales = [
+  0.46, 0.32, 0.59, 0.36, 0.41, 0.3, 0.24, 0.38, 0.22, 0.33, 0.4, 0.25, 0.19, 0.28, 0.23, 0.2, 0.34,
+  0.27, 0.31, 0.25, 0.2, 0.14, 0.17, 0.22, 0.12, 0.1,
+];
+---
+
+<div class="listing-horizon" aria-hidden="true">
+  <Hills>
+    <defs>
+      <g id="horizon-trees">
+        {treeScales.map((scale, i) => (
+          <use href="#summit-pine" transform={`translate(${i * 10} 0) scale(${scale})`} />
+        ))}
+      </g>
+    </defs>
+    <use href="#horizon-trees" transform="translate(0 190) rotate(10)" />
+    <use href="#horizon-trees" transform="translate(1440 170) scale(-1 1) rotate(7)" />
+  </Hills>
+  {kind === 'blog' && (
+    <svg class="celestial comet" viewBox="0 0 330 100">
+      <defs>
+        <linearGradient id="horizon-tail">
+          <stop stop-color="currentColor" stop-opacity="0" />
+          <stop offset=".76" stop-color="currentColor" stop-opacity=".45" />
+          <stop offset="1" stop-color="currentColor" />
+        </linearGradient>
+        <radialGradient id="horizon-coma">
+          <stop stop-color="currentColor" stop-opacity=".55" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <path
+        fill="url(#horizon-tail)"
+        d="M0 12Q176 5 273 63Q183 25 0 12M94 9Q181 7 272 61Q188 16 94 9"
+      />
+      <g stroke="url(#horizon-tail)" fill="none">
+        <path d="M12 19Q148 20 272 65M81 1Q169 0 246 43" />
+        <path d="M68 30Q189 34 255 64" stroke-dasharray="1 7" stroke-width="2" />
+      </g>
+      <circle cx="274" cy="65" r="33" fill="url(#horizon-coma)" />
+      <path d="M257 57Q282 61 280 68T257 57" fill="currentColor" />
+      <circle cx="275" cy="65" r="4" fill="var(--spark)" />
+      <path d="M225 12q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10M307 42l1 5 5 1-5 1-1 5-1-5-5-1 5-1z" />
+      <circle cx="196" cy="51" r="1.5" />
+      <circle cx="249" cy="74" r="1" />
+    </svg>
+  )}
+  {kind === 'projects' && (
+    <svg class="celestial rover" viewBox="0 0 225 98">
+      <path
+        d="M0 92Q62 86 145 86M30 97Q78 91 145 91"
+        fill="none"
+        stroke="currentColor"
+        opacity=".5"
+        stroke-width="2"
+        stroke-dasharray="4 5"
+      />
+      <ellipse cx="161" cy="91" rx="62" ry="3" fill="var(--near)" />
+      <g stroke="currentColor" stroke-width="3" fill="none">
+        <path d="M129 81l12-17 20 16 18-17 18 17M177 49V21M136 46l-7-15M146 42V25" />
+        <path d="M116 44h77l-9 18h-55z" fill="var(--ridge)" />
+      </g>
+      <path d="M111 40h45v6h-45zm42 13h28v5h-28zM166 14h26v12h-26z" />
+      <path fill="var(--ridge)" d="M177 16h13v8h-13z" />
+      <circle cx="185" cy="20" r="3" fill="var(--spark)" />
+      <path d="M116 34q16 2 18-16z" />
+      <path d="M125 27l-6-6" stroke="currentColor" stroke-width="2" />
+      <g fill="var(--near)" stroke="currentColor" stroke-width="3">
+        <circle cx="128" cy="80" r="10" />
+        <circle cx="161" cy="80" r="10" />
+        <circle cx="196" cy="80" r="10" />
+      </g>
+      <circle cx="128" cy="80" r="3" />
+      <circle cx="161" cy="80" r="3" />
+      <circle cx="196" cy="80" r="3" />
+      <path d="M186 51h6v4h-6z" fill="var(--spark)" />
+    </svg>
+  )}
+  {kind === 'publications' && (
+    <svg class="celestial planet" viewBox="0 0 212 112">
+      <defs>
+        <linearGradient id="horizon-gas" x2=".4" y2="1">
+          <stop stop-color="currentColor" />
+          <stop offset="1" stop-color="var(--ridge)" />
+        </linearGradient>
+        <clipPath id="horizon-sphere">
+          <circle r="33" />
+        </clipPath>
+      </defs>
+      <g transform="translate(104 57) rotate(-19)">
+        <ellipse
+          rx="98"
+          ry="29"
+          stroke="currentColor"
+          stroke-dasharray="1 6"
+          opacity=".65"
+          fill="none"
+        />
+        <ellipse rx="68" ry="14" stroke="currentColor" stroke-width="4" fill="none" opacity=".45" />
+        <path d="M-76 0a76 18 0 0 1 152 0" stroke="currentColor" fill="none" opacity=".65" />
+        <circle r="33" fill="url(#horizon-gas)" />
+        <g clip-path="url(#horizon-sphere)" fill="none" stroke="var(--surface-page)" opacity=".3">
+          <path d="M-36-22Q0-10 36-22M-36-13Q0-1 36-13M-36 20Q0 32 36 20" stroke-width="4" />
+          <path d="M-36-17Q0-5 36-17M-36 16Q0 28 36 16" />
+        </g>
+        <path d="M-68 0a68 14 0 0 0 136 0" stroke="currentColor" stroke-width="4" fill="none" />
+        <path d="M-76 0a76 18 0 0 0 152 0" stroke="currentColor" fill="none" />
+        <circle cx="-77" cy="-18" r="5" />
+        <circle cx="89" cy="12" r="3.5" fill="var(--spark)" />
+      </g>
+      <path d="M154 5q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" />
+    </svg>
+  )}
+  {kind === 'talks' && (
+    <svg class="celestial satellite" viewBox="0 0 204 125">
+      <g transform="translate(86 46) rotate(-26)">
+        <path d="M-56 0H56M0-17v-12" stroke="currentColor" stroke-width="4" />
+        <g fill="var(--ridge)" stroke="currentColor" stroke-width="2">
+          <rect x="-65" y="-13" width="43" height="26" rx="2" />
+          <rect x="22" y="-13" width="43" height="26" rx="2" />
+          <path d="M-65 0h43M22 0h43M-51-13v26m15-26v26m72-26v26m15-26v26" stroke-width="1.3" />
+        </g>
+        <rect x="-14" y="-18" width="28" height="36" rx="4" />
+        <path d="M-10-14H9V9H-10z" fill="var(--ridge)" />
+        <path d="M-6-8H6m-12 6H6" stroke="currentColor" stroke-width="2" />
+        <path d="M-21 31Q0 3 21 31Z" />
+        <path d="M0 29v11" stroke="currentColor" stroke-width="2" />
+        <circle cy="40" r="3" fill="var(--spark)" />
+        <g stroke="currentColor" stroke-width="2.5" fill="none">
+          <path d="M-11 47q11 9 22 0" />
+          <path d="M-19 55q19 16 38 0" opacity=".65" />
+          <path d="M-28 63q28 23 56 0" opacity=".4" />
+        </g>
+      </g>
+      <path d="M171 38q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" />
+    </svg>
+  )}
+</div>

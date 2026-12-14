@@ -2,6 +2,8 @@
 import { Button } from '@/components/ui/navigation/Button';
 import '@/styles/components/page-intro.css';
 import Card from '@/components/ui/cards/Card';
+import Sketch from '@/components/sections/summit/Sketch.astro';
+import type { ListingKind } from '@/lib/collection-listing';
 import ArchiveToolbar from './ArchiveToolbar';
 import '@/styles/components/editorial-listing.css';
 import '@/styles/components/static-listing.css';
@@ -9,7 +11,7 @@ import { selectListing, readListingState, type ListingItem } from '@/lib/listing
 interface Props {
   title?: string | undefined;
   items: ListingItem[];
-  kind: string;
+  kind: ListingKind;
   fields: string[];
   initialTags?: string[];
   localeUrl?: string;
@@ -27,6 +29,12 @@ const {
   emptyTitle,
   emptyCopy,
 } = Astro.props;
+const motifs = {
+  blog: 'writing',
+  projects: 'work',
+  publications: 'interests',
+  talks: 'activity',
+} as const;
 const initialCount = selectListing(items, readListingState(Astro.url, initialTags)).length;
 ---
 
@@ -37,7 +45,12 @@ const initialCount = selectListing(items, readListingState(Astro.url, initialTag
   data-locale-url={localeUrl}
   class="archive"
 >
-  {Astro.props.title && <h1 class="page-title">{Astro.props.title}</h1>}
+  <!-- prettier-ignore -->
+  {Astro.props.title && (
+    <h1 class="page-title">{Astro.props.title}<span aria-hidden="true" class="archive-sketch">
+        <Sketch motif={motifs[kind]} />
+      </span></h1>
+  )}
 
   <ArchiveToolbar
     items={items}

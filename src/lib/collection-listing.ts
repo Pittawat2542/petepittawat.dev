@@ -3,6 +3,7 @@ import type { ListingItem } from './listing';
 import { slugify } from './slug.ts';
 
 type Collections = { projects: Project; publications: Publication; talks: Talk };
+export type ListingKind = 'blog' | keyof Collections;
 export type CollectionListingInput = {
   [K in keyof Collections]: { kind: K; items: readonly Collections[K][] };
 }[keyof Collections];

@@ -54,6 +54,42 @@ test('directories and archives share one page heading and keep the glow off arti
   assert.equal(await background(), 'none');
 });
 
+test('Horizon artwork stays outside listing controls and follows the last section', async t => {
+  const page = await open(t, '/blog/', 390);
+  const scenes = { blog: 'comet', projects: 'rover', publications: 'planet', talks: 'satellite' };
+  for (const [route, motif] of Object.entries(scenes)) {
+    await page.goto('/' + route + '/');
+    await page.evaluate(() => document.fonts.ready);
+    const ending = page.locator('.listing-horizon[aria-hidden=true]');
+    assert.equal(await ending.locator('.celestial').count(), 1);
+    assert.ok(await ending.locator('.' + motif).isVisible());
+    for (const width of [320, 390, 960, 1360]) {
+      await page.setViewportSize({ width, height: 844 });
+      const sketch = await page.locator('h1 .archive-sketch[aria-hidden=true]').boundingBox();
+      const toolbar = await page
+        .locator(width < 960 ? '[data-toggle-filters]' : '.archive-switches')
+        .boundingBox();
+      assert.ok(sketch.x + sketch.width <= toolbar.x, route + ' at ' + width);
+      const stack = await page.locator('main > .page-stack').boundingBox();
+      const scene = await ending.boundingBox();
+      assert.ok(scene.y >= stack.y + stack.height - 1);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    await page.emulateMedia({ forcedColors: 'active' });
+    assert.equal(
+      await page
+        .locator(
+          '.listing-sky:visible,.archive-sketch:visible,.listing-edges:visible,.listing-horizon:visible'
+        )
+        .count(),
+      0
+    );
+    await page.emulateMedia({ forcedColors: 'none' });
+  }
+  await page.goto('/tags/ai/');
+  assert.equal(await page.locator('.listing-horizon, .archive-sketch').count(), 0);
+});
+
 test('page and section headings stand alone without decorative labels', async t => {
   const page = await open(t, '/', 390);
   await page.getByRole('heading', { name: 'Selected work' }).waitFor({ state: 'attached' });

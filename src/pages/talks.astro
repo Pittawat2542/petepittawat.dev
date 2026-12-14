@@ -2,8 +2,7 @@
 import { SITE_CONFIG } from '@/lib/constants';
 import WorkArchive from '@/components/listing/WorkArchive.astro';
 
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Container from '@/components/ui/core/Container.astro';
+import ListingLayout from '@/layouts/ListingLayout.astro';
 import { siteCopyEn } from '@/data/site/copy';
 import { getTalks } from '@/lib/content';
 
@@ -11,12 +10,10 @@ const pageCopy = siteCopyEn.listingPages.talks;
 const talks = await getTalks();
 ---
 
-<BaseLayout
+<ListingLayout
   title={`${SITE_CONFIG.title} - ${pageCopy.title}`}
   description={pageCopy.metaDescription || SITE_CONFIG.description}
   page="talks"
 >
-  <Container className="page-stack">
-    <WorkArchive title={pageCopy.title} kind="talks" items={talks} />
-  </Container>
-</BaseLayout>
+  <WorkArchive title={pageCopy.title} kind="talks" items={talks} />
+</ListingLayout>
