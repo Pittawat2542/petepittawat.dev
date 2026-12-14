@@ -49,7 +49,8 @@ export function BlogCard({
   const compact = presentation === 'compact';
   const { title, excerpt, pubDate, lang, tags, externalUrl } = post.data;
   const illustrated = Boolean(blogIllustration(key));
-  const wideBadge = nextInSeries || seriesInfo?.isPartOfSeries || (tags?.[0]?.length ?? 0) > 9;
+  const wideBadge =
+    nextInSeries === true || seriesInfo?.isPartOfSeries === true || (tags?.[0]?.length ?? 0) > 9;
   const spec = resolveBlogCoverSpec({
     title,
     excerpt,

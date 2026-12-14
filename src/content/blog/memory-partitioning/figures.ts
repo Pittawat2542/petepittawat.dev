@@ -26,7 +26,8 @@ function bank(x: number, sizes: number[], used: number[] = [], free = '') {
       if (amount && amount < size)
         row += `<rect x="${x - 111}" y="${top + amount * 6}" width="222" height="${h - amount * 6 - 1}" fill="url(#waste${x})"/>`;
       if (sizes === unequal) {
-        const target = [128, 168, 208, 248, 288, 339, 428][i]!;
+        const target = [128, 168, 208, 248, 288, 339, 428][i];
+        if (target === undefined) throw new Error(`Missing label position for partition ${i + 1}`);
         row +=
           line(`M${x + 112} ${top + h / 2}L${x + 176} ${target}`) +
           label(x + 253, target, `${name ? name + ' · ' : ''}${size} MB`, 21);

@@ -5,6 +5,12 @@ import type { AugmentedSearchItem } from '../types';
 export const searchResultsId = 'site-search-results';
 export const searchResultId = (index: number) => `${searchResultsId}-${index}`;
 
+// Safari can clear isComposing before the confirming Enter. Only use the legacy
+// IME signal for that case, never for identifying navigation keys.
+function isImeInput(event: { isComposing: boolean; key: string; keyCode?: number }) {
+  return event.isComposing || (event.key === 'Enter' && event.keyCode === 229);
+}
+
 export function useSearchNavigation(
   results: AugmentedSearchItem[],
   onItemSelected: (item: AugmentedSearchItem) => void
@@ -33,13 +39,7 @@ export function useSearchNavigation(
 
   const onResultKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { key, nativeEvent } = event;
-    // Safari can clear isComposing before it dispatches the confirming Enter.
-    if (
-      !results.length ||
-      nativeEvent.isComposing ||
-      (key === 'Enter' && nativeEvent.keyCode === 229)
-    )
-      return;
+    if (!results.length || isImeInput(nativeEvent)) return;
 
     switch (key) {
       case 'ArrowDown':
