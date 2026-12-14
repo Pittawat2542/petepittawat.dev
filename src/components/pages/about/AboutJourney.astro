@@ -1,5 +1,5 @@
 ---
-import AboutMotionToggle from './AboutMotionToggle.astro';
+import MotionToggle from '@/components/ui/navigation/MotionToggle.astro';
 import { buttonVariants } from '@/components/ui/navigation/Button';
 import './AboutJourney.css';
 const chapters = [
@@ -188,7 +188,7 @@ function starTiming(index: number, star: number) {
         const nextColor = next && `var(--${next.accent})`;
         return (
           <li data-stop={index} style={{ '--accent': `var(--${chapter.accent})` }}>
-            {index === 0 && <AboutMotionToggle />}
+            {index === 0 && <MotionToggle class="sky-toggle" hidden />}
             {next && (
               <svg
                 class="route"

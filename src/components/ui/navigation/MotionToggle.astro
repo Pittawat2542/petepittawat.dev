@@ -1,0 +1,50 @@
+---
+import { Button } from './Button';
+
+interface Props {
+  class: string;
+  label?: string;
+  hidden?: boolean;
+}
+const { class: className, label = 'Pause motion', hidden } = Astro.props;
+---
+
+<Button
+  variant="subtle"
+  type="button"
+  className={`motion-toggle ${className}`}
+  data-motion-toggle=""
+  aria-label={label}
+  aria-pressed="false"
+  hidden={hidden}
+>
+  <span data-button-icon>
+    <svg class="stop" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3 2h4v12H3zm6 0h4v12H9z" />
+    </svg>
+    <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3 1l11 7-11 7z" />
+    </svg>
+  </span>
+</Button>
+
+<style>
+  :global(.motion-toggle) svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    stroke: none;
+    color: inherit;
+  }
+  /* The head restores the saved setting before the toggle script initializes. */
+  :global(html:not([data-motion-paused])) .play,
+  :global(html[data-motion-paused]) .stop {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    :global(.site-button.motion-toggle) {
+      display: none;
+    }
+  }
+</style>

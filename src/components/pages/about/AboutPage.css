@@ -23,18 +23,6 @@
   min-height: 44px;
   padding: 0;
 }
-.about-page .sky-toggle svg {
-  width: 16px;
-  height: 16px;
-  display: block;
-  fill: currentColor;
-  stroke: none;
-  color: inherit;
-}
-.about-page .sky-toggle[aria-pressed='false'] .play,
-.about-page .sky-toggle[aria-pressed='true'] .stop {
-  display: none;
-}
 .about-page:not([data-ready]) *,
 html[data-motion-paused] .about-page * {
   animation-play-state: paused !important;
@@ -51,11 +39,6 @@ html[data-motion-paused] .about-page * {
 .about-page :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .about-page .sky-toggle {
-    display: none;
-  }
 }
 .about-page [role='button']:focus-visible {
   stroke: var(--blue);
