@@ -1,3 +1,5 @@
+import { getImage } from 'astro:assets';
+import profile from '@/assets/images/profile.jpg';
 import { Building2, CalendarDays, FileText, Users } from 'lucide-react';
 import { toPublicationCardVisualInput } from '@/lib/card-visual';
 import type { Publication } from '@/types';
@@ -5,22 +7,38 @@ import CollectionCard from '../cards/CollectionCard';
 import { Badge } from '../core/badge';
 import { deduplicateArtifacts, renderAuthorsBold, toTitleCase } from './utils';
 
+const portrait = await getImage({ src: profile, width: 60, height: 60, format: 'webp' });
+
 function AuthorList({ authors, compact = false }: { authors: string; compact?: boolean }) {
   const all = renderAuthorsBold(authors);
-  // Preserve credit order. An ellipsis marks skipped authors before the owner,
-  // while "et al." refers only to authors after the final displayed name.
   const abbreviated = compact && all.length > 3;
-  const visible = abbreviated ? all.filter((author, i) => i === 0 || author.isOwner) : all;
+  const ownerIndex = all.findIndex(author => author.isOwner);
+
   return (
-    <>
-      {visible.map((author, i) => (
-        <span key={author.name + i}>
-          {i > 0 && (abbreviated && author !== all[1] ? ' … ' : ', ')}
-          {author.isOwner ? <strong>{author.name}</strong> : author.name}
-          {i === visible.length - 1 && !author.isLast && ' et al.'}
-        </span>
-      ))}
-    </>
+    <div className="publication-byline">
+      {all.map(({ name, isOwner }, i) => {
+        if (abbreviated && i !== 0 && !isOwner) return null;
+        // Count only the authors between this credit and the next visible one.
+        const next = i < ownerIndex ? ownerIndex : all.length;
+        const omitted = abbreviated ? next - i - 1 : 0;
+        return (
+          <span key={name + i}>
+            {i > 0 && !abbreviated && ', '}
+            {compact && isOwner && (
+              <img
+                className="publication-byline__portrait"
+                src={portrait.src}
+                alt=""
+                width={20}
+                height={20}
+              />
+            )}
+            {isOwner ? <strong>{name}</strong> : name}
+            {omitted > 0 && <span className="publication-byline__count">+{omitted} more</span>}
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -68,11 +86,7 @@ export function PublicationCard({
         {
           title: 'Authors',
           icon: Users,
-          content: (
-            <div className="publication-byline">
-              <AuthorList authors={item.authors} />
-            </div>
-          ),
+          content: <AuthorList authors={item.authors} />,
         },
         {
           title: 'Abstract',
@@ -81,12 +95,7 @@ export function PublicationCard({
         },
       ]}
     >
-      <div className="publication-byline">
-        <Users size={15} role="img" aria-label="Authors" />
-        <span>
-          <AuthorList authors={item.authors} compact />
-        </span>
-      </div>
+      <AuthorList authors={item.authors} compact />
     </CollectionCard>
   );
 }

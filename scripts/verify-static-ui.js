@@ -75,7 +75,7 @@ export default async function verifyStaticUi(page) {
       );
       const citation = page
         .locator('[data-grid-list] .publication-card')
-        .filter({ hasText: /et\s+al\./ })
+        .filter({ has: page.locator('.publication-byline__count') })
         .first();
       const title = await citation.locator('h3').innerText();
       const authors = await citation.locator('.publication-byline').innerText();

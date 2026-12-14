@@ -32,8 +32,7 @@
 }
 
 .collection-card__meta,
-.collection-card__meta > span,
-.publication-card .publication-byline {
+.collection-card__meta > span {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
@@ -47,8 +46,7 @@
   color: var(--text-muted);
 }
 
-.collection-card__meta > span > svg,
-.publication-card .publication-byline > svg {
+.collection-card__meta > span > svg {
   flex: none;
   margin-block-start: calc((1lh - 15px) / 2);
   color: var(--text-muted);
@@ -104,6 +102,8 @@
 }
 
 .collection-card .media-card__details {
+  --button-hover-fill: transparent;
+  --action-shadow: none;
   color: var(--card-accent);
   margin-inline-start: auto;
   flex: none;
@@ -200,12 +200,46 @@
   font-size: var(--type-control);
 }
 
-.publication-byline strong {
-  color: var(--card-accent, var(--color-accent-primary));
-  font-weight: 700;
+.publication-byline:has(.publication-byline__count) > span {
+  display: block;
+  text-wrap: balance;
+  line-height: 1.8;
+}
+
+.publication-byline__portrait,
+.publication-byline__count {
+  corner-shape: round;
+}
+
+.publication-byline__portrait {
   display: inline-block;
-  max-width: 100%;
-  border-radius: var(--radius-inner);
-  background: color-mix(in oklab, currentColor var(--tint-emphasis), transparent);
-  box-shadow: 0 0 0 0.125rem color-mix(in oklab, currentColor var(--tint-emphasis), transparent);
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+  vertical-align: -5px;
+  object-fit: cover;
+}
+
+.publication-byline__count {
+  display: inline-block;
+  white-space: nowrap;
+  margin-inline-start: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: 1px;
+  color: color-mix(in oklab, var(--card-accent) 75%, var(--text-primary));
+  background: color-mix(in oklab, var(--card-accent) 10%, transparent);
+}
+
+.publication-byline strong {
+  color: var(--text-primary);
+  font-weight: 700;
+  background: linear-gradient(
+      color-mix(in oklab, var(--card-accent, var(--color-accent-primary)) 28%, transparent) 0 100%
+    )
+    left 92% / 100% 0.22em no-repeat;
 }

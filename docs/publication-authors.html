@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Publication cards · Author list comparison</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--color-canvas);
+        color: var(--text-primary);
+        font: 500 15px/1.6 var(--font-body);
+      }
+      main {
+        width: min(1190px, 92%);
+        margin: clamp(24px, 6vw, 80px) auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-heading);
+        margin: 0;
+        line-height: 1.24;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: -0.035em;
+      }
+      header,
+      nav,
+      footer,
+      .controls,
+      label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+      }
+      nav {
+        margin: 26px 0 36px;
+        gap: 24px;
+      }
+      button,
+      a {
+        color: var(--accent);
+        font: 600 14px var(--font-body);
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 6px 0;
+      }
+      button:hover,
+      a:hover {
+        text-decoration: underline;
+      }
+      header button,
+      .controls {
+        border: 1px solid var(--color-border);
+        border-radius: 24px;
+        padding: 4px;
+      }
+      header button,
+      .controls button {
+        padding: 8px 16px;
+        border-radius: 20px;
+      }
+      [aria-pressed='true'] {
+        background: var(--accent);
+        color: var(--color-canvas);
+      }
+      label {
+        font-size: 14px;
+        gap: 8px;
+      }
+      input {
+        accent-color: var(--accent);
+        margin: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 14px 6px;
+      }
+      h2 span {
+        color: var(--accent);
+        margin-right: 10px;
+      }
+      article {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid var(--color-border);
+        background: color-mix(in oklab, var(--color-canvas), var(--accent) 4%);
+      }
+      .cover {
+        width: 100%;
+        aspect-ratio: 2;
+        object-fit: cover;
+        background: var(--story-sky-light);
+      }
+      .dark .cover {
+        background: var(--story-sky-dark);
+      }
+      .content {
+        padding: 22px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      h3 {
+        font-size: 22px;
+        letter-spacing: -0.015em;
+        text-wrap: pretty;
+      }
+      .meta,
+      .authors,
+      .full {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+      .authors {
+        line-height: 1.8;
+        text-wrap: balance;
+      }
+      .count {
+        display: inline-block;
+        white-space: nowrap;
+        margin-inline-start: 6px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.25;
+        vertical-align: 1px;
+        color: color-mix(in oklab, var(--accent) 75%, var(--text-primary));
+        background: color-mix(in oklab, var(--accent) 10%, transparent);
+      }
+      strong {
+        color: var(--text-primary);
+        font-weight: 600;
+        background: linear-gradient(color-mix(in oklab, var(--accent) 28%, transparent) 0 100%) left
+          92% / 100% var(--mark, 0.22em) no-repeat;
+      }
+      .portrait,
+      .initial {
+        display: inline-grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        object-fit: cover;
+        border-radius: 50%;
+        vertical-align: -5px;
+        margin-right: 5px;
+      }
+      .initial {
+        font: 700 10px/1 var(--font-heading);
+        color: #193664;
+        background: #bcd9ff;
+        vertical-align: middle;
+      }
+      .initial:nth-child(2) {
+        background: #b7efde;
+      }
+      .stack {
+        display: inline-flex;
+        vertical-align: middle;
+        margin-right: 7px;
+      }
+      .stack > * {
+        width: 25px;
+        height: 25px;
+        margin: 0 -4px 0 0;
+        border: 2px solid var(--color-canvas);
+      }
+      footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--color-border);
+      }
+      .full {
+        max-width: 760px;
+        margin: 36px auto;
+        padding: 24px 0;
+        border-top: 1px solid var(--color-border);
+      }
+      .full h2 {
+        color: var(--text-primary);
+        margin: 0 0 10px;
+      }
+      @media (max-width: 940px) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        main {
+          max-width: 500px;
+        }
+        nav {
+          gap: 14px;
+        }
+        .content {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Publication authors</h1>
+        <button id="theme">Dark mode</button>
+      </header>
+      <nav aria-label="Preview options">
+        <div class="controls">
+          <button aria-pressed="true">Middle author</button
+          ><button aria-pressed="false">First author</button>
+        </div>
+        <label><input id="highlight" type="checkbox" checked /> Thin highlight</label>
+      </nav>
+      <div class="grid"></div>
+      <div class="full" id="authors" tabindex="-1">
+        <h2>All authors</h2>
+        <div></div>
+      </div>
+    </main>
+    <script>
+      const owner = 'Pittawat Taveekitworachai';
+      const papers = [
+        {
+          title: 'Truth in Contrast: Calibrated Factual Evidence from Language Model Likelihoods',
+          slug: '2026-truth-in-contrast-calibrated-factual-evidence-from-language-model-likelihoods',
+          id: '2610.23527',
+          names: ['Ponhvoan Srey', 'Jason Lucas', owner, 'Junyoung Lee', 'Anh Tuan Luu'],
+        },
+        {
+          title: 'Multiverse of Greatness: Generating Story Branches with LLMs',
+          slug: '2024-multiverse-of-greatness-generating-story-branches-with-llms',
+          id: '2411.14672',
+          names: [
+            owner,
+            'Chollakorn Nimpattanavong',
+            'Mustafa Can Gursesli',
+            'Antonio Lanata',
+            'Andrea Guazzini',
+            'Ruck Thawonmas',
+          ],
+        },
+      ];
+      const photo = '<img class="portrait" alt="" src="../src/assets/images/profile.jpg">';
+      const buttons = document.querySelectorAll('.controls button');
+      function render(i) {
+        const { title, slug, id, names } = papers[i];
+        const position = names.indexOf(owner);
+        const count = n => (n > 0 ? `<span class="count">+${n} more</span>` : '');
+        const prefix = position > 0 ? names[0] + count(position - 1) + '<br>' : '';
+        const suffix = count(names.length - position - 1);
+        const stack = names
+          .slice(0, 3)
+          .map(name =>
+            name === owner
+              ? photo
+              : '<span class="initial">' +
+                name
+                  .split(' ')
+                  .map(word => word[0])
+                  .join('') +
+                '</span>'
+          )
+          .join('');
+        const variants = [
+          [
+            'Personal portrait',
+            prefix +
+              '<span style="white-space:nowrap">' +
+              photo +
+              '<strong>Pittawat</strong></span> <strong>Taveekitworachai</strong>' +
+              suffix,
+          ],
+          [
+            'Avatar stack',
+            '<span class="stack" aria-hidden="true">' +
+              stack +
+              '</span>' +
+              (position === 0 ? '<strong>' + owner + '</strong>' : names[0]) +
+              count(names.length - 1),
+          ],
+          ['Text only', prefix + '<strong>' + owner + '</strong>' + suffix],
+        ];
+        document.querySelector('.grid').innerHTML = variants
+          .map(
+            ([label, authors], index) => `
+<section><h2><span>${'ABC'[index]}</span>${label}</h2>
+<article><img class="cover" alt="" src="../src/content/publications/${slug}/illustration.svg">
+<div class="content"><div class="meta">${slug.slice(0, 4)} &nbsp; · &nbsp; arXiv</div>
+<h3>${title}</h3><div class="authors">${authors}</div>
+<footer><a href="https://arxiv.org/abs/${id}">Paper ↗</a><a href="#authors">All authors ↓</a></footer></div></article></section>`
+          )
+          .join('');
+        document.querySelector('.full div').innerHTML = names
+          .map(name => (name === owner ? '<strong>' + name + '</strong>' : name))
+          .join(', ');
+        buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === i));
+      }
+      buttons.forEach((button, i) => (button.onclick = () => render(i)));
+      document.querySelector('#theme').onclick = e => {
+        const dark = document.documentElement.className === 'light';
+        document.documentElement.className = dark ? 'dark' : 'light';
+        e.target.textContent = dark ? 'Light mode' : 'Dark mode';
+      };
+      document.querySelector('#highlight').onchange = e =>
+        document.documentElement.style.setProperty('--mark', e.target.checked ? '.22em' : '0px');
+      render(0);
+    </script>
+  </body>
+</html>

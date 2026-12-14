@@ -690,10 +690,12 @@ test('Collection cards default to direct links with topics and cover in details'
     }
     if (kind === 'Publication') {
       await dialog.getByText('Abstract', { exact: true }).waitFor();
-      assert.equal(
-        await card.locator('.publication-byline').innerText(),
-        'Pakhapoom Sarapat … Pittawat Taveekitworachai'
-      );
+      const byline = card.locator('.publication-byline');
+      assert.deepEqual(await byline.locator(':scope > span').allTextContents(), [
+        'Pakhapoom Sarapat+2 more',
+        'Pittawat Taveekitworachai',
+      ]);
+      assert.equal(await byline.locator('img').count(), 1);
       assert.equal(await card.locator('[data-card-overflow-more]').count(), 0);
       const meta = dialog.locator('.collection-card__meta');
       assert.match(await meta.innerText(), /2026.*arXiv.*Preprint/s);
