@@ -127,8 +127,10 @@ const colorRoles = {
   error: 'Error',
   warning: 'Warning',
   success: 'Success',
+  info: 'Info',
 };
-// The site has fewer roles than the redesign and always uses its dark theme.
+const statuses = ['error', 'warning', 'success', 'info'];
+// Preserve the original navy comparison and its export keys.
 const sitePairs = {
   primary: ['primary', 'primary-foreground'],
   'primary-variant': ['color-primary-hover', 'primary-foreground'],
@@ -142,7 +144,11 @@ const sitePairs = {
 function palette(current) {
   const colors = {};
   for (const role of Object.keys(current ? sitePairs : colorRoles)) {
-    const [fill, text] = current ? sitePairs[role] : ['brand-' + role, 'brand-on-' + role];
+    const [fill, text] = current
+      ? sitePairs[role]
+      : statuses.includes(role)
+        ? ['fill-' + role, 'text-on-' + role]
+        : ['brand-' + role, 'brand-on-' + role];
     colors[role] = color(fill);
     colors['on-' + role] = color(text);
   }
@@ -165,9 +171,12 @@ function palette(current) {
   };
   for (const [role, key] of Object.entries(roles)) colors[role] = color(key);
   if (!current) {
-    for (const role of ['secondary', 'error', 'warning', 'success']) {
-      colors[role + '-text'] = color(role + '-text');
-      colors[role + '-wash'] = color(role + '-wash');
+    colors['secondary-text'] = color('secondary-text');
+    colors['secondary-wash'] = color('secondary-wash');
+    for (const role of statuses) {
+      colors[role + '-text'] = color('text-' + role);
+      colors[role + '-wash'] = color('surface-' + role);
+      colors[role + '-border'] = color('border-' + role);
     }
   }
   // Retain the original export names for existing consumers.
@@ -314,6 +323,7 @@ function render() {
     'px · ' +
     (thai ? 'Thai' : 'English');
   root.classList.toggle('dark', dark);
+  root.classList.toggle('palette-light', !current && !dark);
   root.classList.toggle('phone', mobile);
   const siteStyles = getComputedStyle(references[state.size].contentDocument.documentElement);
   const siteToken = key => siteStyles.getPropertyValue('--' + key).trim() || token(key);

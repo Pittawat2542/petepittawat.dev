@@ -14,7 +14,6 @@
     --track-width: 3.8em;
     --track-height: 2em;
     --thumb-inset: 0.22em;
-    --color-accent-primary: var(--accent);
     font: inherit;
   }
   .new .switch {
@@ -25,11 +24,6 @@
   }
   .new .field:has(> :where(input, textarea, select, .choice-trigger):is([readonly], :disabled)) {
     --form-fill: var(--soft);
-  }
-  .new .demo-field {
-    --color-surface: var(--surface);
-    --text-primary: var(--content);
-    --color-accent-primary: var(--accent);
   }
   .new [data-preview='Hover'] .field {
     --form-fill: var(--surface-hover);
@@ -284,11 +278,6 @@
 }
 
 .item-states {
-  --color-surface: var(--brand-surface);
-  --color-accent-primary: var(--brand-link);
-  --text-primary: var(--brand-on-surface);
-  --border-default: var(--brand-border);
-  --muted-foreground: var(--brand-muted);
   padding: 20px;
   font-size: 15px;
   background: var(--brand-background);
@@ -321,7 +310,7 @@
   background: color-mix(in oklab, currentColor var(--tint-hover), transparent);
 }
 .item-lists [data-example='focus'] {
-  outline: 2px solid var(--brand-link);
+  outline: 2px solid var(--border-focus);
   outline-offset: -2px;
 }
 .item-states p {

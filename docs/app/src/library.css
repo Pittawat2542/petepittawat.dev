@@ -922,10 +922,6 @@ kbd {
 }
 
 .glass-select.library-select {
-  --color-surface: var(--brand-surface);
-  --text-primary: var(--brand-on-surface);
-  --color-accent-primary: var(--brand-link);
-  --border-default: var(--line);
   --field-height: 42px;
   width: auto;
   max-width: 100%;

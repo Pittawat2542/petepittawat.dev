@@ -33,12 +33,7 @@
   width: min(92%, 66rem);
 }
 .collection-preview {
-  --text-primary: var(--brand-on-surface);
-  --text-secondary: var(--brand-body);
-  --text-muted: var(--brand-muted);
-  --border-default: var(--brand-border);
   --accent: var(--brand-link);
-  --color-surface: var(--brand-surface);
   --panel-background: var(--preview-panel-gradient), var(--brand-surface);
 }
 .collection-preview .collection-card {

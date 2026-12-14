@@ -5,12 +5,5 @@
 @import '../../brand/surfaces.css';
 
 :is(.site-dialog, .site-dialog-overlay) {
-  --panel-background: var(--preview-panel-gradient), var(--preview-panel);
-  --panel-filter: var(--preview-panel-filter);
-  --color-overlay-backdrop: var(--overlay-backdrop);
-  --text-primary: var(--brand-on-surface);
-  --text-secondary: var(--brand-body);
-  --card-accent: var(--brand-link);
-  --border-default: var(--brand-border);
-  --shadow-overlay: var(--overlay-shadow);
+  --card-accent: var(--color-accent-primary);
 }

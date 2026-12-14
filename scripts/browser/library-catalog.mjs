@@ -345,7 +345,14 @@ test('foundation export, motion and Thai text', async t => {
   await frame.locator('#tokens').click();
   const download = page.waitForEvent('download');
   await frame.locator('#download').click();
-  assert.match((await download).suggestedFilename(), /redesign-light-1200-th.css/);
+  const file = await download;
+  assert.match(file.suggestedFilename(), /redesign-light-1200-th.css/);
+  const css = readFileSync(await file.path(), 'utf8');
+  for (const role of ['error', 'warning', 'success', 'info']) {
+    for (const key of [role, 'on-' + role, role + '-text', role + '-wash', role + '-border']) {
+      assert.match(css, new RegExp('--ds-' + key + ': #[0-9a-f]{6};', 'i'));
+    }
+  }
   await visit(page, '/foundations/motion/');
   await page.frameLocator('.foundation').getByText('Reduced motion', { exact: true }).waitFor();
 });

@@ -556,16 +556,16 @@ p {
 }
 #mock .missing h2 {
   font-size: 100px;
-  color: var(--error-text);
+  color: var(--text-error);
   margin: var(--ds-margin-4) 0;
 }
 .missing > .plate {
-  background: var(--error-wash);
-  color: var(--error-text);
+  background: var(--surface-error);
+  color: var(--text-error);
 }
 .nothing > .plate {
-  background: var(--warning-wash);
-  color: var(--warning-text);
+  background: var(--surface-warning);
+  color: var(--text-warning);
 }
 .shade,
 .behind {

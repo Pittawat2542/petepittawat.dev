@@ -33,6 +33,15 @@
     border-radius: 13px 13px 0 0;
     border-bottom: 1px solid var(--brand-border);
   }
+  /* Preserve the Before panel's original palette. */
+  .stage.new {
+    --success-text: var(--text-success);
+    --warning-text: var(--text-warning);
+    --error-text: var(--text-error);
+    --success-wash: var(--surface-success);
+    --warning-wash: var(--surface-warning);
+    --error-wash: var(--surface-error);
+  }
   .stage.current {
     --dot: #202b43;
     --stage: #080e1b;
@@ -301,16 +310,6 @@
     line-height: 1.6;
   }
   /* Core UI variant sheets */
-  .variants,
-  .state-sheet,
-  .button-examples {
-    --color-accent-primary: var(--brand-link);
-    --color-canvas: var(--brand-background);
-    --color-surface: var(--brand-surface);
-    --color-surface-raised: var(--brand-secondary-background);
-    --text-primary: var(--brand-on-surface);
-    --text-secondary: var(--brand-body);
-  }
   .stage.new:has(.variants),
   #comparison .stage.new:has(.variants) {
     background:
@@ -523,9 +522,6 @@
       display: block;
     }
   }
-  [data-card-demo] .site-button {
-    --text-primary: var(--content);
-  }
   @container (min-width: 731px) {
     .item-states .state-cell {
       padding-inline: 1rem;
@@ -543,8 +539,6 @@
     min-width: 0;
   }
   .item-list-demo {
-    --text-primary: var(--content);
-    --text-secondary: var(--text);
     width: 100%;
   }
   .item-list-demo.pinned {
@@ -572,9 +566,6 @@
   [data-dialog-trigger]:empty,
   [data-dialog-trigger]:not(:empty) + .sample {
     display: none;
-  }
-  [data-dialog-trigger] {
-    --text-primary: var(--brand-on-surface);
   }
   .card-states .state-heading h3 {
     flex: 1 1 auto;
@@ -662,9 +653,6 @@
     align-self: start;
   }
   .new .sample .card-surface {
-    --color-surface: var(--surface);
-    --text-primary: var(--content);
-    --color-accent-primary: var(--accent);
     --preview-panel: var(--card-fill);
     box-shadow: none;
   }
@@ -720,9 +708,6 @@
         var(--brand-surface) 48%,
         color-mix(in oklab, var(--pittawat-rose) 22%, var(--brand-background))
       );
-  }
-  :scope:not(.dark) .button-set {
-    --color-accent-primary: var(--brand-primary-variant);
   }
   .glass-control {
     display: grid;
@@ -1630,13 +1615,6 @@
     min-height: 30rem;
     border: 0;
   }
-}
-
-.specimen .segmented-control {
-  --text-primary: var(--brand-on-background);
-  --text-muted: var(--brand-muted);
-  --accent: var(--brand-link);
-  --border-default: var(--brand-border);
 }
 
 @scope (.navbar-preview) {

@@ -386,7 +386,7 @@ export default function Library({ kind, entry, guide, samples, children }: Props
   const state = useLibrary();
   useEffect(() => {
     document.documentElement.classList.toggle('dark', state.dark);
-    document.documentElement.classList.toggle('light', !state.dark);
+    document.documentElement.classList.toggle('palette-light', !state.dark);
   }, [state.dark]);
   return (
     <>
