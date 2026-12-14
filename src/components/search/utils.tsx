@@ -6,54 +6,10 @@ import {
   getStoredBlogLocalePreference,
   resolveBlogLocalePreference,
 } from '@/lib/blog-locale-preference';
-
-function normalize(value: unknown) {
-  return String(value ?? '').toLowerCase();
-}
+import type { createSearch } from '@/lib/search-match';
 
 function getOtherLocale(locale: SearchLocale): SearchLocale {
   return locale === 'th' ? 'en' : 'th';
-}
-
-type FuzzyMatchResult = { score: number; positions: number[] };
-
-export function fuzzyMatch(query: string, target: string): FuzzyMatchResult | null {
-  const q = normalize(query);
-  const t = normalize(target);
-  if (!q || !t) return null;
-
-  let ti = 0;
-  const positions: number[] = [];
-  for (let qi = 0; qi < q.length; qi++) {
-    const ch = q[qi];
-    if (ch === undefined) continue;
-    const idx = t.indexOf(ch, ti);
-    if (idx === -1) return null;
-    positions.push(idx);
-    ti = idx + 1;
-  }
-
-  const start = positions[0];
-  const end = positions[positions.length - 1];
-  if (start === undefined || end === undefined) return null;
-  const span = Math.max(1, end - start + 1);
-  const density = q.length / span;
-  let maxRun = 1;
-  let run = 1;
-  for (let i = 1; i < positions.length; i++) {
-    const current = positions[i];
-    const previous = positions[i - 1];
-    if (current !== undefined && previous !== undefined && current === previous + 1) {
-      run++;
-      if (run > maxRun) maxRun = run;
-    } else {
-      run = 1;
-    }
-  }
-  const earlyBonus = 1 / (1 + start);
-  const runBonus = 1 + maxRun / 10;
-  const score = q.length * (1 + density * 2) * runBonus * earlyBonus;
-  return { score, positions };
 }
 
 export type MatchResult = {
@@ -61,52 +17,6 @@ export type MatchResult = {
   score: number;
   titlePositions: number[] | undefined;
 };
-
-type SearchableContent = {
-  title: string;
-  description?: string | undefined;
-  tags?: string[] | undefined;
-  extra?: SearchItem['extra'];
-};
-
-function scoreSearchContent(content: SearchableContent, query: string) {
-  const isHashtag = query.startsWith('#');
-  const cleanQuery = isHashtag ? query.slice(1).trim() : query;
-
-  if (isHashtag && cleanQuery) {
-    const normalizedQuery = cleanQuery.toLowerCase();
-    const matchingTags = (content.tags ?? []).filter(t =>
-      t.toLowerCase().includes(normalizedQuery)
-    );
-    if (matchingTags.length > 0) {
-      const isExact = matchingTags.some(t => t.toLowerCase() === normalizedQuery);
-      const score = isExact ? 500 : 200;
-      return { score, titlePositions: undefined };
-    }
-    return null;
-  }
-
-  const fields: { text: string; weight: number; key: 'title' | 'desc' | 'tags' | 'extra' }[] = [
-    { text: content.title, weight: 3, key: 'title' },
-    { text: content.description ?? '', weight: 1.4, key: 'desc' },
-    { text: (content.tags ?? []).join(' '), weight: 1.2, key: 'tags' },
-    { text: Object.values(content.extra ?? {}).join(' '), weight: 1, key: 'extra' },
-  ];
-
-  let bestScore = 0;
-  let titlePositions: number[] | undefined = undefined;
-  for (const field of fields) {
-    const result = fuzzyMatch(query, field.text);
-    if (!result) continue;
-    const weighted = result.score * field.weight;
-    if (weighted > bestScore) {
-      bestScore = weighted;
-      titlePositions = field.key === 'title' ? result.positions : undefined;
-    }
-  }
-
-  return bestScore > 0 ? { score: bestScore, titlePositions } : null;
-}
 
 export function resolveSearchItem(
   item: SearchItem,
@@ -141,7 +51,7 @@ export function resolveSearchItem(
 
 export function scoreItem(
   item: SearchItem,
-  query: string,
+  match: ReturnType<typeof createSearch>['match'],
   activeLocale: SearchLocale
 ): MatchResult | null {
   // Prefer a matching translation within each record, then compare records by relevance.
@@ -149,7 +59,7 @@ export function scoreItem(
   for (const locale of locales) {
     if (item.locales && !item.locales[locale]) continue;
     const variant = resolveSearchItem(item, locale, activeLocale);
-    const scored = scoreSearchContent(variant, query);
+    const scored = match(variant);
     if (scored) return { item: variant, ...scored };
   }
   return null;

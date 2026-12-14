@@ -1,3 +1,4 @@
+import { createSearch } from './search-match.ts';
 import { getAllSeries, type SeriesPost } from './series.ts';
 /** Compact, framework-independent metadata for static listing interactions. */
 export interface ListingItem {
@@ -105,13 +106,18 @@ export function filterListing(
   state: ListingState,
   minQueryLength = 1
 ) {
-  const query = state.q.trim().toLowerCase();
+  const query = state.q.trim();
+  const match = query.length >= minQueryLength ? createSearch(query).match : null;
   const tags = state.tags.filter(Boolean);
   return items.filter(
     item =>
-      (query.length < minQueryLength ||
-        item.search.includes(query) ||
-        item.tags.some(tag => tag.toLowerCase().includes(query))) &&
+      (!match ||
+        match({
+          title: item.title,
+          description: item.search,
+          tags: item.tags,
+          extra: item.fields,
+        })) &&
       (!tags.length || item.tags.some(tag => tags.includes(tag))) &&
       Object.entries(state.filters).every(
         ([key, values]) => !values.length || values.includes(item.fields[key] ?? '')
@@ -145,11 +151,12 @@ export function archiveTopics(
   const all = Object.entries(listingTagCounts(items))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([tag]) => tag);
-  const term = query.trim().toLowerCase();
+  const term = query.trim();
+  const { matchTag } = createSearch(term);
   const popular = new Set([...all.slice(0, 7), ...state.tags]);
   const visible =
     term || expanded
-      ? all.filter(tag => tag.toLowerCase().includes(term)).sort((a, b) => a.localeCompare(b))
+      ? all.filter(tag => !term || matchTag(tag)).sort((a, b) => a.localeCompare(b))
       : [...popular];
   return {
     total: base.length,

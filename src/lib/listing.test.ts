@@ -218,3 +218,17 @@ test('old talk links keep the venue and audience after cleanup', () => {
     audience: ['SiData+ Journal Club'],
   });
 });
+
+test('fuzzy search spans archive metadata and tags while respecting filters and counts', () => {
+  const state = readListingState(new URL('https://example.com/?q=web+frontned&year=2026'));
+  assert.deepEqual(
+    selectListing(items, state).map(item => item.id),
+    ['c']
+  );
+  assert.equal(archiveTopics(items, state, 2).total, 1);
+  state.q = '#AI';
+  assert.deepEqual(
+    selectListing(items, state).map(item => item.id),
+    ['b', 'c']
+  );
+});

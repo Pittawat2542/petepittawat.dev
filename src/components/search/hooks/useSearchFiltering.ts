@@ -3,6 +3,7 @@
  * Follows Single Responsibility Principle (SRP)
  */
 
+import { createSearch } from '@/lib/search-match';
 import { useMemo } from 'react';
 import { resolveSearchItem, scoreItem, type MatchResult } from '../utils';
 import type { AugmentedSearchItem, SearchItem, SearchItemType, SearchLocale } from '../types';
@@ -20,9 +21,10 @@ export function useSearchFiltering(
       return items.map(item => resolveSearchItem(item, activeLocale));
     }
 
+    const { match } = createSearch(trimmed);
     const matches: MatchResult[] = [];
     for (const item of items) {
-      const result = scoreItem(item, trimmed, activeLocale);
+      const result = scoreItem(item, match, activeLocale);
       if (result) matches.push(result);
     }
 
@@ -58,7 +60,8 @@ export function useSearchFiltering(
 
   const tagSuggestions = useMemo(() => {
     if (!trimmed.startsWith('#')) return [];
-    const term = trimmed.slice(1).trim().toLowerCase();
+    const term = trimmed.slice(1).trim();
+    const { matchTag } = createSearch(trimmed);
     const candidates = term
       ? filtered
       : items
@@ -69,7 +72,7 @@ export function useSearchFiltering(
       for (const tag of item.tags ?? []) {
         const name = tag.trim();
         if (!name) continue;
-        if (!name.toLowerCase().includes(term)) continue;
+        if (term && !matchTag(name)) continue;
         counts.set(name, (counts.get(name) ?? 0) + 1);
       }
     }
