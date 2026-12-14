@@ -46,3 +46,8 @@ test('explicit theme owns scripted cover artwork', async t => {
     () => !document.querySelector('.card-cover img').currentSrc.endsWith('.light.webp')
   );
 });
+test('error page omits canonical URL and requests no indexing', async t => {
+  const page = await open(t, '/404.html');
+  assert.equal(await page.locator('link[rel=canonical]').count(), 0);
+  assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
+});

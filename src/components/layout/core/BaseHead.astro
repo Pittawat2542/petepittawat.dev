@@ -27,6 +27,7 @@ interface Props {
   tags?: string[] | undefined;
 }
 
+const errorPage = Astro.response.status === 404 || Astro.url.pathname === '/404/';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const brandColor = '#2c61ce';
 const {
@@ -98,11 +99,19 @@ const websiteSchema = {
 <!-- Performance optimizations -->
 <meta
   name="robots"
-  content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  content={
+    errorPage
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  }
 />
 <meta
   name="googlebot"
-  content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  content={
+    errorPage
+      ? 'noindex, follow'
+      : 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1'
+  }
 />
 <meta name="format-detection" content="telephone=no" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -112,7 +121,7 @@ const websiteSchema = {
 <meta name="color-scheme" content="dark" />
 
 <!-- Canonical URL & hreflang -->
-<link rel="canonical" href={canonicalURL} />
+{!errorPage && <link rel="canonical" href={canonicalURL} />}
 {hreflangLinks.length > 0 && (
   <>
     {hreflangLinks.map(link => (
