@@ -292,16 +292,14 @@ function Browser({
           <section className="component-parts">
             <h2>Composition and examples</h2>
             {entry.subcomponents.map(part => (
-              <details
-                key={part.id}
-                open={entry.id === 'Select' || entry.id === 'SearchModal' ? true : undefined}
-              >
+              <details key={part.id} open={entry.expandParts}>
                 <summary>{part.title ?? part.id}</summary>
                 <div id={part.id}>
                   <Preview
                     entry={{
                       kind: 'components',
                       category: entry.category,
+                      ...(entry.preview === 'card' ? { preview: entry.preview } : {}),
                       id: part.id,
                       title: part.title ?? part.id,
                       before: part.before,

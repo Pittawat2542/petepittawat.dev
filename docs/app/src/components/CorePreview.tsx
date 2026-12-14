@@ -117,7 +117,6 @@ function ButtonExamples() {
   );
 }
 
-export const coreIds = ['Button', 'Badge', 'BrandIcon', 'Separator', 'Tooltip', 'ItemList'];
 export function CorePreview({
   id,
   before,

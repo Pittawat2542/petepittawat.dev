@@ -34,6 +34,8 @@ export type Entry = {
   subcomponents?: { id: string; title?: string; source?: string; before: string; after: string }[];
   path?: string;
   previewWidth?: number;
+  preview?: string;
+  expandParts?: boolean;
   galleryWidth?: number;
   desktop?: number;
   mobile?: number;

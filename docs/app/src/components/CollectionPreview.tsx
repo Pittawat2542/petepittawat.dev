@@ -1,3 +1,4 @@
+import { artworkMedia } from '../artwork';
 import { Picker } from './PreviewControls';
 import { Button } from '@/components/ui/navigation/Button';
 import { useEffect, useRef, useState } from 'react';
@@ -18,7 +19,7 @@ export function CollectionPreview({ sample, dark }: { sample: string; dark: bool
   const [state, setState] = useState('Rest');
   const [art, setArt] = useState(true);
   // Override the system media query for the card and its dialog cover.
-  const card = cards[kind]?.replaceAll('(prefers-color-scheme: light)', dark ? 'not all' : 'all');
+  const card = cards[kind]?.replaceAll('(prefers-color-scheme: light)', artworkMedia(dark));
   const root = useRef<HTMLDivElement>(null);
   const item = useRef<HTMLDivElement>(null);
   useEffect(() => {

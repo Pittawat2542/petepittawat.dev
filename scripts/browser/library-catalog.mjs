@@ -439,3 +439,12 @@ test('approved form, archive, footer and search decisions link to the interactiv
     );
   }
 });
+
+test('Thai long-form fixture renders real MDX, figures and outline anchors', () => {
+  const html = readFileSync(dist + '/preview/thai-article/index.html', 'utf8');
+  assert.ok((html.match(/<figure\b/g) ?? []).length >= 5);
+  assert.ok((html.match(/<p>/g) ?? []).length >= 20);
+  const headings = Array.from(html.matchAll(/<h2 id="([^"]+)"/g), match => match[1]);
+  assert.ok(headings.length >= 5);
+  for (const id of headings) assert.ok(html.includes('data-heading-id="' + id + '"'));
+});

@@ -1,0 +1,28 @@
+---
+import {
+  Content,
+  frontmatter,
+  getHeadings,
+} from '@/content/blog/th/the-common-language-of-knowledge.mdx';
+import ArticleReading from '@/components/layout/blog-post/ArticleReading.astro';
+import ReadingProgressBar from '@/components/layout/core/ReadingProgressBar.astro';
+import '@/styles/global.css';
+import '../../base.css';
+---
+
+<html lang="th" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{frontmatter.title}</title>
+  </head>
+  <body>
+    <main id="main-content" class="page-shell">
+      <ReadingProgressBar lang="th" />
+      <h1>{frontmatter.title}</h1>
+      <ArticleReading lang="th" excerpt={frontmatter.excerpt} headings={getHeadings()}>
+        <Content />
+      </ArticleReading>
+    </main>
+  </body>
+</html>

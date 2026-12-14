@@ -45,7 +45,7 @@ const suggestions = getSuggestedReading(posts, current);
 ---
 
 <main id="main-content" class="page-shell">
-  {!external && <ReadingProgressBar />}
+  {!external && <ReadingProgressBar lang={lang} />}
   <ArticleHero
     title={data.title}
     lead={data.lead}
@@ -81,11 +81,10 @@ const suggestions = getSuggestedReading(posts, current);
   <RelatedPosts {suggestions} {lang} />
 </main>
 
-<script is:inline>
-  for (const image of document.querySelectorAll('.article-related-list img')) {
-    const source = image.parentElement.querySelector('source');
-    if (source)
-      source.media = document.documentElement.classList.contains('light') ? 'all' : 'not all';
-    image.loading = 'eager';
+<script>
+  import { syncArtwork } from '../artwork';
+  for (const list of document.querySelectorAll('.article-related-list')) {
+    syncArtwork(list);
+    for (const image of list.querySelectorAll('img')) image.loading = 'eager';
   }
 </script>

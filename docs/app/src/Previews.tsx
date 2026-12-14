@@ -10,7 +10,7 @@ import { CollectionPreview } from './components/CollectionPreview';
 import { BlogCardPreview } from './components/BlogCardPreview';
 import { DialogPreview } from './components/DialogPreview';
 import { componentParents } from './catalog';
-import { CorePreview, coreIds } from './components/CorePreview';
+import { CorePreview } from './components/CorePreview';
 import { CardPreview } from './components/CardPreview';
 import { bindMark } from './components/examples.js';
 import {
@@ -192,9 +192,9 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
             />
           </div>
         </div>
-      ) : coreIds.includes(entry.id) ? (
+      ) : entry.preview === 'core' ? (
         <CorePreview key={entry.id} id={entry.id} before={sample ?? ''} detail={Boolean(detail)} />
-      ) : ['Card', 'BasicCard', 'FeaturedCard', 'CardDetailsTemplate'].includes(entry.id) ? (
+      ) : entry.preview === 'card' ? (
         <CardPreview
           key={entry.id}
           root={root}
@@ -235,9 +235,7 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
           dark={state.dark}
           toolbarOnly={entry.id === 'ArchiveToolbar'}
         />
-      ) : detail &&
-        sample &&
-        ['CollectionCard', 'ProjectCard', 'TalkCard', 'PublicationCard'].includes(entry.id) ? (
+      ) : detail && sample && entry.preview === 'collection' ? (
         <CollectionPreview key={entry.id} sample={sample} dark={state.dark} />
       ) : detail && entry.id === 'BlogCard' && sample ? (
         <BlogCardPreview sample={sample} dark={state.dark} />

@@ -1,3 +1,4 @@
+import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
@@ -19,7 +20,7 @@ export default defineConfig({
     '/blog/the-common-language-of-knowledge/': '/screens/article/',
     '/th/blog/the-common-language-of-knowledge/': '/screens/thai/',
   },
-  integrations: [react()],
+  integrations: [mdx(), react()],
   server: { host: '127.0.0.1', port: 4322 },
   devToolbar: { enabled: false },
   vite: { plugins:[tailwindcss()], resolve: { alias: { '@': fileURLToPath(new URL('../../src', import.meta.url)) } }, server: { fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] } } },

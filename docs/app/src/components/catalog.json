@@ -1,6 +1,7 @@
 [
   {
     "id": "Button",
+    "preview": "core",
     "title": "Button",
     "category": "Core UI",
     "source": "src/components/ui/navigation/Button.tsx",
@@ -10,6 +11,7 @@
   },
   {
     "id": "Badge",
+    "preview": "core",
     "title": "Badge",
     "category": "Core UI",
     "source": "src/components/ui/core/badge.tsx",
@@ -27,6 +29,7 @@
   },
   {
     "id": "ItemList",
+    "preview": "core",
     "title": "Item list",
     "category": "Core UI",
     "source": "src/components/ui/core/ItemList.tsx",
@@ -45,6 +48,7 @@
   },
   {
     "id": "Tooltip",
+    "preview": "core",
     "title": "Tooltip",
     "category": "Core UI",
     "source": "src/components/ui/core/tooltip.tsx",
@@ -78,6 +82,7 @@
   },
   {
     "id": "Select",
+    "expandParts": true,
     "title": "Select",
     "category": "Forms",
     "source": "src/pages/tags/index.astro",
@@ -179,6 +184,7 @@
   },
   {
     "id": "SearchModal",
+    "expandParts": true,
     "title": "SearchModal",
     "category": "Search",
     "source": "src/components/search/SearchModal.tsx",
@@ -205,6 +211,7 @@
   },
   {
     "id": "Separator",
+    "preview": "core",
     "title": "Separator",
     "category": "Core UI",
     "source": "src/components/ui/core/separator.tsx",
@@ -214,6 +221,7 @@
   },
   {
     "id": "BrandIcon",
+    "preview": "core",
     "title": "BrandIcon",
     "category": "Core UI",
     "source": "src/components/ui/icons/BrandIcon.tsx",
@@ -251,6 +259,7 @@
   },
   {
     "id": "Card",
+    "preview": "card",
     "title": "Card",
     "category": "Cards",
     "source": "src/components/ui/cards/MediaContentCard.tsx",
@@ -301,6 +310,7 @@
   },
   {
     "id": "CollectionCard",
+    "preview": "collection",
     "title": "Collection card",
     "category": "Cards",
     "source": "src/components/ui/cards/CollectionCard.tsx",
@@ -310,6 +320,7 @@
   },
   {
     "id": "ProjectCard",
+    "preview": "collection",
     "title": "Project card",
     "category": "Cards",
     "source": "src/components/ui/cards/ProjectCard.tsx",
@@ -319,6 +330,7 @@
   },
   {
     "id": "TalkCard",
+    "preview": "collection",
     "title": "Talk card",
     "category": "Cards",
     "source": "src/components/ui/cards/TalkCard.tsx",
@@ -328,6 +340,7 @@
   },
   {
     "id": "PublicationCard",
+    "preview": "collection",
     "title": "Publication card",
     "category": "Cards",
     "source": "src/components/ui/publication/PublicationCard.tsx",

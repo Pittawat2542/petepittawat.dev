@@ -1,3 +1,4 @@
+import { syncArtwork } from '../artwork';
 import { Picker } from './PreviewControls';
 import { useState } from 'react';
 import { BlogCard } from '@/components/ui/cards/BlogCard';
@@ -42,8 +43,7 @@ export function BlogCardPreview({ dark, sample }: { dark: boolean; sample: strin
           // The library theme is independent of the public site.
           const link = list?.querySelector('a');
           if (!link) return;
-          const source = link.querySelector('source');
-          if (source) source.media = dark ? 'not all' : 'all';
+          syncArtwork(link, dark);
           if (previewState) link.dataset.state = previewState;
         }}
       >

@@ -31,9 +31,8 @@ const items = projects.map(project => ({
       <WorkArchive title="Projects" kind="projects" items={items} />
     </main>
     <script>
-      for (const source of document.querySelectorAll<HTMLSourceElement>('picture source')) {
-        source.media = document.documentElement.classList.contains('light') ? 'all' : 'not all';
-      }
+      import { syncArtwork } from '../../artwork';
+      syncArtwork();
     </script>
   </body>
 </html>
