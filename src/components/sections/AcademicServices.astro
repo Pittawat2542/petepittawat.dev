@@ -1,4 +1,5 @@
 ---
+import { Building2 } from 'lucide-react';
 import { academicTimeline } from '@/lib/academic-service';
 import services from '@/data/services/academic.json';
 import '@/styles/components/academic-services.css';
@@ -13,7 +14,10 @@ const timeline = academicTimeline(services.sections.map(section => section.items
 
 {timeline.length > 0 && (
   <section class="academic-services mt-10" aria-labelledby="academic-service">
-    <h2 id="academic-service">{title}</h2>
+    <h2 id="academic-service">
+      <Building2 size={24} aria-hidden="true" />
+      {title}
+    </h2>
     {timeline.map(({ year, entries }) => (
       <div class="academic-services__year">
         <h3>{year}</h3>
@@ -27,7 +31,7 @@ const timeline = academicTimeline(services.sections.map(section => section.items
                 rel={url ? 'noopener noreferrer' : undefined}
               >
                 <span>
-                  {venue}
+                  <span class="academic-services__venue">{venue}</span>
                   {cycles.length > 0 && <small> · {cycles.join(', ')}</small>}
                 </span>
                 <small class:list={{ 'academic-services__chair': role === 'Area chair' }}>
