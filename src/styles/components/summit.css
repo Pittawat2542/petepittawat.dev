@@ -147,7 +147,7 @@ main:has(> #summit)::before {
 }
 .summit-art .sketch {
   position: absolute;
-  opacity: 0.82;
+  opacity: 0.22;
   transform: translate(-50%, -50%);
   width: min(var(--span), calc(0.86 * var(--edge)));
   left: max(calc(var(--edge) / 2), calc(var(--edge) - 142px));
@@ -172,12 +172,10 @@ main:has(> #summit)::before {
 #writing .summit-art .sketch {
   --span: 154px;
   top: 42%;
-  opacity: 0.64;
 }
 #activity .summit-art .sketch {
   --span: 122px;
   top: 40%;
-  opacity: 0.64;
 }
 @media (width<1248px) {
   #work .summit-art .sketch {
