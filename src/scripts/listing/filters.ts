@@ -95,7 +95,10 @@ export function createFilters(
     host.addEventListener('click', activate);
     host.addEventListener('keydown', activate);
     return () => {
-      if (update) return update();
+      if (update) {
+        update();
+        return;
+      }
       const label = requiredElement(host, '.choice-value');
       const selected = state.filters[field] ?? [];
       label.textContent = selected.length
