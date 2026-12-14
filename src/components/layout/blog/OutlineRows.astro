@@ -1,0 +1,20 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props {
+  headings: MarkdownHeading[];
+}
+const { headings } = Astro.props;
+---
+
+{headings.map(({ depth, slug, text }, index) => (
+  <li class:list={['toc-row', { 'toc-row--sub': depth === 3 }]}>
+    <a
+      href={'#' + slug}
+      class:list={['toc-link', { 'toc-link--sub': depth === 3 }]}
+      data-heading-id={slug}
+    >
+      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <span data-heading-label>{text}</span>
+    </a>
+  </li>
+))}

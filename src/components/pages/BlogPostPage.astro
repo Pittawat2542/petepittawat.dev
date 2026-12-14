@@ -27,6 +27,7 @@ const alternateLanguages = languageState.alternate
 ---
 
 <BlogPost
+  hasSuggestions={suggestions.posts.length > 0}
   {...post.data}
   slug={getBlogPostRouteSlug(post)}
   lang={post.data.lang}

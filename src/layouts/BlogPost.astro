@@ -14,6 +14,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
   headings: MarkdownHeading[];
   slug?: string;
   lang?: 'en' | 'th';
+  hasSuggestions: boolean;
   wordCount?: number;
   readingTimeMin?: number;
   languageState: BlogPostLanguageState<CollectionEntry<'blog'>>;
@@ -95,7 +96,12 @@ const schema = generateBlogPostSchema({
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </Fragment>
   <ArticleHero {title} {lead} {languageState} {tags} {pubDate} {readingTimeMin} />
-  <ArticleReading {lang} {excerpt} headings={externalUrl ? [] : headings}>
+  <ArticleReading
+    hasSuggestions={Astro.props.hasSuggestions}
+    {lang}
+    {excerpt}
+    headings={externalUrl ? [] : headings}
+  >
     <slot />
   </ArticleReading>
   <slot name="after" />

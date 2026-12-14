@@ -8,20 +8,10 @@ export function initReadingBar(root: HTMLElement) {
   const size = bar?.querySelector<HTMLButtonElement>('[data-size-toggle]');
   if (!bar || !outline || !article || !menu || !list || !label || !size) return;
   const links = Array.from(outline.querySelectorAll<HTMLAnchorElement>('a[data-heading-id]'));
-  for (const row of outline.querySelectorAll('li')) list.append(row.cloneNode(true));
+
   const targets = Array.from(list.querySelectorAll<HTMLAnchorElement>('a[data-heading-id]')).map(
     link => ({ link, heading: document.getElementById(link.dataset['headingId'] ?? '') })
   );
-  const suggested = document.querySelector('#writing-title span');
-  if (suggested) {
-    const row = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = '#writing';
-    link.className = 'toc-link';
-    link.textContent = suggested.textContent;
-    row.append(link);
-    list.append(row);
-  }
   // Legacy remote photos have no intrinsic dimensions until they load.
   // Preserve an explicit fragment jump only until the reader takes over.
   let destination: HTMLElement | null = null;
@@ -64,7 +54,9 @@ export function initReadingBar(root: HTMLElement) {
     if (index === previous) return;
     previous = index;
     label.textContent =
-      targets[index]?.link.lastElementChild?.textContent ?? targets[index]?.link.textContent ?? '';
+      targets[index]?.link.querySelector('[data-heading-label]')?.textContent ??
+      targets[index]?.link.textContent ??
+      '';
     const mark = (link: HTMLAnchorElement, active: boolean) => {
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -72,8 +64,8 @@ export function initReadingBar(root: HTMLElement) {
     targets.forEach(({ link }, i) => {
       mark(link, i === index);
     });
-    links.forEach((link, i) => {
-      mark(link, i === index - 1);
+    links.forEach(link => {
+      mark(link, link.dataset['headingId'] === targets[index]?.link.dataset['headingId']);
     });
   };
   let frame = 0;

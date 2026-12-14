@@ -54,7 +54,12 @@ const suggestions = getSuggestedReading(posts, current);
     {languageState}
     readingTimeMin={external ? undefined : estimateReadingMetrics(body).readingTimeMin}
   />
-  <ArticleReading {lang} excerpt={data.excerpt} {headings}>
+  <ArticleReading
+    hasSuggestions={suggestions.posts.length > 0}
+    {lang}
+    excerpt={data.excerpt}
+    {headings}
+  >
     {data.externalUrl ? (
       <p>
         <a href={data.externalUrl}>

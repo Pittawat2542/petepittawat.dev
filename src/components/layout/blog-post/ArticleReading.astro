@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro';
 import Callout from '@/components/content/Callout';
 import Prose from '@/components/content/Prose.astro';
+import OutlineRows from '../blog/OutlineRows.astro';
 import Toc from '@/components/layout/blog/Toc.astro';
 import { Button } from '@/components/ui/navigation/Button';
 import { ArrowUp, List, ChevronDown } from 'lucide-react';
@@ -9,6 +10,7 @@ interface Props {
   lang: 'en' | 'th';
   excerpt: string;
   headings: MarkdownHeading[];
+  hasSuggestions?: boolean;
 }
 const { lang, excerpt, headings } = Astro.props;
 const outline = headings.filter(h => h.depth === 2 || h.depth === 3);
@@ -39,6 +41,14 @@ const title = th ? 'สารบัญ' : 'Contents';
                 {th ? 'บทนำ' : 'Introduction'}
               </a>
             </li>
+            <OutlineRows headings={outline} />
+            {Astro.props.hasSuggestions && (
+              <li>
+                <a class="toc-link" href="#writing">
+                  {th ? 'บทความแนะนำ' : 'Suggested reading'}
+                </a>
+              </li>
+            )}
           </ul>
         </details>
         <Button
