@@ -3,12 +3,12 @@ import type { Language } from '@/content/blog/the-common-language-of-knowledge/d
 
 export function getStaticPaths() {
   const diagrams = import.meta.glob<(lang: Language) => string>(
-    '/src/content/blog/the-common-language-of-knowledge/*.svg.ts',
+    '../../../../content/blog/the-common-language-of-knowledge/*.svg.ts',
     { eager: true, import: 'default' }
   );
 
   return Object.entries(diagrams).flatMap(([path, render]) => {
-    const name = path.split('/').pop()!.replace('.svg.ts', '');
+    const name = path.slice(path.lastIndexOf('/') + 1, -'.svg.ts'.length);
     return (['en', 'th'] as const).map(lang => ({
       params: { lang, name },
       props: { svg: render(lang) },

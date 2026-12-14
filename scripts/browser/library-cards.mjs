@@ -286,37 +286,37 @@ test('Featured card hover highlights View details without activating it', async 
   assert.equal(reduced[3], rest[3]);
 });
 
-test('Linked card highlight eases on hover and press without moving content', async t => {
+test('Linked card lifts on hover, settles on press and respects reduced motion', async t => {
   const page = await open(t, '/components/Card/?mode=new');
   const card = page.locator('#comparison .stage.new a.card-surface');
-  const highlight = () =>
+  const position = () =>
     card.evaluate(async el => {
-      await Promise.all(
-        el.getAnimations({ subtree: true }).map(animation => animation.finished.catch(() => {}))
-      );
-      const style = getComputedStyle(el, '::before');
-      return [style.opacity, style.transitionDuration];
+      await Promise.all(el.getAnimations().map(animation => animation.finished));
+      return el.getBoundingClientRect().top;
     });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.mouse.move(1, 1);
-  const title = card.locator('.title');
-  const initial = await title.boundingBox();
-  assert.deepEqual(await highlight(), ['0', '0.24s']);
-  await title.hover();
-  assert.deepEqual(await highlight(), ['0.12', '0.24s']);
+  await card.scrollIntoViewIfNeeded();
+  const initial = await position();
+  await card.hover();
+  assert.equal(await position(), initial - 3);
   await page.mouse.down();
-  assert.deepEqual(await highlight(), ['0.24', '0.09s']);
-  assert.deepEqual(await title.boundingBox(), initial);
+  assert.equal(await position(), initial);
   await page.mouse.move(1, 1);
   await page.mouse.up();
-  assert.deepEqual(await highlight(), ['0', '0.24s']);
+  assert.equal(await position(), initial);
   await page.keyboard.press('Tab');
   await card.focus();
   assert.equal(await card.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await title.hover();
+  await card.evaluate(el => el.blur());
+  const rest = await position();
+  const shadow = () => card.evaluate(el => getComputedStyle(el).boxShadow);
+  const initialShadow = await shadow();
+  await card.hover();
   assert.equal(await card.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
-  assert.equal((await highlight())[0], '0.12');
+  assert.equal(await position(), rest);
+  assert.notEqual(await shadow(), initialShadow);
 });
 
 test('BlogCard compares three layouts with localized content, generated art and link states', async t => {
@@ -650,7 +650,8 @@ test('Preview theme selects card and dialog artwork independently of the system'
     const src = await image.evaluate(img => new URL(img.currentSrc).pathname);
     assert.match(src, /\.webp$/);
     assert.equal(src.endsWith('.light.webp'), !dark, src);
-    return src;
+    // A larger dialog can select a different resolution of the same artwork.
+    return src.replace('/cards/small/', '/cards/');
   }
   for (const kind of ['Project', 'Publication', 'Talk', 'Blog']) {
     if (kind === 'Blog') await visit(page, '/components/BlogCard/?mode=new');
@@ -663,7 +664,10 @@ test('Preview theme selects card and dialog artwork independently of the system'
       } else {
         const src = await checkCover(main.locator('.collection-card .card-cover img'), dark);
         await main.locator('.media-card__details').click();
-        assert.equal(await checkCover(page.getByRole('dialog').locator('img'), dark), src);
+        assert.equal(
+          await checkCover(page.getByRole('dialog').locator('.card-cover img'), dark),
+          src
+        );
         await page.keyboard.press('Escape');
       }
     }
@@ -678,7 +682,10 @@ test('Collection cards default to direct links with topics and cover in details'
   for (const kind of ['Project', 'Publication', 'Talk']) {
     await button(main, kind).click();
     await button(main, 'Standard').click();
-    assert.equal(await card.locator('.media-card__badges').innerText(), kind);
+    assert.ok(
+      await card.evaluate((el, name) => el.classList.contains(name + '-card'), kind.toLowerCase())
+    );
+    assert.equal(await card.locator('.media-card__badges').count(), 0);
     assert.equal(await button(main, 'Direct links').getAttribute('aria-pressed'), 'true');
     assert.equal(await card.locator('.site-tag').count(), 0);
     assert.ok(await card.locator('.collection-card__resources a:visible').count());
@@ -739,7 +746,7 @@ test('Collection cards default to direct links with topics and cover in details'
   for (const kind of ['Project', 'Publication', 'Talk']) {
     await visit(page, '/components/' + kind + 'Card/?mode=new');
     await main.getByLabel('Cover image').uncheck();
-    assert.equal(await card.locator('img').isVisible(), false);
+    assert.equal(await card.locator('.card-cover img').isVisible(), false);
     assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await card.locator('.media-card__details').click();
     await dialog.waitFor();

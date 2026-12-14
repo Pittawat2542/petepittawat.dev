@@ -97,8 +97,8 @@ test('SearchModal shares the site dialog across eight example states', async t =
   await demo.getByText('2 results').waitFor();
   await demo.getByRole('combobox', { name: 'Filters, 2 selected' }).click();
   assert.equal(await demo.getByRole('option').locator('.choice-icon svg').count(), 6);
-  await demo.getByRole('option', { name: 'All 5' }).click();
-  await demo.getByText('5 results').waitFor();
+  await demo.getByRole('option', { name: 'All 4' }).click();
+  await demo.getByText('4 results').waitFor();
   const blog = demo.getByRole('option', { name: 'Blog 1' });
   await blog.click();
   assert.equal(await blog.getAttribute('aria-selected'), 'true');
@@ -134,7 +134,7 @@ test('SearchModal shares the site dialog across eight example states', async t =
   await demo.getByRole('alert').filter({ hasText: 'Search couldn’t load' }).waitFor();
   assert.ok(await demo.getByRole('combobox', { name: 'Filters' }).isDisabled());
   await button(demo, 'Retry').click();
-  await demo.getByText('5 results').waitFor();
+  await demo.getByText('4 results').waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   const dialog = demo.getByRole('dialog');
   assert.equal(await dialog.locator('.glass-input').evaluate(el => el.offsetHeight), 46);
