@@ -1,3 +1,4 @@
+import { getAllSeries, type SeriesPost } from './series.ts';
 /** Compact, framework-independent metadata for static listing interactions. */
 export interface ListingItem {
   id: string;
@@ -13,6 +14,10 @@ export interface ListingState {
   tags: string[];
   filters: Record<string, string[]>;
   locale: 'en' | 'th';
+}
+export function listingPolicy(kind = 'results') {
+  const noun = kind === 'blog' ? 'posts' : kind;
+  return { noun, minQueryLength: kind === 'blog' ? 1 : 2, shortPlaceholder: 'Search ' + noun };
 }
 export function canResetListing(state: ListingState) {
   return (
@@ -188,39 +193,19 @@ export interface SeriesInfo {
   totalParts: number;
   seriesTitle?: string | undefined;
 }
-export function buildSeriesIndex<
-  T extends {
-    id: string;
-    data: {
-      seriesSlug?: string | undefined;
-      seriesTitle?: string | undefined;
-      seriesOrder?: number | undefined;
-      pubDate: Date;
-    };
-  },
->(posts: readonly T[]) {
-  const groups = new Map<string, T[]>();
-  for (const post of posts)
-    if (post.data.seriesSlug) {
-      const group = groups.get(post.data.seriesSlug) ?? [];
-      group.push(post);
-      groups.set(post.data.seriesSlug, group);
-    }
+export function buildSeriesIndex<T extends SeriesPost>(posts: readonly T[]) {
   const result = new Map<string, SeriesInfo>();
-  for (const group of groups.values()) {
-    group.sort((a, b) => +a.data.pubDate - +b.data.pubDate);
-    group.forEach((post, index) =>
+  for (const group of getAllSeries(posts))
+    group.posts.forEach((post, index) =>
       result.set(post.id, {
-        isPartOfSeries: Boolean(post.data.seriesTitle),
-        partNumber: post.data.seriesOrder ?? index + 1,
-        totalParts: group.length,
-        seriesTitle: post.data.seriesTitle,
+        isPartOfSeries: true,
+        partNumber: index + 1,
+        totalParts: group.totalParts,
+        seriesTitle: group.title,
       })
     );
-  }
   return result;
 }
-
 /** Accept older search links while keeping the listing's established item IDs. */
 export function listingHashTarget(id: string) {
   return id.startsWith('pub-') ? `publication-${id.slice(4)}` : id;

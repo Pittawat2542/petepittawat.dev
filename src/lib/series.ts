@@ -1,58 +1,57 @@
 import type { BlogPost } from '@/lib/content';
 
-export interface SeriesInfo {
+export interface SeriesPost {
+  id: string;
+  data: {
+    seriesSlug?: string | undefined;
+    seriesTitle?: string | undefined;
+    seriesOrder?: number | undefined;
+    seriesDescription?: string | undefined;
+    pubDate: Date;
+    lang?: string | undefined;
+  };
+}
+export interface SeriesInfo<T = BlogPost> {
   slug: string;
   title: string;
   description: string;
-  posts: BlogPost[];
+  posts: T[];
   totalParts: number;
+  updated: Date;
 }
-
-export interface SeriesNavigation {
-  current: BlogPost;
-  series: SeriesInfo;
-  previousPost: BlogPost | undefined;
-  nextPost: BlogPost | undefined;
+export interface SeriesNavigation<T = BlogPost> {
+  current: T;
+  series: SeriesInfo<T>;
+  previousPost: T | undefined;
+  nextPost: T | undefined;
 }
-
-/**
- * Get all unique series from a collection of blog posts
- */
-export function getAllSeries(posts: BlogPost[]): SeriesInfo[] {
-  const seriesMap = new Map<string, SeriesInfo>();
-
-  posts.forEach(post => {
-    const { seriesSlug, seriesTitle, seriesDescription } = post.data;
-
-    if (seriesSlug && seriesTitle) {
-      if (!seriesMap.has(seriesSlug)) {
-        seriesMap.set(seriesSlug, {
-          slug: seriesSlug,
-          title: seriesTitle,
-          description: seriesDescription ?? '',
-          posts: [],
-          totalParts: 0,
-        });
-      }
-
-      const series = seriesMap.get(seriesSlug);
-      if (series) {
-        series.posts.push(post);
-      }
-    }
-  });
-
-  // Sort posts within each series by order and update totalParts
-  seriesMap.forEach(series => {
-    series.posts.sort((a, b) => {
-      const orderA = a.data.seriesOrder ?? 0;
-      const orderB = b.data.seriesOrder ?? 0;
-      return orderA - orderB;
-    });
-    series.totalParts = series.posts.length;
-  });
-
-  return Array.from(seriesMap.values());
+export function getAllSeries<T extends SeriesPost>(posts: readonly T[]): SeriesInfo<T>[] {
+  const groups = new Map<string, SeriesInfo<T>>();
+  for (const post of posts) {
+    const { seriesSlug: slug, seriesTitle: title, seriesDescription, pubDate, lang } = post.data;
+    if (!slug || !title) continue;
+    const key = (lang ?? 'en') + '/' + slug;
+    const group = groups.get(key) ?? {
+      slug,
+      title,
+      description: seriesDescription ?? '',
+      posts: [] as T[],
+      totalParts: 0,
+      updated: pubDate,
+    };
+    group.posts.push(post);
+    group.totalParts++;
+    if (pubDate > group.updated) group.updated = pubDate;
+    groups.set(key, group);
+  }
+  for (const { posts: group } of groups.values())
+    group.sort(
+      (a, b) =>
+        (a.data.seriesOrder ?? Infinity) - (b.data.seriesOrder ?? Infinity) ||
+        +a.data.pubDate - +b.data.pubDate ||
+        a.id.localeCompare(b.id)
+    );
+  return [...groups.values()];
 }
 
 /**
@@ -66,17 +65,17 @@ export function getSeriesBySlug(posts: BlogPost[], seriesSlug: string): SeriesIn
 /**
  * Get series navigation information for a specific post
  */
-export function getSeriesNavigation(
-  posts: BlogPost[],
-  currentPost: BlogPost
-): SeriesNavigation | null {
+export function getSeriesNavigation<T extends SeriesPost>(
+  posts: readonly T[],
+  currentPost: T
+): SeriesNavigation<T> | null {
   const { seriesSlug } = currentPost.data;
 
   if (!seriesSlug) {
     return null;
   }
 
-  const series = getSeriesBySlug(posts, seriesSlug);
+  const series = getAllSeries(posts).find(s => s.posts.some(p => p.id === currentPost.id));
   if (!series) {
     return null;
   }
@@ -102,21 +101,9 @@ export function getSeriesNavigation(
  * Get the current part number of a post within its series
  */
 export function getPostPartNumber(posts: BlogPost[], post: BlogPost): number | null {
-  const { seriesSlug } = post.data;
-
-  if (!seriesSlug) {
-    return null;
-  }
-
-  const series = getSeriesBySlug(posts, seriesSlug);
-  if (!series) {
-    return null;
-  }
-
-  const index = series.posts.findIndex(p => p.id === post.id);
-  return index !== -1 ? index + 1 : null;
+  const nav = getSeriesNavigation(posts, post);
+  return nav ? nav.series.posts.findIndex(p => p.id === post.id) + 1 : null;
 }
-
 /**
  * Check if a post belongs to a series
  */

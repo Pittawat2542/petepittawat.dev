@@ -15,12 +15,14 @@
   },
   {
     "year": 2025,
+    "featuredId": "typhoon-t1",
     "title": "Typhoon T1: Open Thai Reasoning Model",
     "summary": "An open Thai reasoning model (research preview) exploring test-time reasoning strategies and instruction-following for Thai language tasks.",
     "tags": ["Large Language Models", "Reasoning", "Thai", "Open Source"],
     "links": [
-      { "label": "Paper", "href": "https://arxiv.org/abs/2502.09042" },
+      { "role": "paper", "label": "Paper", "href": "https://arxiv.org/abs/2502.09042" },
       {
+        "role": "model",
         "label": "Model",
         "href": "https://huggingface.co/scb10x/llama3.2-typhoon2-t1-3b-research-preview"
       }
@@ -69,10 +71,13 @@
   },
   {
     "year": 2025,
+    "featuredId": "themis",
     "title": "Themis",
     "summary": "Lightweight evaluation platform for LLM experiments.",
     "tags": ["LLM Evaluation", "Tooling"],
-    "links": [{ "label": "GitHub", "href": "https://github.com/Pittawat2542/themis" }],
+    "links": [
+      { "role": "repository", "label": "GitHub", "href": "https://github.com/Pittawat2542/themis" }
+    ],
     "type": "open source"
   },
   {

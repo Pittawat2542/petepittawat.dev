@@ -25,7 +25,6 @@ export function renderAuthorsBold(authors: string) {
       isLast: idx === normalized.length - 1,
     }));
   } catch {
-    // Fallback to highlightAuthorNames if available
     return [{ name: authors, isOwner: false, isLast: true }];
   }
 }

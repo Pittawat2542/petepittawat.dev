@@ -181,6 +181,7 @@
   {
     "year": 2025,
     "type": "conference",
+    "featuredId": "prior-prompt",
     "title": "Prior Prompt Engineering for Reinforcement Fine-Tuning",
     "authors": "Pittawat Taveekitworachai, Potsawee Manakul, Sarana Nutanong, and Kunat Pipatanakul",
     "venue": "The Conference on Empirical Methods in Natural Language Processing (EMNLP) 2025, Main",

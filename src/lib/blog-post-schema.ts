@@ -5,10 +5,10 @@
 import { getBlogOgImagePath } from './blog-cover/index.ts';
 import { getBlogPostPath, type BlogTranslationLocale } from './blog-translations.ts';
 import { SITE_CONFIG } from './constants.ts';
-import { socialLinks } from '../components/layout/core/footer-social-links.ts';
+import { profiles as siteProfiles } from '../data/site/profiles.ts';
 
 export function getAuthorProfiles(twitterHandle?: string) {
-  const profiles = socialLinks.map(link => link.href);
+  const profiles = siteProfiles.map<string>(link => link.href);
   const handle = twitterHandle?.trim().replace(/^@/, '');
   if (handle) profiles.push(`https://twitter.com/${handle}`);
   return profiles;

@@ -2,37 +2,13 @@ import type { ComponentType } from 'react';
 import { Home } from 'lucide-react';
 import { contentIcons } from '@/lib/content-icons';
 
-export type SearchItemType = 'blog' | 'project' | 'publication' | 'talk' | 'page';
-export type SearchLocale = 'en' | 'th';
-export type SearchItemLocale = SearchLocale;
-
-export type SearchExtra = Record<string, string | number | boolean | null | undefined>;
-
-export type SearchItemVariant = {
-  title: string;
-  description?: string | undefined;
-  localizedUrl: string;
-  tags?: string[] | undefined;
-  date?: string | number | undefined;
-  extra?: SearchExtra | undefined;
-};
-
-export type SearchItem = {
-  id: string;
-  type: SearchItemType;
-  locale: SearchItemLocale;
-  translationId?: string | undefined;
-  availableLocales: SearchLocale[];
-  title: string;
-  description?: string | undefined;
-  localizedUrl: string;
-  alternateUrl?: string | undefined;
-  tags?: string[] | undefined;
-  date?: string | number | undefined;
-  extra?: SearchExtra | undefined;
-  locales?: Partial<Record<SearchLocale, SearchItemVariant>> | undefined;
-};
-
+import {
+  searchTypes,
+  type SearchItem,
+  type SearchItemType,
+  type SearchItemLocale,
+} from '@/lib/search-contract';
+export * from '@/lib/search-contract';
 export type AugmentedSearchItem = SearchItem & {
   __titlePositions?: number[] | undefined;
   isFallback?: boolean | undefined;
@@ -45,14 +21,18 @@ export type SearchTypeMeta = {
   Icon: ComponentType<{ size?: number }>;
 };
 
-export const SEARCH_TYPE_META: SearchTypeMeta[] = [
-  { key: 'blog', label: 'Blog', Icon: contentIcons.blog },
-  { key: 'project', label: 'Projects', Icon: contentIcons.project },
-  { key: 'publication', label: 'Publications', Icon: contentIcons.publication },
-  { key: 'talk', label: 'Talks', Icon: contentIcons.talk },
-  { key: 'page', label: 'Pages', Icon: Home },
-];
-
+const labels: Record<SearchItemType, string> = {
+  blog: 'Blog',
+  project: 'Projects',
+  publication: 'Publications',
+  talk: 'Talks',
+  page: 'Pages',
+};
+export const SEARCH_TYPE_META: SearchTypeMeta[] = searchTypes.map(key => ({
+  key,
+  label: labels[key],
+  Icon: key === 'page' ? Home : contentIcons[key],
+}));
 export const SEARCH_TYPE_META_MAP = Object.fromEntries(
   SEARCH_TYPE_META.map(meta => [meta.key, meta])
 ) as Record<SearchItemType, SearchTypeMeta>;

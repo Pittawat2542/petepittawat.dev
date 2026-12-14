@@ -13,7 +13,10 @@ export function slugifyTag(s: string): string {
 export function createTagSlugMap(tags: string[]): Record<string, string> {
   const map: Record<string, string> = {};
   for (const t of tags) {
-    map[slugifyTag(t)] = t;
+    const slug = slugifyTag(t);
+    if (!slug || (Object.hasOwn(map, slug) && map[slug] !== t))
+      throw Error('Empty or ambiguous tag route: ' + t);
+    map[slug] = t;
   }
   return map;
 }

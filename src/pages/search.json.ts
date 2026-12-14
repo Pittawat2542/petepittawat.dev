@@ -7,8 +7,8 @@ import {
 } from '@/lib/blog-translations';
 import { getBlogPosts, getProjects, getPublications, getTalks } from '@/lib/content';
 import { buildPageSearchItems } from '@/lib/search-page-items';
-import { slugify } from '@/lib/slug';
-import type { SearchItem, SearchItemVariant } from '@/components/search/types';
+import { collectionMetadata } from '@/lib/collection-listing';
+import type { SearchItem, SearchItemVariant } from '@/lib/search-contract';
 
 export const prerender = true;
 
@@ -53,25 +53,15 @@ export async function GET(_context: APIContext) {
     const group = groupedBlogPosts[translationId] ?? [canonicalPost];
     const enPost = group.find(post => post.data.lang === 'en');
     const thPost = group.find(post => post.data.lang === 'th');
+    const variant = (post: typeof canonicalPost): SearchItemVariant => ({
+      title: post.data.title,
+      description: post.data.excerpt,
+      localizedUrl: getBlogPostDestination(post),
+      tags: post.data.tags,
+      date: post.data.pubDate.toISOString(),
+    });
     const locales: Partial<Record<SearchLocale, SearchItemVariant>> | undefined =
-      enPost && thPost
-        ? {
-            en: {
-              title: enPost.data.title,
-              description: enPost.data.excerpt,
-              localizedUrl: getBlogPostDestination(enPost),
-              tags: enPost.data.tags,
-              date: enPost.data.pubDate.toISOString(),
-            },
-            th: {
-              title: thPost.data.title,
-              description: thPost.data.excerpt,
-              localizedUrl: getBlogPostDestination(thPost),
-              tags: thPost.data.tags,
-              date: thPost.data.pubDate.toISOString(),
-            },
-          }
-        : undefined;
+      enPost && thPost ? { en: variant(enPost), th: variant(thPost) } : undefined;
     const alternatePost =
       canonicalPost.data.lang === 'en'
         ? thPost
@@ -85,18 +75,14 @@ export async function GET(_context: APIContext) {
       locale: canonicalPost.data.lang,
       translationId,
       availableLocales: locales ? ['en', 'th'] : [canonicalPost.data.lang],
-      title: canonicalPost.data.title,
-      description: canonicalPost.data.excerpt,
-      localizedUrl: getBlogPostDestination(canonicalPost),
+      ...variant(canonicalPost),
       alternateUrl: alternatePost ? getBlogPostDestination(alternatePost) : undefined,
-      tags: canonicalPost.data.tags,
-      date: canonicalPost.data.pubDate.toISOString(),
       locales,
     });
   }
 
   for (const project of projects) {
-    const anchor = `project-${slugify(project.title)}-${project.year}`;
+    const anchor = collectionMetadata({ kind: 'projects', item: project }).id;
     items.push(
       createEnglishItem({
         id: `project:${project.title}-${project.year}`,
@@ -112,7 +98,7 @@ export async function GET(_context: APIContext) {
   }
 
   for (const publication of publications) {
-    const anchor = `publication-${slugify(publication.title)}-${publication.year}`;
+    const anchor = collectionMetadata({ kind: 'publications', item: publication }).id;
     items.push(
       createEnglishItem({
         id: `publication:${publication.title}-${publication.year}`,
@@ -128,8 +114,7 @@ export async function GET(_context: APIContext) {
   }
 
   for (const talk of talks) {
-    const year = talk.date.getFullYear();
-    const anchor = `talk-${slugify(talk.title)}-${year}`;
+    const anchor = collectionMetadata({ kind: 'talks', item: talk }).id;
     items.push(
       createEnglishItem({
         id: `talk:${talk.title}-${talk.date.toISOString()}`,

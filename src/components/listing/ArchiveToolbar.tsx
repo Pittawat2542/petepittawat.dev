@@ -1,3 +1,4 @@
+import { listingPolicy } from '@/lib/listing';
 import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import ArchiveSelect from './ArchiveSelect';
@@ -26,7 +27,7 @@ export default function ArchiveToolbar({
   initialTags?: readonly string[];
   placeholder: string;
 }) {
-  const noun = kind === 'blog' ? 'posts' : kind;
+  const { noun } = listingPolicy(kind);
   return (
     <div data-listing-toolbar className="archive-toolbar">
       <div className="archive-switches">

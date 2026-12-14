@@ -1,4 +1,4 @@
-import type { SearchItem } from '@/components/search/types';
+import { searchTypes, type SearchItem } from '@/lib/search-contract';
 function validVariant(item: Partial<SearchItem> | null) {
   return (
     !!item &&
@@ -13,7 +13,7 @@ function validItem(item: SearchItem) {
   return (
     validVariant(item) &&
     typeof item.id === 'string' &&
-    ['project', 'publication', 'talk', 'page', 'blog'].includes(item.type) &&
+    searchTypes.includes(item.type) &&
     ['en', 'th'].includes(item.locale) &&
     Array.isArray(item.availableLocales) &&
     item.availableLocales.every(locale => locale === 'en' || locale === 'th') &&

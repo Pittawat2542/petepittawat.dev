@@ -1,4 +1,9 @@
 ---
+import {
+  getCardVisualPath,
+  resolveCardVisualSpec,
+  toProjectCardVisualInput,
+} from '@/lib/card-visual';
 import WorkMark from './summit/WorkMark.astro';
 import HomeSection from './HomeSection.astro';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
@@ -10,12 +15,12 @@ interface Props {
   publications: Publication[];
 }
 const { th, projects, publications } = Astro.props;
-const typhoon = projects.find(p => p.title.startsWith('Typhoon T1:'));
-const themis = projects.find(p => p.title === 'Themis');
-const prior = publications.find(p => p.title.startsWith('Prior Prompt Engineering'));
-const model = typhoon?.links.find(link => link.label === 'Model');
-const paper = typhoon?.links.find(link => link.label === 'Paper');
-const repository = themis?.links.find(link => link.label === 'GitHub');
+const typhoon = projects.find(p => p.featuredId === 'typhoon-t1');
+const themis = projects.find(p => p.featuredId === 'themis');
+const prior = publications.find(p => p.featuredId === 'prior-prompt');
+const model = typhoon?.links.find(link => link.role === 'model');
+const paper = typhoon?.links.find(link => link.role === 'paper');
+const repository = themis?.links.find(link => link.role === 'repository');
 if (!typhoon || !themis || !prior?.url || !model || !paper || !repository)
   throw new Error('Missing selected work or link in project/publication collections');
 const publication = { label: 'Paper', href: prior.url };
@@ -48,7 +53,7 @@ const works = [
     year: themis.year,
   },
 ];
-const cover = '/visual/cards/projects/2025-typhoon-t1-open-thai-reasoning-model';
+const cover = resolveCardVisualSpec(toProjectCardVisualInput(typhoon));
 ---
 
 <HomeSection
@@ -64,8 +69,14 @@ const cover = '/visual/cards/projects/2025-typhoon-t1-open-thai-reasoning-model'
       <article>
         {i === 0 && (
           <div class="cover">
-            <img src={cover + '.webp'} alt="" loading="lazy" width="1200" height="630" />
-            <img src={cover + '.light.webp'} alt="" loading="lazy" width="1200" height="630" />
+            <img src={getCardVisualPath(cover)} alt="" loading="lazy" width="1200" height="630" />
+            <img
+              src={getCardVisualPath(cover, 'light')}
+              alt=""
+              loading="lazy"
+              width="1200"
+              height="630"
+            />
           </div>
         )}
         <div class="copy">

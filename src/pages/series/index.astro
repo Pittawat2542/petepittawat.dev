@@ -25,11 +25,7 @@ const allPosts = getPreferredBlogPosts(
 const allSeries = getAllSeries(allPosts);
 
 // Sort series by the most recent post date
-allSeries.sort((a, b) => {
-  const latestA = Math.max(...a.posts.map(p => p.data.pubDate.valueOf()));
-  const latestB = Math.max(...b.posts.map(p => p.data.pubDate.valueOf()));
-  return latestB - latestA;
-});
+allSeries.sort((a, b) => +b.updated - +a.updated);
 ---
 
 <BaseLayout
@@ -62,7 +58,7 @@ allSeries.sort((a, b) => {
         {allSeries.length > 0 ? (
           allSeries.map(series => {
             const firstPost = series.posts[0];
-            const lastPost = series.posts[series.posts.length - 1];
+
             const totalReadingTime = series.posts.reduce(
               (total, post) => total + estimateReadingMetrics(post.body || '').readingTimeMin,
               0
@@ -78,7 +74,7 @@ allSeries.sort((a, b) => {
                     </Badge>
                     <span>~{totalReadingTime} min total</span>
                     <span>
-                      Updated {lastPost && <FormattedDate date={lastPost.data.pubDate} />}
+                      Updated <FormattedDate date={series.updated} />
                     </span>
                   </div>
                 </header>

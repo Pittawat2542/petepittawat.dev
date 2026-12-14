@@ -104,6 +104,7 @@ const publicationArtifactSchema = z.object({
 });
 
 const publicationSchema = z.object({
+  featuredId: z.string().optional(),
   year: z.number(),
   type: z.string(),
   title: z.string(),
@@ -116,11 +117,16 @@ const publicationSchema = z.object({
 });
 
 const projectLinkSchema = z.object({
+  role: z
+    .string()
+    .regex(/^(paper|model|repository)$/)
+    .optional(),
   label: z.string(),
   href: z.string().min(1),
 });
 
 const projectSchema = z.object({
+  featuredId: z.string().optional(),
   year: z.number(),
   title: z.string(),
   summary: z.string(),

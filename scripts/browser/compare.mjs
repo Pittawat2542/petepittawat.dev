@@ -42,7 +42,7 @@ async function capture(origin, route, width, theme, state, path) {
     await page.locator('main').waitFor();
     await page.addStyleTag({
       content:
-        '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}',
+        '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}.skip-link:not(:focus){visibility:hidden}',
     });
     if (state === 'search') {
       await page.locator('#navbar-search').click();

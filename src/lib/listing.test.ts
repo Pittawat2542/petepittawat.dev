@@ -118,7 +118,7 @@ test('series index honors explicit orders and computes date-based fallback', () 
     },
   ];
   const index = buildSeriesIndex(posts);
-  assert.equal(index.get('early')?.partNumber, 4);
+  assert.equal(index.get('early')?.partNumber, 1);
   assert.equal(index.get('late')?.partNumber, 2);
   assert.equal(index.get('late')?.totalParts, 2);
   assert.equal(posts[0]?.id, 'late');

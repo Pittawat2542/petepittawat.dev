@@ -1,3 +1,4 @@
+import { searchTypes } from '@/lib/search-contract';
 import type { AugmentedSearchItem, SearchItem, SearchItemType, SearchLocale } from './types';
 import type { ReactNode } from 'react';
 import { getLangFromPathname } from '@/i18n/utils';
@@ -209,7 +210,7 @@ export function buildHref(item: AugmentedSearchItem) {
 }
 
 export function ensureAllTypes(): Set<SearchItemType> {
-  return new Set<SearchItemType>(['blog', 'project', 'publication', 'talk', 'page']);
+  return new Set<SearchItemType>(searchTypes);
 }
 
 export function getActiveSearchLocale() {

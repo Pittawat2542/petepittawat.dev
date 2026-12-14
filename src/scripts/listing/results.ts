@@ -1,5 +1,5 @@
 import { updateCardPresentation } from '@/components/ui/cards/cardPresentation';
-import { selectListing, type ListingItem, type ListingState } from '@/lib/listing';
+import { listingPolicy, selectListing, type ListingItem, type ListingState } from '@/lib/listing';
 import { requiredData, requiredElement } from './dom';
 
 // Each locale has its own card nodes. Rebuild this index only when the fragment changes.
@@ -14,7 +14,7 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
     nodes.set(meta.id, node);
     return meta;
   });
-  const minQueryLength = root.dataset['kind'] === 'blog' ? 1 : 2;
+  const { noun, minQueryLength } = listingPolicy(root.dataset['kind']);
 
   function render(state: ListingState) {
     const matches = selectListing(items, state, minQueryLength);
@@ -44,7 +44,7 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
     });
     featured.hidden = !showLead;
     empty.hidden = Boolean(matches.length);
-    const noun = root.dataset['kind'] === 'blog' ? 'posts' : (root.dataset['kind'] ?? 'results');
+
     count.textContent = matches.length + ' ' + (matches.length === 1 ? noun.slice(0, -1) : noun);
   }
 

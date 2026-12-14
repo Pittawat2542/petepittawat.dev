@@ -1,3 +1,4 @@
+import { listingPolicy } from '@/lib/listing';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   archiveTopics,
@@ -22,12 +23,12 @@ export function createFilters(
   const toggle = requiredElement(root, '[data-toggle-filters]');
   const more = requiredElement(root, '[data-more-topics]');
   let expanded = false;
-  const noun = kind === 'blog' ? 'posts' : kind;
+  const { noun, minQueryLength, shortPlaceholder } = listingPolicy(kind);
   const placeholder = input.placeholder;
   new ResizeObserver(([entry]) => {
     if (!entry) return;
     const width = entry.contentRect.width;
-    const short = 'Search ' + noun;
+    const short = shortPlaceholder;
     input.placeholder = [placeholder, short].find(text => text.length * 8 <= width) ?? 'Search';
   }).observe(input);
   const topics = requiredElement(root, '[data-topics]');
@@ -113,7 +114,7 @@ export function createFilters(
       total,
       topics: matches,
       expandable,
-    } = archiveTopics(items, state, kind === 'blog' ? 1 : 2, topicQuery.value, expanded);
+    } = archiveTopics(items, state, minQueryLength, topicQuery.value, expanded);
     const searching = !!topicQuery.value.trim();
     const rows = searching ? matches : [{ tag: '', count: total }, ...matches];
     requiredElement(root, '[data-no-topics]').hidden = rows.length > 0;

@@ -27,7 +27,7 @@ function violationsFor(source: string) {
   for (const match of source
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .matchAll(/(?:^|[\s;{])(?:font-size|fontSize|font)\s*:\s*([^;}\n]+)/gm)) {
-    const value = match[1]!.trim().replace(/^['"`]|['"`],?$/g, '');
+    const value = (match[1] ?? '').trim().replace(/^['"`]|['"`],?$/g, '');
     if (value === 'inherit' || /^(?:\d+ )?\d*\.?\d+em(?:\/|$)/.test(value)) continue;
     const tokens = [...value.matchAll(/var\((--[\w-]+)/g)].map(m => m[1]);
     if (

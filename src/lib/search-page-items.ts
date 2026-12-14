@@ -1,4 +1,4 @@
-import type { SearchItem } from '../components/search/types.ts';
+import type { SearchItem } from './search-contract.ts';
 import type { SiteCopy } from '../data/site/copy.ts';
 
 export function buildPageSearchItems(copy: SiteCopy): SearchItem[] {

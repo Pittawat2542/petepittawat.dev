@@ -77,6 +77,8 @@ export function buildCollectionListing(input: CollectionListingInput) {
             item,
             meta: collectionMetadata({ kind: 'talks', item }),
           }));
+  if (new Set(entries.map(entry => entry.meta.id)).size !== entries.length)
+    throw Error('Duplicate ' + input.kind + ' anchor');
   return entries.sort(
     (a, b) => b.meta.date - a.meta.date || a.meta.title.localeCompare(b.meta.title)
   );

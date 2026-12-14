@@ -1,4 +1,3 @@
-import type { BlogPost } from './content.ts';
 import { getSeriesNavigation } from './series.ts';
 
 export type SuggestedReadingMode = 'series-led' | 'topic-led';
@@ -71,8 +70,7 @@ export function createReadingIndex<T extends RecommendedPost>(posts: T[]) {
     const seen = new Set([key(current)]);
     const source = entries.find(entry => entry.post.id === current.id) ?? features(current);
     const next = current.data.seriesSlug
-      ? (getSeriesNavigation(posts as unknown as BlogPost[], current as unknown as BlogPost)
-          ?.nextPost as T | undefined)
+      ? getSeriesNavigation(posts, current)?.nextPost
       : undefined;
     if (limit > 0 && next && !seen.has(key(next))) {
       selected.push(next);
