@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, BookOpen, Code2, Cpu, Database, FileText, Globe, Video } from 'lucide-react';
 import { resolveCardVisualSpec, type CardVisualInput } from '@/lib/card-visual';
-import { Badge } from '../core/badge';
 import { ItemList } from '../core/ItemList';
 import { ResourceIcon } from '../icons/ResourceIcon';
 import { Button } from '../navigation/Button';
@@ -88,7 +87,6 @@ export default function CollectionCard({
           <Cover spec={cover} priority={featured} />
         </div>
       }
-      mediaBadges={<Badge>{kind}</Badge>}
       footer={
         <>
           {resources.length > 0 && (
