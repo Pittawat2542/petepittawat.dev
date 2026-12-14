@@ -58,7 +58,9 @@ test('navbar highlights only the current link and remembers the visitor theme', 
   const [fill, radius, rule] = await style(active);
   assert.equal(radius, '0px');
   assert.match(rule, /44, 97, 206/);
-  assert.deepEqual(await style(links.nth(1)), [fill, '0px', 'none']);
+  const hoverFill = 'rgba(248, 252, 255, 0.9)';
+  assert.notEqual(fill, hoverFill);
+  assert.deepEqual(await style(links.nth(1)), [hoverFill, '0px', 'none']);
   assert.equal(
     (await active.boundingBox()).height,
     (await page.locator('#site-nav').boundingBox()).height

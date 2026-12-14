@@ -1,8 +1,10 @@
 import { existsSync } from 'node:fs';
 import { before, after } from 'node:test';
 import { preview } from 'astro';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 export function launch() {
+  if (process.env.SITE_BROWSER === 'firefox') return firefox.launch();
+  if (process.env.SITE_BROWSER === 'webkit') return webkit.launch();
   return chromium.launch(
     existsSync(chromium.executablePath()) || process.env.CI ? {} : { channel: 'chrome' }
   );

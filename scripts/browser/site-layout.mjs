@@ -440,7 +440,7 @@ test('article lightbox fills a phone, keeps the original image and dismisses on 
   const image = dialog.locator('img');
   await image.evaluate(el => el.decode());
   assert.equal(await image.getAttribute('src'), new URL(src, page.url()).href);
-  assert.equal((await image.boundingBox()).width, 390);
+  assert.equal(Math.round((await image.boundingBox()).width), 390);
   await page.mouse.click(20, 90);
   await dialog.waitFor({ state: 'detached' });
   await page.locator('.mdx-figure__link:focus').waitFor();
@@ -481,8 +481,8 @@ test('collection cards offer direct links and show tags and resource icons in de
         .count()
     );
     assert.equal(
-      await dialog.locator('img').getAttribute('src'),
-      await card.locator('img').getAttribute('src')
+      await dialog.locator('.card-cover img').getAttribute('src'),
+      await card.locator('.card-cover img').getAttribute('src')
     );
     const destinations = await dialog
       .locator('footer a')

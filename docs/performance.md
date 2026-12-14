@@ -10,8 +10,8 @@ English blog cards are present in the HTML. Thai cards use one shared fragment w
 
 - Less than 20 KiB gzip of initial JavaScript, with no React or Radix in that dependency graph.
 - No hydrated listing/search islands in initial HTML.
-- Initial external CSS at or below the previous 268,394-byte listing baseline.
-- Every blog cover's largest WebP variant at least 70% smaller than its original PNG, with responsive sources and dimensions.
+- At most 160 KiB of initial external CSS per listing.
+- Every blog cover's largest WebP variant at least 70% smaller than its original PNG, with dimensions and a smaller 800-pixel candidate for each theme.
 - A valid content hash for the alternate-language fragment, no fragment URLs in the sitemap, and working search-result anchors.
 - The existing custom domain and social preview assets.
 
@@ -26,7 +26,28 @@ Measurements on 2026-10-12, compared with commit `5b06bc7`:
 
 Publication/project/talk HTML grows because dialog bodies and resources ship as inert templates. Removing hydration and the vendor bundle still reduces startup downloads. Original image sources, social previews, and downloadable resources remain available.
 
-Cover transforms are cached across listing, tag, homepage, and article builds. Widths are 400, 800, and 1200 pixels, capped at source resolution, using WebP quality 80. The initial featured cover is eager; later covers are lazy and use [`sizes="auto"`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/sizes) to follow their actual layout, with fallback sizes for older browsers. Full-width article hero hints match their preloads. Cards after the first grid row use `content-visibility: auto` and remembered intrinsic block sizes. Wrapper padding reserves space for focus rings.
+The build generates 800-pixel WebP covers from the 1200-pixel light and dark originals. The featured cover loads eagerly. Lazy covers use `sizes="auto"` to follow their rendered width, with fallback sizes for older browsers. The browser suite checks both themes with JavaScript disabled.
+
+## Mobile Lighthouse audit on 2026-12-14
+
+Lighthouse 13.8.0 ran against a local production build in headless Chrome with default mobile simulation. Each route has one baseline run and one isolated run after cleanup, except the Thai homepage, which uses the median of three final runs. Transfer totals include all resources loaded during the audit.
+
+| Route                      | Performance | Largest contentful paint |   Layout shift |      Transfer |
+| -------------------------- | ----------: | -----------------------: | -------------: | ------------: |
+| `/`                        |    97 → 100 |              2.5 → 1.5 s |      0.001 → 0 | 274 → 239 KiB |
+| `/th/`                     |    93 → 100 |              1.5 → 1.5 s | 0.156 → <0.001 | 324 → 289 KiB |
+| `/blog/`                   |     98 → 99 |              2.3 → 2.1 s |    <0.001 both | 457 → 308 KiB |
+| `/blog/agentic-workflows/` |     99 → 99 |              2.0 → 2.0 s |  0.002 → 0.004 | 220 → 191 KiB |
+
+Accessibility, best practices and SEO scored 100 on all four routes. Lighthouse still flagged render-blocking styles and some accessible names that differ from visible text. The Thai homepage scored 95, 100 and 100. Its largest contentful paint took 2.8, 1.5 and 1.5 seconds respectively. Layout shift stayed below 0.001 across all three runs. The local server disables caching and skips the production service worker. These measurements describe cold loads and exclude production network conditions.
+
+To reproduce, build the site and run the server without `--mobile` so Lighthouse handles throttling. The query string suppresses the benchmark overlay.
+
+```sh
+node scripts/performance/serve-benchmark.mjs dist 4330
+# In another terminal, repeat for each route above.
+npx lighthouse@13.8.0 'http://127.0.0.1:4330/blog/?screenshot' --chrome-flags="--headless"
+```
 
 ## Browser measurements
 
@@ -82,3 +103,21 @@ pnpm run test:browser
 ```
 
 Set `BUILD_DIR` to preview an alternate output directory. The suite includes English and Thai content, keyboard and focus behavior, reduced motion, navigation without JavaScript, and article layout at 390, 768, 1280, and 1440 pixels.
+
+### Firefox and WebKit checks
+
+Use the Playwright engines for the shared interaction tests. The pinch and touch gesture tests that call the Chrome DevTools Protocol require Chromium. WebKit checks engine compatibility, while native Safari and iOS need separate verification.
+
+```sh
+pnpm exec playwright install firefox webkit
+node scripts/browser/smoke.mjs
+for engine in firefox webkit; do
+  SITE_BROWSER=$engine node --test --test-name-pattern='archive filters and cards keep|archive sidebar collapses|homepage presents|article layout, language and reading order at (390|1440)|archive controls use|responsive navbar|mobile menu transitions|homepage keeps all four|reduced motion keeps|multi-select keeps|topic toggles restore|blog date switch' scripts/test-browser.mjs
+done
+```
+
+The delayed archive test compares the search field, filter rail, topic list and first cards before and after the controller runs. It checks all four archives at widths of 390, 960 and 1440 CSS pixels.
+
+In a local check on 2026-12-14, the English and Thai homepages, all four archives and the Agentic Workflows article had no horizontal overflow or uncaught script errors at 390 and 1440 pixels. Median archive filter updates took 33 ms in Chrome 158, 35 ms in WebKit 27.2 and 85 ms in Firefox 162. Timing started at the input event and included two animation frames. Each archive received six queries per viewport, including clearing the field.
+
+Firefox showed noticeable scrolling pauses. Separating the desktop homepage backgrounds into their own layers reduced the mean interval between animation callbacks from 152 to 116 ms in Firefox. Chrome and WebKit stayed near 17 ms. For the comparison, each desktop homepage scrolled 50 pixels per frame for 40 frames, twice with each style, alternating the order. These headless measurements depend on the machine and rendering backend. They do not measure physical display refresh or real-device Safari performance.

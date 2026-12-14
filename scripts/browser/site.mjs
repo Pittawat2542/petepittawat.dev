@@ -3,7 +3,8 @@ export const fixture = start(false);
 export async function open(t, path, width = 1440, options = {}) {
   const page = await testPage(fixture, t, false, width, options);
   await page.goto(path);
-  await page.evaluate(() => document.fonts.ready);
+  // Firefox cannot settle a page-side promise when scripting is disabled.
+  if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready);
   return page;
 }
 

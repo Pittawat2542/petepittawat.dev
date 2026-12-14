@@ -287,7 +287,7 @@ test('Motion controls match the homepage overlay buttons in both themes', async 
 
 test('Orbit controls work with the keyboard and pause ambient motion', async t => {
   const page = await open(t, '/', 1200, { reducedMotion: 'no-preference' });
-  const orbit = page.locator('.orbit');
+  const orbit = page.locator('#hero .orbit');
   await orbit.locator('.face').press('Enter');
   await orbit.locator('.star').press('Space');
   await orbit.locator('.planet').press('Enter');
