@@ -12,75 +12,137 @@ const { th } = Astro.props;
   id="interests"
   links={[{ href: '/about/', label: th ? 'เกี่ยวกับผม' : 'About me' }]}
 >
+  <svg width="0" height="0" aria-hidden="true" class="symbols">
+    <defs>
+      <path id="interest-spark" class="solid" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" />
+      <circle id="interest-point" r="3.5" class="solid" />
+      <circle id="interest-ring" r="4" fill="var(--surface-page)" />
+      <path id="interest-plus" d="M-4 0H4M0-4V4" stroke-width="1.4" />
+    </defs>
+  </svg>
   <ul class="interests">
     <li class="interest">
-      <svg class="illustration" viewBox="0 0 160 80" aria-hidden="true">
-        <path class="guide" d="M8 60H152M8 20H152M8 40H152" />
-        <path d="M10 59C38 59 41 18 72 35S112 50 150 16" />
-        <path opacity=".45" d="M10 59C38 59 41 28 72 45S112 60 150 37" />
-        <circle cx="10" cy="59" r="4" />
-        <circle class="solid" cx="72" cy="35" r="5" />
-        <circle cx="150" cy="16" r="5" />
+      <svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+        <ellipse
+          class="faint dots"
+          cx="108"
+          cy="76"
+          rx="94"
+          ry="43"
+          transform="rotate(-22 108 76)"
+        />
+        <path
+          class="faint"
+          stroke-dasharray="4 5"
+          d="M34 107L68 84 104 101 137 69 176 88 151 111 104 101"
+        />
+        <g class="faint">
+          <use href="#interest-ring" x="68" y="84" />
+          <use href="#interest-ring" x="104" y="101" />
+          <use href="#interest-ring" x="176" y="88" />
+        </g>
+        <path class="wash" d="M34 107L76 48 109 63 163 29 137 69 151 111 109 63Z" />
+        <path d="M76 48L137 69 109 63M137 69L151 111" opacity=".65" />
+        <use href="#interest-point" x="34" y="107" />
+        <use href="#interest-ring" x="76" y="48" />
+        <use href="#interest-point" x="137" y="69" />
+        <use href="#interest-ring" x="151" y="111" />
+        <circle cx="109" cy="63" r="11" opacity=".5" />
+        <use href="#interest-spark" x="109" y="63" />
+        <use href="#interest-spark" class="gold" transform="translate(163 29) scale(1.35)" />
+        <use href="#interest-plus" x="40" y="39" />
+        <use href="#interest-plus" x="189" y="106" />
+        <use href="#interest-spark" class="gold" transform="translate(80 124) scale(.55)" />
       </svg>
-      <h3 class="area">{th ? 'การกำหนดพฤติกรรม' : 'Behavior shaping'}</h3>
-      <p class="question">
-        {th
-          ? 'โมเดลจะเรียนรู้พฤติกรรมใหม่ที่เป็นประโยชน์โดยยังคงพฤติกรรมเดิมไว้ได้อย่างไร?'
-          : 'How can models learn useful new behaviors while preserving the ones they already have?'}
-      </p>
+      <div>
+        <h3 class="area">{th ? 'การกำหนดพฤติกรรม' : 'Behavior shaping'}</h3>
+        <p class="question">
+          {th
+            ? 'โมเดลจะเรียนรู้พฤติกรรมใหม่ที่เป็นประโยชน์โดยยังคงพฤติกรรมเดิมไว้ได้อย่างไร?'
+            : 'How can models learn useful new behaviors while preserving the ones they already have?'}
+        </p>
+      </div>
     </li>
     <li class="interest">
-      <svg class="illustration" viewBox="0 0 160 80" aria-hidden="true">
-        <path d="M10 40H40Q48 40 54 32L64 19Q70 12 79 12H112Q120 12 126 20L138 40H150" />
-        <path class="guide" d="M40 40H139M40 40Q48 40 54 48L64 61Q70 68 79 68H111" />
-        <circle cx="10" cy="40" r="4" />
-        <circle class="solid" cx="41" cy="40" r="5" />
-        <circle cx="85" cy="12" r="5" />
-        <circle cx="85" cy="40" r="4" />
-        <circle cx="85" cy="68" r="4" />
-        <circle class="solid" cx="150" cy="40" r="5" />
+      <svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+        <path
+          class="faint dots"
+          d="M27 119Q46-12 177 32M27 119Q163 146 177 32M27 119Q56 37 177 32"
+        />
+        <path class="faint" d="M27 119Q128 127 177 32" />
+        <use href="#interest-ring" x="65" y="41" />
+        <use href="#interest-ring" x="129" y="104" />
+        <use href="#interest-point" x="27" y="119" />
+        <use href="#interest-point" x="77" y="116" />
+        <path d="M27 119Q52 110 83 84M137 49Q157 36 177 32" />
+        <g transform="translate(109 68) rotate(53)">
+          <path d="M-11 2Q-24 11-22 29L-9 20M11 2Q24 11 22 29L9 20" class="wash" />
+          <path d="M-9 21Q-19-13 0-38Q19-13 9 21Z" class="hull" />
+          <path d="M-9-20Q0-17 9-20Q6-31 0-38Q-6-31-9-20Z" class="solid" />
+          <circle r="6" cy="-5" class="wash" />
+          <path d="M-8 15H8M-6 26Q-7 33 0 44Q7 33 6 26Z" class="gold" />
+        </g>
+        <use href="#interest-spark" class="gold" transform="translate(177 32) scale(1.25)" />
+        <use href="#interest-spark" class="gold" transform="translate(44 71) scale(.6)" />
+        <use href="#interest-plus" x="180" y="96" />
+        <use href="#interest-plus" x="109" y="16" />
       </svg>
-      <h3 class="area">{th ? 'การเพิ่มทรัพยากรขณะอนุมาน' : 'Test-time scaling'}</h3>
-      <p class="question">
-        {th
-          ? 'โมเดลจะแบ่งทรัพยากรที่มีจำกัดระหว่างการลองวิธีใหม่กับการใช้วิธีที่ได้ผลอยู่แล้วให้คุ้มค่าได้อย่างไร?'
-          : 'How can models balance exploration and exploitation on a fixed compute budget?'}
-      </p>
+      <div>
+        <h3 class="area">{th ? 'การเพิ่มทรัพยากรขณะอนุมาน' : 'Test-time scaling'}</h3>
+        <p class="question">
+          {th
+            ? 'โมเดลจะแบ่งทรัพยากรที่มีจำกัดระหว่างการลองวิธีใหม่กับการใช้วิธีที่ได้ผลอยู่แล้วให้คุ้มค่าได้อย่างไร?'
+            : 'How can models balance exploration and exploitation on a fixed compute budget?'}
+        </p>
+      </div>
     </li>
     <li class="interest">
-      <svg class="illustration" viewBox="0 0 160 80" aria-hidden="true">
-        <path d="M12 48H40L60 24H94L114 48H148" />
-        <path class="guide" d="M40 48L60 68H94L114 48" />
-        <circle cx="12" cy="48" r="4" />
-        <circle cx="40" cy="48" r="4" />
-        <circle cx="77" cy="24" r="12" />
-        <path d="M71 24l4 4 8-9" />
-        <circle cx="77" cy="68" r="4" />
-        <circle cx="114" cy="48" r="4" />
-        <circle class="solid" cx="148" cy="48" r="5" />
+      <svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+        <circle class="faint dots" cx="108" cy="72" r="61" />
+        <path class="faint" d="M18 96L43 75 66 88M151 61L180 48 201 60" />
+        <use href="#interest-point" x="18" y="96" />
+        <use href="#interest-ring" x="43" y="75" />
+        <use href="#interest-ring" x="180" y="48" />
+        <use href="#interest-point" x="201" y="60" />
+        <circle cx="108" cy="72" r="46" class="wash" />
+        <circle cx="108" cy="72" r="39" opacity=".6" />
+        <path d="M108 19V40M108 104V125M55 72H76M140 72H161" />
+        <path d="M75 88L89 60 108 72 128 50 143 65" />
+        <use href="#interest-point" x="75" y="88" />
+        <use href="#interest-ring" x="89" y="60" />
+        <use href="#interest-ring" x="128" y="50" />
+        <use href="#interest-point" x="143" y="65" />
+        <circle cx="108" cy="72" r="16" class="gold dots" stroke-width="1.2" />
+        <use href="#interest-spark" class="gold" x="108" y="72" />
+        <path class="wash" d="M136 109L165 138Q174 139 175 128L146 99Z" />
+        <path d="M143 115L152 106M148 120L157 111" />
+        <use href="#interest-plus" x="46" y="36" />
+        <use href="#interest-plus" x="178" y="88" />
+        <use href="#interest-spark" class="gold" transform="translate(58 115) scale(.65)" />
       </svg>
-      <h3 class="area">{th ? 'การประเมินเอเจนต์' : 'Evaluation'}</h3>
-      <p class="question">
-        {th
-          ? 'เราจะประเมินการตัดสินใจของเอเจนต์ระหว่างที่สภาพแวดล้อมเปลี่ยนไป โดยไม่ดูแค่ผลลัพธ์สุดท้ายได้อย่างไร?'
-          : 'How can we evaluate each decision an agent makes as conditions change?'}
-      </p>
+      <div>
+        <h3 class="area">{th ? 'การประเมินเอเจนต์' : 'Evaluation'}</h3>
+        <p class="question">
+          {th
+            ? 'เราจะประเมินการตัดสินใจของเอเจนต์ระหว่างที่สภาพแวดล้อมเปลี่ยนไป โดยไม่ดูแค่ผลลัพธ์สุดท้ายได้อย่างไร?'
+            : 'How can we evaluate each decision an agent makes as conditions change?'}
+        </p>
+      </div>
     </li>
   </ul>
 </HomeSection>
 <style>
+  .symbols {
+    position: absolute;
+  }
+  .interests {
+    display: grid;
+    grid-template-columns: repeat(3, 30%);
+    justify-content: space-between;
+    text-align: center;
+  }
   .interest {
     --tone: var(--color-accent-primary);
-    --wash: color-mix(in oklab, var(--tone) 9%, var(--surface-page));
-    padding: var(--space-5);
-    background: linear-gradient(150deg, var(--wash), var(--surface-page) 85%);
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-card);
-    corner-shape: var(--corner-shape);
-    min-width: 0;
   }
   .interest:nth-child(2) {
     --tone: var(--color-accent-violet);
@@ -88,89 +150,84 @@ const { th } = Astro.props;
   .interest:nth-child(3) {
     --tone: var(--color-accent-mint);
   }
-  .interests {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .area {
-    font: 600 var(--type-wordmark)/var(--leading-control) var(--font-heading);
-    color: var(--text-primary);
-  }
-
-  .question {
-    font: 500 var(--type-home-topic)/var(--leading-body) var(--font-body);
-    letter-spacing: 0;
-    color: var(--text-secondary);
-    text-wrap: pretty;
-  }
-  .illustration {
+  .art {
     display: block;
-    width: 100%;
-    height: 90px;
     color: var(--tone);
+    width: 100%;
+    height: clamp(120px, 13vw, 154px);
+    margin-bottom: var(--space-4);
     stroke: currentColor;
+    stroke-width: 1.8;
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-width: 1.6;
-    margin-bottom: var(--space-1);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--tone) 14%, transparent),
+      transparent
+    );
   }
-  .illustration circle {
-    fill: var(--surface-page);
+  .area {
+    font: 600 clamp(1.3125rem, 2.1vw, 1.5625rem)/var(--leading-control) var(--font-heading);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--text-primary);
   }
-  .illustration .solid {
+  .question {
+    font: 500 clamp(0.9375rem, 1.55vw, var(--type-home-topic))/var(--leading-body) var(--font-body);
+    color: var(--text-secondary);
+    margin: var(--space-2-5) auto 0;
+    text-wrap: balance;
+    max-width: 29ch;
+  }
+  .faint {
+    opacity: 0.46;
+    stroke-width: 1.3;
+  }
+  .dots {
+    stroke-dasharray: 1 6;
+  }
+  .wash {
     fill: currentColor;
+    fill-opacity: 0.12;
   }
-  .illustration .guide {
-    opacity: 0.4;
-    stroke-dasharray: 3 5;
+  .hull {
+    fill: color-mix(in srgb, currentColor 20%, var(--surface-page));
   }
-  @container (max-width:1000px) {
+  .solid {
+    fill: currentColor;
+    stroke: none;
+  }
+  .gold {
+    color: var(--color-star-gold);
+    filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 46%, transparent));
+  }
+  @media (width <= 760px) {
     .interests {
-      gap: var(--space-3);
+      grid-template-columns: 1fr;
+      text-align: start;
+      gap: var(--space-10);
+      max-width: 540px;
+      margin-inline: auto;
     }
     .interest {
-      padding: var(--space-3-5);
-      gap: var(--space-2);
+      display: grid;
+      grid-template-columns: 34% minmax(0, 1fr);
+      gap: 3%;
+      align-items: center;
     }
-    .area {
-      font-size: var(--type-body);
-    }
-    .question {
-      font-size: var(--type-field-lg);
-    }
-  }
-  @container (max-width:580px) {
-    .interests {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .interest {
-      grid-template-columns: clamp(64px, 24cqw, 128px) minmax(0, 1fr);
-      gap: var(--space-1) var(--space-4);
-      padding: var(--space-4);
-    }
-    .illustration {
-      grid-area: 1 / 1 / 3 / 2;
-      align-self: center;
+    .art {
       height: auto;
       margin: 0;
     }
-    .illustration :is(path, circle) {
-      vector-effect: non-scaling-stroke;
-    }
-  }
-  @container (max-width:380px) {
-    .interest {
-      padding: var(--space-3);
-      column-gap: var(--space-3);
-    }
     .area {
-      font-size: var(--type-home-topic);
+      font-size: var(--type-wordmark);
     }
     .question {
-      font-size: var(--type-field);
+      margin: var(--space-1-5) 0 0;
+      max-width: none;
+      text-wrap: pretty;
+      line-height: 1.5;
     }
   }
 </style>

@@ -35,7 +35,9 @@ test('Horizon artwork stays outside listing controls and follows the last sectio
       const toolbar = await page
         .locator(width < 960 ? '[data-toggle-filters]' : '.archive-switches')
         .boundingBox();
-      assert.ok(sketch.x + sketch.width <= toolbar.x, route + ' at ' + width);
+      const heading = await page.locator('h1.page-title').boundingBox();
+      assert.equal(sketch.x, heading.x, route + ' at ' + width);
+      assert.ok(heading.x + heading.width <= toolbar.x, route + ' at ' + width);
       // Both measurements must describe the same layout frame during a responsive reflow.
       const gap = await ending.evaluate(
         scene =>

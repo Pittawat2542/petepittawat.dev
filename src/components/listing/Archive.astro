@@ -45,11 +45,13 @@ const initialCount = selectListing(items, readListingState(Astro.url, initialTag
   data-locale-url={localeUrl}
   class="archive"
 >
-  <!-- prettier-ignore -->
   {Astro.props.title && (
-    <h1 class="page-title">{Astro.props.title}<span aria-hidden="true" class="archive-sketch">
-        <Sketch motif={motifs[kind]} />
-      </span></h1>
+    <h1 class="page-title">
+      <span aria-hidden="true" class="archive-sketch">
+        <Sketch motif={motifs[kind]} small />
+      </span>
+      {Astro.props.title}
+    </h1>
   )}
 
   <ArchiveToolbar

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research interests · Homepage proposal</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/palette.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      body {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(ellipse at left 38%, #24295688, transparent 52%),
+          radial-gradient(ellipse at right 30%, #14376477, transparent 52%), #0d172e;
+        color: var(--ink, #f4f7ff);
+        font: 500 17px/1.55 var(--font-body);
+      }
+      #sky {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      section {
+        width: min(1072px, 92vw);
+        padding: 48px 0;
+      }
+      header,
+      h2,
+      a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+      h2 {
+        font: 700 clamp(24px, 2.9vw, 32px)/1.2 var(--font-heading);
+        letter-spacing: -0.025em;
+      }
+      h2 svg {
+        width: 0.9em;
+        color: var(--blue);
+      }
+      header::before {
+        content: '';
+        flex: 1;
+        height: 4px;
+        background: radial-gradient(circle, #94b1e4a6 1.3px, transparent 1.7px) left center/9px 4px;
+      }
+      h2 {
+        order: -1;
+      }
+      a {
+        color: var(--text);
+        font: 600 15px var(--font-heading);
+        text-decoration: none;
+        gap: 8px;
+        min-height: 44px;
+      }
+      a:hover,
+      a:focus-visible {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      svg {
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cluster {
+        display: grid;
+        grid-template-columns: repeat(3, 30%);
+        justify-content: space-between;
+        position: relative;
+        text-align: center;
+        --height: clamp(120px, 13vw, 154px);
+      }
+      article {
+        --tone: var(--blue);
+      }
+      article:nth-of-type(2) {
+        --tone: var(--violet);
+      }
+      article:nth-of-type(3) {
+        --tone: var(--mint);
+      }
+      .art {
+        color: var(--tone);
+        width: 100%;
+        height: var(--height);
+        margin-bottom: 16px;
+        background: radial-gradient(
+          closest-side,
+          color-mix(in srgb, var(--tone) 14%, transparent),
+          transparent
+        );
+      }
+      h3 {
+        font: 600 clamp(21px, 2.1vw, 25px)/1.25 var(--font-heading);
+        letter-spacing: -0.025em;
+      }
+      p {
+        color: var(--text);
+        margin: 10px auto 0;
+        text-wrap: balance;
+        max-width: 29ch;
+        font-size: clamp(15px, 1.55vw, 17px);
+      }
+      .faint {
+        opacity: 0.46;
+        stroke-width: 1.3;
+      }
+      .dots {
+        stroke-dasharray: 1 6;
+      }
+      .wash {
+        fill: currentColor;
+        fill-opacity: 0.12;
+      }
+      .solid {
+        fill: currentColor;
+        stroke: none;
+      }
+      .gold {
+        color: #ffcf83;
+        filter: drop-shadow(0 0 5px #ffc57177);
+      }
+      @media (max-width: 760px) {
+        section {
+          width: min(94vw, 540px);
+          padding: 32px 0;
+        }
+        header {
+          gap: 8px;
+          margin: 0 2vw 24px;
+        }
+        h2 {
+          font-size: clamp(18px, 5.6vw, 25px);
+          gap: 6px;
+        }
+        a {
+          font-size: 14px;
+          gap: 4px;
+        }
+        .cluster {
+          grid-template-columns: 1fr;
+          text-align: left;
+          gap: 38px;
+        }
+        article {
+          display: grid;
+          grid-template-columns: 34% 1fr;
+          gap: 3%;
+          align-items: center;
+          padding-right: 2vw;
+        }
+        .art {
+          margin: 0;
+          height: auto;
+        }
+        p {
+          margin: 6px 0 0;
+          text-wrap: pretty;
+          line-height: 1.5;
+        }
+        h3 {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg id="sky" aria-hidden="true" stroke="none">
+      <defs>
+        <path id="spark" class="solid" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" />
+        <circle id="point" r="3.5" class="solid" />
+        <circle id="ring" r="4" fill="#15213d" />
+        <path id="plus" d="M-4 0H4M0-4V4" stroke-width="1.4" />
+      </defs>
+    </svg>
+    <main>
+      <section aria-labelledby="title">
+        <header>
+          <h2 id="title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M16 8l-2.3 5.7L8 16l2.3-5.7Z" /></svg
+            >Research interests
+          </h2>
+          <a href="https://petepittawat.dev/about/"
+            >About me
+            <svg width="17" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </header>
+        <div class="cluster">
+          <article>
+            <svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+              <ellipse
+                class="faint dots"
+                cx="108"
+                cy="76"
+                rx="94"
+                ry="43"
+                transform="rotate(-22 108 76)"
+              />
+              <path
+                class="faint"
+                stroke-dasharray="4 5"
+                d="M34 107L68 84 104 101 137 69 176 88 151 111 104 101"
+              />
+              <g class="faint">
+                <use href="#ring" x="68" y="84" />
+                <use href="#ring" x="104" y="101" />
+                <use href="#ring" x="176" y="88" />
+              </g>
+              <path class="wash" d="M34 107L76 48 109 63 163 29 137 69 151 111 109 63Z" />
+              <path d="M76 48L137 69 109 63M137 69L151 111" opacity=".65" />
+              <use href="#point" x="34" y="107" />
+              <use href="#ring" x="76" y="48" />
+              <use href="#point" x="137" y="69" />
+              <use href="#ring" x="151" y="111" />
+              <circle cx="109" cy="63" r="11" opacity=".5" />
+              <use href="#spark" x="109" y="63" />
+              <use href="#spark" class="gold" transform="translate(163 29) scale(1.35)" />
+              <use href="#plus" x="40" y="39" />
+              <use href="#plus" x="189" y="106" />
+              <use href="#spark" class="gold" transform="translate(80 124) scale(.55)" />
+            </svg>
+            <div>
+              <h3>Behavior shaping</h3>
+              <p>
+                How can models learn useful new behaviors while preserving the ones they already
+                have?
+              </p>
+            </div>
+          </article>
+          <article>
+            <svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+              <path
+                class="faint dots"
+                d="M27 119Q46-12 177 32M27 119Q163 146 177 32M27 119Q56 37 177 32"
+              />
+              <path class="faint" d="M27 119Q128 127 177 32" />
+              <use href="#ring" x="65" y="41" />
+              <use href="#ring" x="129" y="104" />
+              <use href="#point" x="27" y="119" />
+              <use href="#point" x="77" y="116" />
+              <path d="M27 119Q52 110 83 84M137 49Q157 36 177 32" />
+              <g transform="translate(109 68) rotate(53)">
+                <path d="M-11 2Q-24 11-22 29L-9 20M11 2Q24 11 22 29L9 20" class="wash" />
+                <path d="M-9 21Q-19-13 0-38Q19-13 9 21Z" fill="#292851" />
+                <path d="M-9-20Q0-17 9-20Q6-31 0-38Q-6-31-9-20Z" class="solid" />
+                <circle r="6" cy="-5" class="wash" />
+                <path d="M-8 15H8M-6 26Q-7 33 0 44Q7 33 6 26Z" class="gold" />
+              </g>
+              <use href="#spark" class="gold" transform="translate(177 32) scale(1.25)" />
+              <use href="#spark" class="gold" transform="translate(44 71) scale(.6)" />
+              <use href="#plus" x="180" y="96" />
+              <use href="#plus" x="109" y="16" />
+            </svg>
+            <div>
+              <h3>Test-time scaling</h3>
+              <p>How can models balance exploration and exploitation on a fixed compute budget?</p>
+            </div>
+          </article>
+          <article>
+            <svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+              <circle class="faint dots" cx="108" cy="72" r="61" />
+              <path class="faint" d="M18 96L43 75 66 88M151 61L180 48 201 60" />
+              <use href="#point" x="18" y="96" />
+              <use href="#ring" x="43" y="75" />
+              <use href="#ring" x="180" y="48" />
+              <use href="#point" x="201" y="60" />
+              <circle cx="108" cy="72" r="46" class="wash" />
+              <circle cx="108" cy="72" r="39" opacity=".6" />
+              <path d="M108 19V40M108 104V125M55 72H76M140 72H161" />
+              <path d="M75 88L89 60 108 72 128 50 143 65" />
+              <use href="#point" x="75" y="88" />
+              <use href="#ring" x="89" y="60" />
+              <use href="#ring" x="128" y="50" />
+              <use href="#point" x="143" y="65" />
+              <circle cx="108" cy="72" r="16" class="gold dots" stroke-width="1.2" />
+              <use href="#spark" class="gold" x="108" y="72" />
+              <path class="wash" d="M136 109L165 138Q174 139 175 128L146 99Z" />
+              <path d="M143 115L152 106M148 120L157 111" />
+              <use href="#plus" x="46" y="36" />
+              <use href="#plus" x="178" y="88" />
+              <use href="#spark" class="gold" transform="translate(58 115) scale(.65)" />
+            </svg>
+            <div>
+              <h3>Evaluation</h3>
+              <p>How can we evaluate each decision an agent makes as conditions change?</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script>
+      const sky = document.querySelector('#sky');
+      let seed = 82;
+      const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 175; i++) {
+        const star = document.createElementNS(sky.namespaceURI, 'circle');
+        star.setAttribute('cx', random() * 100 + '%');
+        star.setAttribute('cy', random() * 100 + '%');
+        star.setAttribute('r', 0.45 + random() ** 3 * 1.45);
+        star.setAttribute('fill', '#ffd098');
+        star.setAttribute('opacity', 0.07 + random() * 0.25);
+        star.style.stroke = 'none';
+        sky.append(star);
+      }
+    </script>
+  </body>
+</html>

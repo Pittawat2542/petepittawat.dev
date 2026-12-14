@@ -1,155 +1,149 @@
 ---
 interface Props {
-  motif: 'writing' | 'interests' | 'activity' | 'work';
+  motif: 'writing' | 'interests' | 'activity' | 'work' | 'comet';
+  compact?: boolean;
+  small?: boolean;
 }
-const { motif } = Astro.props;
+const { motif, compact, small } = Astro.props;
+const spark = 'M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13';
+const plus = 'M-4 0H4M0-4V4';
 ---
 
-{motif === 'writing' && (
-  <svg
-    class="sketch"
-    viewBox="0 0 192 158"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke="currentColor"
-    fill="none"
-    stroke-width="2.15"
-  >
-    <g transform="rotate(-18 75 101)">
-      <g stroke="var(--color-accent-violet)">
-        <ellipse cx="75" cy="101" rx="52" ry="23" fill="var(--color-accent-violet)" opacity=".12" />
-        <path d="M76 101C88 86 120 105 78 115S5 106 18 85Q28 68 71 63" />
-        <path d="M76 101C61 117 30 97 71 87S144 95 130 117Q117 136 78 138" stroke-width="1.6" />
-        <path
-          d="M9 99C-3 78 43 51 99 59M143 103C146 128 97 150 44 141"
-          stroke-dasharray="1 6"
-          stroke-width="2.7"
-          opacity=".78"
-        />
-      </g>
-      <path
-        d="M13 112C38 132 121 122 118 97C115 74 45 85 49 104Q53 114 74 102"
-        stroke-width="1.8"
-      />
-      <circle cx="75" cy="101" r="12" fill="currentColor" stroke="none" opacity=".23" />
+<svg
+  class:list={['sketch', { compact }]}
+  aria-hidden="true"
+  viewBox={compact ? '0 0 192 72' : '0 0 144 120'}
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke="currentColor"
+  fill="none"
+  stroke-width={small ? 3.2 : compact ? 2.6 : 1.9}
+>
+  {motif === 'comet' && (
+    <g transform="rotate(-28 72 60)">
+      <path class="dots" d="M8 67Q66 9 134 51M34 95Q93 78 131 83" />
+      <path class="wash" d="M9 84Q50 41 104 41L104 69Q47 65 9 84Z" />
+      <path d="M35 71Q69 54 103 55M53 81Q81 74 110 76" opacity=".7" />
+      <circle cx="104" cy="55" r="20" fill="var(--surface-page)" />
+      <circle class="wash" cx="104" cy="55" r="20" />
+      <path class="gold" d={spark} transform="translate(104 55) rotate(28) scale(1.32)" />
+      <path d={spark} class="solid" transform="translate(56 35) rotate(28) scale(.75)" />
+      <path d={plus} transform="translate(78 94) rotate(28)" />
+      <circle class="solid" cx="32" cy="49" r="2.6" />
+      <circle class="solid" cx="95" cy="26" r="2" />
     </g>
-    <path
-      d="M76 84Q77 99 89 101Q77 103 75 118Q73 103 61 101Q74 99 76 84ZM33 28Q34 38 42 39Q34 40 33 50Q32 40 24 39Q32 37 33 28Z"
-      fill="currentColor"
-      stroke="none"
-    />
-    <path d="M102 113C157 92 166 56 114 67" stroke-width="2.5" />
-    <g transform="translate(114 67) rotate(-43)" stroke-width="2.8">
-      <path
-        d="M0 0Q19-6 29-16L46-9V9L29 16Q19 6 0 0ZM46-11H54V11H46Z"
-        fill="currentColor"
-        fill-opacity=".16"
-      />
-      <path d="M1 0H23M54-8H83Q89-8 89 0T83 8H54M61-2H80" />
-      <circle cx="25" cy="0" r="3" fill="currentColor" />
+  )}
+  {motif === 'writing' && (
+    <>
+      {compact ? (
+        <g stroke="var(--color-accent-violet)">
+          <path d="M8 49C29 69 83 46 62 28S24 60 80 56Q108 55 121 44" />
+          <path class="dots" d="M12 34Q46-5 89 29" />
+          <path class="gold" d={spark} transform="translate(83 24)" />
+        </g>
+      ) : (
+        <g stroke="var(--color-accent-violet)">
+          <path
+            fill-opacity=".12"
+            stroke="none"
+            fill="var(--color-accent-violet)"
+            d="M13 53Q41 47 69 65Q94 48 125 53V98Q94 93 69 110Q41 94 13 98Z"
+          />
+          <path d="M86 56Q79 58 69 65Q41 47 13 53V98Q41 94 69 110Q94 93 125 98V53L116 52M69 65V110M22 52V42Q47 41 69 65" />
+          <path d="M26 66Q44 65 57 74M26 79Q42 78 54 85M82 87Q97 78 112 79" />
+          {!small && <path class="dots" d="M10 40Q36 4 72 26" />}
+          <path class="gold" d={spark} transform="translate(49 28) scale(1.16)" />
+        </g>
+      )}
+      <g transform={compact ? 'translate(121 44) rotate(-25)' : 'translate(82 73) rotate(-50)'}>
+        <path class="wash" d="M0 0Q14-4 25-15L41-9V9L25 15Q14 4 0 0Z" />
+        <path d="M0 0H21M41-11H48V11H41ZM48-8H68A8 8 0 0 1 68 8H48" />
+        <circle class="solid" cx="23" r="3.6" />
+      </g>
+    </>
+  )}
+  {motif === 'activity' && (
+    <>
+      <path class="wash" d="M52 85L44 105H82L73 91" />
+      <path d="M36 105H95" />
+      <g transform="rotate(32 64 66)">
+        <path class="wash" d="M18 63Q64 115 110 63Z" />
+        <path d="M18 63Q29 58 49 54M79 54Q99 58 110 63M43 63L64 34L85 63" />
+        <circle class="solid" cx="64" cy="34" r="4.5" />
+        <path d="M53 25Q64 14 75 25M45 17Q64-2 83 17" />
+      </g>
+      <path class="gold" d={spark} transform="translate(116 29) scale(1.18)" />
+      {!small && (
+        <>
+          <path class="dots" d="M14 78Q2 28 61 16M105 99Q132 89 128 57" />
+          <path d={plus} transform="translate(34 30)" />
+          <circle class="solid" cx="121" cy="84" r="2.8" />
+        </>
+      )}
+    </>
+  )}
+  {motif === 'work' && (
+    <>
+      <path class="wash" d="M17 74L72 48L127 74L72 101Z" />
+      <path d="M17 74V85L72 112L127 85V74M72 101V112" />
+      <path class="dots" d="M43 53V74L72 88L101 74V53" />
+      <path fill="var(--surface-page)" d="M43 28L72 13L101 28V58L72 73L43 58Z" />
+      <path class="wash" d="M43 28L72 43L101 28V58L72 73L43 58Z" />
+      <path d="M72 43V73" />
+      <path class="gold" d={spark} transform="translate(119 26) scale(1.16)" />
+      <path d={plus} transform="translate(24 48) scale(1.25)" />
+    </>
+  )}
+  {motif === 'interests' && (
+    <g transform={compact ? 'translate(96 36)' : 'translate(72 60)'}>
+      <g transform={compact ? 'scale(.62)' : undefined}>
+        <circle r="46" fill="var(--surface-page)" />
+        <circle r="46" class="wash" />
+        {!small && <circle r="55" class="dots" />}
+        <path d="M0-52V-39M0 39V52M-52 0H-39M39 0H52" />
+        <g transform="rotate(32)">
+          <path d="M0-39L12 0L0 39L-12 0Z" fill="var(--surface-page)" />
+          <path class="solid" d="M0-39L12 0H0V39L-12 0H0Z" />
+        </g>
+        <path class="gold" d={spark} transform="scale(1.2)" />
+      </g>
+      {!small &&
+        (compact ? (
+          <g>
+            <path d="M-87-7L-59 13L-39 4M39-5L59-17L86 3" />
+            <circle class="solid" cx="-87" cy="-7" r="4" />
+            <circle class="solid" cx="-59" cy="13" r="4" />
+            <circle class="solid" cx="59" cy="-17" r="4" />
+            <path class="gold" d={spark} transform="translate(86 3) scale(.85)" />
+          </g>
+        ) : (
+          <g>
+            <path class="gold" d={spark} transform="translate(53 -37) scale(.72)" />
+            <path d={plus} transform="translate(-52 35)" />
+            <circle class="solid" cx="-39" cy="-39" r="3" />
+            <circle class="solid" cx="42" cy="35" r="3" />
+          </g>
+        ))}
     </g>
-    <path d="M144 118v17m-8-9h16M70 32v11m-5-6h10M166 94v9m-5-5h10" stroke-width="1.7" />
-  </svg>
-)}
-{motif === 'interests' && (
-  <svg
-    class="sketch"
-    viewBox="0 0 146 208"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke="currentColor"
-    fill="none"
-    stroke-width="2.15"
-  >
-    <g stroke-width="1" opacity=".64">
-      <path d="M59 16a52 52 0 0 1 65 69M16 117a80 80 0 0 1 5-116" stroke-dasharray="2 6" />
-      <path d="M62 25a39 39 0 0 1 54 28M90 85q20-7 26-25" />
-      <path d="M78 13v8m19-4-3 7m22 4-6 7M79 99v17m-8-8h16M25 163v11m-5-6h10" />
-    </g>
-    <g stroke-width="1.6">
-      <path d="M78,59 46,78 34,115 53,145 90,127 117,168 72,192 L53,145" opacity=".84" />
-      <g transform="translate(46 78)" stroke="none" fill="currentColor">
-        <circle r="6.820000000000001" opacity=".17" />
-        <circle r="3.1" />
-        <circle r="1.55" fill="var(--sky-star)" />
-      </g>
-      <g transform="translate(34 115)" stroke="none" fill="currentColor">
-        <circle r="8.14" opacity=".17" />
-        <circle r="3.7" />
-        <circle r="1.85" fill="var(--sky-star)" />
-      </g>
-      <g transform="translate(53 145)" stroke="none" fill="currentColor">
-        <circle r="6.6000000000000005" opacity=".17" />
-        <circle r="3" />
-        <circle r="1.5" fill="var(--sky-star)" />
-      </g>
-      <g transform="translate(90 127)" stroke="none" fill="currentColor">
-        <circle r="7.700000000000001" opacity=".17" />
-        <circle r="3.5" />
-        <circle r="1.75" fill="var(--sky-star)" />
-      </g>
-      <g transform="translate(117 168)" stroke="none" fill="currentColor">
-        <circle r="11.440000000000001" opacity=".17" />
-        <circle r="5.2" />
-        <circle r="2.6" fill="var(--sky-star)" />
-      </g>
-      <g transform="translate(72 192)" stroke="none" fill="currentColor">
-        <circle r="9.02" opacity=".17" />
-        <circle r="4.1" />
-        <circle r="2.05" fill="var(--sky-star)" />
-      </g>
-      <g transform="translate(78 59)" fill="var(--color-accent-warm)">
-        <circle r="14" opacity=".16" stroke="none" />
-        <path d="M-10-10 10 10M10-10-10 10" stroke-width="1.1" />
-        <path d="M0-22C2-4 3-2 17 0Q2 2 0 22Q-2 2-17 0C-3-2-2-4 0-22" stroke="none" />
-        <circle r="3" fill="var(--surface-page)" stroke="none" />
-      </g>
-    </g>
-  </svg>
-)}
-{motif === 'activity' && (
-  <svg
-    class="sketch"
-    viewBox="0 0 156 110"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke="currentColor"
-    fill="none"
-    stroke-width="2.15"
-  >
-    <g transform="rotate(-32 76 55)">
-      <path
-        d="M35 67Q71 34 115 67Q75 96 35 67ZM76 68V38M76 40L40 67m36-27 31 27"
-        fill="currentColor"
-        fill-opacity=".12"
-      />
-      <circle cx="76" cy="39" r="4" fill="currentColor" />
-      <path d="M63 30Q76 18 89 30M55 22Q77 4 98 22M49 15Q77-8 105 15M64 81l-9 16h41l-9-16" />
-    </g>
-    <path d="M13 43h17m-8-8v16m100-37 1 10m-6-6 12 1" />
-  </svg>
-)}
-{motif === 'work' && (
-  <svg
-    class="sketch"
-    viewBox="0 0 156 110"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-  >
-    <path d="M18 51 78 21 138 51 78 81Z" stroke-dasharray="1 6" />
-    <path
-      d="M38 54 78 34 118 54 78 74Z M38 54v21l40 21 40-21V54M78 74v22"
-      fill="currentColor"
-      fill-opacity=".09"
-    />
-    <path
-      d="M59 28 78 18 97 28 78 38Z M59 28v19l19 10 19-10V28M78 38v19"
-      fill="currentColor"
-      fill-opacity=".16"
-    />
-    <path d="M116 11v18m-9-9h18M25 71v10m-5-5h10" />
-  </svg>
-)}
+  )}
+</svg>
+
+<style>
+  .wash {
+    fill: currentColor;
+    fill-opacity: 0.12;
+  }
+  .solid,
+  .gold {
+    fill: currentColor;
+    stroke: none;
+  }
+  .gold {
+    color: var(--color-star-gold);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 42%, transparent));
+  }
+  .dots {
+    stroke-dasharray: 1 6;
+    opacity: 0.58;
+  }
+</style>

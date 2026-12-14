@@ -28,15 +28,15 @@ main:has(> .listing-horizon) {
   --horizon-x: 33%;
 }
 .archive .page-title {
-  position: relative;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
 }
 .archive-sketch {
-  position: absolute;
+  flex: none;
+  margin-inline-end: 0.2em;
   pointer-events: none;
   color: var(--horizon-ink);
-  left: calc(100% + 0.24em);
-  top: 50%;
-  transform: translateY(-50%);
   width: 1.2em;
   height: 1.12em;
   opacity: 0.83;
