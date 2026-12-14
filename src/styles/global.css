@@ -3,7 +3,6 @@
 @source '../components';
 
 @plugin '@tailwindcss/typography';
-@plugin 'tailwindcss-animate';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -55,56 +54,6 @@
   --text-3xl--line-height: var(--leading-title);
   --text-4xl: var(--type-page-title);
   --text-4xl--line-height: var(--leading-tight);
-
-  --animate-shake: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-  --animate-accordion-down: accordion-down var(--motion-duration-normal) var(--motion-spring-settle);
-  --animate-accordion-up: accordion-up var(--motion-duration-fast) var(--motion-spring-settle);
-
-  @keyframes shake {
-    10%,
-    90% {
-      transform: rotate(-0.005turn);
-    }
-    20%,
-    80% {
-      transform: rotate(0.005turn);
-    }
-    30%,
-    50%,
-    70% {
-      transform: rotate(-0.015turn);
-    }
-    40%,
-    60% {
-      transform: rotate(0.015turn);
-    }
-  }
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-  @keyframes nav-item-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.9);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
 }
 
 @utility type-micro {
@@ -503,121 +452,6 @@
     background: color-mix(in oklab, var(--accent) 30%, transparent);
   }
 
-  /* Enhanced filter animations */
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slide-in-from-top {
-    from {
-      opacity: 0;
-      transform: translateY(-0.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes scale-in {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  /* Animation utility classes */
-  .animate-in {
-    animation-fill-mode: backwards;
-  }
-
-  .fade-in-0 {
-    animation-name: fade-in;
-  }
-
-  .slide-in-from-top-2 {
-    animation-name: slide-in-from-top;
-  }
-
-  .scale-in-95 {
-    animation-name: scale-in;
-  }
-
-  .duration-300 {
-    animation-duration: var(--motion-duration-slow);
-  }
-
-  .duration-200 {
-    animation-duration: calc(2 * var(--motion-stagger-md));
-  }
-
-  /* Enhanced micro-interactions */
-  .hover-lift {
-    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-1px);
-  }
-
-  .hover-scale {
-    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
-  .hover-scale:hover {
-    transform: scale(1.02);
-  }
-
-  .active-scale {
-    transition: transform var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
-  .active-scale:active {
-    transform: scale(0.98);
-    transition-duration: var(--motion-duration-press);
-  }
-
-  /* Filter-specific enhancements */
-  .filter-chip-enter {
-    animation: scale-in var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
-  .filter-chip-exit {
-    animation: scale-in var(--motion-duration-fast) var(--motion-spring-settle) reverse;
-  }
-
-  /* Enhanced card microanimations */
-  .card-hover-lift {
-    transition:
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .card-hover-lift:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: var(--shadow-floating);
-  }
-
-  .card-subtle-lift {
-    transition:
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .card-subtle-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-raised);
-  }
-
   .page-shell {
     position: relative;
     z-index: 0;
@@ -643,156 +477,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-stack);
   }
-  /* Generic sketch outline utility (for buttons, cards, etc.) */
-  .sketch-container {
-    position: relative;
-  }
-  .sketch-outline {
-    position: absolute;
-    inset: 4px;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .sketch-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform: rotate(-1.6deg);
-    transform-origin: 50% 50%;
-  }
-  .sketch-path {
-    fill: none;
-    stroke: color-mix(in oklab, var(--sketch-color, var(--accent)) 85%, transparent);
-    stroke-width: var(--sketch-stroke, 2);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-    opacity: 0;
-    transition:
-      stroke-dashoffset var(--motion-duration-fast) var(--motion-spring-settle),
-      opacity var(--motion-duration-fast) var(--motion-spring-settle),
-      stroke var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  /* Hover/focus trace */
-  [data-sketch='hover']:hover .sketch-path,
-  [data-sketch='hover']:focus-visible .sketch-path {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  /* Always visible outline */
-  [data-sketch='static'] .sketch-path {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  /* Icon animations */
-  .icon-bounce:hover {
-    animation: icon-bounce var(--motion-duration-emphasized) var(--motion-spring-accent);
-  }
-
-  @keyframes icon-bounce {
-    0%,
-    100% {
-      transform: scale(1) rotate(0deg);
-    }
-    25% {
-      transform: scale(1.1) rotate(-5deg);
-    }
-    50% {
-      transform: scale(1.15) rotate(2deg);
-    }
-    75% {
-      transform: scale(1.05) rotate(-1deg);
-    }
-  }
-
-  /* Link hover animations */
-  .link-glow {
-    position: relative;
-    transition:
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      text-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .link-glow:hover {
-    text-shadow: 0 0 8px currentColor;
-    transform: translateX(2px);
-  }
-
-  /* Stagger animation utilities */
-  .stagger-fade-in {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fade-slide-up var(--motion-duration-slow) var(--motion-spring-settle) forwards;
-  }
-
-  .stagger-fade-in:nth-child(1) {
-    animation-delay: 0ms;
-  }
-  .stagger-fade-in:nth-child(2) {
-    animation-delay: calc(1 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(3) {
-    animation-delay: calc(2 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(4) {
-    animation-delay: calc(3 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(5) {
-    animation-delay: calc(4 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(6) {
-    animation-delay: calc(5 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(7) {
-    animation-delay: calc(6 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(8) {
-    animation-delay: calc(7 * var(--motion-stagger-md));
-  }
-  .stagger-fade-in:nth-child(9) {
-    animation-delay: calc(8 * var(--motion-stagger-md));
-  }
-
-  @keyframes fade-slide-up {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Page transition animations */
-  .page-enter {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: page-enter-animation var(--motion-duration-normal) var(--motion-spring-settle)
-      forwards;
-  }
-
-  @keyframes page-enter-animation {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Section reveal animations */
-  .section-reveal {
-    opacity: 0.96;
-    transform: translateY(8px);
-    transition:
-      opacity var(--motion-duration-fast) var(--motion-spring-settle),
-      transform var(--motion-duration-normal) var(--motion-spring-default);
-  }
-
-  .section-reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 
   /* Reveal on scroll */
   .reveal {
@@ -807,48 +491,8 @@
     opacity: 1;
     transform: translateY(0);
   }
-
-  /* Glass morphism hover enhancements */
-  .glass-hover-enhance {
-    transition:
-      backdrop-filter var(--motion-duration-fast) var(--motion-spring-settle),
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .glass-hover-enhance:hover {
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    border-color: var(--glass-border-hover);
-    box-shadow:
-      0 20px 60px var(--glass-shadow-hover),
-      inset 0 1px 0 light-dark(rgb(var(--highlight-rgb) / 0.2), transparent);
-  }
-
-  /* Core Web Vitals optimizations */
 }
 @layer base {
-  /* Optimize font loading to prevent CLS */
-  @font-face {
-    font-family: 'Krub';
-    font-display: swap; /* Prevents invisible text during font load */
-  }
-
-  @font-face {
-    font-family: 'Anuphan';
-    font-display: swap; /* Prevents invisible text during font load */
-  }
-
-  @font-face {
-    font-family: 'Noto Serif Thai';
-    font-display: swap; /* Prevents invisible text during font load */
-  }
-
-  @font-face {
-    font-family: 'Noto Serif';
-    font-display: swap; /* Prevents invisible text during font load */
-  }
-
   /* Prevent CLS by providing fallback dimensions; don't gate above-the-fold images */
   img:not([fetchpriority='high']):not([loading='eager']) {
     content-visibility: auto;
@@ -860,20 +504,9 @@
     -moz-osx-font-smoothing: grayscale;
     color-scheme: dark;
   }
-
-  /* Optimize compositing layers (avoid paint containment on .reveal to prevent clipping of hero glows) */
-  .reveal {
-    contain: none;
-  }
 }
 
 @layer utilities {
-  /* Utility: force content-visibility visible (for LCP-critical media) */
-  .no-cv {
-    content-visibility: visible;
-    contain-intrinsic-size: auto;
-  }
-
   /* Respect reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -893,18 +526,11 @@
       animation: none !important;
     }
 
-    .hover-lift:hover,
-    .hover-scale:hover {
-      transform: none !important;
-    }
-
     .reveal {
       opacity: 1 !important;
       transform: none !important;
     }
   }
-
-  /* shadcn/ui theme tokens - dark mode only */
 }
 @layer base {
   /* Compatibility palette lives in tokens.css. */
@@ -928,12 +554,6 @@
     appearance: none;
     display: none;
   }
-  /* Legacy/Edge (no-op in modern Chromium but harmless) */
-  input[type='search']::-ms-clear {
-    display: none;
-    width: 0;
-    height: 0;
-  }
 
   /* Improve anchor navigation from search: ensure view and highlight */
   :target {
@@ -953,86 +573,6 @@
       background-color: transparent;
     }
   }
-}
-
-/* Mobile-friendly overflow handling for content */
-/* Hide scrollbars where decorative (e.g., header scroller) */
-.scrollbar-none {
-  scrollbar-width: none;
-}
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* Avoid hover float on modal cards */
-.modal-card:hover {
-  transform: none;
-}
-
-/* Smooth expand/collapse for details sections */
-.collapsible {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition:
-    grid-template-rows var(--motion-duration-fast) var(--motion-spring-settle),
-    opacity var(--motion-duration-fast) var(--motion-spring-settle);
-  opacity: 0.6;
-  overflow: hidden;
-}
-.collapsible.open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-.collapsible > div {
-  min-height: 0;
-}
-
-/* Multi-line clamp with smooth fade-out (improves long description cut-off) */
-.clamp-fade-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  position: relative;
-  -webkit-mask-image: linear-gradient(180deg, #000 65%, rgba(0, 0, 0, 0.7) 85%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 65%, rgba(0, 0, 0, 0.7) 85%, transparent 100%);
-}
-
-/* Glass Section wrapper: subtle animated glow backdrop */
-.glass-section {
-  position: relative;
-}
-
-body.page-theme .glass-section::before {
-  content: '';
-  position: absolute;
-  inset: -4rem -10vw;
-  border-radius: clamp(2.5rem, 6vw, 4rem);
-  background:
-    radial-gradient(
-      120% 80% at 50% 0%,
-      color-mix(in oklab, var(--page-accent) 22%, rgb(var(--highlight-rgb) / 0.08)),
-      transparent 70%
-    ),
-    linear-gradient(
-      145deg,
-      color-mix(in oklab, var(--page-accent) 18%, rgb(var(--scrim-rgb) / 0.78)),
-      rgb(var(--scrim-rgb) / 0.12)
-    );
-  opacity: 0.4;
-  filter: blur(40px);
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Avatar helpers: keep profile images perfectly round */
-.avatar-round {
-  border-radius: var(--radius-pill);
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-.aspect-square {
-  aspect-ratio: 1 / 1;
 }
 
 /* Thai vowels and tone marks need the font's native spacing across all roles. */

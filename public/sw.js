@@ -29,13 +29,6 @@ function isLongLivedImage(url) {
   return url.pathname.startsWith('/og/') || url.pathname.startsWith('/files/');
 }
 
-function isFontRequest(url) {
-  return (
-    url.hostname === 'fonts.googleapis.com' ||
-    url.hostname === 'fonts.gstatic.com'
-  );
-}
-
 function isHTMLRequest(req) {
   return req.mode === 'navigate' || (req.destination === 'document');
 }
@@ -98,16 +91,6 @@ self.addEventListener('fetch', (event) => {
   // Long-lived images
   if (isLongLivedImage(url) || request.destination === 'image') {
     respond(event, staleWhileRevalidate(event));
-    return;
-  }
-
-  // Google Fonts: cache CSS SWR, fonts cache-first
-  if (isFontRequest(url)) {
-    if (url.hostname === 'fonts.googleapis.com') {
-      respond(event, staleWhileRevalidate(event));
-    } else {
-      respond(event, cacheFirst(event));
-    }
     return;
   }
 
