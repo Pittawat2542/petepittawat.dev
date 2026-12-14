@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { root } from 'astro:config/server';
 import type { APIRoute } from 'astro';
+import { thumbnail } from '@/lib/card-visual/thumbnail';
 import { blogSamples } from '../../../components/blogSamples';
 import { paper, talk } from '../../../components/records';
 import {
@@ -27,10 +28,15 @@ export async function getStaticPaths() {
       paths.add(getCardVisualPath(spec, theme).slice('/visual/cards/'.length));
     }
   }
-  return [...paths].map(path => ({ params: { path }, props: { path } }));
+  return [...paths].flatMap(path => [
+    { params: { path }, props: { path } },
+    { params: { path: 'small/' + path }, props: { path, small: true } },
+  ]);
 }
 
 export const GET: APIRoute = async ({ props }) =>
-  new Response(new Uint8Array(await readFile(new URL(props.path, covers))), {
-    headers: { 'Content-Type': 'image/webp' },
-  });
+  props.small
+    ? thumbnail(new URL(props.path, covers))
+    : new Response(new Uint8Array(await readFile(new URL(props.path, covers))), {
+        headers: { 'Content-Type': 'image/webp' },
+      });

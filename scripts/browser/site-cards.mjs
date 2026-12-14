@@ -339,3 +339,21 @@ test('keyboard users can see focus on a blog card', async t => {
     })
   );
 });
+
+test('Mobile blog covers use smaller artwork in both themes', async t => {
+  for (const colorScheme of ['dark', 'light']) {
+    const page = await open(t, '/blog/', 412, {
+      colorScheme,
+      deviceScaleFactor: 1.75,
+      javaScriptEnabled: false,
+    });
+    const image = page.locator('[data-featured-list] .card-cover img').first();
+    const url = await image.evaluate(async img => {
+      await img.decode();
+      return new URL(img.currentSrc).pathname;
+    });
+    const original = await image.getAttribute('src');
+    const small = original.replace('/cards/', '/cards/small/');
+    assert.equal(url, colorScheme === 'light' ? small.replace(/\.webp$/, '.light.webp') : small);
+  }
+});

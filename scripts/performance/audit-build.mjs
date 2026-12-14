@@ -76,8 +76,7 @@ for (const route of routes) {
   for (const tag of html.matchAll(/<link\b[^>]*>/g))
     if (attribute(tag[0], 'rel') === 'stylesheet')
       cssBytes += (await stat(join(root, attribute(tag[0], 'href')))).size;
-  // Baseline: BaseLayout 249292 + EditorialListingShell 19102 bytes.
-  assert(cssBytes <= 268394, `${route}: initial CSS grew beyond the baseline`);
+  assert(cssBytes <= 160 * 1024, `${route}: initial CSS exceeds 160 KiB`);
 
   if (route === 'blog') {
     const originals = new Map(
@@ -97,6 +96,14 @@ for (const route of routes) {
       );
       const original = await stat(entry.source);
       const variants = await Promise.all([src, light].map(file => stat(join(root, file))));
+      for (const path of [src, light]) {
+        const small = path.replace('/cards/', '/cards/small/');
+        assert(picture.includes(small + ' 800w'), `Missing responsive cover for ${path}`);
+        assert(
+          (await stat(join(root, small))).size < (await stat(join(root, path))).size,
+          `Mobile cover must be smaller than ${path}`
+        );
+      }
       const largest = Math.max(...variants.map(file => file.size));
       assert(largest <= original.size * 0.3, `${src}: cover reduction is below 70%`);
       coverReport.push({ original: original.size, optimized: largest });
