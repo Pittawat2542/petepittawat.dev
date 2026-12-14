@@ -1,4 +1,4 @@
-import { rmSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { statSync, rmSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { preview } from 'astro';
@@ -13,7 +13,7 @@ const names = ['base', 'candidate'];
 function inventory(dir) {
   const files = {};
   for (const path of readdirSync(dir, { recursive: true }).sort()) {
-    if (!/\.(?:html|css|js|png|webp|svg|jpg)$/.test(path)) continue;
+    if (!statSync(join(dir, path)).isFile()) continue;
     const bytes = readFileSync(join(dir, path));
     files[path] = { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
   }
