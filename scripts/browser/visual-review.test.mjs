@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparePixels, referenceFor, reviewedCommit, reviewedScenes } from './visual-review.mjs';
+import {
+  comparePixels,
+  referenceFor,
+  reviewedCommit,
+  reviewedScenes,
+  warningCommit,
+  warningScene,
+} from './visual-review.mjs';
 
 const before = 'ae46fb86eb636463c6c7e47453f5e92a08865d5f';
 const after = 'd3e353d39ff03a51efa223037b0bc22422447202';
@@ -39,4 +46,21 @@ test('a reviewed scene fails on one extra pixel, a reversion or changed dimensio
   assert.equal(comparePixels(expected, next).count, 1);
   assert.ok(comparePixels(expected, images.base).count > 0);
   assert.equal(comparePixels(expected, picture(5, 6, 255)).count, 'dimensions');
+});
+
+test('the warning review only changes the expected search error scene on known bases', () => {
+  const colorBase = 'b932d5f391f0f6e8456a75e6fc29419b43efec36';
+  const warning = 'ca721f9c3d8afa9e8a0026914d3e12b707d7ad10';
+  assert.equal(warningCommit(colorBase), warning);
+  assert.equal(warningCommit('357e975df3d439b4cbe28ff724c613756f15b093'), warning);
+  assert.throws(() => referenceFor(warningScene, before, before, warning));
+  assert.equal(warningCommit(warning), undefined);
+  assert.equal(warningCommit(colorBase.slice(0, 8)), undefined);
+  assert.equal(referenceFor(warningScene, colorBase, undefined, warning), 'warning');
+  assert.equal(referenceFor(warningScene, before, after, warning), 'warning');
+  assert.equal(referenceFor('_-390-dark-full', before, after, warning), 'reviewed');
+  assert.equal(referenceFor('_blog_-768-dark-loading', before, after, warning), 'base');
+  assert.equal(referenceFor(warningScene, colorBase), 'base');
+  assert.throws(() => referenceFor(warningScene, colorBase, undefined, after));
+  assert.throws(() => referenceFor(warningScene, warning, undefined, warning));
 });

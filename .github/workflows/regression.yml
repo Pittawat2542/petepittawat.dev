@@ -56,9 +56,11 @@ jobs:
           [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ && "$BASE_SHA" != "$GITHUB_SHA" ]] || exit 1
           echo "base=$BASE_SHA" >> "$GITHUB_OUTPUT"
           node --input-type=module >> "$GITHUB_OUTPUT" <<'JS'
-          import { reviewedCommit } from './scripts/browser/visual-review.mjs';
+          import { reviewedCommit, warningCommit } from './scripts/browser/visual-review.mjs';
           const revision = reviewedCommit(process.env.BASE_SHA);
           if (revision) console.log('reviewed=' + revision);
+          const warning = warningCommit(process.env.BASE_SHA);
+          if (warning) console.log('warning=' + warning);
           JS
       - if: matrix.suite == 'visual'
         uses: actions/checkout@v7.0.1
@@ -97,13 +99,30 @@ jobs:
           test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
           pnpm install --frozen-lockfile
           pnpm run build
+      - if: steps.visual.outputs.warning != ''
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ steps.visual.outputs.warning }}
+          path: warning
+      - name: Build immutable warning reference
+        if: steps.visual.outputs.warning != ''
+        working-directory: warning
+        env:
+          WARNING_SHA: ${{ steps.visual.outputs.warning }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$WARNING_SHA"
+          pnpm install --frozen-lockfile
+          pnpm run build
       - name: Compare all visual scenarios
         if: matrix.suite == 'visual'
         working-directory: candidate
         env:
           BASE_SHA: ${{ steps.visual.outputs.base }}
+          WARNING_SHA: ${{ steps.visual.outputs.warning }}
           REVIEWED_SHA: ${{ steps.visual.outputs.reviewed }}
         run: |
+          if [[ -n "$WARNING_SHA" ]]; then export WARNING_DIST=../warning/dist; fi
           if [[ -n "$REVIEWED_SHA" ]]; then export REVIEWED_DIST=../reviewed/dist; fi
           node scripts/browser/compare.mjs ../baseline/dist dist
       - if: always() && matrix.suite == 'visual'

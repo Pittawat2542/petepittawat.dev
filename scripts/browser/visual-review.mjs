@@ -72,9 +72,24 @@ record(
 );
 export const reviewedScenes = Object.freeze(scenes);
 
-export function referenceFor(key, base, reviewed) {
+// The earlier spacing review stays pinned independently of this single color change.
+export const warningScene = '_blog_-1024-light-error';
+const warningBases = new Set([
+  ...before,
+  '357e975df3d439b4cbe28ff724c613756f15b093',
+  'b932d5f391f0f6e8456a75e6fc29419b43efec36',
+]);
+export function warningCommit(base) {
+  return warningBases.has(base) ? 'ca721f9c3d8afa9e8a0026914d3e12b707d7ad10' : undefined;
+}
+
+export function referenceFor(key, base, reviewed, warning) {
+  if (warning && warning !== warningCommit(base))
+    throw Error('Unrecognized warning review revision');
+  if (reviewed && reviewed !== reviewedCommit(base))
+    throw Error('Unrecognized visual review revisions');
+  if (warning && key === warningScene) return 'warning';
   if (!reviewed) return 'base';
-  if (reviewed !== reviewedCommit(base)) throw Error('Unrecognized visual review revisions');
   return Object.hasOwn(reviewedScenes, key) ? 'reviewed' : 'base';
 }
 

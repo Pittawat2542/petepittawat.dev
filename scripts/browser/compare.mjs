@@ -10,7 +10,7 @@ import {
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { preview } from 'astro';
-import { comparePixels, referenceFor, reviewedScenes } from './visual-review.mjs';
+import { comparePixels, referenceFor, reviewedScenes, warningScene } from './visual-review.mjs';
 import sharp from 'sharp';
 import { launch } from './fixture.mjs';
 const output = 'output/playwright/compare';
@@ -18,13 +18,17 @@ mkdirSync(output, { recursive: true });
 const roots = process.argv.slice(2).map(p => realpathSync(p));
 if (roots.length !== 2) throw Error('Specify base and candidate build directories');
 const names = ['base', 'candidate'];
-const { BASE_SHA, REVIEWED_SHA, REVIEWED_DIST } = process.env;
-if (REVIEWED_DIST || REVIEWED_SHA) {
-  if (!REVIEWED_DIST || !REVIEWED_SHA) throw Error('Incomplete visual review configuration');
-  const dir = realpathSync(REVIEWED_DIST);
+const { BASE_SHA, REVIEWED_SHA, REVIEWED_DIST, WARNING_SHA, WARNING_DIST } = process.env;
+for (const [name, sha, path] of [
+  ['reviewed', REVIEWED_SHA, REVIEWED_DIST],
+  ['warning', WARNING_SHA, WARNING_DIST],
+]) {
+  if (!path && !sha) continue;
+  if (!path || !sha) throw Error('Incomplete visual review configuration');
+  const dir = realpathSync(path);
   if (roots.includes(dir)) throw Error('Use an independent reviewed build');
   roots.push(dir);
-  names.push('reviewed');
+  names.push(name);
 }
 if (process.env.CI && process.env.COMPARE_ROUTE) throw Error('CI must run all visual scenarios');
 const results = {};
@@ -148,19 +152,21 @@ try {
     if (process.env.COMPARE_ROUTE && job[0] !== process.env.COMPARE_ROUTE) continue;
     const key = job.join('-').replace(/[^a-zA-Z0-9.-]/g, '_');
     if (Object.hasOwn(results, key)) throw Error('Duplicate visual scenario: ' + key);
-    const reference = referenceFor(key, BASE_SHA, REVIEWED_SHA);
+    const reference = referenceFor(key, BASE_SHA, REVIEWED_SHA, WARNING_SHA);
+    const captures = [servers[0], servers[1]];
+    if (reference !== 'base') captures.push(servers[names.indexOf(reference)]);
     const prefix = join(output, key);
     for (const suffix of ['-diff.png', '-base-diff.png', '-reviewed.png'])
       rmSync(prefix + suffix, { force: true });
     // Chrome may sample a scaled WebP differently on its first raster pass.
     for (let attempt = 0; attempt < 3; attempt++) {
       const images = await Promise.all(
-        servers.slice(0, reference === 'reviewed' ? 3 : 2).map(async (s, i) =>
+        captures.map(async (s, i) =>
           sharp(
             await capture(
               'http://127.0.0.1:' + s.port,
               ...job,
-              output + '/' + key + '-' + names[i] + '.png'
+              prefix + '-' + (i === 2 ? 'reviewed' : names[i]) + '.png'
             )
           )
             .ensureAlpha()
@@ -186,13 +192,20 @@ try {
         dimensions: images.map(({ info }) => [info.width, info.height]),
         baseDifference: original.count,
         difference: result.count,
-        reason: reviewed ? reviewedScenes[key] : undefined,
+        reason:
+          reference === 'warning'
+            ? 'Search failure icon uses the shared warning text and tint'
+            : reviewed
+              ? reviewedScenes[key]
+              : undefined,
       };
       console.log(key, reference, result.count);
       break;
     }
   }
   if (!Object.keys(results).length) throw Error('No visual scenarios matched');
+  if (WARNING_SHA && !process.env.COMPARE_ROUTE && results[warningScene]?.reference !== 'warning')
+    throw Error('Missing warning review scene');
   if (REVIEWED_SHA && !process.env.COMPARE_ROUTE) {
     for (const key of Object.keys(reviewedScenes)) {
       if (!Object.hasOwn(results, key)) throw Error('Missing reviewed visual scenario: ' + key);
@@ -201,7 +214,11 @@ try {
 } finally {
   writeFileSync(
     join(output, 'results.json'),
-    JSON.stringify({ base: BASE_SHA, reviewed: REVIEWED_SHA, results }, null, 2)
+    JSON.stringify(
+      { base: BASE_SHA, reviewed: REVIEWED_SHA, warning: WARNING_SHA, results },
+      null,
+      2
+    )
   );
   await browser.close();
   await Promise.all(servers.map(s => s.stop()));
