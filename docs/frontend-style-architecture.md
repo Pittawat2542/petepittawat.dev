@@ -9,6 +9,23 @@ It exists to prevent a specific failure mode:
 - style scoping rules are mixed or misunderstood
 - the route still builds, but the page looks broken in the browser
 
+## Ownership at a glance
+
+| Change                                         | Owner                                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------------------- |
+| Page composition, section spacing or landscape | Page layout and Summit                                                          |
+| Homepage section details and About cards       | Adjacent component styles. Load About shared styles before section rules.       |
+| Writing grid and localized archive link        | WritingList, with explicit latest and related variants                          |
+| Reading outline and active heading             | OutlineRows and the reading bar controller, keyed by heading ID                 |
+| Choice selection, keyboard movement and forms  | Select, its private navigation hook, option tree and native form proxy          |
+| Search loading and completion                  | The lazy search entry, search feature and framework-independent search contract |
+| Routes, sorting, filters and series position   | Pure listing, collection, slug and series modules                               |
+| Published content and artwork                  | Structured frontmatter reader, asset manifest and independent file validation   |
+
+Use `node scripts/browser/compare.mjs BASE_DIST CANDIDATE_DIST` with two independently built sites. Both builds use the same Playwright installation. Review the inventories and any visual differences in `output/playwright/compare`. Run the behavioral suites separately to check motion, keyboard interaction and browser history.
+
+Use the design library route `/preview/thai-article/` to check full-length Thai prose, figures and headings against real MDX. The catalog comparison frames intentionally show short excerpts.
+
 ## Goals
 
 - Keep style ownership obvious.
@@ -274,9 +291,7 @@ The site defaults to dark and restores a saved light theme before paint. Each li
 
 ## Footer
 
-The site and library share [Footer](../src/components/layout/core/Footer.astro). Assign each [profile](../src/components/layout/core/footer-social-links.ts) to Research or Elsewhere. Keep the profile name visible beside its small BrandIcon inside a Subtle Button. Use the original [Thai Webring logo](../src/assets/images/webring.white.svg) for the community link.
-
-The footer responds to its container width. Profile rows become columns on tablets. On phones the site logo sits above both columns and the tagline disappears. Keep the sticky Back to top control before the footer so it clears the links.
+The [footer](../src/components/layout/core/Footer.astro) owns the bilingual home link, copyright, Thai Webring link and Back to top control. The [profile data](../src/data/site/profiles.ts) feeds structured metadata and the About and Contact sections. The UI maps each profile to its brand icon. The portrait's pause control sets the document motion preference for the footer.
 
 ## Editorial component contracts
 
@@ -290,7 +305,7 @@ The footer responds to its container width. Profile rows become columns on table
 - Use `Card as="a"` for a single destination. Adding `media` or `footer` gives the card a dedicated body. Keep the default article element when the card contains independent actions.
 - Use `BlogCard` for article links in listings, homepage highlights and suggested reading. Set `nextInSeries` on the first suggestion when it continues the current series.
 - Projects, talks and publications share `CollectionCard`. It shows up to two direct links in one row. The second appears only when both fit. Keep all resources in `CardDetailsTemplate` alongside the full metadata and byline.
-- All four content card types and article heroes use `Cover`. The browser selects light or dark generated artwork with a CSS gradient underneath. Article heroes prefer a supplied responsive image and otherwise use the card artwork for the same translation key.
+- All four content card types use `Cover`. The site theme selects the generated artwork and fallback gradient. Native picture media queries follow the operating system without scripting. Library frames have independent theme controls. Article heroes use Atlas artwork and keep cover metadata for social cards.
 - `SegmentedControl` renders buttons for archive language and sorting choices, and links for article translations. The archive owns the hover disclosure behavior.
 - Compose React dialogs from `ui/core/dialog`. Place the title in `DialogHeader`, scrolling content in `DialogBody` and optional actions in `DialogFooter`. The header includes a close button. Set `closeLabel` to name it or pass `false` to hide it. Use `DialogClose asChild` for a custom dismiss action. Set `--dialog-width` on the content for a wider panel.
 - Listing details load `CardDialog` on demand. Card previews use the same Radix dialog. Keep shared panel and backdrop rules in `dialog-surface.css`, card layout in `card-details.css` and search layout in `search-modal.css`.

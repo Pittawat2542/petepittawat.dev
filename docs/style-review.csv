@@ -75,9 +75,9 @@ src/components/sections/RecentActivity.astro,273,spacing,component-local spacing
 src/components/sections/RecentActivity.astro,278,spacing,component-local spacing,"padding: 0 clamp(6px, 2cqw, 14px);"
 src/components/sections/RecentActivity.astro,287,spacing,tokenized or replaced,padding: 0 4px;
 src/components/sections/RecentActivity.astro,288,spacing,component-local spacing,gap: 6px;
-src/components/sections/RecentActivity.astro,340,important,retain cascade override pending selector removal,transform: none !important;
+src/components/sections/RecentActivity.astro,340,important,retain reduced motion override,transform: none !important;
 src/components/sections/RecentActivity.astro,341,time,retain interaction timing,transition: opacity 100ms ease !important;
-src/components/sections/RecentActivity.astro,341,important,retain cascade override pending selector removal,transition: opacity 100ms ease !important;
+src/components/sections/RecentActivity.astro,341,important,retain reduced motion override,transition: opacity 100ms ease !important;
 src/components/sections/ResearchInterests.astro,74,spacing,tokenized or replaced,padding: 20px;
 src/components/sections/ResearchInterests.astro,78,spacing,tokenized or replaced,gap: 12px;
 src/components/sections/ResearchInterests.astro,80,radius,component-local radius,border-radius: 18px;
@@ -239,8 +239,8 @@ src/styles/components/media-card.css,30,color,component-local color,"rgba(8, 14,
 src/styles/components/media-card.css,39,color,component-local color,"linear-gradient(180deg, rgba(2, 6, 16, 0.06), transparent 52%, rgba(3, 7, 18, 0.34)),"
 src/styles/components/media-card.css,40,color,component-local color,"radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.12), transparent 38%);"
 src/styles/components/media-card.css,86,color,component-local color,"linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),"
-src/styles/components/prose.css,144,important,retain cascade override pending selector removal,background: var(--surface-panel) !important;
-src/styles/components/prose.css,147,important,retain cascade override pending selector removal,color: var(--shiki-light) !important;
+src/styles/components/prose.css,144,important,retain Shiki theme override,background: var(--surface-panel) !important;
+src/styles/components/prose.css,147,important,retain Shiki theme override,color: var(--shiki-light) !important;
 src/styles/components/search-modal.css,11,spacing,component-local spacing,gap: 6px;
 src/styles/components/search-modal.css,29,leading,retain role-specific leading,line-height: 1.5;
 src/styles/components/search-modal.css,37,spacing,component-local spacing,gap: 2px;
@@ -252,7 +252,7 @@ src/styles/components/search-results.css,19,spacing,component-local spacing,marg
 src/styles/components/search-results.css,21,leading,retain role-specific leading,line-height: 1.5;
 src/styles/components/site-header.css,112,leading,retain role-specific leading,font: 500 var(--type-caption)/1.6 system-ui;
 src/styles/components/site-header.css,184,spacing,component-local spacing,padding-inline: calc(var(--nav-padding-x) - var(--nav-inset) - 1px);
-src/styles/components/static-listing.css,15,important,retain cascade override pending selector removal,display: none !important;
+src/styles/components/static-listing.css,15,important,retain hidden state override,display: none !important;
 src/styles/components/summit.css,4,color,retain artwork geometry and palette,--sky-star: #b8dfff;
 src/styles/components/summit.css,8,color,retain artwork geometry and palette,--sky-star: #3565ad;
 src/styles/components/summit.css,124,color,retain artwork geometry and palette,"linear-gradient(90deg, black, #0001 19% 81%, black),"
@@ -339,7 +339,7 @@ src/styles/global.css,337,color,component-local color,"linear-gradient(#fff 0 0)
 src/styles/global.css,338,color,component-local color,linear-gradient(#fff 0 0);
 src/styles/global.css,341,time,retain interaction timing,animation: rotate-border 8s linear infinite;
 src/styles/global.css,458,radius,component-local radius,border-radius: 0.5rem;
-src/styles/global.css,491,important,retain cascade override pending selector removal,position: absolute !important;
+src/styles/global.css,491,important,retain hidden state override,position: absolute !important;
 src/styles/global.css,596,time,retain interaction timing,animation-duration: 300ms;
 src/styles/global.css,600,time,retain interaction timing,animation-duration: 200ms;
 src/styles/global.css,647,color,component-local color,"box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);"
@@ -369,21 +369,21 @@ src/styles/global.css,934,time,retain interaction timing,animation-delay: 600ms;
 src/styles/global.css,937,time,retain interaction timing,animation-delay: 700ms;
 src/styles/global.css,940,time,retain interaction timing,animation-delay: 800ms;
 src/styles/global.css,1007,color,component-local color,"inset 0 1px 0 rgba(255, 255, 255, 0.2);"
-src/styles/global.css,1064,important,retain cascade override pending selector removal,animation-delay: -1ms !important;
+src/styles/global.css,1064,important,retain reduced motion override,animation-delay: -1ms !important;
 src/styles/global.css,1065,time,retain interaction timing,animation-duration: 1ms !important;
-src/styles/global.css,1065,important,retain cascade override pending selector removal,animation-duration: 1ms !important;
-src/styles/global.css,1066,important,retain cascade override pending selector removal,animation-iteration-count: 1 !important;
-src/styles/global.css,1067,important,retain cascade override pending selector removal,background-attachment: initial !important;
-src/styles/global.css,1068,important,retain cascade override pending selector removal,scroll-behavior: auto !important;
-src/styles/global.css,1069,important,retain cascade override pending selector removal,transition: none !important;
-src/styles/global.css,1075,important,retain cascade override pending selector removal,animation: none !important;
-src/styles/global.css,1080,important,retain cascade override pending selector removal,transform: none !important;
-src/styles/global.css,1084,important,retain cascade override pending selector removal,opacity: 1 !important;
-src/styles/global.css,1085,important,retain cascade override pending selector removal,transform: none !important;
-src/styles/global.css,1153,important,retain cascade override pending selector removal,border: 1px solid transparent !important;
+src/styles/global.css,1065,important,retain reduced motion override,animation-duration: 1ms !important;
+src/styles/global.css,1066,important,retain reduced motion override,animation-iteration-count: 1 !important;
+src/styles/global.css,1067,important,retain reduced motion override,background-attachment: initial !important;
+src/styles/global.css,1068,important,retain reduced motion override,scroll-behavior: auto !important;
+src/styles/global.css,1069,important,retain reduced motion override,transition: none !important;
+src/styles/global.css,1075,important,retain reduced motion override,animation: none !important;
+src/styles/global.css,1080,important,retain reduced motion override,transform: none !important;
+src/styles/global.css,1084,important,retain reduced motion override,opacity: 1 !important;
+src/styles/global.css,1085,important,retain reduced motion override,transform: none !important;
+src/styles/global.css,1153,important,obsolete border override,border: 1px solid transparent !important;
 src/styles/global.css,1167,time,retain interaction timing,animation: rotate-border 8s linear infinite;
 src/styles/global.css,1171,color,component-local color,box-shadow: 0 12px 20px -6px rgb(0 0 0 / 0.35);
-src/styles/global.css,1210,important,retain cascade override pending selector removal,"border-color: color-mix(in oklab, var(--white) 18%, transparent) !important;"
+src/styles/global.css,1210,important,obsolete border override,"border-color: color-mix(in oklab, var(--white) 18%, transparent) !important;"
 src/styles/global.css,1211,color,component-local color,box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.55);
 src/styles/global.css,1250,color,component-local color,box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.5);
 src/styles/global.css,1260,color,component-local color,"-webkit-mask-image: linear-gradient(180deg, #000 65%, rgba(0, 0, 0, 0.7) 85%, transparent 100%);"
@@ -393,4 +393,4 @@ src/styles/global.css,1277,color,component-local color,"color-mix(in oklab, var(
 src/styles/global.css,1282,color,component-local color,"color-mix(in oklab, var(--page-accent) 18%, rgba(12, 18, 34, 0.78)),"
 src/styles/global.css,1283,color,component-local color,"rgba(12, 18, 34, 0.12)"
 src/styles/global.css,1293,radius,component-local radius,border-radius: 9999px;
-src/styles/global.css,1303,important,retain cascade override pending selector removal,letter-spacing: normal !important;
+src/styles/global.css,1303,important,retain Thai tone mark spacing,letter-spacing: normal !important;

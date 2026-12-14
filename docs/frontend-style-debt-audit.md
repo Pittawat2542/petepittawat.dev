@@ -1,8 +1,6 @@
-# Frontend Style Debt Audit
+# Historical frontend style debt audit
 
-This document tracks the highest-risk frontend style architecture debt currently visible in the repository.
-
-It is not a complete style inventory. It is a prioritized cleanup program intended to reduce silent rendering failures and unclear CSS ownership.
+This inventory predates the Orbit article redesign. See the [current ownership guide](frontend-style-architecture.md) and [maintenance checklist](audit-progress.md) for active guidance.
 
 ## Audit Method
 
