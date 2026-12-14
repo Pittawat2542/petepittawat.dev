@@ -155,7 +155,7 @@
     .select-item:is([aria-expanded='false'], [aria-selected='false']):not(
       [aria-disabled='true']
     ):hover {
-    background: var(--control-background);
+    background: var(--control-hover);
     -webkit-backdrop-filter: var(--control-filter);
     backdrop-filter: var(--control-filter);
     box-shadow: var(--shadow-surface);

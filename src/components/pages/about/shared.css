@@ -136,6 +136,7 @@ html[data-motion-paused] .about-page * {
 
 /* The hit areas remain fixed while their illustrations animate. */
 .about-page :is(.moonwalk, .planet-target, .hit).site-button {
+  --button-hover-ink: var(--color-accent-primary);
   --button-hover-fill: transparent;
   --button-hover-filter: none;
   translate: none;

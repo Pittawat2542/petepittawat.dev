@@ -229,7 +229,12 @@ test('Cards and inputs share borders and retain their own glass across states', 
     await media.hover();
     const raised = await appearance(media);
     assert.notEqual(raised.shadow, rest.shadow);
-    assert.deepEqual(raised, { ...rest, border: hover.border, shadow: raised.shadow });
+    assert.deepEqual(raised, {
+      ...rest,
+      fill: dark ? hover.fill : rest.fill,
+      border: hover.border,
+      shadow: raised.shadow,
+    });
     await page.mouse.move(1, 1);
     await media.focus();
     assert.deepEqual(await appearance(media), { ...rest, border: focus.border });

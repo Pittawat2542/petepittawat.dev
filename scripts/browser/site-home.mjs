@@ -26,7 +26,7 @@ test('approved corners, panel backgrounds and navigation icons', async t => {
     });
     assert.equal(style.radius, radius + 'px');
     assert.ok(style.squircle);
-    assert.equal(style.gradient, element !== control);
+    assert.equal(style.gradient, element === dialog);
     assert.equal(style.blur, element === control ? 'none' : 'blur(14px)');
   }
   await page.keyboard.press('Escape');
@@ -191,6 +191,100 @@ test('homepage presents research first and stacks diagram cards on phones', asyn
     }
   }
 });
+test('Light navbar hover is blue and keeps the current page underlined', async t => {
+  const page = await open(t, '/projects/', 1440, { reducedMotion: 'no-preference' });
+  await page.evaluate(() => localStorage.setItem('site-theme', 'light'));
+  await page.reload();
+  const current = page.locator('#nav-list [aria-current="page"]');
+  const link = page.locator('#nav-list a[href="/publications"]');
+  const fill = target => target.evaluate(el => getComputedStyle(el).backgroundColor);
+  const rest = await fill(link);
+  const tint = await fill(page.locator('.archive-rail [data-topic][aria-pressed="true"]').first());
+  assert.notEqual(tint, rest);
+  for (const target of [link, page.locator('#navbar-search'), page.locator('#navbar-theme')]) {
+    await target.hover();
+    const firstFrame = await target.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [
+        style.backgroundColor,
+        style.backdropFilter,
+        el.getAnimations().some(animation => animation.transitionProperty === 'background-color'),
+      ];
+    });
+    assert.deepEqual(firstFrame, [tint, 'none', false]);
+    assert.notEqual(
+      await current.evaluate(el => getComputedStyle(el, '::before').boxShadow),
+      'none'
+    );
+  }
+});
+
+test('Dark buttons share the same snow fill and blue ink across pages and dialogs', async t => {
+  const page = await open(t, '/');
+  const hover = async selector => {
+    const target = page.locator(selector + ':visible').first();
+    await target.hover();
+    return target.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.backgroundColor, style.color, style.backgroundImage];
+    });
+  };
+  const expected = await hover('#work .actions a');
+  assert.equal(expected[0], 'rgba(248, 252, 255, 0.9)');
+  assert.equal(expected[2], 'none');
+  const check = async (...selectors) => {
+    for (const selector of selectors) assert.deepEqual(await hover(selector), expected, selector);
+  };
+  await check(
+    '#work .links .site-button--soft',
+    '#work .links .site-button--subtle',
+    '#navbar-theme',
+    '#navbar-search'
+  );
+  await page.locator('#navbar-search').click();
+  await check(
+    '.search-modal .search-filters',
+    '.search-modal a.site-button',
+    '.search-modal [aria-label="Close search"]'
+  );
+  await page.goto('/talks/');
+  await check('.editorial-filter-toggle', '.collection-card__resources a');
+  await page.locator('.collection-card .media-card__details:visible').first().click();
+  await check('[data-listing-dialog] header button', '[data-listing-dialog] footer a');
+  await page.goto('/series/');
+  await check('.directory-toolbar a', '.card-surface .series-directory__link');
+  await page.goto('/404.html');
+  await check('#open-search');
+});
+
+test('Motion controls match the homepage overlay buttons in both themes', async t => {
+  const page = await open(t, '/', 1200, { reducedMotion: 'no-preference' });
+  const hover = async target => {
+    await target.hover();
+    return target.evaluate(async el => {
+      await Promise.all(el.getAnimations().map(animation => animation.finished));
+      const style = getComputedStyle(el);
+      return [style.backgroundColor, style.backgroundImage, style.color, style.backdropFilter];
+    });
+  };
+  for (const light of [false, true]) {
+    await page.evaluate(
+      light => localStorage.setItem('site-theme', light ? 'light' : 'dark'),
+      light
+    );
+    await page.goto('/');
+    const expected = await hover(page.locator('#interests a[href="/about/"]'));
+    for (const path of ['/', '/about/', '/404.html']) {
+      if (path !== '/') await page.goto(path);
+      const toggle = page.locator('[data-motion-toggle]').first();
+      assert.deepEqual(await hover(toggle), expected, path);
+      await toggle.click();
+      assert.deepEqual(await hover(toggle), expected, path);
+      await toggle.click();
+    }
+  }
+});
+
 test('Orbit controls work with the keyboard and pause ambient motion', async t => {
   const page = await open(t, '/', 1200, { reducedMotion: 'no-preference' });
   const orbit = page.locator('.orbit');
@@ -274,8 +368,16 @@ test('archive controls share translucent glass while panels retain contrast', as
       assert.notEqual(elevation, 'none', selector);
       return elevation;
     };
-    await check('.collection-card', material);
+    await check('.collection-card', { ...material, highlight: 'none' });
     await check('.editorial-filter-toggle');
+    await page.locator('[data-topic-query] .glass-input').first().hover();
+    const { shadow: hoverShadow, ...hover } = await surface('[data-topic-query] .glass-input');
+    assert.notEqual(hoverShadow, fieldShadow);
+    if (light) assert.deepEqual(hover, control);
+    else assert.notEqual(hover.fill, control.fill);
+    await page.locator('.editorial-filter-toggle').first().hover();
+    if (light) await check('.editorial-filter-toggle', hover);
+    else assert.equal((await surface('.editorial-filter-toggle')).fill, 'rgba(248, 252, 255, 0.9)');
     const topic = ".archive-rail [data-topic][aria-pressed='true']";
     await page.locator(topic).first().hover();
     const checked = await surface(topic);
@@ -287,6 +389,8 @@ test('archive controls share translucent glass while panels retain contrast', as
     const menu = await check('.choice-panel:popover-open');
     assert.notEqual(menu, shadow);
     const option = page.locator('.choice-panel:popover-open [role=option]').first();
+    await option.hover();
+    await check('.choice-panel:popover-open [role=option]', hover);
     await option.click();
     assert.deepEqual(await surface(".choice-panel:popover-open [aria-selected='true']"), checked);
     await option.click();
@@ -294,7 +398,7 @@ test('archive controls share translucent glass while panels retain contrast', as
     await page.locator('#navbar-search').click();
     const dialog = await check('.search-modal', material);
     assert.notEqual(dialog, menu);
-    await check('.search-modal .glass-input');
+    await check('.search-modal .glass-input', hover);
     await page.keyboard.press('Escape');
     await page.locator('.search-modal').waitFor({ state: 'hidden' });
   }

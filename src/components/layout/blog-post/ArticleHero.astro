@@ -165,8 +165,8 @@ const { availability } = languageState;
     padding: 0;
     min-height: 0;
   }
-  .article-tags-inline a:hover :global(.site-tag) {
-    --tag-alpha: 100%;
+  .article-tags-inline a:is(:hover, :focus-visible) :global(.site-tag) {
+    background: var(--panel-hover);
   }
   .article-hero__title {
     font: 600 var(--type-article-title)/var(--leading-title) var(--font-heading);

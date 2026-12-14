@@ -63,12 +63,15 @@
   --tint-subtle: 10%;
   --tint-emphasis: 12%;
   --opacity-disabled: 0.5;
-  --surface-interactive: var(--color-surface);
-  --surface-hover: color-mix(
-    in oklab,
-    var(--text-primary) var(--tint-hover),
-    var(--surface-interactive)
-  );
+  /* Mix white into the glass so the backdrop stays visible and opaque fallbacks stay solid. */
+  --hover-white: 10%;
+  --nested-hover: light-dark(transparent, rgb(255 255 255 / var(--hover-white)));
+  --surface-hover: color-mix(in srgb, white var(--hover-white), var(--panel));
+  --panel-hover: var(--panel-gradient), var(--surface-hover);
+  --control-hover: var(--panel-hover);
+  --button-hover: var(--brand-light-surface);
+  --button-pressed: white;
+  --button-ink: color-mix(in srgb, var(--pittawat-blue) 55%, var(--brand-light-ink));
   --border-hover: var(--color-accent-primary);
   --border-focus: var(--color-accent-primary);
   --text-selected: var(--color-accent-primary);
@@ -149,7 +152,6 @@
     0 4px 6px -1px rgb(var(--shadow-ink) / 38%), 0 1px 2px rgb(var(--shadow-ink) / 20%);
   --shadow-menu: 0 8px 30px rgb(var(--shadow-ink) / 16%);
   --surface-highlight: rgb(var(--highlight-rgb) / 10%);
-  --surface-pressed: rgb(var(--shadow-ink) / 32%);
   --surface-search-tags: rgb(var(--highlight-rgb) / 1%);
 
   /* Typography */
@@ -236,7 +238,8 @@
   --surface-panel: var(--panel);
   --surface-panel-strong: var(--panel);
   --surface-card: var(--panel);
-  --surface-card-hover: var(--color-surface);
+  --card-hover-fill: light-dark(var(--surface-card), var(--surface-hover));
+  --surface-card-hover: var(--surface-hover);
   --surface-glass: var(--color-surface-glass);
   --text-primary: var(--color-canvas-ink);
   --text-secondary: var(--color-canvas-soft);
@@ -395,7 +398,11 @@
   --color-accent-rose: var(--brand-light-rose);
   --surface-selected: var(--brand-light-selection);
   --surface-hover: color-mix(in oklab, var(--brand-primary) 13%, transparent);
-  --surface-card-hover: var(--surface-hover);
+  --panel-hover: var(--panel-background);
+  --control-hover: var(--control-background);
+  --button-hover: var(--control-background);
+  --button-pressed: var(--control-background);
+  --button-ink: var(--color-primary-hover);
   --surface-checked: var(--surface-card-hover);
   --color-overlay-backdrop: rgb(226 237 255 / 36%);
   --shadow-surface:
@@ -410,6 +417,11 @@
     :root {
       --panel-opacity: 64%;
       --panel-gradient: linear-gradient(to bottom, rgb(255 255 255 / 5%), transparent 12px);
+    }
+    :root:not(.palette-light, .light) {
+      --button-glint: linear-gradient(165deg, rgb(255 255 255 / 55%), transparent 75%);
+      --button-hover: var(--button-glint), rgb(248 252 255 / 90%);
+      --button-pressed: var(--button-glint), rgb(248 252 255 / 97%);
     }
     :root.palette-light,
     :root.light {

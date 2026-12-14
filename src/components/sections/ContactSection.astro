@@ -18,7 +18,7 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
     <Observatory />
     <nav class="profiles" aria-label={th ? 'โปรไฟล์ของผม' : 'My profiles'}>
       {profiles.map(({ href, label, brandIcon }) => (
-        <a class="glass-surface" href={href} target="_blank" rel="noopener noreferrer">
+        <a class="glass-card" href={href} target="_blank" rel="noopener noreferrer">
           <BrandIcon icon={brandIcon} size="sm" />
           {label}
         </a>

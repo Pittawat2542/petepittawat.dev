@@ -24,7 +24,7 @@
   border-radius: 50%;
 }
 .figure-lightbox .site-button:hover {
-  color: var(--color-accent-primary);
+  color: light-dark(var(--color-accent-primary), var(--button-ink));
   box-shadow: var(--shadow-raised);
 }
 

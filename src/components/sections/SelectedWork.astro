@@ -67,7 +67,7 @@ const cover = resolveCardVisualSpec(toProjectCardVisualInput(typhoon));
 >
   <div class="works">
     {works.map(({ title, kind, summary, links, year }, i) => (
-      <article class="glass-surface">
+      <article class="glass-card">
         {i === 0 && (
           <div class="cover">
             <img src={getCardVisualPath(cover)} alt="" loading="lazy" width="1200" height="630" />

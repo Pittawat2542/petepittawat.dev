@@ -86,7 +86,12 @@ test('Linked cards and nested actions gain a shadow without movement under reduc
     const appearance = () =>
       card.evaluate(el => {
         const style = getComputedStyle(el);
-        return { fill: style.backgroundColor, border: style.borderColor, shadow: style.boxShadow };
+        return {
+          fill: style.backgroundColor,
+          image: style.backgroundImage,
+          border: style.borderColor,
+          shadow: style.boxShadow,
+        };
       });
     await page.mouse.move(1, 1);
     const rest = await appearance();
@@ -94,7 +99,9 @@ test('Linked cards and nested actions gain a shadow without movement under reduc
     assert.notEqual(rest.shadow, 'none');
     await target.hover();
     const hover = await appearance();
-    assert.equal(hover.fill, rest.fill);
+    assert.equal(rest.image, 'none');
+    assert.equal(hover.image, 'none');
+    assert.notEqual(hover.fill, rest.fill);
     assert.notEqual(hover.border, rest.border);
     assert.notEqual(hover.shadow, rest.shadow);
     assert.equal(await card.evaluate(el => getComputedStyle(el).translate), 'none');
@@ -102,6 +109,47 @@ test('Linked cards and nested actions gain a shadow without movement under reduc
     await target.focus();
     assert.deepEqual(await appearance(), { ...rest, border: hover.border });
   }
+});
+
+test('Home links and collection actions share glass feedback in both themes', async t => {
+  const page = await open(t, '/');
+  const appearance = target =>
+    target.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.backgroundColor, style.backgroundImage, style.backdropFilter, style.boxShadow];
+    });
+  const states = async selector => {
+    const target = page.locator(selector).first();
+    await page.mouse.move(1, 1);
+    const rest = await appearance(target);
+    await target.hover();
+    const hover = await appearance(target);
+    await page.mouse.down();
+    const pressed = await appearance(target);
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    return { rest, hover, pressed };
+  };
+  const home = await states('#interests a[href="/about/"]');
+  assert.equal(home.rest[0], 'rgba(0, 0, 0, 0)');
+  assert.equal(home.hover[0], 'rgba(248, 252, 255, 0.9)');
+  assert.equal(home.pressed[0], 'rgba(248, 252, 255, 0.97)');
+  assert.equal(home.hover[1], 'none');
+  assert.equal(home.pressed[1], 'none');
+  assert.match(home.hover[2], /blur\(/);
+  await page.goto('/talks/');
+  for (const selector of [
+    '.collection-card__resources a[download]',
+    '.collection-card .media-card__details',
+  ]) {
+    assert.deepEqual(await states(selector + ':visible'), home);
+  }
+  await page.evaluate(() => document.documentElement.classList.add('light'));
+  const slide = await states('.collection-card__resources a[download]:visible');
+  assert.match(slide.hover[0], /\/ 0\.2\)/);
+  await page.goto('/');
+  await page.evaluate(() => document.documentElement.classList.add('light'));
+  assert.deepEqual(await states('#interests a[href="/about/"]'), slide);
 });
 
 test('Collection cards highlight View details only on direct hover', async t => {

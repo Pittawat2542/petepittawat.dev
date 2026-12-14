@@ -88,6 +88,7 @@
   border-radius: var(--radius-control);
   border: 1px solid var(--border-default);
   transition:
+    background-color var(--motion-duration-fast) ease,
     box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
     border-color var(--motion-duration-fast) var(--motion-spring-settle);
 }
@@ -104,6 +105,7 @@
         )
     ) {
     border-color: var(--border-hover);
+    background: var(--control-hover);
     box-shadow: var(--shadow-control-active);
   }
   .glass-input:hover:has(> :where(input, textarea, select, .choice-trigger):enabled:not([readonly]))
@@ -121,6 +123,7 @@
 }
 .glass-input:focus-within {
   border-color: var(--border-focus);
+  background: var(--control-hover);
   box-shadow: var(--shadow-control-active);
 }
 @media (forced-colors: active) {

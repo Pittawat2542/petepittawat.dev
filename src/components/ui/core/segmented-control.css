@@ -1,5 +1,5 @@
 .segmented-control {
-  --button-hover-fill: transparent;
+  --button-hover-fill: var(--nested-hover);
   --button-hover-filter: none;
   position: relative;
   display: inline-flex;

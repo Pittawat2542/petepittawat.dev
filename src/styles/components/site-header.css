@@ -47,9 +47,11 @@
   --action-lift: 0px;
   --action-shadow: none;
 }
-.site-header .site-nav__link,
-.menu-toggle {
-  --button-hover-fill: var(--subtle-hover-fill);
+:root:is(.light, .palette-light) .site-header {
+  /* The header already blurs the backdrop. Paint the tint on the first frame. */
+  --button-hover-fill: var(--surface-hover);
+  --button-hover-filter: none;
+  --button-fill-duration: 0s;
 }
 .site-header .site-nav__link:hover::after {
   translate: none;
@@ -76,15 +78,17 @@
   border-radius: 0;
   transition:
     color var(--motion-duration-press) ease,
-    background-color var(--motion-duration-press) ease;
+    background-color var(--button-fill-duration, var(--motion-duration-press)) ease;
+}
+.site-header .site-nav__link[aria-current],
+.menu-toggle[aria-expanded='true'] {
+  color: var(--text-primary);
+  background: var(--control-hover);
 }
 .site-header .site-nav__link:focus-visible {
   outline-offset: -3px;
-}
-.site-header .site-nav__link:is([aria-current], :focus-visible),
-.menu-toggle[aria-expanded='true'] {
   color: var(--text-primary);
-  background: var(--button-hover-fill);
+  background: var(--button-hover-fill, var(--control-hover));
 }
 .site-header .site-nav__link[aria-current] {
   font-weight: 600;
@@ -99,6 +103,9 @@
 .site-header__actions .search-trigger {
   padding-inline: var(--space-2);
   white-space: nowrap;
+}
+.search-trigger:is(:hover, :focus-visible) kbd {
+  color: light-dark(var(--text-muted), currentColor);
 }
 .search-trigger kbd {
   color: var(--text-muted);

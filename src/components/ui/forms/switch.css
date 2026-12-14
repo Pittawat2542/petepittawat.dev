@@ -95,6 +95,10 @@
 
 @media (hover: hover) and (pointer: fine) {
   .glass-switch:hover:enabled:not(:active) {
+    --form-fill: light-dark(
+      var(--track-color),
+      color-mix(in srgb, white var(--hover-white), var(--track-color))
+    );
     --thumb-lift: -2px;
     --thumb-shadow: var(--raised-shadow);
   }

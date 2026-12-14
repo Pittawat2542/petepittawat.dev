@@ -35,13 +35,9 @@ a.site-button:any-link,
 }
 
 .site-button--subtle {
-  --subtle-hover-fill: var(--control-background);
-  --subtle-hover-ink: var(--color-accent-primary);
+  --subtle-hover-fill: var(--button-hover);
   background: transparent;
   color: var(--text-secondary);
-}
-:root.light .site-button--subtle {
-  --subtle-hover-ink: var(--color-primary-hover);
 }
 .site-button--subtle:is(
     :hover,
@@ -52,10 +48,13 @@ a.site-button:any-link,
     :where([data-hover-group]:hover) [data-group-hover],
     [data-preview='pressed']
   ):not(:disabled, [aria-disabled='true']) {
-  color: var(--button-hover-ink, var(--subtle-hover-ink));
+  color: var(--button-hover-ink, var(--button-ink));
   background: var(--button-hover-fill, var(--subtle-hover-fill));
   -webkit-backdrop-filter: var(--button-hover-filter, var(--control-filter));
   backdrop-filter: var(--button-hover-filter, var(--control-filter));
+}
+.site-button--subtle:is(:active, [data-preview='pressed']) {
+  --subtle-hover-fill: var(--button-pressed);
 }
 .site-button--sm {
   --button-height: var(--button-size-sm);

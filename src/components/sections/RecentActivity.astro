@@ -53,7 +53,7 @@ function format(date: string) {
           <span class="mark glass-surface">
             <Icon size={16} aria-hidden="true" />
           </span>
-          <div class="entry glass-surface">
+          <div class="entry glass-card">
             <span class="kind">{th ? thai : en}</span>
             <h3>
               {href ? (
@@ -69,7 +69,7 @@ function format(date: string) {
       );
     })}
   </ol>
-  <nav class="archive-card glass-surface" aria-label={more}>
+  <nav class="archive-card glass-card" aria-label={more}>
     <div class="prompt-label" aria-hidden="true">
       <Ellipsis size={18} />
       {more}
@@ -176,6 +176,7 @@ function format(date: string) {
     color: var(--tone);
   }
   .entry:has(a:is(:hover, :focus-visible)) {
+    background: var(--card-hover-fill);
     color: var(--tone);
     border-color: var(--tone);
   }

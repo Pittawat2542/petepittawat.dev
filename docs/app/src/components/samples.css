@@ -653,9 +653,11 @@
     align-self: start;
   }
   .new .sample .card-surface {
+    background: var(--surface-card);
     box-shadow: var(--shadow-surface);
   }
   .new .sample .card-surface:is([data-state='Hover'], a:hover, .media-card--featured:hover) {
+    background: var(--card-hover-fill);
     box-shadow: var(--shadow-floating);
   }
   .card-states .card-surface:is([data-state='Hover'], [data-state='Focus']) {
@@ -752,18 +754,20 @@
     text-align: right;
   }
   #comparison .site-button--primary {
-    background-color: color-mix(
-      in oklab,
-      var(--color-surface) calc(100% - var(--preview-transparency)),
-      transparent
-    );
+    --control-background:
+      var(--panel-gradient),
+      color-mix(
+        in oklab,
+        var(--color-surface) calc(100% - var(--preview-transparency)),
+        transparent
+      );
   }
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
     .glass-control {
       display: none;
     }
     #comparison .site-button--primary {
-      background-color: var(--color-surface);
+      --control-background: var(--color-surface);
     }
     .stages .stage.new:has(.button-set) {
       background: var(--brand-secondary-background);

@@ -36,7 +36,7 @@
   --accent: var(--brand-link);
 }
 .collection-preview .collection-card {
-  background: var(--panel-background);
+  background: var(--surface-card);
   -webkit-backdrop-filter: var(--panel-filter);
   backdrop-filter: var(--panel-filter);
   box-shadow: var(--shadow-surface);

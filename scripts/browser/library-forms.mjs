@@ -194,7 +194,8 @@ test('form backgrounds blur in both themes and stay solid with reduced transpare
           const rest = await fill(target);
           await target.hover();
           const hover = await fill(target);
-          assert.equal(hover, rest);
+          if (dark) assert.notEqual(hover, rest);
+          else assert.equal(hover, rest);
           assert.equal(hover, await fill(field('Hover')));
         }
       }
@@ -226,20 +227,29 @@ test('Primary, soft and subtle buttons share glass across interaction states', a
     const glass = await surface(page.locator('.button-set .site-button--soft').first());
     assert.match(glass.backgroundColor, /\/ 0\.\d+\)/);
     assert.match(glass.backdropFilter, /blur\(/);
+    let hover;
     for (const variant of ['primary', 'soft', 'subtle']) {
       const target = page.locator('.button-set .site-button--' + variant).first();
       const rest = await surface(target);
       if (variant === 'subtle') assert.equal(rest.backgroundColor, 'rgba(0, 0, 0, 0)');
       else assert.deepEqual(rest, glass);
       await target.hover();
-      assert.deepEqual(await surface(target), glass);
+      hover ??= await surface(target);
+      assert.deepEqual(await surface(target), hover);
+      if (dark) assert.equal(hover.backgroundColor, 'rgba(248, 252, 255, 0.9)');
+      else assert.deepEqual(hover, glass);
       await page.mouse.move(1, 1);
       assert.deepEqual(await surface(target), rest);
       for (const state of ['focus', 'pressed']) {
         const preview = page
           .locator(`.state-sheet .site-button--${variant}[data-preview="${state}"]`)
           .first();
-        assert.deepEqual(await surface(preview), glass);
+        const actual = await surface(preview);
+        if (dark && state === 'pressed') {
+          assert.notEqual(actual.backgroundColor, hover.backgroundColor);
+          assert.notEqual(actual.backgroundColor, glass.backgroundColor);
+          assert.equal(actual.backdropFilter, glass.backdropFilter);
+        } else assert.deepEqual(actual, variant === 'subtle' ? hover : glass);
       }
     }
   }

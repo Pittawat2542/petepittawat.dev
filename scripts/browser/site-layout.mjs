@@ -147,11 +147,12 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
     await page.mouse.down();
     const pressed = await state(button);
     assert.ok(pressed.y >= rest.y);
+    assert.notEqual(pressed.fill, hover.fill);
     if (button === primary) {
-      assert.equal(hover.fill, rest.fill);
+      assert.notEqual(hover.fill, rest.fill);
       assert.notEqual(hover.shadow, rest.shadow);
       assert.match(pressed.shadow, /inset/);
-      assert.equal(pressed.color, rest.color);
+      assert.equal(pressed.color, hover.color);
     }
     await page.mouse.move(1, 1);
     await page.mouse.up();
@@ -162,7 +163,7 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
   const hover = await state(primary);
   assert.equal(hover.y, rest.y);
   assert.notEqual(hover.shadow, 'none');
-  assert.equal(hover.fill, rest.fill);
+  assert.notEqual(hover.fill, rest.fill);
   assert.notEqual(hover.shadow, rest.shadow);
 });
 
@@ -192,7 +193,7 @@ test('article tags are navigable links and card badges are static labels', async
   assert.match(destination, /^\/tags\//);
   await linked.press('Enter');
   await page.waitForURL(url => url.pathname.replace(/\/$/, '') === destination);
-  await page.goto('/projects/');
+  await page.goto('/blog/');
   const label = page.locator('.media-card__badges span.site-badge').first();
   assert.equal(await label.evaluate(el => el.tabIndex), -1);
   const spacing = await label.evaluate(el => {
@@ -202,9 +203,10 @@ test('article tags are navigable links and card badges are static labels', async
   assert.ok(spacing[0] > spacing[1] && spacing[1] > 0, 'badge padding survives the page reset');
   // Cover badges are decorative and pass pointer events through to the artwork.
   await label.evaluate(el => el.scrollIntoView({ block: 'center' }));
+  const badgeRest = await label.evaluate(feedback);
   const badgeBox = await label.boundingBox();
   await page.mouse.move(badgeBox.x + badgeBox.width / 2, badgeBox.y + badgeBox.height / 2);
-  assert.deepEqual((await label.evaluate(feedback)).slice(0, 2), ['none', 'none']);
+  assert.deepEqual(await label.evaluate(feedback), badgeRest);
   await search(page, '');
   const rule = page.locator('.search-modal .site-rule').first();
   await rule.waitFor();

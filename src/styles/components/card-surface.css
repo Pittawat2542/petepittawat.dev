@@ -20,6 +20,7 @@ a.card-surface:hover {
       .collection-card
     ):hover,
   .card-surface:has(:is(a[href], button:enabled):hover) {
+    background: var(--card-hover-fill);
     box-shadow: var(--shadow-floating);
     border-color: var(--border-hover);
 

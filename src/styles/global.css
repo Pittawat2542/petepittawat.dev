@@ -211,8 +211,13 @@
   box-shadow: var(--shadow-surface);
 }
 
-@utility card-surface {
+@utility glass-card {
   @apply glass-surface;
+  background-image: none;
+}
+
+@utility card-surface {
+  @apply glass-card;
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--border-default);

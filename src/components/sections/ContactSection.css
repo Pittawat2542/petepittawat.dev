@@ -2,6 +2,7 @@
   padding-inline-end: clamp(94px, 14vw, 149px);
 }
 #contact[data-home-section] .profiles a:is(:hover, :focus-visible) {
+  background: var(--card-hover-fill);
   border-color: var(--tone);
 }
 #contact[data-home-section] .profiles a {

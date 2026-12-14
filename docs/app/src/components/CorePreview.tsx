@@ -178,7 +178,7 @@ export function CorePreview({
         </Matrix>
       );
       note =
-        'Hover lifts the button. Pressing lowers it and adds an inset shadow. Keyboard focus adds a blue ring.';
+        'Hover lifts the button. In dark mode, the glass brightens on hover and again on press. Keyboard focus adds a blue ring.';
       break;
     case 'Badge':
       stage = (
