@@ -1,11 +1,12 @@
 /* All artwork is anchored to its own section. Local stacking keeps the sky
    behind cards while the spacing follows the translated content. */
 main:has(> #summit) {
-  --sky-star: #b8dfff;
+  --sky-star: var(--color-star-gold);
   --edge: max(0px, calc((100vw - var(--content-width)) / 2));
 }
-.light main:has(> #summit) {
-  --sky-star: #3565ad;
+.summit-art .sketch,
+#summit ~ section .heading-art {
+  --color-accent-warm: var(--sky-star);
 }
 main:has(> #summit)::before {
   content: none;

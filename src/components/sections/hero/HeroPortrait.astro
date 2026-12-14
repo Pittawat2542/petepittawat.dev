@@ -20,7 +20,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     cx: (180 + Math.cos(angle) * distance).toFixed(2),
     cy: (180 + Math.sin(angle) * distance).toFixed(2),
     r: (0.45 + random() * 1.15).toFixed(2),
-    fill: ['var(--ice)', 'var(--violet)', 'var(--sky)', 'var(--spark)'][i % 4],
+    fill: ['var(--ice)', 'var(--violet)', 'var(--gold)', 'var(--gold)'][i % 4],
     opacity: (0.24 + random() * 0.48).toFixed(2),
     delay: i % 7 === 0 ? (-random() * 3).toFixed(2) + 's' : undefined,
   };
@@ -89,7 +89,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
       <circle cx="29" cy="133" r="3.5" fill="var(--violet)" />
       <circle cx="150" cy="309" r="4" fill="var(--ice)" />
     </g>
-    <g fill="var(--spark)">
+    <g fill="var(--gold)">
       <use href="#glint" x="57" y="94" class="flash" />
       <use href="#glint" x="323" y="234" class="flash" style="--delay: -1.7s" />
       <use href="#glint" x="123" y="323" class="flash" style="--delay: -2.5s" />
@@ -141,7 +141,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
         d="M30 7Q32 27 49 30Q32 33 30 53Q28 33 11 30Q28 27 30 7Z"
       />
       <path fill="white" d="M30 17Q31 29 40 30Q31 31 30 43Q29 31 20 30Q29 29 30 17" />
-      <use href="#glint" x="46" y="11" fill="var(--ice)" class="flash" />
+      <use href="#glint" x="46" y="11" fill="var(--gold)" class="flash" />
     </svg>
   </button>
   <button
@@ -254,12 +254,8 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     --ice: #82b9cc;
     --sky: #607fc1;
     --violet: #998abb;
-    --gold: #ddb578;
-    --spark: var(--color-accent-primary);
+    --gold: var(--color-star-gold);
     touch-action: manipulation;
-  }
-  :global(html:not(.light)) .orbit {
-    --spark: white;
   }
   .orbit[data-sky='1'] {
     --ice: #e5bd8b;

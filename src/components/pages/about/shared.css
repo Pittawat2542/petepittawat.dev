@@ -97,7 +97,7 @@
   --brand-body: var(--text-secondary);
   --ink: var(--text-primary);
   --muted: var(--text-muted);
-  --star-gold: var(--amber);
+  --star-gold: var(--color-star-gold);
   --star-blue: var(--blue);
   --neutral: var(--color-surface-raised);
   --blue: var(--color-accent-primary);
@@ -114,7 +114,6 @@
 
 :root.light .about-page {
   --amber: var(--color-orbit-amber);
-  --star-gold: var(--color-star-gold);
   --star-blue: var(--color-star-blue);
   .earthlight .field {
     opacity: 0.8;

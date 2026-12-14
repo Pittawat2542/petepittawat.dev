@@ -223,6 +223,7 @@
   --color-accent-cyan: var(--brand-dark-cyan);
   --color-accent-mint: var(--brand-dark-mint);
   --color-accent-warm: var(--brand-dark-amber);
+  --color-star-gold: var(--color-accent-warm);
   --color-accent-violet: var(--brand-dark-violet);
   --color-accent-gold: var(--brand-dark-gold);
   --color-accent-rose: var(--brand-dark-rose);
