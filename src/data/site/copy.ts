@@ -128,7 +128,6 @@ export interface SiteCopy {
       readonly metaDescription: string;
       readonly searchDescription: string;
       readonly academicServicesTitle: string;
-      readonly academicServicesDescription: string;
     };
     readonly talks: {
       readonly path: string;
@@ -350,7 +349,6 @@ const siteCopyEn: SiteCopy = {
         'Publications by Pittawat Taveekitworachai on language models, prompting, reasoning, evaluation, and applied AI.',
       searchDescription: 'Research papers, proceedings, and other academic work.',
       academicServicesTitle: 'Academic service',
-      academicServicesDescription: 'Reviewer and service roles across conferences and journals.',
     },
     talks: {
       path: '/talks',
@@ -517,7 +515,6 @@ const siteCopyTh: SiteCopy = {
         'ผลงานตีพิมพ์ของ Pittawat Taveekitworachai ด้านโมเดลภาษา prompting reasoning evaluation และ AI ประยุกต์',
       searchDescription: 'งานวิจัย บทความประชุมวิชาการ และผลงานทางวิชาการอื่น ๆ',
       academicServicesTitle: 'งานรับใช้วิชาการ',
-      academicServicesDescription: 'บทบาทผู้รีวิวและงานรับใช้วิชาชีพในงานประชุมและวารสาร',
     },
     talks: {
       path: '/talks',

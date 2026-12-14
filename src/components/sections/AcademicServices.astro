@@ -1,129 +1,49 @@
 ---
-import { Badge } from '@/components/ui/core/badge';
-import { Building2, Calendar, ExternalLink } from 'lucide-react';
+import { academicTimeline } from '@/lib/academic-service';
+import services from '@/data/services/academic.json';
 import '@/styles/components/academic-services.css';
 
-interface ServiceLink {
-  readonly year: number;
-  readonly url: string;
-}
-
-interface ServiceItem {
-  readonly venue: string;
-  readonly roles: readonly string[];
-  readonly cycle?: string;
-  readonly year?: number;
-  readonly years?: readonly number[];
-  readonly url?: string;
-  readonly links?: readonly ServiceLink[];
-}
-
-interface Section {
-  readonly type: 'conferences' | 'journals' | string;
-  readonly label?: string;
-  readonly items: readonly ServiceItem[];
-}
-
 interface Props {
-  readonly data: {
-    readonly sections: readonly Section[];
-  };
-  readonly title?: string;
-  readonly description?: string;
+  title: string;
 }
 
-const {
-  data,
-  title = 'Academic services',
-  description = 'Reviewer and service roles across conferences and journals.',
-} = Astro.props as Props;
-
-const sections = data.sections || [];
-
-const formatYears = (item: ServiceItem): string => {
-  const years = item.years ?? item.links?.map(link => link.year);
-
-  if (Array.isArray(years) && years.length > 0) {
-    const uniqueYears = Array.from(new Set(years));
-    return uniqueYears.sort((a, b) => a - b).join(' | ');
-  }
-
-  return item.year ? [item.cycle, item.year].filter(Boolean).join(' ') : '';
-};
-
-const getItemUrl = (item: ServiceItem): string | undefined => {
-  if (item.links && item.links.length > 0) {
-    const sortedLinks = [...item.links].sort((a, b) => b.year - a.year);
-    return sortedLinks[0]?.url;
-  }
-
-  return item.url;
-};
+const { title } = Astro.props;
+const timeline = academicTimeline(services.sections.map(section => section.items).flat());
 ---
 
-{sections.length > 0 && (
-  <section class="academic-services mt-10">
-    <div>
-      <header class="space-y-2">
-        <h2 class="flex items-center gap-2 text-xl font-bold tracking-tight text-white md:text-2xl">
-          <Building2 size={18} aria-hidden="true" />
-          {title}
-        </h2>
-        <p class="text-sm leading-relaxed text-white/68">{description}</p>
-      </header>
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {sections.map(sec => (
-          <div class="space-y-3">
-            <h3 class="text-sm font-semibold tracking-[0.24em] text-white/72 uppercase">
-              {sec.label || sec.type}
-            </h3>
-            <ul class="flex flex-col gap-2">
-              {sec.items.map(item => {
-                const yearDisplay = formatYears(item);
-                const href = getItemUrl(item);
-
-                return (
-                  <li>
-                    <a
-                      href={href || '#'}
-                      target={href ? '_blank' : undefined}
-                      rel={href ? 'noopener noreferrer' : undefined}
-                      class="academic-services__entry group"
-                      style={{
-                        color: 'var(--white)',
-                      }}
-                      aria-label={`${item.venue}, ${item.roles.join(', ')}, ${yearDisplay}${href ? ' (opens in new tab)' : ''}`}
-                    >
-                      <div class="flex min-w-0 items-center gap-2">
-                        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[color:var(--accent)]/16 text-[color:var(--accent)] ring-1 ring-[color:var(--accent)]/24">
-                          <Building2 size={14} aria-hidden="true" />
-                        </span>
-                        <span class="min-w-0">
-                          <span class="block font-medium">{item.venue}</span>
-                          <span class="block text-xs text-white/68">{item.roles.join(' · ')}</span>
-                        </span>
-                      </div>
-                      <div class="flex shrink-0 items-center gap-2 text-xs text-[color:var(--white)]/80 sm:ml-3">
-                        <Badge>
-                          <Calendar size={12} aria-hidden="true" />
-                          {yearDisplay}
-                        </Badge>
-                        {href && (
-                          <ExternalLink
-                            size={14}
-                            className="opacity-70 group-hover:opacity-100"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </div>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+{timeline.length > 0 && (
+  <section class="academic-services mt-10" aria-labelledby="academic-service">
+    <h2 id="academic-service">{title}</h2>
+    {timeline.map(({ year, entries }) => (
+      <div class="academic-services__year">
+        <h3>{year}</h3>
+        <ul>
+          {entries.map(({ venue, role, cycles, url }) => (
+            <li>
+              <a
+                class="academic-services__entry"
+                href={url}
+                target={url ? '_blank' : undefined}
+                rel={url ? 'noopener noreferrer' : undefined}
+              >
+                <span>
+                  {venue}
+                  {cycles.length > 0 && <small> · {cycles.join(', ')}</small>}
+                </span>
+                <small class:list={{ 'academic-services__chair': role === 'Area chair' }}>
+                  {role}
+                </small>
+                {url && (
+                  <span class="academic-services__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                )}
+                {url && <span class="sr-only"> (opens in new tab)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    ))}
   </section>
 )}

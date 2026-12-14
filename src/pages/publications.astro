@@ -1,7 +1,6 @@
 ---
 import { SITE_CONFIG } from '@/lib/constants';
 import WorkArchive from '@/components/listing/WorkArchive.astro';
-import academicServices from '@/data/services/academic.json';
 import AcademicServices from '@/components/sections/AcademicServices.astro';
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -20,10 +19,6 @@ const publications = await getPublications();
 >
   <Container className="page-stack">
     <WorkArchive title={pageCopy.title} kind="publications" items={publications} />
-    <AcademicServices
-      data={academicServices}
-      title={pageCopy.academicServicesTitle}
-      description={pageCopy.academicServicesDescription}
-    />
+    <AcademicServices title={pageCopy.academicServicesTitle} />
   </Container>
 </BaseLayout>
