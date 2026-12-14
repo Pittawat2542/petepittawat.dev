@@ -1,602 +1,602 @@
 {
   "en:3x3-the-life-changing-concepts": {
-    "hash": "53021e0e563f98441e3108d3b13f2c781b49459d",
-    "inputHash": "811d884236f8e5771f9b73ef37aa1c30ba38eff2",
-    "generatedAt": "2026-06-02T13:15:52.974Z"
+    "hash": "f315ba81ae0edef43ab6ef2dfe61a434c8201137",
+    "inputHash": "1240e588bcfc315b132657eb826c0312d8aad49b",
+    "generatedAt": "2026-12-14T06:54:31.299Z"
   },
   "en:agentic-workflows": {
-    "hash": "002bbcf78b43d2f512bcd7419f3cfb51fc80b7d9",
-    "inputHash": "9cdb1197b1cafdc6000fcd112694d2aa0094e2d4",
-    "generatedAt": "2026-06-02T13:15:52.976Z"
+    "hash": "77b58e75a7774fa2d583c9d29926f27decdcbabd",
+    "inputHash": "85941c884242c1e999e1d07a85caf91c00111bfb",
+    "generatedAt": "2026-12-14T06:54:31.632Z"
   },
   "en:ai-collaborator": {
-    "hash": "7d263703019b499d5946278dd3a4c367196f926f",
-    "inputHash": "40620dca1253ef9d98386b2e2e95b8da4ae22b93",
-    "generatedAt": "2026-06-02T13:15:52.976Z"
+    "hash": "41ac82fd74d9489657837619a46c529287767615",
+    "inputHash": "3ac214542d67cdd568af09d80989cd442b2cc7b6",
+    "generatedAt": "2026-12-14T06:54:31.979Z"
   },
   "en:basic-principles-to-write-good-code": {
-    "hash": "7501b291de65ab61910a131bfd5e3c1d7efbf317",
-    "inputHash": "12eb175fcf33c29114022ed02182a5bafae63958",
-    "generatedAt": "2026-06-02T13:15:52.977Z"
+    "hash": "454074e4cc7d3b8aca77128cb7a4d7cb40be485e",
+    "inputHash": "eeccefb7c5e6c84f47c11ca1d39bd9beb5fae95b",
+    "generatedAt": "2026-12-14T06:54:32.310Z"
   },
   "en:casting-vs-coercing": {
-    "hash": "5c955b616a75de4f57f002f62ff800467987dee0",
-    "inputHash": "d6b084f578f893cd3876558a6c9422351c86659d",
-    "generatedAt": "2026-06-02T13:15:52.978Z"
+    "hash": "c6db73658fcd985dc5b3366a27847c239c9ab010",
+    "inputHash": "5f37d9a8f39eb1720102f8a7c1f9cc56fd11a2f8",
+    "generatedAt": "2026-12-14T06:54:32.633Z"
   },
   "en:clustering": {
-    "hash": "4981b71a8ea6de73fcfac83e04845d5a2ae8fc2c",
-    "inputHash": "1f2338ad5f6941a765670cb106714dade2f20ac0",
-    "generatedAt": "2026-06-02T13:15:52.979Z"
+    "hash": "d3083ac946ef5ceb8fdfa6d3cd52506232598d09",
+    "inputHash": "fe9754da07b16f0af88f46d808766070f1a3cd42",
+    "generatedAt": "2026-12-14T06:54:32.992Z"
   },
   "en:dart-cascade-notation": {
-    "hash": "2b33ef90abbe4c52a918b7111026e7a8de340a6c",
-    "inputHash": "704c092cd3b589f3b7a2ad780d12de1b4015e003",
-    "generatedAt": "2026-06-02T13:15:52.980Z"
+    "hash": "f98fc2030bcc4cbff4872d90206077b3acb6d792",
+    "inputHash": "523bc92145c3e568d27ba7956483d173b6c95976",
+    "generatedAt": "2026-12-14T06:54:33.322Z"
   },
   "en:dart-exception-vs-error": {
-    "hash": "9f78817dacf84a0cc1f0661a0214322594cbf57a",
-    "inputHash": "6a0c20ffdb875f50cf38323de5a4d790a61eeacb",
-    "generatedAt": "2026-06-02T13:15:52.981Z"
+    "hash": "0dfd7a7973906b2a1516b47072608c228c340d77",
+    "inputHash": "c3c6dce7ee4caf330fffaa8f8845c51e8177620c",
+    "generatedAt": "2026-12-14T06:54:33.654Z"
   },
   "en:dart-extension-methods": {
-    "hash": "8ed21bc0b3c56adfcf535a6dac5ef1fd8459ad37",
-    "inputHash": "b67316e9a4f0f7ab6b791e3bd53962456c8936fd",
-    "generatedAt": "2026-06-02T13:15:52.982Z"
+    "hash": "bd775db861bb2fd9a0eb8a06951f133bd2668eab",
+    "inputHash": "ddf5cc4ffc2f96d4c6dd34bcda144d3c48c2ad3c",
+    "generatedAt": "2026-12-14T06:54:33.980Z"
   },
   "en:dart-sound-null-safety": {
-    "hash": "b379767a79a609ef48a4561aa05614947b6ab4c6",
-    "inputHash": "2c87e6725dc41ad1028a1792968260dd39a18c60",
-    "generatedAt": "2026-06-02T13:15:52.983Z"
+    "hash": "54191e3dca1375a4b5bd1b0c62d7719ba1cf0e84",
+    "inputHash": "971d2e1cc2df0ad93b9d4ade6224747309ef177f",
+    "generatedAt": "2026-12-14T06:54:34.322Z"
   },
   "en:dart-write-better-code-with-analysis-option-file": {
-    "hash": "731d813d6540db6a5321ffd01939b62f1b0d893d",
-    "inputHash": "6d86135c88f86e39ae65cdecd9945f8079f3b118",
-    "generatedAt": "2026-06-02T13:15:52.984Z"
+    "hash": "7e05ca2ca9bbdc2caaf2e6ff76d70a4b74c626e9",
+    "inputHash": "8c97a43c89249649e3fce007e7801ba090e949b5",
+    "generatedAt": "2026-12-14T06:54:34.660Z"
   },
   "en:dogfooding": {
-    "hash": "49e22baf1fae68f498baa133fec1d43c45139349",
-    "inputHash": "35e097ad0f48e21629a00b83223feacafba97ec0",
-    "generatedAt": "2026-06-02T13:15:52.984Z"
+    "hash": "cfd70816941d8a195be2169c2322439f861190a6",
+    "inputHash": "a818ea6867b8553e6607300ce4d1111d97a687a4",
+    "generatedAt": "2026-12-14T06:54:35.030Z"
   },
   "en:flutter-app-sizing-tool": {
-    "hash": "c4df5baf05978c0eb26cd9475f6b1e853879dcfd",
-    "inputHash": "7f9e4b7ba1cf2cb911596c45e6cae15fca60669d",
-    "generatedAt": "2026-06-02T13:15:52.985Z"
+    "hash": "b54dea7ead207238ffd625001d1275e20d2e746d",
+    "inputHash": "e9e39c1a2ce29696473a65ef16e7063e2e3742a6",
+    "generatedAt": "2026-12-14T06:54:35.372Z"
   },
   "en:flutter-bloc-flutter-bloc-v5": {
-    "hash": "6baac971e06f73a14741ec009f2f966eeb922dd9",
-    "inputHash": "1bd10216421e7a7c0b9731f0dc41d9232dae626b",
-    "generatedAt": "2026-06-02T13:15:52.986Z"
+    "hash": "a48cbe65c48ff32240c33e0882d845fe8e2f4c8e",
+    "inputHash": "ef9626f6219c738d2656f2b3c346dbd926ee2683",
+    "generatedAt": "2026-12-14T06:54:35.779Z"
   },
   "en:flutter-bloc-flutter-bloc-v6": {
-    "hash": "942d81fea807ec29c0b4ece77efd5623f62fa6a9",
-    "inputHash": "2a08977e149312f3e6ebdb7e1269598a403bbc95",
-    "generatedAt": "2026-06-02T13:15:52.988Z"
+    "hash": "50267ada7bc7fa536d38d67421f1330b347bdb8c",
+    "inputHash": "d727d4cf238f35ec754dd13f9d5d240bc1400e9a",
+    "generatedAt": "2026-12-14T06:54:36.160Z"
   },
   "en:flutter-buildcontext-deep-dive": {
-    "hash": "c657b39140dfe78911eab747b0baf69845b64806",
-    "inputHash": "74d1ba2805280814fee503882e07de5223c090ca",
-    "generatedAt": "2026-06-02T13:15:52.989Z"
+    "hash": "8d0fc10c39308d1f998d492200146271217b9d3f",
+    "inputHash": "72d997c208f8c473ee5d0a19b2044d516173b19e",
+    "generatedAt": "2026-12-14T06:54:36.498Z"
   },
   "en:flutter-built_value-deserializing-failed-due-to-bad-state-no-element": {
-    "hash": "1ad8075a7b26e90355acde128700fd3a85160472",
-    "inputHash": "270661ddf4b145a7b0151298dedb0664f342ecd1",
-    "generatedAt": "2026-06-02T13:15:52.990Z"
+    "hash": "e42fba8703abe84823b4415cf3f8a4f9660cb3bf",
+    "inputHash": "ac2efae465ec842cce59705ec765d0e431c1ea90",
+    "generatedAt": "2026-12-14T06:54:36.837Z"
   },
   "en:flutter-built_value-deserializing-failed-due-to-interal-linked-hashed-map": {
-    "hash": "4484d7e10f559a2aaec4808c2c3465df584f7da5",
-    "inputHash": "947535e909f3db783a17317c2a1ee7bb96e25b22",
-    "generatedAt": "2026-06-02T13:15:52.990Z"
+    "hash": "ad19abd5fc3d5a3ca445c98c813e579caab50ad4",
+    "inputHash": "6fd77531b460ce7be2f4a1f84fbf19976febe404",
+    "generatedAt": "2026-12-14T06:54:37.183Z"
   },
   "en:flutter-built_value-unknown-type-on-deserialization-need-either-specifiedtype-or-discriminator-field": {
-    "hash": "b60ae6327eac8dc012aae54702338dafa61a7ead",
-    "inputHash": "18a9799b190e3fa0e3ba64a16e453e859286918d",
-    "generatedAt": "2026-06-02T13:15:52.991Z"
+    "hash": "50ec6b88bcc1feb9f0e2d9a78594432f5494f024",
+    "inputHash": "88fe8dfcbfc7becaa4ab5f3a4c60f4fd44d9aed8",
+    "generatedAt": "2026-12-14T06:54:37.518Z"
   },
   "en:flutter-const-vs-final": {
-    "hash": "de46f51e426214215a1889231e0a154c0537ffa1",
-    "inputHash": "38022de976d53c066efe340587b3267f88d7d2be",
-    "generatedAt": "2026-06-02T13:15:52.992Z"
+    "hash": "3eff40fc0c0ffafd543a0fd8b848c090d9e5e2c9",
+    "inputHash": "16e66352ab376f6bb9a9254d818aa4e778425141",
+    "generatedAt": "2026-12-14T06:54:37.871Z"
   },
   "en:flutter-dark-mode": {
-    "hash": "8930d804a06a0c0332d24ee7e2574fe6171e1a20",
-    "inputHash": "d5debb97ac67ac058eed54cebbd6fab1df047625",
-    "generatedAt": "2026-06-02T13:15:52.993Z"
+    "hash": "babc7e356f982a3e9e9ec2a7f8104108a0e3a0ae",
+    "inputHash": "a9b3bb071c2834ff9ad931207c666d3f01e26b5b",
+    "generatedAt": "2026-12-14T06:54:38.181Z"
   },
   "en:flutter-engage-2021-prediction": {
-    "hash": "6acadd1df5edc439d4133f842c06ae4161670ae1",
-    "inputHash": "6bee763fc2a3d3781ca30316d308e521b4155a6a",
-    "generatedAt": "2026-06-02T13:15:52.994Z"
+    "hash": "204f9cc98db0159f50ff44ea745f746ef8b30a43",
+    "inputHash": "745a33c82b6cff09711eb3f9ca17549b5512d33a",
+    "generatedAt": "2026-12-14T06:54:38.561Z"
   },
   "en:flutter-extract-as-a-widget-vs-extract-as-a-method": {
-    "hash": "656f49c8ad5b9aa842b4b21fd07f832af24ca80d",
-    "inputHash": "ac17cd0784f3f3ffd01ee7d799b7803a0f05db4d",
-    "generatedAt": "2026-06-02T13:15:52.994Z"
+    "hash": "fea4f83addd25ca75905d46cd39cd378b2b6bff1",
+    "inputHash": "78ba9222572938957e20d1e31d010233f9d38623",
+    "generatedAt": "2026-12-14T06:54:38.900Z"
   },
   "en:flutter-flexible-vs-expanded": {
-    "hash": "96e926c216d08378f1b2f918c667a231c16de72e",
-    "inputHash": "f7932159390c5602a116a49cae9cf6b9eb2cf801",
-    "generatedAt": "2026-06-02T13:15:52.995Z"
+    "hash": "a617bfe657a5f53bab623561d1af48955dfd4282",
+    "inputHash": "5351494c45a8b84581ea899ea77d8be22370855a",
+    "generatedAt": "2026-12-14T06:54:39.222Z"
   },
   "en:flutter-hot-reload-vs-hot-restart-vs-full-restart": {
-    "hash": "d16fa0f75057880fb94cdd51846b48e9131fcf12",
-    "inputHash": "df4165f38e0081917decc3fca86fd343fb53c595",
-    "generatedAt": "2026-06-02T13:15:52.996Z"
+    "hash": "dbf61582f91c8f6d92c98998d2d3926ff671ad6f",
+    "inputHash": "30ccb796602b59c1d441fcbe70f2669882225b54",
+    "generatedAt": "2026-12-14T06:54:39.547Z"
   },
   "en:flutter-inkwell": {
-    "hash": "28de748b831f5e8d7db66547050d9d93ec36ea16",
-    "inputHash": "1ea50e069bb082db145ce12dc8c61b6f128fa526",
-    "generatedAt": "2026-06-02T13:15:52.997Z"
+    "hash": "4fd907946b6061c485540cdf4770d006d6befab9",
+    "inputHash": "f592b880735b545ae9f92ce009ac765f0e6a3222",
+    "generatedAt": "2026-12-14T06:54:39.905Z"
   },
   "en:flutter-interactiveviewer": {
-    "hash": "7876f58199d16a1260e406f6f41db2bf0fcfcd5e",
-    "inputHash": "7030ac7626bf8aef73244f2efc47a88650902e2a",
-    "generatedAt": "2026-06-02T13:15:52.997Z"
+    "hash": "efc60f34b6b29e1f66c6b523720fb021cd7fcc55",
+    "inputHash": "ecf503de007e0e60e370efa0c8cb21c270279e66",
+    "generatedAt": "2026-12-14T06:54:40.271Z"
   },
   "en:flutter-ios14": {
-    "hash": "62b38d7972b4bbb7f48a6585033b6e572cc2324a",
-    "inputHash": "25a88aa64bfae8abb548400dd390c2fc9f1a13b9",
-    "generatedAt": "2026-06-02T13:15:52.998Z"
+    "hash": "4acbdb4ff6d861aff1e10e19d7f9f6ffb1e161a5",
+    "inputHash": "b966617865581c180186ddffbda2599678c47acd",
+    "generatedAt": "2026-12-14T06:54:40.669Z"
   },
   "en:flutter-key": {
-    "hash": "d72073bcc3ca998723d1c38db3c549ceec506033",
-    "inputHash": "9b4ec81507ffefa08eff2872004640f8cd9a6e00",
-    "generatedAt": "2026-06-02T13:15:52.999Z"
+    "hash": "8ec741106eba422547bac13741cc99946e0f9dbd",
+    "inputHash": "2351709a77e0e67e3aa381a9ffce5116ff543ba4",
+    "generatedAt": "2026-12-14T06:54:41.019Z"
   },
   "en:flutter-package-vs-plugin": {
-    "hash": "fa28afbfc42c03302133b10eb6f4d68fe22989c1",
-    "inputHash": "87713b502574771b89e57ef19c94d0874d473725",
-    "generatedAt": "2026-06-02T13:15:53.000Z"
+    "hash": "ee05b76e7570b6908a51acdda5c01c2ef055f183",
+    "inputHash": "1f90b1eefcf074fc4ea68613fe44898bdbea3ab4",
+    "generatedAt": "2026-12-14T06:54:41.372Z"
   },
   "en:flutter-pull-to-refresh-list-view": {
-    "hash": "eaff8956c96de1ca62ae1e17b5ef85329e81fe4f",
-    "inputHash": "12496989b7527cb2e23fa26ae891a1271b58cbe0",
-    "generatedAt": "2026-06-02T13:15:53.000Z"
+    "hash": "6f44d10634f88d1c851f385892d503c9c882bb50",
+    "inputHash": "adabc0ee63562bf0f4858b03279a12477068bf72",
+    "generatedAt": "2026-12-14T06:54:41.691Z"
   },
   "en:flutter-runzoneguarded": {
-    "hash": "634a088a4b4c686174d715361ab7dbf0d08b9b17",
-    "inputHash": "66c31353d3d5038ab336dd13e0ab35792582b2d0",
-    "generatedAt": "2026-06-02T13:15:53.001Z"
+    "hash": "0faa391de8248f37e5d6830ad064b652ad5acb04",
+    "inputHash": "69f167cc26c8ba591e6f835c58a255538a604ea5",
+    "generatedAt": "2026-12-14T06:54:42.029Z"
   },
   "en:flutter-save-scroll-position-listview": {
-    "hash": "a29f46970fda08faeab00398abec2cbab79f4715",
-    "inputHash": "0414ebd9232a7e07db7b0185a76a4241ad1839ec",
-    "generatedAt": "2026-06-02T13:15:53.002Z"
+    "hash": "74055885b50c5f12773d55c75386834336385218",
+    "inputHash": "0737f8319310b6d69addfdd8bfdf2415f258f98a",
+    "generatedAt": "2026-12-14T06:54:42.375Z"
   },
   "en:flutter-semantics": {
-    "hash": "edb779539ab9e11aedf8bc58f8f750e974535fee",
-    "inputHash": "95c9c6d1e707f4cede3aef63e6c89ef9e5644cbb",
-    "generatedAt": "2026-06-02T13:15:53.003Z"
+    "hash": "dc13731bb852a5a5f45915894b3be9fdf8817ac0",
+    "inputHash": "8c89a5d0904f7f675dec3cb8661541b969b04b27",
+    "generatedAt": "2026-12-14T06:54:42.688Z"
   },
   "en:flutter-textfield-vs-textformfield": {
-    "hash": "94a31b643b8c977bb8076003f1e0bce48718252a",
-    "inputHash": "b8c0514b379e02cb1136705e7d5723014903c26a",
-    "generatedAt": "2026-06-02T13:15:53.004Z"
+    "hash": "3a50426d2840829d04df6e2de22812ed4a2ca180",
+    "inputHash": "c80e8be43ace742f375af8518389bd9bcc8fe7e7",
+    "generatedAt": "2026-12-14T06:54:43.015Z"
   },
   "en:flutter-triage-label": {
-    "hash": "56f16bc0c0e2a55cb9fb201b168bfd6372c11a29",
-    "inputHash": "3fdc4f2bfe05e852da35f3a86fb45539b5fad14d",
-    "generatedAt": "2026-06-02T13:15:53.005Z"
+    "hash": "e672eeb697216c0306291e56522c4bd7d824f026",
+    "inputHash": "6411d8aa87f49c7da5b7ce03b1fad11ab706f850",
+    "generatedAt": "2026-12-14T06:54:43.409Z"
   },
   "en:flutter-version-number": {
-    "hash": "d13d0687d803ce0fed0f2dffaad81b6dc92a9694",
-    "inputHash": "e6cee1da1505476c05e62c9f638e6ec03af52cc5",
-    "generatedAt": "2026-06-02T13:15:53.005Z"
+    "hash": "89ecce61e3cb454dbfd0c6b0c5dafadc85a41968",
+    "inputHash": "b8d7a84097c4f497be884f877afc3ac57a73e906",
+    "generatedAt": "2026-12-14T06:54:43.805Z"
   },
   "en:flutter-whats-new-in-1-17": {
-    "hash": "a49faaa684291a229b96610d6b754eb7a1f482ac",
-    "inputHash": "60ab81af91b96c19999129b2b911643d7e8418ff",
-    "generatedAt": "2026-06-02T13:15:53.006Z"
+    "hash": "57f0521a2588a9dc51f67ab11b28a915e1f8bd1b",
+    "inputHash": "812da68e3f9c90727e5f23222840cced297296f0",
+    "generatedAt": "2026-12-14T06:54:44.180Z"
   },
   "en:flutter-whats-new-in-1-20": {
-    "hash": "06e9e60d83e2dd678a33ebe62c53161c7369f137",
-    "inputHash": "cbf158d19049681856da6037860d36c30d349119",
-    "generatedAt": "2026-06-02T13:15:53.007Z"
+    "hash": "8491e271c1247afe8dfc7256846bafbd89eee23c",
+    "inputHash": "156673ca2081e2d810248b4017e887ff57fbc34b",
+    "generatedAt": "2026-12-14T06:54:44.557Z"
   },
   "en:future-of-flutter-may-2021": {
-    "hash": "73c818786a16ddb3f7e25548a99f64974141ce4d",
-    "inputHash": "68c3c69b10263fcaf7f9ab66e50d69f506db807e",
-    "generatedAt": "2026-06-02T13:15:53.008Z"
+    "hash": "a3fa6545018a13b810d59e26dc59f1ebb18096d3",
+    "inputHash": "e3ac12f325aff1bc4a2ea8fb2066d8bd07c73cc8",
+    "generatedAt": "2026-12-14T06:54:44.931Z"
   },
   "en:how-to-split-large-csv-file-pandas": {
-    "hash": "727dd01ec459ef3889023eff157aac3cf7a8c9db",
-    "inputHash": "c0c657d6c307ea76607adf742fefac6f7f93a8df",
-    "generatedAt": "2026-06-02T13:15:53.009Z"
+    "hash": "c872869c7402779298a8e4d59f7450af12238ac9",
+    "inputHash": "801651c3b332f7488a26661d3409cd6a4cac4207",
+    "generatedAt": "2026-12-14T06:54:45.258Z"
   },
   "en:html-wbr": {
-    "hash": "bf5867abb593f8b6954c54c389f4c62ce056b172",
-    "inputHash": "022911ceb2db582808680eab4445b33a78f7e598",
-    "generatedAt": "2026-06-02T13:15:53.010Z"
+    "hash": "4ded483ea7b1e28371be0e771411187fadb527de",
+    "inputHash": "6ee52e0eb4279dd49fa587b0b161219f4e79029b",
+    "generatedAt": "2026-12-14T06:54:45.566Z"
   },
   "en:jit-compiler-vs-aot-compiler": {
-    "hash": "851bb4dcf173f796846170b68837994977f6ed7a",
-    "inputHash": "eb5ebf5f7d5de4f4012371f8b96f1b0482818c6f",
-    "generatedAt": "2026-06-02T13:15:53.011Z"
+    "hash": "1c59436346665fa2e5cbabf2331bad5f701a48ac",
+    "inputHash": "4797967c3d8159415a400d06dc813f72495114ae",
+    "generatedAt": "2026-12-14T06:54:45.905Z"
   },
   "en:js-event-bubbling-capture": {
-    "hash": "ed0ee365f5bf4617efec184c3aa7a8316576129e",
-    "inputHash": "0c833f0e18432ce890aa714275e3414bdb9fa2d2",
-    "generatedAt": "2026-06-02T13:15:53.012Z"
+    "hash": "c0ac3a2d4a0f69ff9ded04062dc6c36ed6e9004c",
+    "inputHash": "e370f689e07c0d0b75a5243091664095507b039e",
+    "generatedAt": "2026-12-14T06:54:46.226Z"
   },
   "en:memory-partitioning": {
-    "hash": "2a9d6533f675917a9acdafbb9b41d150792f0865",
-    "inputHash": "e4e1b55b01b605daa44e5213599fb1d5a9668d48",
-    "generatedAt": "2026-06-02T13:15:53.013Z"
+    "hash": "cd6b7ac3ffa1b20156a293d74f2c5014f47df6ba",
+    "inputHash": "04fd1b8f7c5817e38af8b06726f10609cba73d3e",
+    "generatedAt": "2026-12-14T06:54:46.542Z"
   },
   "en:parameter-vs-argument": {
-    "hash": "520baecb4125ee0ae9d3f211162e49067a88946b",
-    "inputHash": "6bb0065a82c16997932c3a278762e5aa2ae1cbed",
-    "generatedAt": "2026-06-02T13:15:53.014Z"
+    "hash": "612fad0208407aa288f34ad36721de7cea95c581",
+    "inputHash": "0d78cd15ae105694f6b504824a28d6531834f1ca",
+    "generatedAt": "2026-12-14T06:54:46.858Z"
   },
   "en:print-debugging": {
-    "hash": "7f94f499315968eaae9a63873af531dee0f7eaa7",
-    "inputHash": "1730e8019bd5ed8f83325abae51e528f5baa792f",
-    "generatedAt": "2026-06-02T13:15:53.014Z"
+    "hash": "d7d09298d2181ec61b6a70b658f126444b0a9458",
+    "inputHash": "3d770a00d521e9db856c069ee255c3b9f5365134",
+    "generatedAt": "2026-12-14T06:54:47.167Z"
   },
   "en:pub-dev-new-version-jul-2020": {
-    "hash": "a46453e1229cc1f14a01286a4adef0b31c215179",
-    "inputHash": "c8ee2509fe1c63c68c35983d893aaa9738bb221c",
-    "generatedAt": "2026-06-02T13:15:53.015Z"
+    "hash": "b05eb1dc6d5abdf7697d2ed393b09910bde80060",
+    "inputHash": "f7928c0a06c4a1d0e105e7515a088cb0486d2af7",
+    "generatedAt": "2026-12-14T06:54:47.536Z"
   },
   "en:python-flask-wtform": {
-    "hash": "9d293a0ec36c1108e74d24ae3f8426bf644ce735",
-    "inputHash": "67590778444913c10fc16d346f656b4225f28df5",
-    "generatedAt": "2026-06-02T13:15:53.016Z"
+    "hash": "792616b442ef769fa57036b90662a8fc420610a7",
+    "inputHash": "d31d5ff87cea20d00bb2fcbb295816496f042fe9",
+    "generatedAt": "2026-12-14T06:54:47.851Z"
   },
   "en:reasoning-model-landscape": {
-    "hash": "60b919806937332d141855bf0833f74d5ad45abe",
-    "inputHash": "3801008b8cd403504b5354092e484111f97e0a19",
-    "generatedAt": "2026-06-02T13:15:53.017Z"
+    "hash": "331a23bfbcdf63375e5e7b874aa2ef5668020f3f",
+    "inputHash": "f0d5048ec99488f7d8721326ab3e423d625a83e6",
+    "generatedAt": "2026-12-14T06:54:48.171Z"
   },
   "en:review-digimon-adventure-last-evolution": {
-    "hash": "fdf101c13b7ee25496708409506b83e8584ac1af",
-    "inputHash": "e68e05e0b10d0ab49ec04e0758aec68c7eb48c29",
-    "generatedAt": "2026-06-02T13:15:53.018Z"
+    "hash": "373f4e673bcb89ba2d07dfc5b86dbbbb1a7d5e27",
+    "inputHash": "e88b9092346066c8c0bbd186e893372782815de1",
+    "generatedAt": "2026-12-14T06:54:48.495Z"
   },
   "en:review-harari-books": {
-    "hash": "03bca3277520d768660cadb966064afba3a35cf7",
-    "inputHash": "6c22a8f55db96bd4a78a0c2e0189c6de1aec3790",
-    "generatedAt": "2026-06-02T13:15:53.019Z"
+    "hash": "658be0c18c30dbf4dd107d9211aa18a781efd4aa",
+    "inputHash": "4a473613726acde881f1dc1949ac642abbc87447",
+    "generatedAt": "2026-12-14T06:54:48.831Z"
   },
   "en:review-inferno": {
-    "hash": "55d3b1b3d295fbde251e705b8046f76102da9a89",
-    "inputHash": "8fbcc3cd16e85aa577e6662f06eda193d2a3f809",
-    "generatedAt": "2026-06-02T13:15:53.020Z"
+    "hash": "6b5028d738c806c5fede0240a4edbeb5fb70759d",
+    "inputHash": "5df2c4896fa479cd67f20f32f667fa86f47a6378",
+    "generatedAt": "2026-12-14T06:54:49.180Z"
   },
   "en:review-line-developer-day-2020-the-past-and-future-of-machine-learning-research": {
-    "hash": "26a670f8f07e30820262ba883ba64f4adfb7dffc",
-    "inputHash": "5313c1496f8699bc4445d69146802654f09b1714",
-    "generatedAt": "2026-06-02T13:15:53.021Z"
+    "hash": "a160f55c1310a0897ba8ef2fb6673afb54f8b399",
+    "inputHash": "26a94ca6962311add038cec981f489ad95daf331",
+    "generatedAt": "2026-12-14T06:54:49.535Z"
   },
   "en:the-common-language-of-knowledge": {
-    "hash": "da46a37f26aa60160dfd5ddb381384a24fdaf2a3",
-    "inputHash": "156dd0201ad547b37b692c6b5f2c24e9d907e4be",
-    "generatedAt": "2026-06-02T13:15:53.021Z"
+    "hash": "adcd7e828333c6b1a8d2e4546bd8dc48192034d6",
+    "inputHash": "6d73bbe143a60587d0a5c36cdafbea203474cf70",
+    "generatedAt": "2026-12-14T06:54:49.899Z"
   },
   "en:the-silicon-mind": {
-    "hash": "b31d5182d8ccd8bcd03debef802540c13c97e3c4",
-    "inputHash": "b4144c23201f22bee5fe461770b56e3c679d1b78",
-    "generatedAt": "2026-06-02T13:15:53.022Z"
+    "hash": "937c6b199c24b080f52437ded056d83adc0d4ede",
+    "inputHash": "cd728f60cf2b600020f38af50f198c470293b4cd",
+    "generatedAt": "2026-12-14T06:54:50.243Z"
   },
   "en:typhoon-mcp-tutorial": {
-    "hash": "c160ecfabf88281838091f05f5291ca0c5daac79",
-    "inputHash": "2484f06c27f6a3acef69555cdbdd6dd39bd09e26",
-    "generatedAt": "2026-06-02T13:15:53.023Z"
+    "hash": "c31acc9e66021768d4a64853241f93f11f99481e",
+    "inputHash": "76be53a0005fa6352c1390d287899b55ec50d746",
+    "generatedAt": "2026-12-14T06:54:50.567Z"
   },
   "en:typhoon-sidata-plus": {
-    "hash": "88cf333734b1b4f54974f8d19677fce5001ea37b",
-    "inputHash": "187e7f30f1669bf816481b8b424bf901a61286cc",
-    "generatedAt": "2026-06-02T13:15:53.024Z"
+    "hash": "6a9111efcea0166707a027eb814066a7ecef45a5",
+    "inputHash": "4dec2d1604ea01d5fe1e88db25b34ae58ccb57b7",
+    "generatedAt": "2026-12-14T06:54:50.929Z"
   },
   "en:typhoon-t1": {
-    "hash": "0765d959239c23eb6bb550eda942294d096dc4d1",
-    "inputHash": "139545fe19e3c111d47ec24273e1d8eccd0a7386",
-    "generatedAt": "2026-06-02T13:15:53.025Z"
+    "hash": "7e32a4ffa45502199cbeb344084b859faaed3c0b",
+    "inputHash": "7ccc0c971471093b361fdf77ef6d6c73db7a45fc",
+    "generatedAt": "2026-12-14T06:54:51.250Z"
   },
   "en:wisdom": {
-    "hash": "06f1916ed17fc8233884c1136c4712a5346e267a",
-    "inputHash": "d243502987f210c6a0ccd1e5055d71d26905428d",
-    "generatedAt": "2026-06-02T13:15:53.025Z"
+    "hash": "e5dc6907e6fd5fc6d38c30f08592018012991676",
+    "inputHash": "58e85dd76eae0d9a8002aec9459d8343ab29c35b",
+    "generatedAt": "2026-12-14T06:54:51.570Z"
   },
   "th:3x3-the-life-changing-concepts": {
-    "hash": "5fbfde138b2c4cd040adc95e0cb003855ac6d9df",
-    "inputHash": "0a1670b8e8a27d07047e0d4e54f50bc3a28e759d",
-    "generatedAt": "2026-06-02T13:15:53.026Z"
+    "hash": "3d03ba0ab511fb32922694084b3072c4cbe9db34",
+    "inputHash": "37eb91499f335a993436c15f759644624b78aad1",
+    "generatedAt": "2026-12-14T06:54:51.953Z"
   },
   "th:agentic-workflows": {
-    "hash": "044be82a155fa6d93ebcf4aa54c90cd4574d091d",
-    "inputHash": "5ee75053458722caa4a311ff5a8a7fc53136f582",
-    "generatedAt": "2026-06-02T13:15:53.027Z"
+    "hash": "98cf34e0b7028751c515b577b91bac89cd8e8e40",
+    "inputHash": "de8df868ad95a7a2fb496c1a58f808f335d5d347",
+    "generatedAt": "2026-12-14T06:54:52.278Z"
   },
   "th:ai-collaborator": {
-    "hash": "934544195db4a7495b2d781967368ecf47ca3860",
-    "inputHash": "8885fce52807d5b8e42edb634157474a6a4db3eb",
-    "generatedAt": "2026-06-02T13:15:53.028Z"
+    "hash": "5b1bea430fd2ce6c8b9bba6b39ed169a514061ba",
+    "inputHash": "5082732e4c7db16d165965ced297a1d49874e179",
+    "generatedAt": "2026-12-14T06:54:52.615Z"
   },
   "th:basic-principles-to-write-good-code": {
-    "hash": "65f09067827e063f81ae0da9392e2c2dc79a96aa",
-    "inputHash": "1fabd197e2acf1e549ac776b1dfdd5cb459f32c0",
-    "generatedAt": "2026-06-02T13:15:53.029Z"
+    "hash": "a0ecb95ae70b26aa7688539e067abe0cd2a67159",
+    "inputHash": "91bf2a872d42e24ae5c657a3b8dac8b0f3e6727e",
+    "generatedAt": "2026-12-14T06:54:52.950Z"
   },
   "th:casting-vs-coercing": {
-    "hash": "4c212e0ad9f03f76740b7392bbd0ca721ab7676e",
-    "inputHash": "1375932fc6cc73d66b0aa82f4822b740d7dbfbe6",
-    "generatedAt": "2026-06-02T13:15:53.029Z"
+    "hash": "7eff2d3d64a493ee9cdebdbb638481532460af98",
+    "inputHash": "3e4304f61eff06377260f27b564a9519fab6da56",
+    "generatedAt": "2026-12-14T06:54:53.290Z"
   },
   "th:clustering": {
-    "hash": "32945740a0e9d26f413656d199d65342a2dd0082",
-    "inputHash": "562456800e317f6763358dd4d39ecf9cb543df11",
-    "generatedAt": "2026-06-02T13:15:53.030Z"
+    "hash": "5dfc17c036337a8516f6c2687bb94f4a9f6e1d6e",
+    "inputHash": "b927cbaea726198e9b5831b23c1a405b9dbbc9a4",
+    "generatedAt": "2026-12-14T06:54:53.642Z"
   },
   "th:dart-cascade-notation": {
-    "hash": "bd2317343f42bac5caab354a7f203e907caa8448",
-    "inputHash": "6dae3a82844006a1a189650d28549c95c0fa69e9",
-    "generatedAt": "2026-06-02T13:15:53.031Z"
+    "hash": "89c7964046b3b66be3a1708a5296bedd99847b04",
+    "inputHash": "d1fd8d6501bc1a74c314586350ac0503b76c9170",
+    "generatedAt": "2026-12-14T06:54:53.979Z"
   },
   "th:dart-exception-vs-error": {
-    "hash": "47b7b30914c29116bc73987e8d6966b50812a256",
-    "inputHash": "283c681fa8f612d86302da70ebf7b903ca8473d4",
-    "generatedAt": "2026-06-02T13:15:53.032Z"
+    "hash": "4c3045c57b3212be7330b68c96cbd54eb97f2436",
+    "inputHash": "ce4739f2e04b48fcd128cd0beb3f9ce0cfab7d3f",
+    "generatedAt": "2026-12-14T06:54:54.314Z"
   },
   "th:dart-extension-methods": {
-    "hash": "05ad403f5e7201572f2bf07d93b7f0620cfe2dfb",
-    "inputHash": "ed5345b00f6834db8c23e2e1ea0c5ff0967fa145",
-    "generatedAt": "2026-06-02T13:15:53.032Z"
+    "hash": "b3fd2f4252890d6c15abe55cd388d3ad294dfd01",
+    "inputHash": "f9b8eec02f1e6aa23e24e27fb2534fef95e1fa61",
+    "generatedAt": "2026-12-14T06:54:54.649Z"
   },
   "th:dart-sound-null-safety": {
-    "hash": "16cf66c0d0612b4ed61446aab08f2ca2f3ba835c",
-    "inputHash": "8ff82b938df1561e838198b86384988c77455e7c",
-    "generatedAt": "2026-06-02T13:15:53.033Z"
+    "hash": "c050e47e7ed645fa1a311a467e9a58a808c82f30",
+    "inputHash": "9d7223070ff9281c1596af7f6bb732e03cab5c1e",
+    "generatedAt": "2026-12-14T06:54:54.978Z"
   },
   "th:dart-write-better-code-with-analysis-option-file": {
-    "hash": "81de7730fb1187c18649a96bf3fd30bd37485e07",
-    "inputHash": "866a64810138e30f96c06d79f614e6c63d19273f",
-    "generatedAt": "2026-06-02T13:15:53.034Z"
+    "hash": "0bfb296cbc32705e732867382b476d2a3c64cc08",
+    "inputHash": "92bebf71652e37c978329dd700cbb3ed13f4b107",
+    "generatedAt": "2026-12-14T06:54:55.308Z"
   },
   "th:dogfooding": {
-    "hash": "d0dbed0eac7125b24120d3f2859262693de1c7a1",
-    "inputHash": "53de05136a188573b2273772a8ed8ccd55fac6da",
-    "generatedAt": "2026-06-02T13:15:53.035Z"
+    "hash": "5a592b7e339d084460ff001e577d79364756ece3",
+    "inputHash": "b64a8d273d3868db6fdf858bec5a332f9ebbef42",
+    "generatedAt": "2026-12-14T06:54:55.639Z"
   },
   "th:flutter-app-sizing-tool": {
-    "hash": "84a54f1a4524054da6710244c1f13aa5b180d6b8",
-    "inputHash": "a54f44647eb05da92f6279f5bd3f1601bb7df139",
-    "generatedAt": "2026-06-02T13:15:53.036Z"
+    "hash": "1f59c908d540b23d9680093dc10508f19b25cf75",
+    "inputHash": "709a3bc8472bcaf62d289314a48076bb34038644",
+    "generatedAt": "2026-12-14T06:54:55.955Z"
   },
   "th:flutter-bloc-flutter-bloc-v5": {
-    "hash": "d2249dad13dff6e7480aac16d74e3fd8ad55d67f",
-    "inputHash": "3d7fa34db398dfbef588906f9ec934ee2534f2b7",
-    "generatedAt": "2026-06-02T13:15:53.037Z"
+    "hash": "c9cd22e77f9a55de203f98251b6b457a3fe938db",
+    "inputHash": "992691341b75ce80568a1b46ecc0c481c5bfcf45",
+    "generatedAt": "2026-12-14T06:54:56.346Z"
   },
   "th:flutter-bloc-flutter-bloc-v6": {
-    "hash": "3624324f738761f7d7f91e2a26c2134cc2cdd373",
-    "inputHash": "512785ca27e5f41a298584bee5509675eb72a3b2",
-    "generatedAt": "2026-06-02T13:15:53.037Z"
+    "hash": "aa66113acc721736a93adca20310739540b77bea",
+    "inputHash": "95f8665cd1da3a86ffebbbd832c4d56fe2658b14",
+    "generatedAt": "2026-12-14T06:54:56.714Z"
   },
   "th:flutter-buildcontext-deep-dive": {
-    "hash": "a9134840f3c01a87c4555a29f3284ab1e5aaf1f3",
-    "inputHash": "0fee3db22fcff2ef40a9206a2c0d78cd46f569e5",
-    "generatedAt": "2026-06-02T13:15:53.038Z"
+    "hash": "2f30c93829b209f03438dda461a497b3429d2136",
+    "inputHash": "d6a80cf5dcb3251a52fa26acbc99c4cb7d1a5939",
+    "generatedAt": "2026-12-14T06:54:57.083Z"
   },
   "th:flutter-built_value-deserializing-failed-due-to-bad-state-no-element": {
-    "hash": "d58a37b4383093294067834779eb5738f49630db",
-    "inputHash": "68a5f02bb335e7a6d97584c7a97b7bec243adc55",
-    "generatedAt": "2026-06-02T13:15:53.039Z"
+    "hash": "be5a8b6747de8d3aaac80fbdc06f5fe7dd7c6c26",
+    "inputHash": "e23b2d139b1cabae0fd04db05fcd8ea35f35e8de",
+    "generatedAt": "2026-12-14T06:54:57.418Z"
   },
   "th:flutter-built_value-deserializing-failed-due-to-interal-linked-hashed-map": {
-    "hash": "e2c8622378af272d09e9d7a3ac0cc0d5ccd4ed29",
-    "inputHash": "8fc79f442c6397ab365358668a0f58ada2009d19",
-    "generatedAt": "2026-06-02T13:15:53.040Z"
+    "hash": "325e4f8d561044826b699a47e7ab23cae9c201d3",
+    "inputHash": "de42cc01154d2cefd93549e32a39edc361675450",
+    "generatedAt": "2026-12-14T06:54:57.781Z"
   },
   "th:flutter-built_value-unknown-type-on-deserialization-need-either-specifiedtype-or-discriminator-field": {
-    "hash": "88b2d4b13a652756b7b10e09a6bd697a15fbb097",
-    "inputHash": "b039f5b496640a3dd89c1285843f0d19c83838cd",
-    "generatedAt": "2026-06-02T13:15:53.040Z"
+    "hash": "0fa4f623de4d17bba003dec8d1ab77a071a2ee03",
+    "inputHash": "b204764c51eca4c533dfc34bd5780a64fb6455c1",
+    "generatedAt": "2026-12-14T06:54:58.126Z"
   },
   "th:flutter-const-vs-final": {
-    "hash": "2f4791d78653f7207cf15e1b6009cbf2fc450a93",
-    "inputHash": "fd05ff47baf846437bb9688fb5b9e96f05b38073",
-    "generatedAt": "2026-06-02T13:15:53.042Z"
+    "hash": "32e06e2ee737ce6e06c141a266bf78980a54361d",
+    "inputHash": "2151b255ac2cacd29134ab1afae83614f9a80d11",
+    "generatedAt": "2026-12-14T06:54:58.454Z"
   },
   "th:flutter-dark-mode": {
-    "hash": "4481bfa4325c0e02c3d8306b1ebc7eaeffdff95d",
-    "inputHash": "f0003ff96428ec9e6ee275db2c84fdddffbffec6",
-    "generatedAt": "2026-06-02T13:15:53.043Z"
+    "hash": "4b4c8675e764272a7b54fb98ce38cdc0b8095502",
+    "inputHash": "86d0ad05c7f9342d1f80c49a9497362282ba8ac2",
+    "generatedAt": "2026-12-14T06:54:58.813Z"
   },
   "th:flutter-engage-2021-prediction": {
-    "hash": "d1b26b4ab7e37040287fbad0d5c279580c1909ed",
-    "inputHash": "ddf992a2569da48718f303f41bd14f64c2218d2c",
-    "generatedAt": "2026-06-02T13:15:53.044Z"
+    "hash": "b13ffaf2d2be4a8cd972e83b3958634099367929",
+    "inputHash": "9b93d4496a9ccbeff7de5a6a18b9d3cb71c33b2c",
+    "generatedAt": "2026-12-14T06:54:59.188Z"
   },
   "th:flutter-extract-as-a-widget-vs-extract-as-a-method": {
-    "hash": "342b0ccef0c5c001374ea540aa6059877770bf83",
-    "inputHash": "ccbf0052a13f589949f854bc2c79cd164030db2d",
-    "generatedAt": "2026-06-02T13:15:53.045Z"
+    "hash": "a7a53c7ade9104112a418ba0385ea8835b352351",
+    "inputHash": "e84c3a59508183013a4b07ce76690f52314099f9",
+    "generatedAt": "2026-12-14T06:54:59.517Z"
   },
   "th:flutter-flexible-vs-expanded": {
-    "hash": "e40d054e6b5e21af9f40fe270dfd4e2a615a4f03",
-    "inputHash": "8f61d6300509f7c708e5f6521d097af7858475ae",
-    "generatedAt": "2026-06-02T13:15:53.045Z"
+    "hash": "33b26246f096f4322227831f7c86308eb4bca86b",
+    "inputHash": "2a8aa3079865a0aea552002c25de821272a8a590",
+    "generatedAt": "2026-12-14T06:54:59.835Z"
   },
   "th:flutter-hot-reload-vs-hot-restart-vs-full-restart": {
-    "hash": "dba18035f43f52d8ee2352e2899c3f258d66f3f1",
-    "inputHash": "8d3c8c9a0ba0067044442eab0875676365655850",
-    "generatedAt": "2026-06-02T13:15:53.046Z"
+    "hash": "3e237f4dfccb2a4550e2b76768776a50d81a09bb",
+    "inputHash": "f46d34a7e8269caea4410a4a009f4cac1a9291b3",
+    "generatedAt": "2026-12-14T06:55:00.168Z"
   },
   "th:flutter-inkwell": {
-    "hash": "23230c5164b67cb1028d69ff72a7a67cfe9e67ed",
-    "inputHash": "be4992a157cb2ee8b889e73e47820a65e6b32a89",
-    "generatedAt": "2026-06-02T13:15:53.047Z"
+    "hash": "99aa2a9f87f508103cff04b5d235db457365a993",
+    "inputHash": "1397c717124e8a08feba086b0d98ba424bc0bd57",
+    "generatedAt": "2026-12-14T06:55:00.527Z"
   },
   "th:flutter-interactiveviewer": {
-    "hash": "dc3f2d64d71d5a93dac15b878e8592131dd77538",
-    "inputHash": "634110a6aaf1d9c6a11406b9974d12b09c767151",
-    "generatedAt": "2026-06-02T13:15:53.047Z"
+    "hash": "c3a2e7473059b44b42c596fa107412c5c7416306",
+    "inputHash": "4a51b046aa6ed16f2f7ea145d2380be587948cc3",
+    "generatedAt": "2026-12-14T06:55:00.890Z"
   },
   "th:flutter-ios14": {
-    "hash": "cd215e5aebf8f2944c45345a3a9336cbb7a0eff6",
-    "inputHash": "4df7ca33d155869f60fe2eec6d51fe6fea58cec7",
-    "generatedAt": "2026-06-02T13:15:53.048Z"
+    "hash": "b58a2e5208439a1e199ae22ccbe14fdc6e9c7a0c",
+    "inputHash": "a693a9aa694c7a54803839e77361bac6441bb13e",
+    "generatedAt": "2026-12-14T06:55:01.276Z"
   },
   "th:flutter-key": {
-    "hash": "368e82d726031514926f237eff1042c697bb407f",
-    "inputHash": "77ab3f2d9069ad57df3ea74c0caafbc36e9bc3ee",
-    "generatedAt": "2026-06-02T13:15:53.049Z"
+    "hash": "890e0441d1991a2541bc764e1a83892fff75c0c1",
+    "inputHash": "85832ee04fc49e9b95529be68588b695fe7d9c07",
+    "generatedAt": "2026-12-14T06:55:01.591Z"
   },
   "th:flutter-package-vs-plugin": {
-    "hash": "20087ebd7130eeb4add4ebafbfdadbf2f860788b",
-    "inputHash": "c5d3487cf68045c82362f300b8adefc1abbe3757",
-    "generatedAt": "2026-06-02T13:15:53.050Z"
+    "hash": "ec94e5a38f54dee2452b23acd85b562d14c6599f",
+    "inputHash": "c4b7652340cc03c2839fbe89a75ebd7c8219f49f",
+    "generatedAt": "2026-12-14T06:55:01.908Z"
   },
   "th:flutter-pull-to-refresh-list-view": {
-    "hash": "7cfc5a0f362c865cdd9877cdd54087be9f5037cd",
-    "inputHash": "df165a13b45987d2d81a59fa579e21209d7cbc47",
-    "generatedAt": "2026-06-02T13:15:53.050Z"
+    "hash": "e8ad8c7447ff98c615fe267a91a478935e84474f",
+    "inputHash": "3fe5a1717ce78687599fad37657cacf105ba3b5e",
+    "generatedAt": "2026-12-14T06:55:02.218Z"
   },
   "th:flutter-runzoneguarded": {
-    "hash": "79344757fcc6d7e1d1958f08d28d0059203097d7",
-    "inputHash": "fd56613ef90286b8a409b3cefaa63375183f3617",
-    "generatedAt": "2026-06-02T13:15:53.051Z"
+    "hash": "3a93635c91cb09f2f8a3a7f858b34ad2785d06d5",
+    "inputHash": "6e2f4c06332d09738935ab070a21bf16dee8a56c",
+    "generatedAt": "2026-12-14T06:55:02.562Z"
   },
   "th:flutter-save-scroll-position-listview": {
-    "hash": "37e57e4ed3e2ab9172629fc4d2213528f2c40c6c",
-    "inputHash": "de53b73809f4504021218c0ec929915ef60b9db1",
-    "generatedAt": "2026-06-02T13:15:53.052Z"
+    "hash": "e4cdaf805632ac571cea3a6f7c49a476e368de49",
+    "inputHash": "6f635a2d99eed33335beb024e51782b5b85b0bb6",
+    "generatedAt": "2026-12-14T06:55:02.894Z"
   },
   "th:flutter-semantics": {
-    "hash": "b51ea65ce9334cc16bcb6a1abdd01c72f1286cc0",
-    "inputHash": "a222d9a7695045dca24c68f2f7712825264111b9",
-    "generatedAt": "2026-06-02T13:15:53.053Z"
+    "hash": "330cf9f3c0f755d68be86c8dd5c88c4810cdb150",
+    "inputHash": "a77d01d29a18fdfff66042e5265bd10a66c1b499",
+    "generatedAt": "2026-12-14T06:55:03.209Z"
   },
   "th:flutter-textfield-vs-textformfield": {
-    "hash": "ea23498b80ab25c9b603d0ac3f2d9fe51dd7a27a",
-    "inputHash": "b01e8bb563a3167735a874d7558f02a66e933c95",
-    "generatedAt": "2026-06-02T13:15:53.053Z"
+    "hash": "dbf8b0cda5caf7c7e9b2a353d961ee07acef2bdd",
+    "inputHash": "3f1155f72eb8f18936bbe87a29c50d5d220fc622",
+    "generatedAt": "2026-12-14T06:55:03.529Z"
   },
   "th:flutter-triage-label": {
-    "hash": "51d38647d1e3e218a758f93b0ab46b3637a560bb",
-    "inputHash": "eeff0399a182b16f6d399d31b67d276b91c8f74f",
-    "generatedAt": "2026-06-02T13:15:53.054Z"
+    "hash": "28e37e635c4475ef62511fb71284bc4492c69a50",
+    "inputHash": "9b870c58ad7ee29c377889318772fd44794d4fdf",
+    "generatedAt": "2026-12-14T06:55:03.904Z"
   },
   "th:flutter-version-number": {
-    "hash": "0c0fce35976f139a5c8a98419fdbd590f98ae001",
-    "inputHash": "026dd25def131ef3e31dbd6f9a5d700f38f02acd",
-    "generatedAt": "2026-06-02T13:15:53.055Z"
+    "hash": "91a95990138222f4e4fabdfa5bdc568e610d34ab",
+    "inputHash": "fc2d68446888cd50fbe570b9aabac46a646ada36",
+    "generatedAt": "2026-12-14T06:55:04.292Z"
   },
   "th:flutter-whats-new-in-1-17": {
-    "hash": "9d2b655ae0466f99635c0b887b5c763b04bbccf1",
-    "inputHash": "aee43a9cc82f6a13f47af49b696b8b687676742c",
-    "generatedAt": "2026-06-02T13:15:53.056Z"
+    "hash": "04b1a323d714ed95cc5ea284dda5a0ca10cefa77",
+    "inputHash": "cb669a5d723783de138a477adb141d0abc1fac44",
+    "generatedAt": "2026-12-14T06:55:04.667Z"
   },
   "th:flutter-whats-new-in-1-20": {
-    "hash": "2b8dff358f81205960246d5c35230265f8605374",
-    "inputHash": "d8362233008fdb302da4d37ba79afa5c439db5f0",
-    "generatedAt": "2026-06-02T13:15:53.056Z"
+    "hash": "b0bb191d9ddbf1b420d4d721ed01dde080493265",
+    "inputHash": "3b1cf2bd0c89d90220803d30b55f9acecfafcfc0",
+    "generatedAt": "2026-12-14T06:55:05.053Z"
   },
   "th:future-of-flutter-may-2021": {
-    "hash": "a274774392050d6f35ea92d49487253cd2843496",
-    "inputHash": "f5ba678532f1443fe5a6505d6d2b1c3df9d731cb",
-    "generatedAt": "2026-06-02T13:15:53.057Z"
+    "hash": "afea282ec2cfa7bc089f6659f8b0362742677441",
+    "inputHash": "a0d846a27876f3076d5a32cbaaaef5f89b9e958a",
+    "generatedAt": "2026-12-14T06:55:05.431Z"
   },
   "th:how-to-split-large-csv-file-pandas": {
-    "hash": "6646e91443a2d3135f1abda7d555124e19907b1c",
-    "inputHash": "a8913a1a85713dfaca09828e38ba850d3be1b1bd",
-    "generatedAt": "2026-06-02T13:15:53.058Z"
+    "hash": "b1ea7b29df3aff052562d47298dd5c2981bbe1b0",
+    "inputHash": "11b8fa700a2e58ecca7c773f1ba9be4a8db95f2e",
+    "generatedAt": "2026-12-14T06:55:05.750Z"
   },
   "th:html-wbr": {
-    "hash": "ef6affb96d98ad117c7cbef1eef9eea6e8c563fe",
-    "inputHash": "d395630a5da3cb4d62c981d956c114e4ce73332c",
-    "generatedAt": "2026-06-02T13:15:53.059Z"
+    "hash": "fafe1bd1f4de7319b50ad32c5c0c942a570860c0",
+    "inputHash": "578ee34233c729e1f5293e6cb81ec7409d84c6e6",
+    "generatedAt": "2026-12-14T06:55:06.060Z"
   },
   "th:jit-compiler-vs-aot-compiler": {
-    "hash": "c5c736852778832ce949daf18abf072a96f506ff",
-    "inputHash": "a7af76fa68e874a29f42152a2f9688256fe57b55",
-    "generatedAt": "2026-06-02T13:15:53.059Z"
+    "hash": "ce370d45be617d618eaba593f76ca3b3b86e8490",
+    "inputHash": "f8abec93b19cf40cf4adf25af5078a8975c589a9",
+    "generatedAt": "2026-12-14T06:55:06.388Z"
   },
   "th:js-event-bubbling-capture": {
-    "hash": "f9bf88ee59d8086e621a1a732412c587d287bf01",
-    "inputHash": "d1680c657f11fcc2dfaadc4d13a6ec50596bca4f",
-    "generatedAt": "2026-06-02T13:15:53.060Z"
+    "hash": "8d4ddded92a398d86ab58c93a4da392e2a2db77e",
+    "inputHash": "c5e9f94fc13978be9906a8e658a247dca3f2219e",
+    "generatedAt": "2026-12-14T06:55:06.708Z"
   },
   "th:memory-partitioning": {
-    "hash": "5cb0a3ab8167359a4871564a23a4dc3c531d46e0",
-    "inputHash": "4768c8a5108ebebe020ddaa7f4af8364ddbefd0b",
-    "generatedAt": "2026-06-02T13:15:53.061Z"
+    "hash": "af4100823839ec402a6363009813008e8aa3200b",
+    "inputHash": "8a489d084551d00cf8e938bfad0d9fe27befd411",
+    "generatedAt": "2026-12-14T06:55:07.018Z"
   },
   "th:parameter-vs-argument": {
-    "hash": "3ace676516b44b805dab006080685a13d61e1de1",
-    "inputHash": "e47532c8af862970554b1f1e7fe3dfbff329255a",
-    "generatedAt": "2026-06-02T13:15:53.062Z"
+    "hash": "3ef7f91887cf9eab4785dad8fada2cdc9f30d1f7",
+    "inputHash": "498bc09102073c9fe6cdf9507e80de28c21c08e2",
+    "generatedAt": "2026-12-14T06:55:07.356Z"
   },
   "th:print-debugging": {
-    "hash": "28428d38c497d3c353f6e7fe98534955096bc77b",
-    "inputHash": "f843310773316d2a9760ada7ffa27e3ff9a5a0d1",
-    "generatedAt": "2026-06-02T13:15:53.062Z"
+    "hash": "4a033b68e777bf3b7e47f1f5f9dcebf578d8520b",
+    "inputHash": "9ae4006a20e6d0f4ea5d64ee9bbbccd65ecbdd2b",
+    "generatedAt": "2026-12-14T06:55:07.662Z"
   },
   "th:pub-dev-new-version-jul-2020": {
-    "hash": "a43df5ef3d95c14e8894b17396837107d0aa1a2a",
-    "inputHash": "39a04202fd2736e25e28d461e78ebd930f2328d1",
-    "generatedAt": "2026-06-02T13:15:53.063Z"
+    "hash": "91e8d32c8d27aafe563481039d3af276ca599c7f",
+    "inputHash": "39f39d35f2612b9b7bed4dc68e5e7eb4cb7143cf",
+    "generatedAt": "2026-12-14T06:55:08.037Z"
   },
   "th:python-flask-wtform": {
-    "hash": "c610fe523cb24cacf035af815ac83ac7b3599afc",
-    "inputHash": "368c61b862a042be207564056162ad00a256663b",
-    "generatedAt": "2026-06-02T13:15:53.064Z"
+    "hash": "7e7d19c62c6260fa394d6027018bce916fc38493",
+    "inputHash": "cef20e726fb3f476c37e79dcebf027d13ec1ec80",
+    "generatedAt": "2026-12-14T06:55:08.354Z"
   },
   "th:reasoning-model-landscape": {
-    "hash": "aee7dad492a7d0af7177a1fd8f9ae7649514a61f",
-    "inputHash": "446008a72857458f86373905bd9004a88c53bd09",
-    "generatedAt": "2026-06-02T13:15:53.065Z"
+    "hash": "0366fd3fdcd8c047aa8d00ab8114cbf9d32d845c",
+    "inputHash": "5d502b4ada631abf19605f9ceecc103b28203927",
+    "generatedAt": "2026-12-14T06:55:08.673Z"
   },
   "th:review-digimon-adventure-last-evolution": {
-    "hash": "bf66efb7862d4273f8010374be8a7d86218292a7",
-    "inputHash": "44adda6d18e5a226942fdd7b9805cec63f3ef559",
-    "generatedAt": "2026-06-02T13:15:53.066Z"
+    "hash": "176885f0448b79486d8b14d1e59be5dbd79ab45b",
+    "inputHash": "8697c94fcf5ce31e3ec0d5943f27cb8af6e0c214",
+    "generatedAt": "2026-12-14T06:55:09.003Z"
   },
   "th:review-harari-books": {
-    "hash": "be862ca8dfa9143f48e61869832f8b7b7761001e",
-    "inputHash": "9562fd79f488f414969afdff2531243269cb4c24",
-    "generatedAt": "2026-06-02T13:15:53.067Z"
+    "hash": "37ecde7ce28a6731413ada93e22b1b2d9e4f7a26",
+    "inputHash": "e240e1ed185cf07792c8a446d9e39137ae0a292e",
+    "generatedAt": "2026-12-14T06:55:47.371Z"
   },
   "th:review-inferno": {
-    "hash": "8834c9d47d44acd8e1fad274384481ec4104e075",
-    "inputHash": "eee5e1ff57a2c20a8070e7372f712fe55e4537c8",
-    "generatedAt": "2026-06-02T13:15:53.069Z"
+    "hash": "5c830b6c3f748bd09964a49f30ecfc8101a63030",
+    "inputHash": "150731e812b2c0e78dd1fc89945ec6cae73a8459",
+    "generatedAt": "2026-12-14T06:55:09.674Z"
   },
   "th:review-line-developer-day-2020-the-past-and-future-of-machine-learning-research": {
-    "hash": "281a5b71fcc7ec315e247a8a2b55e973ab92605a",
-    "inputHash": "2d42410e0bb36877625afa2372657ba6cddf5a94",
-    "generatedAt": "2026-06-02T13:15:53.070Z"
+    "hash": "ef656c2956e5d6c1b8fdd3873d1f220a3ae5fd4f",
+    "inputHash": "e8cfaed511bfb8e1a2ab9db5a5c070b38b31ec4e",
+    "generatedAt": "2026-12-14T06:55:10.021Z"
   },
   "th:the-common-language-of-knowledge": {
-    "hash": "03d4e561851b19bf0360ded60c8aa7e015ac3aa2",
-    "inputHash": "0140e09d52af27d5f637944c094f740da30e4c2f",
-    "generatedAt": "2026-06-02T13:15:53.071Z"
+    "hash": "e81934e5edf6ce0d07d166b7fd1ba7418fed98f5",
+    "inputHash": "65a1b8f901c70903cbd0887bcd434de7ffd757ce",
+    "generatedAt": "2026-12-14T06:55:10.374Z"
   },
   "th:the-silicon-mind": {
-    "hash": "9dfb62000739925d4b0a768805e0c29146336f38",
-    "inputHash": "0e42dfa9d05d035ada0dfba9df42e2d4b08f3821",
-    "generatedAt": "2026-06-02T13:15:53.071Z"
+    "hash": "7ebbe5de2dde7b3d88f887d0f7c8f469313cb47d",
+    "inputHash": "b5a67abe0dbdb8f63d2ea5852da1d75d0fa847b3",
+    "generatedAt": "2026-12-14T06:55:10.705Z"
   },
   "th:typhoon-mcp-tutorial": {
-    "hash": "feb69ee90ceac372016d1f5e4bc7ca76d52b9907",
-    "inputHash": "be84480b5e6629f88f44a69789cc8afd1ab8b56e",
-    "generatedAt": "2026-06-02T13:15:53.072Z"
+    "hash": "86318a8f8707072acb31cf92dd7fb668a581d45c",
+    "inputHash": "d24bda9f6ad02a797d27748fbae0679e78d9b951",
+    "generatedAt": "2026-12-14T06:55:11.028Z"
   },
   "th:typhoon-sidata-plus": {
-    "hash": "2152711c32af0680f250bed72d61866df9e6cdd3",
-    "inputHash": "a932f0cc6a2193b8d348569a65f7450446ff585f",
-    "generatedAt": "2026-06-02T13:15:53.073Z"
+    "hash": "d5581e2439eababb33927afd1a9bc3a60d70cc7c",
+    "inputHash": "22bfa6a39a9375ebab0fc6d436ad173924e50de7",
+    "generatedAt": "2026-12-14T06:55:11.390Z"
   },
   "th:typhoon-t1": {
-    "hash": "59a1c907cb1a6b211d3816207f401702a0ea867d",
-    "inputHash": "5a29379800a22ea6e1ba39c949370182f38581fc",
-    "generatedAt": "2026-06-02T13:15:53.074Z"
+    "hash": "e664a884fe631b670efc16bed33652e91725e6b6",
+    "inputHash": "acfda4c53276bdf6c39c914b79bfcb52b67b17e7",
+    "generatedAt": "2026-12-14T06:55:11.708Z"
   },
   "th:wisdom": {
-    "hash": "470c557b9e15be49f36935dcae2f2a602f9c0351",
-    "inputHash": "92b84ca29ae9c402029851555d28a8b69b14dfd6",
-    "generatedAt": "2026-06-02T13:15:53.075Z"
+    "hash": "6b7ebb740357d149977493d697f34bd6bc9992f0",
+    "inputHash": "c39c6f6d82cb24eab57ef0bb3a9fe6126d3ec7d8",
+    "generatedAt": "2026-12-14T06:55:12.018Z"
   }
 }
