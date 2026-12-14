@@ -66,6 +66,7 @@ export function createDetails(root: HTMLElement) {
   const options = { signal: controller.signal };
   let dialog: ReturnType<typeof mountListingDialog> | undefined;
   let active: HTMLElement | null = null;
+  let pending: HTMLButtonElement | undefined;
   let dismiss: (() => void) | undefined;
 
   for (const button of root.querySelectorAll('button[data-details-trigger]')) {
@@ -158,9 +159,24 @@ export function createDetails(root: HTMLElement) {
     options
   );
 
+  function setPending(next?: HTMLButtonElement) {
+    if (pending) {
+      pending.removeAttribute('aria-busy');
+      const label = pending.querySelector('[data-details-label]');
+      if (label) label.textContent = 'View details';
+    }
+    pending = next;
+    if (pending) {
+      pending.setAttribute('aria-busy', 'true');
+      const label = pending.querySelector('[data-details-label]');
+      if (label) label.textContent = 'Loading…';
+    }
+  }
+
   const stopMeasuring = measureResources(root);
   function close() {
     cancelHover();
+    setPending();
     active?.setAttribute('aria-expanded', 'false');
     active?.removeAttribute('aria-controls');
     active = null;
@@ -173,19 +189,21 @@ export function createDetails(root: HTMLElement) {
     const template = node.querySelector<HTMLTemplateElement>('[data-details-template]');
     if (active || !template) return;
     const opener = node.querySelector<HTMLButtonElement>('button[data-details-trigger]');
-    if (!opener) return;
+    if (!opener || pending === opener) return;
+    setPending(opener);
     node.querySelector('[data-details-error]')?.remove();
-    active = opener;
     try {
       const [{ mountListingDialog }] = await prepare(template);
       // Search or a new publication hash may have superseded this request.
-      if (active !== opener) return;
+      if (pending !== opener) return;
+      setPending();
+      active = opener;
       dialog ??= mountListingDialog();
       dismiss = dialog.show(node, opener, close);
       opener.setAttribute('aria-controls', 'listing-item-details');
       opener.setAttribute('aria-expanded', 'true');
     } catch (error) {
-      if (active !== opener) return;
+      if (pending !== opener && active !== opener) return;
       close();
       console.error(error);
       const message = document.createElement('p');

@@ -10,7 +10,7 @@ import {
 import { requiredData, requiredElement } from './dom';
 
 // Each locale has its own card nodes. Rebuild this index only when the fragment changes.
-export function readResults(root: HTMLElement, content: HTMLElement) {
+export function readResults(root: HTMLElement, content: ParentNode) {
   const featured = requiredElement(content, '[data-featured-list]');
   const grid = requiredElement(content, '[data-grid-list]');
   const empty = requiredElement(root, '[data-listing-empty]');
@@ -22,6 +22,22 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
   const nodes = new Map<string, HTMLElement>();
   const items = Array.from(content.querySelectorAll<HTMLElement>('[data-listing-item]'), node => {
     const meta = JSON.parse(requiredData(node, 'meta')) as ListingItem;
+    if (
+      !meta?.id ||
+      meta.id !== node.id ||
+      nodes.has(meta.id) ||
+      typeof meta.title !== 'string' ||
+      typeof meta.search !== 'string' ||
+      !Number.isFinite(meta.date) ||
+      !Array.isArray(meta.tags) ||
+      !meta.tags.every(tag => typeof tag === 'string') ||
+      !meta.fields ||
+      typeof meta.fields !== 'object' ||
+      Array.isArray(meta.fields) ||
+      !Object.values(meta.fields).every(value => typeof value === 'string') ||
+      (node.parentElement !== grid && node.parentElement !== featured)
+    )
+      throw new Error('Invalid listing card metadata');
     nodes.set(meta.id, node);
     return meta;
   });

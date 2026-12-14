@@ -45,11 +45,9 @@ function initListing(root: HTMLElement) {
   });
   const details = blog ? undefined : createDetails(root);
   const language = blog
-    ? createLocaleController(root, content, state, swapped => {
-        if (swapped) {
-          results = readResults(root, content);
-        }
-        if (render() && swapped) revealHash();
+    ? createLocaleController(root, content, state, nextResults => {
+        if (nextResults) results = nextResults;
+        if (render() && nextResults) revealHash();
       })
     : undefined;
 
@@ -84,6 +82,8 @@ function initListing(root: HTMLElement) {
       state.tags = [];
       state.filters = {};
       if (!render(false)) return;
+      const url = listingUrl(new URL(window.location.href), state, blog, initialTags);
+      window.history.replaceState(window.history.state, '', url);
     }
     node.scrollIntoView({
       block: 'nearest',

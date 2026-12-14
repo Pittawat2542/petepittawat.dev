@@ -3,13 +3,15 @@ import { setStoredBlogLocalePreference } from '@/lib/blog-locale-preference';
 import type { ListingState } from '@/lib/listing';
 import { requiredData, requiredElement } from './dom';
 
+import { readResults } from './results';
+
 type Locale = ListingState['locale'];
 
 export function createLocaleController(
   root: HTMLElement,
   content: HTMLElement,
   state: ListingState,
-  onChange: (swapped: boolean) => void
+  onChange: (results?: ReturnType<typeof readResults>) => void
 ) {
   const status = requiredElement(root, '[data-locale-status]');
   const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-locale]');
@@ -42,15 +44,18 @@ export function createLocaleController(
     if (next === locale) {
       status.hidden = true;
       setStoredBlogLocalePreference(next);
-      if (!fromUrl) onChange(false);
+      if (!fromUrl) onChange();
       return;
     }
 
     status.hidden = false;
     status.textContent = 'Loading language…';
     let fragment: DocumentFragment;
+    let results: ReturnType<typeof readResults>;
     try {
       fragment = await readFragment(next);
+      if (id !== request) return;
+      results = readResults(root, fragment);
     } catch {
       if (id !== request) return;
       state.locale = locale;
@@ -81,7 +86,7 @@ export function createLocaleController(
     }
     setStoredBlogLocalePreference(locale);
     status.hidden = true;
-    onChange(true);
+    onChange(results);
   }
 
   for (const button of buttons) {

@@ -100,7 +100,7 @@ export default function CollectionCard({
             data-details-trigger
             aria-label={`View details for ${title}`}
           >
-            <span>View details</span> <ArrowRight size={16} aria-hidden="true" />
+            <span data-details-label>View details</span> <ArrowRight size={16} aria-hidden="true" />
           </Button>
         </>
       }
