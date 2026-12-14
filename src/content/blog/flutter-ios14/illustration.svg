@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="220" y="36" width="309" height="482" rx="56" fill="url(#blue)"/>
+    <rect x="239" y="54" width="271" height="441" rx="38" fill="url(#ice)"/>
+    <path stroke-width="22" d="M320 60H430"/>
+    <rect x="271" y="120" width="205" height="113" rx="21" fill="#12b7a4"/>
+    <path d="M295 198 341 156 380 182 418 148" stroke="#e4fffb" stroke-width="11" fill="none"/>
+    <rect x="271" y="265" width="76" height="76" rx="20" fill="#9177e6"/>
+    <path d="M312 465H435" stroke-width="10"/>
+    <rect x="374" y="219" width="283" height="148" rx="27" fill="url(#blue)" stroke="#f2f7ff" stroke-width="7"/>
+    <rect x="407" y="255" width="77" height="89" rx="10" fill="url(#ice)"/>
+    <rect x="424" y="243" width="42" height="25" rx="8" fill="#ffb640"/>
+    <path d="M517 267H621M517 294H590M517 321H604" stroke="#e0edff" stroke-width="10"/>
+    <path d="M219 270 125 420H313Z" fill="#ffb640"/>
+    <path d="M219 325V360M219 389V390" stroke="#79420b" stroke-width="16"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(604 143) scale(1)"/>
+  <use xlink:href="#glint" transform="translate(565 431) scale(0.75)"/>
+  <use xlink:href="#glint" transform="translate(158 174) scale(0.9)"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(16 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="175" y="80" width="465" height="407" rx="36" fill="url(#ice)"/>
+    <path fill="url(#blue)" d="M175 163V116Q175 80 211 80H604Q640 80 640 116V163Z"/>
+    <path stroke="#ecf5ff" stroke-width="17" stroke-dasharray="1 30" d="M213 122H283"/>
+    <g transform="translate(279 294) scale(1.52)"><path fill="#11b7a4" d="M-90-40 0-82 90-40V48L0 92-90 48Z"/><path fill="#6de5d9" d="M-90-40 0-82 90-40 0 4Z"/><path fill="#088880" d="M0 4 90-40V48L0 92Z"/></g>
+    <path d="M206 192 346 262V308L313 326V280L171 210Z" fill="#ffe3a7"/>
+    <path d="M485 257C383 197 464 171 485 206 506 171 587 197 485 257" fill="#fa806c"/>
+    <circle cx="485" cy="322" r="36" fill="#8f76df"/>
+    <path d="M466 321 481 336 507 306" stroke="white" stroke-width="10" fill="none"/>
+    <path d="M459 436V412M485 436V397M511 436V379" stroke="#0a9f96" stroke-width="16"/>
+    <path d="M553 224H596M553 322H607M553 417H585" stroke="#648bce" stroke-width="13"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(116 137) scale(1)"/>
+  <use xlink:href="#glint" transform="translate(677 324) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(280 316) scale(1.22)"/>
+</svg>

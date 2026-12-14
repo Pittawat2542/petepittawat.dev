@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-9 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+
+    <path fill="none" stroke="#76a5f5" stroke-width="21" d="M389 443V122M389 278 230 169M389 360 555 206M320 229 278 303"/>
+    <path fill="url(#blue)" d="M283 396H497L457 500H323Z"/>
+    <rect x="265" y="376" width="250" height="47" rx="15" fill="url(#ice)"/>
+    <circle cx="388" cy="122" r="70" fill="#11ac9d" stroke="#e6f6ff" stroke-width="10"/>
+    <path fill="white" stroke="white" d="M347 118 388 83 429 118H419V155H397V126H379V155H357V118Z"/>
+    <g transform="translate(200 152) rotate(-15)">
+      <rect x="-59" y="-59" width="118" height="118" rx="27" fill="url(#blue)" stroke="#c8e3ff"/>
+      <path d="M0 34C-94-24-18-58 0-24 18-58 94-24 0 34" fill="#fff" stroke="none"/>
+    </g>
+    <circle cx="266" cy="303" r="44" fill="#9d83eb" stroke="#e3efff"/>
+    <path d="M250 303 263 317 285 288" stroke="white" fill="none" stroke-width="10"/>
+    <path d="M551 211 570 187M566 259Q601 307 626 367" stroke-dasharray="8 16" stroke-width="7" stroke="#99bbf6" fill="none"/>
+    <g transform="translate(614 379) rotate(25)"><rect x="-50" y="-50" width="100" height="100" rx="22" fill="url(#ice)"/><path d="M-18-18 18 18M18-18-18 18" stroke-width="12"/></g>
+    <path d="M567 164 586 98 630 152Z" fill="url(#ice)"/>
+    <path d="M106 233 126 263M88 285 120 297M638 93 670 69M650 138 691 143" stroke="#ffb640" stroke-width="9"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(494 152) scale(1)"/>
+  <use xlink:href="#glint" transform="translate(195 393) scale(0.78)"/>
+</svg>
