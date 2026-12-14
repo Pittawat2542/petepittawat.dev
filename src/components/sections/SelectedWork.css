@@ -21,7 +21,11 @@
 }
 #work[data-home-section] .works .cover {
   min-height: 0;
-  align-self: start;
+}
+@container (650px < width < 760px) {
+  #work[data-home-section] .works .cover {
+    aspect-ratio: auto;
+  }
 }
 #work[data-home-section] .works .links {
   margin-top: auto;
