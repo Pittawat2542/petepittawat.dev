@@ -1,15 +1,39 @@
-import { statSync, rmSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import {
+  realpathSync,
+  statSync,
+  rmSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
+import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { preview } from 'astro';
-import pixelmatch from 'pixelmatch';
+import { comparePixels, referenceFor, reviewedScenes } from './visual-review.mjs';
 import sharp from 'sharp';
 import { launch } from './fixture.mjs';
 const output = 'output/playwright/compare';
 mkdirSync(output, { recursive: true });
-const roots = process.argv.slice(2).map(p => resolve(p));
+const roots = process.argv.slice(2).map(p => realpathSync(p));
 if (roots.length !== 2) throw Error('Specify base and candidate build directories');
 const names = ['base', 'candidate'];
+const { BASE_SHA, REVIEWED_SHA, REVIEWED_DIST } = process.env;
+if (REVIEWED_DIST || REVIEWED_SHA) {
+  if (!REVIEWED_DIST || !REVIEWED_SHA) throw Error('Incomplete visual review configuration');
+  const dir = realpathSync(REVIEWED_DIST);
+  if (roots.includes(dir)) throw Error('Use an independent reviewed build');
+  roots.push(dir);
+  names.push('reviewed');
+}
+if (process.env.CI && process.env.COMPARE_ROUTE) throw Error('CI must run all visual scenarios');
+const results = {};
+async function saveDiff(path, result, { info: { width, height } }) {
+  if (result.count && result.diff)
+    await sharp(result.diff, { raw: { width, height, channels: 4 } })
+      .png()
+      .toFile(path);
+}
 function inventory(dir) {
   const files = {};
   for (const path of readdirSync(dir, { recursive: true }).sort()) {
@@ -123,11 +147,15 @@ try {
   for (const job of jobs) {
     if (process.env.COMPARE_ROUTE && job[0] !== process.env.COMPARE_ROUTE) continue;
     const key = job.join('-').replace(/[^a-zA-Z0-9.-]/g, '_');
-    rmSync(output + '/' + key + '-diff.png', { force: true });
+    if (Object.hasOwn(results, key)) throw Error('Duplicate visual scenario: ' + key);
+    const reference = referenceFor(key, BASE_SHA, REVIEWED_SHA);
+    const prefix = join(output, key);
+    for (const suffix of ['-diff.png', '-base-diff.png', '-reviewed.png'])
+      rmSync(prefix + suffix, { force: true });
     // Chrome may sample a scaled WebP differently on its first raster pass.
     for (let attempt = 0; attempt < 3; attempt++) {
       const images = await Promise.all(
-        servers.map(async (s, i) =>
+        servers.slice(0, reference === 'reviewed' ? 3 : 2).map(async (s, i) =>
           sharp(
             await capture(
               'http://127.0.0.1:' + s.port,
@@ -140,34 +168,41 @@ try {
             .toBuffer({ resolveWithObject: true })
         )
       );
-      const [
-        {
-          info: { width, height },
-          data: a,
-        },
-        { info, data: b },
-      ] = images;
-      if (width !== info.width || height !== info.height) {
-        failures.push([key, 'dimensions']);
-        break;
+      const [base, candidate, reviewed] = images;
+      const expected = reviewed ?? base;
+      const result = comparePixels(expected, candidate);
+      if (result.count && result.count !== 'dimensions' && attempt < 2) {
+        console.warn(key, result.count, 'rechecking raster');
+        continue;
       }
-      const diff = Buffer.alloc(a.length);
-      const count = pixelmatch(a, b, diff, width, height, { threshold: 0.08 });
-      if (count) {
-        if (attempt < 2) {
-          console.warn(key, count, 'rechecking raster');
-          continue;
-        }
-        failures.push([key, count]);
-        await sharp(diff, { raw: { width, height, channels: 4 } })
-          .png()
-          .toFile(output + '/' + key + '-diff.png');
+      if (result.count) {
+        failures.push([key, result.count]);
+        await saveDiff(prefix + '-diff.png', result, expected);
       }
-      console.log(key, count);
+      const original = reviewed ? comparePixels(base, candidate) : result;
+      if (reviewed) await saveDiff(prefix + '-base-diff.png', original, base);
+      results[key] = {
+        reference,
+        dimensions: images.map(({ info }) => [info.width, info.height]),
+        baseDifference: original.count,
+        difference: result.count,
+        reason: reviewed ? reviewedScenes[key] : undefined,
+      };
+      console.log(key, reference, result.count);
       break;
     }
   }
+  if (!Object.keys(results).length) throw Error('No visual scenarios matched');
+  if (REVIEWED_SHA && !process.env.COMPARE_ROUTE) {
+    for (const key of Object.keys(reviewedScenes)) {
+      if (!Object.hasOwn(results, key)) throw Error('Missing reviewed visual scenario: ' + key);
+    }
+  }
 } finally {
+  writeFileSync(
+    join(output, 'results.json'),
+    JSON.stringify({ base: BASE_SHA, reviewed: REVIEWED_SHA, results }, null, 2)
+  );
   await browser.close();
   await Promise.all(servers.map(s => s.stop()));
 }
