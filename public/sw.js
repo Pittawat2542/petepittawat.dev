@@ -2,7 +2,7 @@
  * - Adds long-lived runtime caching for hashed Astro assets and images
  * - Keeps HTML fresh (network-first) while enabling fast repeat visits
  */
-const SW_VERSION = 'v2026-10-static-listings-01';
+const SW_VERSION = 'v2026-12-archive-keys-01';
 const RUNTIME_CACHE = `pittawat-runtime-${SW_VERSION}`;
 
 self.addEventListener('install', (event) => {
@@ -26,7 +26,7 @@ function isHashedAstroAsset(url) {
 
 function isLongLivedImage(url) {
   if (url.origin !== location.origin) return false;
-  return url.pathname.startsWith('/og/') || url.pathname.startsWith('/files/');
+  return url.pathname.startsWith('/og/');
 }
 
 function isHTMLRequest(req) {
@@ -57,14 +57,14 @@ async function staleWhileRevalidate(event) {
   return cached || fetchPromise;
 }
 
-async function networkFirst(event) {
+async function networkFirst(event, key) {
   const cache = await caches.open(RUNTIME_CACHE);
   try {
     const resp = await fetch(event.request);
-    if (resp && resp.ok) event.waitUntil(cache.put(event.request, resp.clone()));
+    if (resp && resp.ok) event.waitUntil(cache.put(key, resp.clone()));
     return resp;
   } catch (e) {
-    const cached = await cache.match(event.request);
+    const cached = await cache.match(key);
     if (cached) return cached;
     // Optional: offline fallback could be returned here
     throw e;
@@ -81,6 +81,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+
+  if (url.origin === location.origin && url.pathname.startsWith('/files/')) return;
 
   // Hashed Astro assets: cache-first (safe to cache long-term)
   if (isHashedAstroAsset(url)) {
@@ -102,7 +104,9 @@ self.addEventListener('fetch', (event) => {
 
   // HTML/documents: network-first for freshness
   if (isHTMLRequest(request)) {
-    respond(event, networkFirst(event));
+    const archive = url.origin === location.origin &&
+      /^\/(?:projects|publications|talks|blog|tags\/[^/]+)\/$/.test(url.pathname);
+    respond(event, networkFirst(event, archive ? url.origin + url.pathname : request));
     return;
   }
 });
