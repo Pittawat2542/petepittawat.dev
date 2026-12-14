@@ -64,6 +64,8 @@ const blog = defineCollection({
         slug: z.string(),
         routeSlug: z.string().optional(),
         title: z.string(),
+        lead: z.string().optional(),
+        related: z.object({ translationId: z.string(), reason: z.string() }).optional(),
         excerpt: z.string(),
         tags: z.array(z.string()),
         pubDate: z.coerce.date(),

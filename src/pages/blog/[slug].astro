@@ -1,32 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Page from '@/components/pages/BlogPostPage.astro';
-import type { CollectionEntry } from 'astro:content';
-import {
-  getAlternateBlogPost,
-  getBlogPostRouteSlug,
-  getBlogPostsForLocale,
-  groupBlogPostsByTranslation,
-} from '@/lib/blog-translations';
+import { getBlogPaths } from '@/lib/blog-paths';
 
-export async function getStaticPaths() {
-  const allPosts = await getCollection('blog');
-  const groups = groupBlogPostsByTranslation(allPosts as CollectionEntry<'blog'>[]);
-
-  return getBlogPostsForLocale(groups, 'en').map(post => {
-    const alternatePost = getAlternateBlogPost(post, groups);
-
-    return {
-      params: { slug: getBlogPostRouteSlug(post) },
-      props: {
-        post,
-        ...(alternatePost ? { alternatePost } : {}),
-      },
-    };
-  });
+export function getStaticPaths() {
+  return getBlogPaths('en');
 }
-
-const props = Astro.props;
 ---
 
-<Page {...props} />
+<Page {...Astro.props} />

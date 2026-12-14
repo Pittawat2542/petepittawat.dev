@@ -19,7 +19,7 @@ export async function getStaticPaths() {
     projects.filter(name => name.endsWith('.webp')).map(name => 'projects/' + name)
   );
   for (const spec of [
-    ...blogSamples().map(post => blogCardSpec(post.data.translationId)),
+    ...blogSamples(true).map(post => blogCardSpec(post.data.translationId)),
     resolveCardVisualSpec(toPublicationCardVisualInput(paper)),
     resolveCardVisualSpec(toTalkCardVisualInput(talk)),
   ]) {

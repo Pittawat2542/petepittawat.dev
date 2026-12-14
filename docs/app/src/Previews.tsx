@@ -419,7 +419,15 @@ export function Preview(props: Props) {
                         alt={e.title + ' before'}
                       />
                     ) : (
-                      <Mock entry={e} src={src} width={width} detail={detail} />
+                      <Mock
+                        entry={e}
+                        src={src}
+                        width={width}
+                        detail={detail}
+                        interactive={
+                          detail && mode === 'new' && ['article', 'thai', 'external'].includes(e.id)
+                        }
+                      />
                     )}
                   </div>
                 ) : detail ? (

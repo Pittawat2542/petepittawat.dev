@@ -4,13 +4,20 @@ import '@/styles/components/toc.css';
 
 import { ChevronDown, List } from 'lucide-react';
 
+import type { MarkdownHeading } from 'astro';
 interface Props {
+  headings?: MarkdownHeading[];
   title?: string;
   selector?: string; // CSS selector for the article root
   levels?: Array<2 | 3 | 4 | 5 | 6>;
 }
 
-const { title = 'Contents', selector = 'article', levels = [2, 3] } = Astro.props as Props;
+const {
+  headings,
+  title = 'Contents',
+  selector = 'article',
+  levels = [2, 3],
+} = Astro.props as Props;
 ---
 
 <nav
@@ -18,16 +25,30 @@ const { title = 'Contents', selector = 'article', levels = [2, 3] } = Astro.prop
   aria-label={title === 'Contents' ? 'Table of contents' : title}
   data-selector={selector}
   data-levels={JSON.stringify(levels)}
-  hidden
+  hidden={!headings?.length}
+  data-static-outline={headings ? true : undefined}
 >
-  <details class="toc-card" data-reader-pane>
+  <details class="toc-card">
     <summary class="toc-summary">
       <List size={16} aria-hidden="true" />
       <span class="toc-summary__label">{title}</span>
-      <Badge className="toc-summary__count" />
+      <Badge className="toc-summary__count">{headings?.length}</Badge>
       <ChevronDown className="toc-summary__chevron" aria-hidden="true" />
     </summary>
-    <ul class="toc-list"></ul>
+    <ul class="toc-list">
+      {headings?.map(({ depth, slug, text }, index) => (
+        <li class:list={['toc-row', { 'toc-row--sub': depth === 3 }]}>
+          <a
+            href={'#' + slug}
+            class:list={['toc-link', { 'toc-link--sub': depth === 3 }]}
+            data-heading-id={slug}
+          >
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span>{text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </details>
 </nav>
 

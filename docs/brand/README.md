@@ -335,3 +335,11 @@ Approved on 14 December 2026. Keep the research-first order from decision 38. Th
 On wide screens, place Typhoon T1 beside the two supporting projects. Use a horizontal lead article above two shorter cards. On phones, stack the work and writing, keep research diagrams beside the text, and align dates with activity categories. Use the Little Dipper, galaxy pen and radio dish as compact heading icons where the margins cannot accommodate illustrations. Keep the footer compact and center its two rows on phones.
 
 Render the decorative layers without client scripts. Keep them out of keyboard navigation and assistive technology. Hide the scenery in forced colors, reduced transparency and print.
+
+## 41 · Orbit articles
+
+Approved on 14 December 2026. The [English article](/screens/article/) and [Thai article](/screens/thai/) pair a book and star chart with the title, optional opening question, linked tags, author, date and reading time. Keep the illustration decorative and compact on phones. Use the [language selector](/components/SegmentedControl/) above the title. The illustration is shared across articles while cards and social previews retain their existing artwork.
+
+Give the [TL;DR](/components/Callout/) and [contents](/components/TableOfContents/) the full 67rem column. Start with one collapsed list. Keep the article within 45rem. After the list scrolls past, show the current section, section menu, text size and return link under the navbar. Keep headings reachable without scripts. An [external article](/screens/external/) links directly to the publisher and omits the reading tools.
+
+Use one standard [BlogCard](/components/BlogCard/) and up to two compact cards. Show the connection above each suggestion. The next installment takes priority, followed by an optional editorial pick. Rank other posts by distinctive shared tags and wording, preferring varied connections. Label external destinations and language changes. Leave out suggestions without a meaningful connection.

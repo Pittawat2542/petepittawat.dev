@@ -37,12 +37,12 @@ export const screens = [
     name: 'Article · English',
     path: '/blog/the-common-language-of-knowledge/',
     summary:
-      'Separate the cover from the title and let readers switch languages next to the summary.',
+      'Orbit pairs the title with a book illustration. Open Contents below the full-width TL;DR or use the section menu while reading.',
     parts: [
       'Cover',
       'Button',
       'Tag',
-      'Separator',
+      'Callout',
       'Card',
       'SegmentedControl',
       'Prose',
@@ -59,12 +59,12 @@ export const screens = [
     name: 'Article · Thai',
     path: '/th/blog/the-common-language-of-knowledge/',
     summary:
-      'Localize navigation, date and reading time. Give Thai text room above and below each line.',
+      'Orbit in Thai uses localized reading controls, a language selector above the title and the same single-column outline.',
     parts: [
       'Cover',
       'Button',
       'Tag',
-      'Separator',
+      'Callout',
       'Card',
       'SegmentedControl',
       'Prose',
@@ -80,8 +80,9 @@ export const screens = [
     category: 'Writing',
     name: 'External article',
     path: '/blog/agentic-workflows/',
-    summary: 'Identify the source at the top and provide a direct route to the original essay.',
-    parts: ['Cover', 'Button', 'Tag', 'Separator', 'Card', 'SegmentedControl', 'Prose', 'BlogCard'],
+    summary:
+      'Orbit keeps the summary and publisher link together. External articles omit the reading bar and contents.',
+    parts: ['Cover', 'Button', 'Tag', 'Callout', 'Card', 'SegmentedControl', 'Prose', 'BlogCard'],
     mobile: 2199,
     desktop: 1839,
   },

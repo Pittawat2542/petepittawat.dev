@@ -1,33 +1,26 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import RelatedPosts from '@/components/content/RelatedPosts';
+import { type CollectionEntry, render } from 'astro:content';
+import RelatedPosts from '@/components/content/RelatedPosts.astro';
 import BlogPost from '@/layouts/BlogPost.astro';
-import { getSuggestedReading } from '@/lib/blog-recommendations';
+import type { SuggestedReadingResult } from '@/lib/blog-recommendations';
 import {
-  getBlogPostLanguageState,
+  type BlogPostLanguageState,
   getBlogPostDestination,
   getBlogPostPath,
-  getPreferredBlogPosts,
   getBlogPostRouteSlug,
-  groupBlogPostsByTranslation,
 } from '@/lib/blog-translations';
 import { estimateReadingMetrics } from '@/lib/reading-time';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  languageState: BlogPostLanguageState<CollectionEntry<'blog'>>;
+  suggestions: SuggestedReadingResult<CollectionEntry<'blog'>>;
 }
 
-const { post } = Astro.props as Props;
-const { Content } = await render(post);
+const { post, languageState, suggestions } = Astro.props as Props;
+const { Content, headings } = await render(post);
 const metrics = post.data.externalUrl ? {} : estimateReadingMetrics(post.body ?? '');
 
-const all = (await getCollection('blog')) as CollectionEntry<'blog'>[];
-const groupedPosts = groupBlogPostsByTranslation(all);
-const suggestedReading = getSuggestedReading(
-  getPreferredBlogPosts(groupedPosts, post.data.lang),
-  post
-);
-const languageState = getBlogPostLanguageState(post, groupedPosts);
 const alternateLanguages = languageState.alternate
   ? [{ lang: languageState.alternate.data.lang, href: getBlogPostPath(languageState.alternate) }]
   : [];
@@ -38,6 +31,7 @@ const alternateLanguages = languageState.alternate
   slug={getBlogPostRouteSlug(post)}
   lang={post.data.lang}
   {...metrics}
+  {headings}
   languageState={languageState}
   alternateLanguages={alternateLanguages}
 >
@@ -53,6 +47,6 @@ const alternateLanguages = languageState.alternate
   <Content />
 
   <Fragment slot="after">
-    <RelatedPosts suggestions={suggestedReading} />
+    <RelatedPosts {suggestions} lang={post.data.lang} />
   </Fragment>
 </BlogPost>

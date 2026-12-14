@@ -216,15 +216,6 @@ test('article tags are navigable links and card badges are static labels', async
   const rest = await tag.evaluate(feedback);
   await linked.hover();
   const hover = await linked.evaluate(feedback);
-  // The tag travels with the hero card, so measure their combined movement.
-  await linked.evaluate(async el => {
-    await Promise.all(
-      el
-        .closest('.card-surface')
-        .getAnimations()
-        .map(a => a.finished)
-    );
-  });
   assert.equal((await linked.boundingBox()).y, top - 3);
   assert.equal(hover[1], 'none');
   assert.equal(hover[2], 'rgba(0, 0, 0, 0)');
@@ -362,7 +353,15 @@ test('a two-finger pinch enlarges the figure without closing it', async t => {
 
 test('active contents links use borderless glass and keep keyboard focus visible', async t => {
   const page = await open(t, '/blog/flutter-key/', 1728);
-  const active = page.locator('.toc-link[aria-current="location"]');
+  await page.locator('.toc-root summary').press('Enter');
+  const first = page.locator('.toc-root .toc-link').first();
+  await first.press('Enter');
+  await page.locator('.reading-bar.pinned summary').press('Enter');
+  const active = page.locator(
+    '.reading-bar .toc-link[aria-current="location"][href="' +
+      (await first.getAttribute('href')) +
+      '"]'
+  );
   await active.waitFor();
   const surface = () =>
     active.evaluate(el => {
@@ -382,8 +381,8 @@ test('active contents links use borderless glass and keep keyboard focus visible
     assert.equal(blur, 'blur(14px)');
     assert.match(fill, /0\.88/);
   }
-  await page.locator('.toc-summary').focus();
-  await page.keyboard.press('Tab');
+  await page.locator('.reading-bar a[href="#post-article"]').press('Tab');
+  assert.ok(await active.evaluate(el => el.matches(':focus-visible')));
   assert.equal(await active.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
   const session = await page.context().newCDPSession(page);
   await session.send('Emulation.setEmulatedMedia', {
@@ -1198,17 +1197,17 @@ async function checkArticleColumns(page) {
   const column = await page.locator('.site-header__container').boundingBox();
   for (const selector of [
     '.article-hero',
-    '.article-hero__background',
-    '.article-hero__content',
+    '.article-main .toc-root',
     '.article-main > .callout.tldr',
-    '#post-article',
-    '#post-article > p:first-of-type',
     '.article-related-list',
   ]) {
     const box = await page.locator(selector).boundingBox();
     assert.equal(box.x, column.x, selector + ' left edge');
     assert.equal(box.width, column.width, selector + ' width');
   }
+  const body = await page.locator('#post-article').boundingBox();
+  assert.equal(body.width, Math.min(720, column.width));
+  assert.equal(body.x, column.x + (column.width - body.width) / 2);
   assert.ok(
     await page.locator('#post-article').evaluate(el => el.scrollWidth <= el.clientWidth),
     'article content extends into the gutter'
@@ -1218,38 +1217,42 @@ async function checkArticleColumns(page) {
 for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
   test('article layout, language and reading order at ' + width + 'px', async t => {
     const page = await open(t, '/blog/flutter-whats-new-in-1-20/', width);
-    const rail = page.locator('.article-rail-sidebar');
-    const pane = rail.locator('details');
-    const language = rail.locator('a[data-locale=th]');
+    const pane = page.locator('.toc-root details');
+    const language = page.locator('.article-hero a[data-locale=th]');
     assert.ok(await language.isVisible());
     await checkArticleColumns(page);
-    const box = await rail.boundingBox();
+
     const summary = page.getByRole('note', { name: 'TL;DR', exact: true });
     assert.ok(await summary.locator('.callout-title svg').isVisible());
     assert.ok(await summary.evaluate(el => el.scrollWidth <= el.clientWidth));
-    const brief = await summary.boundingBox();
-    if (width < 1616) {
-      assert.equal(box.x, brief.x, 'reader controls should align with the summary');
-      assert.ok(Math.abs(box.width - brief.width) < 1, 'reader controls should span the column');
-      assert.ok(!(await pane.evaluate(el => el.open)), 'long contents should start collapsed');
-      assert.ok(
-        await rail.evaluate(el =>
-          Boolean(
-            el.compareDocumentPosition(document.querySelector('#post-article')) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-          )
+    assert.equal(await pane.evaluate(el => el.open), false);
+    await pane.locator('summary').press('Enter');
+    const links = pane.locator('.toc-link');
+    assert.ok(await links.first().isVisible());
+    assert.ok(
+      await links.evaluateAll(items =>
+        items.every(
+          (item, index) =>
+            !index ||
+            item.getBoundingClientRect().top >= items[index - 1].getBoundingClientRect().bottom
         )
-      );
-      await pane.locator('summary').press('Enter');
-      assert.ok(await rail.locator('.toc-link').first().isVisible());
-    } else {
-      assert.ok(box.x > brief.x + brief.width, 'rail overlaps the summary');
-      assert.ok(box.x + box.width <= width, 'rail extends outside the viewport');
-      assert.ok(await rail.evaluate(el => el.scrollWidth <= el.clientWidth), 'rail overflows');
-      await page.evaluate(() => window.scrollTo({ top: 1600, behavior: 'instant' }));
-      const position = await rail.boundingBox();
-      assert.ok(position.y >= 63 && position.y < 150, 'tools should stay below header');
-    }
+      )
+    );
+    await links.nth(2).click();
+    const bar = page.locator('.reading-bar.pinned');
+    await bar.waitFor();
+    await bar.locator('summary').click();
+    await bar
+      .locator('[aria-current=location][href="' + (await links.nth(2).getAttribute('href')) + '"]')
+      .waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await bar.locator('details').evaluate(el => el.open), false);
+    await bar.locator('[data-size-toggle]').click();
+    assert.equal(
+      await page.locator('#post-article').evaluate(el => el.classList.contains('large')),
+      true
+    );
+    await bar.locator('a[href="#main-content"]').click();
     await language.click();
     await page.waitForURL('**/th/blog/flutter-whats-new-in-1-20/');
     const published = page.locator('.article-meta time');
@@ -1266,6 +1269,25 @@ for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
     );
   });
 }
+
+test('Orbit provides native heading links, localized bylines and related reading without scripts', async t => {
+  for (const prefix of ['', '/th']) {
+    const page = await open(t, prefix + '/blog/the-common-language-of-knowledge/', 390, {
+      javaScriptEnabled: false,
+    });
+    assert.match(await page.locator('.article-meta').innerText(), /Pittawat Taveekitworachai/);
+    assert.equal(
+      await page.locator('.article-hero img.orbit-art').evaluate(el => el.naturalWidth > 0),
+      true
+    );
+    await page.locator('.toc-root summary').click();
+    const link = page.locator('.toc-root a').first();
+    await link.click();
+    assert.equal(decodeURIComponent(new URL(page.url()).hash), await link.getAttribute('href'));
+    assert.equal(await page.locator('.article-related-list .blog-card').count(), 3);
+    assert.equal(await page.locator('.article-related-list .blog-card--compact-note').count(), 2);
+  }
+});
 
 test('mobile navigation works without scripting', async t => {
   const page = await open(t, '/tags/ai/', 390, { javaScriptEnabled: false });
@@ -1490,7 +1512,10 @@ for (const width of [390, 1200]) {
     for (const locale of ['', '/th']) {
       await page.goto(locale + '/blog/agentic-workflows/');
       await checkType('#post-article p', 'Krub', mobile ? 18 : 20, mobile ? 1.68 : 1.8);
-      assert.equal((await page.locator('#post-article').boundingBox()).width, column);
+      assert.equal(
+        (await page.locator('#post-article').boundingBox()).width,
+        Math.min(column, 720)
+      );
       if (locale) {
         assert.equal(
           await page
@@ -1559,10 +1584,7 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
     ['/about/', ['.about-hero__profile']],
     ['/series/', ['.series-directory article']],
     ['/tags/', ['.topic-directory a']],
-    [
-      '/blog/the-common-language-of-knowledge/',
-      ['.article-hero', '.article-rail-sidebar', '.article-related-list .blog-card'],
-    ],
+    ['/blog/the-common-language-of-knowledge/', ['.article-related-list .blog-card']],
     ['/projects/', ['[data-listing-empty]']],
   ]) {
     await page.goto(path);

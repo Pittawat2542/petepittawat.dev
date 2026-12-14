@@ -1,0 +1,171 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Callout from '@/components/content/Callout';
+import Prose from '@/components/content/Prose.astro';
+import Toc from '@/components/layout/blog/Toc.astro';
+import { Button } from '@/components/ui/navigation/Button';
+import { ArrowUp, List, ChevronDown } from 'lucide-react';
+interface Props {
+  lang: 'en' | 'th';
+  excerpt: string;
+  headings: MarkdownHeading[];
+}
+const { lang, excerpt, headings } = Astro.props;
+const outline = headings.filter(h => h.depth === 2 || h.depth === 3);
+const th = lang === 'th';
+const title = th ? 'สารบัญ' : 'Contents';
+---
+
+<div class="article-main">
+  {excerpt && (
+    <Callout type="tldr">
+      <p>{excerpt}</p>
+    </Callout>
+  )}
+  {outline.length > 0 && <Toc {title} headings={outline} />}
+  <div class="reading-column">
+    {outline.length > 0 && (
+      <nav class="reading-bar" aria-label={title} hidden>
+        <details>
+          <summary class="toc-summary">
+            <List size={16} aria-hidden="true" />
+            <span class="toc-summary__label">{title}</span>
+            <span data-current></span>
+            <ChevronDown className="toc-summary__chevron" aria-hidden="true" />
+          </summary>
+          <ul class="toc-list">
+            <li>
+              <a class="toc-link" href="#post-article" data-heading-id="post-article">
+                {th ? 'บทนำ' : 'Introduction'}
+              </a>
+            </li>
+          </ul>
+        </details>
+        <Button
+          variant="subtle"
+          aria-label={th ? 'ขยายตัวอักษร' : 'Larger text'}
+          aria-pressed="false"
+          data-size-toggle
+        >
+          Aa
+        </Button>
+        <Button variant="subtle" href="#main-content" aria-label={th ? 'กลับด้านบน' : 'Back to top'}>
+          <ArrowUp size={18} aria-hidden="true" />
+        </Button>
+      </nav>
+    )}
+    <Prose>
+      <slot />
+    </Prose>
+  </div>
+</div>
+<style>
+  .article-main {
+    margin-top: var(--space-6);
+  }
+  .article-main :global(.toc-root) {
+    padding-block: var(--space-1);
+    border-block: 1px solid var(--border-default);
+  }
+  .article-main :global(.toc-link) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-height);
+  }
+  .article-main :global(.toc-link span[aria-hidden]) {
+    color: var(--color-accent-primary);
+    font: 600 var(--type-meta) var(--font-heading);
+  }
+  .article-main :global(.article-body-container) {
+    max-width: 45rem;
+    margin-inline: auto;
+  }
+  .reading-column :global(.mdx-figure img:not([width])) {
+    aspect-ratio: auto 3 / 2;
+  }
+  .reading-column {
+    padding-top: var(--space-4);
+  }
+  .reading-column :global(#post-article > :first-child) {
+    margin-top: var(--space-4);
+  }
+  .reading-column :global(#post-article) {
+    scroll-margin-top: calc(var(--nav-height) + var(--control-height) + var(--nav-inset));
+  }
+  .reading-column :global(.article-body.large) {
+    font-size: calc(var(--type-prose) * 1.16);
+  }
+  .reading-bar:not([hidden]) {
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + var(--nav-height) + var(--nav-inset));
+    z-index: 24;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: var(--control-height);
+    margin-bottom: calc(-1 * var(--control-height));
+    visibility: hidden;
+    background: var(--surface-page);
+    border-bottom: 1px solid var(--border-default);
+  }
+  .reading-bar.pinned:not([hidden]) {
+    visibility: visible;
+  }
+  .reading-bar details {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+  }
+  .reading-bar summary {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .reading-bar summary :global(svg) {
+    flex: none;
+  }
+  .reading-bar details[open] :global(.toc-summary__chevron) {
+    transform: rotate(180deg);
+  }
+  [data-current] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--type-meta);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--border-default);
+    color: var(--text-secondary);
+  }
+  .reading-bar .toc-list {
+    position: absolute;
+    top: 100%;
+    width: min(32rem, calc(100vw - 2 * var(--page-gutter)));
+    max-height: 60dvh;
+    overflow: auto;
+    background: var(--surface-page);
+    border: 1px solid var(--border-default);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 15%);
+    border-radius: var(--radius-card);
+    padding: var(--space-2);
+    overscroll-behavior: contain;
+  }
+  .reading-bar :global(.site-button) {
+    min-width: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0;
+  }
+  .reading-bar :global([aria-pressed='true']) {
+    background: var(--surface-selected);
+    color: var(--accent);
+  }
+  @media (width<36rem) {
+    .reading-bar .toc-summary__label {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+</style>
+<script>
+  import { initReadingBar } from '@/scripts/reading-bar';
+  document.querySelectorAll<HTMLElement>('.article-main').forEach(initReadingBar);
+</script>

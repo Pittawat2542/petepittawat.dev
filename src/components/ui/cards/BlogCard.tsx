@@ -23,6 +23,7 @@ interface BlogCardProps {
   readonly presentation?: 'standard' | 'featured' | 'compact';
   readonly listingMeta?: ListingItem;
   readonly seriesInfo?: SeriesInfo | undefined;
+  readonly reason?: string;
   readonly nextInSeries?: boolean;
   readonly hidden?: boolean;
   readonly className?: string;
@@ -36,6 +37,7 @@ export function BlogCard({
   style,
   listingMeta,
   seriesInfo,
+  reason,
   nextInSeries,
   hidden,
 }: BlogCardProps) {
@@ -77,7 +79,15 @@ export function BlogCard({
         !compact && 'ml-auto'
       )}
     >
-      <span>{externalUrl ? 'Read externally' : lang === 'th' ? 'อ่านบทความ' : 'Read article'}</span>
+      <span>
+        {externalUrl
+          ? lang === 'th'
+            ? 'อ่านที่เว็บไซต์ต้นทาง'
+            : 'Read externally'
+          : lang === 'th'
+            ? 'อ่านบทความ'
+            : 'Read article'}
+      </span>
       <Arrow className="blog-card__arrow" size={17} aria-hidden="true" />
     </span>
   );
@@ -116,6 +126,9 @@ export function BlogCard({
         compact && 'latest-blog__compact-item'
       )}
     >
+      {reason && (
+        <span className="type-meta font-semibold text-(--color-accent-primary)">{reason}</span>
+      )}
       <Card
         as="a"
         accent="var(--blog-cover-accent, var(--accent-blog))"

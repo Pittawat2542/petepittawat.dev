@@ -1,4 +1,5 @@
 ---
+import ArticleScreen from '../../../screens/ArticleScreen.astro';
 import Navbar from '@/components/layout/core/Navbar.astro';
 import Footer from '@/components/layout/core/Footer.astro';
 import { getSiteCopy } from '@/data/site/copy';
@@ -11,6 +12,7 @@ import icons from '../../../icons.svg?raw';
 export function getStaticPaths() {
   return screens.map(({ id, path }) => ({ params: { id }, props: { path } }));
 }
+const orbit = ['article', 'thai', 'external'].includes(Astro.params.id ?? '');
 const locale = Astro.params.id === 'thai' ? 'th' : 'en';
 const links = getSiteCopy(locale).nav.links.map(link => ({
   ...link,
@@ -31,9 +33,11 @@ const links = getSiteCopy(locale).nav.links.map(link => ({
   </head>
   <body>
     <Fragment set:html={icons} />
-    <div id="mock" data-screen={Astro.params.id}>
+    <div id="mock" class:list={{ orbit }} data-screen={Astro.params.id}>
       <Navbar locale={locale} pathname={Astro.props.path} links={links} />
-      <div id="content"></div>
+      <div id="content">
+        {orbit && <ArticleScreen lang={locale} external={Astro.params.id === 'external'} />}
+      </div>
     </div>
     <template id="footer">
       <Footer locale={locale} />
@@ -45,7 +49,11 @@ const links = getSiteCopy(locale).nav.links.map(link => ({
       const id = root.dataset['screen'];
       const query = new URLSearchParams(location.search);
       root.classList.toggle('small', query.get('device') === 'mobile' || id === 'menu');
-      document.querySelector('#content')!.innerHTML = mockup(id, query.has('dark'));
+      if (root.classList.contains('orbit') && query.get('mode') === 'new') {
+        root.dataset['viewport'] = root.classList.contains('small') ? '844' : '900';
+      }
+      if (!root.classList.contains('orbit'))
+        document.querySelector('#content')!.innerHTML = mockup(id, query.has('dark'));
       root
         .querySelector('[data-screen-footer]')
         ?.replaceWith(document.querySelector<HTMLTemplateElement>('#footer')!.content);

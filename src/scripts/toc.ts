@@ -140,7 +140,7 @@ export function initToc(navEl: HTMLElement) {
 }
 
 const initAllTocs = () => {
-  document.querySelectorAll('.toc-root').forEach(navEl => {
+  document.querySelectorAll('.toc-root:not([data-static-outline])').forEach(navEl => {
     if (navEl instanceof HTMLElement) {
       initToc(navEl);
     }

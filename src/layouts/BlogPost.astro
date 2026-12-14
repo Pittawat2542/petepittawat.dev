@@ -1,12 +1,9 @@
 ---
-import { articleCoverSizes, responsiveCover } from '@/lib/responsive-cover';
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
-import Callout from '@/components/content/Callout';
-import Prose from '@/components/content/Prose.astro';
+import ArticleReading from '@/components/layout/blog-post/ArticleReading.astro';
 import ArticleHero from '@/components/layout/blog-post/ArticleHero.astro';
-import ArticleRail from '@/components/layout/blog-post/ArticleRail.astro';
 import ReadingProgressBar from '@/components/layout/core/ReadingProgressBar.astro';
-import { useTranslations } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getBlogCoverCssVariables, resolveBlogCoverSpec } from '@/lib/blog-cover';
 import { computeBlogPostMetadata, generateBlogPostSchema } from '@/lib/blog-post-schema';
@@ -14,6 +11,7 @@ import type { BlogPostLanguageState } from '@/lib/blog-translations';
 import { SITE_CONFIG } from '@/lib/constants';
 
 type Props = CollectionEntry<'blog'>['data'] & {
+  headings: MarkdownHeading[];
   slug?: string;
   lang?: 'en' | 'th';
   wordCount?: number;
@@ -27,7 +25,9 @@ const {
   excerpt,
   pubDate,
   tags,
-  coverImage,
+  headings,
+  lead,
+  externalUrl,
   slug,
   lang = 'en',
   wordCount,
@@ -38,14 +38,6 @@ const {
   languageState,
   alternateLanguages = [],
 } = Astro.props as Props;
-
-const optimizedCover = coverImage ? await responsiveCover(coverImage) : undefined;
-const t = useTranslations(lang);
-const languageHelperText = !languageState.availability.en.available
-  ? t('blog.onlyInThai')
-  : !languageState.availability.th.available
-    ? t('blog.onlyInEnglish')
-    : undefined;
 
 const coverSpec =
   slug !== undefined
@@ -98,100 +90,16 @@ const schema = generateBlogPostSchema({
   page="blog"
   themeVariables={coverThemeVariables}
 >
-  <ReadingProgressBar />
+  {!externalUrl && <ReadingProgressBar />}
   <Fragment slot="head">
-    {coverImage ? (
-      <link
-        rel="preload"
-        as="image"
-        href={optimizedCover?.src}
-        imagesrcset={optimizedCover?.srcSet}
-        imagesizes={articleCoverSizes}
-        fetchpriority="high"
-      />
-    ) : null}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </Fragment>
-
-  <div class="article-container">
-    <ArticleHero
-      title={title}
-      translationKey={languageState.key}
-      lang={lang}
-      tags={tags}
-      pubDate={pubDate}
-      coverImage={coverImage}
-      readingTimeMin={readingTimeMin}
-    />
-
-    <div class="article-main">
-      {excerpt ? (
-        <Callout type="tldr">
-          <p>{excerpt}</p>
-        </Callout>
-      ) : null}
-      <ArticleRail languageState={languageState} languageHelperText={languageHelperText} />
-      <Prose>
-        <slot />
-      </Prose>
-    </div>
-  </div>
-
-  <div class="article-related">
-    <slot name="after" />
-  </div>
+  <ArticleHero {title} {lead} {languageState} {tags} {pubDate} {readingTimeMin} />
+  <ArticleReading {lang} {excerpt} headings={externalUrl ? [] : headings}>
+    <slot />
+  </ArticleReading>
+  <slot name="after" />
 </BaseLayout>
-
-<style>
-  .article-container {
-    padding-bottom: var(--space-stack);
-  }
-
-  .article-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    row-gap: var(--space-6);
-    margin-top: var(--space-stack);
-  }
-
-  .article-related {
-    margin-top: var(--space-section);
-  }
-
-  .article-main > :global(.callout) {
-    margin-block: 0;
-  }
-
-  /* 67rem of content plus 14rem for tools, a 1.5rem gap and 1.5rem inset on each side. */
-  @media (min-width: 101rem) {
-    .article-main {
-      --article-rail-top: calc(env(safe-area-inset-top, 0px) + var(--nav-height) + var(--space-4));
-      inline-size: 100dvw;
-      margin-inline: calc(50% - 50dvw);
-      padding-inline: var(--space-6);
-      grid-template-columns: minmax(0, 1fr) var(--content-width) minmax(0, 1fr);
-      gap: var(--space-stack) var(--space-6);
-    }
-
-    .article-main > :global(.callout),
-    .article-main :global(.article-body-container) {
-      grid-column: 2;
-    }
-
-    .article-main :global(.article-rail-sidebar) {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      position: sticky;
-      top: var(--article-rail-top);
-      inline-size: min(100%, 17rem);
-      max-block-size: calc(100dvh - var(--article-rail-top) - var(--space-4));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-    }
-  }
-</style>
 
 <script>
   import '@/scripts/blog-post.ts';

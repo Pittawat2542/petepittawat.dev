@@ -351,7 +351,10 @@ test('keyboard search, filters, bookmarks, history and component variants', asyn
 test('legacy links, screen sync and relationships', async t => {
   const page = await open(t, '/screen-layouts.html#screen=home&layout=both');
   await page.waitForURL(/screens\/home/);
-  await page.waitForFunction(() => document.querySelector('.scaled')?.offsetHeight > 1000);
+  await page.waitForFunction(() => {
+    const preview = document.querySelectorAll('.scroll')[1];
+    return preview && preview.scrollHeight > preview.clientHeight;
+  });
   await page
     .locator('.scroll')
     .first()
@@ -367,6 +370,15 @@ test('legacy links, screen sync and relationships', async t => {
   await visit(page, '/screens/menu/');
   assert.equal(await button(page, 'Desktop').count(), 0);
   assert.equal(await page.locator('.scroll img').getAttribute('width'), '390');
+});
+test('Orbit article screens share the production reading controls', async t => {
+  const page = await open(t, '/screens/article/?mode=new');
+  const frame = page.frameLocator('.scaled iframe');
+  await frame.locator('.toc-root summary').click();
+  await frame.locator('.toc-root .toc-link').nth(1).click();
+  await frame.locator('.reading-bar.pinned summary').click();
+  await frame.locator('.reading-bar [href="#writing"]').click();
+  assert.equal(await frame.locator('.article-related-list .blog-card').count(), 3);
 });
 test('foundation export, motion and Thai text', async t => {
   const page = await open(t, '/design-system.html#typography');

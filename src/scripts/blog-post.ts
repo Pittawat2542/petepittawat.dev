@@ -160,40 +160,6 @@ const improveImages = () => {
   });
 };
 
-function readReaderPaneState(storageKey: string) {
-  try {
-    return window.localStorage.getItem(storageKey);
-  } catch {
-    return null;
-  }
-}
-
-function writeReaderPaneState(storageKey: string, isOpen: boolean) {
-  try {
-    window.localStorage.setItem(storageKey, isOpen ? 'true' : 'false');
-  } catch {
-    // Storage can be unavailable in strict privacy contexts.
-  }
-}
-
-const setupReaderPane = () => {
-  const pane = document.querySelector<HTMLDetailsElement>('[data-reader-pane]');
-  if (!pane) return;
-
-  // Keep the desktop preference separate so opening the rail never expands a long inline list.
-  const wide = window.matchMedia('(min-width: 101rem)');
-  const storageKey = () => (wide.matches ? 'blog-reader-pane-open' : 'blog-reader-inline-open');
-  const restore = () => {
-    const preference = readReaderPaneState(storageKey());
-    pane.open = preference === null ? wide.matches : preference === 'true';
-  };
-  restore();
-  wide.addEventListener('change', restore);
-  pane.addEventListener('toggle', () => {
-    writeReaderPaneState(storageKey(), pane.open);
-  });
-};
-
 const onReady = () => {
   document.querySelectorAll('.article-body table').forEach(table => {
     if (table.parentElement?.classList.contains('table-scroll')) return;
@@ -204,7 +170,6 @@ const onReady = () => {
   });
   setupCopyButtons();
   improveImages();
-  setupReaderPane();
 };
 
 if (document.readyState === 'loading') {

@@ -286,7 +286,7 @@
     "category": "Cards",
     "source": "src/components/ui/cards/Cover.tsx",
     "before": "Hero and card covers use supplied images or generated graphics with optional text.",
-    "after": "Cards and article headers share generated artwork in light and dark themes. An article can supply a responsive image instead.",
+    "after": "Cards use generated artwork in light and dark themes. Orbit article headers use a separate book illustration.",
     "previewWidth": 560
   },
   {
@@ -377,7 +377,7 @@
     "category": "Content & MDX",
     "source": "src/components/layout/blog/Toc.astro",
     "before": "A collapsible list tracks the current section and indents links to subheadings.",
-    "after": "Build a collapsible list from the article headings and track the current section.",
+    "after": "Orbit starts with a full-width collapsed list below TL;DR. After it scrolls away, a sticky menu shows the current section and links to all headings.",
     "previewWidth": 440
   },
   {

@@ -62,6 +62,8 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [40 · Summit homepage](/philosophy/decisions/#40--summit-homepage) was approved on 14 December 2026. Anchor star charts to the homepage sections, use compact illustrations in mobile headings, and integrate the observatory into Get in touch.
 
+[41 · Orbit articles](/philosophy/decisions/#41--orbit-articles) was approved on 14 December 2026. Put the language choice above the article and keep the summary and collapsible contents aligned with the full page column.
+
 ## 1. Purposeful Storytelling
 
 - **Primary focus**: highlight impact and curiosity through case studies, writing, and speaking engagements. Every page should quickly answer “What does Pete do now and why does it matter?”
@@ -112,7 +114,7 @@ This philosophy is a living artifact. Revisit it whenever we introduce a new sur
 
 - `src/styles/brand.css` derives colors from Pittawat Blue. `src/styles/tokens.css` owns semantic surfaces, typography, spacing, shape, focus and motion. Tailwind and legacy aliases derive from these tokens.
 - Use Anuphan for headings, Krub for body text and controls, and Noto Serif / Noto Serif Thai for editorial introductions. Use semantic `--type-*` sizes, including fluid page and article titles. Article code/math may scale in `em` with its prose; fixed artwork keeps its own canvas typography.
-- Page content, including article covers, summaries, body text and related posts, shares a 67rem maximum width and responsive gutters. Use `page-stack` between page regions and `page-section` between homepage sections.
+- Use a 67rem maximum width and responsive gutters for the page, including article introductions, summaries, contents and recommendations. Center article prose within 45rem. Use `page-stack` between page regions and `page-section` between homepage sections.
 - Controls use 10px squircle corners, cards and menus 18px, dialogs 22px. Standalone buttons and icon controls have a minimum 44px target; inline text links and noninteractive metadata retain natural dimensions.
 - Selected controls use a blue-tinted surface and border. Keyboard focus uses a separate blue ring. Ordinary content cards have no elevation or lift; actionable arrows may shift slightly.
 - Use the default spring (240ms) for movement, settle (150ms) for color and exits, and accent (360ms) for occasional brand gestures. Focus and reading progress follow input immediately. See the [motion catalog](/foundations/motion/). The signature illustration may use slower orbital motion; reduced-motion mode retains its complete static composition and accessible labels.

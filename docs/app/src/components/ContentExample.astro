@@ -208,7 +208,6 @@ const long = String.raw`\operatorname{Var}(X) = \mathbb{E}\!\left[(X-\mathbb{E}[
       const section = params.get('Section') || 'Questions';
       history.replaceState(null, '', '#' + section.toLowerCase());
       details.open = true;
-      details.removeAttribute('data-reader-pane');
       if (params.get('Layout') === 'Flat') {
         const heading = mock.querySelector('h3');
         const flat = document.createElement('h2');

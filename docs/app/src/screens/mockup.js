@@ -22,7 +22,6 @@ export function mockup(id, dark) {
     `<img class="cover" src="${artwork('blog/' + name)}" alt="" width="640" height="360">`;
   const image = cover('the-common-language-of-knowledge');
   const essay = 'The Common Language of Knowledge';
-  const essayTitle = essay + '<br>When AI Becomes the Lingua Franca of Understanding';
   const workflow = 'Mastering Agentic Workflows';
   const project = 'Typhoon-Si Med-Thinking 4B';
   const paper =
@@ -273,34 +272,6 @@ export function mockup(id, dark) {
   const missing =
     `<div class="missing">${plate('Compass')}<h2>404</h2><h3>Page not found</h3><p>Try a search or return to the homepage.</p><div class="cluster">${button('Go home', 'House')}${button('Search the site', 'Search', 'secondary')}</div></div>` +
     `<div class="focus">${['Writing', 'Projects', 'Publications', 'Talks'].map((s, i) => `<div>${plate(['BookOpen', 'CodeXml', 'ScrollText', 'Mic'][i])}<h4>${s}</h4><svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></div>`).join('')}</div>`;
-  function article(external) {
-    const heading = thai
-      ? essay + '<br>เมื่อ AI กลายเป็นภาษากลางของความรู้'
-      : external
-        ? workflow + '<br>20 Principles to Build Smarter AI Systems'
-        : essayTitle;
-    const date = thai
-      ? '3 พ.ค. 2569\u3000·\u3000อ่าน 15 นาที'
-      : external
-        ? 'Dec 8, 2025\u3000·\u3000External'
-        : 'May 3, 2026\u3000·\u30009 min read';
-    const summary = thai
-      ? 'AI กำลังสร้างภาษากลางที่เชื่อมโยงความรู้จากศาสตร์ต่าง ๆ ในยุคที่การตั้งคำถามสำคัญกว่าคำตอบ'
-      : external
-        ? 'How do we build agents that use tools and work reliably across multiple steps?'
-        : 'AI is connecting disciplines that use different languages to describe the same ideas. Which questions become possible when we can translate between them?';
-    const opening = thai
-      ? 'เมื่อเร็ว ๆ นี้ ผมได้มีโอกาสกลับมาอ่านโน้ตต่าง ๆ ในสมุดจดของตัวเองอีกครั้ง และไปเจอข้อความหนึ่งที่เขียนไว้เมื่อหลายปีก่อน โน้ตนั้นมีหัวข้อว่า Dream เขียนขึ้นเมื่อวันที่ 1 สิงหาคม 2020 ช่วงก่อนเปิดเทอมปี 3 ไม่นาน'
-      : 'Recently, I found myself revisiting old notes in my journal and came across something I’d written years ago. The entry was titled <i>Dream</i>, dated August 1, 2020, just before my third year of university.';
-    return (
-      `<div class="article-heading"><div><small>←\u3000${thai ? 'บทความทั้งหมด' : 'All posts'}</small><h2>${heading}</h2><div class="meta">Pete\u3000·\u3000${date}</div>
-  ${chips(external ? ['# AI', '# Agents', '# Workflow'] : ['# AI', '# Philosophy'])}</div>${external ? cover('agentic-workflows') : image}</div>
-  <div class="reading"><div class="reader-tools">${language}<b>${external ? 'opentyphoon.ai ↗' : thai ? 'สารบัญ\u3000⌄' : 'Contents\u3000⌄'}</b></div>
-  <div class="brief"><b>${thai ? 'สรุป' : 'Summary'}</b><p>${summary}</p></div>
-  ${external ? button('Read on opentyphoon.ai', 'ArrowUpRight') : `<p class="prose">${opening}</p>`}</div>` +
-      (external ? block('Suggested reading', row(...articles[0]) + row(...articles[1])) : '')
-    );
-  }
   const page = {
     home,
     about,
@@ -313,12 +284,8 @@ export function mockup(id, dark) {
     topics: directory,
     series,
     missing,
-    article: article(false),
-    thai: article(false),
-    external: article(true),
   };
-  if (id in page)
-    return `<div class="wrap">${page[id]}</div>${['article', 'thai', 'filters'].includes(id) ? '' : footer}`;
+  if (id in page) return `<div class="wrap">${page[id]}</div>${id === 'filters' ? '' : footer}`;
   if (id === 'menu') return '';
   const overlay = (base, title, body, actions) =>
     `<div class="behind" aria-hidden="true"><div class="wrap">${base}</div></div><div class="shade"><div class="sheet"><div class="sheet-top">${title}<svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></div><div class="sheet-body">${body}</div><div class="sheet-foot">${actions}</div></div></div>`;

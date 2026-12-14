@@ -4,4 +4,3 @@
  */
 export { default as Callout } from './Callout';
 export { default as FormattedDate } from './FormattedDate';
-export { default as RelatedPosts } from './RelatedPosts';
