@@ -313,3 +313,51 @@ test('blog date switch changes order directly and keeps the archive controls in 
   assert.equal(await page.locator('[data-featured-list]').isVisible(), true);
   assert.ok(!new URL(page.url()).searchParams.has('sort'));
 });
+
+test('archive filters and cards keep their positions while the controller loads', async t => {
+  const page = await open(t, '/');
+  const layout = () =>
+    page.evaluate(() => {
+      const selectors = [
+        '[data-listing-query]',
+        '.archive-rail',
+        '[data-topic-query]',
+        '[data-topics]',
+        '.editorial-filter-groups',
+        '[data-featured-list] > li',
+        '[data-grid-list] > li',
+      ];
+      return [
+        document.querySelector('[data-toggle-filters]').innerText,
+        ...selectors.map(selector => {
+          const { x, y, width, height } = document.querySelector(selector).getBoundingClientRect();
+          return [selector, ...[x, y, width, height].map(Math.round)];
+        }),
+      ];
+    });
+  for (const width of [1440, 960, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const kind of ['blog', 'projects', 'publications', 'talks']) {
+      // Let the document finish loading before running the archive module.
+      // Holding the network request open can also block font readiness in WebKit.
+      let controller;
+      await page.route(
+        '**/_astro/Archive.astro*.js',
+        route => {
+          controller = route.request().url();
+          return route.fulfill({ contentType: 'text/javascript', body: '' });
+        },
+        { times: 1 }
+      );
+      await page.goto('/' + kind + '/');
+      await page.evaluate(() => document.fonts.ready);
+      assert.ok(controller);
+      assert.equal(await page.locator('[data-static-listing][data-initialized]').count(), 0);
+      const before = await layout();
+      await page.addScriptTag({ type: 'module', url: controller + '?delayed' });
+      await page.locator('[data-static-listing][data-initialized]').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      assert.deepEqual(await layout(), before, kind + ' at ' + width);
+    }
+  }
+});

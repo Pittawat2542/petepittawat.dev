@@ -27,7 +27,8 @@ const motifs = {
   publications: 'interests',
   talks: 'activity',
 } as const;
-const initialCount = selectListing(items, readListingState(Astro.url, initialTags)).length;
+const initialState = readListingState(Astro.url, initialTags);
+const initialCount = selectListing(items, initialState).length;
 ---
 
 <section
@@ -50,7 +51,7 @@ const initialCount = selectListing(items, readListingState(Astro.url, initialTag
     items={items}
     kind={kind}
     fields={fields}
-    initialTags={initialTags}
+    initialState={initialState}
     placeholder={placeholder}
   />
   <span class="editorial-results-info" role="status" data-results-count>

@@ -1,4 +1,3 @@
-import { listingPolicy } from '@/lib/listing';
 import { Badge } from '@/components/ui/core/badge';
 import { Button } from '@/components/ui/navigation/Button';
 import ArchiveSelect from './ArchiveSelect';
@@ -11,23 +10,32 @@ import {
 } from 'lucide-react';
 import SearchInput from '@/components/ui/interaction/SearchInput';
 import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
-import { allowsMultiple, dateOrder, listingOptions } from '@/lib/listing';
-import type { ListingItem } from '@/lib/listing';
+import {
+  allowsMultiple,
+  archiveTopics,
+  dateOrder,
+  listingOptions,
+  listingPolicy,
+  type ListingItem,
+  type ListingState,
+} from '@/lib/listing';
 
 export default function ArchiveToolbar({
   items,
   kind,
   fields,
-  initialTags = [],
+  initialState,
   placeholder,
 }: {
   items: ListingItem[];
   kind: string;
   fields: string[];
-  initialTags?: readonly string[];
+  initialState: ListingState;
   placeholder: string;
 }) {
-  const { noun } = listingPolicy(kind);
+  const { noun, minQueryLength } = listingPolicy(kind);
+  const { tags: initialTags } = initialState;
+  const { total, topics, expandable } = archiveTopics(items, initialState, minQueryLength);
   return (
     <div data-listing-toolbar className="archive-toolbar">
       <div className="archive-switches">
@@ -78,11 +86,14 @@ export default function ArchiveToolbar({
         type="button"
         variant="subtle"
         className="editorial-filter-toggle"
-        aria-expanded="false"
         aria-controls="listing-filters"
         data-toggle-filters
       >
-        <SlidersHorizontal size={16} /> <span data-filter-label>Filters</span>
+        <SlidersHorizontal size={16} />
+        <span className="min-[60rem]:hidden">Filters</span>
+        <span className="max-[60rem]:hidden" data-filter-label>
+          Hide filters
+        </span>
         <Badge variant="minimal" data-active-count hidden={!initialTags.length}>
           {initialTags.length}
         </Badge>
@@ -117,7 +128,21 @@ export default function ArchiveToolbar({
             staticControls
           />
         </div>
-        <div id="archive-tags" data-topics role="group" aria-label="Topics" />
+        <div id="archive-tags" data-topics role="group" aria-label="Topics">
+          {[{ tag: '', count: total }, ...topics].map(({ tag, count }) => (
+            <Button
+              key={tag}
+              type="button"
+              variant="subtle"
+              size="sm"
+              data-topic={tag}
+              aria-pressed={tag ? initialTags.includes(tag) : !initialTags.length}
+            >
+              <span>{tag || 'All ' + noun}</span>
+              <small>{count}</small>
+            </Button>
+          ))}
+        </div>
         <p hidden role="status" data-no-topics>
           No matching topics
         </p>
@@ -126,6 +151,7 @@ export default function ArchiveToolbar({
           variant="subtle"
           size="sm"
           data-more-topics
+          hidden={!expandable}
           aria-expanded="false"
           aria-controls="archive-tags"
         >

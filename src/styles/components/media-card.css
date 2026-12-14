@@ -73,9 +73,15 @@
   min-height: 100%;
 }
 
+/* Reserve action space until the archive controller can handle clicks. */
 [data-static-listing]:not([data-initialized])
   :is([data-details-trigger], [data-card-overflow-more]) {
-  display: none;
+  visibility: hidden;
+}
+@media (scripting: none) {
+  [data-static-listing] :is([data-details-trigger], [data-card-overflow-more]) {
+    display: none;
+  }
 }
 
 .blog-card--featured-essay {

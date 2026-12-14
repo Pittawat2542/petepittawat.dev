@@ -240,6 +240,10 @@
     padding-inline: var(--space-4);
     border: 1px solid var(--border-default);
   }
+  /* Before the controller sets aria-expanded, desktop starts open and mobile closed. */
+  .editorial-filter-toggle:not([aria-expanded]) ~ .archive-rail {
+    display: block;
+  }
   .archive:has([data-toggle-filters][aria-expanded='false']) .archive-results {
     grid-column: 1 / -1;
   }

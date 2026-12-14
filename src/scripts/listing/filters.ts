@@ -31,7 +31,7 @@ function setupFilterLayout(
   function expand(open: boolean) {
     if (desktop.matches) sidebarOpen = open;
     toggle.setAttribute('aria-expanded', String(open));
-    label.textContent = desktop.matches ? (open ? 'Hide filters' : 'Show filters') : 'Filters';
+    label.textContent = open ? 'Hide filters' : 'Show filters';
   }
   function syncLayout() {
     expand(desktop.matches && sidebarOpen);
