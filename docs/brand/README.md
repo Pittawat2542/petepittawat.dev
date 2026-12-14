@@ -148,7 +148,7 @@ Approved on 12 December 2026. The [Button library](/components/Button/) shows al
 - **Outline** gives a secondary action a clear edge, such as View details.
 - **Subtle** keeps frequent tools like Search and Close quiet until hover or focus.
 
-Use [Button](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/Button.tsx) in React and [buttonVariants](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep Button sizing in [button.css](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/button.css) and the shared primary fill and Button states in [actions.css](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/core/actions.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.
+Use [Button](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/Button.tsx) in React and [buttonVariants](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/buttonVariants.ts) for Astro markup and dynamically created controls. Keep Button sizing, fills and interaction states in [button.css](https://github.com/Pittawat2542/petepittawat.dev/blob/main/src/components/ui/navigation/button.css). Small, default and large buttons measure 32, 36 and 40px high respectively. A single icon makes the same size square. Give it an accessible name and reserve room for the 44px pointer target.
 
 ## 09 · Badge
 
