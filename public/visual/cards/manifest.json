@@ -1330,24 +1330,24 @@
     "generatedAt": "2026-12-14T07:49:13.439Z"
   },
   "talks:2026-05-31-sit-hackathon-2026": {
-    "hash": "1896c9010d810e3a6655bfa83ce5f8df0c6791e139433c48833fa225408914f1",
-    "inputHash": "cca70ef2dbcac6142dcf89c3a1e9d2af788ec78367fc9312f87cb4d98e311ffa",
-    "generatedAt": "2026-12-13T04:59:35.131Z"
+    "hash": "a275e4643659ea02597bb7b1b1509ed8b780c9e2842d954227047c921e084ac4",
+    "inputHash": "978c25941187de14691a3f8b1f2aa4c5f2aff9ba339716978e8682eafe22669f",
+    "generatedAt": "2026-12-14T07:50:16.372Z"
   },
   "talks:2026-05-31-sit-hackathon-2026:light": {
-    "hash": "ca5ab1e074cf2f5cf8a631323ba4e93c5104e3847ea2b17698c0d17bbf1a4846",
-    "inputHash": "e40ca95605271733a0d542f2938cd8938cb24f71a152dab322e4adad4197f113",
-    "generatedAt": "2026-12-13T04:59:35.273Z"
+    "hash": "9f6b9e95d7c15c708721fd8e8a607cd0afa3558e7affc3f6492996aed261e4b0",
+    "inputHash": "ecb57a1d0de37e852ba3fbdc9cf1fe2fe76ffd11e4c982b812057669364533c4",
+    "generatedAt": "2026-12-14T07:50:16.523Z"
   },
   "talks:2026-05-29-software-engineering-career-in-the-ai-first-era": {
-    "hash": "ec7076e3bde5798a059885136dd84ecef540a3e557502911f501be7c01251e7a",
-    "inputHash": "1724d886facc1c5dae7088b96281a1a7a91532d14317059f5e19d4da49440a7b",
-    "generatedAt": "2026-12-13T04:59:35.419Z"
+    "hash": "366a955c3cb89856a041f7b1152a3be78dc10ec4b4e01c3f485691deb3d18c4d",
+    "inputHash": "88e47aebd33d802b92cd443a16d4cbce871806f691dc134f5cf759a9cd0b6734",
+    "generatedAt": "2026-12-14T07:50:16.673Z"
   },
   "talks:2026-05-29-software-engineering-career-in-the-ai-first-era:light": {
-    "hash": "55f1146ab0bc903488c0f716dfc6e7314dfa7ed049a6e4a27373d7f4fe0d91eb",
-    "inputHash": "d7b2d9665b31c0e7541c496f10f02262d8540b8f390b8e0345bb0f92c98068a0",
-    "generatedAt": "2026-12-13T04:59:35.565Z"
+    "hash": "5d9d8e3cd27e5ae8671f48afb97d207aad73e73ab04ed2c0d2a627d9d8fe8659",
+    "inputHash": "654f04f0b7a21b6c051235f03c1a06514c209ebce24e35a2d693b001af8b353c",
+    "generatedAt": "2026-12-14T07:50:16.823Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026": {
     "hash": "4982cb36ee69e632d348bf39a6c7353d1a47698480859edbb6345121c8b2946d",
@@ -1450,14 +1450,14 @@
     "generatedAt": "2026-12-14T07:47:02.216Z"
   },
   "talks:2025-06-27-judge": {
-    "hash": "bd58419a06f4747df6e2632eeb4fec24d567ba6a9517fccb0e57fdd7160a1625",
-    "inputHash": "a512bd1779636c2b1b11bb306c2867aff791fe29075fdf14c0952da8cf35fe2d",
-    "generatedAt": "2026-12-12T17:46:54.309Z"
+    "hash": "c2236915653f66e7877cc09c501fc393f761494b500493d570c19b8b1fadd2fa",
+    "inputHash": "f8ac7f5eedbfe7db82d5c90d6859ca3ebcc8605bbfbca386482cd64af4f93eff",
+    "generatedAt": "2026-12-14T07:50:16.974Z"
   },
   "talks:2025-06-27-judge:light": {
-    "hash": "b4f24c6cbab7cc2cc47035e7611eebba237f3a7083a5d74a2c7ad901353b043b",
-    "inputHash": "96fae59663a2135494b43af54adb0fd2f9ef1245999cede28a2cc6332cf9e6c4",
-    "generatedAt": "2026-12-12T17:48:15.061Z"
+    "hash": "ef5153ebcdabe3e66dc3be3df4ef22668e0bb98c00cade6b4e1f5ddaef3fa954",
+    "inputHash": "131297b639e5d87e31335fc010dca2670bf72988cdf8fca284e34057f1ebc181",
+    "generatedAt": "2026-12-14T07:50:17.123Z"
   },
   "talks:2025-05-29-8-web-apps-under-100-hours-insights-from-typhoon-application-week": {
     "hash": "0818287dcfd552a869f67715cedbf9918b40b019f7318753ea51cf34f6cf6d7a",
@@ -1620,33 +1620,33 @@
     "generatedAt": "2026-12-14T07:48:09.069Z"
   },
   "talks:2022-04-25-developing-software-for-humans-human-centered-design-codebase": {
-    "hash": "8d3ee4c005811d84b82513ec4cd6b74745a814cc5a5e9f90ae3cfd0091c62c12",
-    "inputHash": "e70aeab36f0767bbf3b13938b08def7ade186d2f4449c171e50b9949812bb055",
-    "generatedAt": "2026-12-12T17:46:56.880Z"
+    "hash": "b74135ab34048e89fdab0b9eab6d6ba610e30719afaee12c6294d146ceeed6ba",
+    "inputHash": "a66983fea717f80e5fa9df0de985bd01c1c18c8d6df7e239a6b6f3705ce80b99",
+    "generatedAt": "2026-12-14T07:50:17.276Z"
   },
   "talks:2022-04-25-developing-software-for-humans-human-centered-design-codebase:light": {
-    "hash": "86da44b20d7c9923d41b9fcfba0a195ea9533212e0db79c2932673ce73ffc387",
-    "inputHash": "e64937347f6c78292b4532ab4c8351007433aa928f85be95cfa87a4ddaced615",
-    "generatedAt": "2026-12-12T17:48:17.685Z"
+    "hash": "611ce03fdb7d6270a4737780e784cf2ab6fb6aa55a0818f246c7aadbe6b33033",
+    "inputHash": "9082e8f087ce272be9add867d0d59f435b1f2d6fd919b0c39ee6d81a7ddfea93",
+    "generatedAt": "2026-12-14T07:50:17.419Z"
   },
   "talks:2020-01-11-introduction-to-node-js": {
-    "hash": "cae4a9c8238ef05991783f9a670bbbb75b655d9f897b2960a1232de218eb3043",
-    "inputHash": "6d741d2e018b10920e79d6e2f0f67ffd115559944c27f3e06c1a559d5469444f",
-    "generatedAt": "2026-12-12T17:46:57.071Z"
+    "hash": "7eb9bafba714b3c044ad1b11744e60b972e903ad4675e82b01fd783b9b417817",
+    "inputHash": "30a5864f51fccc56d01d79005775d7fa395744af1e2ca50c47df33300c149c81",
+    "generatedAt": "2026-12-14T07:50:17.561Z"
   },
   "talks:2020-01-11-introduction-to-node-js:light": {
-    "hash": "5f57b03708d9fe5d3d850ae4fee7d7a09e66fb82f51ff66e2afe16e6936dd915",
-    "inputHash": "4554b21005caff02e3d505f774e0abaf688ce375ba382f78079b5b31a84dfd86",
-    "generatedAt": "2026-12-12T17:48:17.830Z"
+    "hash": "0bcad70d3c6069d9f087e861a205ce89ccfd5828cb01778ee7db984ec3891d52",
+    "inputHash": "23def4cf5ab6ee79dd6a46cf34916449e4623c84a603992eb9f814a908e84065",
+    "generatedAt": "2026-12-14T07:50:17.706Z"
   },
   "talks:2019-10-16-web-development-crash-course": {
-    "hash": "e020b0c38aa1a7cf2ebb409b3b9f820874f0dfc8866ebb0f7a72163c6f8a5d11",
-    "inputHash": "f56110c71fb06afc35de314bfb4a3802c0a48518b0dde8906db6ba6a06815f05",
-    "generatedAt": "2026-12-12T17:46:57.241Z"
+    "hash": "222691616119cb231bb7f377faaa0338f825fea06393338acaa2f82d0862bd9f",
+    "inputHash": "5f9102a3bbab09f77e9a04ad40ebd437679e95cc26b702f6bff37e3e9b074402",
+    "generatedAt": "2026-12-14T07:50:17.852Z"
   },
   "talks:2019-10-16-web-development-crash-course:light": {
-    "hash": "ef8bccae137e3ee65f024c1347df2bbfb9474bcea28c2d26c56f5159817ec71a",
-    "inputHash": "5e6f74bdf7f5a51c52cb7e0f327f7ddd4e6771d937f11ed344c2916fd681895a",
-    "generatedAt": "2026-12-12T17:48:17.966Z"
+    "hash": "e651a8d5e9ff67758915778715509f83f45f57232fca07390076798f22f3be97",
+    "inputHash": "c1fa6ff6f6a82515bc40f4df3ff4e8171dc0262df7cdb934364b8288b486b71d",
+    "generatedAt": "2026-12-14T07:50:17.998Z"
   }
 }

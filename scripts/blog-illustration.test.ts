@@ -176,11 +176,16 @@ test('project types select motifs and tags tint a stable layout in both themes',
 
 test('voxel talk covers use the same drawing in both themes and fall back when absent', async () => {
   const talks = (await cardVariants()).filter(card => card.spec.collection === 'talks');
-  for (const date of ['2025-05-29', '2025-11-08', '2024-07-26']) {
-    const pair = talks.filter(card => card.spec.slug.startsWith(date));
-    assert.equal(pair.length, 2);
-    const art = await readIllustration(pair[0]!.spec.slug, 'talks');
-    assert.ok(art);
+  assert.ok(talks.length);
+  const drawings = new Set<string>();
+  for (const slug of new Set(talks.map(card => card.spec.slug))) {
+    const pair = talks.filter(card => card.spec.slug === slug);
+    assert.equal(pair.length, 2, slug);
+    const art = await readIllustration(slug, 'talks');
+    assert.ok(art, slug);
+    assert.ok(!drawings.has(art), slug);
+    drawings.add(art);
+    assert.match(art, /id="browline"/, slug);
     assert.match(art, /viewBox="0 0 800 560"/);
     assert.doesNotMatch(art, /<(text|image|script)\b/);
     const covers = await Promise.all(pair.map(({ spec, mode }) => cardArtwork(spec, mode)));

@@ -35,13 +35,14 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
   and project type contributes a glow in its badge hue. The type selects four
   edge motifs from `projectMotifs` in `scripts/blog-decoration.ts`.
   Run `node scripts/generate-card-visuals.ts` to refresh cards and their manifest.
-- For an illustrated talk, use `src/content/talks/<date-title-slug>/illustration.svg`
+- For each talk, use `src/content/talks/<date-title-slug>/illustration.svg`
   with the same dimensions and transparent background as Projects. Start from
   the blue-hoodie character in the Application Week, PhD or visual novel drawing.
   Keep the stepped hair, browline glasses and white shoes. Draw light top faces,
   shaded left faces and a soft ground shadow. Use one pose and one action per
   talk. The renderer supplies tag glows, stepped waves and pixel symbols.
-  Talks without a drawing retain the abstract sound-wave cover.
+  The generator falls back to sound waves while a drawing is in progress.
+  The content tests check for a distinct SVG with a `browline` group per talk.
 - Add a transparent 800 × 560 `src/content/blog/<translationId>/illustration.svg`
   for a custom card and article illustration. Both locales share the drawing.
   Card decorations draw from tag-specific motifs in `scripts/blog-decoration.ts`.
