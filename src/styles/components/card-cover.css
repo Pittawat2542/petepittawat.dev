@@ -32,3 +32,12 @@
     --cover-overlay: none;
   }
 }
+
+html[data-artwork='light'] .card-cover {
+  --cover-background: var(--cover-light-background);
+  --cover-overlay: none;
+}
+html[data-artwork='dark'] .card-cover {
+  --cover-background: var(--cover-dark-background);
+  --cover-overlay: '';
+}

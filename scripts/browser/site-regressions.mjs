@@ -34,3 +34,15 @@ test('all nondefault sort orders and short queries can be reset', async t => {
     assert.equal(new URL(page.url()).search, '');
   }
 });
+test('explicit theme owns scripted cover artwork', async t => {
+  const page = await open(t, '/blog/', 1440, { colorScheme: 'dark' });
+  await page.locator('#navbar-theme').click();
+  await page.waitForFunction(() =>
+    document.querySelector('.card-cover img').currentSrc.endsWith('.light.webp')
+  );
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.locator('#navbar-theme').click();
+  await page.waitForFunction(
+    () => !document.querySelector('.card-cover img').currentSrc.endsWith('.light.webp')
+  );
+});

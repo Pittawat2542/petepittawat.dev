@@ -91,6 +91,13 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
   const root = document.documentElement;
   const theme = document.querySelector<HTMLButtonElement>('#navbar-theme')!;
   function updateThemeLabel() {
+    if (root.hasAttribute('data-save-theme')) {
+      const light = root.classList.contains('light');
+      root.dataset['artwork'] = light ? 'light' : 'dark';
+      for (const source of document.querySelectorAll<HTMLSourceElement>('.card-cover source')) {
+        source.media = light ? 'all' : 'not all';
+      }
+    }
     const label = root.classList.contains('light')
       ? theme.dataset['darkLabel']
       : theme.dataset['lightLabel'];
