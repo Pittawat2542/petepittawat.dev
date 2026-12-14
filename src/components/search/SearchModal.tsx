@@ -47,7 +47,7 @@ function SearchFeedback({
   return (
     <div className="search-feedback">
       <div role={error ? 'alert' : 'status'}>
-        <span className="search-feedback__icon">
+        <span className="search-feedback__icon glass-surface">
           <Icon size={22} aria-hidden="true" />
         </span>
         <h3>{title}</h3>

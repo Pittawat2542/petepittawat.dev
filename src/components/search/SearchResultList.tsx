@@ -42,7 +42,11 @@ export const SearchResultList = forwardRef<HTMLDivElement, SearchResultListProps
                 }}
                 className="search-result"
               >
-                <span className="search-result__icon" data-type={item.type} aria-hidden="true">
+                <span
+                  className="search-result__icon glass-surface"
+                  data-type={item.type}
+                  aria-hidden="true"
+                >
                   <Icon size={18} />
                 </span>
                 <div className="min-w-0 flex-1">

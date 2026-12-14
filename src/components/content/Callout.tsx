@@ -27,7 +27,7 @@ const CalloutComponent: FC<CalloutProps> = ({
   const IconComponent = iconMap[type] ?? Info;
 
   return (
-    <div className={cn('callout', type)} role="note" aria-label={title}>
+    <div className={cn('callout glass-surface', type)} role="note" aria-label={title}>
       {title ? (
         <div className="callout-title">
           {icon ? <IconComponent size={16} aria-hidden="true" /> : null}

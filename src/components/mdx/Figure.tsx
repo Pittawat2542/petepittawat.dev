@@ -28,7 +28,7 @@ const FigureComponent: FC<FigureProps> = ({ src, alt = '', caption, className = 
             loading="lazy"
             decoding="async"
           />
-          <Maximize2 size={16} aria-hidden="true" />
+          <Maximize2 className="glass-surface" size={16} aria-hidden="true" />
         </a>
       )}
       {caption && <figcaption>{caption}</figcaption>}

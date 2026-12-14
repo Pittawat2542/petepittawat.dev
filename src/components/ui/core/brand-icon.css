@@ -1,3 +1,5 @@
+@reference '../../../styles/global.css';
+
 /* The size always describes the mark. A tile adds space around it. */
 .brand-icon {
   --mark-size: 1.5rem;
@@ -23,11 +25,8 @@
 
 /* The parent action owns pointer and keyboard feedback. */
 .brand-tile {
+  @apply glass-surface;
   color: var(--text-primary);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  box-shadow: var(--shadow-surface);
   width: var(--tile-size);
   height: var(--tile-size);
   border-radius: var(--radius-control);

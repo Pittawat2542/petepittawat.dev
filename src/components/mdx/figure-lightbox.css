@@ -11,21 +11,10 @@
 }
 
 .figure-lightbox .site-button {
-  position: absolute;
   top: calc(env(safe-area-inset-top) + var(--space-3));
   right: calc(env(safe-area-inset-right) + var(--space-3));
   z-index: 1;
   --button-height: var(--control-height);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  box-shadow: var(--shadow-surface);
-  color: var(--text-primary);
-  border-radius: 50%;
-}
-.figure-lightbox .site-button:hover {
-  color: light-dark(var(--color-accent-primary), var(--button-ink));
-  box-shadow: var(--shadow-raised);
 }
 
 .figure-lightbox__stage {

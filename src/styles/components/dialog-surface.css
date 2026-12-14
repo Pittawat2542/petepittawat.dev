@@ -40,6 +40,22 @@
   padding: var(--space-4) var(--space-6);
 }
 
+.figure-lightbox .site-button,
+.card-details-modal header .site-button {
+  position: absolute;
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
+  color: var(--text-primary);
+  border-radius: 50%;
+}
+.figure-lightbox .site-button:hover,
+.card-details-modal header .site-button:hover {
+  color: light-dark(var(--color-accent-primary), var(--button-ink));
+  box-shadow: var(--shadow-raised);
+}
+
 .dialog-title {
   margin: 0;
   font-size: var(--type-body);

@@ -43,19 +43,8 @@
 }
 
 .card-details-modal header .site-button {
-  position: absolute;
   top: var(--space-3-5);
   right: var(--space-3-5);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  box-shadow: var(--shadow-surface);
-  color: var(--text-primary);
-  border-radius: 50%;
-}
-.card-details-modal header .site-button:hover {
-  color: light-dark(var(--color-accent-primary), var(--button-ink));
-  box-shadow: var(--shadow-raised);
 }
 
 .card-details-modal h3 {

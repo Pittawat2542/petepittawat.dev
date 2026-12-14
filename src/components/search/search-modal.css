@@ -67,10 +67,6 @@
   margin: 0 auto var(--space-3);
   border-radius: 50%;
   color: var(--color-accent-primary);
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  box-shadow: var(--shadow-surface);
 }
 .search-feedback [role='alert'] .search-feedback__icon {
   color: var(--text-warning);

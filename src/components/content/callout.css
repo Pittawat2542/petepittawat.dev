@@ -4,10 +4,6 @@
   padding: var(--space-4);
   border-radius: var(--radius-card);
   border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--surface-page));
-  background: var(--panel-background);
-  -webkit-backdrop-filter: var(--panel-filter);
-  backdrop-filter: var(--panel-filter);
-  box-shadow: var(--shadow-surface);
   color: var(--text-primary);
   corner-shape: var(--corner-shape);
 }
