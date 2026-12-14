@@ -147,3 +147,56 @@
     }
   }
 }
+
+/* Keep the entire subject visible above the fade in both card layouts. */
+.blog-card .card-art[data-illustrated] {
+  mask-image: linear-gradient(
+    var(--card-fade, to bottom),
+    black 64%,
+    transparent calc(100% - 1.25rem)
+  );
+}
+
+.blog-card .card-art[data-illustrated] .card-cover {
+  --cover-dark-background:
+    radial-gradient(ellipse closest-side, var(--story-glow), transparent 65%), var(--story-sky-dark);
+  --cover-light-background:
+    radial-gradient(ellipse closest-side, var(--story-glow), transparent 65%),
+    var(--story-sky-light);
+  --cover-overlay: none;
+}
+
+.blog-card .card-art[data-illustrated] img {
+  object-fit: contain;
+  padding-bottom: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .blog-card--featured-essay .card-art[data-illustrated] img {
+    padding: 0 var(--space-8) 0 0;
+  }
+}
+
+/* Move the subject below longer badges while keeping the sky behind the badge. */
+.blog-card .blog-card__wide-badge {
+  --badge-room: var(--space-8);
+  margin-top: var(--badge-room);
+}
+
+.blog-card .blog-card__wide-badge .card-art {
+  top: calc(-1 * var(--badge-room));
+}
+
+.blog-card .blog-card__wide-badge .media-card__badges {
+  top: calc(var(--space-3) - var(--badge-room));
+}
+
+.blog-card .blog-card__wide-badge .card-art img {
+  padding-top: var(--badge-room);
+}
+
+@media (min-width: 1024px) {
+  .blog-card--featured-essay .blog-card__wide-badge {
+    --badge-room: var(--space-0);
+  }
+}

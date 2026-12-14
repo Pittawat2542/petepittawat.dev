@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Calendar, Clock3 } from 'lucide-rea
 import type { CSSProperties } from 'react';
 import { Tag } from '../core/Tag';
 import Cover from './Cover';
+import { blogIllustration } from '@/lib/blog-illustration';
 import { blogCardSpec } from '@/lib/card-visual';
 import { Badge } from '@/components/ui/core/badge';
 import { getBlogCoverCssVariables, resolveBlogCoverSpec } from '@/lib/blog-cover';
@@ -43,9 +44,12 @@ export function BlogCard({
   nextInSeries,
   hidden,
 }: BlogCardProps) {
+  const key = getBlogTranslationKey(post);
   const featured = presentation === 'featured';
   const compact = presentation === 'compact';
   const { title, excerpt, pubDate, lang, tags, externalUrl } = post.data;
+  const illustrated = Boolean(blogIllustration(key));
+  const wideBadge = nextInSeries || seriesInfo?.isPartOfSeries || (tags?.[0]?.length ?? 0) > 9;
   const spec = resolveBlogCoverSpec({
     title,
     excerpt,
@@ -152,11 +156,12 @@ export function BlogCard({
         }
         media={
           !compact && (
-            <div className="card-art">
-              <Cover spec={blogCardSpec(getBlogTranslationKey(post))} priority={featured} />
+            <div className="card-art" data-illustrated={illustrated || undefined}>
+              <Cover spec={blogCardSpec(key)} priority={featured} />
             </div>
           )
         }
+        mediaClassName={illustrated && wideBadge ? 'blog-card__wide-badge' : undefined}
         mediaBadges={compact ? undefined : badge}
         footerClassName={presentation === 'standard' ? undefined : featuredClasses.blogFooter}
         footer={

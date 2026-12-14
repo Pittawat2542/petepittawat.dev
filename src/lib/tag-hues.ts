@@ -28,7 +28,8 @@ export const tagHues: Readonly<Record<string, number>> = {
 
 // Additional collection topics keep the same hue across sorting, filtering and pages.
 export function topicHue(tag: string) {
-  if (Object.hasOwn(tagHues, tag)) return tagHues[tag];
+  const knownHue = Object.hasOwn(tagHues, tag) ? tagHues[tag] : undefined;
+  if (typeof knownHue === 'number') return knownHue;
   let hue = 0;
   for (const character of tag.toLowerCase()) hue = (hue * 31 + character.charCodeAt(0)) % 360;
   return hue;

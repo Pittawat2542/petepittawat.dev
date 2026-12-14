@@ -51,17 +51,15 @@ type TalkJson = {
 };
 
 export async function blogCardSources() {
-  const sources = new Map<string, string>();
+  const sources = new Map<string, { source: string; tags: string[] }>();
   for await (const file of fs.glob('src/content/blog/**/*.{md,mdx}', { cwd: ROOT })) {
     const post = extractBlogFrontmatter(await fs.readFile(path.join(ROOT, file), 'utf8'));
     if (!post) throw new Error(`Missing blog cover metadata in ${file}`);
     const source = path.resolve(ROOT, path.dirname(file), post.coverImage);
     if (!sources.has(post.translationKey) || post.lang === 'en')
-      sources.set(post.translationKey, source);
+      sources.set(post.translationKey, { source, tags: post.tags });
   }
-  return [...sources.keys()]
-    .sort()
-    .map(key => ({ spec: blogCardSpec(key), source: sources.get(key) }));
+  return [...sources.keys()].sort().map(key => ({ spec: blogCardSpec(key), ...sources.get(key)! }));
 }
 
 export async function cardVariants() {
@@ -71,16 +69,20 @@ export async function cardVariants() {
     readJsonArray<TalkJson>(TALKS_FILE),
   ]);
 
-  const specs = [
-    ...(await blogCardSources()).map(entry => entry.spec),
+  const otherSpecs = [
     ...projects.map(item => resolveCardVisualSpec(toProjectCardVisualInput(item))),
     ...publications.map(item => resolveCardVisualSpec(toPublicationCardVisualInput(item))),
     ...talks.map(item => resolveCardVisualSpec(toTalkCardVisualInput(item))),
   ];
 
-  return specs.flatMap(spec =>
+  const entries = [
+    ...(await blogCardSources()),
+    ...otherSpecs.map(spec => ({ spec, tags: spec.tags })),
+  ];
+  return entries.flatMap(({ spec, tags }) =>
     cardVisualModes.map(mode => ({
       spec,
+      tags,
       mode,
       imagePath: getCardVisualPath(spec, mode),
       key: mode === 'dark' ? spec.manifestKey : spec.manifestKey + ':light',

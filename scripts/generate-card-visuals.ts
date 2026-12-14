@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 
+import { cardArtwork } from './blog-illustration.ts';
 import { cardVariants } from './asset-manifest.ts';
 
 import {
@@ -11,11 +12,7 @@ import {
   renderCoverWebp,
 } from './content-image.ts';
 
-import {
-  createCardVisualHash,
-  renderCardVisualSvg,
-  type CardVisualManifest,
-} from '../src/lib/card-visual/index.ts';
+import { createCardVisualHash, type CardVisualManifest } from '../src/lib/card-visual/index.ts';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -26,12 +23,12 @@ async function generate() {
   // Preview all artwork without changing published images or cache entries.
   if (process.argv.includes('--export-svg')) {
     const directory = path.join(ROOT, 'output', 'card-visuals');
-    for (const { spec, mode, imagePath } of variants) {
+    for (const { spec, tags, mode, imagePath } of variants) {
       const folder = path.join(directory, spec.collection);
       await fs.mkdir(folder, { recursive: true });
       await fs.writeFile(
         path.join(folder, path.basename(imagePath, '.webp') + '.svg'),
-        renderCardVisualSvg(spec, mode)
+        await cardArtwork(spec, mode, tags)
       );
     }
     console.log(`Exported ${variants.length} SVGs to ${directory}`);
@@ -42,9 +39,9 @@ async function generate() {
   let generatedCount = 0;
   let skippedCount = 0;
 
-  for (const { spec, mode, imagePath, key } of variants) {
+  for (const { spec, tags, mode, imagePath, key } of variants) {
     const outPath = path.join(PUBLIC_DIR, imagePath.replace(/^\//, ''));
-    const source = Buffer.from(renderCardVisualSvg(spec, mode));
+    const source = Buffer.from(await cardArtwork(spec, mode, tags));
     const hash = createContentImageHash(source, createCardVisualHash(spec));
     const inputHash = createContentImageInputHash(source, createCardVisualHash(spec));
     const fileExists = await exists(outPath);

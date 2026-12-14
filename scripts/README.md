@@ -15,7 +15,7 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
 - `generate-card-visuals.ts` creates deterministic abstract SVGs for projects,
   publications, talks, and blog listings. The first three have 16 layouts each in
   `src/lib/card-visual/abstract.ts`. Projects feature circuit traces, publications
-  use orbital curves, and talks use sound waves. Blog listings use eight layouts
+  use orbital curves, and talks use sound waves. Blog listings default to eight layouts
   per topic family from `src/lib/card-visual/blog-templates.ts`. Translations share
   the same card through their translation ID. An item’s seed selects its layout,
   palette, stripe angle, and background line opacity. The generator renders at twice
@@ -26,6 +26,14 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
   Legacy PNGs are ignored. Run `node scripts/generate-card-visuals.ts --export-svg`
   to inspect the SVGs in `output/card-visuals/<collection>/` without updating the
   public images or manifest.
+- Add a transparent 800 × 560 `src/content/blog/<translationId>/illustration.svg`
+  for a custom card and article illustration. Both locales share the drawing.
+  Card decorations draw from tag-specific motifs in `scripts/blog-decoration.ts`.
+  Each tag contributes a soft glow and supplies a color for the motifs using
+  the same hue as its badge in `src/lib/tag-hues.ts`.
+  The translation key and sorted tags seed their placement. English tags take
+  precedence when translations differ. The article and social layouts stay separate.
+  The project skill `$blog-illustration` describes the visual conventions.
 - `generate-og.ts` renders blog previews from `blog-og.css`, the site's brand and
   design tokens, topic colors, and local Fontsource fonts. It uses the shared
   illustration when available and the post's `coverImage` otherwise. Both use
