@@ -95,7 +95,7 @@ export function useSearchSession({
   );
 
   const visibleResults = loaded && query.trim() ? filtered.slice(0, visibleLimit) : [];
-  const { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
+  const { select, activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
     useSearchNavigation(visibleResults, handleItemSelected);
 
   const resetResults = useCallback(() => {
@@ -160,7 +160,7 @@ export function useSearchSession({
       setQueryFromRecent: setQuery,
       handleOpenChange,
       getHref,
-      handleResultClick: handleItemSelected,
+      handleResultClick: select,
     },
     refs: {
       listRef,

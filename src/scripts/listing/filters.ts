@@ -1,6 +1,6 @@
-import { listingPolicy } from '@/lib/listing';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
+  listingPolicy,
   archiveTopics,
   canResetListing,
   filterLabel,
@@ -11,19 +11,12 @@ import {
 } from '@/lib/listing';
 import { requiredData, requiredElement } from './dom';
 
-export function createFilters(
+function setupFilterLayout(
   root: HTMLElement,
-  state: ListingState,
-  render: () => void,
-  getItems: () => ListingItem[],
-  kind: string
+  input: HTMLInputElement,
+  toggle: HTMLElement,
+  shortPlaceholder: string
 ) {
-  const input = requiredElement<HTMLInputElement>(root, '[data-listing-query] input');
-  const topicQuery = requiredElement<HTMLInputElement>(root, '[data-topic-query] input');
-  const toggle = requiredElement(root, '[data-toggle-filters]');
-  const more = requiredElement(root, '[data-more-topics]');
-  let expanded = false;
-  const { noun, minQueryLength, shortPlaceholder } = listingPolicy(kind);
   const placeholder = input.placeholder;
   new ResizeObserver(([entry]) => {
     if (!entry) return;
@@ -59,10 +52,16 @@ export function createFilters(
     });
   }
 
-  const sortButtons = root.querySelectorAll<HTMLButtonElement>('[data-sort-by]');
-  const orderButtons = root.querySelectorAll<HTMLButtonElement>('[data-order]');
-  let pendingFrame = 0;
-  const selects = Array.from(root.querySelectorAll<HTMLElement>('[data-field]'), host => {
+  return { desktop, expand, topics };
+}
+
+function setupArchiveSelects(
+  root: HTMLElement,
+  state: ListingState,
+  getItems: () => ListingItem[],
+  render: () => void
+) {
+  return Array.from(root.querySelectorAll<HTMLElement>('[data-field]'), host => {
     const field = requiredData(host, 'field');
     let update: (() => void) | undefined;
     let loading = false;
@@ -109,6 +108,26 @@ export function createFilters(
       label.dataset['placeholder'] = String(!selected.length);
     };
   });
+}
+
+export function createFilters(
+  root: HTMLElement,
+  state: ListingState,
+  render: () => void,
+  getItems: () => ListingItem[],
+  kind: string
+) {
+  const input = requiredElement<HTMLInputElement>(root, '[data-listing-query] input');
+  const topicQuery = requiredElement<HTMLInputElement>(root, '[data-topic-query] input');
+  const toggle = requiredElement(root, '[data-toggle-filters]');
+  const more = requiredElement(root, '[data-more-topics]');
+  let expanded = false;
+  const { noun, minQueryLength, shortPlaceholder } = listingPolicy(kind);
+  const { desktop, expand, topics } = setupFilterLayout(root, input, toggle, shortPlaceholder);
+  const sortButtons = root.querySelectorAll<HTMLButtonElement>('[data-sort-by]');
+  const orderButtons = root.querySelectorAll<HTMLButtonElement>('[data-order]');
+  let pendingFrame = 0;
+  const selects = setupArchiveSelects(root, state, getItems, render);
   function syncRail(items: ListingItem[]) {
     const {
       total,

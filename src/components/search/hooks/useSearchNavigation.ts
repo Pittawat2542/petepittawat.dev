@@ -26,6 +26,11 @@ export function useSearchNavigation(
     }
   }, [activeIndex]);
 
+  const select = (item: AugmentedSearchItem) => {
+    setActiveIndex(0);
+    onItemSelected(item);
+  };
+
   const onResultKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { key, nativeEvent } = event;
     // Safari can clear isComposing before it dispatches the confirming Enter.
@@ -57,8 +62,7 @@ export function useSearchNavigation(
         if (!item) return;
         event.preventDefault();
         const href = buildHref(item);
-        setActiveIndex(0);
-        onItemSelected(item);
+        select(item);
         if (event.metaKey || event.ctrlKey) {
           window.open(href, '_blank', 'noopener,noreferrer');
         } else {
@@ -69,5 +73,13 @@ export function useSearchNavigation(
     }
   };
 
-  return { activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref: buildHref };
+  return {
+    select,
+    activeIndex,
+    setActiveIndex,
+    listRef,
+    inputRef,
+    onResultKeyDown,
+    getHref: buildHref,
+  };
 }
