@@ -312,9 +312,7 @@ Use the homepage’s language preference to select one version of each post. Kee
 
 ## 37 · ContactSection
 
-Approved on 14 December 2026. Place five icon-only links under the Get in touch header in this order — Google Scholar, ORCID, GitHub, LinkedIn and Instagram. Omit the invitation, separate LinkedIn action, visible labels and outbound arrows. Give each link its profile name as an accessible label and tooltip.
-
-Use the tinted SocialLinks cards and wrapping behavior from decision 25. Center each icon, keep tap targets at least 48px high and share the full width of each row among its cards. The icon-only treatment is specific to ContactSection.
+Updated on 14 December 2026 for Summit. Pair each tinted profile icon with its visible name in the order Google Scholar, ORCID, GitHub, LinkedIn and Instagram. Share each row’s width and keep targets at least 44px tall. Use two research profiles above three social profiles on phones. Where those labels need more space, give Google Scholar its own row above two pairs.
 
 ## 38 · Homepage composition
 
@@ -329,3 +327,11 @@ Approved on 14 December 2026. Use B · Utility in place of the profile directory
 Below a fine divider, align the linked Browline mark and copyright on the left with the original Thai Webring logo and label and a Back to top link on the right. On smaller screens, keep the identity on the left and right-align the links on the next row, including when they wrap. Keep English and Thai labels visible in both themes, with 44px minimum targets and visible keyboard focus.
 
 On hover, a pair of eyes peeks through the footer glasses, glances sideways and blinks once. Show the eyes on keyboard focus or touch press. Clicking or tapping Back to top lifts the arrow briefly and scrolls smoothly to the top. Return focus to the site logo. Keyboard activation returns immediately. With reduced motion or Pause motion enabled, keep the eyes still and return immediately without moving the arrow.
+
+## 40 · Summit homepage
+
+Approved on 14 December 2026. Keep the research-first order from decision 38. The homepage opens in English at `/` and has a Thai version at `/th/`. Use the orbital portrait, a star map and a grid that fades at the reading column. Connect sections with constellations. Align the observatory with the contact heading and the mountain ridge with the profile links.
+
+On wide screens, place Typhoon T1 beside the two supporting projects. Use a horizontal lead article above two shorter cards. On phones, stack the work and writing, keep research diagrams beside the text, and align dates with activity categories. Use the Little Dipper, galaxy pen and radio dish as compact heading icons where the margins cannot accommodate illustrations. Keep the footer compact and center its two rows on phones.
+
+Render the decorative layers without client scripts. Keep them out of keyboard navigation and assistive technology. Hide the scenery in forced colors, reduced transparency and print.

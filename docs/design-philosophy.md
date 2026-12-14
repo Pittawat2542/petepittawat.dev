@@ -54,11 +54,13 @@ This site is the public front‑door for Pittawat Taveekitworachai’s work. Eve
 
 [36 · LatestWritingSection](/philosophy/decisions/#36--latestwritingsection) was approved on 14 December 2026. Pair the newest post in a standard BlogCard with two compact BlogCards.
 
-[37 · ContactSection](/philosophy/decisions/#37--contactsection) was approved on 14 December 2026. Follow Get in touch with five accessible icon-only profile links that wrap on narrow screens.
+[37 · ContactSection](/philosophy/decisions/#37--contactsection) was approved on 14 December 2026. Follow Get in touch with five labeled profile links that wrap on narrow screens.
 
 [38 · Homepage composition](/philosophy/decisions/#38--homepage-composition) was approved on 14 December 2026. Follow the hero with Research interests, Selected work, Latest writing, Recent activity and Get in touch.
 
 [39 · Utility footer](/philosophy/decisions/#39--utility-footer) was approved on 14 December 2026. Use B · Utility with the Browline mark, copyright, Thai Webring and Back to top. Keep Get in touch on the homepage only.
+
+[40 · Summit homepage](/philosophy/decisions/#40--summit-homepage) was approved on 14 December 2026. Anchor star charts to the homepage sections, use compact illustrations in mobile headings, and integrate the observatory into Get in touch.
 
 ## 1. Purposeful Storytelling
 

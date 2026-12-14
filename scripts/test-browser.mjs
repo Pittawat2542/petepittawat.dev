@@ -1421,12 +1421,12 @@ for (const width of [390, 1200]) {
       await page.keyboard.press('Escape');
     }
     await checkType('#hero .lead', 'Anuphan', mobile ? 19 : 26.264, 1.32);
-    await checkType('#hero .paths p', 'Krub', mobile ? 15 : 16, 1.5);
-    await checkType('#writing-title', 'Anuphan', mobile ? 24 : 32, 1.18);
+    await checkType('#hero .paths p', 'Krub', mobile ? 15 : 16, mobile ? 1.45 : 1.5);
+    await checkType('#writing-title', 'Anuphan', mobile ? 21 : 32, 1.18);
     assert.equal(await page.locator('main header .site-button--subtle').count(), 4);
     assert.equal(
       await page.locator('#work .actions').evaluate(el => getComputedStyle(el).columnGap),
-      '12px'
+      mobile ? '8px' : '12px'
     );
     assert.equal(
       await page
@@ -1551,6 +1551,28 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
           .map(card => card.className)
       );
       assert.deepEqual(overflow, [], path + ' at ' + width);
+    }
+  }
+});
+
+test('Summit artwork follows translated sections without client scripts', async t => {
+  for (const path of ['/', '/th/']) {
+    const page = await open(t, path, 1440, { javaScriptEnabled: false });
+    assert.equal(await page.locator('.star-chart').count(), 3);
+    for (const width of [1440, 1024, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const mobile = width < 760;
+      assert.equal(await page.locator('.heading-art:visible').count(), mobile ? 3 : 0);
+      const dome = await page.locator('.dome').boundingBox();
+      const title = await page.locator('#contact-title span').boundingBox();
+      const profiles = await page.locator('.profiles').boundingBox();
+      assert.ok(title.x + title.width <= dome.x);
+      assert.ok(Math.abs(dome.y + dome.height - profiles.y) <= 10);
+      const projects = page.locator('.works article');
+      const lead = await projects.first().boundingBox();
+      const next = await projects.nth(1).boundingBox();
+      assert.equal(next.x > lead.x, !mobile);
+      assert.equal(await page.locator('.summit-art:not([aria-hidden=true])').count(), 0);
     }
   }
 });
@@ -2145,8 +2167,13 @@ test('Utility footer keeps localized links aligned and hands off the floating co
                   r.left >= row.left - 1 &&
                   r.right <= row.right + 1
               ) &&
-              Math.abs(links[0].left - row.left) < 1 &&
-              Math.abs(links.at(-1).right - row.right) < 1
+              (document.querySelector('#summit') && innerWidth < 760
+                ? [...el.querySelectorAll('.identity, nav')].every(group => {
+                    const rect = box(group);
+                    return Math.abs(rect.left + rect.right - row.left - row.right) < 2;
+                  })
+                : Math.abs(links[0].left - row.left) < 1 &&
+                  Math.abs(links.at(-1).right - row.right) < 1)
             );
           });
           assert.ok(valid, path + ' ' + width + ' light=' + light);
