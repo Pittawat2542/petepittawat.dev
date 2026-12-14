@@ -27,7 +27,7 @@
   border-radius: var(--media-card-media-radius) var(--media-card-media-radius) 0 0;
   background:
     radial-gradient(circle at 15% 0%, var(--media-card-accent-soft), transparent 42%),
-    rgba(8, 14, 28, 0.72);
+    rgb(var(--scrim-rgb) / 0.72);
 }
 
 .media-card__media::after {
@@ -36,8 +36,13 @@
   z-index: 3;
   content: '';
   background:
-    linear-gradient(180deg, rgba(2, 6, 16, 0.06), transparent 52%, rgba(3, 7, 18, 0.34)),
-    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.12), transparent 38%);
+    linear-gradient(
+      180deg,
+      rgb(var(--scrim-rgb) / 0.06),
+      transparent 52%,
+      rgb(var(--scrim-rgb) / 0.34)
+    ),
+    radial-gradient(circle at 80% 0%, rgb(var(--highlight-rgb) / 0.12), transparent 38%);
   pointer-events: none;
 }
 
@@ -83,7 +88,7 @@
 .blog-card__footer--editorial-note {
   border-top-color: color-mix(in oklab, var(--text-primary) 7%, transparent);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),
+    linear-gradient(180deg, rgb(var(--highlight-rgb) / 0.018), rgb(var(--highlight-rgb) / 0.006)),
     color-mix(in oklab, var(--color-canvas) 34%, transparent);
 }
 

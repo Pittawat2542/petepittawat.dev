@@ -22,7 +22,7 @@
 }
 .figure-lightbox .site-button:hover {
   color: var(--brand-on-solid);
-  background: var(--brand-dark-canvas);
+  background: var(--surface-media);
 }
 
 .figure-lightbox__stage {

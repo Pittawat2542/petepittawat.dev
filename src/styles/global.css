@@ -822,7 +822,7 @@
     border-color: var(--glass-border-hover);
     box-shadow:
       0 20px 60px var(--glass-shadow-hover),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      inset 0 1px 0 rgb(var(--highlight-rgb) / 0.2);
   }
 
   /* Core Web Vitals optimizations */
@@ -1011,13 +1011,13 @@ body.page-theme .glass-section::before {
   background:
     radial-gradient(
       120% 80% at 50% 0%,
-      color-mix(in oklab, var(--page-accent) 22%, rgba(255, 255, 255, 0.08)),
+      color-mix(in oklab, var(--page-accent) 22%, rgb(var(--highlight-rgb) / 0.08)),
       transparent 70%
     ),
     linear-gradient(
       145deg,
-      color-mix(in oklab, var(--page-accent) 18%, rgba(12, 18, 34, 0.78)),
-      rgba(12, 18, 34, 0.12)
+      color-mix(in oklab, var(--page-accent) 18%, rgb(var(--scrim-rgb) / 0.78)),
+      rgb(var(--scrim-rgb) / 0.12)
     );
   opacity: 0.4;
   filter: blur(40px);

@@ -1,5 +1,5 @@
 .callout {
-  --tone: var(--accent);
+  --tone: var(--text-info);
   margin-block: var(--space-6);
   padding: var(--space-4);
   border-radius: var(--radius-card);

@@ -64,7 +64,7 @@
   --text-selected: var(--color-accent-primary);
   --surface-selected: var(--brand-dark-selection);
   --border-selected: color-mix(in oklab, var(--color-accent-primary) 60%, var(--color-border));
-  --color-overlay-backdrop: rgb(2 6 16 / 72%);
+  --color-overlay-backdrop: rgb(var(--scrim-rgb) / 72%);
   --color-on-accent: var(--brand-on-primary);
 
   /* Tailwind and shadcn consume complete colors from the same palette. */
@@ -118,6 +118,17 @@
   --motion-stagger-lg: 160ms;
 
   /* Elevation and contrast on top of images. */
+  /* Fixed contrast surfaces remain dark even in the light theme. */
+  --surface-media: var(--brand-dark-canvas);
+  --surface-tooltip: var(--brand-dark-raised);
+  --text-on-dark: var(--brand-dark-ink);
+  --surface-switch-track: var(--brand-light-body);
+  --surface-switch-grip: var(--brand-light-muted);
+  --surface-cover-paper: #faf9ff;
+
+  /* Shared channels keep the opacity and geometry local to each layer. */
+  --highlight-rgb: 255 255 255;
+  --scrim-rgb: 2 6 16;
   --shadow-ink: 3 12 35;
   --shadow-action: 0 4px 12px -4px rgb(var(--shadow-ink) / 18%);
   --shadow-raised: 0 6px 16px -4px rgb(var(--shadow-ink) / 32%);
@@ -128,9 +139,9 @@
   --shadow-menu: 0 8px 30px rgb(var(--shadow-ink) / 16%);
   --surface-on-image: rgb(var(--shadow-ink) / 68%);
   --surface-on-image-hover: rgb(var(--shadow-ink) / 90%);
-  --surface-highlight: rgb(255 255 255 / 10%);
+  --surface-highlight: rgb(var(--highlight-rgb) / 10%);
   --surface-pressed: rgb(var(--shadow-ink) / 32%);
-  --surface-search-tags: rgb(255 255 255 / 1%);
+  --surface-search-tags: rgb(var(--highlight-rgb) / 1%);
 
   /* Typography */
   --size-caption: 0.6875rem;
@@ -198,7 +209,6 @@
   --color-border-subtle: color-mix(in oklab, var(--color-border) 65%, transparent);
   --color-border: var(--border);
   --color-border-strong: color-mix(in oklab, var(--color-border) 88%, var(--color-canvas-ink));
-  --color-shadow: rgba(2, 8, 23, 0.78);
   /* Use the signature blue for fills and a lighter blue for links and focus on navy. */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -238,6 +248,7 @@
   --surface-success: color-mix(in oklab, var(--text-success) var(--tint-subtle), transparent);
   --fill-success: var(--brand-success);
   --text-on-success: var(--brand-on-success);
+  --icon-warning: var(--color-accent-warm);
   --text-warning: var(--color-accent-warm);
   --border-warning: var(--text-warning);
   --surface-warning: color-mix(in oklab, var(--text-warning) var(--tint-subtle), transparent);
@@ -295,7 +306,6 @@
 
   /* Glass and elevation */
   --glass-border-hover: var(--border-strong);
-  --glass-shadow: transparent;
   --glass-shadow-hover: transparent;
 
   /* Gradients */
@@ -318,14 +328,14 @@
   );
   --gradient-surface: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgb(var(--highlight-rgb) / 0.06) 0%,
+    rgb(var(--highlight-rgb) / 0.02) 100%
   );
   --gradient-border: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(255, 255, 255, 0.15) 100%
+    rgb(var(--highlight-rgb) / 0.15) 0%,
+    rgb(var(--highlight-rgb) / 0.05) 50%,
+    rgb(var(--highlight-rgb) / 0.15) 100%
   );
 
   /* Editorial listing and filters */
@@ -353,6 +363,8 @@
   --media-card-accent-soft: color-mix(in oklab, var(--card-accent, var(--accent)) 12%, transparent);
 }
 
+/* A palette-only preview keeps its own layout, borders and motion. */
+:root.palette-light,
 :root.light {
   --text-info: var(--brand-primary-variant);
   --text-success: color-mix(in oklab, var(--brand-success) 84%, black);

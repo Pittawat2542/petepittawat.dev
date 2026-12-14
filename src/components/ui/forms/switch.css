@@ -5,11 +5,11 @@
   --thumb-inset: 0.125rem;
   --thumb-width: calc(var(--track-height) * 0.73);
   --travel: calc(var(--track-width) - var(--thumb-width) - 2 * var(--thumb-inset));
-  --track-color: var(--brand-light-body);
-  --thumb-color: var(--brand-dark-ink);
+  --track-color: var(--surface-switch-track);
+  --thumb-color: var(--text-on-dark);
   --form-fill: var(--track-color);
   --grab-thumb: color-mix(in oklab, var(--thumb-color) 84%, var(--track-color));
-  --grab-color: color-mix(in oklab, var(--track-color) 78%, var(--brand-light-muted));
+  --grab-color: color-mix(in oklab, var(--track-color) 78%, var(--surface-switch-grip));
   position: relative;
   display: inline-flex;
   flex: none;
@@ -23,7 +23,7 @@
   padding: 0;
   border-radius: var(--radius-control);
   corner-shape: var(--corner-shape);
-  color: var(--brand-dark-ink);
+  color: var(--text-on-dark);
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;
