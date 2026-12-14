@@ -11,7 +11,6 @@ translationId: 'ai-collaborator'
 routeSlug: 'ai-collaborator'
 ---
 
-import transformers_1 from '../ai-collaborator/transformers.png';
 
 import Figure from '@/components/mdx/Figure';
 
@@ -39,7 +38,10 @@ In recent years, the emergence of generative models and transformers has taken n
 
 Generative models, such as GPT-4, have opened up new avenues for natural language agents. These models are trained on massive amounts of data and can generate human-like responses to queries. They can understand natural language in context and provide relevant responses. This has made them indispensable in areas such as customer service, where they can provide personalized responses to customer queries.
 
-<Figure src={transformers_1} alt="" />
+<Figure
+  src="/diagrams/ai-collaborator/en/transformer.svg"
+  alt="Transformer architecture. The encoder provides context to the decoder, which uses masked attention and predicts output probabilities."
+/>
 
 Transformers, on the other hand, are a type of neural network architecture that has revolutionized natural language processing. They are designed to process sequences of inputs, such as words in a sentence, and have been shown to be highly effective in natural language tasks such as language translation and text summarization. Transformers have enabled natural language agents to process and understand language in a way that was not possible before.
 

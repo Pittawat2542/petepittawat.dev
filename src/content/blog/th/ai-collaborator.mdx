@@ -10,7 +10,6 @@ translationId: 'ai-collaborator'
 routeSlug: 'ai-collaborator'
 ---
 
-import transformers_1 from '../ai-collaborator/transformers.png';
 
 import Figure from '@/components/mdx/Figure';
 
@@ -39,7 +38,10 @@ import Callout from '@/components/content/Callout';
 
 generative models อย่าง GPT-4 เปิดพื้นที่ใหม่ให้กับเอเจนต์ภาษาอย่างมาก เพราะมันถูกฝึกจากข้อมูลขนาดใหญ่และสามารถสร้างคำตอบที่ลื่นไหลและต่อเนื่องทางความคิดได้ดีขึ้น จึงเหมาะกับงานที่ต้องอาศัยความยืดหยุ่น เช่น การตอบคำถามลูกค้า การสรุปข้อมูล หรือการช่วยเขียนเนื้อหาเฉพาะบุคคล
 
-<Figure src={transformers_1} alt="" />
+<Figure
+  src="/diagrams/ai-collaborator/th/transformer.svg"
+  alt="สถาปัตยกรรม Transformer ตัวเข้ารหัสส่งบริบทให้ตัวถอดรหัสที่ใช้ Masked Attention เพื่อทำนายความน่าจะเป็นของเอาต์พุต"
+/>
 
 ส่วน transformers นั้นคือสถาปัตยกรรม neural network ที่เปลี่ยนเกมของ natural language processing ไปโดยสิ้นเชิง มันออกแบบมาเพื่อประมวลผลข้อมูลที่เป็นลำดับ เช่น คำในประโยค และพิสูจน์ตัวเองแล้วว่ามีประสิทธิภาพมากกับงานอย่างการแปลภาษา การสรุปความ และการทำความเข้าใจข้อความในบริบทกว้าง ๆ สิ่งที่เอเจนต์ภาษาทำได้ในวันนี้ แทบทั้งหมดมีรากสำคัญมาจากความก้าวหน้าของ transformers
 

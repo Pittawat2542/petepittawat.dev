@@ -10,11 +10,8 @@ translationId: 'flutter-key'
 routeSlug: 'flutter-key'
 ---
 
-import key_explain_3 from '../flutter-key/key-explain-3.jpeg';
 
-import key_explain_2 from '../flutter-key/key-explain-2.jpeg';
 
-import key_explain_1 from '../flutter-key/key-explain-1.jpeg';
 
 import Figure from '@/components/mdx/Figure';
 
@@ -94,7 +91,10 @@ As developers, we primarily write widgets. Those widgets naturally form a tree o
 
 If we use `AppContainer` like this, the Widget tree and Element tree look roughly like this:
 
-<Figure src={key_explain_1} alt="" />
+<Figure
+  src="/diagrams/flutter-key/en/trees.svg"
+  alt="Each AppContainer widget under Column has a corresponding element."
+/>
 
 Flutter does not remember every detail about every widget. In the Element tree, one of the most important pieces of information is the widget's type. If the widget is stateful, there is also a `State` object attached to that element.
 
@@ -159,7 +159,10 @@ Flutter does not remember every detail about every widget. In the Element tree, 
         }
 ```
 
-<Figure src={key_explain_2} alt="" />
+<Figure
+  src="/diagrams/flutter-key/en/state.svg"
+  alt="Without keys, each element retains its own State with _text and _color at its position."
+/>
 
 Here is where things get interesting. If we reorder two widgets of the same type, Flutter sees the same element types in the same structural positions and may reuse the existing elements. When that happens, the `State` objects remain attached to those elements instead of following the conceptual item we thought we had moved.
 
@@ -206,7 +209,10 @@ The important rule is to place the key on the highest widget that owns the state
 
 Once the widgets have keys, the problem disappears.
 
-<Figure src={key_explain_3} alt="" />
+<Figure
+  src="/diagrams/flutter-key/en/keys.svg"
+  alt="Distinct keys match each AppContainer to its element and State even after reordering."
+/>
 
 Flutter offers several key types, and each one is useful in a slightly different situation:
 

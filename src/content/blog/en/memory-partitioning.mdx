@@ -11,13 +11,6 @@ translationId: 'memory-partitioning'
 routeSlug: 'memory-partitioning'
 ---
 
-import memory_explain_6 from '../memory-partitioning/memory-explain-6.jpeg';
-import memory_explain_5 from '../memory-partitioning/memory-explain-5.jpeg';
-import memory_explain_4 from '../memory-partitioning/memory-explain-4.jpeg';
-import memory_explain_3_1 from '../memory-partitioning/memory-explain-3.jpeg';
-import memory_explain_3 from '../memory-partitioning/memory-explain-3.jpeg';
-import memory_explain_2 from '../memory-partitioning/memory-explain-2.jpeg';
-import memory_explain_1 from '../memory-partitioning/memory-explain-1.jpeg';
 import Figure from '@/components/mdx/Figure';
 import Callout from '@/components/content/Callout';
 
@@ -52,29 +45,44 @@ Once partitions are created (typically at OS startup), they remain permanent. Th
 
 ### 1. Equal-size Partitioning
 
-<Figure src={memory_explain_1} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/equal.svg"
+  alt="64 MB divided into eight equal 8 MB partitions."
+/>
 
 Main Memory is divided into equal-sized blocks. For example, with 64MB of main memory, we could split it into eight 8MB slots (8 × 8MB = 64MB).
 
 The advantage of this method is its simplicity for the OS—it doesn't need to think much, just divide everything equally. However, the downside becomes apparent when our memory looks like this:
 
-<Figure src={memory_explain_2} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/capacity.svg"
+  alt="A 12 MB process cannot fit in either of two free 8 MB partitions."
+/>
 
 We have 16MB of free space remaining, but if a 12MB process arrives, it cannot be loaded. As mentioned earlier, each slot can only be owned by a single process.
 
-<Figure src={memory_explain_3} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/internal.svg"
+  alt="Each 2 MB process leaves 6 MB unused inside its 8 MB partition."
+/>
 
 Conversely, if our system is filled with small processes—say, 2MB processes being loaded—each 8MB slot in main memory can only be occupied by one process. This wastes 6MB of space per slot. We call this situation, where a process is smaller than its allocated slot and leaves unused space, **_Internal Fragmentation_**.
 
 ### 2. Unequal-size Partitioning
 
-<Figure src={memory_explain_3_1} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/unequal.svg"
+  alt="64 MB divided into partitions of 1, 1, 2, 4, 8, 16 and 32 MB."
+/>
 
 To address the two problems mentioned above, an alternative approach was developed. Instead of dividing memory into equal slots, we use unequal sizes. For example, with 64MB of main memory, we could partition it as: 1MB + 1MB + 2MB + 4MB + 8MB + 16MB + 32MB = 64MB.
 
 As you can see, this method allows small processes to fit into small slots and large processes into larger slots, reducing Internal Fragmentation. Additionally, very large processes have a better chance of being loaded into main memory. However, drawbacks remain: we only have one large slot (32MB), so large processes may need to wait in a queue to use it. Furthermore, small processes can still end up in large slots, so Internal Fragmentation persists.
 
-<Figure src={memory_explain_4} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/occupied.svg"
+  alt="Six 1 MB processes occupy all but one 1 MB slot, blocking a 32 MB request."
+/>
 
 Imagine a scenario where our system has no large processes at all—only six 1MB processes—and both 1MB slots are currently in use. Since the OS aims to maximize system resource utilization, all remaining free slots get occupied by these 1MB processes. At that exact moment, one of the processes in a 1MB slot finishes and returns it to the system, and a 32MB process arrives. Even though we know we have 58MB of total free space, it's scattered across different slots. The 32MB process cannot be loaded and must wait.
 
@@ -84,7 +92,10 @@ Imagine a scenario where our system has no large processes at all—only six 1MB
 
 Having seen the many problems with fixed-size partitioning, Dynamic Partitioning was introduced to address them. We saw that Fixed Partitioning suffers from Internal Fragmentation, leaving wasted space within allocated slots. Dynamic Partitioning solves this by letting each process declare how much space it needs and allocating only that exact amount. Thus, each partition varies in size and fits each process precisely.
 
-<Figure src={memory_explain_5} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/external.svg"
+  alt="Four separate 4 MB gaps cannot hold one 16 MB process."
+/>
 
 However, this method has its own drawback: something called **_External Fragmentation_**. The key difference between External and Internal Fragmentation is that Internal Fragmentation is wasted space **inside** a slot owned by a process, while External Fragmentation is wasted space **between** slots owned by two different processes. This means space classified as External Fragmentation isn't owned by any process at all.
 
@@ -92,7 +103,10 @@ As shown in the figure, even though the combined small free spaces total enough 
 
 The main approaches to managing External Fragmentation are **Compaction** and **Placement Algorithms**. This article will cover only the first method; the second will be discussed in a future article. Compaction can completely eliminate External Fragmentation but has certain drawbacks that make it impractical to use frequently. Placement Algorithms, meanwhile, attempt to reduce (or minimize) the extent of External Fragmentation.
 
-<Figure src={memory_explain_6} alt="" />
+<Figure
+  src="/diagrams/memory-partitioning/en/compaction.svg"
+  alt="Moving four processes together combines four 4 MB gaps into one free 16 MB block."
+/>
 
 Compaction is one way to eliminate all External Fragmentation by compressing all processes together, as shown in the figure. The result is one large contiguous free space, making it easy to load large processes. However, this method has an obvious drawback: it consumes CPU time to perform compaction in Main Memory instead of running other processes. This reduces system Throughput (the number of processes completed per unit of time), so the OS chooses to do this infrequently.
 
