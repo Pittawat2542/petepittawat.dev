@@ -1,0 +1,649 @@
+/* All artwork is anchored to its own section. Local stacking keeps the sky
+   behind cards while the spacing follows the translated content. */
+main:has(> #summit) {
+  --sky-star: #b8dfff;
+  --edge: max(0px, calc((100vw - var(--content-width)) / 2));
+}
+.light main:has(> #summit) {
+  --sky-star: #3565ad;
+}
+main:has(> #summit)::before {
+  content: none;
+}
+#summit,
+.summit-art,
+.summit-horizon .land {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  pointer-events: none;
+  z-index: -1;
+}
+#summit {
+  z-index: -3;
+  overflow: clip;
+}
+.summit-stars::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sky-star);
+  opacity: 0.83;
+  mask: url('../../assets/summit/stars.svg') center/100% 100%;
+}
+.summit-stars {
+  position: absolute;
+  inset: 0;
+  mask-image:
+    linear-gradient(90deg, black, transparent 17% 83%, black),
+    linear-gradient(black, transparent 10%);
+}
+#summit ~ section,
+.summit-horizon {
+  position: relative;
+}
+.summit-horizon .land {
+  --inset: max(var(--page-gutter), var(--edge));
+  bottom: calc(-1 * var(--space-6));
+  overflow: visible;
+}
+#hero {
+  --ink: var(--color-accent-primary);
+  --pattern: url('../../assets/summit/hero.svg');
+}
+#interests {
+  --ink: var(--color-accent-violet);
+  --pattern: url('../../assets/summit/interests.svg');
+  --chart: url('../../assets/summit/discovery.svg');
+}
+#work {
+  --ink: var(--color-accent-mint);
+  --pattern: url('../../assets/summit/work.svg');
+}
+#writing {
+  --ink: var(--color-accent-warm);
+  --pattern: url('../../assets/summit/writing.svg');
+  --chart: url('../../assets/summit/writing-path.svg');
+}
+#activity {
+  --ink: var(--color-accent-rose);
+  --pattern: url('../../assets/summit/activity.svg');
+}
+#contact {
+  --chart: url('../../assets/summit/contact.svg');
+}
+.summit-art {
+  color: var(--ink);
+  z-index: -2;
+}
+.summit-art .texture {
+  position: absolute;
+  inset: -9rem 0;
+  mask-image: linear-gradient(transparent, black 9rem, black calc(100% - 9rem), transparent);
+  background:
+    radial-gradient(
+      ellipse 32% 50% at 100% 50%,
+      color-mix(in oklab, currentColor 4.5%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 24% 50% at 0 50%,
+      color-mix(in oklab, currentColor 4.5%, transparent),
+      transparent
+    );
+}
+.summit-art .fade,
+.summit-art .grain {
+  position: absolute;
+  inset: 0;
+}
+.summit-art .fade {
+  mask-image: linear-gradient(90deg, black, transparent 24% 76%, black);
+}
+#hero .summit-art .fade {
+  mask-image:
+    radial-gradient(ellipse 45% 24rem at 83% 40%, black, transparent),
+    linear-gradient(90deg, black, transparent 25% 75%, black),
+    linear-gradient(black, transparent 20rem);
+}
+.summit-art .grain {
+  mask-image: var(--pattern);
+  mask-position: center;
+  background: currentColor;
+  opacity: 0.12;
+}
+:is(#writing, #activity, #work) .summit-art .grain {
+  opacity: 0.08;
+}
+.star-chart {
+  position: absolute;
+  top: calc(var(--space-section) / -2);
+  width: 100%;
+  height: clamp(250px, 31vw, 520px);
+  transform: translateY(-50%);
+  mask-image:
+    linear-gradient(90deg, black, #0001 19% 81%, black),
+    linear-gradient(transparent 41%, #0007 50%, transparent 57%);
+}
+.star-chart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sky-star);
+  mask: var(--chart) center/100% 100% no-repeat;
+}
+#writing .star-chart {
+  transform: translateY(-50%) scaleX(-1);
+}
+#contact .star-chart {
+  opacity: 0.62;
+}
+.summit-art .sketch {
+  position: absolute;
+  opacity: 0.82;
+  transform: translate(-50%, -50%);
+  width: min(var(--span), calc(0.86 * var(--edge)));
+  left: max(calc(var(--edge) / 2), calc(var(--edge) - 142px));
+}
+.summit-art .compact {
+  display: none;
+}
+#hero .summit-art .sketch,
+#activity .summit-art .sketch {
+  left: auto;
+  right: max(calc(var(--edge) / 2), calc(var(--edge) - 142px));
+  transform: translate(50%, -50%);
+}
+#hero .summit-art .sketch {
+  --span: 200px;
+  top: 28%;
+}
+#interests .summit-art .sketch {
+  --span: 144px;
+  top: 40%;
+}
+#writing .summit-art .sketch {
+  --span: 154px;
+  top: 42%;
+  opacity: 0.64;
+}
+#activity .summit-art .sketch {
+  --span: 122px;
+  top: 40%;
+  opacity: 0.64;
+}
+@media (width<1248px) {
+  #hero .summit-art .sketch {
+    width: min(94px, 16vw);
+    right: 6vw;
+    top: 20%;
+  }
+  #interests .summit-art .sketch,
+  #writing .summit-art .sketch {
+    display: none;
+  }
+  #interests .summit-art .compact {
+    display: block;
+    width: 120px;
+    left: 21%;
+    top: -28px;
+  }
+  #writing .summit-art .compact {
+    display: block;
+    width: 126px;
+    left: 30%;
+    top: -28px;
+  }
+  #activity .summit-art .sketch {
+    width: 56px;
+    right: 27%;
+    top: -26px;
+  }
+}
+@media (width<800px) {
+  .star-chart {
+    mask-image: linear-gradient(90deg, #0007, transparent 17% 83%, #0007);
+    opacity: 0.54;
+  }
+  .summit-stars::before {
+    opacity: 0.5;
+  }
+}
+@media (width<760px) {
+  .summit-stars {
+    mask-image:
+      linear-gradient(black, transparent 24rem),
+      linear-gradient(90deg, black, transparent 19px calc(100% - 19px), black);
+  }
+  #summit ~ section:not(#hero) .summit-art .sketch {
+    display: none;
+  }
+  .summit-horizon .land {
+    bottom: -16px;
+  }
+  #hero .summit-art .fade {
+    mask-image: linear-gradient(black, transparent 26rem);
+  }
+  .summit-art .fade {
+    mask-image: linear-gradient(90deg, #0009, transparent 18% 82%, #0009);
+  }
+}
+@media (width<520px) {
+  #hero .summit-art .sketch {
+    right: 20%;
+    top: min(15vw, 68px);
+  }
+}
+@media (forced-colors: active), (prefers-reduced-transparency: reduce), print {
+  #summit,
+  .summit-art,
+  .summit-horizon .land {
+    display: none;
+  }
+}
+
+main:has(> #summit) {
+  margin-bottom: 0;
+  padding-bottom: var(--space-6);
+}
+main:has(> #summit) {
+  --ridge: #101933;
+  --near: #10162b;
+  --skyline: #49507d;
+  --lamp: #ffca87;
+  --haze: #df857e;
+}
+#summit {
+  background:
+    radial-gradient(ellipse 65% 25% at 94% 2%, #336ec887, transparent),
+    radial-gradient(ellipse 50% 20% at 0 25%, #553ba353, transparent),
+    radial-gradient(ellipse 50% 25% at 98% 44%, #174f694d, transparent),
+    radial-gradient(ellipse 46% 18% at 0 65%, #4639874f, transparent),
+    linear-gradient(
+      #0c2043,
+      #0f2445 14%,
+      #0e1830 29%,
+      #081421 45%,
+      #101932 64%,
+      #171a35 85%,
+      #423960 97%
+    );
+}
+.light main:has(> #summit) {
+  --ridge: #8ba5ce;
+  --near: #597ca9;
+  --skyline: #bcb7d6;
+  --lamp: #fff2cb;
+  --haze: #ffba89;
+}
+.light #summit {
+  background:
+    radial-gradient(ellipse 60% 22% at 77% 0%, #78baff96, transparent),
+    linear-gradient(
+      #c5e3ff,
+      #dfedff 14%,
+      #f2efff 25%,
+      #e6f5ff 42%,
+      #f2f3ff 62%,
+      #f7f3ff 80%,
+      #ffdcc8
+    );
+}
+.summit-horizon .land {
+  background: var(--surface-page);
+}
+.land::before {
+  content: '';
+  position: absolute;
+  inset: -185px 0 0;
+  background:
+    radial-gradient(
+      ellipse 46% 74% at 82% 94%,
+      color-mix(in oklab, var(--haze) 66%, transparent),
+      transparent
+    ),
+    linear-gradient(transparent, color-mix(in oklab, var(--haze) 22%, transparent));
+  height: 185px;
+}
+.summit-horizon .land .hills {
+  position: absolute;
+  width: 100%;
+  height: 210px;
+  top: -138px;
+}
+.summit-horizon .land .dome {
+  position: absolute;
+  right: calc(var(--inset) + 14px);
+  width: clamp(86px, 12vw, 124px);
+  bottom: calc(100% - 9px);
+  color: var(--ridge);
+}
+#summit ~ #contact header {
+  padding-inline-end: clamp(94px, 14vw, 149px);
+}
+#summit ~ #contact .profiles a {
+  border-color: color-mix(in oklab, var(--tone) 40%, var(--surface-page));
+}
+#summit ~ #contact .profiles a:is(:hover, :focus-visible) {
+  border-color: var(--tone);
+}
+
+@media (width < 760px) {
+  .summit-horizon .land .dome {
+    right: var(--inset);
+    bottom: calc(100% - 5px);
+  }
+  .summit-horizon .land .hills {
+    width: 760px;
+    right: -60px;
+    height: 156px;
+    top: -99px;
+  }
+}
+#summit ~ :is(#work, #writing, #activity, #contact) {
+  margin-top: clamp(44px, 5.4vw, 86px);
+}
+#summit ~ #work .works article {
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--tone) 9%, var(--surface-page)),
+    var(--surface-page)
+  );
+  border: 1px solid color-mix(in oklab, var(--tone) 23%, var(--surface-page));
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape);
+  overflow: hidden;
+}
+#summit ~ #work .works .copy {
+  padding: clamp(16px, 2vw, 26px);
+  gap: 9px;
+}
+#summit ~ #work .works article + article .meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#summit ~ #work .meta svg {
+  width: 84px;
+  height: 32px;
+  margin-left: auto;
+  color: var(--tone);
+}
+#summit ~ #work .works .cover {
+  min-height: 0;
+  align-self: start;
+}
+#summit ~ #work .works .links {
+  margin-top: auto;
+}
+#summit ~ #writing .blog-card {
+  background-color: var(--surface-page);
+}
+#summit ~ #writing .blog-card--compact-note {
+  min-height: auto;
+}
+#summit ~ #writing .blog-card__compact {
+  gap: 12px;
+}
+#summit ~ #activity .entry {
+  background: color-mix(in oklab, var(--surface-page) 68%, transparent);
+  border-color: color-mix(in oklab, var(--tone) 20%, transparent);
+}
+#summit ~ #activity .mark {
+  box-shadow:
+    0 0 0 4px var(--surface-page),
+    0 0 18px color-mix(in oklab, var(--tone) 26%, transparent);
+}
+#summit ~ #contact .profiles a {
+  min-height: 46px;
+}
+@container (min-width:760px) {
+  #summit ~ #work .works {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+  }
+  #summit ~ #work .works article:first-child {
+    grid-area: 1/1/3/2;
+    display: flex;
+  }
+  #summit ~ #work .works .cover {
+    aspect-ratio: 2.08;
+  }
+  #summit ~ #writing #latest-blog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #summit ~ #writing #latest-blog > li:first-child {
+    grid-area: 1/1/2/3;
+  }
+  #summit ~ #writing #latest-blog > li:first-child .blog-card {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-rows: 1fr auto;
+  }
+  #summit ~ #writing .media-card__media {
+    grid-area: 1/1/3/2;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 215px;
+  }
+  #summit ~ #writing .media-card__media .card-art {
+    height: 100%;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  #summit ~ #writing .media-card__body {
+    padding: 24px;
+  }
+}
+@media (width < 760px) {
+  #summit ~ #work .works .meta svg {
+    width: 66px;
+  }
+}
+/* On phones the illustrations lead the headings, clear of the previous card. */
+.heading-art {
+  display: none;
+}
+@media (width <= 759px) {
+  main:has(> #summit) {
+    padding-top: calc(var(--nav-height) + 22px);
+    padding-bottom: 16px;
+  }
+  #summit ~ section:not(#hero) {
+    margin-top: 32px;
+  }
+  #summit ~ #contact {
+    margin-top: 48px;
+  }
+  #summit ~ section header {
+    margin-bottom: 12px;
+  }
+  #summit ~ section header .actions a {
+    min-height: 44px;
+    margin-block: 0;
+  }
+  #summit ~ section h2:has(.heading-art) > svg:not(.heading-art) {
+    display: none;
+  }
+  #summit ~ section h2 .heading-art {
+    display: block;
+    width: 30px;
+    height: 32px;
+    color: var(--ink);
+    flex: none;
+  }
+  #summit ~ #hero .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #summit ~ #hero .paths li {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  #summit ~ #hero .paths p {
+    margin-top: 4px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  #summit ~ #hero .approach {
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  #summit ~ #hero .intro {
+    row-gap: 8px;
+  }
+  #summit ~ #hero .groups a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #summit ~ #hero .groups {
+    margin-block: -4px;
+  }
+  #summit ~ #interests .interest {
+    padding: 12px;
+    column-gap: 12px;
+  }
+  #summit ~ #interests .question {
+    line-height: 1.42;
+  }
+  #summit ~ #work header {
+    row-gap: 0;
+  }
+  #summit ~ #work .works,
+  #summit ~ #writing #latest-blog {
+    gap: 12px;
+  }
+  #summit ~ #work .works .copy {
+    gap: 8px;
+  }
+  #summit ~ #work article + article h3 {
+    font-size: var(--type-home-statement);
+  }
+  #summit ~ #work .works p {
+    line-height: 1.5;
+  }
+  #summit ~ #work .works .links {
+    padding-top: 4px;
+  }
+  #summit ~ #work .works .meta svg {
+    height: 24px;
+  }
+  #summit ~ #writing .blog-card--compact-note .type-card-title {
+    display: block;
+    overflow: visible;
+  }
+  #summit ~ #activity .updates li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    align-items: center;
+    margin: 0;
+    padding: 10px 0;
+  }
+  #summit ~ #activity .updates li:not(:last-child)::before {
+    top: 26px;
+    bottom: -24px;
+  }
+  #summit ~ #activity .entry {
+    display: contents;
+  }
+  #summit ~ #activity .kind {
+    grid-area: 1/2;
+  }
+  #summit ~ #activity time {
+    grid-area: 1/3;
+  }
+  #summit ~ #activity h3 {
+    grid-column: 2/-1;
+    line-height: 1.42;
+  }
+  #summit ~ #activity .archive-card {
+    margin: 12px 0 0;
+  }
+  #summit ~ #activity header {
+    margin-bottom: 4px;
+  }
+  #summit ~ #contact .profiles a {
+    min-height: 44px;
+  }
+  #summit ~ #contact header {
+    margin-bottom: 16px;
+  }
+  body:has(#summit) .site-footer__main {
+    align-items: center;
+    gap: 0;
+    padding-block: 8px 16px;
+  }
+  body:has(#summit) .site-footer__main .identity {
+    flex-flow: row nowrap;
+    gap: 10px;
+    align-items: center;
+  }
+  body:has(#summit) .site-footer__main nav {
+    margin-inline: auto;
+    column-gap: 20px;
+  }
+  body:has(#summit) .site-footer__main a {
+    min-height: 44px;
+  }
+}
+@media (width < 520px) {
+  #summit ~ #work .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  #summit ~ #work .actions a {
+    flex: 1 0 auto;
+    padding-inline: 3px;
+  }
+  #summit ~ #interests .interest {
+    grid-template-columns: clamp(62px, 21cqw, 96px) minmax(0, 1fr);
+  }
+  #summit ~ #work .works .cover {
+    aspect-ratio: 2.32;
+  }
+  #summit ~ #hero .orbit-box {
+    width: min(46%, 175px);
+  }
+  #summit ~ section header h2 {
+    font-size: var(--type-home-statement);
+  }
+  #summit ~ section header h2:lang(th) {
+    font-size: var(--type-home-path);
+  }
+  #summit ~ section header h2 > svg {
+    width: 28px;
+    height: 28px;
+  }
+  #summit ~ #activity .entry a:focus-visible {
+    outline-offset: 2px;
+  }
+  #summit ~ #activity .updates .kind {
+    font-size: var(--type-control);
+  }
+}
+@media (width < 365px) {
+  #summit ~ #hero .paths {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #summit ~ #hero .paths li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: baseline;
+  }
+  #summit ~ #hero .paths p {
+    margin: 0;
+  }
+  #summit ~ #work .actions a {
+    gap: 3px;
+    padding-inline: 0;
+  }
+  #summit ~ #interests h2 {
+    font-size: var(--type-home-path);
+  }
+}

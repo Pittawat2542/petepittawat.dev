@@ -1,0 +1,29 @@
+---
+interface Props {
+  paper: boolean;
+}
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 86 36"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke="currentColor"
+  fill="none"
+  stroke-width="1.8"
+  opacity=".75"
+>
+  {Astro.props.paper ? (
+    <>
+      <path d="M3 18h19q6 0 9-6T44 6h34M22 18q6 0 10 6t13 6h18" />
+      <circle cx="22" cy="18" r="3" />
+      <circle cx="78" cy="6" r="3" />
+      <circle cx="63" cy="30" r="3" />
+    </>
+  ) : (
+    <>
+      <path d="M6 28V17h8v11zm16 0V11h8v17zm17 0V5h8v23zM59 16l6 6L79 6" />
+    </>
+  )}
+</svg>

@@ -1,4 +1,5 @@
 ---
+import WorkMark from './summit/WorkMark.astro';
 import HomeSection from './HomeSection.astro';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import { ArrowUpRight } from 'lucide-react';
@@ -70,6 +71,7 @@ const cover = '/visual/cards/projects/2025-typhoon-t1-open-thai-reasoning-model'
         <div class="copy">
           <div class="meta">
             <span>{kind}</span> · {year}
+            {i > 0 && <WorkMark paper={i === 1} />}
           </div>
           <h3>{title}</h3>
           <p>{summary}</p>

@@ -1,4 +1,5 @@
 ---
+import Observatory from './summit/Observatory.astro';
 import HomeSection from './HomeSection.astro';
 import BrandIcon from '@/components/ui/icons/BrandIcon';
 import { socialLinks } from '@/components/layout/core/footer-social-links';
@@ -12,14 +13,17 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
 ---
 
 <HomeSection th={th} id="contact">
-  <nav class="profiles" aria-label={th ? 'โปรไฟล์ของผม' : 'My profiles'}>
-    {profiles.map(({ href, label, brandIcon }) => (
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        <BrandIcon icon={brandIcon} size="sm" />
-        {label}
-      </a>
-    ))}
-  </nav>
+  <div class="summit-horizon">
+    <Observatory />
+    <nav class="profiles" aria-label={th ? 'โปรไฟล์ของผม' : 'My profiles'}>
+      {profiles.map(({ href, label, brandIcon }) => (
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          <BrandIcon icon={brandIcon} size="sm" />
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
 </HomeSection>
 <style>
   .profiles {

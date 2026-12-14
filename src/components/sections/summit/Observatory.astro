@@ -1,0 +1,51 @@
+<div class="land" aria-hidden="true">
+  <svg class="hills" viewBox="0 0 1440 310" preserveAspectRatio="none" fill="var(--skyline)">
+    <path
+      d="M0 93l65 24 61-9 109 67 66-7 26 14 60-19 135 53 77-25 39 13 87-43 64 16 39-6 65 12 63-33 116 26 90-17 111-56 53 7 81-53 43 9v250H0Z"
+      opacity=".52"
+    />
+    <path d="M0 144l52-10 81 31 29-6 72 25 36-2 113 39 69-32 111 39 123-27 57 5 150-13 41 15 50-7 129 8 113-60 55-23 44 13 115-45v216H0Z" />
+    <g fill="var(--ridge)">
+      <path d="M0 125l69 36 41 4 59 35 56 10 93 4 233 49 175-52 146 3 100-30 123-8 144 13 69-25 55 5 77-26v167H0Z" />
+    </g>
+    <defs>
+      <path id="summit-pine" d="M0-100l-12 36h5l-13 25h9l-16 32h23v95h9V-7h22L11-39h9L7-64h5z" />
+    </defs>
+    <g fill="var(--near)">
+      <path d="M0 186q139-2 232 39t308 43l169-16 87-24 139-10 96-21 112-5 78-9 54 8 165-30v149H0Z" />
+      {Array.from({ length: 94 }, (_, i) => {
+        const x = i < 53 ? i * 8 : 1440 - (i - 53) * 8;
+        const y = i < 53 ? 192 + x * 0.2 : 172 + (1440 - x) * 0.12;
+        const scale = (0.34 + Math.sin(i * 193) * 0.16 + Math.cos(x * 0.04) * 0.13).toFixed(2);
+        return <use href="#summit-pine" transform={`translate(${x} ${y}) scale(${scale})`} />;
+      })}
+    </g>
+    <path
+      fill="var(--surface-page)"
+      d="M0 212Q98 205 267 257T721 270Q826 258 924 245T1158 222Q1350 204 1440 190V312H0Z"
+    />
+  </svg>
+  <svg class="dome" viewBox="988 7 204 184" fill="currentColor">
+    <path d="M990 191q18-14 43-15l64-8 56 8 39 15Z" />
+    <path d="M1038 181v-47h100v44h29v11h-160v-9zM1043 128a46 46 0 0 1 92 0zM1037 128h103v6h-103z" />
+    <path d="M1137 142h22v44h-22zM1023 157h20v27h-20z" />
+    <g transform="rotate(-34 1100 108)">
+      <path d="M1091 98h79v18h-79zM1159 94h11v26h-11z" />
+      <path d="M1156 98v18" stroke="var(--lamp)" stroke-width="2" />
+    </g>
+    <path
+      d="M1087 83q-21 15-19 44m21-44q17 10 17 44m-64 5h94"
+      stroke="var(--skyline)"
+      stroke-width="2"
+      fill="none"
+    />
+    <path d="M1049 145h8v10h-8zm16 0h8v10h-8zm17 0h8v10h-8zm33 0h8v10h-8z" fill="var(--lamp)" />
+    <path
+      d="M1167 46l10-7m-16 2 3-9m7 21 11-2"
+      fill="none"
+      stroke="var(--lamp)"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+  </svg>
+</div>

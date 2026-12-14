@@ -1,4 +1,6 @@
 ---
+import SectionArt from './summit/SectionArt.astro';
+import HeadingArt from './summit/HeadingArt.astro';
 import { getSiteCopy } from '@/data/site/copy';
 import { ArrowRight, Compass, Layers, Activity, BookOpen, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/navigation/Button';
@@ -21,8 +23,10 @@ const Icon = icons[id];
 ---
 
 <section class="page-section" id={id} aria-labelledby={id + '-title'}>
+  <SectionArt id={id} />
   <header class:list={{ multiple: links.length > 1 }}>
     <h2 id={id + '-title'}>
+      <HeadingArt id={id} />
       <Icon size={28} aria-hidden="true" />
       <span>{title}</span>
     </h2>
