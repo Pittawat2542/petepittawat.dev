@@ -55,6 +55,16 @@ function SelectIndicator() {
   return <Check size={16} aria-hidden="true" className="select-check" />;
 }
 
+function choiceIcon(icon: ReactNode) {
+  return (
+    icon && (
+      <span className="choice-icon" aria-hidden="true">
+        {icon}
+      </span>
+    )
+  );
+}
+
 function SelectedValues({ items }: { items: Item[] }) {
   return (
     <span className="choice-values">
@@ -62,11 +72,7 @@ function SelectedValues({ items }: { items: Item[] }) {
         <Fragment key={item.value}>
           {index > 0 && <span className="choice-separator">, </span>}
           <span className="choice-chip">
-            {item.icon && (
-              <span className="choice-icon" aria-hidden="true">
-                {item.icon}
-              </span>
-            )}
+            {choiceIcon(item.icon)}
             <span>{item.children}</span>
           </span>
         </Fragment>
@@ -78,11 +84,7 @@ function SelectedValues({ items }: { items: Item[] }) {
 export function SelectItem({ multiple, ...item }: Item & { multiple?: boolean }) {
   return (
     <>
-      {item.icon && (
-        <span className="choice-icon" aria-hidden="true">
-          {item.icon}
-        </span>
-      )}
+      {choiceIcon(item.icon)}
       <span className="choice-text">
         <span data-option-label>{item.children}</span>
         {item.description && <small>{item.description}</small>}
@@ -227,47 +229,20 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
   const listId = inline ? id : uid + '-list';
   const rows = itemsFrom(children);
   const items = leaves(rows);
-  const {
-    tree,
-    branches,
-    branch,
-    parent,
-    values,
-    selected,
-    query,
-    invalid,
-    open,
-    matches,
-    current,
-    optionId,
-    currentId,
-    text,
-    hoverTimer,
-    cancelHover,
-    close,
-    show,
-    back,
-    choose,
-    keyboard,
-    setQuery,
-    setPath,
-    setExpanded,
-    setActive,
-    reset,
-    invalidate,
-  } = useChoiceNavigation(props, rows, items, uid);
+  const navigation = useChoiceNavigation(props, rows, items, uid);
+  const { branch, branches, currentId, open, selected, text, tree } = navigation;
   const { root, panel } = usePanel(open && !inline, branch?.key);
   function renderRows(options: Row[], fromParent = false): ReactNode {
     return sections(options).map(({ group, items: entries }) => {
       const content = entries.map(item => {
         const { key, ...option } = item;
         const selected = item.submenu
-          ? leaves(item.submenu).some(leaf => values.includes(leaf.value))
-          : values.includes(item.value);
+          ? leaves(item.submenu).some(leaf => navigation.values.includes(leaf.value))
+          : navigation.values.includes(item.value);
         return (
           <div
             key={key}
-            id={optionId(item)}
+            id={navigation.optionId(item)}
             role={tree ? 'treeitem' : 'option'}
             aria-level={tree ? branches.length + (fromParent ? 0 : 1) : undefined}
             aria-expanded={item.submenu ? item === branch : undefined}
@@ -275,32 +250,28 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
             aria-selected={item.submenu ? undefined : selected}
             aria-disabled={item.disabled}
             data-example={item['data-example']}
-            data-active={item === current}
+            data-active={item === navigation.current}
             className={cn('select-item glass-menu-item', item.className)}
             onPointerEnter={event => {
               if (event.pointerType !== 'mouse' || panel.current?.dataset['split'] !== 'true')
                 return;
               if (item.disabled || item === branch || (!fromParent && !item.submenu)) return;
               // Allow diagonal movement into the flyout before switching branches.
-              hoverTimer.current = window.setTimeout(() => {
-                if (item.submenu) choose(item, fromParent);
-                else back();
+              navigation.hoverTimer.current = window.setTimeout(() => {
+                if (item.submenu) navigation.choose(item, fromParent);
+                else navigation.back();
               }, 150);
             }}
-            onPointerLeave={cancelHover}
+            onPointerLeave={navigation.cancelHover}
             onClick={() => {
               if (item === branch && panel.current?.dataset['split'] === 'true') return;
               if (inline) panel.current?.focus();
-              choose(item, fromParent);
+              navigation.choose(item, fromParent);
             }}
           >
             {item.submenu ? (
               <>
-                {item.icon && (
-                  <span className="choice-icon" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                )}
+                {choiceIcon(item.icon)}
                 <span className="choice-text">{item.children}</span>
                 {selected && <SelectIndicator />}
                 <ChevronRight size={16} aria-hidden="true" />
@@ -330,16 +301,16 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
     'aria-label': props['aria-label'],
     'aria-describedby': props['aria-describedby'],
     'aria-required': required,
-    'aria-invalid': invalid || undefined,
+    'aria-invalid': navigation.invalid || undefined,
     'aria-activedescendant': open ? currentId : undefined,
-    onBlur: close,
-    onKeyDown: keyboard,
+    onBlur: navigation.close,
+    onKeyDown: navigation.keyboard,
     onFocus: props.onFocus,
   };
   const toggle = (event: MouseEvent<HTMLElement>) => {
     event.currentTarget.focus();
-    if (open) close();
-    else show();
+    if (open) navigation.close();
+    else navigation.show();
   };
   const chips = multiple && selected.length > 0 ? <SelectedValues items={selected} /> : null;
   const wrapper = cn('glass-input glass-select', props.wrapperClassName);
@@ -376,17 +347,13 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
                 <Search aria-hidden="true" />
               )
             }
-            value={open ? query : text}
+            value={open ? navigation.query : text}
             placeholder={open && text ? text : placeholder}
             onClick={() => {
-              if (!open) show();
+              if (!open) navigation.show();
             }}
             onChange={e => {
-              const next = e.target.value;
-              setPath([]);
-              setQuery(next);
-              setExpanded(true);
-              setActive(undefined);
+              navigation.search(e.target.value);
             }}
           />
         ) : props.trigger ? (
@@ -398,11 +365,7 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
             <button {...common} type="button" className="choice-trigger" onClick={toggle}>
               {chips ?? (
                 <>
-                  {selected.length === 1 && selected[0]?.icon && (
-                    <span className="choice-icon" aria-hidden="true">
-                      {selected[0].icon}
-                    </span>
-                  )}
+                  {selected.length === 1 && choiceIcon(selected[0]?.icon)}
                   <span className="choice-value" data-placeholder={!text}>
                     {text || placeholder}
                   </span>
@@ -428,19 +391,19 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
           inline
             ? () => {
                 props.onFocus?.();
-                show();
+                navigation.show();
               }
             : undefined
         }
-        onBlur={inline ? close : undefined}
-        onKeyDown={inline ? keyboard : undefined}
+        onBlur={inline ? navigation.close : undefined}
+        onKeyDown={inline ? navigation.keyboard : undefined}
         onMouseDown={e => {
           if (!inline) e.preventDefault();
         }}
       >
-        {parent && (
+        {navigation.parent && (
           <div className="choice-level choice-parent" key={branches.at(-2)?.key ?? 'root'}>
-            {renderRows(parent, true)}
+            {renderRows(navigation.parent, true)}
           </div>
         )}
         <div
@@ -458,15 +421,15 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
               aria-label={'Back from ' + branch.children}
               tabIndex={-1}
               onClick={() => {
-                back();
+                navigation.back();
               }}
             >
               <ChevronLeft size={16} aria-hidden="true" /> {branch.children}
             </button>
           )}
-          {renderRows(matches)}
+          {renderRows(navigation.matches)}
         </div>
-        {!matches.length && (
+        {!navigation.matches.length && (
           <div className="choice-empty" role="status">
             No matches
           </div>
@@ -479,11 +442,11 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
           disabled={disabled}
           required={required}
           multiple={multiple}
-          values={values}
+          values={navigation.values}
           items={items}
           id={id}
-          onReset={reset}
-          onInvalid={invalidate}
+          onReset={navigation.reset}
+          onInvalid={navigation.invalidate}
         />
       )}
     </div>

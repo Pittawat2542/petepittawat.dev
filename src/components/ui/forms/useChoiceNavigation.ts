@@ -62,6 +62,11 @@ export function useChoiceNavigation(
     setExpanded(true);
     setActive(undefined);
   }
+  function search(next: string) {
+    setPath([]);
+    setQuery(next);
+    show();
+  }
   function back(keyboard = false) {
     cancelHover();
     if (!branch) return;
@@ -197,10 +202,7 @@ export function useChoiceNavigation(
     back,
     choose,
     keyboard,
-    setQuery,
-    setPath,
-    setExpanded,
-    setActive,
+    search,
     reset,
     invalidate,
   };
