@@ -30,7 +30,7 @@
       color-mix(in oklab, var(--brand-primary) 14%, transparent),
       transparent 85%
     ),
-    color-mix(in oklab, currentColor 8%, transparent);
+    color-mix(in oklab, currentColor var(--tint-hover), transparent);
   backdrop-filter: var(--brand-nav-filter);
   width: var(--tile-size);
   height: var(--tile-size);

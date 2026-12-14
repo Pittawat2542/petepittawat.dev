@@ -32,11 +32,11 @@
     --color-accent-primary: var(--accent);
   }
   .new [data-preview='Hover'] .field {
-    --form-fill: var(--field-hover-fill);
+    --form-fill: var(--surface-hover);
   }
   @media (hover: hover) and (pointer: fine) {
     .new .demo-field:has(label:hover) .field:has(> :is(input, textarea):read-write) {
-      --form-fill: var(--field-hover-fill);
+      --form-fill: var(--surface-hover);
     }
   }
 }
@@ -318,7 +318,7 @@
   margin-bottom: 8px;
 }
 .item-lists [data-example='hover'] {
-  background: color-mix(in oklab, currentColor 8%, transparent);
+  background: color-mix(in oklab, currentColor var(--tint-hover), transparent);
 }
 .item-lists [data-example='focus'] {
   outline: 2px solid var(--brand-link);

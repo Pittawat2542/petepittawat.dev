@@ -8,7 +8,7 @@
     display: none;
   }
   .site-badge {
-    --badge-tint: 10%;
+    --badge-tint: var(--tint-subtle);
     --badge-base: transparent;
     display: inline-flex;
     align-items: center;

@@ -48,6 +48,20 @@
   --panel-background: var(--panel-gradient), var(--panel);
   --shadow-overlay: 0 24px 80px -24px rgb(0 0 0 / 55%);
   --surface-overlay: var(--color-surface-deep);
+  --tint-hover: 8%;
+  --tint-subtle: 10%;
+  --tint-emphasis: 12%;
+  --opacity-disabled: 0.5;
+  --surface-interactive: var(--color-surface);
+  --surface-hover: color-mix(
+    in oklab,
+    var(--text-primary) var(--tint-hover),
+    var(--surface-interactive)
+  );
+  --surface-hover-soft: var(--surface-hover);
+  --border-hover: var(--color-accent-primary);
+  --border-focus: var(--color-accent-primary);
+  --text-selected: var(--color-accent-primary);
   --surface-selected: var(--brand-dark-selection);
   --border-selected: color-mix(in oklab, var(--color-accent-primary) 60%, var(--color-border));
   --color-overlay-backdrop: rgb(2 6 16 / 72%);
@@ -221,22 +235,22 @@
   /* Status text and borders on canvas, tints and opaque fills. */
   --text-success: var(--color-accent-mint);
   --border-success: var(--text-success);
-  --surface-success: color-mix(in oklab, var(--text-success) 10%, transparent);
+  --surface-success: color-mix(in oklab, var(--text-success) var(--tint-subtle), transparent);
   --fill-success: var(--brand-success);
   --text-on-success: var(--brand-on-success);
   --text-warning: var(--color-accent-warm);
   --border-warning: var(--text-warning);
-  --surface-warning: color-mix(in oklab, var(--text-warning) 10%, transparent);
+  --surface-warning: color-mix(in oklab, var(--text-warning) var(--tint-subtle), transparent);
   --fill-warning: var(--brand-warning);
   --text-on-warning: var(--brand-on-warning);
   --text-error: var(--color-accent-rose);
   --border-error: var(--text-error);
-  --surface-error: color-mix(in oklab, var(--text-error) 10%, transparent);
+  --surface-error: color-mix(in oklab, var(--text-error) var(--tint-subtle), transparent);
   --fill-error: var(--brand-error);
   --text-on-error: var(--brand-on-error);
   --text-info: var(--color-accent-primary);
   --border-info: var(--text-info);
-  --surface-info: color-mix(in oklab, var(--text-info) 10%, transparent);
+  --surface-info: color-mix(in oklab, var(--text-info) var(--tint-subtle), transparent);
   --fill-info: var(--brand-primary);
   --text-on-info: var(--brand-on-primary);
 
@@ -278,9 +292,6 @@
   --accent-projects: var(--color-accent-cyan);
   --accent-publications: var(--color-accent-mint);
   --accent-talks: var(--color-accent-warm);
-  --white: var(--color-canvas-ink);
-  --black: var(--color-canvas);
-  --black-nav: var(--surface-glass);
 
   /* Glass and elevation */
   --glass-border-hover: var(--border-strong);
@@ -362,6 +373,7 @@
   --color-accent-violet: var(--brand-light-violet);
   --color-accent-gold: var(--brand-light-gold);
   --color-accent-rose: var(--brand-light-rose);
+  --surface-hover-soft: color-mix(in oklab, var(--text-primary) 3%, var(--surface-interactive));
   --surface-selected: var(--brand-light-selection);
 }
 @media (width < 960px) {

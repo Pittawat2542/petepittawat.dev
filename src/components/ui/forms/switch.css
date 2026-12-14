@@ -44,12 +44,12 @@
   height: max(100%, 44px);
 }
 .glass-switch:focus-visible {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 2px solid var(--border-focus);
   outline-offset: 2px;
 }
 .glass-switch:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
 }
 .glass-switch > svg {
   /* Center each mark in the uncovered part of the track. */

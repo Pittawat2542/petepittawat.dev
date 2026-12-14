@@ -29,7 +29,7 @@
   height: var(--button-size-md);
   border-radius: var(--radius-control);
   color: var(--accent-blog);
-  background: color-mix(in oklab, currentColor 10%, transparent);
+  background: color-mix(in oklab, currentColor var(--tint-subtle), transparent);
 }
 .search-result__icon[data-type='project'] {
   color: var(--accent-projects);

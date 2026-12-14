@@ -27,7 +27,7 @@
   font-size: var(--type-featured-card-title);
 }
 [data-static-listing] [data-locale-status] {
-  color: var(--white);
+  color: var(--text-primary);
   font-size: var(--type-meta);
   line-height: var(--leading-body);
 }

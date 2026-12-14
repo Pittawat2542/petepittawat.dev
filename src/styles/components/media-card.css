@@ -9,7 +9,7 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  color: var(--white);
+  color: var(--text-primary);
   contain: layout style paint;
   text-decoration: none;
 }
@@ -81,7 +81,7 @@
 }
 
 .blog-card__footer--editorial-note {
-  border-top-color: color-mix(in oklab, var(--white) 7%, transparent);
+  border-top-color: color-mix(in oklab, var(--text-primary) 7%, transparent);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),
     color-mix(in oklab, var(--color-canvas) 34%, transparent);

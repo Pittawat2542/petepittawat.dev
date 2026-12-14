@@ -10,7 +10,7 @@
 }
 .site-button--soft {
   color: var(--card-accent, var(--color-accent-primary));
-  background-color: color-mix(in oklab, currentColor 10%, transparent);
+  background-color: color-mix(in oklab, currentColor var(--tint-subtle), transparent);
 }
 /* Soft uses the primary surface only during interaction. */
 :is(
@@ -122,7 +122,7 @@
   }
 }
 .site-button:is(:focus-visible, [data-preview='focus']) {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 2px solid var(--border-focus);
   outline-offset: 3px;
 }
 .site-button:is(:active, [data-preview='pressed']):not(:disabled, [aria-disabled='true']) {
@@ -142,7 +142,7 @@
   box-shadow: inset 0 0 0 var(--button-height) var(--surface-pressed);
 }
 .site-button:is(:disabled, [aria-disabled='true'], [data-preview='disabled']) {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   pointer-events: none;
 }
 

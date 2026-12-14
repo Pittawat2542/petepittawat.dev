@@ -43,7 +43,7 @@
 
 .editorial-listing__empty-title {
   margin: 0;
-  color: var(--white);
+  color: var(--text-primary);
   font-size: var(--type-card-title);
   font-weight: 700;
   line-height: var(--leading-title);

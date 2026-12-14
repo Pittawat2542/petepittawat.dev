@@ -206,6 +206,6 @@
   display: inline-block;
   max-width: 100%;
   border-radius: var(--radius-inner);
-  background: color-mix(in oklab, currentColor 12%, transparent);
-  box-shadow: 0 0 0 0.125rem color-mix(in oklab, currentColor 12%, transparent);
+  background: color-mix(in oklab, currentColor var(--tint-emphasis), transparent);
+  box-shadow: 0 0 0 0.125rem color-mix(in oklab, currentColor var(--tint-emphasis), transparent);
 }

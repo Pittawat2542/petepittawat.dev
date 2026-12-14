@@ -73,7 +73,7 @@
 }
 .choice-panel:focus-visible {
   outline: none;
-  border-color: var(--color-accent-primary);
+  border-color: var(--border-focus);
 }
 .select-item,
 .choice-empty {
@@ -115,8 +115,8 @@
   visibility: hidden;
 }
 .choice-panel .select-item[aria-selected='true'] {
-  background: var(--brand-selection, var(--surface-selected));
-  color: var(--brand-on-selection, var(--color-accent-primary));
+  background: var(--surface-selected);
+  color: var(--text-selected);
 }
 /* Only siblings share an edge, so group headings always break a selection. */
 .choice-panel[aria-multiselectable='true'] .select-item[aria-selected='true'] {
@@ -133,22 +133,22 @@
   color: var(--color-accent-primary);
 }
 .choice-panel .select-item:is([aria-disabled='true'], :disabled) {
-  opacity: 0.48;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 .choice-panel .select-item[data-active='true'] {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 2px solid var(--border-focus);
   outline-offset: -2px;
 }
 @media (hover: hover) and (pointer: fine) {
   .glass-select:hover:has(> .choice-trigger:enabled) {
-    --form-fill: var(--field-hover-fill);
+    --form-fill: var(--surface-hover);
   }
   .choice-panel
     .select-item:is([aria-expanded='false'], [aria-selected='false']):not(
       [aria-disabled='true']
     ):hover {
-    background: color-mix(in oklab, currentColor 8%, transparent);
+    background: color-mix(in oklab, currentColor var(--tint-hover), transparent);
   }
 }
 
@@ -168,7 +168,7 @@
 }
 .choice-panel .select-item[aria-expanded='true'] {
   color: var(--color-accent-primary);
-  background: var(--brand-selection, var(--surface-selected));
+  background: var(--surface-selected);
 }
 
 .choice-parent {
@@ -261,8 +261,8 @@
   gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
   box-sizing: border-box;
-  background: var(--brand-selection, var(--surface-selected));
-  color: var(--brand-on-selection, var(--text-primary));
+  background: var(--surface-selected);
+  color: var(--text-primary);
   border-radius: var(--radius-pill);
   font-size: 0.88em;
   line-height: var(--leading-lead);

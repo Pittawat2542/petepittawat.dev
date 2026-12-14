@@ -1,14 +1,18 @@
 /* Match Input's glass fill. */
 .card-surface {
-  --card-fill: color-mix(in oklab, var(--color-surface) var(--brand-nav-opacity), transparent);
-  --card-hover-fill: color-mix(in oklab, var(--text-primary) 8%, var(--color-surface));
+  --card-fill: color-mix(
+    in oklab,
+    var(--surface-interactive) var(--brand-nav-opacity),
+    transparent
+  );
+  --card-hover-fill: var(--surface-hover);
   background-color: var(--card-fill);
   box-shadow: var(--card-elevation, none);
 }
 
 @media (forced-colors: none) {
   :root.light .card-surface {
-    --card-hover-fill: color-mix(in oklab, var(--text-primary) 3%, var(--color-surface));
+    --card-hover-fill: var(--surface-hover-soft);
     --card-hover-highlight: 0.03;
     --card-shadow-opacity: 9%;
     border: none;
@@ -83,7 +87,7 @@ a.card-surface:hover {
     --card-shadow-opacity: 18%;
     --card-elevation: var(--shadow-floating);
     --card-fill: color-mix(in oklab, var(--card-hover-fill) var(--brand-nav-opacity), transparent);
-    border-color: var(--color-accent-primary);
+    border-color: var(--border-hover);
 
     @media (prefers-reduced-motion: no-preference) {
       &:not(:active, :focus-visible, :has(:focus-visible)) {
@@ -115,11 +119,11 @@ a.card-surface:active:not(:focus-visible)::before {
 }
 
 .card-surface:focus-within {
-  border-color: var(--color-accent-primary);
+  border-color: var(--border-focus);
 }
 
 .card-surface:focus-visible {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 2px solid var(--border-focus);
   outline-offset: -2px;
 }
 
