@@ -1,3 +1,4 @@
+import { hashToUint32 } from '../artwork.ts';
 import type { BlogCoverMotif, BlogCoverViewport } from './index.ts';
 
 export type BlogCoverDecorationFamily = 'ambient' | 'scatter' | 'motif';
@@ -1121,15 +1122,6 @@ function range(random: Rng, min: number, max: number) {
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
-}
-
-function hashToUint32(value: string) {
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
 }
 
 function round(value: number) {

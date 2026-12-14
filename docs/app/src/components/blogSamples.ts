@@ -1,8 +1,4 @@
-import {
-  splitFrontmatter,
-  readFrontmatterScalar,
-} from '../../../../scripts/translate-blog-post-lib.mjs';
-
+import { readArticle } from '../../../../scripts/frontmatter.ts';
 const sources = import.meta.glob<string>(
   '../../../../src/content/blog/{en,th}/{the-common-language-of-knowledge,agentic-workflows,ai-collaborator,the-silicon-mind}.mdx',
   { eager: true, query: '?raw', import: 'default' }
@@ -15,10 +11,14 @@ export function blogSamples(includeRelated = false) {
         includeRelated || /\/(the-common-language-of-knowledge|agentic-workflows)\.mdx$/.test(path)
     )
     .map(([, source]) => {
-      const { frontmatter, body }: { frontmatter: string; body: string } = splitFrontmatter(source);
+      const { data, body } = readArticle(source);
+      const tags = data['tags'];
+      if (!Array.isArray(tags) || !tags.every(tag => typeof tag === 'string'))
+        throw Error('Missing sample tags');
+      const related = data['related'] as { translationId: string; reason: string } | undefined;
       function required(key: string): string {
-        const value = readFrontmatterScalar(frontmatter, key);
-        if (!value) throw new Error('Missing blog sample field ' + key);
+        const value = data[key];
+        if (typeof value !== 'string' || !value) throw Error('Missing sample field ' + key);
         return value;
       }
       return {
@@ -28,20 +28,15 @@ export function blogSamples(includeRelated = false) {
         data: {
           slug: required('slug'),
           title: required('title'),
-          lead: readFrontmatterScalar(frontmatter, 'lead'),
-          tags: required('tags')
-            .slice(1, -1)
-            .split(',')
-            .map(tag => tag.trim().replace(/['"]/g, '')),
-          related: readFrontmatterScalar(frontmatter, '  reason')
-            ? { translationId: required('  translationId'), reason: required('  reason') }
-            : undefined,
+          lead: typeof data['lead'] === 'string' ? data['lead'] : undefined,
+          tags,
+          related,
           excerpt: required('excerpt'),
           translationId: required('translationId'),
           routeSlug: required('routeSlug'),
           pubDate: required('pubDate'),
           lang: required('lang'),
-          externalUrl: readFrontmatterScalar(frontmatter, 'externalUrl'),
+          externalUrl: typeof data['externalUrl'] === 'string' ? data['externalUrl'] : undefined,
         },
       };
     });

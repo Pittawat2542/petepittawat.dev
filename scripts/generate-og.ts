@@ -5,7 +5,7 @@ import path from 'node:path';
 import { CONTENT_IMAGE_VERSION, renderCoverPng } from './content-image.ts';
 
 import { getBlogOgImagePath, getBlogOgManifestKey } from '../src/lib/blog-cover/index.ts';
-import { extractBlogFrontmatter, type BlogFrontmatter } from './validate-cover-assets.ts';
+import { extractBlogFrontmatter, type BlogFrontmatter } from './asset-manifest.ts';
 
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');

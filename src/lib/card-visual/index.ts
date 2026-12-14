@@ -1,3 +1,4 @@
+import { hashToUint32, dedupeTags } from '../artwork.ts';
 import type { CSSProperties } from 'react';
 
 import type { BlogCoverMotif } from '../blog-cover/index.ts';
@@ -434,28 +435,6 @@ function normalizeToken(value?: string | undefined) {
     .toLowerCase();
 }
 
-function dedupeTags(tags: readonly string[]) {
-  const seen = new Set<string>();
-  const uniqueTags: string[] = [];
-
-  for (const tag of tags) {
-    const trimmed = String(tag).trim();
-    if (!trimmed) {
-      continue;
-    }
-
-    const normalized = normalizeToken(trimmed);
-    if (seen.has(normalized)) {
-      continue;
-    }
-
-    seen.add(normalized);
-    uniqueTags.push(trimmed);
-  }
-
-  return uniqueTags;
-}
-
 function formatDateKey(date: CardVisualInput['date']) {
   if (!date) {
     return undefined;
@@ -473,15 +452,6 @@ function stripThemeAliases(theme: ThemeDefinition): CardVisualTheme {
   const { aliases, ...themeWithoutAliases } = theme;
   void aliases;
   return themeWithoutAliases;
-}
-
-function hashToUint32(value: string) {
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
 }
 
 function hashToHex40(value: string) {

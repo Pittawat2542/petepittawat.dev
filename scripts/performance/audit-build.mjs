@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { blogCardSources } from '../validate-cover-assets.ts';
+import { blogCardSources } from '../asset-manifest.ts';
 import { getCardVisualPath } from '../../src/lib/card-visual/index.ts';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';

@@ -2,7 +2,8 @@ import { parseDocument, Scalar } from 'yaml';
 import path from 'node:path';
 import process from 'node:process';
 
-const FRONTMATTER_PATTERN = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
+import { splitFrontmatter, readFrontmatterScalar, setFrontmatterScalar } from './frontmatter.ts';
+export { splitFrontmatter, readFrontmatterScalar, setFrontmatterScalar };
 const FRONTMATTER_KEY_PATTERN = /^([A-Za-z0-9_]+):\s*(.+)$/;
 const SUPPORTED_LANGS = new Set(['en', 'th']);
 
@@ -17,45 +18,6 @@ export function loadProjectEnv(repoRoot) {
     }
     throw error;
   }
-}
-
-export function splitFrontmatter(mdx) {
-  const match = mdx.match(FRONTMATTER_PATTERN);
-  if (!match) {
-    throw new Error('Expected an MDX file with YAML frontmatter.');
-  }
-
-  return {
-    frontmatter: match[1],
-    body: match[2],
-  };
-}
-
-export function readFrontmatterScalar(frontmatter, key) {
-  const pattern = new RegExp(`^${escapeRegExp(key)}:\\s*(.+)$`, 'm');
-  const match = frontmatter.match(pattern);
-  if (!match) return undefined;
-
-  const rawValue = match[1].trim();
-  if (
-    (rawValue.startsWith("'") && rawValue.endsWith("'")) ||
-    (rawValue.startsWith('"') && rawValue.endsWith('"'))
-  ) {
-    return rawValue.slice(1, -1).replace(/''/g, "'");
-  }
-
-  return rawValue;
-}
-
-export function setFrontmatterScalar(frontmatter, key, value) {
-  const renderedLine = `${key}: ${renderYamlString(value)}`;
-  const pattern = new RegExp(`^${escapeRegExp(key)}:\\s*(.+)$`, 'm');
-
-  if (pattern.test(frontmatter)) {
-    return frontmatter.replace(pattern, renderedLine);
-  }
-
-  return `${frontmatter.trimEnd()}\n${renderedLine}`;
 }
 
 export function deriveTranslationPlan({ repoRoot, sourcePath, sourceMdx, targetLang }) {
@@ -259,14 +221,6 @@ function stripLangSuffix(slug) {
 function composeMdx(frontmatter, body) {
   const normalizedBody = body.replace(/^\n+/, '');
   return `---\n${frontmatter.trim()}\n---\n\n${normalizedBody}`;
-}
-
-function renderYamlString(value) {
-  return `'${String(value).replace(/'/g, "''")}'`;
-}
-
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function isMissingEnvFile(error) {

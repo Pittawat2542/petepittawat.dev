@@ -172,26 +172,7 @@ function collectImportedNames(content) {
   return importedNames;
 }
 
+import { splitFrontmatter, readFrontmatterScalar as readScalar } from './frontmatter.ts';
 function readFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---/);
-  assert.ok(match, 'Expected MDX frontmatter');
-  return match[1];
-}
-
-function readScalar(frontmatter, key) {
-  const pattern = new RegExp(`^${escapeRegExp(key)}:\\s*(.+)$`, 'm');
-  const match = frontmatter.match(pattern);
-  if (!match) return undefined;
-  const value = match[1].trim();
-  if (
-    (value.startsWith("'") && value.endsWith("'")) ||
-    (value.startsWith('"') && value.endsWith('"'))
-  ) {
-    return value.slice(1, -1).replace(/''/g, "'");
-  }
-  return value;
-}
-
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return splitFrontmatter(content).frontmatter;
 }

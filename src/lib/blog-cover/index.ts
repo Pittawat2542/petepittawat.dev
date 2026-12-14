@@ -1,3 +1,4 @@
+import { hashToUint32, dedupeTags } from '../artwork.ts';
 export type BlogCoverLocale = 'en' | 'th';
 export type BlogCoverVariant = 'og' | 'hero' | 'card';
 export type BlogCoverMotif = 'orbit' | 'grid' | 'beam' | 'stack' | 'wave' | 'halo';
@@ -376,28 +377,6 @@ function normalizeRouteSlug(routeSlug: string) {
   return routeSlug.trim().replace(/^\/+|\/+$/g, '');
 }
 
-function dedupeTags(tags: readonly string[]) {
-  const seen = new Set<string>();
-  const uniqueTags: string[] = [];
-
-  for (const tag of tags) {
-    const trimmed = String(tag).trim();
-    if (!trimmed) {
-      continue;
-    }
-
-    const normalized = normalizeTag(trimmed);
-    if (seen.has(normalized)) {
-      continue;
-    }
-
-    seen.add(normalized);
-    uniqueTags.push(trimmed);
-  }
-
-  return uniqueTags;
-}
-
 function stripThemeAliases(theme: ThemeDefinition): BlogCoverTheme {
   const { aliases, ...themeWithoutAliases } = theme;
   void aliases;
@@ -594,13 +573,4 @@ function estimateCharUnit(char: string, lang: BlogCoverLocale) {
     return 0.72;
   }
   return 0.7;
-}
-
-function hashToUint32(value: string) {
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
 }

@@ -1,0 +1,124 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+import { readArticle } from './frontmatter.ts';
+
+import { type BlogCoverLocale } from '../src/lib/blog-cover/index.ts';
+import {
+  blogCardSpec,
+  cardVisualModes,
+  getCardVisualPath,
+  resolveCardVisualSpec,
+  toProjectCardVisualInput,
+  toPublicationCardVisualInput,
+  toTalkCardVisualInput,
+} from '../src/lib/card-visual/index.ts';
+
+const ROOT = process.cwd();
+const PROJECTS_FILE = path.join(ROOT, 'src', 'content', 'projects', 'projects.json');
+const PUBLICATIONS_FILE = path.join(ROOT, 'src', 'content', 'publications', 'publications.json');
+const TALKS_FILE = path.join(ROOT, 'src', 'content', 'talks', 'talks.json');
+
+export type BlogFrontmatter = {
+  title: string;
+  translationKey: string;
+  lang: BlogCoverLocale;
+  routeSlug: string;
+  coverImage: string;
+};
+
+type ProjectJson = {
+  title: string;
+  tags: string[];
+  type?: string | undefined;
+  year: number;
+};
+
+type PublicationJson = {
+  title: string;
+  tags: string[];
+  type: string;
+  year: number;
+};
+
+type TalkJson = {
+  date: string;
+  title: string;
+  tags: string[];
+  mode?: string | undefined;
+};
+
+export async function blogCardSources() {
+  const sources = new Map<string, string>();
+  for await (const file of fs.glob('src/content/blog/**/*.{md,mdx}', { cwd: ROOT })) {
+    const post = extractBlogFrontmatter(await fs.readFile(path.join(ROOT, file), 'utf8'));
+    if (!post) throw new Error(`Missing blog cover metadata in ${file}`);
+    const source = path.resolve(ROOT, path.dirname(file), post.coverImage);
+    if (!sources.has(post.translationKey) || post.lang === 'en')
+      sources.set(post.translationKey, source);
+  }
+  return [...sources.keys()]
+    .sort()
+    .map(key => ({ spec: blogCardSpec(key), source: sources.get(key) }));
+}
+
+export async function cardVariants() {
+  const [projects, publications, talks] = await Promise.all([
+    readJsonArray<ProjectJson>(PROJECTS_FILE),
+    readJsonArray<PublicationJson>(PUBLICATIONS_FILE),
+    readJsonArray<TalkJson>(TALKS_FILE),
+  ]);
+
+  const specs = [
+    ...(await blogCardSources()).map(entry => entry.spec),
+    ...projects.map(item => resolveCardVisualSpec(toProjectCardVisualInput(item))),
+    ...publications.map(item => resolveCardVisualSpec(toPublicationCardVisualInput(item))),
+    ...talks.map(item => resolveCardVisualSpec(toTalkCardVisualInput(item))),
+  ];
+
+  return specs.flatMap(spec =>
+    cardVisualModes.map(mode => ({
+      spec,
+      mode,
+      imagePath: getCardVisualPath(spec, mode),
+      key: mode === 'dark' ? spec.manifestKey : spec.manifestKey + ':light',
+    }))
+  );
+}
+export function extractBlogFrontmatter(content: string): BlogFrontmatter | undefined {
+  if (!content.startsWith('---')) return;
+  const { data } = readArticle(content);
+  const { title, lang, routeSlug, coverImage, translationId, slug } = data;
+  if (
+    typeof title !== 'string' ||
+    !title ||
+    typeof routeSlug !== 'string' ||
+    !routeSlug ||
+    typeof coverImage !== 'string' ||
+    !coverImage ||
+    (lang !== 'en' && lang !== 'th')
+  )
+    return;
+  return {
+    title,
+    lang,
+    routeSlug,
+    coverImage,
+    translationKey:
+      typeof translationId === 'string'
+        ? translationId
+        : typeof slug === 'string'
+          ? slug
+          : routeSlug,
+  };
+}
+async function readJsonArray<T>(filePath: string): Promise<T[]> {
+  const content = await fs.readFile(filePath, 'utf8');
+  const parsed = JSON.parse(content) as unknown;
+
+  if (!Array.isArray(parsed)) {
+    throw new Error(`${path.relative(ROOT, filePath)} must contain a JSON array.`);
+  }
+
+  return parsed as T[];
+}

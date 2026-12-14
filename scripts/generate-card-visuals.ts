@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 
-import { blogCardSources } from './validate-cover-assets.ts';
+import { cardVariants } from './asset-manifest.ts';
 
 import {
   createContentImageHash,
@@ -12,71 +12,17 @@ import {
 } from './content-image.ts';
 
 import {
-  cardVisualModes,
-  getCardVisualPath,
   createCardVisualHash,
   renderCardVisualSvg,
-  resolveCardVisualSpec,
-  toProjectCardVisualInput,
-  toPublicationCardVisualInput,
-  toTalkCardVisualInput,
   type CardVisualManifest,
 } from '../src/lib/card-visual/index.ts';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const MANIFEST_FILE = path.join(ROOT, 'public', 'visual', 'cards', 'manifest.json');
-const PROJECTS_FILE = path.join(ROOT, 'src', 'content', 'projects', 'projects.json');
-const PUBLICATIONS_FILE = path.join(ROOT, 'src', 'content', 'publications', 'publications.json');
-const TALKS_FILE = path.join(ROOT, 'src', 'content', 'talks', 'talks.json');
-
-type ProjectJson = {
-  title: string;
-  tags: string[];
-  type?: string | undefined;
-  year: number;
-};
-
-type PublicationJson = {
-  title: string;
-  tags: string[];
-  type: string;
-  year: number;
-};
-
-type TalkJson = {
-  date: string;
-  title: string;
-  tags: string[];
-  mode?: string | undefined;
-};
-
 await generate();
-
 async function generate() {
-  const [projects, publications, talks, manifest] = await Promise.all([
-    readJsonArray<ProjectJson>(PROJECTS_FILE),
-    readJsonArray<PublicationJson>(PUBLICATIONS_FILE),
-    readJsonArray<TalkJson>(TALKS_FILE),
-    loadManifest(),
-  ]);
-
-  const specs = [
-    ...(await blogCardSources()).map(entry => entry.spec),
-    ...projects.map(item => resolveCardVisualSpec(toProjectCardVisualInput(item))),
-    ...publications.map(item => resolveCardVisualSpec(toPublicationCardVisualInput(item))),
-    ...talks.map(item => resolveCardVisualSpec(toTalkCardVisualInput(item))),
-  ];
-
-  const variants = specs.flatMap(spec =>
-    cardVisualModes.map(mode => ({
-      spec,
-      mode,
-      imagePath: getCardVisualPath(spec, mode),
-      key: mode === 'dark' ? spec.manifestKey : spec.manifestKey + ':light',
-    }))
-  );
-
+  const [manifest, variants] = await Promise.all([loadManifest(), cardVariants()]);
   // Preview all artwork without changing published images or cache entries.
   if (process.argv.includes('--export-svg')) {
     const directory = path.join(ROOT, 'output', 'card-visuals');
@@ -133,17 +79,6 @@ async function generate() {
   console.log(
     `Card visual generation complete: ${generatedCount} generated, ${skippedCount} skipped`
   );
-}
-
-async function readJsonArray<T>(filePath: string): Promise<T[]> {
-  const content = await fs.readFile(filePath, 'utf8');
-  const parsed = JSON.parse(content) as unknown;
-
-  if (!Array.isArray(parsed)) {
-    throw new Error(`${path.relative(ROOT, filePath)} must contain a JSON array.`);
-  }
-
-  return parsed as T[];
 }
 
 async function loadManifest(): Promise<CardVisualManifest> {
