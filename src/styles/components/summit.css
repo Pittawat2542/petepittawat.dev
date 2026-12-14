@@ -147,15 +147,15 @@ main:has(> #summit)::before {
 .summit-art .compact {
   display: none;
 }
-#hero .summit-art .sketch,
+#work .summit-art .sketch,
 #activity .summit-art .sketch {
   left: auto;
   right: max(calc(var(--edge) / 2), calc(var(--edge) - 142px));
   transform: translate(50%, -50%);
 }
-#hero .summit-art .sketch {
+#work .summit-art .sketch {
   --span: 200px;
-  top: 28%;
+  top: 22%;
 }
 #interests .summit-art .sketch {
   --span: 144px;
@@ -172,10 +172,10 @@ main:has(> #summit)::before {
   opacity: 0.64;
 }
 @media (width<1248px) {
-  #hero .summit-art .sketch {
-    width: min(94px, 16vw);
-    right: 6vw;
-    top: 20%;
+  #work .summit-art .sketch {
+    width: max(56px, 7vw);
+    right: 22%;
+    top: min(-26px, -3vw);
   }
   #interests .summit-art .sketch,
   #writing .summit-art .sketch {
@@ -214,7 +214,7 @@ main:has(> #summit)::before {
       linear-gradient(black, transparent 24rem),
       linear-gradient(90deg, black, transparent 19px calc(100% - 19px), black);
   }
-  #summit ~ section:not(#hero) .summit-art .sketch {
+  #summit ~ section:not(#work) .summit-art .sketch {
     display: none;
   }
   .summit-horizon .land {
@@ -225,12 +225,6 @@ main:has(> #summit)::before {
   }
   .summit-art .fade {
     mask-image: linear-gradient(90deg, #0009, transparent 18% 82%, #0009);
-  }
-}
-@media (width<520px) {
-  #hero .summit-art .sketch {
-    right: 20%;
-    top: min(15vw, 68px);
   }
 }
 @media (forced-colors: active), (prefers-reduced-transparency: reduce), print {
@@ -342,6 +336,11 @@ main:has(> #summit) {
 #summit ~ :is(#work, #writing, #activity, #contact) {
   margin-top: clamp(44px, 5.4vw, 86px);
 }
+@media (width<1248px) {
+  #summit ~ #work {
+    margin-top: max(52px, 6vw);
+  }
+}
 #summit ~ #work .works article {
   background: linear-gradient(
     115deg,
@@ -449,7 +448,7 @@ main:has(> #summit) {
     padding-top: calc(var(--nav-height) + 22px);
     padding-bottom: 16px;
   }
-  #summit ~ section:not(#hero) {
+  #summit ~ section:not(#hero, #work) {
     margin-top: 32px;
   }
   #summit ~ #contact {

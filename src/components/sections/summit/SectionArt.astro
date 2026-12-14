@@ -14,35 +14,33 @@ const { id } = Astro.props;
       </div>
     </div>
   )}
-  {id === 'hero' && (
-    <>
-      <svg
-        class="sketch"
-        viewBox="0 0 200 172"
-        stroke-linejoin="round"
-        stroke-linecap="round"
-        stroke="currentColor"
-        fill="none"
-        stroke-width="2.15"
-      >
-        <path
-          d="M6 149Q55 71 169 24 Q68 61 6 149"
-          fill="currentColor"
-          opacity=".36"
-          stroke="none"
-        />
-        <path d="M19 148Q74 64 157 35M66 126Q108 72 170 47" stroke-width="1.25" />
-        <path d="M24 114Q59 64 132 32" stroke-dasharray="1 8" />
-        <g fill="currentColor" stroke="none">
-          <path d="M61 81Q65 111 88 114 63 118 61 145 57 118 32 115 56 110 61 81Z" />
-          <path d="M133 78Q133 93 147 97 133 98 131 114 129 98 117 96 131 93 133 78Z" />
-          <circle cx="32" cy="60" r="2" />
-          <circle cx="91" cy="137" r="3" />
-          <circle cx="153" cy="15" r="2.2" />
-        </g>
-        <path d="m76 31 4 9 10 1-8 6 1 10-8-6-9 5 4-10-8-7 10 1zM107 147l-1 15m-7-8 15 1" />
-      </svg>
-    </>
+  {id === 'work' && (
+    <svg
+      class="sketch"
+      viewBox="0 0 200 140"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      stroke="currentColor"
+      fill="none"
+      stroke-width="2"
+    >
+      <path d="M6 114Q66 32 157 16Q71 36 6 114Z" fill="currentColor" stroke="none" opacity=".45" />
+      <path d="M20 126Q81 45 157 27M94 94Q128 56 169 40" stroke-width="1.6" />
+      <path d="M24 75Q45 51 59 43M99 23Q112 16 130 12" stroke-dasharray=".5 7" />
+      <path d="m77 9 5 10 11 2-8 8 1 11-10-6-10 5 3-11-8-8 11-1Z" />
+      <g fill="currentColor" stroke="none">
+        <path d="M62 63Q65 91 90 94Q65 97 62 125Q59 97 34 94Q59 91 62 63Z" />
+        <path d="M139 72Q141 88 154 90Q141 92 139 108Q137 92 124 90Q137 88 139 72Z" />
+        <circle cx="32" cy="32" r="2.4" />
+        <circle cx="171" cy="70" r="2" />
+        <circle cx="83" cy="118" r="2.6" />
+      </g>
+      <g transform="translate(175 28)" fill="var(--color-accent-warm)" stroke="none">
+        <circle r="19" opacity=".15" />
+        <path d="M0-18Q2-2 16 0Q2 2 0 18Q-2 2-16 0Q-2-2 0-18Z" />
+      </g>
+      <path d="M107 114v16m-8-8h16" />
+    </svg>
   )}
   {id === 'interests' && (
     <>
