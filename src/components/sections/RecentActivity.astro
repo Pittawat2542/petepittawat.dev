@@ -181,6 +181,14 @@ function format(date: string) {
     color: var(--tone);
     border-color: var(--tone);
   }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .entry :global(svg) {
+      transition: transform var(--motion-duration-fast) ease-out;
+    }
+    .entry a:hover :global(svg) {
+      transform: translate(2px, -2px);
+    }
+  }
   @container (max-width:720px) {
     li,
     .archive-card {
