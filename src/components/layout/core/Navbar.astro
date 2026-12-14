@@ -86,19 +86,20 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
 </header>
 
 <script>
+  function syncCardArtwork() {
+    const light = root.classList.contains('light');
+    root.dataset['artwork'] = light ? 'light' : 'dark';
+    for (const source of document.querySelectorAll<HTMLSourceElement>('.card-cover source')) {
+      source.media = light ? 'all' : 'not all';
+    }
+  }
   const shortcut = document.querySelector('#navbar-search kbd');
   if (shortcut && /Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
 
   const root = document.documentElement;
   const theme = document.querySelector<HTMLButtonElement>('#navbar-theme')!;
   function updateThemeLabel() {
-    if (root.hasAttribute('data-save-theme')) {
-      const light = root.classList.contains('light');
-      root.dataset['artwork'] = light ? 'light' : 'dark';
-      for (const source of document.querySelectorAll<HTMLSourceElement>('.card-cover source')) {
-        source.media = light ? 'all' : 'not all';
-      }
-    }
+    if (root.hasAttribute('data-save-theme')) syncCardArtwork();
     const label = root.classList.contains('light')
       ? theme.dataset['darkLabel']
       : theme.dataset['lightLabel'];
@@ -108,6 +109,7 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
   }
   updateThemeLabel();
   if (root.hasAttribute('data-save-theme')) {
+    document.addEventListener('listing:locale', syncCardArtwork);
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
       try {

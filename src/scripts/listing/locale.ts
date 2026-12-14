@@ -71,6 +71,8 @@ export function createLocaleController(
     current.append(...Array.from(content.childNodes));
     fragments.set(locale, current);
     content.append(fragment);
+    // Detached cards may have missed theme changes while another locale was visible.
+    document.dispatchEvent(new Event('listing:locale'));
     fragments.delete(next);
     locale = next;
     for (const button of buttons) {
