@@ -121,6 +121,12 @@ main:has(> .listing-horizon) {
     linear-gradient(transparent, black 10rem, black calc(100% - 6rem), transparent);
   mask-composite: intersect;
 }
+/* A full-archive mask is expensive to repaint when mobile filters resize the grid. */
+@media (max-width: 45rem) {
+  .listing-edges {
+    max-height: 120svh;
+  }
+}
 .listing-edges::before,
 .listing-edges::after {
   content: '';
