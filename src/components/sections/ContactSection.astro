@@ -24,16 +24,16 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
 <style>
   .profiles {
     display: flex;
-    align-items: stretch;
-    gap: 12px;
+    gap: var(--space-3);
     flex-wrap: wrap;
   }
   .profiles a {
     --tone: var(--color-accent-primary);
+    flex: 1 0 0;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: var(--space-2) var(--space-4);
+    gap: var(--space-2);
+    padding: var(--space-2);
     justify-content: center;
     min-height: 40px;
     white-space: nowrap;
@@ -72,12 +72,30 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
       min-height: 44px;
     }
   }
-  @container (max-width:680px) {
+  @container (max-width:640px) {
     .profiles {
-      gap: 8px;
+      gap: var(--space-2);
     }
+    /* Keep research profiles together above the three social links. */
+    .profiles a:nth-child(-n + 2) {
+      flex-basis: 40%;
+    }
+    .profiles a:nth-child(n + 3) {
+      flex-basis: 25%;
+    }
+  }
+  @container (max-width:380px) {
     .profiles a {
-      padding-inline: var(--space-3);
+      gap: var(--space-1);
+      padding-inline: var(--space-1);
+    }
+  }
+  @container (max-width:340px) {
+    .profiles a:first-child {
+      flex-basis: 100%;
+    }
+    .profiles a:nth-child(n + 2) {
+      flex-basis: 40%;
     }
   }
 </style>

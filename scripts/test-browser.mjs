@@ -1604,6 +1604,21 @@ test('homepage presents research first and stacks diagram cards on phones', asyn
     ]);
     for (const width of [1200, 768, 600, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
+      const profileRows = await page.locator('#contact nav').evaluate(nav => {
+        const bounds = nav.getBoundingClientRect();
+        const rows = Object.groupBy([...nav.children], link => link.getBoundingClientRect().top);
+        return Object.values(rows).map(row => ({
+          count: row.length,
+          fullWidth:
+            Math.abs(row[0].getBoundingClientRect().left - bounds.left) < 1 &&
+            Math.abs(row.at(-1).getBoundingClientRect().right - bounds.right) < 1,
+        }));
+      });
+      assert.ok(profileRows.every(row => row.fullWidth));
+      assert.deepEqual(
+        profileRows.map(row => row.count),
+        width === 320 ? [1, 2, 2] : width <= 600 ? [2, 3] : [5]
+      );
       const items = await page.locator('.interest').evaluateAll(nodes =>
         nodes.map(el => {
           const rect = selector => el.querySelector(selector).getBoundingClientRect();
