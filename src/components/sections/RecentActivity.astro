@@ -50,10 +50,10 @@ function format(date: string) {
       return (
         <li data-kind={kind}>
           <time datetime={date}>{format(date)}</time>
-          <span class="mark">
+          <span class="mark glass-surface">
             <Icon size={16} aria-hidden="true" />
           </span>
-          <div class="entry">
+          <div class="entry glass-surface">
             <span class="kind">{th ? thai : en}</span>
             <h3>
               {href ? (
@@ -69,7 +69,7 @@ function format(date: string) {
       );
     })}
   </ol>
-  <nav class="archive-card" aria-label={more}>
+  <nav class="archive-card glass-surface" aria-label={more}>
     <div class="prompt-label" aria-hidden="true">
       <Ellipsis size={18} />
       {more}
@@ -114,7 +114,7 @@ function format(date: string) {
     position: absolute;
     left: calc(var(--activity-date) + var(--space-3) + var(--track) / 2 - 1px);
     width: 2px;
-    background: var(--border-default);
+    background: var(--editorial-rule);
   }
   li:not(:last-child):before {
     top: 50%;
@@ -135,13 +135,11 @@ function format(date: string) {
     display: grid;
     place-items: center;
     color: var(--tone);
-    background: color-mix(in oklab, var(--tone) 9%, var(--surface-page));
     width: 30px;
     height: 30px;
     justify-self: center;
     border-radius: 50%;
     z-index: 1;
-    box-shadow: 0 0 0 4px var(--surface-page);
   }
   .entry {
     position: relative;
@@ -157,7 +155,7 @@ function format(date: string) {
   .kind {
     color: var(--tone);
     font: 600 var(--type-control)/var(--leading-body) var(--font-body);
-    border-right: 1px solid var(--border-default);
+    border-right: 1px solid var(--editorial-rule);
   }
   h3 {
     font: 600 var(--type-body)/var(--leading-lead) var(--font-heading);
@@ -235,7 +233,6 @@ function format(date: string) {
     border: 1px dashed var(--border-default);
     border-radius: var(--radius-card);
     corner-shape: var(--corner-shape);
-    background: color-mix(in oklab, var(--color-accent-primary) 3%, var(--surface-page));
     color: var(--color-accent-primary);
     font: 600 var(--type-field)/var(--leading-lead) var(--font-body);
   }

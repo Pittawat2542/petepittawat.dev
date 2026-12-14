@@ -4,7 +4,10 @@
   padding: var(--space-4);
   border-radius: var(--radius-card);
   border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--surface-page));
-  background: color-mix(in oklab, var(--tone) 7%, var(--surface-page));
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
   color: var(--text-primary);
   corner-shape: var(--corner-shape);
 }
@@ -42,11 +45,6 @@
   --tone: var(--color-accent-violet);
   padding: clamp(var(--space-4), 2vw, var(--space-6));
   border: 0;
-  background: linear-gradient(
-    115deg,
-    color-mix(in oklab, var(--tone) 13%, transparent),
-    color-mix(in oklab, var(--accent) 7%, transparent)
-  );
   font-size: var(--type-body);
   line-height: var(--leading-body);
   text-wrap: pretty;

@@ -27,6 +27,12 @@
     background-color: color-mix(in oklab, currentColor var(--badge-tint), var(--badge-base));
     overflow-wrap: anywhere;
   }
+  .site-badge--subtle[data-tone='neutral'] {
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
+    box-shadow: var(--shadow-thumb);
+  }
   .site-badge--minimal {
     padding: 0;
     background: transparent;

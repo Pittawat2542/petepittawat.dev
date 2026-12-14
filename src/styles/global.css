@@ -204,13 +204,18 @@
   }
 }
 
-@utility card-surface {
-  position: relative;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border-default);
+@utility glass-surface {
   background: var(--panel-background);
   -webkit-backdrop-filter: var(--panel-filter);
   backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
+}
+
+@utility card-surface {
+  @apply glass-surface;
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-default);
 }
 
 @utility no-hover-lift {

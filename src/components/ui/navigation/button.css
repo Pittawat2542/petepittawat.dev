@@ -35,24 +35,27 @@ a.site-button:any-link,
 }
 
 .site-button--subtle {
-  --subtle-hover-fill: var(--surface-highlight);
+  --subtle-hover-fill: var(--control-background);
   --subtle-hover-ink: var(--color-accent-primary);
   background: transparent;
   color: var(--text-secondary);
 }
 :root.light .site-button--subtle {
-  --subtle-hover-fill: color-mix(in oklab, var(--color-canvas-soft) 10%, var(--color-canvas));
   --subtle-hover-ink: var(--color-primary-hover);
 }
 .site-button--subtle:is(
     :hover,
     :active,
+    :focus-visible,
+    [data-preview='focus'],
     [data-preview='hover'],
     :where([data-hover-group]:hover) [data-group-hover],
     [data-preview='pressed']
   ):not(:disabled, [aria-disabled='true']) {
   color: var(--button-hover-ink, var(--subtle-hover-ink));
-  background-color: var(--button-hover-fill, var(--subtle-hover-fill));
+  background: var(--button-hover-fill, var(--subtle-hover-fill));
+  -webkit-backdrop-filter: var(--button-hover-filter, var(--control-filter));
+  backdrop-filter: var(--button-hover-filter, var(--control-filter));
 }
 .site-button--sm {
   --button-height: var(--button-size-sm);

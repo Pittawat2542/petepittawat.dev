@@ -27,7 +27,7 @@ const title = th ? 'สารบัญ' : 'Contents';
   {outline.length > 0 && <Toc {title} headings={outline} />}
   <div class="reading-column">
     {outline.length > 0 && (
-      <nav class="reading-bar" aria-label={title} hidden>
+      <nav class="reading-bar glass-surface" aria-label={title} hidden>
         <details>
           <summary class="toc-summary">
             <List size={16} aria-hidden="true" />
@@ -35,7 +35,7 @@ const title = th ? 'สารบัญ' : 'Contents';
             <span data-current></span>
             <ChevronDown className="toc-summary__chevron" aria-hidden="true" />
           </summary>
-          <ul class="toc-list">
+          <ul class="toc-list glass-surface">
             <li>
               <a class="toc-link" href="#post-article" data-heading-id="post-article">
                 {th ? 'บทนำ' : 'Introduction'}
@@ -99,7 +99,6 @@ const title = th ? 'สารบัญ' : 'Contents';
     height: var(--control-height);
     margin-bottom: calc(-1 * var(--control-height));
     visibility: hidden;
-    background: var(--surface-page);
     border-bottom: 1px solid var(--border-default);
   }
   .reading-bar.pinned:not([hidden]) {
@@ -135,7 +134,6 @@ const title = th ? 'สารบัญ' : 'Contents';
     width: min(32rem, calc(100vw - 2 * var(--page-gutter)));
     max-height: 60dvh;
     overflow: auto;
-    background: var(--surface-page);
     border: 1px solid var(--border-default);
     box-shadow: var(--shadow-menu);
     border-radius: var(--radius-card);

@@ -193,7 +193,11 @@ test('archive, tag and universal search share the approved field', async t => {
     const field = page.locator(selector + ' .glass-input');
     const input = field.locator('input');
     await input.hover();
-    const border = await field.evaluate(el => getComputedStyle(el).border);
+    const [border, shadow] = await field.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.border, style.boxShadow];
+    });
+    assert.notEqual(shadow, 'none');
     await input.focus();
     assert.deepEqual(
       await field.evaluate(el => {
@@ -206,7 +210,7 @@ test('archive, tag and universal search share the approved field', async t => {
           getComputedStyle(el.querySelector('input'), '::placeholder').opacity,
         ];
       }),
-      [height, border, 'none', 'none', placeholderOpacity]
+      [height, border, shadow, 'none', placeholderOpacity]
     );
     assert.ok(await field.evaluate(el => parseFloat(getComputedStyle(el).paddingInlineStart) > 0));
     assert.match(await field.evaluate(el => getComputedStyle(el).backdropFilter), /blur\(/);

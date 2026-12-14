@@ -1,5 +1,6 @@
 .segmented-control {
   --button-hover-fill: transparent;
+  --button-hover-filter: none;
   position: relative;
   display: inline-flex;
   align-items: center;

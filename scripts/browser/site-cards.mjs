@@ -90,10 +90,11 @@ test('Linked cards and nested actions gain a shadow without movement under reduc
       });
     await page.mouse.move(1, 1);
     const rest = await appearance();
-    assert.match(rest.fill, /\/ 0\.78\)/);
+    assert.match(rest.fill, /\/ 0\.\d+\)/);
+    assert.notEqual(rest.shadow, 'none');
     await target.hover();
     const hover = await appearance();
-    assert.notEqual(hover.fill, rest.fill);
+    assert.equal(hover.fill, rest.fill);
     assert.notEqual(hover.border, rest.border);
     assert.notEqual(hover.shadow, rest.shadow);
     assert.equal(await card.evaluate(el => getComputedStyle(el).translate), 'none');

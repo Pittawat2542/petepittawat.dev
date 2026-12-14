@@ -1,6 +1,5 @@
-/* Buttons and static badges share a primary fill. Only buttons have interaction states. */
 .site-button {
-  --action-shadow: var(--shadow-action);
+  --action-shadow: var(--shadow-control-active);
   transition:
     translate var(--motion-duration-fast) ease-out,
     box-shadow var(--motion-duration-fast) ease,
@@ -8,32 +7,28 @@
     color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle),
     background-color var(--action-fade, var(--motion-duration-fast)) var(--motion-spring-settle);
 }
+.site-button--primary,
 .site-button--soft {
   color: var(--card-accent, var(--color-accent-primary));
-  background-color: color-mix(in oklab, currentColor var(--tint-subtle), transparent);
+  background: var(--control-background);
+  -webkit-backdrop-filter: var(--control-filter);
+  backdrop-filter: var(--control-filter);
+  box-shadow: var(--shadow-surface);
 }
-/* Soft uses the primary surface only during interaction. */
-:is(
-  .site-button--primary,
-  .site-badge--primary,
-  .site-button--soft:where(
-      :hover,
-      :active,
-      :focus-visible,
-      [data-hover-group]:hover [data-group-hover],
-      [data-preview='hover'],
-      [data-preview='focus'],
-      [data-preview='pressed']
-    ):not(:where(:disabled, [aria-disabled='true'], [data-preview='disabled']))
-) {
-  --action-shadow: 0 6px 16px -5px color-mix(in srgb, var(--brand-primary) 40%, transparent);
-  --action-opacity: calc(100% - var(--button-transparency, 32%));
+.site-button--primary {
+  --action-edge: inset 0 0 0 1.5px currentColor;
+  --action-shadow: var(--action-edge), var(--shadow-control-active);
+  color: var(--color-accent-primary);
+  font-weight: 700;
+  box-shadow: var(--action-edge), var(--shadow-surface);
+}
+
+.site-badge--primary {
   --action-color: var(--badge-solid, var(--brand-primary));
   --action-fill: color-mix(in oklab, var(--action-color) 88%, black);
   --action-azure: oklch(from var(--action-color) l c calc(h - 16));
   --action-indigo: oklch(from var(--action-color) calc(l - 0.08) c calc(h + 23));
-  --rest-opacity: min(100%, calc(var(--action-opacity) + 12%));
-  --fill-opacity: var(--rest-opacity);
+  --fill-opacity: 80%;
   color: var(--badge-ink, var(--color-on-accent));
   background-color: var(--action-fill);
   /* Echo the landing page's off-center glow without highlighting the edge. */
@@ -70,20 +65,10 @@
     translate: 0 var(--action-lift, calc(-1 * var(--motion-hover-lift)));
   }
 }
-:is(.site-button--primary, .site-button--soft):is(
-    :hover,
-    [data-preview='hover'],
-    :where([data-hover-group]:hover) [data-group-hover]
-  ):not(:active, :disabled, [aria-disabled='true']) {
-  --action-fill: var(--action-hover-fill, var(--brand-primary));
-  --fill-opacity: var(--action-hover-opacity, min(100%, calc(var(--action-opacity) + 26%)));
-}
 @media (hover: none), (pointer: coarse) {
   .site-button:not([data-preview]) {
     --action-shadow: none;
     --action-lift: 0px;
-    --action-hover-fill: var(--brand-primary-variant);
-    --action-hover-opacity: var(--rest-opacity);
   }
 }
 /* The fill settles quickly on exit. Movement and its compensating hit area stay in sync. */
@@ -127,9 +112,6 @@
 }
 .site-button:is(:active, [data-preview='pressed']):not(:disabled, [aria-disabled='true']) {
   transition-duration: var(--motion-duration-press);
-  &:not(.site-button--primary, .site-button--soft) {
-    filter: brightness(0.9);
-  }
   @media (prefers-reduced-motion: no-preference) {
     scale: 0.97;
   }
@@ -138,8 +120,9 @@
     :disabled,
     [aria-disabled='true']
   ) {
-  /* Darken the entire gradient without dimming the label. */
-  box-shadow: inset 0 0 0 var(--button-height) var(--surface-pressed);
+  box-shadow:
+    inset 0 1px 4px rgb(var(--shadow-ink) / 18%),
+    inset 0 0 0 1px currentColor;
 }
 .site-button:is(:disabled, [aria-disabled='true'], [data-preview='disabled']) {
   opacity: var(--opacity-disabled);

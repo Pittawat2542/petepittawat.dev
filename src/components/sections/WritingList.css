@@ -1,6 +1,3 @@
-#writing[data-home-section] .blog-card {
-  background-color: var(--surface-page);
-}
 #writing[data-home-section] .blog-card--compact-note {
   min-height: auto;
 }

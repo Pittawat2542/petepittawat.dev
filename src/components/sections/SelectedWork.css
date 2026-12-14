@@ -1,10 +1,5 @@
 #work[data-home-section] .works article {
-  background: linear-gradient(
-    115deg,
-    color-mix(in oklab, var(--tone) 9%, var(--surface-page)),
-    var(--surface-page)
-  );
-  border: 1px solid color-mix(in oklab, var(--tone) 23%, var(--surface-page));
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
   corner-shape: var(--corner-shape);
   overflow: hidden;

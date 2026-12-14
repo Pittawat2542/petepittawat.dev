@@ -2,6 +2,7 @@
    01 · Browline and Pittawat Blue. 02 · Semantic colors. See docs/brand/README.md. */
 :root {
   --pittawat-blue: #2c61ce;
+  --pete-blue: #185cff;
   /* Match Blue's lightness. Limit chroma where a hue would fall outside sRGB. */
   --pittawat-mint: oklch(from var(--pittawat-blue) l 0.1 calc(h - 94));
   --pittawat-violet: oklch(from var(--pittawat-blue) l c calc(h + 34));
@@ -61,7 +62,7 @@
 
   /* Keep the hue of the primary, with less chroma for text and surfaces. */
   --brand-light-canvas: #fff;
-  --brand-light-surface: color-mix(in oklab, var(--pittawat-blue) 3.5%, white);
+  --brand-light-surface: #fbfdff;
   --brand-light-raised: color-mix(in oklab, var(--pittawat-blue) 6%, white);
   --brand-light-border: oklch(from var(--pittawat-blue) 0.91 0.016 h);
   --brand-light-muted: oklch(from var(--pittawat-blue) 0.52 0.036 h);

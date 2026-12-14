@@ -1,12 +1,8 @@
 .site-tip {
-  --tip-fill: color-mix(
-    in oklab,
-    var(--surface-tooltip) max(94%, var(--brand-panel-opacity)),
-    transparent
-  );
-  color: var(--text-on-dark);
-  background: var(--tip-fill);
-  backdrop-filter: var(--brand-nav-filter);
+  color: var(--text-primary);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
   border-radius: var(--radius-control);
   corner-shape: var(--corner-shape);
   font-weight: 550;
@@ -40,15 +36,9 @@
   }
 }
 .site-tip-arrow {
-  fill: var(--tip-fill);
+  fill: var(--panel);
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .site-tip {
-    --tip-fill: var(--surface-tooltip);
-    backdrop-filter: none;
-  }
-}
 @media (forced-colors: active) {
   .site-tip {
     outline: 1px solid ButtonText;

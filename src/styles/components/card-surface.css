@@ -1,54 +1,3 @@
-/* Match Input's glass fill. */
-.card-surface {
-  --card-fill: color-mix(
-    in oklab,
-    var(--surface-interactive) var(--brand-nav-opacity),
-    transparent
-  );
-  --card-hover-fill: var(--surface-hover);
-  background-color: var(--card-fill);
-  box-shadow: var(--card-elevation, none);
-}
-
-@media (forced-colors: none) {
-  :root.light .card-surface {
-    --card-hover-fill: var(--surface-hover-soft);
-    --card-hover-highlight: 0.03;
-    --card-shadow-opacity: 9%;
-    border: none;
-    background-image: linear-gradient(135deg, rgb(var(--highlight-rgb) / 80%), transparent 60%);
-    box-shadow:
-      inset 0 1px 2px rgb(var(--highlight-rgb)),
-      0 1px 4px color-mix(in oklab, var(--text-primary) 6%, transparent),
-      0 8px 24px -6px
-        color-mix(in oklab, var(--text-primary) var(--card-shadow-opacity), transparent);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  :root.light .card-surface {
-    background-image: none;
-  }
-}
-
-/* Keep the highlight behind the content. */
-a.card-surface {
-  position: relative;
-  isolation: isolate;
-}
-
-a.card-surface::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: inherit;
-  corner-shape: inherit;
-  background: radial-gradient(ellipse at 100% 100%, var(--brand-primary), transparent 75%);
-  opacity: var(--card-highlight, 0);
-}
-
 a.card-surface:hover {
   text-decoration: none;
 }
@@ -57,25 +6,12 @@ a.card-surface:hover {
   .card-surface:not(:focus-visible, :has(:focus-visible)) {
     transition:
       translate var(--motion-duration-fast) ease-out,
-      background-color var(--motion-duration-fast) ease,
       box-shadow var(--motion-duration-fast) ease,
       border-color var(--motion-duration-fast) ease;
-  }
-
-  a.card-surface::before {
-    transition: opacity var(--motion-duration-normal) ease;
-  }
-
-  a.card-surface:active:not(:focus-visible)::before {
-    transition-duration: var(--motion-duration-press);
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a.card-surface:hover {
-    --card-highlight: var(--card-hover-highlight, 0.12);
-  }
-
   .card-surface:is(
       a[href],
       button:enabled,
@@ -84,9 +20,7 @@ a.card-surface:hover {
       .collection-card
     ):hover,
   .card-surface:has(:is(a[href], button:enabled):hover) {
-    --card-shadow-opacity: 18%;
-    --card-elevation: var(--shadow-floating);
-    --card-fill: color-mix(in oklab, var(--card-hover-fill) var(--brand-nav-opacity), transparent);
+    box-shadow: var(--shadow-floating);
     border-color: var(--border-hover);
 
     @media (prefers-reduced-motion: no-preference) {
@@ -105,16 +39,6 @@ a.card-surface:hover {
       position: absolute;
       inset: 100% 0 calc(-1 * var(--motion-hover-lift));
     }
-  }
-}
-
-a.card-surface:active:not(:focus-visible)::before {
-  opacity: 0.24;
-}
-
-@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
-  a.card-surface::before {
-    content: none;
   }
 }
 
@@ -149,7 +73,5 @@ a.card-surface:active:not(:focus-visible)::before {
 
 /* Keep media labels readable over light and dark covers. */
 .media-card__badges .site-badge:not(.site-tag) {
-  color: var(--text-on-dark);
-  background: color-mix(in srgb, var(--surface-media) var(--brand-nav-opacity), transparent);
-  backdrop-filter: var(--brand-nav-filter);
+  color: var(--text-primary);
 }

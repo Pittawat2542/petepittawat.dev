@@ -105,7 +105,10 @@
     height: 2rem;
     justify-content: center;
     border-radius: var(--radius-control);
-    background: color-mix(in oklab, currentColor var(--tint-subtle), transparent);
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
+    box-shadow: var(--shadow-thumb);
   }
 
   .blog-card__action .blog-card__detail > span {

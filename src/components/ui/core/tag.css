@@ -1,23 +1,5 @@
-/* Covers can be bright even in light mode. Keep a dark glass backing over artwork. */
-.media-card__badges .site-tag {
-  color-scheme: dark;
-}
-
 .site-badge.site-tag {
-  --tag-alpha: 72%;
   color: light-dark(oklch(38% 0.14 var(--tag-hue)), oklch(88% 0.105 var(--tag-hue)));
-  background: light-dark(
-    oklch(93% 0.055 var(--tag-hue) / var(--tag-alpha)),
-    oklch(26% 0.085 var(--tag-hue) / var(--tag-alpha))
-  );
   outline: 1px solid color-mix(in oklab, currentColor 24%, transparent);
   outline-offset: -1px;
-  backdrop-filter: blur(12px);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-badge.site-tag {
-    --tag-alpha: 100%;
-    backdrop-filter: none;
-  }
 }

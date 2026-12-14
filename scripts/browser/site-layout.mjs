@@ -148,7 +148,8 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
     const pressed = await state(button);
     assert.ok(pressed.y >= rest.y);
     if (button === primary) {
-      assert.notEqual(hover.fill, rest.fill);
+      assert.equal(hover.fill, rest.fill);
+      assert.notEqual(hover.shadow, rest.shadow);
       assert.match(pressed.shadow, /inset/);
       assert.equal(pressed.color, rest.color);
     }
@@ -161,7 +162,8 @@ test('buttons lift on hover and settle on press while respecting reduced motion'
   const hover = await state(primary);
   assert.equal(hover.y, rest.y);
   assert.notEqual(hover.shadow, 'none');
-  assert.notEqual(hover.fill, rest.fill);
+  assert.equal(hover.fill, rest.fill);
+  assert.notEqual(hover.shadow, rest.shadow);
 });
 
 test('article tags are navigable links and card badges are static labels', async t => {

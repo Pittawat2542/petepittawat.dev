@@ -133,7 +133,10 @@
   padding: var(--space-4);
   border-radius: var(--radius-control);
   border: 1px solid var(--border-default);
-  background: var(--surface-panel);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
   color: var(--text-primary);
   overflow: auto;
   font-size: var(--type-body-sm);
@@ -141,7 +144,7 @@
   scrollbar-width: thin;
 }
 .article-body pre.astro-code {
-  background: var(--surface-panel) !important;
+  background: var(--panel-background) !important;
 }
 .light .article-body .astro-code code span[style] {
   color: var(--shiki-light) !important;
@@ -171,7 +174,7 @@
   padding-inline-end: var(--space-3);
   margin-inline-end: var(--space-3);
   border-inline-end: 1px solid var(--border-default);
-  background: var(--surface-panel);
+  background: var(--color-surface);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   text-align: end;

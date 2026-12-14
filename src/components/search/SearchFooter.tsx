@@ -42,25 +42,25 @@ const SearchFooterComponent: FC<SearchFooterProps> = ({
       </div>
       <div className="ml-auto hidden flex-wrap items-center gap-4 sm:flex">
         <span className="flex items-center gap-2">
-          <kbd className="type-micro border-border bg-muted text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
+          <kbd className="type-micro border-border glass-surface text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
             <ArrowUp size={10} aria-hidden="true" />
             <span className="sr-only">Up Arrow</span>
           </kbd>
-          <kbd className="type-micro border-border bg-muted text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
+          <kbd className="type-micro border-border glass-surface text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
             <ArrowDown size={10} aria-hidden="true" />
             <span className="sr-only">Down Arrow</span>
           </kbd>
           <span className="text-muted-foreground">Move</span>
         </span>
         <span className="flex items-center gap-2">
-          <kbd className="type-micro border-border bg-muted text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
+          <kbd className="type-micro border-border glass-surface text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
             <CornerDownLeft size={10} aria-hidden="true" />
             <span className="sr-only">Enter</span>
           </kbd>
           <span className="text-muted-foreground">Open</span>
         </span>
         <span className="flex items-center gap-2">
-          <kbd className="type-micro border-border bg-muted text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
+          <kbd className="type-micro border-border glass-surface text-muted-foreground inline-flex h-5 items-center justify-center rounded border px-2 font-mono font-medium">
             Esc
           </kbd>
           <span className="text-muted-foreground">Close</span>

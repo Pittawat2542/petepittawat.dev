@@ -240,3 +240,62 @@ test('homepage keeps all four archive links available on touch and uses static l
   assert.equal(await staticPage.locator('#site-header a[hreflang]').count(), 0);
   assert.equal(await staticPage.locator('.interest').count(), 3);
 });
+
+test('archive controls share translucent glass while panels retain contrast', async t => {
+  const page = await open(t, '/projects/');
+  const surface = selector =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate(el => {
+        const style = getComputedStyle(el);
+        return {
+          fill: style.backgroundColor,
+          highlight: style.backgroundImage,
+          filter: style.backdropFilter,
+          shadow: style.boxShadow,
+        };
+      });
+  for (const light of [false, true]) {
+    await page.evaluate(light => document.documentElement.classList.toggle('light', light), light);
+    const { shadow, ...material } = await surface('.site-header');
+    assert.match(material.fill, /\/ 0\.\d+\)/);
+    assert.match(material.filter, /blur\(/);
+    assert.notEqual(shadow, 'none');
+    const { shadow: fieldShadow, ...control } = await surface('[data-topic-query] .glass-input');
+    assert.notEqual(fieldShadow, 'none');
+    if (light) {
+      assert.match(control.fill, /\/ 0\.2\)/);
+      assert.match(control.filter, /blur\(9px\) saturate\(1\.55\)/);
+    } else assert.deepEqual(control, material);
+    const check = async (selector, expected = control) => {
+      const { shadow: elevation, ...actual } = await surface(selector);
+      assert.deepEqual(actual, expected, selector);
+      assert.notEqual(elevation, 'none', selector);
+      return elevation;
+    };
+    await check('.collection-card', material);
+    await check('.editorial-filter-toggle');
+    const topic = ".archive-rail [data-topic][aria-pressed='true']";
+    await page.locator(topic).first().hover();
+    const checked = await surface(topic);
+    assert.equal(checked.shadow, 'none');
+    assert.equal(checked.filter, 'none');
+    assert.equal(checked.highlight, 'none');
+    await check('.glass-select');
+    await page.locator('#listing-type').click();
+    const menu = await check('.choice-panel:popover-open');
+    assert.notEqual(menu, shadow);
+    const option = page.locator('.choice-panel:popover-open [role=option]').first();
+    await option.click();
+    assert.deepEqual(await surface(".choice-panel:popover-open [aria-selected='true']"), checked);
+    await option.click();
+    await page.keyboard.press('Escape');
+    await page.locator('#navbar-search').click();
+    const dialog = await check('.search-modal', material);
+    assert.notEqual(dialog, menu);
+    await check('.search-modal .glass-input');
+    await page.keyboard.press('Escape');
+    await page.locator('.search-modal').waitFor({ state: 'hidden' });
+  }
+});

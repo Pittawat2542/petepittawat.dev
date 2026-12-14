@@ -103,6 +103,7 @@
 
 .collection-card .media-card__details {
   --button-hover-fill: transparent;
+  --button-hover-filter: none;
   --action-shadow: none;
   color: var(--card-accent);
   margin-inline-start: auto;

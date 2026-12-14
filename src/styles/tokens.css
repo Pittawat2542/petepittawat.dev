@@ -47,12 +47,18 @@
   --radius-pill: 9999px;
   --radius-card: calc(var(--radius-control) + var(--space-2));
   --radius-dialog: calc(var(--radius-card) + var(--space-1));
-  --panel: color-mix(in oklab, var(--color-surface) var(--brand-panel-opacity), transparent);
-  --panel-gradient: var(--brand-nav-gradient);
+  /* One material per theme. Elevation comes from the shadow, not the fill. */
+  --panel-opacity: 100%;
+  --panel: color-mix(in oklab, var(--color-surface) var(--panel-opacity), transparent);
   --panel-filter: var(--brand-nav-filter);
+  --panel-gradient: none;
   --panel-background: var(--panel-gradient), var(--panel);
+  --control-background: var(--panel-background);
+  --control-filter: var(--panel-filter);
+  --shadow-surface:
+    0 1px 3px rgb(var(--shadow-ink) / 16%), 0 6px 18px -8px rgb(var(--shadow-ink) / 40%);
   --shadow-overlay: 0 24px 80px -24px rgb(0 0 0 / 55%);
-  --surface-overlay: var(--color-surface-deep);
+  --surface-overlay: var(--panel);
   --tint-hover: 8%;
   --tint-subtle: 10%;
   --tint-emphasis: 12%;
@@ -63,19 +69,19 @@
     var(--text-primary) var(--tint-hover),
     var(--surface-interactive)
   );
-  --surface-hover-soft: var(--surface-hover);
   --border-hover: var(--color-accent-primary);
   --border-focus: var(--color-accent-primary);
   --text-selected: var(--color-accent-primary);
   --surface-selected: var(--brand-dark-selection);
+  --surface-checked: color-mix(in srgb, var(--pete-blue) 36%, var(--brand-dark-surface));
   --border-selected: color-mix(in oklab, var(--color-accent-primary) 60%, var(--color-border));
-  --color-overlay-backdrop: rgb(var(--scrim-rgb) / 72%);
+  --color-overlay-backdrop: rgb(var(--scrim-rgb) / 32%);
   --color-on-accent: var(--brand-on-primary);
 
   /* Tailwind and shadcn consume complete colors from the same palette. */
   --background: var(--color-canvas);
   --foreground: var(--color-canvas-ink);
-  --card: var(--color-surface-deep);
+  --card: var(--panel);
   --card-foreground: var(--color-canvas-ink);
   --popover: var(--surface-overlay);
   --popover-foreground: var(--color-canvas-ink);
@@ -125,7 +131,6 @@
   /* Elevation and contrast on top of images. */
   /* Fixed contrast surfaces remain dark even in the light theme. */
   --surface-media: var(--brand-dark-canvas);
-  --surface-tooltip: var(--brand-dark-raised);
   --text-on-dark: var(--brand-dark-ink);
   --surface-switch-track: var(--brand-light-body);
   --surface-switch-grip: var(--brand-light-muted);
@@ -135,6 +140,7 @@
   --highlight-rgb: 255 255 255;
   --scrim-rgb: 2 6 16;
   --shadow-ink: 3 12 35;
+  --shadow-control-active: var(--shadow-surface), var(--shadow-action);
   --shadow-action: 0 4px 12px -4px rgb(var(--shadow-ink) / 18%);
   --shadow-raised: 0 6px 16px -4px rgb(var(--shadow-ink) / 32%);
   --shadow-floating: 0 12px 28px -8px rgb(var(--shadow-ink) / 48%);
@@ -142,8 +148,6 @@
   --shadow-thumb-raised:
     0 4px 6px -1px rgb(var(--shadow-ink) / 38%), 0 1px 2px rgb(var(--shadow-ink) / 20%);
   --shadow-menu: 0 8px 30px rgb(var(--shadow-ink) / 16%);
-  --surface-on-image: rgb(var(--shadow-ink) / 68%);
-  --surface-on-image-hover: rgb(var(--shadow-ink) / 90%);
   --surface-highlight: rgb(var(--highlight-rgb) / 10%);
   --surface-pressed: rgb(var(--shadow-ink) / 32%);
   --surface-search-tags: rgb(var(--highlight-rgb) / 1%);
@@ -211,7 +215,7 @@
   --color-surface-deep: color-mix(in oklab, var(--color-canvas), var(--color-surface));
   --color-surface: var(--brand-dark-surface);
   --color-surface-raised: var(--brand-dark-raised);
-  --color-surface-glass: color-mix(in oklab, var(--color-surface-deep) 88%, transparent);
+  --color-surface-glass: var(--panel);
   --color-border-subtle: color-mix(in oklab, var(--color-border) 65%, transparent);
   --color-border: var(--border);
   --color-border-strong: color-mix(in oklab, var(--color-border) 88%, var(--color-canvas-ink));
@@ -229,9 +233,9 @@
   --color-accent-rose: var(--brand-dark-rose);
   --surface-page: var(--color-canvas);
   --surface-page-themed: var(--surface-page);
-  --surface-panel: var(--color-surface-deep);
-  --surface-panel-strong: var(--color-surface);
-  --surface-card: var(--color-surface-deep);
+  --surface-panel: var(--panel);
+  --surface-panel-strong: var(--panel);
+  --surface-card: var(--panel);
   --surface-card-hover: var(--color-surface);
   --surface-glass: var(--color-surface-glass);
   --text-primary: var(--color-canvas-ink);
@@ -276,24 +280,18 @@
   --site-chrome-padding-x: var(--page-gutter);
   --site-chrome-border: var(--border-subtle);
   --site-chrome-border-strong: var(--border-default);
-  --site-chrome-bg: color-mix(in oklab, var(--color-surface) var(--brand-nav-opacity), transparent);
-  --site-chrome-bg-strong: color-mix(
-    in oklab,
-    var(--color-surface-deep) min(100%, var(--brand-nav-opacity) + 10%),
-    transparent
-  );
   --site-chrome-link-color: var(--text-secondary);
   --site-chrome-link-color-active: var(--text-primary);
   --site-chrome-control-size: var(--control-height);
   --site-chrome-focus-ring: var(--focus-ring);
 
   /* Navigation */
+  --nav-bg: var(--panel);
   --nav-height: var(--space-16);
   --nav-content-max-width: var(--site-chrome-max-width);
   --nav-padding-x: var(--site-chrome-padding-x);
   --nav-border: var(--site-chrome-border);
   --nav-border-scrolled: var(--site-chrome-border-strong);
-  --nav-bg: var(--site-chrome-bg);
   --nav-active-rule: var(--brand-primary);
   --nav-inset: 0px;
   --nav-active-rule-height: 3px;
@@ -395,9 +393,35 @@
   --color-accent-violet: var(--brand-light-violet);
   --color-accent-gold: var(--brand-light-gold);
   --color-accent-rose: var(--brand-light-rose);
-  --surface-hover-soft: color-mix(in oklab, var(--text-primary) 3%, var(--surface-interactive));
   --surface-selected: var(--brand-light-selection);
+  --surface-hover: color-mix(in oklab, var(--brand-primary) 13%, transparent);
+  --surface-card-hover: var(--surface-hover);
+  --surface-checked: var(--surface-card-hover);
+  --color-overlay-backdrop: rgb(226 237 255 / 36%);
+  --shadow-surface:
+    0 1px 3px rgb(var(--shadow-ink) / 6%), 0 6px 18px -8px rgb(var(--shadow-ink) / 14%);
+  --shadow-floating: 0 12px 28px -8px rgb(var(--shadow-ink) / 22%);
+  --shadow-overlay: 0 24px 80px -24px rgb(var(--shadow-ink) / 34%);
+  --editorial-rule: color-mix(in oklab, var(--text-secondary) 38%, transparent);
 }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+    :root {
+      --panel-opacity: 64%;
+      --panel-gradient: linear-gradient(to bottom, rgb(255 255 255 / 5%), transparent 12px);
+    }
+    :root.palette-light,
+    :root.light {
+      --panel-opacity: 56%;
+      /* Small controls need less white and a shorter blur to retain nearby colors. */
+      --control-background:
+        var(--panel-gradient), color-mix(in oklab, var(--color-surface) 20%, transparent);
+      --control-filter: blur(9px) saturate(155%);
+    }
+  }
+}
+
 @media (width < 960px) {
   :root {
     --nav-inset: var(--radius-control);

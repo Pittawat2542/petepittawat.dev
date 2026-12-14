@@ -18,7 +18,7 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
     <Observatory />
     <nav class="profiles" aria-label={th ? 'โปรไฟล์ของผม' : 'My profiles'}>
       {profiles.map(({ href, label, brandIcon }) => (
-        <a href={href} target="_blank" rel="noopener noreferrer">
+        <a class="glass-surface" href={href} target="_blank" rel="noopener noreferrer">
           <BrandIcon icon={brandIcon} size="sm" />
           {label}
         </a>
@@ -42,14 +42,9 @@ const profiles = ['research', 'elsewhere'].flatMap(group =>
     justify-content: center;
     min-height: var(--button-size-lg);
     white-space: nowrap;
-    border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--surface-page));
+    border: 1px solid var(--border-default);
     border-radius: var(--radius-control);
     corner-shape: var(--corner-shape);
-    background: linear-gradient(
-      145deg,
-      color-mix(in oklab, var(--tone) 13%, var(--surface-page)),
-      var(--surface-page)
-    );
     font: 600 var(--type-control)/var(--leading-body) var(--font-body);
     color: var(--text-primary);
     text-decoration: none;

@@ -69,13 +69,33 @@ main:has(> .listing-horizon) {
   inset: 0 calc(50% - 50vw) auto;
   color: var(--horizon-ink);
   height: clamp(23rem, 50vw, 39rem);
-  background: linear-gradient(
+  --sky-wash: linear-gradient(
     90deg,
     color-mix(in oklab, currentColor 6%, transparent),
     transparent 32% 68%,
     color-mix(in oklab, currentColor 6%, transparent)
   );
+  background: var(--sky-wash);
   mask-image: linear-gradient(black 35%, transparent);
+}
+
+/* Extend the archive artwork behind the filter rail, including the year menu. */
+@media (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+  .light .listing-sky {
+    height: max(54rem, 100svh);
+    background:
+      radial-gradient(
+        ellipse 38% 46% at 14% 17%,
+        color-mix(in oklab, currentColor 12%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 38% 44% at 6% 65%,
+        color-mix(in oklab, var(--brand-primary) 14%, transparent),
+        transparent
+      ),
+      var(--sky-wash);
+  }
 }
 
 .listing-sky::after {

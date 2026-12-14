@@ -4,6 +4,14 @@
   --button-height: var(--control-height);
   padding-inline: var(--space-2);
 }
+
+.archive .editorial-filter-toggle {
+  background: var(--control-background);
+  -webkit-backdrop-filter: var(--control-filter);
+  backdrop-filter: var(--control-filter);
+  box-shadow: var(--shadow-surface);
+}
+
 .editorial-control-label {
   color: var(--filter-pane-label);
   font-size: var(--type-meta);

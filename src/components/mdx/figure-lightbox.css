@@ -16,13 +16,16 @@
   right: calc(env(safe-area-inset-right) + var(--space-3));
   z-index: 1;
   --button-height: var(--control-height);
-  color: var(--brand-on-solid);
-  background: var(--color-overlay-backdrop);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
+  color: var(--text-primary);
   border-radius: 50%;
 }
 .figure-lightbox .site-button:hover {
-  color: var(--brand-on-solid);
-  background: var(--surface-media);
+  color: var(--color-accent-primary);
+  box-shadow: var(--shadow-raised);
 }
 
 .figure-lightbox__stage {

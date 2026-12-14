@@ -66,7 +66,6 @@
   z-index: 2;
   margin-top: auto;
 
-  background: var(--media-card-footer-surface);
   padding: var(--media-card-footer-padding-y) var(--media-card-padding);
 }
 
@@ -87,9 +86,6 @@
 
 .blog-card__footer--editorial-note {
   border-top-color: color-mix(in oklab, var(--text-primary) 7%, transparent);
-  background:
-    linear-gradient(180deg, rgb(var(--highlight-rgb) / 0.018), rgb(var(--highlight-rgb) / 0.006)),
-    color-mix(in oklab, var(--color-canvas) 34%, transparent);
 }
 
 /* Titles stay readable when the archive is arranged in columns. */

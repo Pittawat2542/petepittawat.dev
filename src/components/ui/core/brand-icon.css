@@ -21,27 +21,17 @@
   height: var(--mark-size);
 }
 
-/* Flat at rest. The parent action owns pointer and keyboard feedback. */
+/* The parent action owns pointer and keyboard feedback. */
 .brand-tile {
   color: var(--text-primary);
-  background:
-    radial-gradient(
-      ellipse at 82% 0%,
-      color-mix(in oklab, var(--brand-primary) 14%, transparent),
-      transparent 85%
-    ),
-    color-mix(in oklab, currentColor var(--tint-hover), transparent);
-  backdrop-filter: var(--brand-nav-filter);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
   width: var(--tile-size);
   height: var(--tile-size);
   border-radius: var(--radius-control);
   corner-shape: var(--corner-shape);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .brand-tile {
-    background: var(--color-surface-raised);
-    backdrop-filter: none;
-  }
 }
 @media (forced-colors: active) {
   .brand-tile {

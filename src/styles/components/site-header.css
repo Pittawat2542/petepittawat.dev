@@ -12,18 +12,14 @@
 
 .site-header,
 #mobile-menu {
-  background: var(--brand-nav-gradient), var(--nav-bg);
-  -webkit-backdrop-filter: var(--nav-filter, var(--brand-nav-filter));
-  backdrop-filter: var(--nav-filter, var(--brand-nav-filter));
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
 }
 
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
-    .site-header {
-      --nav-bg: color-mix(in oklab, var(--color-surface) 65%, transparent);
-      --nav-filter: blur(20px) saturate(145%);
-    }
-  }
+#mobile-menu {
+  box-shadow: var(--shadow-menu);
 }
 
 .site-header[data-scrolled='true'] {
@@ -53,7 +49,7 @@
 }
 .site-header .site-nav__link,
 .menu-toggle {
-  --button-hover-fill: color-mix(in oklab, var(--text-primary) 10%, transparent);
+  --button-hover-fill: var(--subtle-hover-fill);
 }
 .site-header .site-nav__link:hover::after {
   translate: none;
@@ -88,7 +84,7 @@
 .site-header .site-nav__link:is([aria-current], :focus-visible),
 .menu-toggle[aria-expanded='true'] {
   color: var(--text-primary);
-  background-color: var(--button-hover-fill);
+  background: var(--button-hover-fill);
 }
 .site-header .site-nav__link[aria-current] {
   font-weight: 600;
