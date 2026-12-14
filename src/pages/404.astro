@@ -20,7 +20,12 @@ const destinations = [
       <a href="/" class={buttonVariants()}>
         Go to homepage <ArrowRight aria-hidden="true" />
       </a>
-      <button class={buttonVariants({ variant: 'subtle' })} id="open-search" type="button">
+      <button
+        class={buttonVariants({ variant: 'subtle' })}
+        id="open-search"
+        data-open-search
+        type="button"
+      >
         <Search aria-hidden="true" /> Search the site
       </button>
     </nav>
@@ -36,20 +41,6 @@ const destinations = [
       ))}
     </nav>
   </Container>
-  <script is:inline>
-    // Wire up the page button to open the header search
-    const btn = document.getElementById('open-search');
-    const openSearch = () => {
-      const triggers = document.querySelectorAll('button[aria-label="Open search"]');
-      for (const t of triggers) {
-        if (typeof t.click === 'function') {
-          t.click();
-          break;
-        }
-      }
-    };
-    if (btn) btn.addEventListener('click', openSearch);
-  </script>
 </BaseLayout>
 
 <style>

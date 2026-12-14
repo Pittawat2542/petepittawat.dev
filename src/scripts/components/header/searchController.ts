@@ -74,9 +74,7 @@ export function createSearchController(): SearchController {
     };
 
     const connectButtons = () => {
-      document
-        .querySelectorAll<HTMLButtonElement>('#navbar-search, button[aria-label="Open search"]')
-        .forEach(registerButton);
+      document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach(registerButton);
     };
 
     connectButtons();

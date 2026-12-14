@@ -1,3 +1,4 @@
+import { measureResources } from '@/components/ui/cards/measureResources';
 import { SEARCH_OPEN_EVENT } from '@/scripts/openSearch';
 import type { mountListingDialog } from '@/components/listing/ListingDialog';
 
@@ -13,29 +14,7 @@ export function createDetails(root: HTMLElement) {
     button.setAttribute('aria-expanded', 'false');
   }
 
-  // Watch both the available width and the links, including changes after fonts load.
-  const links = new ResizeObserver(entries => {
-    const rows = new Set(
-      entries.map(({ target }) => target.closest('.collection-card__resources'))
-    );
-    for (const row of rows) {
-      if (!row) continue;
-      const [first, second] = row.querySelectorAll('a');
-      if (!first || !second) continue;
-      const gap = parseFloat(window.getComputedStyle(row).columnGap);
-      row.toggleAttribute(
-        'data-pair-fits',
-        first.getBoundingClientRect().width + second.getBoundingClientRect().width + gap <=
-          row.getBoundingClientRect().width
-      );
-    }
-  });
-  for (const row of root.querySelectorAll('.collection-card__resources')) {
-    if (row.childElementCount < 2) continue;
-    links.observe(row);
-    for (const link of row.querySelectorAll('a')) links.observe(link);
-  }
-
+  const stopMeasuring = measureResources(root);
   function close() {
     active?.setAttribute('aria-expanded', 'false');
     active?.removeAttribute('aria-controls');
@@ -97,7 +76,7 @@ export function createDetails(root: HTMLElement) {
   function dispose() {
     close();
     dialog?.dispose();
-    links.disconnect();
+    stopMeasuring();
     controller.abort();
   }
   return { open, close, dispose };

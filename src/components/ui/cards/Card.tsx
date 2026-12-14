@@ -2,26 +2,43 @@ import { Separator } from '@/components/ui/core/separator';
 import '@/styles/components/media-card.css';
 import { cn, createAccentStyle } from '@/lib/utils';
 import { featuredClasses } from './cardPresentation';
-import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 
-interface CardProps extends HTMLAttributes<HTMLElement> {
+interface CardBase extends HTMLAttributes<HTMLElement> {
   readonly accent?: string;
   readonly media?: ReactNode;
-  readonly padding?: 'default' | 'compact' | 'none';
+
   readonly mediaBadges?: ReactNode | undefined;
   readonly footer?: ReactNode | undefined;
   readonly featured?: boolean | undefined;
-  readonly as?: ElementType | undefined;
+
   readonly bodyClassName?: string | undefined;
   readonly mediaClassName?: string | undefined;
   readonly footerClassName?: string | undefined;
-  readonly href?: string | undefined;
-  readonly target?: string | undefined;
-  readonly rel?: string | undefined;
-  readonly type?: 'button' | 'submit' | 'reset' | undefined;
   readonly children: ReactNode;
 }
 
+type CardProps = CardBase &
+  (
+    | { as: 'a'; href: string; target?: string | undefined; rel?: string | undefined; type?: never }
+    | {
+        as: 'button';
+        type?: 'button' | 'submit' | 'reset';
+        href?: never;
+        target?: never;
+        rel?: never;
+      }
+    | {
+        as?: 'section' | 'article' | 'div' | 'aside';
+        href?: never;
+        target?: never;
+        rel?: never;
+        type?: never;
+      }
+  ) &
+  (
+    { padding?: never } | { padding: 'default' | 'compact' | 'none'; media?: never; footer?: never }
+  );
 const spacing = {
   default: 'p-6 md:p-8',
   compact: 'p-4',

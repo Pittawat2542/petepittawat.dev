@@ -17,12 +17,12 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/core/dialog';
-import type { FC, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { SearchHeader } from '@/components/search/SearchHeader';
 import { SearchResultList } from '@/components/search/SearchResultList';
 import { SearchSkeleton } from '@/components/search/SearchSkeleton';
 import { SearchSuggestions } from '@/components/search/SearchSuggestions';
-import { memo } from 'react';
+
 import { SearchFooter } from '@/components/search/SearchFooter';
 import { SearchTagSuggestions } from '@/components/search/SearchTagSuggestions';
 import { searchResultId, searchResultsId } from '@/components/search/hooks/useSearchNavigation';
@@ -61,16 +61,10 @@ function SearchFeedback({
   );
 }
 
-interface SearchModalProps {
-  readonly autoOpen?: boolean;
-  readonly openKey?: number;
-}
-
-const SearchModalComponent: FC<SearchModalProps> = ({ autoOpen = false, openKey }) => {
-  const session = useSearchController({ autoOpen, ...(openKey !== undefined && { openKey }) });
+export function SearchModal() {
+  const session = useSearchController();
   return <SearchDialog session={session} />;
-};
-
+}
 export function SearchDialog({ session }: { session: ReturnType<typeof useSearchController> }) {
   const {
     state: {
@@ -196,8 +190,7 @@ export function SearchDialog({ session }: { session: ReturnType<typeof useSearch
         className="search-modal"
         onEscapeKeyDown={event => {
           // Radix handles Escape in capture, before Select dismisses its own popover.
-          if (document.activeElement?.closest('.choice')?.querySelector(':popover-open'))
-            event.preventDefault();
+          if (document.activeElement?.closest('[data-choice-open]')) event.preventDefault();
         }}
         onCloseAutoFocus={event => {
           event.preventDefault();
@@ -269,10 +262,4 @@ export function SearchDialog({ session }: { session: ReturnType<typeof useSearch
   );
 }
 
-// Memoize the component with custom comparison
-export const SearchModal = memo(SearchModalComponent, (prevProps, nextProps) => {
-  return prevProps.autoOpen === nextProps.autoOpen && prevProps.openKey === nextProps.openKey;
-});
-
-SearchModal.displayName = 'SearchModal';
 export default SearchModal;

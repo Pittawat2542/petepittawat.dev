@@ -57,6 +57,7 @@ export function useSearchNavigation(
         if (!item) return;
         event.preventDefault();
         const href = buildHref(item);
+        setActiveIndex(0);
         onItemSelected(item);
         if (event.metaKey || event.ctrlKey) {
           window.open(href, '_blank', 'noopener,noreferrer');

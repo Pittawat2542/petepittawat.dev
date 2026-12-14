@@ -12,13 +12,8 @@ import { useSearchData, useRecentSearches, useSearchFiltering, useSearchNavigati
 
 const resultBatchSize = 50;
 
-type UseSearchControllerParams = {
-  autoOpen?: boolean;
-  openKey?: number;
-};
-
-export function useSearchController({ autoOpen = false, openKey }: UseSearchControllerParams) {
-  const [open, setOpen] = useState(autoOpen);
+export function useSearchController() {
+  const [open, setOpen] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
   const rememberOpener = useCallback(() => {
     const active = document.activeElement;
@@ -28,17 +23,6 @@ export function useSearchController({ autoOpen = false, openKey }: UseSearchCont
   const restoreFocus = useCallback(() => {
     opener.current?.focus();
   }, []);
-  // Initialize auto-open
-  useEffect(() => {
-    if (autoOpen) setOpen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Handle external open trigger
-  useEffect(() => {
-    if (openKey !== undefined) setOpen(true);
-  }, [openKey]);
-
   const data = useSearchData(open);
   const history = useRecentSearches(open);
   const session = useSearchSession({ open, setOpen, restoreFocus, data, history });
@@ -70,8 +54,8 @@ type SearchSession = {
   open: boolean;
   setOpen: (open: boolean) => void;
   restoreFocus: () => void;
-  data: ReturnType<typeof useSearchData>;
-  history: ReturnType<typeof useRecentSearches>;
+  data: Pick<ReturnType<typeof useSearchData>, 'items' | 'loaded' | 'failed' | 'retry'>;
+  history: Pick<ReturnType<typeof useRecentSearches>, 'recent' | 'saveRecent' | 'clearRecent'>;
   initialQuery?: string;
   initialTypes?: Set<SearchItemType>;
 };
@@ -149,16 +133,6 @@ export function useSearchSession({
     [setQuery, setOpen]
   );
 
-  const handleResultClick = useCallback(
-    (item: { type: string; title: string }) => {
-      saveRecent(item.type !== 'page' ? item.title : query);
-      resetResults();
-      setQueryValue('');
-      setOpen(false);
-    },
-    [query, saveRecent, resetResults, setOpen]
-  );
-
   return {
     state: {
       open,
@@ -186,7 +160,7 @@ export function useSearchSession({
       setQueryFromRecent: setQuery,
       handleOpenChange,
       getHref,
-      handleResultClick,
+      handleResultClick: handleItemSelected,
     },
     refs: {
       listRef,

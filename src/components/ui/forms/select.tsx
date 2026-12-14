@@ -5,13 +5,9 @@ import {
   Children,
   Fragment,
   isValidElement,
-  useCallback,
-  useEffect,
   useId,
   useLayoutEffect,
   useRef,
-  useState,
-  type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
   type ReactElement,
@@ -20,17 +16,9 @@ import { cn } from '../../../lib/utils';
 import { Input } from './input';
 import { Slot } from '@radix-ui/react-slot';
 
-type Item = {
-  value: string;
-  children: string;
-  description?: string;
-  trailing?: ReactNode;
-  icon?: ReactNode;
-  disabled?: boolean | undefined;
-  className?: string;
-  'data-example'?: string | undefined;
-};
-
+import { leaves, sections, type Row, type Group, type Item, type Submenu } from './choiceTree';
+import { useChoiceNavigation } from './useChoiceNavigation';
+import { ChoiceFormProxy } from './ChoiceFormProxy';
 type Field = {
   children: ReactNode;
   id?: string;
@@ -111,9 +99,6 @@ export function SelectItem({ multiple, ...item }: Item & { multiple?: boolean })
   );
 }
 
-type Group = { label: string; disabled?: boolean; children: ReactNode };
-type Submenu = Group & { icon?: ReactNode };
-
 export function SelectItemGroup({ label, disabled, children }: Group) {
   return (
     <div role="group" aria-label={label} aria-disabled={disabled}>
@@ -124,8 +109,6 @@ export function SelectItemGroup({ label, disabled, children }: Group) {
     </div>
   );
 }
-
-type Row = Item & { key: string; group: Group | undefined; submenu?: Row[] };
 
 // Classify the composed children once for pointer, keyboard and native form rendering.
 function itemsFrom(children: ReactNode, prefix = 'root', group?: Group, disabled = false): Row[] {
@@ -153,21 +136,6 @@ function itemsFrom(children: ReactNode, prefix = 'root', group?: Group, disabled
       throw new Error('Expected SelectItem, SelectItemGroup or a nested Select with a label');
     return [{ ...child.props, key, group, disabled: disabled || child.props.disabled }];
   });
-}
-
-function leaves(rows: Row[]): Row[] {
-  return rows.flatMap(row => (row.submenu ? leaves(row.submenu) : [row]));
-}
-
-// Preserve source order when grouped and ungrouped options are mixed.
-function sections(rows: Row[]) {
-  const result: { group: Group | undefined; items: Row[] }[] = [];
-  for (const row of rows) {
-    const previous = result.at(-1);
-    if (previous && previous.group === row.group) previous.items.push(row);
-    else result.push({ group: row.group, items: [row] });
-  }
-  return result;
 }
 
 function usePanel(open: boolean, branchKey?: string) {
@@ -259,183 +227,36 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
   const listId = inline ? id : uid + '-list';
   const rows = itemsFrom(children);
   const items = leaves(rows);
-  const [path, setPath] = useState<string[]>([]);
-  const tree = rows.some(row => row.submenu);
-  const levels = [rows];
-  const branches: Row[] = [];
-  for (const key of path) {
-    const branch = levels.at(-1)?.find(row => row.key === key);
-    if (!branch?.submenu) break;
-    levels.push(branch.submenu);
-    branches.push(branch);
-  }
-  const branch = branches.at(-1);
-  const parent = levels.at(-2);
-  const level = branch?.submenu ?? rows;
-  const [local, setLocal] = useState(props.defaultValue);
-  const value = props.value ?? local;
-  const values = Array.isArray(value) ? value : value === undefined ? [] : [value];
-  const selected = items.filter(item => values.includes(item.value));
-  const [expanded, setExpanded] = useState(false);
-  const [query, setQuery] = useState('');
-  const [active, setActive] = useState<string>();
-  const [invalid, setInvalid] = useState(false);
-  const open = expanded && !disabled;
+  const {
+    tree,
+    branches,
+    branch,
+    parent,
+    values,
+    selected,
+    query,
+    invalid,
+    open,
+    matches,
+    current,
+    optionId,
+    currentId,
+    text,
+    hoverTimer,
+    cancelHover,
+    close,
+    show,
+    back,
+    choose,
+    keyboard,
+    setQuery,
+    setPath,
+    setExpanded,
+    setActive,
+    reset,
+    invalidate,
+  } = useChoiceNavigation(props, rows, items, uid);
   const { root, panel } = usePanel(open && !inline, branch?.key);
-  const proxy = useRef<HTMLSelectElement>(null);
-  const typed = useRef({ at: 0, text: '' });
-  function filtered(search: string) {
-    const term = search.trim().toLowerCase();
-    return term
-      ? items.filter(item =>
-          [item.children, item.description, item.group?.label]
-            .join(' ')
-            .toLowerCase()
-            .includes(term)
-        )
-      : items;
-  }
-  const matches = query.trim() ? filtered(query) : level;
-  const enabled = matches.filter(item => !item.disabled);
-  const current = enabled.find(item => item.key === active);
-  const optionId = (item: Row) => uid + '-option-' + item.key;
-  const currentId = current ? optionId(current) : undefined;
-  const text = selected.map(item => item.children).join(', ');
-  const hoverTimer = useRef<number | undefined>(undefined);
-  const cancelHover = useCallback(() => {
-    window.clearTimeout(hoverTimer.current);
-  }, []);
-  useEffect(() => cancelHover, [cancelHover]);
-  const close = useCallback(() => {
-    cancelHover();
-    typed.current = { at: 0, text: '' };
-    setPath([]);
-    setExpanded(false);
-    setQuery('');
-    setActive(undefined);
-  }, [cancelHover]);
-  function show() {
-    setExpanded(true);
-    setActive(undefined);
-  }
-  function back(keyboard = false) {
-    cancelHover();
-    if (!branch) return;
-    setPath(path.slice(0, -1));
-    setActive(keyboard ? branch.key : undefined);
-  }
-  function choose(item: Row, fromParent = false, keyboard = false) {
-    cancelHover();
-    if (disabled || item.disabled) return;
-    const base = fromParent ? path.slice(0, -1) : path;
-    if (item.submenu) {
-      if (item === branch) {
-        back();
-        return;
-      }
-      setPath([...base, item.key]);
-      setActive(undefined);
-      return;
-    }
-    if (fromParent) setPath(base);
-    setInvalid(false);
-    if (props.multiple) {
-      const next = values.includes(item.value)
-        ? values.filter(v => v !== item.value)
-        : [...values, item.value];
-      setLocal(next);
-      props.onValueChange?.(next);
-      setQuery('');
-      setActive(keyboard ? item.key : undefined);
-    } else {
-      setLocal(item.value);
-      props.onValueChange?.(item.value);
-      if (!inline) close();
-      else setActive(keyboard ? item.key : undefined);
-    }
-  }
-  useEffect(() => {
-    const form = proxy.current?.form;
-    if (!form) return;
-    function reset() {
-      setLocal(props.defaultValue);
-      setInvalid(false);
-      close();
-    }
-    form.addEventListener('reset', reset);
-    return () => {
-      form.removeEventListener('reset', reset);
-    };
-  }, [props.defaultValue, close]);
-  useLayoutEffect(() => {
-    if (currentId && (inline || open))
-      document.getElementById(currentId)?.scrollIntoView({ block: 'nearest' });
-  }, [open, inline, currentId]);
-
-  function keyboard(e: KeyboardEvent<HTMLElement>) {
-    if (e.nativeEvent.isComposing || e.metaKey || e.ctrlKey || disabled) return;
-    cancelHover();
-    const { key } = e;
-    if (key === 'Tab') {
-      close();
-      return;
-    }
-    if ((key === 'Escape' || (key === 'ArrowLeft' && !searchable)) && branch) {
-      back(true);
-    } else if (key === 'ArrowRight' && !searchable && current?.submenu) {
-      choose(current);
-    } else if (key === 'Escape' && open) {
-      close();
-    } else if (key === 'Enter' || (!searchable && key === ' ')) {
-      if (!open && !inline) show();
-      else {
-        const target = current ?? (searchable && query.trim() ? enabled[0] : undefined);
-        if (target) choose(target, false, true);
-      }
-    } else if (
-      key === 'ArrowDown' ||
-      key === 'ArrowUp' ||
-      (!searchable && (key === 'Home' || key === 'End'))
-    ) {
-      if (!enabled.length) {
-        e.preventDefault();
-        return;
-      }
-      const index = current
-        ? enabled.indexOf(current)
-        : inline
-          ? enabled.findIndex(row => values.includes(row.value))
-          : -1;
-      const next =
-        key === 'Home'
-          ? 0
-          : key === 'End'
-            ? enabled.length - 1
-            : key === 'ArrowDown'
-              ? (index + 1) % enabled.length
-              : index <= 0
-                ? enabled.length - 1
-                : index - 1;
-      if (!open && !inline) setExpanded(true);
-      setActive(enabled[next]?.key);
-    } else if (!searchable && key.length === 1 && !e.altKey) {
-      const now = Date.now();
-      typed.current = {
-        at: now,
-        text: (now - typed.current.at > 700 ? '' : typed.current.text) + key.toLowerCase(),
-      };
-      const item = enabled.find(option =>
-        option.children.toLowerCase().startsWith(typed.current.text)
-      );
-      if (item) {
-        setExpanded(true);
-        setActive(item.key);
-      }
-    } else return;
-    e.preventDefault();
-    e.stopPropagation();
-  }
-
   function renderRows(options: Row[], fromParent = false): ReactNode {
     return sections(options).map(({ group, items: entries }) => {
       const content = entries.map(item => {
@@ -525,6 +346,7 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
   return (
     <div
       className="choice"
+      data-choice-open={(open && !inline) || undefined}
       ref={root}
       onPointerEnter={props.onPointerEnter}
       onPointerDownCapture={e => {
@@ -652,39 +474,17 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
       </div>
       {/* The native control handles required validation and repeated form values. */}
       {(name !== undefined || required) && (
-        <select
-          ref={proxy}
-          hidden
-          aria-hidden="true"
-          tabIndex={-1}
+        <ChoiceFormProxy
           name={name}
           disabled={disabled}
           required={required}
           multiple={multiple}
-          value={multiple ? values : (values[0] ?? '')}
-          onChange={() => {}}
-          onInvalid={e => {
-            e.preventDefault();
-            setInvalid(true);
-            document.getElementById(id)?.focus();
-          }}
-        >
-          {!multiple && !items.some(item => item.value === '') && <option value="" />}
-          {sections(items).map(({ group, items: options }) => {
-            const native = options.map(item => (
-              <option key={item.key} disabled={item.disabled} value={item.value}>
-                {item.children}
-              </option>
-            ));
-            return group ? (
-              <optgroup key={options[0]?.key} label={group.label} disabled={group.disabled}>
-                {native}
-              </optgroup>
-            ) : (
-              native
-            );
-          })}
-        </select>
+          values={values}
+          items={items}
+          id={id}
+          onReset={reset}
+          onInvalid={invalidate}
+        />
       )}
     </div>
   );

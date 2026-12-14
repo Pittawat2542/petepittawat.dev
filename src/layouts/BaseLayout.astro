@@ -78,9 +78,7 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
     <script is:inline>
       (() => {
         const remember = event => {
-          const click =
-            event.type === 'click' &&
-            event.target.closest?.('#navbar-search, button[aria-label="Open search"]');
+          const click = event.type === 'click' && event.target.closest?.('[data-open-search]');
           const shortcut =
             event.type === 'keydown' &&
             (event.ctrlKey || event.metaKey) &&

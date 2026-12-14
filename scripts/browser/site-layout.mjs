@@ -36,9 +36,13 @@ test('Horizon artwork stays outside listing controls and follows the last sectio
         .locator(width < 960 ? '[data-toggle-filters]' : '.archive-switches')
         .boundingBox();
       assert.ok(sketch.x + sketch.width <= toolbar.x, route + ' at ' + width);
-      const stack = await page.locator('main > .page-stack').boundingBox();
-      const scene = await ending.boundingBox();
-      assert.ok(scene.y >= stack.y + stack.height - 1);
+      // Both measurements must describe the same layout frame during a responsive reflow.
+      const gap = await ending.evaluate(
+        scene =>
+          scene.getBoundingClientRect().top -
+          document.querySelector('main > .page-stack').getBoundingClientRect().bottom
+      );
+      assert.ok(gap >= -1, route + ' at ' + width + ' gap ' + gap);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }
     await page.emulateMedia({ forcedColors: 'active' });

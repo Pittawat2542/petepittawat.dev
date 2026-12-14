@@ -91,7 +91,7 @@ export default function ArchiveToolbar({
         <SearchInput
           value=""
           ariaLabel={'Search ' + noun}
-          onChange={() => {}}
+
           placeholder={placeholder}
           staticControls
         />
@@ -111,7 +111,7 @@ export default function ArchiveToolbar({
         <div data-topic-query>
           <SearchInput
             value=""
-            onChange={() => {}}
+
             ariaLabel="Search topics"
             placeholder="Search topics"
             staticControls

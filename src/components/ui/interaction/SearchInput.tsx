@@ -17,16 +17,18 @@ export type SearchFieldProps = Pick<
   | 'ref'
 >;
 
-interface SearchInputProps {
+type SearchInputProps = (
+  | { staticControls: true; onChange?: never }
+  | { staticControls?: false; onChange: (value: string) => void }
+) & {
   readonly fieldProps?: SearchFieldProps;
   readonly value: string;
-  readonly staticControls?: boolean;
-  readonly onChange: (value: string) => void;
+
   readonly placeholder?: string;
   readonly ariaLabel?: string;
   readonly className?: string;
   readonly size?: InputProps['fieldSize'];
-}
+};
 
 const SearchInputComponent: FC<SearchInputProps> = ({
   value,
@@ -47,7 +49,7 @@ const SearchInputComponent: FC<SearchInputProps> = ({
       size="sm"
       onClick={event => {
         event.currentTarget.closest('.glass-input')?.querySelector('input')?.focus();
-        onChange('');
+        onChange?.('');
       }}
       data-clear-query={staticControls ? '' : undefined}
       hidden={!value}
@@ -66,7 +68,7 @@ const SearchInputComponent: FC<SearchInputProps> = ({
       wrapperClassName={cn('search-field', className)}
       value={value}
       onChange={event => {
-        onChange(event.target.value);
+        onChange?.(event.target.value);
       }}
       placeholder={placeholder}
       aria-label={ariaLabel}
