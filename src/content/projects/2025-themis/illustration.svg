@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="milk" cx="32%" cy="12%" r="92%"><stop stop-color="#ffffff"/><stop offset=".62" stop-color="#e5efff"/><stop offset="1" stop-color="#a4baf3"/></radialGradient>
+    <radialGradient id="blue" cx="32%" cy="12%" r="92%"><stop stop-color="#91c5ff"/><stop offset=".62" stop-color="#5073f5"/><stop offset="1" stop-color="#223cae"/></radialGradient>
+    <radialGradient id="navy" cx="32%" cy="12%" r="92%"><stop stop-color="#6887ed"/><stop offset=".62" stop-color="#314cb6"/><stop offset="1" stop-color="#192777"/></radialGradient>
+    <radialGradient id="mint" cx="32%" cy="12%" r="92%"><stop stop-color="#c0fff0"/><stop offset=".62" stop-color="#4cd8cd"/><stop offset="1" stop-color="#139baf"/></radialGradient>
+    <radialGradient id="gold" cx="32%" cy="12%" r="92%"><stop stop-color="#fff4a0"/><stop offset=".62" stop-color="#ffc348"/><stop offset="1" stop-color="#f78c22"/></radialGradient>
+    <radialGradient id="lilac" cx="32%" cy="12%" r="92%"><stop stop-color="#fbeaff"/><stop offset=".62" stop-color="#c39aff"/><stop offset="1" stop-color="#825adb"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#152660" stop-opacity=".48"/><stop offset="1" stop-color="#253f99" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="468" rx="330" ry="49" fill="url(#shade)"/>
+    <g transform="translate(389 288) rotate(-10)">
+      <path fill="none" stroke="#88a4ef" stroke-width="5" stroke-dasharray="9 13" d="M-78-166v76M116-166v76"/>
+      <rect x="-105" y="-196" width="250" height="49" rx="24" fill="url(#blue)"/>
+      <rect x="-105" y="-208" width="250" height="49" rx="24" fill="url(#milk)"/>
+      <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-100 -184q0 -19 19 -19h202"/>
+      <rect x="-40" y="-196" width="120" height="22" rx="11" fill="url(#mint)"/>
+      <rect x="-320" y="87" width="655" height="72" rx="36" fill="url(#navy)"/>
+      <rect x="-320" y="74" width="655" height="72" rx="36" fill="url(#blue)"/>
+      <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-315 110q0 -31 31 -31h583"/>
+      <ellipse cx="-277" cy="115" rx="17" ry="17" fill="url(#milk)"/>
+      <ellipse cx="294" cy="115" rx="17" ry="17" fill="url(#milk)"/>
+      <rect x="-85" y="-85" width="230" height="188" rx="37" fill="url(#blue)"/>
+      <rect x="-65" y="-61" width="154" height="141" rx="30" fill="url(#gold)"/>
+      <rect x="-262" y="18" width="76" height="79" rx="19" fill="url(#mint)"/>
+      <rect x="-262" y="12" width="76" height="79" rx="19" fill="url(#mint)"/>
+      <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-257 31q0 -14 14 -14h38"/>
+      <rect x="-166" y="15" width="80" height="82" rx="21" fill="url(#lilac)"/>
+      <rect x="-166" y="9" width="80" height="82" rx="21" fill="url(#lilac)"/>
+      <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-161 30q0 -16 16 -16h38"/>
+      <path fill="url(#milk)" d="M-110 90V-40Q-110-110-42-110H98Q158-110 158-52V88Q158 106 139 106H53Q35 106 35 88V-21Q35-54 5-54H-37Q-68-54-68-18V90Q-68 105-89 105Q-110 105-110 90"/>
+      <rect x="71" y="-28" width="53" height="14" rx="7" fill="url(#mint)"/>
+      <rect x="71" y="4" width="53" height="14" rx="7" fill="url(#mint)"/>
+      <rect x="71" y="36" width="53" height="14" rx="7" fill="url(#mint)"/>
+      <rect x="166" y="19" width="47" height="68" rx="15" fill="url(#mint)"/>
+      <rect x="219" y="-20" width="47" height="107" rx="15" fill="url(#blue)"/>
+      <rect x="272" y="-59" width="47" height="146" rx="15" fill="url(#gold)"/>
+      <g transform="translate(261 -120)">
+        <path fill="none" stroke="url(#gold)" stroke-width="22" d="M-35 0l24 22 48-51"/>
+      </g>
+    </g>
+    <g transform="translate(65 176)">
+      <path fill="url(#gold)" d="M0-30Q3-3 26 0Q3 3 0 30Q-3 3-26 0Q-3-3 0-30"/>
+    </g>
+    <g transform="translate(756 441) scale(0.8)">
+      <path fill="url(#gold)" d="M0-30Q3-3 26 0Q3 3 0 30Q-3 3-26 0Q-3-3 0-30"/>
+    </g>
+  </g>
+</svg>

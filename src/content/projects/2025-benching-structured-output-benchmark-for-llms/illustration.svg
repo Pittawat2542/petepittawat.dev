@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="milk" cx="32%" cy="12%" r="92%"><stop stop-color="#ffffff"/><stop offset=".62" stop-color="#e5efff"/><stop offset="1" stop-color="#a4baf3"/></radialGradient>
+    <radialGradient id="blue" cx="32%" cy="12%" r="92%"><stop stop-color="#91c5ff"/><stop offset=".62" stop-color="#5073f5"/><stop offset="1" stop-color="#223cae"/></radialGradient>
+    <radialGradient id="mint" cx="32%" cy="12%" r="92%"><stop stop-color="#c0fff0"/><stop offset=".62" stop-color="#4cd8cd"/><stop offset="1" stop-color="#139baf"/></radialGradient>
+    <radialGradient id="gold" cx="32%" cy="12%" r="92%"><stop stop-color="#fff4a0"/><stop offset=".62" stop-color="#ffc348"/><stop offset="1" stop-color="#f78c22"/></radialGradient>
+    <radialGradient id="lilac" cx="32%" cy="12%" r="92%"><stop stop-color="#fbeaff"/><stop offset=".62" stop-color="#c39aff"/><stop offset="1" stop-color="#825adb"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#152660" stop-opacity=".48"/><stop offset="1" stop-color="#253f99" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="487" rx="302" ry="47" fill="url(#shade)"/>
+    <g transform="translate(392 267) rotate(-7) scale(1.24)">
+      <path fill="none" stroke="url(#blue)" stroke-width="32" d="M-134-94h-35v188h35M134-94h35v188h-35"/>
+      <rect x="-103" y="-130" width="206" height="284" rx="24" fill="url(#blue)"/>
+      <rect x="-103" y="-142" width="206" height="284" rx="24" fill="url(#milk)"/>
+      <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-98 -118q0 -19 19 -19h158"/>
+      <rect x="-75" y="-85" width="35" height="35" rx="10" fill="url(#gold)"/>
+      <rect x="-21" y="-80" width="87" height="23" rx="10" fill="#829fe6"/>
+      <rect x="-75" y="-23" width="35" height="35" rx="10" fill="url(#mint)"/>
+      <rect x="-21" y="-18" width="87" height="23" rx="10" fill="#829fe6"/>
+      <rect x="-75" y="39" width="35" height="35" rx="10" fill="url(#lilac)"/>
+      <rect x="-21" y="44" width="87" height="23" rx="10" fill="#829fe6"/>
+    </g>
+    <g transform="translate(585 385)">
+      <ellipse cx="0" cy="0" rx="76" ry="76" fill="url(#mint)"/>
+      <path fill="none" stroke="#fff" stroke-width="20" d="M-33 1l21 23 43-52"/>
+    </g>
+    <g transform="translate(65 176)">
+      <path fill="url(#gold)" d="M0-30Q3-3 26 0Q3 3 0 30Q-3 3-26 0Q-3-3 0-30"/>
+    </g>
+    <g transform="translate(756 379) scale(0.8)">
+      <path fill="url(#gold)" d="M0-30Q3-3 26 0Q3 3 0 30Q-3 3-26 0Q-3-3 0-30"/>
+    </g>
+  </g>
+</svg>

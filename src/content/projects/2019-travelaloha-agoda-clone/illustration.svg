@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="milk" cx="32%" cy="12%" r="92%"><stop stop-color="#ffffff"/><stop offset=".62" stop-color="#e5efff"/><stop offset="1" stop-color="#a4baf3"/></radialGradient>
+    <radialGradient id="blue" cx="32%" cy="12%" r="92%"><stop stop-color="#91c5ff"/><stop offset=".62" stop-color="#5073f5"/><stop offset="1" stop-color="#223cae"/></radialGradient>
+    <radialGradient id="navy" cx="32%" cy="12%" r="92%"><stop stop-color="#6887ed"/><stop offset=".62" stop-color="#314cb6"/><stop offset="1" stop-color="#192777"/></radialGradient>
+    <radialGradient id="mint" cx="32%" cy="12%" r="92%"><stop stop-color="#c0fff0"/><stop offset=".62" stop-color="#4cd8cd"/><stop offset="1" stop-color="#139baf"/></radialGradient>
+    <radialGradient id="gold" cx="32%" cy="12%" r="92%"><stop stop-color="#fff4a0"/><stop offset=".62" stop-color="#ffc348"/><stop offset="1" stop-color="#f78c22"/></radialGradient>
+    <radialGradient id="cream" cx="32%" cy="12%" r="92%"><stop stop-color="#fffef4"/><stop offset=".62" stop-color="#fff0d9"/><stop offset="1" stop-color="#e5bbc3"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#152660" stop-opacity=".48"/><stop offset="1" stop-color="#253f99" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="487" rx="302" ry="47" fill="url(#shade)"/>
+    <g transform="translate(344 303) rotate(-9)">
+      <rect x="-68" y="-202" width="136" height="101" rx="18" fill="url(#navy)"/>
+      <rect x="-47" y="-184" width="94" height="84" rx="13" fill="url(#milk)"/>
+      <ellipse cx="-114" cy="142" rx="24" ry="24" fill="url(#navy)"/>
+      <ellipse cx="114" cy="142" rx="24" ry="24" fill="url(#navy)"/>
+      <rect x="-173" y="-118" width="346" height="269" rx="48" fill="url(#navy)"/>
+      <rect x="-173" y="-131" width="346" height="269" rx="48" fill="url(#blue)"/>
+      <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-168 -83q0 -43 43 -43h250"/>
+      <rect x="-118" y="-130" width="24" height="267" rx="9" fill="url(#mint)"/>
+      <rect x="94" y="-130" width="24" height="267" rx="9" fill="url(#mint)"/>
+      <g transform="translate(0 59) scale(0.76)">
+        <rect x="-70" y="-95" width="140" height="101" rx="17" fill="url(#cream)"/>
+        <rect x="-70" y="-100" width="140" height="101" rx="17" fill="url(#cream)"/>
+        <path fill="none" stroke="#ffffff65" stroke-width="4" d="M-65 -83q0 -12 12 -12h106"/>
+        <path fill="url(#cream)" d="M-62-90L0-151L61-90Z"/>
+        <path fill="none" stroke="url(#blue)" stroke-width="30" d="M-74-91L0-159L74-91"/>
+        <rect x="-18" y="-40" width="36" height="46" rx="17" fill="#997e90"/>
+        <rect x="-38" y="-80" width="13" height="22" rx="6" fill="#a8a5bb"/>
+        <rect x="-7" y="-80" width="13" height="22" rx="6" fill="#a8a5bb"/>
+        <rect x="24" y="-80" width="13" height="22" rx="6" fill="#a8a5bb"/>
+      </g>
+    </g>
+    <g transform="translate(539 314) rotate(11) scale(1.35)">
+      <path fill="url(#gold)" d="M0 0C-8 0-57-58-57-89A57 57 0 1 1 57-89C57-58 8 0 0 0"/>
+      <ellipse cx="0" cy="-91" rx="21" ry="21" fill="url(#milk)"/>
+    </g>
+    <g transform="translate(65 208)">
+      <path fill="url(#gold)" d="M0-30Q3-3 26 0Q3 3 0 30Q-3 3-26 0Q-3-3 0-30"/>
+    </g>
+    <g transform="translate(756 379) scale(0.8)">
+      <path fill="url(#gold)" d="M0-30Q3-3 26 0Q3 3 0 30Q-3 3-26 0Q-3-3 0-30"/>
+    </g>
+  </g>
+</svg>
