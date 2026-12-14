@@ -162,6 +162,20 @@ function tagBackground(key: string, tags: readonly string[], light: boolean) {
   return { sky, colors, topics, random };
 }
 
+export function publicationDecoration(key: string, tags: readonly string[], light: boolean) {
+  const { sky, colors, random } = tagBackground(key, tags, light);
+  const angle = -11 - Math.round(random('orbit') * 7);
+  return (
+    sky +
+    `<g transform="rotate(${angle} 600 315)">
+    <ellipse cx="600" cy="315" rx="537" ry="171" fill="none" stroke="${light ? '#7995ce' : '#e2eeff'}" stroke-width="2" opacity=".5"/>
+    <circle cx="63" cy="315" r="7" fill="${colors[0]}"/>
+    <circle cx="1137" cy="315" r="7" fill="${colors.at(-1)}"/>
+  </g>
+  <path fill="#ffb535" d="M166 150q3 27 25 29-22 2-25 29-3-27-25-29 22-2 25-29ZM1026 340q3 24 22 26-19 2-22 26-3-24-22-26 19-2 22-26Z"/>`
+  );
+}
+
 // Match specific subjects before broader tags shared by many talks.
 const talkGlyphs: [RegExp, string][] = [
   [/career advice/, 'M-30 15H-10V-5H10V-25H30M10-25H30V-5'],

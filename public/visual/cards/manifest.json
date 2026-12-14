@@ -900,14 +900,14 @@
     "generatedAt": "2026-12-14T02:57:39.187Z"
   },
   "publications:2026-truth-in-contrast-calibrated-factual-evidence-from-language-model-likelihoods": {
-    "hash": "7c8f35e48ec7dea7c664e37f47245252df0b8c711f3fa79b6b5b1388f6485c3b",
-    "inputHash": "ca8e551dada2cfb70c97ac7ccaf3d02741df8e8de9ca2a1d808154f8beb15e50",
-    "generatedAt": "2026-12-14T02:57:39.336Z"
+    "hash": "2f6262b3e59777c27bc1e76904e349b6953fb0dc666d2e3d81c7989acf36b892",
+    "inputHash": "3f47a47baa3fe24b4a17fc0123b1008d984aa08789b635ec80106651e0c7cf28",
+    "generatedAt": "2026-12-14T08:13:46.785Z"
   },
   "publications:2026-truth-in-contrast-calibrated-factual-evidence-from-language-model-likelihoods:light": {
-    "hash": "925b11f618a2441c77b2a4992e1e1e700fe659c31b4d30c1ff3ec4c926254f8c",
-    "inputHash": "e5f0e6eab7f5b37ef63f14da0a8296d7a947aa41da07627ac693c5efc0d4c8b7",
-    "generatedAt": "2026-12-14T02:57:39.488Z"
+    "hash": "fc8dff2a5e31ededdef0383c6dc174b24585277c7b13a2584d5ee05a305bd624",
+    "inputHash": "1c373b62b4e4489ee10e92e8d6ae1a636bb1bcdfd7ece8974453dc2c66247ea9",
+    "generatedAt": "2026-12-14T08:13:46.950Z"
   },
   "publications:2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models": {
     "hash": "3a494cc38dddb59e2015daba094d85a097b753249ad6b016f4086cc807c49a71",
@@ -960,14 +960,14 @@
     "generatedAt": "2026-12-12T17:48:07.316Z"
   },
   "publications:2026-extending-audio-context-for-long-form-understanding-in-large-audio-language-models": {
-    "hash": "eb34e6fcf34d01c5bdfd9add4379c8582e9e10645b730dec62ac98f7e7758222",
-    "inputHash": "a799277d561a7f042381ac90dc09f254667bf3a2e7d9c64b4207e905695cb8a1",
-    "generatedAt": "2026-12-12T17:46:47.131Z"
+    "hash": "5c460a07de39872c494c793a6dc2eed2eac052196d737524cb7a781e8ccc1e68",
+    "inputHash": "729c562649f0478db24b811bf698103fdbb6f70cd4cd7ecbcbf5a27d4e160987",
+    "generatedAt": "2026-12-14T08:13:47.129Z"
   },
   "publications:2026-extending-audio-context-for-long-form-understanding-in-large-audio-language-models:light": {
-    "hash": "ba24447fb83742c524c388f6535d7b318719c17f9319892407f51a5e0dc068bf",
-    "inputHash": "a52b255a75ca9ab60451f5f8b1869a1befac32221775bd0c026a0ab5ca4caaf5",
-    "generatedAt": "2026-12-12T17:48:07.469Z"
+    "hash": "0261be2327fa0ae6363d1df7a51b2b6db0891c491eedadd888d7b11684959560",
+    "inputHash": "61b79f1cc0c59657d91b94876bdd11c24caa32161af79a8c36fbca5264feb8c8",
+    "generatedAt": "2026-12-14T08:13:47.308Z"
   },
   "publications:2026-on-the-robustness-of-answer-formats-in-medical-reasoning-models": {
     "hash": "8914b74491ff72ec246392648ce0701d61d89db2fe87bc201bf69b4da61a003c",
@@ -1270,14 +1270,14 @@
     "generatedAt": "2026-12-12T17:48:12.219Z"
   },
   "publications:2024-multiverse-of-greatness-generating-story-branches-with-llms": {
-    "hash": "f68cd6e42fcf442f37f7d32cdb7fd6d26a03058cb61fd29bffaa233e77a517a2",
-    "inputHash": "2ef388f3d1ce1c88dcc41ac71d91235a6273d233a34ac9f79142151824b2e890",
-    "generatedAt": "2026-12-12T17:46:51.389Z"
+    "hash": "76128d05a11cce469fd62f0ab31e9130482eb20268b493079a9ff0b225f270ba",
+    "inputHash": "daca269abb35b8a66faf1e565ecb60c4aa9cbce6a3b0507b770f677502b9adbf",
+    "generatedAt": "2026-12-14T08:13:47.478Z"
   },
   "publications:2024-multiverse-of-greatness-generating-story-branches-with-llms:light": {
-    "hash": "88643846b6877800c0dfbe357fab2f9049e0827b60014430d80ca9b8903f932b",
-    "inputHash": "f4536457a648b66b0ee0ac3d9becce7b9dfa1613e904c19d9ba7c87a499bf833",
-    "generatedAt": "2026-12-12T17:48:12.380Z"
+    "hash": "5f9a4cb14449b2cbe2989fc40fa8d61b71aa803d40c69ccf39478df790575364",
+    "inputHash": "7354fa985ecff8ac3ab56cbb320a1eb309b8581590ca278dc3e6f44ba39f1e91",
+    "generatedAt": "2026-12-14T08:13:47.641Z"
   },
   "publications:2026-formula-one-prompting-adaptive-reasoning-through-equations-for-applied-mathematics": {
     "hash": "ab1d329b37b04c8eb6797115b17618bf33ee760b7fe82d32e25ae23fb7bf9fa1",

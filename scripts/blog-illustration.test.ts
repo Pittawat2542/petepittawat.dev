@@ -200,3 +200,31 @@ test('voxel talk covers use the same drawing in both themes and fall back when a
     assert.equal(await cardArtwork(spec, mode), renderCardVisualSvg(spec, mode));
   }
 });
+
+test('publication islands share a drawing across themes and preserve the orbital fallback', async () => {
+  const publications = (await cardVariants()).filter(
+    card => card.spec.collection === 'publications'
+  );
+  for (const prefix of [
+    '2024-multiverse-of-greatness-',
+    '2026-truth-in-contrast-',
+    '2026-extending-audio-context-',
+  ]) {
+    const pair = publications.filter(card => card.spec.slug.startsWith(prefix));
+    assert.equal(pair.length, 2, prefix);
+    const art = await readIllustration(pair[0]!.spec.slug, 'publications');
+    assert.ok(art);
+    assert.match(art, /viewBox="0 0 800 560"/);
+    assert.doesNotMatch(art, /<(text|image|script)\b/);
+    const covers = await Promise.all(pair.map(({ spec, mode }) => cardArtwork(spec, mode)));
+    assert.notEqual(covers[0], covers[1]);
+    for (const svg of covers) {
+      assert.ok(svg.includes(art));
+      assert.match(svg, /id="tag-glow-0"/);
+    }
+  }
+  const spec = { ...publications[0]!.spec, slug: 'unillustrated-test-paper' };
+  for (const mode of ['light', 'dark'] as const) {
+    assert.equal(await cardArtwork(spec, mode), renderCardVisualSvg(spec, mode));
+  }
+});

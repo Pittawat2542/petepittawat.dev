@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="blue" cx="32%" cy="17%" r="89%"><stop stop-color="#8fcaff"/><stop offset=".57" stop-color="#4372eb"/><stop offset="1" stop-color="#223d9e"/></radialGradient>
+    <radialGradient id="ink" cx="32%" cy="17%" r="89%"><stop stop-color="#798cc8"/><stop offset=".57" stop-color="#364379"/><stop offset="1" stop-color="#19254b"/></radialGradient>
+    <radialGradient id="mint" cx="32%" cy="17%" r="89%"><stop stop-color="#bafcde"/><stop offset=".57" stop-color="#41cbab"/><stop offset="1" stop-color="#168780"/></radialGradient>
+    <radialGradient id="cloud" cx="32%" cy="17%" r="89%"><stop stop-color="#ffffff"/><stop offset=".57" stop-color="#f4f5ff"/><stop offset="1" stop-color="#b0c4ea"/></radialGradient>
+    <radialGradient id="sand" cx="32%" cy="17%" r="89%"><stop stop-color="#fff5bf"/><stop offset=".57" stop-color="#ffd494"/><stop offset="1" stop-color="#e6a25f"/></radialGradient>
+    <radialGradient id="cream" cx="32%" cy="17%" r="89%"><stop stop-color="#fffdf2"/><stop offset=".57" stop-color="#ffeac6"/><stop offset="1" stop-color="#e1a568"/></radialGradient>
+    <radialGradient id="red" cx="32%" cy="17%" r="89%"><stop stop-color="#ffae89"/><stop offset=".57" stop-color="#ff6b4e"/><stop offset="1" stop-color="#c03944"/></radialGradient>
+    <radialGradient id="gold" cx="32%" cy="17%" r="89%"><stop stop-color="#fff68b"/><stop offset=".57" stop-color="#ffc037"/><stop offset="1" stop-color="#e58418"/></radialGradient>
+    <radialGradient id="aqua" cx="32%" cy="17%" r="89%"><stop stop-color="#c7fffa"/><stop offset=".57" stop-color="#63dbdf"/><stop offset="1" stop-color="#2e9bbc"/></radialGradient>
+    <radialGradient id="lilac" cx="32%" cy="17%" r="89%"><stop stop-color="#e2bcff"/><stop offset=".57" stop-color="#aa77ec"/><stop offset="1" stop-color="#704cc2"/></radialGradient>
+    <radialGradient id="pink" cx="32%" cy="17%" r="89%"><stop stop-color="#ffd4ed"/><stop offset=".57" stop-color="#f38cac"/><stop offset="1" stop-color="#c65b9c"/></radialGradient>
+    <radialGradient id="skin" cx="32%" cy="17%" r="89%"><stop stop-color="#ffdfae"/><stop offset=".57" stop-color="#f4af77"/><stop offset="1" stop-color="#c07250"/></radialGradient>
+    <radialGradient id="hair" cx="32%" cy="17%" r="89%"><stop stop-color="#a36844"/><stop offset=".57" stop-color="#603b30"/><stop offset="1" stop-color="#38212a"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#202452" stop-opacity=".48"/><stop offset="1" stop-color="#32407a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="507" rx="325" ry="39" fill="url(#shade)"/>
+    <ellipse cx="120" cy="345" rx="69" ry="59" fill="url(#blue)"/>
+    <ellipse cx="200" cy="383" rx="69" ry="53" fill="url(#blue)"/>
+    <ellipse cx="280" cy="409" rx="69" ry="59" fill="url(#blue)"/>
+    <ellipse cx="360" cy="421" rx="69" ry="53" fill="url(#blue)"/>
+    <ellipse cx="440" cy="421" rx="69" ry="59" fill="url(#blue)"/>
+    <ellipse cx="520" cy="409" rx="69" ry="53" fill="url(#blue)"/>
+    <ellipse cx="600" cy="383" rx="69" ry="59" fill="url(#blue)"/>
+    <ellipse cx="680" cy="345" rx="69" ry="53" fill="url(#blue)"/>
+    <ellipse cx="101" cy="340" rx="65" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="176" cy="366" rx="65" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="251" cy="385" rx="65" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="325" cy="396" rx="65" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="400" cy="400" rx="65" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="475" cy="396" rx="65" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="550" cy="385" rx="65" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="624" cy="366" rx="65" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="699" cy="340" rx="65" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="400" cy="332" rx="363" ry="88" fill="url(#aqua)"/>
+    <path d="M42 342C63 255 212 256 306 313Q346 367 425 388Q477 418 406 430Q223 461 91 389Q44 368 42 342" fill="url(#sand)"/>
+    <path d="M294 311Q343 360 411 370T536 392Q589 410 640 372T727 348" stroke="#ebfffb" stroke-width="11" fill="none"/>
+    <path d="M150 208Q94 256 123 356Q166 384 303 327C372 285 398 332 480 312S612 286 711 301" stroke="#f1a321" stroke-width="8" fill="none"/>
+    <g transform="translate(180 195) scale(0.97)">
+      <!-- Listener with round glasses and headphones -->
+      <ellipse cx="42" cy="172" rx="116" ry="23" fill="url(#shade)"/>
+      <ellipse cx="8" cy="130" rx="49" ry="35" fill="url(#ink)"/>
+      <rect x="-36" y="40" width="81" height="94" rx="34" fill="url(#gold)"/>
+      <g transform="translate(26 0)">
+        <path d="M19 119Q49 66 67 98L89 145" stroke="#edaa75" stroke-width="34" fill="none"/>
+        <path d="M4 128L33 104" stroke="#364173" stroke-width="45" fill="none"/>
+        <g transform="translate(98 150) rotate(-5)">
+          <rect x="-27" y="-13" width="66" height="33" rx="14" fill="url(#cloud)"/>
+          <rect x="-31" y="9" width="72" height="12" rx="6" fill="url(#cloud)"/>
+          <path d="M-6-11V-3M4-11V-3" stroke="#98b8ee" stroke-width="3" fill="none"/>
+        </g>
+      </g>
+      <g transform="translate(-15 11)">
+        <path d="M19 119Q49 66 67 98L89 145" stroke="#edaa75" stroke-width="34" fill="none"/>
+        <path d="M4 128L33 104" stroke="#364173" stroke-width="45" fill="none"/>
+        <g transform="translate(98 150) rotate(-5)">
+          <rect x="-27" y="-13" width="66" height="33" rx="14" fill="url(#cloud)"/>
+          <rect x="-31" y="9" width="72" height="12" rx="6" fill="url(#cloud)"/>
+          <path d="M-6-11V-3M4-11V-3" stroke="#98b8ee" stroke-width="3" fill="none"/>
+        </g>
+      </g>
+      <path d="M-21 70Q-19 109 36 99" stroke="url(#skin)" stroke-width="21" fill="none"/>
+      <path d="M-17 66L-22 83" stroke="#ffc43a" stroke-width="31" fill="none"/>
+      <ellipse cx="39" cy="99" rx="13" ry="13" fill="url(#skin)"/>
+      <ellipse cx="90" cy="93" rx="12" ry="12" fill="url(#skin)"/>
+      <g transform="translate(0 0) rotate(-12)">
+        <ellipse cx="48" cy="6" rx="19" ry="19" fill="url(#blue)"/>
+        <ellipse cx="-5" cy="-9" rx="50" ry="50" fill="url(#hair)"/>
+        <ellipse cx="-47" cy="8" rx="12" ry="12" fill="url(#skin)"/>
+        <ellipse cx="4" cy="2" rx="46" ry="46" fill="url(#skin)"/>
+        <g transform="translate(-35 -20) rotate(28)">
+          <ellipse cx="0" cy="0" rx="15" ry="29" fill="url(#hair)"/>
+        </g>
+        <g transform="translate(-16 -39) rotate(-32)">
+          <ellipse cx="0" cy="0" rx="29" ry="14" fill="url(#hair)"/>
+        </g>
+        <g transform="translate(14 -45) rotate(-22)">
+          <ellipse cx="0" cy="0" rx="31" ry="14" fill="url(#hair)"/>
+        </g>
+        <g transform="translate(38 -39) rotate(38)">
+          <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#hair)"/>
+        </g>
+        <path d="M-6-11q6-5 13-2M28-14q6-3 10 1" stroke="#553436" stroke-width="4" fill="none"/>
+        <ellipse cx="1" cy="17" rx="9" ry="5" fill="#f39b69"/>
+        <ellipse cx="42" cy="16" rx="7" ry="5" fill="#f39b69"/>
+        <g fill="#fffcdf" fill-opacity=".18" stroke="#482a2d" stroke-width="4">
+          <ellipse cx="5" cy="4" rx="18" ry="19"/>
+          <ellipse cx="42" cy="3" rx="14" ry="18"/>
+          <path d="M-13 0L-43-6M23 3Q26 0 28 3" stroke="#482a2d" stroke-width="4" fill="none"/>
+        </g>
+        <ellipse cx="9" cy="5" rx="4" ry="6" fill="#291f2b"/>
+        <ellipse cx="43" cy="4" rx="3.5" ry="5.5" fill="#291f2b"/>
+        <ellipse cx="26" cy="13" rx="5" ry="4" fill="url(#skin)"/>
+        <path d="M16 25q9 9 18-2" stroke="#753533" stroke-width="3" fill="none"/>
+        <path d="M-48 5C-57-57 24-90 48-12" stroke="#3155bf" stroke-width="12" fill="none"/>
+        <ellipse cx="-48" cy="8" rx="20" ry="31" fill="url(#blue)"/>
+        <ellipse cx="-55" cy="8" rx="11" ry="19" fill="url(#gold)"/>
+      </g>
+    </g>
+    <g transform="translate(111 355) rotate(-7) scale(0.88)">
+      <rect x="-40" y="-27" width="80" height="56" rx="10" fill="url(#blue)"/>
+      <rect x="-32" y="-18" width="64" height="27" rx="6" fill="url(#cream)"/>
+      <ellipse cx="-18" cy="-4" rx="8" ry="8" fill="url(#hair)"/>
+      <ellipse cx="18" cy="-4" rx="8" ry="8" fill="url(#hair)"/>
+      <path d="M-5 11L10 18L-5 25Z" fill="url(#gold)"/>
+    </g>
+    <g transform="translate(315 410) rotate(9) scale(0.93)">
+      <g transform="translate(0 0) rotate(-54)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0) rotate(-27)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0) rotate(27)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0) rotate(54)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <rect x="-10" y="-3" width="20" height="8" rx="4" fill="url(#cream)"/>
+    </g>
+    <ellipse cx="352" cy="396" rx="14" ry="14" fill="url(#cream)"/>
+    <ellipse cx="355" cy="398" rx="8" ry="8" fill="url(#sand)"/>
+    <!-- A single continuous recording -->
+    <ellipse cx="521" cy="320" rx="216" ry="25" fill="url(#shade)"/>
+    <rect x="321" y="203" width="26" height="34" rx="13" fill="url(#mint)"/>
+    <rect x="348" y="187" width="26" height="66" rx="13" fill="url(#aqua)"/>
+    <rect x="375" y="170.5" width="26" height="99" rx="13" fill="url(#blue)"/>
+    <rect x="402" y="153" width="26" height="134" rx="13" fill="url(#lilac)"/>
+    <rect x="429" y="171.5" width="26" height="97" rx="13" fill="url(#pink)"/>
+    <rect x="456" y="191.5" width="26" height="57" rx="13" fill="url(#lilac)"/>
+    <rect x="483" y="204" width="26" height="32" rx="13" fill="url(#blue)"/>
+    <rect x="510" y="195" width="26" height="50" rx="13" fill="url(#lilac)"/>
+    <rect x="537" y="174.5" width="26" height="91" rx="13" fill="url(#pink)"/>
+    <rect x="564" y="149.5" width="26" height="141" rx="13" fill="url(#red)"/>
+    <rect x="591" y="127.5" width="26" height="185" rx="13" fill="url(#gold)"/>
+    <rect x="618" y="147" width="26" height="146" rx="13" fill="url(#gold)"/>
+    <rect x="645" y="169" width="26" height="102" rx="13" fill="url(#mint)"/>
+    <rect x="672" y="187.5" width="26" height="65" rx="13" fill="url(#aqua)"/>
+    <rect x="699" y="201.5" width="26" height="37" rx="13" fill="url(#mint)"/>
+  </g>
+</svg>

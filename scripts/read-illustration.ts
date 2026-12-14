@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export async function readIllustration(
   key: string,
-  collection: 'blog' | 'projects' | 'talks' = 'blog'
+  collection: 'blog' | 'projects' | 'talks' | 'publications' = 'blog'
 ) {
   if (path.basename(key) !== key || key === '..') return;
   try {
