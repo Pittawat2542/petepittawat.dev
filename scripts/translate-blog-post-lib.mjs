@@ -1,3 +1,4 @@
+import { parseDocument, Scalar } from 'yaml';
 import path from 'node:path';
 import process from 'node:process';
 
@@ -108,7 +109,14 @@ export function deriveTranslationPlan({ repoRoot, sourcePath, sourceMdx, targetL
   };
 }
 
-export function buildTargetMdx({ plan, translatedTitle, translatedExcerpt, translatedBodyMdx }) {
+export function buildTargetMdx({
+  plan,
+  translatedTitle,
+  translatedExcerpt,
+  translatedBodyMdx,
+  translatedLead,
+  translatedReason,
+}) {
   let frontmatter = plan.frontmatter;
   frontmatter = setFrontmatterScalar(frontmatter, 'slug', plan.targetInternalSlug);
   frontmatter = setFrontmatterScalar(frontmatter, 'routeSlug', plan.publicRouteSlug);
@@ -117,7 +125,26 @@ export function buildTargetMdx({ plan, translatedTitle, translatedExcerpt, trans
   frontmatter = setFrontmatterScalar(frontmatter, 'lang', plan.targetLang);
   frontmatter = setFrontmatterScalar(frontmatter, 'translationId', plan.translationId);
 
-  return composeMdx(frontmatter, translatedBodyMdx);
+  const doc = parseDocument(frontmatter);
+  if (doc.errors.length) throw doc.errors[0];
+  for (const [keys, value] of [
+    [['lead'], translatedLead],
+    [['related', 'reason'], translatedReason],
+  ]) {
+    if (!doc.hasIn(keys)) continue;
+    if (typeof value !== 'string' || !value.trim())
+      throw Error('Missing translation for ' + keys.join('.'));
+    const node = new Scalar(value);
+    node.type = Scalar.QUOTE_SINGLE;
+    doc.setIn(keys, node);
+  }
+  if (
+    ![translatedTitle, translatedExcerpt, translatedBodyMdx].every(
+      v => typeof v === 'string' && v.trim()
+    )
+  )
+    throw Error('Incomplete translation');
+  return composeMdx(doc.toString({ lineWidth: 0 }).trimEnd(), translatedBodyMdx);
 }
 
 export function buildTranslationPrompt({
@@ -135,7 +162,7 @@ export function buildTranslationPrompt({
     'Translate visible string props inside MDX components when they are reader-facing, but do not alter non-textual props, import specifiers, paths, or URLs.',
     'Do not translate code fences, inline code identifiers, frontmatter keys, or machine-readable metadata fields.',
     'Keep markdown structure stable: headings, lists, emphasis, callouts, footnotes, and blockquotes should still render correctly.',
-    'Return JSON only with exactly three string fields: title, excerpt, and bodyMdx.',
+    'Return JSON only with string fields title, excerpt, and bodyMdx. When present translate lead into lead and related.reason into relatedReason, both strings.',
     'Do not wrap the JSON in prose before or after it.',
   ].join(' ');
 

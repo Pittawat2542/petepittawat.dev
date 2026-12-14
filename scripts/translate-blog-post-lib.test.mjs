@@ -226,3 +226,25 @@ function restoreEnv(key, value) {
 
   process.env[key] = value;
 }
+
+test('translates optional visible metadata without changing related identity', () => {
+  const plan = deriveTranslationPlan({
+    repoRoot: '/tmp',
+    sourcePath: 'en/demo.mdx',
+    targetLang: 'th',
+    sourceMdx:
+      '---\nslug: demo\nlang: en\nlead: Why?\nrelated:\n  translationId: example\n  reason: Try it\n---\nText',
+  });
+  const input = {
+    plan,
+    translatedTitle: 'บทความ',
+    translatedExcerpt: 'สรุป',
+    translatedBodyMdx: 'ข้อความ',
+  };
+  assert.throws(() => buildTargetMdx(input), /lead/);
+  const result = buildTargetMdx({ ...input, translatedLead: 'ทำไม', translatedReason: 'ทดลอง' });
+  assert.match(result, /ทำไม/);
+  assert.match(result, /ทดลอง/);
+  assert.match(result, /translationId: example/);
+  assert.doesNotMatch(result, /Try it|Why/);
+});

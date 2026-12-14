@@ -89,6 +89,8 @@ async function main() {
   const targetMdx = buildTargetMdx({
     plan,
     translatedTitle: translation.title,
+    translatedLead: translation.lead,
+    translatedReason: translation.relatedReason,
     translatedExcerpt: translation.excerpt,
     translatedBodyMdx: translation.bodyMdx,
   });
