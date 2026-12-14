@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { blogCardSpec, renderCardVisualSvg } from '../src/lib/card-visual/index.ts';
-import { blogDecoration } from './blog-decoration.ts';
+import { blogDecoration, projectDecoration } from './blog-decoration.ts';
 import { cardVariants } from './asset-manifest.ts';
 import { socialArtwork } from './blog-og.ts';
 import { cardArtwork } from './blog-illustration.ts';
@@ -140,4 +140,36 @@ test('each unique tag contributes its own glow and motif color in both themes', 
     assert.equal(new Set(colors).size, topics.length);
     assert.doesNotMatch(draw([]), /tag-glow|undefined|NaN/);
   }
+});
+
+test('project cards share one standalone miniature across themes', async () => {
+  const projects = (await cardVariants()).filter(card => card.spec.collection === 'projects');
+  assert.ok(projects.length);
+  for (const { spec, mode } of projects) {
+    const art = await readIllustration(spec.slug, 'projects');
+    assert.ok(art, spec.slug);
+    assert.match(art, /viewBox="0 0 800 560"/);
+    assert.doesNotMatch(art, /<(text|image|script)\b/);
+    const svg = await cardArtwork(spec, mode);
+    assert.ok(svg.includes(art));
+    assert.match(svg, /id="project-grid"/);
+  }
+});
+
+test('project types select motifs and tags tint a stable layout in both themes', () => {
+  const draw = (type: string, tags: string[], light = false) =>
+    projectDecoration('sample', type, tags, light);
+  const tags = ['AI', 'Medical'];
+  const dark = draw('research', tags);
+  const light = draw('research', tags, true);
+  assert.equal(dark, draw('Research', ['medical', 'AI', 'ai', 'research']));
+  assert.equal(dark.match(/id="tag-glow-/g)?.length, 3);
+  assert.notEqual(dark, draw('research', ['AI']));
+  assert.notEqual(dark, light);
+  const geometry = (svg: string) => svg.match(/<g transform="translate[^"]+"/g);
+  assert.equal(geometry(dark)?.length, 4);
+  assert.deepEqual(geometry(dark), geometry(light));
+  const shapes = (svg: string) =>
+    svg.match(/stroke="currentColor" opacity="[^"]+">(.+?)<\/g>/g)?.sort();
+  assert.notDeepEqual(shapes(dark), shapes(draw('open source', tags)));
 });

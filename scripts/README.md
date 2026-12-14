@@ -12,9 +12,9 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
 - `generate-site-cover.ts` exports `public/visual/site/home-cover.png` to the
   default sharing image, `public/home-og-image.jpeg`, using quality 94 and 4:4:4
   chroma sampling to preserve typography and colored edges.
-- `generate-card-visuals.ts` creates deterministic abstract SVGs for projects,
-  publications, talks, and blog listings. The first three have 16 layouts each in
-  `src/lib/card-visual/abstract.ts`. Projects feature circuit traces, publications
+- `generate-card-visuals.ts` composes SVG cards for projects,
+  publications, talks, and blog listings. The first three have 16 fallback layouts each in
+  `src/lib/card-visual/abstract.ts`. Project fallbacks feature circuit traces, publications
   use orbital curves, and talks use sound waves. Blog listings default to eight layouts
   per topic family from `src/lib/card-visual/blog-templates.ts`. Translations share
   the same card through their translation ID. An item’s seed selects its layout,
@@ -26,6 +26,15 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
   Legacy PNGs are ignored. Run `node scripts/generate-card-visuals.ts --export-svg`
   to inspect the SVGs in `output/card-visuals/<collection>/` without updating the
   public images or manifest.
+- Draw each project in `src/content/projects/<year-title-slug>/illustration.svg`.
+  Use the WebP basename without the theme suffix. Keep the 800 × 560 SVG
+  transparent, self-contained and text-free. Show one small construction with
+  rounded faces, cobalt edges, soft shadows and amber sparks. A lifted layer
+  with dashed guides can help show how the pieces fit. Both themes share
+  this artwork. The renderer adds the sky and drafting grid. Each unique tag
+  and project type contributes a glow in its badge hue. The type selects four
+  edge motifs from `projectMotifs` in `scripts/blog-decoration.ts`.
+  Run `node scripts/generate-card-visuals.ts` to refresh cards and their manifest.
 - Add a transparent 800 × 560 `src/content/blog/<translationId>/illustration.svg`
   for a custom card and article illustration. Both locales share the drawing.
   Card decorations draw from tag-specific motifs in `scripts/blog-decoration.ts`.
@@ -84,9 +93,8 @@ For individual content covers, base the visual concept on the article, project,
 paper, or talk rather than its first tag alone. Choose one recognizable subject,
 use restrained lighting and a clear focal point, and keep important details within
 the central safe area. Blog heroes have HTML titles over the left side, so keep
-that area quiet and avoid duplicating their title in the image. Save replacement
-blog artwork at its frontmatter `coverImage` path; save replacement card artwork
-as the PNG beside its existing WebP, then run `pnpm generate:content-images`.
+that area quiet and avoid duplicating their title in the image. Update blog and project drawings in
+their respective `illustration.svg` files, then run `pnpm generate:content-images`.
 
 Run `node --test scripts/content-image.test.ts` to check source-change
 invalidation, skipping, fallback recovery, and output dimensions.

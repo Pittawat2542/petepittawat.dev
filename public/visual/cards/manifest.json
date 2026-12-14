@@ -600,294 +600,294 @@
     "generatedAt": "2026-12-14T07:05:29.319Z"
   },
   "projects:2026-typhoon-si-med-thinking-4b": {
-    "hash": "f423d6bbcca442dd72d13a10049151ccd04bdddc7195936ed4cd22d55ed4a64c",
-    "inputHash": "c3fc1e2ca32d6dbc76cdab1aadd6677e29faebf0e08b67a82eb353dfaffc9af3",
-    "generatedAt": "2026-12-12T17:46:42.196Z"
+    "hash": "ec865dce2dfb2002ec217e097a43100e1ef4ed5b6738cc293370317020307876",
+    "inputHash": "7815b7f2aa7963b4304839495b7bd34de2c8cc95ac04e405af7659a367f32d4d",
+    "generatedAt": "2026-12-14T07:32:59.791Z"
   },
   "projects:2026-typhoon-si-med-thinking-4b:light": {
-    "hash": "7f74fd3718dbecff439b226e5851ec198d233e027238ab9ce01f17f84057f654",
-    "inputHash": "973f4e19ab7c95d388ca9ad3b4317ccf549cfefa7fcf8cd03a920fa494c051f3",
-    "generatedAt": "2026-12-12T17:48:02.598Z"
+    "hash": "ac5f05616a712f751dd14040d598e28c5018684019837d241edc9473636b4dea",
+    "inputHash": "85ce7025cc941c7655091e5361fddc894b87f45943ecb713b4d6045356a96e79",
+    "generatedAt": "2026-12-14T07:32:59.966Z"
   },
   "projects:2025-typhoon-t1-open-thai-reasoning-model": {
-    "hash": "0cc623dda74873dff423f24f6ae55716351c9feae4f84413e21fc28c99cc4bfd",
-    "inputHash": "f03594c6eaab9eb042369eda42a16d9dd155045663f3ac700722070fda30dd15",
-    "generatedAt": "2026-12-12T17:46:42.331Z"
+    "hash": "83f902b3953997abfb4b0ab5d6516f9b387a400488c971c925fcc8356d4bf6c7",
+    "inputHash": "0631f990f5d6a86d1d20879c5a317be9b32a6ec6b310731716eec48be0a88b9b",
+    "generatedAt": "2026-12-14T07:33:00.142Z"
   },
   "projects:2025-typhoon-t1-open-thai-reasoning-model:light": {
-    "hash": "826ec0a8ad16bc9d73eb3c80161ef35cf9df028b318f290339c9ba75f654c371",
-    "inputHash": "46ed28eaabdb1b8e88bb305e87a4641c958655265fbfced6a3420b122fa9b690",
-    "generatedAt": "2026-12-12T17:48:02.733Z"
+    "hash": "016ef34cc483ae47699204686162edb632d81233bad8fc0b98d4a79a6560dc9e",
+    "inputHash": "a2d752f4d07ba57dc8494b8c3ea37fca172e5a087f1e8d2756a6406776c6b4ce",
+    "generatedAt": "2026-12-14T07:33:00.317Z"
   },
   "projects:2025-benching-structured-output-benchmark-for-llms": {
-    "hash": "6fa42bfcebbbb0db48d1a42e5ef443f1ca45c63d6a72c99b45acb72ee60e0441",
-    "inputHash": "f89311ec222ae7d79754220d0bdafd99b62f9e9c8f70407c24a268e0ef741551",
-    "generatedAt": "2026-12-12T17:46:42.470Z"
+    "hash": "cb9158c25b9d51b7b15c7397343c4144b333370cf14f2a27d86d830b07ea4103",
+    "inputHash": "1043c50b82682f0fc3ac95306bf495e443cc00162f8ceab74030c64f38a14355",
+    "generatedAt": "2026-12-14T07:33:00.488Z"
   },
   "projects:2025-benching-structured-output-benchmark-for-llms:light": {
-    "hash": "e90c25d182963e39036dae6fdf111d802967c38ea9ee89fd65f0504800eb097c",
-    "inputHash": "5cbfaa10538eb86167afeaaaa10e21ba1f4891143551ae5c5a8f5990a344ab03",
-    "generatedAt": "2026-12-12T17:48:02.871Z"
+    "hash": "59f85af88c8e5db21d805638ccdd4b25c3debc705a1ad75f6edb8942fbe4b913",
+    "inputHash": "15746635eeb9cb17e47a982fbe74e7e261fccced495401a11d99871ffc04fcda",
+    "generatedAt": "2026-12-14T07:33:00.657Z"
   },
   "projects:2025-thai-earthquake-timeline-visualizer": {
-    "hash": "a634d63b1996e78900ec521be8daa4f405e5a8b268d2494cc7a3e1472008c88e",
-    "inputHash": "c1684bf31b201d9d051568f81cf4df8e6e57a269df63f03cb8b50afb129f17ff",
-    "generatedAt": "2026-12-12T17:46:42.611Z"
+    "hash": "9ed109dbf810a95809734fc6f2e564dfd5bbda79a6f1d9392aeeba772c1e7ba3",
+    "inputHash": "76ed0a894e238c22218766acc2c358fcf7b660c3ffe1879f1143bba17f37db04",
+    "generatedAt": "2026-12-14T07:33:00.827Z"
   },
   "projects:2025-thai-earthquake-timeline-visualizer:light": {
-    "hash": "1f9e1333f34c783ce5469b31ae9b609987cb293fd75bef0898b7288e749c70e7",
-    "inputHash": "cd99d4835e6d617b26274d00b05d2c726238baa84fb3d41a123b2cabf3e4d1a4",
-    "generatedAt": "2026-12-12T17:48:03.024Z"
+    "hash": "2e310b45763231d254c764ccebc373c7fd12905c8329146aadf1c52f112a7e8c",
+    "inputHash": "8e653693213049c1036fbb2d8f697a5ce46fb70b4985ff92ffe02bc3a5a6f9df",
+    "generatedAt": "2026-12-14T07:33:00.996Z"
   },
   "projects:2025-typhoon-application-week": {
-    "hash": "fbd69a50345ee456f63006706df67f2fe50a17372a05ac54ce2b090a743f1efe",
-    "inputHash": "336f16f340dcf76fac6f224ddd1bbf1c26b86216c13c811378946cf4812553e1",
-    "generatedAt": "2026-12-12T17:46:42.745Z"
+    "hash": "88494414bea32e604a0014bde9435e6047c03b5719d80b593da4af6351990a0c",
+    "inputHash": "cf03a748666deba08e5bd695c4009b440f266a696304310eeb7b802b4f6a38d6",
+    "generatedAt": "2026-12-14T07:33:01.170Z"
   },
   "projects:2025-typhoon-application-week:light": {
-    "hash": "d86fe3cedafe82ed6d03d6dc61fadfe7201cb48c1f71f5cb80a8af19b3a9427b",
-    "inputHash": "84a3440e2ef7b4786382ee9dc61b778543dfc4f59e152db7b0c5c4f7c87258fb",
-    "generatedAt": "2026-12-12T17:48:03.159Z"
+    "hash": "57ceef66cbe62679e3ba92e321f180729df96115daf29314685deaacfd3f16ea",
+    "inputHash": "7e6fd552f6d400c28e64c0ef956981cd0b5ad84144bcd6d8469c7f37756305d7",
+    "generatedAt": "2026-12-14T07:33:01.339Z"
   },
   "projects:2025-openrlhf-contributor": {
-    "hash": "6091a77662a0dc2f24ab5c4d3eb48c8a915c2d16510c9f672aeff07529149ae1",
-    "inputHash": "949c36d9051b50f4a70f70cd1de2b6aa95e6a5db687a3237f7c04153087c4097",
-    "generatedAt": "2026-12-12T17:46:42.878Z"
+    "hash": "3b4e4ac94775c41857b130b04eba3abaa852f36b60755762ea1c57ab4baed455",
+    "inputHash": "f9d505a27d9d171fa68d46ac1e0d8928d26bcb3b3884177b3962d65bed6b3f87",
+    "generatedAt": "2026-12-14T07:33:01.500Z"
   },
   "projects:2025-openrlhf-contributor:light": {
-    "hash": "2fb421fd0937b82d8c1971a56df851646317fad6d0ac7a8c76e3f8668d91b2e4",
-    "inputHash": "2df562a9985fd431e346deeb430f9e6a6009606a36756b41ae85cf7233943d4f",
-    "generatedAt": "2026-12-12T17:48:03.296Z"
+    "hash": "deb4ca22068d95598ebbcbcfcb5232a62b1fc2bd0a27595e4f731c564415f375",
+    "inputHash": "e4cd3f4c4049b150b7e6474dc86d4370e7b6deb71bfd6860cfad4414b0fee637",
+    "generatedAt": "2026-12-14T07:33:01.658Z"
   },
   "projects:2025-themis": {
-    "hash": "1fcfa86e02473c37cdd4682d60176c9845899d771680d2cb42100ca3d523aee5",
-    "inputHash": "c1fb1288605d568ed155e112b1b41822fdc55b19c5c7ca4f8287e4cf152b44d4",
-    "generatedAt": "2026-12-12T17:46:43.013Z"
+    "hash": "cd76560cd12a074db36e15c35af69342f4b203fc9e4860e8e7d96dd2658312c3",
+    "inputHash": "659ac9e8c7dd315cf1316074c3a6c9751d4c9e81b0f6536ec5fce56e25fe4380",
+    "generatedAt": "2026-12-14T07:33:01.843Z"
   },
   "projects:2025-themis:light": {
-    "hash": "3403bdc01003a8658d5dc6fddec46672b46647e08cecbcbc3f4a6b3f1f5ff86c",
-    "inputHash": "349a693b339124427669bd6212f91eb1f028451126faf95984b6e4880178b6ee",
-    "generatedAt": "2026-12-12T17:48:03.437Z"
+    "hash": "54b02b7489076d70a777ab819d8b17aa90dfce52d6952341cd3d47b29d7de8a7",
+    "inputHash": "0627d997cfcfc28ca70b5dca243edcea594cedc310464466adbbf37cd4f0d609",
+    "generatedAt": "2026-12-14T07:33:02.006Z"
   },
   "projects:2025-thoth": {
-    "hash": "e6c9bd3a87f97296db4d0896ac7a661ee5038ae41a18efa5eb9e1a507b6644b0",
-    "inputHash": "328063382794bf782360071b78f350c0216c0b8c27007030e196139b15372116",
-    "generatedAt": "2026-12-12T17:46:43.162Z"
+    "hash": "34ce7390a1b63fc2c0518f4de8a292ff026e124db3fb265ad03562fb186b1d6c",
+    "inputHash": "3a4d8b5325fae33e6067fefa2c9d82cdbbc89408d02761728526bf4486de4409",
+    "generatedAt": "2026-12-14T07:33:02.173Z"
   },
   "projects:2025-thoth:light": {
-    "hash": "163ef68098cf15e0557b78810984175f88440727dbfe74479a05a3041625adfe",
-    "inputHash": "9d471bd0e072a35eb4b69f7172c857d3fb317f9c8124d1d4c6e7bae49490e4ae",
-    "generatedAt": "2026-12-12T17:48:03.588Z"
+    "hash": "b00f86cadafd1c819bfb8a0078b7910a8078ad5b378153cb7a88b221842ec5d5",
+    "inputHash": "ad191f7e8226003a04accbbe6be380bfa83310b28ec81e9267c0f7a85d888a92",
+    "generatedAt": "2026-12-14T07:33:02.340Z"
   },
   "projects:2024-multiverse-of-greatness-story-branching-with-llms": {
-    "hash": "8b2d2a17cc0b95f81166f8a2180766fc8e05c6785cd2a3b29649156496f99cc0",
-    "inputHash": "50b5fe668c3e56e20c066185e3226bebfe7c0a9ba8269524091d0f794c738015",
-    "generatedAt": "2026-12-12T17:46:43.299Z"
+    "hash": "39370971a72539f69a856c7e3eb4e1e9abbf15ef4ccce5c8f95e324180d5a180",
+    "inputHash": "a4dd83a413e822007d6e9203faae295f337b09fa9781a2600c12e65e6c0c4514",
+    "generatedAt": "2026-12-14T07:33:02.508Z"
   },
   "projects:2024-multiverse-of-greatness-story-branching-with-llms:light": {
-    "hash": "4b0014b32ceca7ab2fe1106c6f49f542b400f196159a5953e06f084f54ff27f1",
-    "inputHash": "dbf81835e295b3a8930769135a0d3c7fe3c0efe0a06ee794029cf83ebb1fdc15",
-    "generatedAt": "2026-12-12T17:48:03.723Z"
+    "hash": "d65e888a3807cfc077b685407ed47ac1c82fef18de8641283bf4d953f98a8a4a",
+    "inputHash": "bc840411e7e20b00f3c712c7af9142fa989b9e914b6f51978bdc25fe7335e5d0",
+    "generatedAt": "2026-12-14T07:33:02.678Z"
   },
   "projects:2024-driving-assistant-for-simulator-based-assessment": {
-    "hash": "63d84d75de9597135f8e7238d4ae026d98c2f5603a8b5f5512521d827a11d33a",
-    "inputHash": "55dd0ceeffd84c48569e37312b6b2bee663acaf4883de8d04da8938ea012a5e8",
-    "generatedAt": "2026-12-12T17:46:43.440Z"
+    "hash": "f4feb2c771368dfc6dfc1ec69039f64861ed42ed433765f9c587840db1a1826a",
+    "inputHash": "a974af2236492921d4e4bd28024d97b833c939f16b8313add1d4d7f43176c775",
+    "generatedAt": "2026-12-14T07:33:02.850Z"
   },
   "projects:2024-driving-assistant-for-simulator-based-assessment:light": {
-    "hash": "f28befe82fb801331d25e982a13aed523c7d5043ee03bb481bfda9a6aa48ad0d",
-    "inputHash": "5014895e8734162c289fb6754a5c3bb218a8a729975b82e138e9d3b04ce3649a",
-    "generatedAt": "2026-12-12T17:48:03.870Z"
+    "hash": "07c0dcbf3fa883f91947fe4375b1684116b4b17166be01ba0d3897a46e95c7cb",
+    "inputHash": "7c2504d659c34d405417036d978986d95d1c3aed2faa51ad252b1a57d9649658",
+    "generatedAt": "2026-12-14T07:33:03.020Z"
   },
   "projects:2024-prompt-engineering-for-game-content-generation": {
-    "hash": "cf883c1469b64b556700634901d0cfc0cc9eb431cb7aa3dc7b96307609426b1c",
-    "inputHash": "200f122fc596b8f7115b742329c7d9b0f167279f650d66328805638d2f8df866",
-    "generatedAt": "2026-12-12T17:46:43.651Z"
+    "hash": "6bc715e7a04792d159dfb42d25d852f82326e207511e1129f72748c7ccd1bfba",
+    "inputHash": "801fc240445278eed0a70cab7f50c35ebbb06c626f2cd29f7e0d0a7d2de23fa4",
+    "generatedAt": "2026-12-14T07:33:03.181Z"
   },
   "projects:2024-prompt-engineering-for-game-content-generation:light": {
-    "hash": "2d6380a47d5009afa94643d9cedd0b6c556f12256b6145d8428227c458b76843",
-    "inputHash": "8d82d799cc78d9470a20dbb44d9082b76395daba20bb14322ec1d2eb5d7b3119",
-    "generatedAt": "2026-12-12T17:48:04.004Z"
+    "hash": "427dae5a3754d661968b8a34028e316c092fed00678f132cd5a2c5a4824d3839",
+    "inputHash": "de0e25349505703b15a6193febf72fef8a188218cb07da9430393816039da5e8",
+    "generatedAt": "2026-12-14T07:33:03.340Z"
   },
   "projects:2023-multi-modal-llm-anomaly-detection": {
-    "hash": "d4a12a16cb9280f1291345198490738982dc260b8d62e8ff0de8eaa2ff85099e",
-    "inputHash": "8ad024f560300261d09b78885dd385b1344dbcbd8b8759cc92e4ab41342298a6",
-    "generatedAt": "2026-12-12T17:46:43.789Z"
+    "hash": "ee318181616219065e84e0995cc1de6acc2eeeacff86b80866816ecd20c07492",
+    "inputHash": "6f2516189bf6fd060419307a81117cb7177d77af12043e60a64cb7a65f6b1185",
+    "generatedAt": "2026-12-14T07:33:03.513Z"
   },
   "projects:2023-multi-modal-llm-anomaly-detection:light": {
-    "hash": "ed8b9b454f243238f6882f5c916964515c997f0f0b0df6bb37b1533f156c1b34",
-    "inputHash": "dea04ed6678c2880061b5ef2a6df5ce3d221c6deedb14bc036db8f737288de9c",
-    "generatedAt": "2026-12-12T17:48:04.143Z"
+    "hash": "f5582b644ae67acea8b543be7bf0869a20f28cef9497b20d774658e781695696",
+    "inputHash": "3bae0bce3be88343b5f15a7265d3b8b527a87fdfdb06bfed5dc59e55564717d2",
+    "generatedAt": "2026-12-14T07:33:03.679Z"
   },
   "projects:2023-dashcam-driving-video-generation-with-carla": {
-    "hash": "13ef162786d2d03e5f9bb39d13ed991dca16f4487b94a98e3fb9562aafb7754a",
-    "inputHash": "b407c10f67bad78089a68f45b3acf029fc6b14890c9b7e26ea2696d6bfc3564a",
-    "generatedAt": "2026-12-12T17:46:43.927Z"
+    "hash": "279ee1cfed943132595fafffbead5cf1c4875eeed1dfc1705a37e11aa69773c0",
+    "inputHash": "91eccea6453eb7b117f730df1a47e1fecf9a90797d75e5be3e05f4c19d5e3d92",
+    "generatedAt": "2026-12-14T07:33:03.846Z"
   },
   "projects:2023-dashcam-driving-video-generation-with-carla:light": {
-    "hash": "ea6f5374e0ea832619bb600836bfb98a9d5dffdbddd5e90d3b2678a767dde046",
-    "inputHash": "e9cea7b4f68b423d111e29a4f64a4430ffaf8b71a81b9d21cb8dd950783aec50",
-    "generatedAt": "2026-12-12T17:48:04.281Z"
+    "hash": "26c0e3bc86ccb69c3aa85e60c48d8dadc7159717ec279e8110989046f92cdcb3",
+    "inputHash": "ae906a4f435e3040c8b2d917abf228fc3333a38d0dccf2c0153608c7074d1fb0",
+    "generatedAt": "2026-12-14T07:33:04.011Z"
   },
   "projects:2023-chatgpt4pcg-competition-platform": {
-    "hash": "170f491832ea337c5f7d7647bd96aaa038c881cd31ad95e1ec1ec0d600de18e0",
-    "inputHash": "149adea06daacf449b502cfc8e87f4c4c8335dedff70e7052deb053ae5821a77",
-    "generatedAt": "2026-12-12T17:46:44.072Z"
+    "hash": "6904f73005d65beed2aca573fb905826f1f74e05dd81c2fbe7df168b3478a624",
+    "inputHash": "ff5c8ee9e0bdbf2bca6cfb53665a1bba6b16054bbac5bdef0b97526496ada212",
+    "generatedAt": "2026-12-14T07:33:04.175Z"
   },
   "projects:2023-chatgpt4pcg-competition-platform:light": {
-    "hash": "b389cef3a85f762d3e1df5e8b70d5ecc7479d01932c1aedc9329dadd89b365ca",
-    "inputHash": "4e90c1d4ffe9d84eedceddc3d1dba0db0ea85889800b5675bd5bb1d9d926168d",
-    "generatedAt": "2026-12-12T17:48:04.418Z"
+    "hash": "fa2dcdff4bf3f7bbd8d82026421114c3cbfcc9fbaf784149334add59f7a785eb",
+    "inputHash": "83fa5993a3e9aa434ab8dadfe57d3e3b342fdecfd7fd32e70334b1813e73ce0c",
+    "generatedAt": "2026-12-14T07:33:04.335Z"
   },
   "projects:2022-ultra-ar-poster-showcase-platform": {
-    "hash": "a707a7f3cc4848e1203a4b1df26a2c0592225e210340cf097f1702f675c2c532",
-    "inputHash": "f41d44232c63272d8f90193c264dd7f1170b9ae1a8a8925992023ababef8435a",
-    "generatedAt": "2026-12-12T17:46:44.241Z"
+    "hash": "9e18d4016fd0bc4fa1a8eb5a0a43cb0519daa6cbc779d503409e9ef450ae7ddd",
+    "inputHash": "97fccd5dc26cd0adc316a1f4796748f60db06613807e393fa46340842af8fce6",
+    "generatedAt": "2026-12-14T07:33:04.498Z"
   },
   "projects:2022-ultra-ar-poster-showcase-platform:light": {
-    "hash": "0e19b4457e931de2669daa07438f4de545266e53d9a033bd77b8a774b63976be",
-    "inputHash": "a373ea33adf92c2360c82733ed55ddc9da873bf7d4803004be61de610a89b6c3",
-    "generatedAt": "2026-12-12T17:48:04.561Z"
+    "hash": "1570445462ebe4afd09794ad31066d5b0d8294b5a2ec55a17f4e63c0485e357d",
+    "inputHash": "a11ea995d50cb4bf56eb204915a858a298b08e603eb8f71e40aa540585d66ef5",
+    "generatedAt": "2026-12-14T07:33:04.661Z"
   },
   "projects:2022-thai-learning": {
-    "hash": "ba32a093d4f214f7b9cbbdca7257b6564c1f8d8bfa02729917f653f6334a0cae",
-    "inputHash": "5dda91689e0c6c286ef29cae1201fbc6060fa8b2a01bda93ce830b123cafc18e",
-    "generatedAt": "2026-12-12T17:46:44.384Z"
+    "hash": "4e56ad170759abe6d8cea0db7b6239bb8b8b92e7077ee3251e0c1ea34150a090",
+    "inputHash": "6508a213fa32ce72f3df7eb486b405efc8005d6df9dc2981a9cdb338be65166e",
+    "generatedAt": "2026-12-14T07:33:04.822Z"
   },
   "projects:2022-thai-learning:light": {
-    "hash": "54b10640ff66d5a62e0b8bd66a5ae21cd0003178b6dedea1db699154281cfc43",
-    "inputHash": "0b86278c9287adc643a98a54a7a157a2285bd5ec25721441b6a7a7320cc51c92",
-    "generatedAt": "2026-12-12T17:48:04.699Z"
+    "hash": "d46e084911a290980f71367eed89328ffb2823aa9aae34370f733cb44bb7a6a5",
+    "inputHash": "cb7f63e019226bf41aa7e68bafb07f7516da6b4432bd81792d5e026e337b6ac6",
+    "generatedAt": "2026-12-14T07:33:04.981Z"
   },
   "projects:2022-poster-showcase-websites": {
-    "hash": "1c3b5ac7c6ee7beb4f6b8885a105060dc53e8065c00467b488ca2c55b78f423a",
-    "inputHash": "3f5113e31690400640d03b307e0f1c7d3081c7e7b121fea468c18b954b399a59",
-    "generatedAt": "2026-12-12T17:46:44.527Z"
+    "hash": "106aa2ab2334b11aaf7b8b3f956457747f9f4995aa7ba31507489233b7212db7",
+    "inputHash": "181d47a162b66370621afb1a1d1a9aa71fcdf65cf6a3647b6818f4f3292a938d",
+    "generatedAt": "2026-12-14T07:33:05.146Z"
   },
   "projects:2022-poster-showcase-websites:light": {
-    "hash": "459e17a5b3939dd719c2cb1efd98d5515475c69adb964989c39147b15af35cec",
-    "inputHash": "1989447658e9a7fb281c119830d73d9be5a125591725d04e3364359ca72c7293",
-    "generatedAt": "2026-12-12T17:48:04.845Z"
+    "hash": "d7b06666ea48f43f87cc33b95b703f973746b6de85fa8d25fa1cbe8df38b5f3e",
+    "inputHash": "b7151af72bc8532221a19eea66fab0f8f9a808110f0654b7b314072d3569e64d",
+    "generatedAt": "2026-12-14T07:33:05.307Z"
   },
   "projects:2021-krathu-500": {
-    "hash": "b1cd3429bb63fb6cc1370fdee98d99f0f9d2a42313fa57ae9e301f9ff67c97ea",
-    "inputHash": "18cddbfae97dc758025b1f9183ab97a5b84c53a46a556aeac2f62d4d5f96b934",
-    "generatedAt": "2026-12-12T17:46:44.658Z"
+    "hash": "79b05fa8a533e963ceda3e1a53462962fa07992b9c927b316e58936ea10d63ac",
+    "inputHash": "784d7e9f2e20a3746b0b0896c4640cf13c9c95d8be8e68d5e87b13ff0a8561ea",
+    "generatedAt": "2026-12-14T07:33:05.469Z"
   },
   "projects:2021-krathu-500:light": {
-    "hash": "b0f7377e90bf830f499ab441334b0070ac0636676a3f80967614a60b57e2fbbd",
-    "inputHash": "86f338629335a2aa72e567e7aea2ad8c0f238812d67be3534578541838877c50",
-    "generatedAt": "2026-12-12T17:48:04.974Z"
+    "hash": "25f5614101d8cda7fad86281d6422965635f14c3c9539e65851b93c32e0c27f7",
+    "inputHash": "6e3212c65f0dcb495b2ec839eec244053b6b78ddfbb22a78d18043b66f0d603c",
+    "generatedAt": "2026-12-14T07:33:05.629Z"
   },
   "projects:2021-coeus-mind-map-generation-from-text": {
-    "hash": "d11c22216759bbd0348e183937f97ed4ca46ba14c4b58a78cac99031ec8b1a3c",
-    "inputHash": "0b2d601d1a8e9bfc722fb4f6d171e7fc26f4b46aebdacdfa9c6b10bee19fffd7",
-    "generatedAt": "2026-12-12T17:46:44.790Z"
+    "hash": "88d1918cbbd9a0814236270a58a4b886115bfbc457a4e7e0f90d07ad619ba9a4",
+    "inputHash": "9ed5b3b085d71f827c2bb62d26cdfd5577fc64a68b85b76604ba6b67073da1c3",
+    "generatedAt": "2026-12-14T07:33:05.795Z"
   },
   "projects:2021-coeus-mind-map-generation-from-text:light": {
-    "hash": "edb8c272f1cde1131ecb681462b59f0d072916c02abfd2733dc6928ec6ce647d",
-    "inputHash": "9d9aae4799b492d74a1e709e4d8aa95b7a30ac3d8f1742ac88a38466a7ba41aa",
-    "generatedAt": "2026-12-12T17:48:05.104Z"
+    "hash": "9d1b28ce0a906e595889da566db4c99555308871cec3f2c4f5a5fb0c71ad9d45",
+    "inputHash": "336798b2d8928b5d9037de518d561aab461c627fab0fa876da1a74fea0c538e1",
+    "generatedAt": "2026-12-14T07:33:05.960Z"
   },
   "projects:2021-zeus-interactive-physics-simulation": {
-    "hash": "a8a09cc05e98964abdbc4933e42c184bfe16cf73f5325e77cf186c196b85cb67",
-    "inputHash": "7e0e2f2fa932f2a56d26e6b334c894b156e685f88f15392bab78c8566e7c2d2d",
-    "generatedAt": "2026-12-12T17:46:44.926Z"
+    "hash": "37fa5643e1348df1aa17d3a63dde341e56c6ca68a573a18bf226256770f278e1",
+    "inputHash": "8d7da06cd4106bebc273c35bec05f60a05e0e38d6e515ec35c80fa117a1b4619",
+    "generatedAt": "2026-12-14T07:33:06.125Z"
   },
   "projects:2021-zeus-interactive-physics-simulation:light": {
-    "hash": "2dd33cf14f1b35647002ce8d7d8d6e04810d7509f0cc4f3bf38b5768dca4fb54",
-    "inputHash": "8392f512856c38f966ee0326518d4534fcbca5f58f8e3cd929a579f25ccb3f5a",
-    "generatedAt": "2026-12-12T17:48:05.240Z"
+    "hash": "3e626fbfd43d3c97918137906a2c7b2088012916f61a97f64bfa16c41781eeea",
+    "inputHash": "308bd758fe10618907157264ca269ace402a2e1295463e635d252b07248d813d",
+    "generatedAt": "2026-12-14T07:33:06.287Z"
   },
   "projects:2020-navi-event-companion-with-ar-guidance": {
-    "hash": "1612ba426769f34df1b16157a65c7fad62ac8e8c7b0ad777c184049436324867",
-    "inputHash": "de7f8769dd80356595d7114c05e825b07a3253db792db6a59c2444f48c44a368",
-    "generatedAt": "2026-12-12T17:46:45.061Z"
+    "hash": "9e62046a56317e8d491b0101c4384823177b72b34e395debcd10f9f32443d354",
+    "inputHash": "6fdc813d7ccc8e412216faf7c7798f5770c080b8228e96026e4f570d9357d9a4",
+    "generatedAt": "2026-12-14T07:33:06.458Z"
   },
   "projects:2020-navi-event-companion-with-ar-guidance:light": {
-    "hash": "da7728eb4f695d46c7d27b78f418872829528e32bb2297a6b57d9f231d8bff9a",
-    "inputHash": "cf52bfa5a8004606da746175f5eac57605cf0c1f27d950d27db841b3a2e6b2da",
-    "generatedAt": "2026-12-12T17:48:05.373Z"
+    "hash": "3158d550201924ad908366b33af84827cd5aeb7a71459440a38f445be685ca06",
+    "inputHash": "9ccb7781e4022f0f0a2225fa9d52f1f1ba7934b79ef4c5600713987588282b70",
+    "generatedAt": "2026-12-14T07:33:06.631Z"
   },
   "projects:2020-gdsc-gdgoc-lead-kmutt": {
-    "hash": "fd053eda8af6e48a32699537b0873e2275a9ae4abf4fe5476bf94de60c8c3a6b",
-    "inputHash": "68a33d0ee0028888fce5aab5787668fdaf5eca9cfd06c5d88642d93010209ff4",
-    "generatedAt": "2026-12-12T17:46:45.197Z"
+    "hash": "e4f340be497b12dd0ae3f2c6c51fd56e41b35c863229c4371cd30bacc9857d06",
+    "inputHash": "ddfb36fce023c9442699941c9516569cd79e8020425c58f089536bb6516908e2",
+    "generatedAt": "2026-12-14T07:33:06.790Z"
   },
   "projects:2020-gdsc-gdgoc-lead-kmutt:light": {
-    "hash": "a07de7898f3e4a1c4f8bae7563c192fa909db77d8c1b25f826243c38fe27e844",
-    "inputHash": "80f86575c1f4b8c0cbd2f44897ad4b6d286d81d42cc869b679f29dedd935751d",
-    "generatedAt": "2026-12-12T17:48:05.509Z"
+    "hash": "54a9f0fd0315b092a4e3fec3a4e8fce09f222e43a7f873b1e9822036c1d9057c",
+    "inputHash": "648b635d5f6a4e17f339747f5358431b5ebff65a8948db715ce0ff0a54068127",
+    "generatedAt": "2026-12-14T07:33:06.942Z"
   },
   "projects:2019-kmutt-covid-19-support-platform": {
-    "hash": "c08613b3bd97919a711cc24b197508f723763039eb493215f4e014cf6cd4c37c",
-    "inputHash": "b90b908006d60ffcf7e3b70732287ceedd30084fa5ccd0ecbcc5f4d8882efaaa",
-    "generatedAt": "2026-12-12T17:46:45.331Z"
+    "hash": "004dfc8ca4df96b0f9ffbf03c4708ec9a8743bd4de7b32ecd4c9043bf448709a",
+    "inputHash": "8405ffe6d54cd2e36f9a7e7647f0d060540b24d51290fc0c26b4d99b7c07fe56",
+    "generatedAt": "2026-12-14T07:33:07.103Z"
   },
   "projects:2019-kmutt-covid-19-support-platform:light": {
-    "hash": "9ede752a923a99f256e81705814bd510d74413f968df46dc817cc2396f40e3bf",
-    "inputHash": "0799de83a58348218371f89380660b004818abf519b424f48b32012d6ade528c",
-    "generatedAt": "2026-12-12T17:48:05.644Z"
+    "hash": "106609133af5903d9d9e55ee721163b03d25b8a2570ec187d9385e6833413277",
+    "inputHash": "a24b907cadc102e5d7474af92d511db6f37596fae703abbcb6ce47718081d320",
+    "generatedAt": "2026-12-14T07:33:07.262Z"
   },
   "projects:2019-travelaloha-agoda-clone": {
-    "hash": "fc72ba32aac68f7f5bbdb155d28b9bec21a9989f41bbf5ca15efc346d5523931",
-    "inputHash": "dbc5163db360a0e5b4111eac5706484b1fd1ffd86bbef6e0a3714d195d4f42e1",
-    "generatedAt": "2026-12-12T17:46:45.473Z"
+    "hash": "366c2d42b998c3a62560ba5040b56fcf850ed17d97c14a424b32e0bcd1c64d19",
+    "inputHash": "c48eb8f3ef827ae6b5dbab2314d0e325e5646e7d9d023d29fed31d05fd53d062",
+    "generatedAt": "2026-12-14T07:33:07.506Z"
   },
   "projects:2019-travelaloha-agoda-clone:light": {
-    "hash": "2a99e83db37edb3c3e706ed024d510430654ca6eddb15f28880454fbd20c76f6",
-    "inputHash": "47fea191382530336a27d679261eff8b7c6ed183df4de60abf8101a372f9710e",
-    "generatedAt": "2026-12-12T17:48:05.790Z"
+    "hash": "1c61fc867c971eb56d2c98f1d89fec17f0bc54d72cb7ef33f1832741f714b653",
+    "inputHash": "a86b361bcb1581620db5ebb9e113eb812536f8a2ff1ca08fcca9decbc2da31c8",
+    "generatedAt": "2026-12-14T07:33:07.667Z"
   },
   "projects:2019-junior-programmer-camp-xv": {
-    "hash": "da31ce5772e1fc2f7aa84b32762cdd26f756a801311a1d2646416e3319cc18df",
-    "inputHash": "b4783ac9daad15d913598adbcc4912453dc39ea87b6aedc24cace28bafc0df9a",
-    "generatedAt": "2026-12-12T17:46:45.630Z"
+    "hash": "8f77667a444db3db413453954c86105b980fd72d12255ae0301bc652f30908e4",
+    "inputHash": "a796815fbae9888bb76cb56590a3f5e65076cb87563c8c7a99569236ef4e06b8",
+    "generatedAt": "2026-12-14T07:33:07.834Z"
   },
   "projects:2019-junior-programmer-camp-xv:light": {
-    "hash": "3bffba171accac2fe683c53b1d78b39af9890540c55c80413360ba2c6cd78ff1",
-    "inputHash": "9c92200d0f0f221d9522b532c9673c91266366bdb47507a09406761e9c1b0ffb",
-    "generatedAt": "2026-12-12T17:48:05.977Z"
+    "hash": "feec17ef68553ffdc610ff2684bdbed4958b7a275c6e1b1d19897f6b4ebc44da",
+    "inputHash": "5f22bca7554e2d26ecab1d0ce506cd4e7f6cecf10fd21f68950e7aafe5bc1fd6",
+    "generatedAt": "2026-12-14T07:33:07.995Z"
   },
   "projects:2019-announce-message": {
-    "hash": "8e5d934b43800838f8d8525a780b1465cb0b3ca2de273bfb2fbfdc7dbcfbbb47",
-    "inputHash": "3537bd585aa5cd48daa861d683addf26b48a6a8b64180ea5bfff778828b90771",
-    "generatedAt": "2026-12-12T17:46:45.769Z"
+    "hash": "43fc0e1f92c6030230ce983dca750c649edcf981ee0815a44bcda18c31c230e4",
+    "inputHash": "bdde845a30644e7c3d8fcc82b7d201ba974fca8955b53eb1a95c13b05694be98",
+    "generatedAt": "2026-12-14T07:33:08.161Z"
   },
   "projects:2019-announce-message:light": {
-    "hash": "f463c4abebd551a0267634852160167f2b60c02beb0fd15a50d5b8956f0b32a0",
-    "inputHash": "0fcd693b4831790986da7e22e85dc23abd6b0cc724bbfc25ef2259bba04666e2",
-    "generatedAt": "2026-12-12T17:48:06.116Z"
+    "hash": "1b3f46c2d5a6dd745af9fc4d7583c0b5d9d346a088f72c31efa0f8e9b46f18d0",
+    "inputHash": "3ac407c682f910bc821cda222060ffde1f36338eab69d4da85507e7661f8f16b",
+    "generatedAt": "2026-12-14T07:33:08.325Z"
   },
   "projects:2019-sit-code-2019": {
-    "hash": "21333d1832dc80d3c1c71a1d32f26eedf8831e2d87314d00e0e953b748f1a23e",
-    "inputHash": "da77db9eea6571b332a6b0a3ab1305b3369ae2570777403ea902588639b6569f",
-    "generatedAt": "2026-12-12T17:46:45.900Z"
+    "hash": "53f1033e4a8dea7ee60ba65521073d20439373ea9b6f5fef973b2e7022d9d3ac",
+    "inputHash": "ce976609b0b225f83bd9da01b9d38bf4b183c30e56ad4f9b5e350d15e93c1692",
+    "generatedAt": "2026-12-14T07:33:08.497Z"
   },
   "projects:2019-sit-code-2019:light": {
-    "hash": "aa59c160540f1e736ffd08f1e97d75706e7c694ffb73be90585a604463895155",
-    "inputHash": "848212c7cc36f8c6994aad45480f5f69a7c31e6efc154d47966b2c05bff82b5f",
-    "generatedAt": "2026-12-12T17:48:06.253Z"
+    "hash": "249a7f09a8d2e566abd55bcae625656c8739e1e6e018e36ec5b4744ef3b33422",
+    "inputHash": "fc8a815964488d399c35c95d76c52cb5c5a626878adb20b929dd8e34c969a806",
+    "generatedAt": "2026-12-14T07:33:08.666Z"
   },
   "projects:2019-medu": {
-    "hash": "96d10661cf17df875ff299c2b98a60f456fff2f971bbf9f88196d25d41a8c62d",
-    "inputHash": "48e3aaea2dca59321805ec2b4209a22c502de3308186e454a8aecc75bb7f7ab6",
-    "generatedAt": "2026-12-12T17:46:46.036Z"
+    "hash": "6373a68d0aabd893a010e08276a2b8d1740367abcc1c758d65f0630eddece679",
+    "inputHash": "26807766119d6bcc280539e598efbde34b66695b9a93a64a0113cc609b45463e",
+    "generatedAt": "2026-12-14T07:33:08.831Z"
   },
   "projects:2019-medu:light": {
-    "hash": "7e56c4589b852624b10e74e2981d214339381eb5e962c439fbd38bf954638d03",
-    "inputHash": "7a1b71c9cc7d4e7fc92d19ee38d19b3de92c029e4bd5ea2559281e37a17b52b4",
-    "generatedAt": "2026-12-12T17:48:06.390Z"
+    "hash": "c0c439d813d0659ba41ca3815f47ac5412d3e6a1db5b3be91fe8fa633fb7f730",
+    "inputHash": "33912d256401ed8ed0b0cac1e7943f4177077c7d00fd7e406cfd81b16c8c747a",
+    "generatedAt": "2026-12-14T07:33:08.994Z"
   },
   "projects:2016-newshub": {
-    "hash": "c4ae7d3139afeff8b46dc85e9f838fe6474b92b4b71c1b6a59bba3516c234908",
-    "inputHash": "3d2ba4a89bce4ff8ace7b15ca81651e0896b617429317d211cf6de9e99e42478",
-    "generatedAt": "2026-12-12T17:46:46.193Z"
+    "hash": "b62414ce6110039f598a8e99954348482823b4e84e2e6e21e66cb04011310b83",
+    "inputHash": "4cd6c384fabd588ce3ffea26c01f1001ae019e58cbf00a45058f4041cc6c870f",
+    "generatedAt": "2026-12-14T07:33:09.165Z"
   },
   "projects:2016-newshub:light": {
-    "hash": "e1ac2ff0bba1aec137193a557b07149fa5b1dbd03e73cc543f58ed6049292290",
-    "inputHash": "443eb351ff1791ef035767befdc0d879d5122817093a568f413898123697acdc",
-    "generatedAt": "2026-12-12T17:48:06.547Z"
+    "hash": "3adc0e368e78372c42365be4afcb602d48baadad84c86b08f6be6317896e180d",
+    "inputHash": "7cf81dcdd6c8ca712c021a1030cc8fc904a0e5f7f89acb80451e4b9524e36571",
+    "generatedAt": "2026-12-14T07:33:09.336Z"
   },
   "publications:2026-changing-the-script-is-not-recovering-the-answer-donor-content-controls-for-multilingual-ocr-vqa": {
     "hash": "7da5f8949b0dba2ecf241d5443be58609ac36141d979e45787d488bb25c4a86d",

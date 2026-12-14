@@ -3,6 +3,13 @@ import { tagHues, topicHue } from '../src/lib/tag-hues.ts';
 
 // Each motif is centered on the origin, with a roughly 100-unit footprint.
 const motifs = {
+  flask:
+    '<path d="M-19-45H19M-12-45V-8L-42 32Q-48 43-34 43H34Q48 43 42 32L12-8V-45M-28 14Q-16 5 0 14T28 14"/><circle cx="-8" cy="27" r="3"/>',
+  rocket:
+    '<path d="M-25 7Q-5-42 45-45Q42 5-7 25ZM-19-5L-41 0L-49 19L-21 12M5 19L0 41L-19 49L-12 21M-23 24L-40 41"/><circle cx="17" cy="-17" r="10"/>',
+  people:
+    '<circle cy="-19" r="16"/><path d="M-26 36Q-26 6 0 6T26 36ZM-33-27A12 12 0 0 0-33-3M33-27A12 12 0 0 1 33-3M-32 9Q-52 9-52 31H-40M32 9Q52 9 52 31H40"/>',
+  flag: '<path d="M-29 44V-39Q-10-51 8-40T44-40V6Q26 18 8 6T-29 6M-45 44H-13"/>',
   film: '<rect x="-48" y="-32" width="96" height="64" rx="6"/><path d="M-30-32V32M30-32V32M-48-11H-30M-48 11H-30M30-11H48M30 11H48M-8-13L14 0-8 13Z"/>',
   quill: '<path d="M-43 43L23-23M-28 28Q-43-42 44-44Q46-13 30 4L8 7 16 16Q-1 31-28 28Z"/>',
   gem: '<path d="M-50-14L-25-38H25L50-14 0 43ZM-50-14H50M-25-38L-15-14 0 43 15-14 25-38M-15-14L0-38 15-14"/>',
@@ -87,15 +94,55 @@ function motifColor(topic: string, L: number) {
   );
 }
 
+const projectMotifs: Record<string, Motif[]> = {
+  research: ['flask', 'constellation', 'orbit', 'focus'],
+  'side project': ['circuit', 'cube', 'pulse', 'cursor'],
+  initiative: ['rocket', 'widget', 'cube', 'layers'],
+  'open source': ['branch', 'code', 'braces', 'circuit'],
+  tutorial: ['pages', 'cursor', 'code', 'quill'],
+  extracurricular: ['flag', 'widget', 'people', 'cursor'],
+  'senior project': ['branch', 'pages', 'layers', 'focus'],
+  'group project': ['people', 'cube', 'branch', 'focus'],
+  leadership: ['compass', 'flag', 'people', 'constellation'],
+  'class project': ['pages', 'braces', 'widget', 'layers'],
+  freelance: ['gem', 'cursor', 'widget', 'pulse'],
+};
+
+export function projectDecoration(
+  key: string,
+  type: string | undefined,
+  tags: readonly string[],
+  light: boolean
+) {
+  const category = type?.trim().toLowerCase() || 'project';
+  const shapes = Object.hasOwn(projectMotifs, category)
+    ? projectMotifs[category]!
+    : (['cube', 'layers', 'code', 'circuit'] as const);
+  const grid = `<pattern id="project-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="${light ? '#637ce3' : '#aacaff'}" stroke-width="2"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#project-grid)" opacity=".09"/>`;
+  return grid + decoration(key, [...tags, category], light, shapes);
+}
+
 export function blogDecoration(key: string, tags: readonly string[], light: boolean) {
+  return decoration(key, tags, light);
+}
+
+function decoration(
+  key: string,
+  tags: readonly string[],
+  light: boolean,
+  projectShapes?: readonly Motif[]
+) {
   const topics = dedupeTags(tags)
     .map(tag => tag.toLowerCase())
     .sort();
   const seed = JSON.stringify([key, topics]);
   const random = (slot: string) => hashToUint32(slot + seed) / 2 ** 32;
-  const pool = [
-    ...new Set(topics.flatMap(tag => (Object.hasOwn(families, tag) ? families[tag]! : []))),
-  ];
+  const pool = projectShapes
+    ? [...projectShapes]
+    : [...new Set(topics.flatMap(tag => (Object.hasOwn(families, tag) ? families[tag]! : [])))];
   if (!pool.length) pool.push('compass', 'layers', 'orbit', 'constellation');
   const colors = topics.map(topic => motifColor(topic, light ? 0.49 : 0.8));
   // Give each tag its own patch of sky instead of averaging complementary hues.
@@ -114,16 +161,23 @@ export function blogDecoration(key: string, tags: readonly string[], light: bool
     </radialGradient><rect width="1200" height="630" fill="url(#tag-glow-${i})"/>`;
   });
   // Keep the subject and the upper-right badge clear, even at thumbnail size.
-  const slots = [
-    [145, 165],
-    [112, 375],
-    [187, 507],
-    [244, 85, true],
-    [844, 58, true],
-    [1075, 265],
-    [1064, 468],
-    [933, 552, true],
-  ] as const;
+  const slots = projectShapes
+    ? ([
+        [170, 183, false],
+        [141, 431, false],
+        [1053, 216, false],
+        [1070, 474, false],
+      ] as const)
+    : ([
+        [145, 165],
+        [112, 375],
+        [187, 507],
+        [244, 85, true],
+        [844, 58, true],
+        [1075, 265],
+        [1064, 468],
+        [933, 552, true],
+      ] as const);
   const choices = [...pool];
   if (!colors.length) colors.push(light ? '#2857ad' : '#88bbff');
   let nextColor = Math.floor(random('color') * colors.length);
@@ -132,7 +186,7 @@ export function blogDecoration(key: string, tags: readonly string[], light: bool
     const motif = small
       ? 'spark'
       : choices.splice(Math.floor(random('shape' + i) * choices.length), 1)[0]!;
-    const scale = (small ? 0.32 : 0.7) + random('scale' + i) * 0.33;
+    const scale = (projectShapes ? 0.58 : small ? 0.32 : 0.7) + random('scale' + i) * 0.33;
     const angle = Math.round(random('angle' + i) * 34 - 17);
     const color = small ? (light ? '#da8615' : '#ffc663') : colors[nextColor++ % colors.length];
     const dx = Math.round(x + random('x' + i) * 64 - 32);
@@ -145,5 +199,5 @@ export function blogDecoration(key: string, tags: readonly string[], light: bool
     <stop offset="0.64" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </radialGradient><mask id="tag-mask"><rect width="1200" height="630" fill="url(#tag-edge)"/></mask>`;
-  return `${edge}<g mask="url(#tag-mask)">${glows.join('')}</g><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${marks.join('')}</g>`;
+  return `${edge}<g mask="url(#tag-mask)">${glows.join('')}</g><g fill="none" stroke-width="${projectShapes ? 5 : 4}" stroke-linecap="round" stroke-linejoin="round">${marks.join('')}</g>`;
 }
