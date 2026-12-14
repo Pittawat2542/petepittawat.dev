@@ -12,6 +12,9 @@ main:has(> .listing-horizon) {
   --grain: url('../../assets/summit/writing.svg');
   --horizon-x: 64%;
 }
+.page-theme--blog .listing-horizon {
+  --horizon-ink: var(--color-star-gold);
+}
 .page-theme--projects main:has(> .listing-horizon) {
   --horizon-ink: var(--color-accent-mint);
   --grain: url('../../assets/summit/work.svg');
