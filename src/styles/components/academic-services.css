@@ -119,3 +119,12 @@
     grid-area: 1/2;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .academic-services__entry {
+    transition:
+      color var(--motion-duration-fast) var(--motion-spring-settle),
+      border-color var(--motion-duration-fast) var(--motion-spring-settle),
+      background-color var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+}
