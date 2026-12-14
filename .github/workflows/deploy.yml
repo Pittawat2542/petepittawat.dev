@@ -31,12 +31,16 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run format:check
-      - run: pnpm exec eslint .
-      - run: pnpm run test:content
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Check formatting, lint and content while installing Chromium
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium &
+          install_pid=$!
+          pnpm run format:check
+          pnpm exec eslint .
+          pnpm run test:content
+          wait "$install_pid"
       # Build runs astro check and generates the types used by tsc.
-      - run: pnpm run build
+      - uses: ./.github/actions/build-site
       - run: pnpm run type-check
       - run: pnpm run test:browser
       - if: failure()

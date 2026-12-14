@@ -414,6 +414,8 @@ Node Version: 26.13.1 or higher
 
 - Pull requests, pushes to `main`, and manual runs share the Site quality workflow.
 - CI reads Node from `.nvmrc` and pnpm from `package.json`.
+- Site quality and regression jobs reuse localized blog previews on an exact cache hit. The [build action](.github/actions/build-site/action.yml) still runs the generator, asset validation, Astro checks and performance audit. Bump the cache key prefix to force a cold run.
+- Visual comparisons build the baseline and any reviewed revisions independently of the candidate cache.
 - Pushes and manual runs on `main` deploy the same `dist/` that passed the browser tests.
 - `public/CNAME` preserves the custom domain configuration during deployment
 

@@ -9,6 +9,9 @@ on:
         type: string
 permissions:
   contents: read
+concurrency:
+  group: regression-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   regression:
     runs-on: ubuntu-latest
@@ -23,32 +26,26 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-          path: candidate
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version-file: candidate/.nvmrc
+          node-version-file: .nvmrc
       - uses: pnpm/action-setup@v6.1.1
         with:
-          package_json_file: candidate/package.json
+          cache: true
       - run: pnpm install --frozen-lockfile
-        working-directory: candidate
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
-        working-directory: candidate
+      - if: matrix.suite != 'smoke'
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - if: matrix.suite == 'smoke'
+        run: pnpm exec playwright install --with-deps --only-shell chromium firefox webkit
       - if: matrix.suite == 'library'
-        working-directory: candidate
         run: pnpm docs:test
       - if: matrix.suite != 'library'
-        working-directory: candidate
-        run: pnpm run build
+        uses: ./.github/actions/build-site
       - if: matrix.suite == 'smoke'
-        working-directory: candidate
-        run: |
-          pnpm exec playwright install --with-deps firefox webkit
-          node scripts/browser/smoke.mjs
+        run: node scripts/browser/smoke.mjs
       - name: Resolve baseline and reviewed token migration
         id: visual
         if: matrix.suite == 'visual'
-        working-directory: candidate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
         run: |
@@ -66,10 +63,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ steps.visual.outputs.base }}
-          path: baseline
+          path: output/baseline
       - name: Build original baseline
         if: matrix.suite == 'visual'
-        working-directory: baseline
+        working-directory: output/baseline
         env:
           BASE_SHA: ${{ steps.visual.outputs.base }}
         run: |
@@ -88,10 +85,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ steps.visual.outputs.reviewed }}
-          path: reviewed
+          path: output/reviewed
       - name: Build immutable reviewed reference
         if: steps.visual.outputs.reviewed != ''
-        working-directory: reviewed
+        working-directory: output/reviewed
         env:
           REVIEWED_SHA: ${{ steps.visual.outputs.reviewed }}
         run: |
@@ -103,10 +100,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ steps.visual.outputs.warning }}
-          path: warning
+          path: output/warning
       - name: Build immutable warning reference
         if: steps.visual.outputs.warning != ''
-        working-directory: warning
+        working-directory: output/warning
         env:
           WARNING_SHA: ${{ steps.visual.outputs.warning }}
         run: |
@@ -115,23 +112,22 @@ jobs:
           pnpm run build
       - name: Compare all visual scenarios
         if: matrix.suite == 'visual'
-        working-directory: candidate
         env:
           BASE_SHA: ${{ steps.visual.outputs.base }}
           WARNING_SHA: ${{ steps.visual.outputs.warning }}
           REVIEWED_SHA: ${{ steps.visual.outputs.reviewed }}
         run: |
-          if [[ -n "$WARNING_SHA" ]]; then export WARNING_DIST=../warning/dist; fi
-          if [[ -n "$REVIEWED_SHA" ]]; then export REVIEWED_DIST=../reviewed/dist; fi
-          node scripts/browser/compare.mjs ../baseline/dist dist
+          if [[ -n "$WARNING_SHA" ]]; then export WARNING_DIST=output/warning/dist; fi
+          if [[ -n "$REVIEWED_SHA" ]]; then export REVIEWED_DIST=output/reviewed/dist; fi
+          node scripts/browser/compare.mjs output/baseline/dist dist
       - if: always() && matrix.suite == 'visual'
         uses: actions/upload-artifact@v4
         with:
           name: visual-comparisons
-          path: candidate/output/playwright/compare/
+          path: output/playwright/compare/
       - if: failure() && matrix.suite == 'library'
         uses: actions/upload-artifact@v4
         with:
           name: library-traces
-          path: candidate/output/playwright/traces/
+          path: output/playwright/traces/
           if-no-files-found: ignore

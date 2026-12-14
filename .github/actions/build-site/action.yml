@@ -1,0 +1,22 @@
+name: Build candidate site
+description: Reuse generated social previews and run all production build checks
+runs:
+  using: composite
+  steps:
+    # Exact matches only. A removed post must not leave a cached file in dist.
+    # The generator still checks each input hash and validates image dimensions.
+    - uses: actions/cache@v4
+      with:
+        path: |
+          public/og/blog/en
+          public/og/blog/th
+          public/og/manifest.json
+        key: >-
+          og-v1-${{ runner.os }}-${{ runner.arch }}-${{
+            hashFiles('.nvmrc', 'pnpm-lock.yaml', 'public/og/**', 'public/favicon.svg',
+            'src/content/blog/**', 'src/styles/brand.css', 'src/styles/tokens.css',
+            'src/components/ui/core/tag.css', 'scripts/blog-og.*', 'scripts/generate-og.ts',
+            'scripts/content-image.ts', 'scripts/asset-manifest.ts', 'scripts/read-illustration.ts',
+            'src/lib/constants.ts', 'src/lib/utils.ts', 'src/lib/tag-hues.ts', 'src/lib/blog-cover/**') }}
+    - run: pnpm run build
+      shell: bash
