@@ -82,7 +82,7 @@ Run `pnpm generate-favicons` with ImageMagick installed to rebuild the browser a
 
 - Browsers use `favicon.svg` or the 16, 32, 48 and 64 px images bundled in `favicon.ico`. Safari uses `safari-pinned-tab.svg` as its mask.
 - Apple devices use `apple-touch-icon.png` at 180 px. The manifest references the 192 and 512 px Android icons.
-- `browserconfig.xml` and `BaseHead.astro` reference the Microsoft tiles.
+- Astro generates `/site.webmanifest` and `/browserconfig.xml` from the same `--pittawat-blue` as `BaseHead.astro`. The icon script only generates artwork.
 
 ## `update-dependencies.mjs`
 

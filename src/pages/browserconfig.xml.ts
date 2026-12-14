@@ -1,4 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+import { brandColor } from '@/data/site/brand';
+
+export function GET() {
+  return new Response(
+    `<?xml version="1.0" encoding="utf-8"?>
 <browserconfig>
     <msapplication>
         <tile>
@@ -6,7 +10,11 @@
             <square150x150logo src="/mstile-150x150.png"/>
             <square310x310logo src="/mstile-310x310.png"/>
             <wide310x150logo src="/mstile-310x150.png"/>
-            <TileColor>#2c61ce</TileColor>
+            <TileColor>${brandColor}</TileColor>
         </tile>
     </msapplication>
 </browserconfig>
+`,
+    { headers: { 'Content-Type': 'application/xml; charset=utf-8' } }
+  );
+}

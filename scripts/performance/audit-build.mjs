@@ -1,3 +1,4 @@
+import { readBrandColor } from '../../src/lib/brand-color.ts';
 import { checkInternalLinks } from './internal-links.mjs';
 import assert from 'node:assert/strict';
 import { blogCardSources } from '../asset-manifest.ts';
@@ -9,6 +10,21 @@ import { gzipSync } from 'node:zlib';
 import { validateRss, validateSearchAnchors } from './validate-build-content.mjs';
 
 const root = resolve(process.argv[2] ?? 'dist');
+const blue = readBrandColor(
+  await readFile(new URL('../../src/styles/brand.css', import.meta.url), 'utf8')
+);
+const manifest = JSON.parse(await readFile(join(root, 'site.webmanifest'), 'utf8'));
+assert.equal(manifest.theme_color, blue);
+assert.equal(manifest.background_color, blue);
+assert.ok(
+  (await readFile(join(root, 'browserconfig.xml'), 'utf8')).includes(
+    `<TileColor>${blue}</TileColor>`
+  )
+);
+const home = await readFile(join(root, 'index.html'), 'utf8');
+for (const name of ['theme-color', 'msapplication-TileColor']) {
+  assert.ok(home.includes(`name="${name}" content="${blue}"`), name);
+}
 const routes = ['blog', 'projects', 'publications', 'talks', 'tags/ai'];
 const report = [];
 const coverReport = [];

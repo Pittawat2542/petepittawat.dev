@@ -13,6 +13,7 @@ import '@fontsource/krub/600.css';
 // Editorial subtitles throughout the site use the regular serif face.
 import '@fontsource/noto-serif/400.css';
 import '@fontsource/noto-serif-thai/400.css';
+import { brandColor } from '@/data/site/brand';
 import { SITE_CONFIG } from '@/lib/constants';
 import { getAuthorProfiles } from '@/lib/blog-post-schema';
 
@@ -29,7 +30,6 @@ interface Props {
 
 const errorPage = Astro.response.status === 404 || Astro.url.pathname === '/404/';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const brandColor = '#2c61ce';
 const {
   title,
   description,
