@@ -38,7 +38,46 @@
 }
 
 .editorial-listing__empty {
-  padding: var(--inset-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) max(6%, var(--inset-card));
+  background-image: radial-gradient(
+    ellipse 45% 95% at var(--scope-position, 17% 50%),
+    color-mix(in oklab, var(--color-accent-violet) 14%, transparent),
+    transparent
+  );
+}
+
+.archive-telescope {
+  width: min(25%, 14rem);
+  flex: none;
+  color: var(--color-accent-violet);
+}
+
+.editorial-listing__empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 45rem) {
+  .editorial-listing__empty {
+    --scope-position: 50% 0%;
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+    padding: var(--space-6) var(--inset-card);
+  }
+
+  .archive-telescope {
+    width: 9rem;
+  }
+
+  .editorial-listing__empty-actions {
+    justify-content: center;
+  }
 }
 
 .editorial-listing__empty-title {

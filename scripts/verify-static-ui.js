@@ -197,6 +197,20 @@ export default async function verifyStaticUi(page) {
     );
     await page.keyboard.press('Escape');
   });
+  await check('empty results can broaden the year without losing the search', async () => {
+    await page.goto(`${origin}/blog/?lang=en&q=flutter&year=1900&sort=oldest`);
+    const action = page.locator('[data-all-years]');
+    await action.waitFor();
+    const expected = parseInt(await page.locator('[data-year-count]').innerText(), 10);
+    await action.click();
+    const params = new URL(page.url()).searchParams;
+    assert(!params.has('year'), 'year filter remained active');
+    assert(params.get('q') === 'flutter' && params.get('sort') === 'oldest', 'lost query or sort');
+    assert(
+      (await page.locator('[data-listing-item]:not([hidden])').count()) === expected,
+      'year suggestion did not match the restored result count'
+    );
+  });
   await check('listing filtering, sorting, tags, and URL state survive reload', async () => {
     await page.goto(`${origin}/projects/`);
     const input = page.locator('[data-listing-query] input');

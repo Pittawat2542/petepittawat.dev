@@ -38,6 +38,11 @@ function initListing(root: HTMLElement) {
     requiredData(root, 'kind')
   );
   requiredElement(root, '[data-reset-results]').addEventListener('click', filters.clearAll);
+  requiredElement(root, '[data-all-years]').addEventListener('click', () => {
+    delete state.filters['year'];
+    render();
+    requiredElement(toolbar, '[data-listing-query] input').focus();
+  });
   const details = blog ? undefined : createDetails(root);
   const language = blog
     ? createLocaleController(root, content, state, swapped => {

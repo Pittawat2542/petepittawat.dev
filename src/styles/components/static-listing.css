@@ -3,7 +3,6 @@
 }
 [data-listing-empty] {
   margin-top: var(--space-6);
-  text-align: center;
 }
 @media (scripting: none) {
   [data-listing-toolbar] {

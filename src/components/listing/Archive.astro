@@ -4,6 +4,8 @@ import '@/styles/components/page-intro.css';
 import Card from '@/components/ui/cards/Card';
 import Sketch from '@/components/sections/summit/Sketch.astro';
 import type { ListingKind } from '@/lib/collection-listing';
+import { ArrowRight } from 'lucide-react';
+import Telescope from './Telescope.astro';
 import ArchiveToolbar from './ArchiveToolbar';
 import '@/styles/components/editorial-listing.css';
 import '@/styles/components/static-listing.css';
@@ -17,18 +19,8 @@ interface Props {
   localeUrl?: string;
   placeholder: string;
   emptyTitle: string;
-  emptyCopy: string;
 }
-const {
-  items,
-  kind,
-  fields,
-  initialTags = [],
-  localeUrl,
-  placeholder,
-  emptyTitle,
-  emptyCopy,
-} = Astro.props;
+const { items, kind, fields, initialTags = [], localeUrl, placeholder, emptyTitle } = Astro.props;
 const motifs = {
   blog: 'writing',
   projects: 'work',
@@ -80,11 +72,22 @@ const initialCount = selectListing(items, readListingState(Astro.url, initialTag
       className="editorial-listing__empty"
       role="status"
     >
-      <h2 class="editorial-listing__empty-title">{emptyTitle}</h2>
-      <p class="editorial-listing__empty-copy">{emptyCopy}</p>
-      <Button type="button" className="mt-4" variant="subtle" data-reset-results>
-        Clear search and filters
-      </Button>
+      <Telescope />
+      <div>
+        <h2 class="editorial-listing__empty-title">{emptyTitle}</h2>
+        <p class="editorial-listing__empty-copy" data-empty-copy>
+          Try a different keyword or remove a filter.
+        </p>
+        <p class="editorial-listing__empty-copy" data-year-count hidden></p>
+        <div class="editorial-listing__empty-actions">
+          <Button type="button" data-all-years hidden>
+            <span>Search all years</span> <ArrowRight size={16} aria-hidden="true" />
+          </Button>
+          <Button type="button" data-reset-results>
+            Clear search and filters
+          </Button>
+        </div>
+      </div>
     </Card>
   </div>
 </section>
