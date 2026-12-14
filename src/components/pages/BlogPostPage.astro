@@ -5,12 +5,10 @@ import BlogPost from '@/layouts/BlogPost.astro';
 import type { SuggestedReadingResult } from '@/lib/blog-recommendations';
 import {
   type BlogPostLanguageState,
-  getBlogTranslationKey,
   getBlogPostDestination,
   getBlogPostPath,
   getBlogPostRouteSlug,
 } from '@/lib/blog-translations';
-import { blogIllustration } from '@/lib/blog-illustration';
 import { estimateReadingMetrics } from '@/lib/reading-time';
 
 interface Props {
@@ -21,7 +19,6 @@ interface Props {
 
 const { post, languageState, suggestions } = Astro.props as Props;
 const { Content, headings } = await render(post);
-const illustration = blogIllustration(getBlogTranslationKey(post));
 const metrics = post.data.externalUrl ? {} : estimateReadingMetrics(post.body ?? '');
 
 const alternateLanguages = languageState.alternate
@@ -39,7 +36,6 @@ const alternateLanguages = languageState.alternate
   languageState={languageState}
   alternateLanguages={alternateLanguages}
 >
-  {illustration && <img class="story-art" src={illustration} width="800" height="560" alt="" />}
   {post.data.externalUrl && (
     <p>
       <a href={getBlogPostDestination(post)}>
@@ -55,13 +51,3 @@ const alternateLanguages = languageState.alternate
     <RelatedPosts {suggestions} lang={post.data.lang} />
   </Fragment>
 </BlogPost>
-
-<style>
-  img.story-art {
-    display: block;
-    width: min(100%, 35rem);
-    height: auto;
-    margin: 0 auto var(--space-8);
-    background: radial-gradient(ellipse closest-side, var(--story-glow), transparent);
-  }
-</style>

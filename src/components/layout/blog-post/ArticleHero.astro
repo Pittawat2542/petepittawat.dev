@@ -4,6 +4,7 @@ import { Button, buttonVariants } from '@/components/ui/navigation/Button';
 import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
 import { Tag } from '@/components/ui/core/Tag';
 import FormattedDate from '@/components/content/FormattedDate';
+import { blogIllustration } from '@/lib/blog-illustration';
 import { SITE_CONFIG } from '@/lib/constants';
 import { slugifyTag } from '@/lib/slug';
 import {
@@ -24,6 +25,7 @@ interface Props {
 }
 const { title, lead, languageState, tags, pubDate, readingTimeMin } = Astro.props;
 const { lang } = languageState.current.data;
+const illustration = blogIllustration(languageState.key);
 const th = lang === 'th';
 const t = useTranslations(lang);
 const split = title.indexOf(': ');
@@ -63,7 +65,14 @@ const { availability } = languageState;
         </a>
       ))}
     </div>
-    <img class="orbit-art" src={atlas} alt="" width="440" height="350" fetchpriority="high" />
+    <img
+      class:list={['orbit-art', { 'story-art': illustration }]}
+      src={illustration ?? atlas}
+      alt=""
+      width={illustration ? 800 : 440}
+      height={illustration ? 560 : 350}
+      fetchpriority="high"
+    />
     <h1 class="article-hero__title">
       {split > 0 ? (
         <>
@@ -138,6 +147,9 @@ const { availability } = languageState;
     width: 100%;
     height: auto;
     align-self: center;
+  }
+  .story-art {
+    background: radial-gradient(ellipse closest-side, var(--story-glow), transparent);
   }
   .article-intro > :not(img) {
     grid-column: 1;
