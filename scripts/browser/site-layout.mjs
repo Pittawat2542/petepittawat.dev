@@ -323,7 +323,7 @@ test('About sky pauses across sections and honors changes to reduced motion', as
   assert.ok((await running()) > 0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('.sky-toggle').first().waitFor({ state: 'hidden' });
-  assert.ok(await moon.isDisabled());
+  await page.waitForFunction(() => document.querySelector('.moonwalk').disabled);
   assert.equal(await running(), 0);
 });
 

@@ -194,8 +194,22 @@ test('Utility footer peeks on hover and honors keyboard and motion preferences',
   const animation = () => logo.evaluate(el => getComputedStyle(el, '::before').animationName);
   await logo.hover();
   assert.match(await animation(), /browline-peek/);
-  await top.click();
-  assert.ok(await top.locator('svg').evaluate(el => el.getAnimations().length > 0));
+  // The arrow animation lasts 240 ms. Sample it in the click event before
+  // Playwright returns from the scroll action on a busy runner.
+  const [animated] = await Promise.all([
+    top.evaluate(
+      el =>
+        new Promise(resolve => {
+          el.addEventListener(
+            'click',
+            () => resolve(el.querySelector('svg').getAnimations().length > 0),
+            { once: true }
+          );
+        })
+    ),
+    top.click(),
+  ]);
+  assert.ok(animated);
   await page.waitForFunction(() => scrollY === 0);
   await top.scrollIntoViewIfNeeded();
   await top.press('Enter');

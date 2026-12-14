@@ -1,6 +1,15 @@
 export default async function verifyReviewUi(page) {
   const origin = new URL(page.url()).origin;
   const failures = [];
+  // Popup requests belong to the browser context, not the opener page.
+  const externalNavigation = url => url.origin !== origin;
+  await page
+    .context()
+    .route(externalNavigation, route =>
+      route.request().isNavigationRequest()
+        ? route.fulfill({ contentType: 'text/html', body: '<title>External destination</title>' })
+        : route.fallback()
+    );
   const matchesDestination = href => {
     const expected = new URL(href, origin);
     const normalize = path => path.replace(/\/$/, '');

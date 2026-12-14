@@ -241,3 +241,58 @@ test('search failure uses the shared warning foreground and tint in both themes'
     assert.deepEqual(actual, expected);
   }
 });
+
+test('invalid Thai fragments keep English cards and allow retry', async t => {
+  const page = await open(t, '/blog/?lang=en');
+  const cards = page.locator('[data-listing-item]');
+  const initial = await cards.count();
+  const src = await page.locator('[data-locale-url]').getAttribute('data-locale-url');
+  let attempt = 0;
+  await page.route(src, route => {
+    const fragments = [
+      '<main>Fallback</main>',
+      '<ul data-featured-list></ul><ul data-grid-list><li data-listing-item data-meta="{}"></li></ul>',
+    ];
+    const body = fragments[attempt++];
+    return body ? route.fulfill({ contentType: 'text/html', body }) : route.continue();
+  });
+  await page.locator('button[data-locale=th]').press('Enter');
+  const retry = page.getByRole('button', { name: 'Retry', exact: true });
+  for (let i = 0; i < 2; i++) {
+    await retry.waitFor();
+    assert.equal(await cards.count(), initial);
+    assert.equal(await page.locator('[data-locale=en]').getAttribute('aria-pressed'), 'true');
+    await retry.click();
+  }
+  await page.locator('button[data-locale=th][aria-pressed=true]').waitFor();
+  assert.ok((await cards.count()) > 0);
+});
+
+test('conflicting archive hash canonicalizes the recovered filters', async t => {
+  const page = await open(t, '/projects/');
+  const id = await page.locator('[data-listing-item]').first().getAttribute('id');
+  await page.goto('/projects/?q=no-match-xyz#' + id);
+  await page.waitForURL(url => !url.search && url.hash === '#' + id);
+  await page.reload();
+  assert.equal(await page.locator('[data-listing-query] input').inputValue(), '');
+  assert.ok(await page.locator('#' + id).isVisible());
+});
+
+test('search on a Thai article keeps English instructions and native editing keys', async t => {
+  const page = await open(t, '/th/blog/the-common-language-of-knowledge/');
+  await page.keyboard.press('Control+k');
+  const input = page.getByRole('combobox', { name: 'Universal search' });
+  await input.fill('AI');
+  await page.locator('.search-result').first().waitFor();
+  assert.equal(await input.evaluate(el => el.closest('[lang]').lang), 'en');
+  await input.press('Home');
+  assert.equal(await input.evaluate(el => el.selectionStart), 0);
+  await input.press('Shift+End');
+  assert.equal(await input.evaluate(el => el.selectionEnd - el.selectionStart), 2);
+  await input.press('ArrowDown');
+  await input.press('End');
+  assert.equal(
+    await input.getAttribute('aria-activedescendant'),
+    await page.getByRole('row').last().getAttribute('id')
+  );
+});

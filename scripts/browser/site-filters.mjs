@@ -425,7 +425,7 @@ test('failed hover stays silent and the first click retries', async t => {
   await page.route(src, route => route.fulfill({ status: 503 }), { times: 1 });
   const failed = page.waitForResponse(src);
   await card.locator('.card-art').hover();
-  await (await failed).finished();
+  assert.equal((await failed).status(), 503);
   assert.equal(await card.locator('[data-details-error]').count(), 0);
   await card.locator('[data-details-trigger]').click();
   await page.locator('[data-listing-dialog]').waitFor();
@@ -508,4 +508,34 @@ test('Data Saver leaves touch details on demand', async t => {
   await trigger.tap();
   await page.locator('[data-listing-dialog]').waitFor();
   assert.equal(requests, 1);
+});
+
+test('a second details selection supersedes a slow first response', async t => {
+  const page = await open(t, '/projects/');
+  const cards = page.locator('[data-listing-item]');
+  const first = cards.first().locator('[data-details-trigger]');
+  const second = cards.nth(1).locator('[data-details-trigger]');
+  const src = await cards.first().locator('template').getAttribute('data-details-src');
+  const held = Promise.withResolvers();
+  await page.route(src, async route => {
+    await held.promise;
+    await route.continue();
+  });
+  try {
+    await first.click();
+    assert.equal(await first.getAttribute('aria-busy'), 'true');
+    await second.click();
+    await page.getByRole('dialog').waitFor();
+    assert.equal(await second.getAttribute('aria-expanded'), 'true');
+    assert.equal(await first.getAttribute('aria-busy'), null);
+  } finally {
+    held.resolve();
+  }
+  await page.waitForFunction(
+    url =>
+      document.querySelector(`template[data-details-src="${url}"]`).content.childElementCount > 0,
+    src
+  );
+  assert.equal(await first.getAttribute('aria-expanded'), 'false');
+  assert.equal(await second.getAttribute('aria-expanded'), 'true');
 });
