@@ -96,8 +96,20 @@
         <path d="M-54 5l-4 -2h18l4 2Z" fill="#ffebc5"/>
         <path d="M-54 5l-4 -2v23l4 2Z" fill="#d67b61"/>
         <rect x="-55" y="4" width="19" height="24" rx="3" fill="url(#skin)"/>
-        <rect x="10" y="0" width="10" height="25" rx="2" fill="#172658"/>
-        <rect x="45" y="0" width="10" height="25" rx="2" fill="#172658"/>
+        <!-- Browline glasses -->
+        <g id="browline">
+          <path d="M-44 6L-30-3H-3" fill="none" stroke="#472934" stroke-width="6"/>
+          <g fill="#effaff" fill-opacity=".53" stroke="#915638" stroke-width="3">
+            <rect x="-5" y="-3" width="33" height="31" rx="8"/>
+            <rect x="36" y="-3" width="30" height="31" rx="8"/>
+          </g>
+          <path d="M27 7Q32 3 37 7" fill="none" stroke="#75412c" stroke-width="4"/>
+          <path d="M-9 6V-5H-5V-8H25L30-5V4H24V0H-2V6ZM34 4V-5L39-8H65V-6H69V6H63V0H40V4Z" fill="#482632"/>
+          <path d="M-4-6H22M40-6H63" stroke="#995437" stroke-width="2"/>
+          <path d="M0 12L6 5M40 12L46 5" stroke="#fff" stroke-width="3"/>
+          <rect x="9" y="4" width="10" height="19" rx="2" fill="#172658"/>
+          <rect x="46" y="4" width="10" height="19" rx="2" fill="#172658"/>
+        </g>
         <rect x="3" y="29" width="14" height="6" rx="2" fill="#f18e79"/>
         <rect x="47" y="29" width="11" height="6" rx="2" fill="#f18e79"/>
       </g>

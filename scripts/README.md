@@ -38,7 +38,7 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
 - For an illustrated talk, use `src/content/talks/<date-title-slug>/illustration.svg`
   with the same dimensions and transparent background as Projects. Start from
   the blue-hoodie character in the Application Week, PhD or visual novel drawing.
-  Keep the stepped hair, square eyes and white shoes. Draw light top faces,
+  Keep the stepped hair, browline glasses and white shoes. Draw light top faces,
   shaded left faces and a soft ground shadow. Use one pose and one action per
   talk. The renderer supplies tag glows, stepped waves and pixel symbols.
   Talks without a drawing retain the abstract sound-wave cover.
