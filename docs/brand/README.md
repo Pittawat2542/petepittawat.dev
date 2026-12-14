@@ -369,3 +369,9 @@ Let the stars twinkle gently. On hover, the planets drift and the compass rotate
 Approved on 14 December 2026. Use Interlude under “Beyond research”. Center “I want to contribute to the world _and experience it._” above the Earthrise illustration. Set the closing phrase in blue italics. Place the paragraph about _eudaimonia_ below the scene. Give both text blocks the full section width and let them wrap naturally on phones.
 
 Let the astronaut walk across the lunar surface, leaving footprints as the terrain, mountains, Earth and stars move at different speeds. On hover, slow the scene to 20% and show one event at normal speed. Cycle through a comet, a satellite, a whale constellation and a flying saucer on successive hovers. Resume full speed from the current position on pointer exit. Respect reduced motion and provide a pause control.
+
+## 46 · Academic service
+
+Approved on 14 December 2026. Use the expedition badge wall on Publications. Center the heading inside the wall. Keep the shape legend at bottom left and Reset angles at bottom right. Use round patches for conferences and workshops and octagons for journals. Repeat a venue’s motif across years, with the year on each badge. Order by newest year and latest review cycle or event month, followed by year-only entries.
+
+Stack ACL ARR months within each year. Reveal them on hover, focus or tap. Keep reviewer patches still under a passing shadow and reserve silver reflections for area chairs. Drag sideways or use the arrow keys to turn each badge around its vertical axis. Respect reduced motion.

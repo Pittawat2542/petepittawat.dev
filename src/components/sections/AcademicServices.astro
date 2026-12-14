@@ -1,53 +1,107 @@
 ---
-import { Building2 } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/navigation/Button';
 import { academicTimeline } from '@/lib/academic-service';
+import { servicePatch } from '@/lib/service-patch';
 import services from '@/data/services/academic.json';
 import '@/styles/components/academic-services.css';
 
 interface Props {
   title: string;
 }
-
 const { title } = Astro.props;
-const timeline = academicTimeline(services.sections.map(section => section.items).flat());
+const timeline = academicTimeline(
+  services.sections.flatMap(section =>
+    section.items.map(item => ({ ...item, journal: section.type === 'journals' }))
+  )
+);
+const entries = timeline.flatMap(({ year, entries }) => entries.map(entry => ({ ...entry, year })));
 ---
 
-{timeline.length > 0 && (
+{entries.length > 0 && (
   <section class="academic-services mt-10" aria-labelledby="academic-service">
     <h2 id="academic-service">
-      <Building2 size={24} aria-hidden="true" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+        <circle cx="12" cy="12" r="8" />
+        <ellipse cx="12" cy="12" rx="12" ry="3.5" transform="rotate(-35 12 12)" />
+        <path d="M4 1v5M1.5 3.5h5" />
+      </svg>
       {title}
     </h2>
-    {timeline.map(({ year, entries }) => (
-      <div class="academic-services__year">
-        <h3>{year}</h3>
-        <ul>
-          {entries.map(({ venue, role, cycles, url }) => (
-            <li>
-              <a
-                class="academic-services__entry"
-                href={url}
-                target={url ? '_blank' : undefined}
-                rel={url ? 'noopener noreferrer' : undefined}
-              >
-                <span>
-                  <span class="academic-services__venue">{venue}</span>
-                  {cycles.length > 0 && <small> · {cycles.join(', ')}</small>}
-                </span>
-                <small class:list={{ 'academic-services__chair': role === 'Area chair' }}>
-                  {role}
-                </small>
-                {url && (
-                  <span class="academic-services__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                )}
-                {url && <span class="sr-only"> (opens in new tab)</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
+    {entries.map((entry, index) => {
+      const { venue, role, cycles, year, url, journal } = entry;
+      const stack = cycles.length > 1;
+      const description = [
+        venue,
+        venue.includes(String(year)) ? '' : year,
+        journal ? 'Journal' : 'Conference or workshop',
+        role,
+        ...cycles,
+        url ? 'opens in new tab' : '',
+      ]
+        .filter(Boolean)
+        .join(', ');
+      return (
+        <figure class:list={{ 'has-cycles': stack }}>
+          {stack && (
+            <button
+              class={buttonVariants({ variant: 'subtle', className: 'cycles' })}
+              disabled
+              type="button"
+              aria-expanded="false"
+              aria-label={`${venue} ${year} review cycles, ${cycles.join(', ')}`}
+            >
+              {cycles.map((_, i) => (
+                <Fragment set:html={servicePatch(entry, year, index, i)} />
+              ))}
+            </button>
+          )}
+          <a
+            href={url}
+            tabindex={!url && !stack ? 0 : undefined}
+            target={url ? '_blank' : undefined}
+            rel="noopener noreferrer"
+            aria-label={description}
+          >
+            {!stack && <Fragment set:html={servicePatch(entry, year, index, 0)} />}
+            <b>
+              {venue}
+              {url && <sup aria-hidden="true">↗</sup>}
+            </b>
+            {!stack && <em class:list={{ chair: role === 'Area chair' }}>{role}</em>}
+          </a>
+          {stack && <em>{role}</em>}
+          {cycles.length > 0 && <i>{cycles.join(' · ')}</i>}
+        </figure>
+      );
+    })}
+    <aside class="key" aria-label="Badge shapes">
+      <div class="shapes">
+        <span>Conference &amp; workshop</span>
+        <span>Journal</span>
       </div>
-    ))}
+      <button
+        type="button"
+        class={buttonVariants({ variant: 'subtle', className: 'upright' })}
+        disabled
+      >
+        ↺ Reset angles
+      </button>
+      <div class="sr-only" id="rotation-help">
+        Left and right arrows rotate. Home resets. For review cycles, up and down arrows select a
+        month.
+      </div>
+      <div class="sr-only" role="status"></div>
+    </aside>
   </section>
 )}
+<script>
+  import { initServiceWall } from '@/scripts/academic-services';
+  const wall = document.querySelector<HTMLElement>('.academic-services');
+  if (wall) initServiceWall(wall);
+</script>

@@ -336,3 +336,87 @@ test('search leads to original articles and local permalinks remain useful', asy
     assert.equal(await page.locator('#post-article a').first().getAttribute('href'), url);
   }
 });
+
+test('academic service badges expand, turn independently and reset', async t => {
+  const page = await open(t, '/publications/', 390);
+  const wall = page.locator('.academic-services');
+  const angle = locator =>
+    locator.evaluate(el => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+      return Math.round((Math.atan2(matrix.m31, matrix.m11) * 180) / Math.PI);
+    });
+  const patch = wall.locator('figure a .patch').first();
+  await patch.evaluate(node => node.scrollIntoView({ block: 'center' }));
+  await patch.hover();
+  const box = await patch.boundingBox();
+  assert.ok(box);
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  assert.ok(await patch.evaluate(el => el.classList.contains('held')));
+  await page.mouse.move(x + box.width, y, { steps: 6 });
+  await page.mouse.up();
+  assert.equal(Math.abs(await angle(patch.locator('.dial'))), 180);
+  const stack = wall.locator('.cycles').first();
+  await stack.scrollIntoViewIfNeeded();
+  await stack.hover();
+  assert.equal(await stack.getAttribute('aria-expanded'), 'true');
+  const faces = stack.locator('.dial');
+  assert.ok((await faces.count()) > 1);
+  const firstMonth = stack.locator('.patch').first();
+  await firstMonth.hover();
+  const monthBox = await firstMonth.boundingBox();
+  assert.ok(monthBox);
+  await page.mouse.down();
+  await page.mouse.move(monthBox.x + monthBox.width, monthBox.y + monthBox.height / 2, {
+    steps: 5,
+  });
+  await page.mouse.up();
+  assert.ok(Math.abs((await angle(faces.first())) - 90) < 3);
+  assert.equal(await stack.getAttribute('aria-expanded'), 'true');
+  await stack.press('ArrowRight');
+  assert.equal(await angle(faces.last()), 15);
+  await stack.press('ArrowUp');
+  await stack.press('ArrowLeft');
+  assert.equal(await angle(stack.locator('.chosen .dial')), -15);
+  assert.equal(await angle(faces.last()), 15);
+  await stack.press('Escape');
+  assert.equal(await stack.getAttribute('aria-expanded'), 'false');
+  await stack.press('ArrowRight');
+  assert.equal(await stack.getAttribute('aria-expanded'), 'true');
+  assert.equal(await wall.locator('.covered').count(), 1);
+  await stack.press('Escape');
+  assert.equal(await wall.locator('.covered').count(), 0);
+  const reset = wall.getByRole('button', { name: /Reset angles/ });
+  await reset.click();
+  assert.ok(await reset.isDisabled());
+  assert.ok(
+    await wall
+      .locator('.dial')
+      .evaluateAll(nodes =>
+        nodes.every(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m11 === 1)
+      )
+  );
+  assert.ok(await wall.evaluate(el => el.scrollWidth <= el.clientWidth));
+});
+
+test('academic service cycle stack opens and closes on touch', async t => {
+  const page = await open(t, '/publications/', 390, { hasTouch: true });
+  const wall = page.locator('.academic-services');
+  const stack = wall.locator('.cycles').first();
+  await stack.evaluate(node => node.scrollIntoView({ block: 'center' }));
+  await stack.tap();
+  assert.equal(await stack.getAttribute('aria-expanded'), 'true');
+  const bounds = await wall.boundingBox();
+  assert.ok(bounds);
+  const patches = await stack
+    .locator('.patch')
+    .evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+  for (const [i, patch] of patches.entries()) {
+    assert.ok(patch.left >= bounds.x && patch.right <= bounds.x + bounds.width);
+    if (i) assert.ok(patch.left > patches[i - 1].right);
+  }
+  await wall.locator('h2').tap();
+  assert.equal(await stack.getAttribute('aria-expanded'), 'false');
+});
