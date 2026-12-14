@@ -137,6 +137,36 @@ const { th } = Astro.props;
     </li>
   </ul>
 </HomeSection>
+<script>
+  for (const art of document.querySelectorAll<SVGSVGElement>('#interests .art')) {
+    art.addEventListener('pointerenter', () => art.classList.add('is-playing'));
+    art.addEventListener('pointerleave', () => {
+      // Capture the current pose before removing the CSS loops. An implicit
+      // end frame follows the underlying artwork, even if hover resumes.
+      const poses = new Map<Element, Keyframe>();
+      for (const animation of art.getAnimations({ subtree: true })) {
+        if (!(animation instanceof CSSAnimation)) continue;
+        const effect = animation.effect;
+        if (!(effect instanceof KeyframeEffect) || !effect.target) continue;
+
+        const target = effect.target;
+        const style = getComputedStyle(target);
+        const pose = poses.get(target) ?? { offset: 0 };
+        for (const frame of effect.getKeyframes()) {
+          for (const property of ['d', 'translate', 'transform', 'scale', 'fill', 'opacity']) {
+            if (property in frame) pose[property] = style.getPropertyValue(property);
+          }
+        }
+        poses.set(target, pose);
+      }
+
+      art.classList.remove('is-playing');
+      for (const [target, pose] of poses) {
+        target.animate([pose, {}], { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      }
+    });
+  }
+</script>
 <style>
   .symbols {
     position: absolute;
@@ -211,21 +241,21 @@ const { th } = Astro.props;
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     /* Keep the moving vertices and their rings on the same timeline. */
     @supports (d: path('M0 0L1 1')) {
-      .art:hover .constellation > :is(.network, .link, .upper-node, .lower-node) {
+      .art.is-playing .constellation > :is(.network, .link, .upper-node, .lower-node) {
         animation-duration: 4s;
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
       }
-      .art:hover .network {
+      .art.is-playing .network {
         animation-name: reshape;
       }
-      .art:hover .link {
+      .art.is-playing .link {
         animation-name: reconnect;
       }
-      .art:hover .upper-node {
+      .art.is-playing .upper-node {
         animation-name: move-upper;
       }
-      .art:hover .lower-node {
+      .art.is-playing .lower-node {
         animation-name: move-lower;
       }
     }
@@ -233,7 +263,7 @@ const { th } = Astro.props;
       .art .constellation {
         transform-origin: 109px 63px;
       }
-      .art:hover .constellation {
+      .art.is-playing .constellation {
         animation: shift-stars 2s ease-in-out infinite alternate;
       }
     }
@@ -274,14 +304,14 @@ const { th } = Astro.props;
         translate: -34px -1px;
       }
     }
-    .art:hover .rocket {
+    .art.is-playing .rocket {
       animation: boost 3s ease-in-out infinite;
     }
     .art .flame {
       fill: transparent;
       transform-origin: 0 26px;
     }
-    .art:hover .flame {
+    .art.is-playing .flame {
       animation:
         thrust 3s ease-in-out infinite,
         flicker 180ms ease-in-out infinite alternate;
@@ -328,11 +358,11 @@ const { th } = Astro.props;
     .art .crosshair {
       transform-origin: 108px 72px;
     }
-    .art:hover .detail,
-    .art:hover .crosshair {
+    .art.is-playing .detail,
+    .art.is-playing .crosshair {
       animation: focus 3.6s ease-in-out infinite;
     }
-    .art:hover .crosshair {
+    .art.is-playing .crosshair {
       animation-name: aim;
     }
     @keyframes focus {
