@@ -64,6 +64,72 @@ test('error page omits canonical URL and requests no indexing', async t => {
   assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
 });
 
+test('404 stars stay centered on the orbit across screen sizes', async t => {
+  const page = await open(t, '/404.html', 1280, { reducedMotion: 'no-preference' });
+  for (const [width, height] of [
+    [1280, 800],
+    [920, 610],
+    [390, 844],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height });
+    if (width <= 850) {
+      const buttons = await page.locator('.recovery-actions').boundingBox();
+      const top = await page
+        .locator('.destinations a')
+        .evaluateAll(links => Math.min(...links.map(link => link.getBoundingClientRect().top)));
+      assert.ok(top > buttons.y + buttons.height, `Stars must follow the actions at ${width}px`);
+    }
+    const offsets = await page.locator('.destinations').evaluate(nav => {
+      const ellipse = nav.querySelector('ellipse').getBoundingClientRect();
+      const rx = ellipse.width / 2;
+      const ry = ellipse.height / 2;
+      return [...nav.querySelectorAll('.star use')].map(star => {
+        const box = star.getBoundingClientRect();
+        const x = box.x + box.width / 2 - ellipse.x - rx;
+        const y = box.y + box.height / 2 - ellipse.y - ry;
+        return Math.abs(Math.hypot(x / rx, y / ry) - 1) * Math.max(rx, ry);
+      });
+    });
+    assert.equal(offsets.length, 4);
+    assert.ok(
+      offsets.every(px => px < 1),
+      `Orbit offsets at ${width}px: ${offsets}`
+    );
+  }
+});
+
+test('404 orbit pauses on hover, focus and request, and respects reduced motion', async t => {
+  const page = await open(t, '/404.html', 1280, { reducedMotion: 'no-preference' });
+  const artwork = page.locator('.planet, .destinations .star use');
+  const states = () =>
+    artwork.evaluateAll(nodes => nodes.map(el => getComputedStyle(el).animationPlayState));
+  const running = Array(5).fill('running');
+  const paused = Array(5).fill('paused');
+  const toggle = page.getByRole('button', { name: 'Pause motion' });
+  const writing = page
+    .getByRole('navigation', { name: 'Explore the site' })
+    .getByRole('link', { name: 'Writing' });
+  assert.deepEqual(await states(), running);
+  await writing.hover();
+  assert.deepEqual(await states(), paused);
+  await page.mouse.move(0, 0);
+  assert.deepEqual(await states(), running);
+  await toggle.click();
+  assert.deepEqual(await states(), paused);
+  await toggle.click();
+  assert.deepEqual(await states(), running);
+  await page.keyboard.press('Shift+Tab');
+  assert.deepEqual(await states(), paused);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await toggle.isVisible(), false);
+  assert.ok(
+    await artwork.evaluateAll(nodes =>
+      nodes.every(el => getComputedStyle(el).animationName === 'none')
+    )
+  );
+});
+
 test('long Thai article preserves native outline targets at phone width', async t => {
   const page = await open(t, '/th/blog/the-common-language-of-knowledge/', 390);
   const outline = page.locator('.toc-root a[data-heading-id]');
