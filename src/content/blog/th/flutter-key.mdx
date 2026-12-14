@@ -11,9 +11,6 @@ translationId: 'flutter-key'
 routeSlug: 'flutter-key'
 ---
 
-
-
-
 import Figure from '@/components/mdx/Figure';
 
 import Callout from '@/components/content/Callout';
@@ -93,10 +90,7 @@ Key เป็นหนึ่งใน optional attribute ที่เราจ�
 เมื่อนำ AppContainer มาใช้
 จากโค้ดข้างบน ซึ่งเรามี Column widget ซึ่งประกอบไปด้วย Container สองชิ้น ซึ่งแต่ละชิ้นจะมีกรอบ และมี `Text` Widget อยู่ภายใน จะมี Widget tree และ Element tree ดังนี้
 
-<Figure
-  src="/diagrams/flutter-key/th/trees.svg"
-  alt="แต่ละ AppContainer ใต้ Column มี Element ที่คู่กัน"
-/>
+<Figure src="/diagrams/flutter-key/th/trees.svg" alt="แต่ละ AppContainer ใต้ Column มี Element ที่คู่กัน" />
 
 จะเห็นได้ว่า Flutter นั้นจำเพียงแค่ว่า แต่ละ Element เป็น Type ใดเท่านั้น ไม่ได้เก็บทุกสิ่งทุกอย่าง นอกจากนี้ถ้าหาก Widget ของเราเป็น Stateful widget แล้วละก็ จะมีสิ่งที่เพิ่มมา นั่นก็คือ State ซึ่งจะผูกอยู่กับ Element นั่นเอง
 
