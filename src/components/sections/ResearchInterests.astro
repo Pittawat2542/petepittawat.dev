@@ -41,15 +41,18 @@ const { th } = Astro.props;
           <use href="#interest-ring" x="104" y="101" />
           <use href="#interest-ring" x="176" y="88" />
         </g>
-        <path class="wash" d="M34 107L76 48 109 63 163 29 137 69 151 111 109 63Z" />
-        <path d="M76 48L137 69 109 63M137 69L151 111" opacity=".65" />
-        <use href="#interest-point" x="34" y="107" />
-        <use href="#interest-ring" x="76" y="48" />
-        <use href="#interest-point" x="137" y="69" />
-        <use href="#interest-ring" x="151" y="111" />
-        <circle cx="109" cy="63" r="11" opacity=".5" />
-        <use href="#interest-spark" x="109" y="63" />
-        <use href="#interest-spark" class="gold" transform="translate(163 29) scale(1.35)" />
+        <g class="constellation">
+          <path class="wash network" d="M34 107L76 48 109 63 163 29 137 69 151 111 109 63Z" />
+          <path class="link" d="M76 48L137 69" opacity=".65" />
+          <path d="M137 69L109 63" opacity=".65" />
+          <use href="#interest-point" x="34" y="107" />
+          <use href="#interest-ring" class="upper-node" x="76" y="48" />
+          <use href="#interest-point" x="137" y="69" />
+          <use href="#interest-ring" class="lower-node" x="151" y="111" />
+          <circle cx="109" cy="63" r="11" opacity=".5" />
+          <use href="#interest-spark" x="109" y="63" />
+          <use href="#interest-spark" class="gold" transform="translate(163 29) scale(1.35)" />
+        </g>
         <use href="#interest-plus" x="40" y="39" />
         <use href="#interest-plus" x="189" y="106" />
         <use href="#interest-spark" class="gold" transform="translate(80 124) scale(.55)" />
@@ -75,12 +78,13 @@ const { th } = Astro.props;
         <use href="#interest-point" x="27" y="119" />
         <use href="#interest-point" x="77" y="116" />
         <path d="M27 119Q52 110 83 84M137 49Q157 36 177 32" />
-        <g transform="translate(109 68) rotate(53)">
+        <g class="rocket" transform="translate(109 68) rotate(53)">
           <path d="M-11 2Q-24 11-22 29L-9 20M11 2Q24 11 22 29L9 20" class="wash" />
           <path d="M-9 21Q-19-13 0-38Q19-13 9 21Z" class="hull" />
           <path d="M-9-20Q0-17 9-20Q6-31 0-38Q-6-31-9-20Z" class="solid" />
           <circle r="6" cy="-5" class="wash" />
-          <path d="M-8 15H8M-6 26Q-7 33 0 44Q7 33 6 26Z" class="gold" />
+          <path d="M-8 15H8" class="gold" />
+          <path class="gold flame" d="M-6 26Q-7 33 0 44Q7 33 6 26Z" />
         </g>
         <use href="#interest-spark" class="gold" transform="translate(177 32) scale(1.25)" />
         <use href="#interest-spark" class="gold" transform="translate(44 71) scale(.6)" />
@@ -106,14 +110,16 @@ const { th } = Astro.props;
         <use href="#interest-point" x="201" y="60" />
         <circle cx="108" cy="72" r="46" class="wash" />
         <circle cx="108" cy="72" r="39" opacity=".6" />
-        <path d="M108 19V40M108 104V125M55 72H76M140 72H161" />
-        <path d="M75 88L89 60 108 72 128 50 143 65" />
-        <use href="#interest-point" x="75" y="88" />
-        <use href="#interest-ring" x="89" y="60" />
-        <use href="#interest-ring" x="128" y="50" />
-        <use href="#interest-point" x="143" y="65" />
-        <circle cx="108" cy="72" r="16" class="gold dots" stroke-width="1.2" />
-        <use href="#interest-spark" class="gold" x="108" y="72" />
+        <path class="crosshair" d="M108 19V40M108 104V125M55 72H76M140 72H161" />
+        <g class="detail">
+          <path d="M75 88L89 60 108 72 128 50 143 65" />
+          <use href="#interest-point" x="75" y="88" />
+          <use href="#interest-ring" x="89" y="60" />
+          <use href="#interest-ring" x="128" y="50" />
+          <use href="#interest-point" x="143" y="65" />
+          <circle cx="108" cy="72" r="16" class="gold dots" stroke-width="1.2" />
+          <use href="#interest-spark" class="gold" x="108" y="72" />
+        </g>
         <path class="wash" d="M136 109L165 138Q174 139 175 128L146 99Z" />
         <path d="M143 115L152 106M148 120L157 111" />
         <use href="#interest-plus" x="46" y="36" />
@@ -201,6 +207,160 @@ const { th } = Astro.props;
   .gold {
     color: var(--color-star-gold);
     filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 46%, transparent));
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Keep the moving vertices and their rings on the same timeline. */
+    @supports (d: path('M0 0L1 1')) {
+      .art:hover .constellation > :is(.network, .link, .upper-node, .lower-node) {
+        animation-duration: 4s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+      }
+      .art:hover .network {
+        animation-name: reshape;
+      }
+      .art:hover .link {
+        animation-name: reconnect;
+      }
+      .art:hover .upper-node {
+        animation-name: move-upper;
+      }
+      .art:hover .lower-node {
+        animation-name: move-lower;
+      }
+    }
+    @supports not (d: path('M0 0L1 1')) {
+      .art .constellation {
+        transform-origin: 109px 63px;
+      }
+      .art:hover .constellation {
+        animation: shift-stars 2s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes shift-stars {
+      to {
+        transform: skewX(14deg) scaleY(0.85);
+      }
+    }
+    @keyframes reshape {
+      32% {
+        d: path('M34 107L55 61 109 63 163 29 137 69 164 103 109 63Z');
+      }
+      66% {
+        d: path('M34 107L93 32 109 63 163 29 137 69 117 110 109 63Z');
+      }
+    }
+    @keyframes reconnect {
+      32% {
+        d: path('M55 61L137 69');
+      }
+      66% {
+        d: path('M93 32L137 69');
+      }
+    }
+    @keyframes move-upper {
+      32% {
+        translate: -21px 13px;
+      }
+      66% {
+        translate: 17px -16px;
+      }
+    }
+    @keyframes move-lower {
+      32% {
+        translate: 13px -8px;
+      }
+      66% {
+        translate: -34px -1px;
+      }
+    }
+    .art:hover .rocket {
+      animation: boost 3s ease-in-out infinite;
+    }
+    .art .flame {
+      fill: transparent;
+      transform-origin: 0 26px;
+    }
+    .art:hover .flame {
+      animation:
+        thrust 3s ease-in-out infinite,
+        flicker 180ms ease-in-out infinite alternate;
+    }
+    @keyframes boost {
+      15% {
+        translate: -3px 2px;
+      }
+      35% {
+        translate: 16px -11px;
+      }
+      65% {
+        translate: 4px -3px;
+      }
+      78% {
+        translate: 9px -6px;
+      }
+    }
+    @keyframes thrust {
+      12%,
+      58% {
+        transform: scaleY(0.85);
+      }
+      24% {
+        transform: scaleY(2);
+        fill: currentColor;
+      }
+      42%,
+      84% {
+        transform: scaleY(1);
+        fill: transparent;
+      }
+      72% {
+        transform: scaleY(1.55);
+        fill: currentColor;
+      }
+    }
+    @keyframes flicker {
+      to {
+        scale: 0.85 1.18;
+      }
+    }
+    .art .detail,
+    .art .crosshair {
+      transform-origin: 108px 72px;
+    }
+    .art:hover .detail,
+    .art:hover .crosshair {
+      animation: focus 3.6s ease-in-out infinite;
+    }
+    .art:hover .crosshair {
+      animation-name: aim;
+    }
+    @keyframes focus {
+      20% {
+        transform: scale(0.82);
+        opacity: 0.65;
+      }
+      45% {
+        transform: scale(1.14);
+        opacity: 1;
+      }
+      60%,
+      76% {
+        transform: scale(1.06);
+      }
+    }
+    @keyframes aim {
+      20% {
+        transform: scale(1.12);
+      }
+      45% {
+        transform: scale(0.85);
+      }
+      60%,
+      76% {
+        transform: scale(0.94);
+      }
+    }
   }
   @media (width <= 760px) {
     .interests {
