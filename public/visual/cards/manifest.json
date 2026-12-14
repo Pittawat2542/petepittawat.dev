@@ -940,14 +940,14 @@
     "generatedAt": "2026-12-14T10:38:48.556Z"
   },
   "publications:2025-the-role-of-large-language-model-generated-stories-in-the-narrative-experience-of-serious-visual-novel-games": {
-    "hash": "e00faad80b9ba8144d08ba2861b8b93ecc017e2510a629a7295b6d0308f602d5",
-    "inputHash": "1fce9df8e5c58912b7d44eb71817b61667d77717993b20460a3a0d353e7fa819",
-    "generatedAt": "2026-12-12T17:46:46.824Z"
+    "hash": "b37327f9fe7cee7dcd398fbd0040419293d01eb626baa8dedf0095fac804912e",
+    "inputHash": "4273a4744a76de7a7bb7b460487de146112f0020315f2636851947684ab49871",
+    "generatedAt": "2026-12-14T10:39:51.839Z"
   },
   "publications:2025-the-role-of-large-language-model-generated-stories-in-the-narrative-experience-of-serious-visual-novel-games:light": {
-    "hash": "829ee870bb25a3d1c946fd30caf758c60b5d124519235465a2fef153b2502f9f",
-    "inputHash": "a7c590436b8f0a9a0523f91645029c3a93d2ce68e098c36a1e823b8d32efebdc",
-    "generatedAt": "2026-12-12T17:48:07.169Z"
+    "hash": "7abbf34de250449d49c2d5c9d9517ef47b000c7128a2aaefc02d545b00038e55",
+    "inputHash": "32828f1b0a61161a02ca1a45d02e7de3b83047050773e0a14bcafdf038ea3a47",
+    "generatedAt": "2026-12-14T10:39:52.002Z"
   },
   "publications:2025-benching-a-benchmark-for-evaluating-large-language-models-in-following-structured-output-format-instruction-in-text-based-narrative-game-tasks": {
     "hash": "2a3695c522482164325ded6178fa9bcc97837f9a3bd12f4be128284e8d777a2d",
@@ -1070,24 +1070,24 @@
     "generatedAt": "2026-12-14T10:37:43.291Z"
   },
   "publications:2024-llms-in-eduverse-llm-integrated-english-educational-game-in-metaverse": {
-    "hash": "68c67646857a808ce817356965852727eb902e70cb0693a1ba8ca6e9dde68952",
-    "inputHash": "b17e34ab5cbc253e66ab8c4b4974c66b8464c6400a7ea8cf9badf2dcb0e1b02e",
-    "generatedAt": "2026-12-12T17:46:48.883Z"
+    "hash": "c8398b227dd8cc3148a13719baba7e11432e3e3971d28effada3ee353e01c8dc",
+    "inputHash": "1d54e4bc9d6c5650582635e8a539b7a24588cf24de545cf193cdc038f582a0a4",
+    "generatedAt": "2026-12-14T10:39:52.168Z"
   },
   "publications:2024-llms-in-eduverse-llm-integrated-english-educational-game-in-metaverse:light": {
-    "hash": "10b7e49bd8dba7bf706621743222215c6f3ff892ee570e2d05b395cac8e65a69",
-    "inputHash": "5b23dd5c66b76b0d6799baef376531cfec7bb105a7cfbb2402e1f3ba822f1bcb",
-    "generatedAt": "2026-12-12T17:48:09.197Z"
+    "hash": "f0fb7a137a3be95650a97c943c0f681f4618e1ebc04edbb760d23ce657621a7d",
+    "inputHash": "243d1c01efcf325eb69d83c5286715ceffc7800b56c702991e96f35a6cdf0b79",
+    "generatedAt": "2026-12-14T10:39:52.372Z"
   },
   "publications:2024-assessing-inherent-biases-following-prompt-compression-of-large-language-models-for-game-story-generation": {
-    "hash": "b70edc44c8aff5b4d27817d1aef96027b76c8f340e63af0b96657a24785902da",
-    "inputHash": "ef6a75b887b11adc7aec80c2d3478008a851f0df338cf10c1268074709258826",
-    "generatedAt": "2026-12-12T17:46:49.032Z"
+    "hash": "897fb3afd38a2cff3737157877fcde1b35a23a3d1aff5187ed88875993de72c5",
+    "inputHash": "84bbe1aaa6fbc2a94a3a9e71a9dd678ff7050dfee4fabbd3af987ffe2361601f",
+    "generatedAt": "2026-12-14T10:39:52.579Z"
   },
   "publications:2024-assessing-inherent-biases-following-prompt-compression-of-large-language-models-for-game-story-generation:light": {
-    "hash": "8fcccae36e7e97725f2591c11680e4095c874441556921bf65d45eb94554eb02",
-    "inputHash": "6260a6fb6a7abc6a5212e513c65d4051d0dd8b3e57cbafb9e8dfef935b093bcd",
-    "generatedAt": "2026-12-12T17:48:09.355Z"
+    "hash": "254aecff27273e79394f7bbb3528abf0c68ff3c95a224b6d8494943ddcafe051",
+    "inputHash": "bbb30bb455d706508bac66c538c845f6a6e618c0bb4bc98ef4582706234d6a63",
+    "generatedAt": "2026-12-14T10:39:52.751Z"
   },
   "publications:2024-towards-llm4pcg-a-preliminary-evaluation-of-open-weight-large-language-models-beyond-chatgpt4pcg": {
     "hash": "1bd4b22d40c0bca7e7aece83336e164ec3cf835e74a79115950f79be46abb66a",
@@ -1110,14 +1110,14 @@
     "generatedAt": "2026-12-14T10:38:50.781Z"
   },
   "publications:2024-dungeons-dragons-and-emotions-a-preliminary-study-of-player-sentiment-in-llm-driven-ttrpgs": {
-    "hash": "d4146e73fe407c5c9d374e6e0a549de3c1a904ab321f95af2e010c4d783874e3",
-    "inputHash": "d795a1b9147906827c1cfdce23e803d96dc35a5d2da622ec8320edd82ac62dda",
-    "generatedAt": "2026-12-12T17:46:49.495Z"
+    "hash": "27321ce677baee9a82c52172d3e1d2577f8b9f92a8615cd0e73d78ceedd77b97",
+    "inputHash": "81ee60f819e02810b3024f3a85bf1b682e43cf6b3ef2717a8807dd05a0427480",
+    "generatedAt": "2026-12-14T10:39:52.920Z"
   },
   "publications:2024-dungeons-dragons-and-emotions-a-preliminary-study-of-player-sentiment-in-llm-driven-ttrpgs:light": {
-    "hash": "152a51fbe167f21730908a95834eb1adf2467d1862798895fa5434f98d3fa61c",
-    "inputHash": "8c1b1f24433f46a8714d9b249e3758268e9ff4b0f369afe782f204876ba18e1c",
-    "generatedAt": "2026-12-12T17:48:09.821Z"
+    "hash": "e8afa927ebdccdbe8bbabc59e4d044607fa488491a8d68133ee374c2890c72bf",
+    "inputHash": "447f230cf53accea13adefb661f645d77a382bae1145063b33f0fbdd20832b4e",
+    "generatedAt": "2026-12-14T10:39:53.088Z"
   },
   "publications:2024-speed-up-cost-effective-large-language-model-for-adas-via-knowledge-distillation": {
     "hash": "19c3310a60fb2d2f62516ba2d8e61c2f2ddc2bfbabeeab4ed204672f28309cfb",
@@ -1150,14 +1150,14 @@
     "generatedAt": "2026-12-14T10:37:43.953Z"
   },
   "publications:2023-am-i-fighting-well-fighting-game-commentary-generation-with-chatgpt": {
-    "hash": "ff6c513f11634db744823eaca952fc65391f97d00a4e82030382ed53765ce493",
-    "inputHash": "0cc526e9d4b60a1b51305e68322dc6520901052e2c7bb30f1ea5b8608a39e39d",
-    "generatedAt": "2026-12-12T17:46:49.819Z"
+    "hash": "e8659c6275fc36bfb88b6c09f336245e7013d8f591b62edf11eb1f5fc91c12f3",
+    "inputHash": "2b3b6a53bf141bbc9c2310bae7716f292c885ad229c8a69b4ac4477f4a1cfaa1",
+    "generatedAt": "2026-12-14T10:39:53.251Z"
   },
   "publications:2023-am-i-fighting-well-fighting-game-commentary-generation-with-chatgpt:light": {
-    "hash": "fe2da81406accfd030079c612fff3b5dff7c628003612d59a396ccc63801b389",
-    "inputHash": "c3ec87bcbb36acd1b7e0bbb4756a08c642b540e92bc472248cca2a9578d50e21",
-    "generatedAt": "2026-12-12T17:48:10.452Z"
+    "hash": "9b442901973132b08d4ee8b5832359280c1549238d62919a80c035df422772e1",
+    "inputHash": "f3aa0866bc623767aa3084ba24d33e780da6834b01dc3c811a303b779bef5ff9",
+    "generatedAt": "2026-12-14T10:39:53.411Z"
   },
   "publications:2023-chatgpt4pcg-competition-character-like-level-generation-for-science-birds": {
     "hash": "35aa1ddb615edfc5852ae0535454bfc3914b7f8c042e8e1b3890520443386163",
@@ -1170,54 +1170,54 @@
     "generatedAt": "2026-12-14T10:38:51.455Z"
   },
   "publications:2023-what-is-waiting-for-us-at-the-end-inherent-biases-of-game-story-endings-in-large-language-models": {
-    "hash": "d1f31ba61d4c2882524f814957a3df15a9118bb209d0e4c25bb8666d369118b2",
-    "inputHash": "6c5f180fa446ef3c2d98113279116df9ebd993479974096955cfd0e657a32a26",
-    "generatedAt": "2026-12-12T17:43:38.671Z"
+    "hash": "cca1654e00d4b64b4f1b9fffe2fe40df22c2a80bf5ff3bf3b25906abef559a16",
+    "inputHash": "5af1eb9202a16021b2c4efc36c0433797287441c8e76046af389cafeec62fa7a",
+    "generatedAt": "2026-12-14T10:39:53.579Z"
   },
   "publications:2023-what-is-waiting-for-us-at-the-end-inherent-biases-of-game-story-endings-in-large-language-models:light": {
-    "hash": "1ed4abf24459e5a23fd546f928b2c0329092fde539cba87739384de3eb49a16a",
-    "inputHash": "429cbf88b045844e7ebf541e80a106c8dc0b894d8084da71fbc5da2b116318f6",
-    "generatedAt": "2026-12-12T17:48:10.764Z"
+    "hash": "1551ed08730a49a817c0c6ab578d09f1ddbcd4c9ad40cd4507fe206169adc525",
+    "inputHash": "3a56876d67839041275701e1563295daffd9771a5f53f930ae6cac3d3a89e095",
+    "generatedAt": "2026-12-14T10:39:53.744Z"
   },
   "publications:2023-breaking-bad-unraveling-influences-and-risks-of-user-inputs-to-chatgpt-for-game-story-generation": {
-    "hash": "5385cae62657128ed3470fbc8cbd2882b85d845eb8f55b11c8a9ce46690b8428",
-    "inputHash": "565a094fc872431d55ce98c3184e6c435aab8a35906990b69834a63bb541a0cb",
-    "generatedAt": "2026-12-12T17:46:49.968Z"
+    "hash": "5a6ce134bffc094cb38116c19f6e8599410caae30691fa1f7370bbcd73af3dcd",
+    "inputHash": "8b4bf55b1b8470056eea8f264818e0733f2229888e96354e67178c27ef2b4529",
+    "generatedAt": "2026-12-14T10:39:53.913Z"
   },
   "publications:2023-breaking-bad-unraveling-influences-and-risks-of-user-inputs-to-chatgpt-for-game-story-generation:light": {
-    "hash": "b187c7e06660ab38dcedd381383910c63b43bb64d5730e043cc0f0abf428be4d",
-    "inputHash": "811223cf2bd55f3f948ef0b7558906ec92436d6a04d5bb9e22a2890164eb5ae0",
-    "generatedAt": "2026-12-12T17:48:10.917Z"
+    "hash": "89d079c8ba30173d0285ac86f841cdf87759896f6d0938ae3bb19b4a75c7a9aa",
+    "inputHash": "6b1e19cf4b8005d0a9b66e4b5b5ffca5ad7bb02e31b6d1a921e3334e392a77aa",
+    "generatedAt": "2026-12-14T10:39:54.080Z"
   },
   "publications:2023-the-chronicles-of-chatgpt-generating-and-evaluating-visual-novel-narratives-on-climate-change-through-chatgpt": {
-    "hash": "2c0b9902351b0ce9c32ee323c0e5f05dc37aa2a8bd7e9b0a3ab3bdf046f244a8",
-    "inputHash": "c1ae14a0da9dad8cf7610304baf07c3dbf85091c2eefdafc8d01604006ca959a",
-    "generatedAt": "2026-12-12T17:46:50.125Z"
+    "hash": "8443fe5d6dfd1e396bf6ec3a5c4b29669ebc8feca12402bd8edb811078cb03a4",
+    "inputHash": "e3716f0dd165e166cbf825723041b0e0f7f174b8ae85886845054f0bcdd35d39",
+    "generatedAt": "2026-12-14T10:39:54.250Z"
   },
   "publications:2023-the-chronicles-of-chatgpt-generating-and-evaluating-visual-novel-narratives-on-climate-change-through-chatgpt:light": {
-    "hash": "f305b89d9ac20c1dca040a20a37b9a9c3ee48df1ba0d2742ac1662143e18afb6",
-    "inputHash": "dc1d0fca174ce44dd14b85c9f94e2a1ae9fa6cfa7799ef43df4164d8ca478af1",
-    "generatedAt": "2026-12-12T17:48:11.078Z"
+    "hash": "445e9a83167aa99a20ed06dcb3e13b20cbcbeabe07130eac18555cefa2aaa75f",
+    "inputHash": "14f52fc3f926cdfbe411ba6952437654df77d0fda24d8958bdefecfa9699bd20",
+    "generatedAt": "2026-12-14T10:39:54.417Z"
   },
   "publications:2023-analyzing-audience-comments-improving-interactive-narrative-with-chatgpt": {
-    "hash": "bdf0d9bbeab8db9d60d45b80bb053678bb58183e8560acc33bd22f85061dcb86",
-    "inputHash": "39097979d935d0725e42e75bb3a862e4a9175483f4cddb413f35c7d9f2f7e16d",
-    "generatedAt": "2026-12-12T17:46:50.287Z"
+    "hash": "25e135180fe0e407e6cbc885280b6b15670e488188f9be8bf1a911bc712c0047",
+    "inputHash": "1080cce35523b5d0c41695c4487f5a249865d221a3e818c6f853de1a5c1297de",
+    "generatedAt": "2026-12-14T10:39:54.580Z"
   },
   "publications:2023-analyzing-audience-comments-improving-interactive-narrative-with-chatgpt:light": {
-    "hash": "13d06450acf8d57e15ad4b0b31f3b85e05bbae0cb55352e32aa645ecce2c62fd",
-    "inputHash": "d6c5394bf46a296f93a41b7acc091c5ddcc10ca325c5942b623475584d58bed9",
-    "generatedAt": "2026-12-12T17:48:11.237Z"
+    "hash": "3de937fd7d21e84f6ab7ab0b7de5abf0d7065dd20ac1ec7393f28003ad10c924",
+    "inputHash": "c6defd354a77b85fb931ee979d04f7dcf24d1988c2acaa7e00903093454f351b",
+    "generatedAt": "2026-12-14T10:39:54.741Z"
   },
   "publications:2023-journey-of-chatgpt-from-prompts-to-stories-in-games-the-positive-the-negative-and-the-neutral": {
-    "hash": "907b092fade60c5e56660a1016d9eb9e0add3852256ddcd491d0f8e6a573b17c",
-    "inputHash": "d354292198697c4e96ad9c145f5efa88b435259871be5e2d111eb84a4749e54b",
-    "generatedAt": "2026-12-12T17:46:50.451Z"
+    "hash": "71e7749cefceea7c7953ead96b4f15b8ef63154de958e0cc1fccd6c3c2fc1396",
+    "inputHash": "2b8b8da5fe1d44014feee68d9c44ba2aee2244f07db582a19c67ec31254213d6",
+    "generatedAt": "2026-12-14T10:39:54.907Z"
   },
   "publications:2023-journey-of-chatgpt-from-prompts-to-stories-in-games-the-positive-the-negative-and-the-neutral:light": {
-    "hash": "f50a86075cbb238f6e9ab58a0a55d49c2ab5c3fac6ba40e9701b4d963fd21def",
-    "inputHash": "57424962f21ec55b385837e8664eadc37731942b548b5cb9d048d327d7910d7e",
-    "generatedAt": "2026-12-12T17:48:11.403Z"
+    "hash": "c0ae4b6d5a25f8c9690a65716dff5cc8843502933089185e8a59c1950956fdc7",
+    "inputHash": "77655da002a720e086d76ee597aa1cab361037a206286a8c03b40a028dc476df",
+    "generatedAt": "2026-12-14T10:39:55.070Z"
   },
   "publications:2022-krathu-500-post-comments-thai-corpus": {
     "hash": "d77b116b23989110333c9ca398744a3ce0c9e7007f2f594a59dad810288bdf57",

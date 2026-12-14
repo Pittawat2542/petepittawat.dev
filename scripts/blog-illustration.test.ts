@@ -205,15 +205,15 @@ test('publication islands share a drawing across themes and preserve the orbital
   const publications = (await cardVariants()).filter(
     card => card.spec.collection === 'publications'
   );
-  for (const prefix of [
-    '2024-multiverse-of-greatness-',
-    '2026-truth-in-contrast-',
-    '2026-extending-audio-context-',
-  ]) {
-    const pair = publications.filter(card => card.spec.slug.startsWith(prefix));
-    assert.equal(pair.length, 2, prefix);
-    const art = await readIllustration(pair[0]!.spec.slug, 'publications');
-    assert.ok(art);
+  assert.ok(publications.length);
+  const drawings = new Set<string>();
+  for (const slug of new Set(publications.map(card => card.spec.slug))) {
+    const pair = publications.filter(card => card.spec.slug === slug);
+    assert.equal(pair.length, 2, slug);
+    const art = await readIllustration(slug, 'publications');
+    assert.ok(art, slug);
+    assert.ok(!drawings.has(art), slug);
+    drawings.add(art);
     assert.match(art, /viewBox="0 0 800 560"/);
     assert.doesNotMatch(art, /<(text|image|script)\b/);
     const covers = await Promise.all(pair.map(({ spec, mode }) => cardArtwork(spec, mode)));

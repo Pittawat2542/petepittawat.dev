@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="blue" cx="32%" cy="17%" r="89%"><stop stop-color="#8fcaff"/><stop offset=".57" stop-color="#4372eb"/><stop offset="1" stop-color="#223d9e"/></radialGradient>
+    <radialGradient id="mint" cx="32%" cy="17%" r="89%"><stop stop-color="#bafcde"/><stop offset=".57" stop-color="#41cbab"/><stop offset="1" stop-color="#168780"/></radialGradient>
+    <radialGradient id="cloud" cx="32%" cy="17%" r="89%"><stop stop-color="#ffffff"/><stop offset=".57" stop-color="#f4f5ff"/><stop offset="1" stop-color="#b0c4ea"/></radialGradient>
+    <radialGradient id="sand" cx="32%" cy="17%" r="89%"><stop stop-color="#fff5bf"/><stop offset=".57" stop-color="#ffd494"/><stop offset="1" stop-color="#e6a25f"/></radialGradient>
+    <radialGradient id="rock" cx="32%" cy="17%" r="89%"><stop stop-color="#f8be73"/><stop offset=".57" stop-color="#ce8642"/><stop offset="1" stop-color="#97513a"/></radialGradient>
+    <radialGradient id="cream" cx="32%" cy="17%" r="89%"><stop stop-color="#fffdf2"/><stop offset=".57" stop-color="#ffeac6"/><stop offset="1" stop-color="#e1a568"/></radialGradient>
+    <radialGradient id="red" cx="32%" cy="17%" r="89%"><stop stop-color="#ffae89"/><stop offset=".57" stop-color="#ff6b4e"/><stop offset="1" stop-color="#c03944"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#202452" stop-opacity=".48"/><stop offset="1" stop-color="#32407a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="507" rx="325" ry="39" fill="url(#shade)"/>
+    <ellipse cx="135" cy="356" rx="58" ry="56" fill="url(#rock)"/>
+    <ellipse cx="201" cy="388" rx="58" ry="50" fill="url(#rock)"/>
+    <ellipse cx="268" cy="411" rx="58" ry="56" fill="url(#rock)"/>
+    <ellipse cx="334" cy="424" rx="58" ry="50" fill="url(#rock)"/>
+    <ellipse cx="400" cy="429" rx="58" ry="56" fill="url(#rock)"/>
+    <ellipse cx="466" cy="424" rx="58" ry="50" fill="url(#rock)"/>
+    <ellipse cx="533" cy="411" rx="58" ry="56" fill="url(#rock)"/>
+    <ellipse cx="599" cy="388" rx="58" ry="50" fill="url(#rock)"/>
+    <ellipse cx="665" cy="356" rx="58" ry="56" fill="url(#rock)"/>
+    <ellipse cx="127" cy="332" rx="60" ry="51" fill="url(#sand)"/>
+    <ellipse cx="195" cy="361" rx="60" ry="45" fill="url(#sand)"/>
+    <ellipse cx="264" cy="382" rx="60" ry="51" fill="url(#sand)"/>
+    <ellipse cx="332" cy="394" rx="60" ry="45" fill="url(#sand)"/>
+    <ellipse cx="400" cy="398" rx="60" ry="51" fill="url(#sand)"/>
+    <ellipse cx="468" cy="394" rx="60" ry="45" fill="url(#sand)"/>
+    <ellipse cx="537" cy="382" rx="60" ry="51" fill="url(#sand)"/>
+    <ellipse cx="605" cy="361" rx="60" ry="45" fill="url(#sand)"/>
+    <ellipse cx="673" cy="332" rx="60" ry="51" fill="url(#sand)"/>
+    <ellipse cx="400" cy="351" rx="341" ry="90" fill="url(#sand)"/>
+    <ellipse cx="198" cy="391" rx="10" ry="10" fill="url(#sand)"/>
+    <ellipse cx="217" cy="397" rx="13" ry="13" fill="url(#sand)"/>
+    <ellipse cx="236" cy="391" rx="16" ry="16" fill="url(#sand)"/>
+    <!-- Filtering risky user input before it shapes a story -->
+    <g transform="translate(395 278)">
+      <path d="M-192-9L0 30L192-9L219 110Q116 90 0 138Q-118 90-219 110Z" fill="url(#blue)"/>
+      <path d="M0 0Q-82-42-182-17L-205 89Q-110 65 0 111Z" fill="url(#cream)"/>
+      <g transform="scale(-1 1)">
+        <path d="M0 0Q-82-42-182-17L-205 89Q-110 65 0 111Z" fill="url(#cream)"/>
+      </g>
+      <path d="M0 6L.1 110" stroke="#d39760" stroke-width="5" fill="none"/>
+    </g>
+    <g transform="translate(195 142) rotate(-12) scale(0.8)">
+      <path d="M-50 39L-71 86L5 44Z" fill="url(#red)"/>
+      <rect x="-102" y="-66" width="204" height="121" rx="42" fill="url(#red)"/>
+      <rect x="-7" y="-46" width="15" height="52" rx="7" fill="url(#cloud)"/>
+      <ellipse cx="0" cy="23" rx="9" ry="9" fill="url(#cloud)"/>
+    </g>
+    <g transform="translate(316 237) rotate(29) scale(0.71)">
+      <path d="M-41 0L36 .1M8-28L39 0 8 28" stroke="#476fcb" stroke-width="15" fill="none"/>
+    </g>
+    <g transform="translate(528 191) rotate(9) scale(0.94)">
+      <path d="M0-114Q45-84 105-84V-7Q105 74 0 126Q-105 74-105-7V-84Q-45-84 0-114" fill="url(#blue)"/>
+      <g transform="translate(0 -2) scale(1.28)">
+        <path d="M-39 0l30 29 49-60" stroke="url(#mint)" stroke-width="21" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

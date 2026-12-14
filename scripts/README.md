@@ -43,13 +43,14 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
   talk. The renderer supplies tag glows, stepped waves and pixel symbols.
   The generator falls back to sound waves while a drawing is in progress.
   The content tests check for a distinct SVG with a `browline` group per talk.
-- For an illustrated publication, use `src/content/publications/<year-title-slug>/illustration.svg`
+- For each publication, use `src/content/publications/<year-title-slug>/illustration.svg`
   with the same transparent 800 × 560 canvas. Read the abstract and show one
   research idea on a floating clay island. Use rounded shapes, gradient shading
   and a soft shadow. Include the teenager with round glasses only when his
   action helps explain the idea. Adapt his clothing and props to the setting.
-  The renderer supplies tag glows, an orbit and amber sparks. Papers without
-  an illustration keep their abstract orbital artwork.
+  The renderer supplies tag glows, an orbit and amber sparks. While a drawing is
+  in progress the generator retains the orbital fallback. Content tests check
+  for a distinct drawing per publication before release.
 - Add a transparent 800 × 560 `src/content/blog/<translationId>/illustration.svg`
   for a custom card and article illustration. Both locales share the drawing.
   Card decorations draw from tag-specific motifs in `scripts/blog-decoration.ts`.
