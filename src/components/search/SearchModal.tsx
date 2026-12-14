@@ -188,6 +188,7 @@ export function SearchDialog({ session }: { session: ReturnType<typeof useSearch
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         className="search-modal"
+        lang="en"
         onEscapeKeyDown={event => {
           // Radix handles Escape in capture, before Select dismisses its own popover.
           if (document.activeElement?.closest('[data-choice-open]')) event.preventDefault();

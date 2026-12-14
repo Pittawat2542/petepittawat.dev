@@ -95,13 +95,22 @@ export function useSearchSession({
   );
 
   const visibleResults = loaded && query.trim() ? filtered.slice(0, visibleLimit) : [];
-  const { select, activeIndex, setActiveIndex, listRef, inputRef, onResultKeyDown, getHref } =
-    useSearchNavigation(visibleResults, handleItemSelected);
+  const {
+    select,
+    activeIndex,
+    setActiveIndex,
+    navigating,
+    listRef,
+    inputRef,
+    onResultKeyDown,
+    getHref,
+  } = useSearchNavigation(visibleResults, handleItemSelected);
 
   const resetResults = useCallback(() => {
+    navigating.current = false;
     setVisibleLimit(resultBatchSize);
     setActiveIndex(0);
-  }, [setActiveIndex]);
+  }, [navigating, setActiveIndex]);
 
   const setQuery = useCallback(
     (next: string) => {

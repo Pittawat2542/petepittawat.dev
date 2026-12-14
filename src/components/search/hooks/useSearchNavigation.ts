@@ -16,6 +16,7 @@ export function useSearchNavigation(
   onItemSelected: (item: AugmentedSearchItem) => void
 ) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const navigating = useRef(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -47,6 +48,7 @@ export function useSearchNavigation(
       case 'PageDown':
       case 'PageUp': {
         event.preventDefault();
+        navigating.current = true;
         const step = key.startsWith('Page') ? 5 : 1;
         const offset = key.endsWith('Down') ? step : -step;
         setActiveIndex(index => Math.max(0, Math.min(index + offset, results.length - 1)));
@@ -54,6 +56,7 @@ export function useSearchNavigation(
       }
       case 'Home':
       case 'End':
+        if (!navigating.current || event.shiftKey || event.ctrlKey || event.metaKey) return;
         event.preventDefault();
         setActiveIndex(key === 'Home' ? 0 : results.length - 1);
         break;
@@ -77,6 +80,7 @@ export function useSearchNavigation(
     select,
     activeIndex,
     setActiveIndex,
+    navigating,
     listRef,
     inputRef,
     onResultKeyDown,
