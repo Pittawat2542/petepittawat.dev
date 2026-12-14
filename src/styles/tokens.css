@@ -416,16 +416,15 @@
   @media (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
     :root {
       --panel-opacity: 64%;
-      --panel-gradient: linear-gradient(to bottom, rgb(255 255 255 / 5%), transparent 12px);
     }
     :root:not(.palette-light, .light) {
-      --button-glint: linear-gradient(165deg, rgb(255 255 255 / 55%), transparent 75%);
-      --button-hover: var(--button-glint), rgb(248 252 255 / 90%);
-      --button-pressed: var(--button-glint), rgb(248 252 255 / 97%);
+      --button-hover: rgb(248 252 255 / 90%);
+      --button-pressed: rgb(248 252 255 / 97%);
     }
     :root.palette-light,
     :root.light {
       --panel-opacity: 56%;
+      --panel-gradient: linear-gradient(to bottom, rgb(255 255 255 / 5%), transparent 12px);
       /* Small controls need less white and a shorter blur to retain nearby colors. */
       --control-background:
         var(--panel-gradient), color-mix(in oklab, var(--color-surface) 20%, transparent);

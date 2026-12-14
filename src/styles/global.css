@@ -822,7 +822,7 @@
     border-color: var(--glass-border-hover);
     box-shadow:
       0 20px 60px var(--glass-shadow-hover),
-      inset 0 1px 0 rgb(var(--highlight-rgb) / 0.2);
+      inset 0 1px 0 light-dark(rgb(var(--highlight-rgb) / 0.2), transparent);
   }
 
   /* Core Web Vitals optimizations */

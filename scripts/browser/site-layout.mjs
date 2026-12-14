@@ -415,7 +415,7 @@ test('active contents links use borderless glass and keep keyboard focus visible
     await page.evaluate(light => document.documentElement.classList.toggle('light', light), light);
     const [border, gradient, blur, fill] = await surface();
     assert.equal(border, '0px');
-    assert.match(gradient, /linear-gradient/);
+    assert.equal(gradient.includes('linear-gradient'), light);
     assert.equal(blur, 'blur(14px)');
     assert.match(fill, /0\.88/);
   }

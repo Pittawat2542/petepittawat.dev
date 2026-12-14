@@ -26,7 +26,7 @@ test('approved corners, panel backgrounds and navigation icons', async t => {
     });
     assert.equal(style.radius, radius + 'px');
     assert.ok(style.squircle);
-    assert.equal(style.gradient, element === dialog);
+    assert.equal(style.gradient, false);
     assert.equal(style.blur, element === control ? 'none' : 'blur(14px)');
   }
   await page.keyboard.press('Escape');
@@ -353,6 +353,7 @@ test('archive controls share translucent glass while panels retain contrast', as
   for (const light of [false, true]) {
     await page.evaluate(light => document.documentElement.classList.toggle('light', light), light);
     const { shadow, ...material } = await surface('.site-header');
+    assert.equal(material.highlight.includes('linear-gradient'), light);
     assert.match(material.fill, /\/ 0\.\d+\)/);
     assert.match(material.filter, /blur\(/);
     assert.notEqual(shadow, 'none');
