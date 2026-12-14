@@ -192,11 +192,26 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     </svg>
   </button>
   <svg class="ship" viewBox="0 0 48 48" aria-hidden="true">
-    <g transform="rotate(41 24 24)" stroke-linejoin="round">
-      <path fill="#ffae37" d="M19 32L24 47L29 32" />
-      <path fill="#ff5e68" d="M16 20L9 36L24 30L39 36L32 20" />
-      <path d="M24 2Q10 15 18 33H30Q38 15 24 2" fill="white" stroke="#3655b9" stroke-width="1.5" />
-      <circle cx="24" cy="19" r="4" fill="#33c9ff" stroke="#3655b9" />
+    <g transform="rotate(41 24 24)" color="var(--color-accent-violet)">
+      <g fill="var(--gold)" class="shine">
+        <path d="M20.5 36Q20 40 24 46Q28 40 27.5 36Q24 34 20.5 36Z" />
+        <circle cx="24" cy="50" r="1.2" />
+        <circle cx="24" cy="55" r=".8" />
+      </g>
+      <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path
+          d="M16 21Q9 25 10 36L18 31M32 21Q39 25 38 36L30 31"
+          fill="currentColor"
+          fill-opacity=".28"
+        />
+        <path
+          d="M18 33Q11 16 24 2Q37 16 30 33Z"
+          fill="color-mix(in srgb, currentColor 18%, var(--surface-page))"
+        />
+        <path d="M18.5 10Q24 12 29.5 10Q27 5 24 2Q21 5 18.5 10Z" fill="currentColor" />
+        <path d="M17 29H31" />
+        <circle cx="24" cy="19.5" r="4" fill="var(--color-accent-mint)" fill-opacity=".45" />
+      </g>
     </g>
   </svg>
   <Button
