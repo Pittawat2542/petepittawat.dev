@@ -3,7 +3,7 @@
  * - Keeps HTML fresh (network-first) while enabling fast repeat visits
  */
 const SW_VERSION = 'v2026-10-static-listings-01';
-const RUNTIME_CACHE = `runtime-${SW_VERSION}`;
+const RUNTIME_CACHE = `pittawat-runtime-${SW_VERSION}`;
 
 self.addEventListener('install', (event) => {
   // Activate immediately after install
@@ -14,7 +14,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith('runtime-') && !k.endsWith(SW_VERSION)).map((k) => caches.delete(k)));
+      await Promise.all(keys.filter((k) => (k.startsWith('pittawat-runtime-') && k !== RUNTIME_CACHE) || k === 'runtime-v2026-10-static-listings-01').map((k) => caches.delete(k)));
       await self.clients.claim();
     })()
   );
