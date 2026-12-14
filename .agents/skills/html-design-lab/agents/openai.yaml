@@ -1,0 +1,4 @@
+interface:
+  display_name: 'HTML Design Lab'
+  short_description: 'Scaffold branded HTML comparators and design tools'
+  default_prompt: 'Use $html-design-lab to build a local HTML comparator for this design.'

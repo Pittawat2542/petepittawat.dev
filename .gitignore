@@ -31,3 +31,6 @@ pnpm-debug.log*
 /.playwright-cli/
 output/playwright/
 /output/card-visuals/
+
+# Disposable HTML design studies
+/output/design-lab/

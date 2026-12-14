@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading width · Design lab</title>
+    <link rel="icon" href="../../../../docs/brand/pete-icon.svg" />
+    <link rel="stylesheet" href="../../../../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../../../docs/brand/fonts.css" />
+    <link rel="stylesheet" href="../../../../docs/brand/palette.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 500 17px/1.65 var(--font-body);
+      }
+      .dark {
+        color-scheme: dark;
+      }
+      header,
+      nav,
+      form {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 8px 3%;
+        border-bottom: 1px solid var(--line);
+        background: var(--neutral);
+        font: 600 14px var(--font-heading);
+      }
+      h1 {
+        font-size: 17px;
+        margin: 0 auto 0 0;
+      }
+      button {
+        font: inherit;
+        color: var(--muted);
+        background: none;
+        cursor: pointer;
+        border: 0;
+        border-radius: 9px;
+        min-height: 44px;
+        padding: 0 12px;
+      }
+      button:hover,
+      button[aria-pressed='true'] {
+        color: var(--blue);
+        background: color-mix(in oklab, var(--blue) 12%, transparent);
+      }
+      :focus-visible {
+        outline: 2px solid var(--brand-focus);
+        outline-offset: 2px;
+      }
+      [hidden],
+      [data-mode='tool'] nav,
+      [data-mode='comparator'] form {
+        display: none;
+      }
+      input {
+        accent-color: var(--blue);
+        height: 44px;
+        margin: 0;
+      }
+      output {
+        min-width: 5em;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(92%, var(--width, 1200px));
+        margin: clamp(32px, 8vw, 112px) auto;
+      }
+      article {
+        max-width: var(--measure, 62ch);
+        margin: auto;
+      }
+      h2 {
+        font: 700 clamp(30px, 4vw, 54px)/1.15 var(--font-heading);
+        margin: 0.25em 0;
+      }
+      small {
+        font: 600 15px var(--font-heading);
+        color: var(--blue);
+      }
+      p {
+        color: var(--text);
+      }
+      @media (max-width: 700px) {
+        nav,
+        form {
+          order: 1;
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        main * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-mode="comparator">
+    <header>
+      <h1>Reading width</h1>
+      <nav aria-label="Design alternatives"></nav>
+      <form aria-label="Preview controls">
+        <label for="width">Width</label>
+        <input type="range" id="width" min="320" max="1200" value="720" step="10" />
+        <output for="width"></output>
+        <button type="button" id="reset-controls">Reset</button>
+      </form>
+      <button type="button" id="theme" aria-pressed="true">Dark mode</button>
+    </header>
+    <main>
+      <section id="compact" data-label="Compact" style="--measure: 44ch"></section>
+      <section id="wide" data-label="Wide" hidden></section>
+    </main>
+    <template>
+      <article>
+        <small>Field notes · 03</small>
+        <h2>Where does a line end?</h2>
+        <p>
+          Read the first sentence, then follow your eye back to the left edge. A shorter line makes
+          that trip easier, but it gives long headings less room to breathe.
+        </p>
+        <p lang="th">
+          ลองอ่านบรรทัดแรกแล้วเลื่อนสายตากลับมาที่ขอบซ้าย เมื่อบรรทัดสั้นลง การหาจุดเริ่มต้นของบรรทัดถัดไปก็ง่ายขึ้น
+        </p>
+      </article>
+    </template>
+    <script>
+      const root = document.documentElement;
+      const theme = document.querySelector('#theme');
+      theme.onclick = () => theme.setAttribute('aria-pressed', root.classList.toggle('dark'));
+      const stage = document.querySelector('main');
+      const variants = [...stage.querySelectorAll(':scope > section')];
+      const sample = document.querySelector('template');
+      for (const section of variants) {
+        if (!section.children.length && sample) section.append(sample.content.cloneNode(true));
+      }
+      if (document.body.dataset.mode === 'tool') {
+        const form = document.querySelector('form');
+        const width = form.querySelector('input');
+        function update() {
+          stage.style.setProperty('--width', width.value + 'px');
+          form.querySelector('output').value = width.value + ' px';
+        }
+        form.oninput = update;
+        form.querySelector('#reset-controls').onclick = () => {
+          form.reset();
+          update();
+        };
+        update();
+      } else {
+        const nav = document.querySelector('nav');
+        const buttons = variants.map((section, i) => {
+          const button = document.createElement('button');
+          button.textContent = String.fromCharCode(65 + i) + ' · ' + section.dataset.label;
+          button.onclick = () => (location.hash = section.id);
+          nav.append(button);
+          return button;
+        });
+        function select() {
+          const current = variants.find(v => v.id === location.hash.slice(1)) ?? variants[0];
+          variants.forEach((section, i) => {
+            section.hidden = section !== current;
+            buttons[i].setAttribute('aria-pressed', section === current);
+          });
+        }
+        addEventListener('hashchange', select);
+        addEventListener('keydown', event => {
+          if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.altKey ||
+            event.shiftKey ||
+            event.target.closest('input,textarea,select,[contenteditable]')
+          )
+            return;
+          if (/^[1-9]$/.test(event.key)) buttons[Number(event.key) - 1]?.click();
+        });
+        select();
+      }
+    </script>
+  </body>
+</html>

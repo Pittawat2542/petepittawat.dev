@@ -17,3 +17,5 @@ yarn.lock
 # Generated files
 src/env.d.ts
 astro.config.mjs
+
+/output/design-lab/
