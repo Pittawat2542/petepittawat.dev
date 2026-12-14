@@ -13,6 +13,7 @@ import '@fontsource/krub/600.css';
 import '@fontsource/noto-serif/400.css';
 import '@fontsource/noto-serif-thai/400.css';
 import { brandColor } from '@/data/site/brand';
+import { pageOgImagePath } from '@/lib/page-og';
 import { SITE_CONFIG } from '@/lib/constants';
 import { getAuthorProfiles } from '@/lib/blog-post-schema';
 
@@ -34,7 +35,7 @@ const {
   description,
   lang = 'en',
   alternateLanguages = [],
-  image = '/home-og-image.jpeg',
+  image = pageOgImagePath(errorPage ? '/404' : Astro.url.pathname),
   type = 'website',
   publishedTime,
   tags = [],

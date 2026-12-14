@@ -28,8 +28,6 @@ const {
   page?: string;
   themeVariables?: Record<string, string>;
 };
-const ogImagePath = image ?? '/home-og-image.jpeg';
-const ogImage = Astro.site ? new URL(ogImagePath, Astro.site).href : ogImagePath;
 const pageKey = page?.toLowerCase();
 const pageAccent = pageKey ? 'var(--accent, var(--color-accent-primary))' : undefined;
 const bodyStyleFragments = [
@@ -58,7 +56,7 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
     <BaseHead
       title={title}
       description={description}
-      image={ogImage}
+      image={image}
       type={type || undefined}
       publishedTime={publishedTime || undefined}
       tags={tags || undefined}

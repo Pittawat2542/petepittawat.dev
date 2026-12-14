@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 import { getBlogOgImagePath } from '../src/lib/blog-cover/index.ts';
+import { pageOgEntries, pageOgImagePath } from '../src/lib/page-og.ts';
 import { cardVariants, extractBlogFrontmatter } from './asset-manifest.ts';
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
@@ -33,12 +34,21 @@ async function validate() {
     630,
     'Site cover invalid'
   );
-  await validateBlogCoverReferences();
+  const tags = await validateBlogCoverReferences();
+  for (const [route] of pageOgEntries(tags)) {
+    await assertImageDimensions(
+      path.join(PUBLIC_DIR, pageOgImagePath(route)),
+      1200,
+      630,
+      `Page OG image invalid for /${route}`
+    );
+  }
   await validateCardVisualReferences();
 }
 
 async function validateBlogCoverReferences() {
   const files = await collectContentFiles(BLOG_DIR);
+  const tags = new Set<string>();
 
   for (const file of files) {
     const content = await fs.readFile(file, 'utf8');
@@ -50,6 +60,7 @@ async function validateBlogCoverReferences() {
       continue;
     }
 
+    for (const tag of frontmatter.tags) tags.add(tag);
     const sourcePath = path.resolve(path.dirname(file), frontmatter.coverImage);
     await assertFileExists(sourcePath, `Blog cover source missing for ${relativeFile}`);
 
@@ -62,6 +73,7 @@ async function validateBlogCoverReferences() {
     );
     await assertImageDimensions(ogPath, 1200, 630, `Blog OG image invalid for ${relativeFile}`);
   }
+  return [...tags];
 }
 
 async function validateCardVisualReferences() {
