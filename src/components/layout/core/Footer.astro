@@ -52,7 +52,7 @@ const home = locale === 'th' ? '/th/' : '/';
       const animate =
         event.detail > 0 &&
         matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-        !document.querySelector('.orbit.paused');
+        !document.documentElement.hasAttribute('data-motion-paused');
       if (animate) {
         const arrow = (event.currentTarget as HTMLAnchorElement).querySelector('svg');
         arrow?.animate(
@@ -183,8 +183,8 @@ const home = locale === 'th' ? '/th/' : '/';
     }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :global(body:not(:has(.orbit.paused))) .home:hover::before,
-    :global(body:not(:has(.orbit.paused))) .home:hover::after {
+    :global(html:not([data-motion-paused])) .home:hover::before,
+    :global(html:not([data-motion-paused])) .home:hover::after {
       animation: browline-peek 540ms ease-in-out;
     }
   }

@@ -214,9 +214,12 @@ const stars = Array.from({ length: 100 }, (_, i) => {
       ['pause', 'paused'],
     ] as const) {
       const control = orbit.querySelector('.' + target)!;
-      control.addEventListener('click', () =>
-        control.setAttribute('aria-pressed', String(orbit.classList.toggle(state)))
-      );
+      control.addEventListener('click', () => {
+        const pressed = orbit.classList.toggle(state);
+        control.setAttribute('aria-pressed', String(pressed));
+        if (state === 'paused')
+          document.documentElement.toggleAttribute('data-motion-paused', pressed);
+      });
     }
   }
   enableOrbit();
