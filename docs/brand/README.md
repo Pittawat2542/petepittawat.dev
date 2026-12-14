@@ -40,6 +40,7 @@ Primary actions use Pittawat Blue. Secondary actions keep its hue and lightness 
 | Error             | Pittawat Red     | #BA2C31     |
 | Warning           | Pittawat Amber   | #99560A     |
 | Success           | Pittawat Mint    | #127B5F     |
+| Info              | Pittawat Blue    | #2C61CE     |
 
 Backgrounds and text share Blue’s hue. The three backgrounds use the same ink within each theme.
 
@@ -53,16 +54,17 @@ Backgrounds and text share Blue’s hue. The three backgrounds use the same ink 
 | Muted                | Captions and metadata        | #5E697E | #A2B2D0 |
 | Border               | Dividers and subtle outlines | #DCE2EC | #2A3851 |
 
-The [shared components](/components/Button/) and [screen layouts](/screens/home/?mode=new) both use the [preview palette](/assets/brand/palette.css). Selected rows and filters use `--brand-selection` with `--brand-on-selection`.
+[Shared components](/components/Button/) use the same theme tokens as the site. Use `--surface-selected` and `--text-selected` for selected rows. The [preview palette](/assets/brand/palette.css) retains the viewer and historical comparison colors.
 
-For a [status badge](/components/Badge/), pair the role’s text and tint tokens, such as `--success-text` and `--success-wash`. The tint mixes 9% of the text color into the page background. The redesign CSS export includes these pairs with the `--ds-` prefix.
+For a [status badge](/components/Badge/), pair `--text-success` with `--surface-success`, for example. The tint layers the text color at 10% opacity over the canvas. For an opaque fill, pair `--fill-success` with `--text-on-success`. Use `--border-success` for outlines. The CSS export keeps the existing `--ds-success-text` and `--ds-success-wash` names and includes `--ds-success-border`.
 
 | Role      | Light text | Light tint | Dark text | Dark tint |
 | --------- | ---------- | ---------- | --------- | --------- |
 | Secondary | #4D699D    | #EEF1F6    | #99B8F1   | #121C2D   |
-| Error     | #BA2C31    | #FCEDEB    | #F89A93   | #1A1A27   |
-| Warning   | #99560A    | #F6EFEA    | #FFB26F   | #1A1C25   |
-| Success   | #127B5F    | #EBF3F0    | #5BD8AF   | #0F1E29   |
+| Error     | #982226    | #F4E8E9    | #F486C0   | #201B2E   |
+| Warning   | #784306    | #F1ECE6    | #FFB26F   | #211F25   |
+| Success   | #0C6049    | #E6EFEC    | #5BD8AF   | #10232C   |
+| Info      | #2351AE    | #E9EDF7    | #9FBBEE   | #172032   |
 
 ### Pittawat color series
 

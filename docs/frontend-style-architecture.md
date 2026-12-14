@@ -178,6 +178,17 @@ Edit [the foundation tokens](../src/styles/tokens.css) to adjust the whole site.
 
 Keep canvas geometry, illustration palettes, hairlines, relative inline sizing, responsive image crops and animation choreography with their owners. Use calculations for alignment constraints such as the activity timeline. Avoid creating an alias for every individual measurement.
 
+### Shared colors
+
+Change `--pittawat-blue` in `brand.css` to update the palette and static browser metadata together. Keep it an opaque six-digit hex value. The site generates the manifest and tile configuration at their original URLs. The performance audit compares both files and the homepage metadata with the source color.
+
+- Pick a theme-aware role in `tokens.css` for each foreground, border and surface. Use [matching status pairs](brand/README.md#redesign-color-roles) for messages and controls. Warning icons can retain the brighter `--icon-warning` because smaller text has a higher contrast requirement.
+- Use `--surface-interactive`, `--surface-hover`, `--surface-selected`, `--border-hover`, `--border-focus` and `--opacity-disabled` for shared states. Keep mixes involving `currentColor` on the element and use the shared tint percentages.
+- For media, use `--text-on-dark` on fixed dark surfaces. Use `--highlight-rgb` and `--scrim-rgb` for layered gradients. Keep mask coverage, content-derived tag hues and illustration palettes local.
+- The library uses `palette-light` for light colors in comparison frames. The site uses `light` to activate its full styling, including card elevation. Historical examples retain their own appearance.
+
+Run `pnpm test:content` for color policy checks. Site and library browser suites measure status text on tints and solid fills in both themes, with minimum contrast ratios of 4.5 for text and 3 for status borders against the canvas.
+
 ### 5. Use the project typography system
 
 Font sizes must communicate intent, not isolated pixel matching.
