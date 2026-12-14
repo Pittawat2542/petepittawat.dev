@@ -124,3 +124,18 @@
     transition: background-color var(--motion-duration-fast) ease;
   }
 }
+
+.article-main .toc-root {
+  padding-block: var(--space-1);
+  border-block: 1px solid var(--border-default);
+}
+.article-main .toc-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+}
+.article-main .toc-link span[aria-hidden] {
+  color: var(--color-accent-primary);
+  font: 600 var(--type-meta) var(--font-heading);
+}

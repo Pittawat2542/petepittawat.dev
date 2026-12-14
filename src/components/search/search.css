@@ -1,5 +1,5 @@
 /* Search stylesheet entrypoint. Keep this file import-only; import focused partials from rendering owners when possible. */
 
 @import './search-modal.css';
-@import './glass-input.css';
+@import '../../styles/components/glass-input.css';
 @import './search-results.css';

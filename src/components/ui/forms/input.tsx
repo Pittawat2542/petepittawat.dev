@@ -1,3 +1,4 @@
+import { focusField } from './focusField';
 import '../../../styles/components/glass-input.css';
 
 import type { ComponentProps, ReactNode } from 'react';
@@ -25,14 +26,7 @@ export function Input({
   ...props
 }: InputProps) {
   return (
-    <div
-      data-size={fieldSize}
-      className={cn('glass-input', wrapperClassName)}
-      onClick={event => {
-        if (!disabled && !props.readOnly && event.target === event.currentTarget)
-          event.currentTarget.querySelector('input')?.focus({ preventScroll: true });
-      }}
-    >
+    <div data-size={fieldSize} className={cn('glass-input', wrapperClassName)} onClick={focusField}>
       {leadingIcon}
       <input type={type} className={className} disabled={disabled} {...props} />
       {trailingIcon}

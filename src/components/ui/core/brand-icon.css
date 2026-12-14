@@ -1,0 +1,58 @@
+/* The size always describes the mark. A tile adds space around it. */
+.brand-icon {
+  --mark-size: 1.5rem;
+  --tile-size: 2.75rem;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+.brand-icon[data-size='sm'] {
+  --mark-size: 1rem;
+  --tile-size: 2rem;
+}
+.brand-icon[data-size='lg'] {
+  --mark-size: 2rem;
+  --tile-size: 3.5rem;
+}
+.brand-icon > svg {
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+
+/* Flat at rest. The parent action owns pointer and keyboard feedback. */
+.brand-tile {
+  color: var(--text-primary);
+  background:
+    radial-gradient(
+      ellipse at 82% 0%,
+      color-mix(in oklab, var(--brand-primary) 14%, transparent),
+      transparent 85%
+    ),
+    color-mix(in oklab, currentColor 8%, transparent);
+  backdrop-filter: var(--brand-nav-filter);
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .brand-tile {
+    background: var(--color-surface-raised);
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .brand-tile {
+    outline: 1px solid ButtonText;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button) .brand-icon > svg {
+    transition: translate var(--motion-duration-fast) var(--motion-spring-settle);
+  }
+  :is(a, button):hover:not(:active, :disabled, [aria-disabled='true']) .brand-icon > svg {
+    translate: 0 -1px;
+  }
+}

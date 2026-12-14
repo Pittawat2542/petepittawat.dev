@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SearchDialog } from '@/components/layout/SearchModal';
+import { SearchDialog } from '@/components/search/SearchModal';
 import { useSearchSession } from '@/components/search/useSearchController';
 import type { SearchItem, SearchItemType } from '@/components/search/types';
 import { Button } from '@/components/ui/navigation/Button';

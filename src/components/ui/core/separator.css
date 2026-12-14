@@ -1,0 +1,24 @@
+:is(.site-rule, .article-body hr) {
+  --rule-direction: to right;
+  --rule-ink: color-mix(in oklab, var(--text-secondary) 30%, transparent);
+  background: linear-gradient(
+    var(--rule-direction),
+    transparent,
+    var(--rule-ink) 16% 84%,
+    transparent
+  );
+}
+.site-rule[data-orientation='vertical'] {
+  --rule-direction: to bottom;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :is(.site-rule, .article-body hr) {
+    background: color-mix(in oklab, var(--text-secondary) 30%, var(--color-canvas));
+  }
+}
+@media (forced-colors: active) {
+  :is(.site-rule, .article-body hr) {
+    background: CanvasText;
+  }
+}

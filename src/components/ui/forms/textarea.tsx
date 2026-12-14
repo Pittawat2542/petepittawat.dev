@@ -1,3 +1,4 @@
+import { focusField } from './focusField';
 import '../../../styles/components/glass-input.css';
 
 import { type ComponentProps, useState } from 'react';
@@ -21,13 +22,7 @@ export function Textarea({
 }: TextareaProps) {
   const [length, setLength] = useState(() => String(defaultValue ?? '').length);
   return (
-    <div
-      className={cn('glass-input', wrapperClassName)}
-      onClick={event => {
-        if (!disabled && !props.readOnly && event.target === event.currentTarget)
-          event.currentTarget.querySelector('textarea')?.focus({ preventScroll: true });
-      }}
-    >
+    <div className={cn('glass-input', wrapperClassName)} onClick={focusField}>
       <textarea
         {...props}
         disabled={disabled}

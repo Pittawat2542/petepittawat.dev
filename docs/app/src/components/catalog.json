@@ -181,7 +181,7 @@
     "id": "SearchModal",
     "title": "SearchModal",
     "category": "Search",
-    "source": "src/components/layout/SearchModal.tsx",
+    "source": "src/components/search/SearchModal.tsx",
     "before": "The search dialog combines suggestions, type filters, keyboard navigation and results across the site.",
     "after": "Compact places Filters beside the search field. Choose one or more content types or select All to reset. Use # to find topics.",
     "usage": "Compact · Approved 13 December 2026. Choose a state, then type AI or # to explore the sample index. Use ↑ and ↓ to move, Enter to open a sample destination and Esc to close.",

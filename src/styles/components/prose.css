@@ -211,3 +211,7 @@
     transform: scale(0.9);
   }
 }
+
+.reading-column .article-body.large {
+  font-size: calc(var(--type-prose) * 1.16);
+}

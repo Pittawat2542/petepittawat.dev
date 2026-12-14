@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import '../core/surfaces.css';
+import '../core/brand-icon.css';
 import type { SimpleIcon } from 'simple-icons';
 
 interface Props {

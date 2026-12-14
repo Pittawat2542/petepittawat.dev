@@ -1,4 +1,4 @@
-import './surfaces.css';
+import './separator.css';
 import type { ComponentProps } from 'react';
 import * as SeparatorPrimitive from '@radix-ui/react-separator';
 import { cn } from '@/lib/utils';
