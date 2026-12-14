@@ -11,6 +11,7 @@ translationId: 'clustering'
 routeSlug: 'clustering'
 ---
 
+import ClusteringDiagram from '@/components/mdx/ClusteringDiagram.astro';
 import Figure from '@/components/mdx/Figure';
 
 import Callout from '@/components/content/Callout';
@@ -58,10 +59,7 @@ import Callout from '@/components/content/Callout';
 
 Hierarchical Clustering เป็นการแบ่งกลุ่มข้อมูลในลักษณะของแผนผังต้นไม้ โดยเราเรียกผลลัพธ์ที่ได้จากการแบ่งแบบนี้ว่า Dendrogram โดย Dendrogram นั้นจะบอกเราว่าข้อมูลที่มีลักษณะคล้ายกันมากกว่าจะถูกจับกลุ่มอยู่ด้วยกันก่อน
 
-<Figure
-  src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Global-Diversity-of-Sponges-%28Porifera%29-pone.0035105.s008.tif/lossy-page1-2048px-Global-Diversity-of-Sponges-%28Porifera%29-pone.0035105.s008.tif.jpg"
-  alt="Dendrogram"
-/>
+<ClusteringDiagram mode="tree" lang="th" />
 
 จะเห็นได้ว่าการแบ่งกลุ่มแบบนี้นั้นจะมีลักษณะที่ค่อนข้าง Flexible มากกว่า เพราะหลังจากแบ่งกลุ่มเสร็จสิ้น เราสามารถตัดสินใจเลือกจำนวน K หรือจำนวนของกลุ่มได้ทีหลัง
 
@@ -78,10 +76,7 @@ Hierarchical Clustering นั้น เราสามารถแบ่งอ�
 
 นอกจากนี้ยังมีวิธีอื่น ๆ ที่มีความซับซ้อนขึ้นไปอีกเช่นกัน ข้อควรระวังที่อาจทำให้เข้าใจผิดคือทั้ง 4 วิธีที่กล่าวไว้ข้างต้นนั้นเป็นวิธีในการเลือกค่า Proximity ระหว่าง Subclusters เท่านั้น ซึ่งหลังจากที่ Proximity Matrix ถูกอัปเดตเสร็จเรียบร้อยแล้วนั้น Algorithm จะยังคงเลือกค่าที่ให้ผลลัพธ์ว่าระหว่าง Subcluster เหล่านั้นใกล้เคียงกันมากที่สุดเช่นเดิม
 
-<Figure
-  src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Hierarchical_clustering_simple_diagram.svg/2560px-Hierarchical_clustering_simple_diagram.svg.png"
-  alt=""
-/>
+<ClusteringDiagram mode="linkage" lang="th" />
 
 โดยสรุปสำหรับ Hierarchical Clustering
 

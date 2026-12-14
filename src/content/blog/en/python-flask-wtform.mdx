@@ -13,7 +13,7 @@ routeSlug: 'python-flask-wtform'
 
 import Callout from '@/components/content/Callout';
 
-If you've started using [Flask](https://flask.palletsprojects.com/en/1.1.x/) with [Jinja](https://jinja.palletsprojects.com) as your template engine and need to handle forms, you're probably familiar with `request.form.get("name")` and similar approaches to access data sent from the front-end. Of course, once we receive that data, we need to validate or verify that it matches our expected format before processing it further. At a high level, the workflow looks something like this:
+If you've started using [Flask](https://flask.palletsprojects.com/en/stable/) with [Jinja](https://jinja.palletsprojects.com) as your template engine and need to handle forms, you're probably familiar with `request.form.get("name")` and similar approaches to access data sent from the front-end. Of course, once we receive that data, we need to validate or verify that it matches our expected format before processing it further. At a high level, the workflow looks something like this:
 
 1. Create a form on the front-end, for example:
 
@@ -48,7 +48,7 @@ But as you can see, when creating endpoints we often end up repeating the same p
 
 ## Flask-WTF
 
-There's no denying that forms are one of the most headache-inducing, painful aspects of programming. Whether it's repetitive data extraction, managing numerous forms, or handling validation, it's clear why so many programming languages, frameworks, and libraries offer solutions—whether from the core team or the community. Flask is no exception. We have [Flask-WTF](https://flask-wtf.readthedocs.io/en/stable/), which makes form management much easier by letting us create classes that bundle related information together, complete with built-in validators that are simple to use.
+There's no denying that forms are one of the most headache-inducing, painful aspects of programming. Whether it's repetitive data extraction, managing numerous forms, or handling validation, it's clear why so many programming languages, frameworks, and libraries offer solutions—whether from the core team or the community. Flask is no exception. We have [Flask-WTF](https://flask-wtf.readthedocs.io/en/1.2.x/), which makes form management much easier by letting us create classes that bundle related information together, complete with built-in validators that are simple to use.
 
 The first step is to install it into your project:
 
