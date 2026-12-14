@@ -109,6 +109,7 @@ export function filterListing(
   const query = state.q.trim();
   const match = query.length >= minQueryLength ? createSearch(query).match : null;
   const tags = state.tags.filter(Boolean);
+  const filters = Object.entries(state.filters);
   return items.filter(
     item =>
       (!match ||
@@ -119,9 +120,7 @@ export function filterListing(
           extra: item.fields,
         })) &&
       (!tags.length || item.tags.some(tag => tags.includes(tag))) &&
-      Object.entries(state.filters).every(
-        ([key, values]) => !values.length || values.includes(item.fields[key] ?? '')
-      )
+      filters.every(([key, values]) => !values.length || values.includes(item.fields[key] ?? ''))
   );
 }
 export function selectListing(
@@ -129,12 +128,15 @@ export function selectListing(
   state: ListingState,
   minQueryLength = 1
 ) {
-  return filterListing(items, state, minQueryLength).sort((a, b) => {
-    if (state.sort === 'title-az') return a.title.localeCompare(b.title);
-    if (state.sort === 'title-za') return b.title.localeCompare(a.title);
+  return sortListing(filterListing(items, state, minQueryLength), state.sort);
+}
+
+export function sortListing(items: readonly ListingItem[], sort: string) {
+  return [...items].sort((a, b) => {
+    if (sort === 'title-az') return a.title.localeCompare(b.title);
+    if (sort === 'title-za') return b.title.localeCompare(a.title);
     return (
-      (state.sort === 'oldest' ? a.date - b.date : b.date - a.date) ||
-      a.title.localeCompare(b.title)
+      (sort === 'oldest' ? a.date - b.date : b.date - a.date) || a.title.localeCompare(b.title)
     );
   });
 }
@@ -144,9 +146,9 @@ export function archiveTopics(
   state: ListingState,
   minQueryLength: number,
   query = '',
-  expanded = false
+  expanded = false,
+  base = filterListing(items, { ...state, tags: [] }, minQueryLength)
 ) {
-  const base = filterListing(items, { ...state, tags: [] }, minQueryLength);
   const counts = listingTagCounts(base);
   const all = Object.entries(listingTagCounts(items))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))

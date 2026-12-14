@@ -126,14 +126,14 @@ export function createFilters(
   const { desktop, expand, topics } = setupFilterLayout(root, input, toggle, shortPlaceholder);
   const sortButtons = root.querySelectorAll<HTMLButtonElement>('[data-sort-by]');
   const orderButtons = root.querySelectorAll<HTMLButtonElement>('[data-order]');
-  let pendingFrame = 0;
+  let topicBase: ListingItem[];
   const selects = setupArchiveSelects(root, state, getItems, render);
   function syncRail(items: ListingItem[]) {
     const {
       total,
       topics: matches,
       expandable,
-    } = archiveTopics(items, state, minQueryLength, topicQuery.value, expanded);
+    } = archiveTopics(items, state, minQueryLength, topicQuery.value, expanded, topicBase);
     const searching = !!topicQuery.value.trim();
     const rows = searching ? matches : [{ tag: '', count: total }, ...matches];
     requiredElement(root, '[data-no-topics]').hidden = rows.length > 0;
@@ -160,7 +160,8 @@ export function createFilters(
     }
     while (topics.children.length > rows.length) topics.lastElementChild?.remove();
   }
-  function syncControls() {
+  function syncControls(base: ListingItem[]) {
+    topicBase = base;
     const options = sortOptions(state.sort);
     const sortBy = options === titleOrder ? 'title' : 'date';
     for (const button of sortButtons) {
@@ -211,20 +212,12 @@ export function createFilters(
     for (const sync of selects) sync();
   }
 
-  function scheduleRender() {
-    if (pendingFrame) cancelAnimationFrame(pendingFrame);
-    pendingFrame = requestAnimationFrame(() => {
-      pendingFrame = 0;
-      render();
-    });
-  }
-
   root.addEventListener('input', event => {
     const target = event.target as HTMLInputElement;
     if (target === topicQuery) syncRail(getItems());
     if (target === input) {
       state.q = target.value;
-      scheduleRender();
+      render();
     }
   });
   function clearAll() {
@@ -312,8 +305,5 @@ export function createFilters(
     }
   });
 
-  window.addEventListener('pagehide', () => {
-    if (pendingFrame) cancelAnimationFrame(pendingFrame);
-  });
   return { syncControls, clearAll };
 }

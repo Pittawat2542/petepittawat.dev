@@ -3,7 +3,7 @@ import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   filterListing,
   listingPolicy,
-  selectListing,
+  sortListing,
   type ListingItem,
   type ListingState,
 } from '@/lib/listing';
@@ -46,37 +46,49 @@ export function readResults(root: HTMLElement, content: HTMLElement) {
     reset.textContent = total ? 'Clear all' : 'Clear search and filters';
   }
 
+  let order: string | undefined;
+  let sorted = items;
+
   function render(state: ListingState) {
-    const matches = selectListing(items, state, minQueryLength);
+    // Keep hidden cards in sort order so typing never reshuffles the grid.
+    const reorder = order !== state.sort;
+    if (reorder) {
+      sorted = sortListing(items, state.sort);
+      order = state.sort;
+    }
+    const topicBase = filterListing(sorted, { ...state, tags: [] }, minQueryLength);
+    const tags = state.tags.filter(Boolean);
+    const matches = tags.length
+      ? topicBase.filter(item => item.tags.some(tag => tags.includes(tag)))
+      : topicBase;
     const filtered =
       state.q.trim().length >= minQueryLength ||
-      state.tags.some(Boolean) ||
+      tags.length ||
       Object.values(state.filters).some(values => values.length > 0);
     const showLead = !filtered && state.sort === 'newest' && matches.length > 0;
     const selected = new Set(matches.map(item => item.id));
-    for (const [id, node] of nodes) {
-      const hidden = !selected.has(id);
+    let reference = grid.firstElementChild;
+    for (const [index, item] of sorted.entries()) {
+      const node = nodes.get(item.id);
+      if (!node) continue;
+      const hidden = !selected.has(item.id);
       if (node.hidden !== hidden) node.hidden = hidden;
-      if (hidden && node.parentElement === featured) grid.append(node);
-    }
-
-    // Reorder only changed cards so the browser can keep the rest in place.
-    let previous: HTMLElement | null = null;
-    matches.forEach(({ id }, index) => {
-      const node = nodes.get(id);
-      if (!node) return;
       const lead = showLead && index === 0;
-      const parent = lead ? featured : grid;
-      const reference = previous ? previous.nextSibling : parent.firstChild;
-      if (node !== reference) parent.insertBefore(node, reference);
-      updateCardPresentation(node, lead);
-      if (!lead) previous = node;
-    });
+      if (lead) {
+        if (node.parentElement !== featured) featured.append(node);
+        reference = grid.firstElementChild;
+      } else if (reorder || node.parentElement === featured) {
+        if (node !== reference) grid.insertBefore(node, reference);
+        reference = node.nextElementSibling;
+      }
+      if (reorder || index === 0) updateCardPresentation(node, lead);
+    }
     featured.hidden = !showLead;
     if (!matches.length) showRecovery(state);
     empty.hidden = Boolean(matches.length);
 
     count.textContent = matches.length + ' ' + (matches.length === 1 ? noun.slice(0, -1) : noun);
+    return topicBase;
   }
 
   return { items, nodes, render };

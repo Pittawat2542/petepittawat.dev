@@ -63,8 +63,8 @@ function initListing(root: HTMLElement) {
       else window.location.replace(next);
       return false;
     }
-    results.render(state);
-    filters.syncControls();
+    const topicBase = results.render(state);
+    filters.syncControls(topicBase);
     if (writeUrl) window.history.replaceState(window.history.state, '', next);
     return true;
   }

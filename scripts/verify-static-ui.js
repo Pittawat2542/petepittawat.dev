@@ -73,10 +73,13 @@ export default async function verifyStaticUi(page) {
         (await bylines.locator('strong').count()) === (await cards.count()),
         'missing author highlight'
       );
-      const citation = page
-        .locator('[data-grid-list] .publication-card')
+      // Filtering leaves hidden cards in place. Track the same citation by its anchor.
+      const id = await page
+        .locator('[data-grid-list] [data-listing-item]')
         .filter({ has: page.locator('.publication-byline__count') })
-        .first();
+        .first()
+        .getAttribute('id');
+      const citation = page.locator(`[data-listing-item][id="${id}"] .publication-card`);
       const title = await citation.locator('h3').innerText();
       const authors = await citation.locator('.publication-byline').innerText();
       const query = page.locator('[data-listing-query] input');
