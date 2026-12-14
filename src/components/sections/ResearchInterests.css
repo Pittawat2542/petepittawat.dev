@@ -1,0 +1,19 @@
+@media (width <= 759px) {
+  #interests[data-home-section] .interest {
+    padding: 12px;
+    column-gap: 12px;
+  }
+  #interests[data-home-section] .question {
+    line-height: 1.42;
+  }
+}
+@media (width < 520px) {
+  #interests[data-home-section] .interest {
+    grid-template-columns: clamp(62px, 21cqw, 96px) minmax(0, 1fr);
+  }
+}
+@media (width < 365px) {
+  #interests[data-home-section] h2 {
+    font-size: var(--type-home-path);
+  }
+}

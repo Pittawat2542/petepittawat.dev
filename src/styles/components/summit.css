@@ -311,16 +311,6 @@ main:has(> #summit) {
   bottom: calc(100% - 9px);
   color: var(--ridge);
 }
-#summit ~ #contact header {
-  padding-inline-end: clamp(94px, 14vw, 149px);
-}
-#summit ~ #contact .profiles a {
-  border-color: color-mix(in oklab, var(--tone) 40%, var(--surface-page));
-}
-#summit ~ #contact .profiles a:is(:hover, :focus-visible) {
-  border-color: var(--tone);
-}
-
 @media (width < 760px) {
   .summit-horizon .land .dome {
     right: var(--inset);
@@ -341,105 +331,6 @@ main:has(> #summit) {
     margin-top: max(52px, 6vw);
   }
 }
-#summit ~ #work .works article {
-  background: linear-gradient(
-    115deg,
-    color-mix(in oklab, var(--tone) 9%, var(--surface-page)),
-    var(--surface-page)
-  );
-  border: 1px solid color-mix(in oklab, var(--tone) 23%, var(--surface-page));
-  border-radius: var(--radius-card);
-  corner-shape: var(--corner-shape);
-  overflow: hidden;
-}
-#summit ~ #work .works .copy {
-  padding: clamp(16px, 2vw, 26px);
-  gap: 9px;
-}
-#summit ~ #work .works article + article .meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#summit ~ #work .meta svg {
-  width: 84px;
-  height: 32px;
-  margin-left: auto;
-  color: var(--tone);
-}
-#summit ~ #work .works .cover {
-  min-height: 0;
-  align-self: start;
-}
-#summit ~ #work .works .links {
-  margin-top: auto;
-}
-#summit ~ #writing .blog-card {
-  background-color: var(--surface-page);
-}
-#summit ~ #writing .blog-card--compact-note {
-  min-height: auto;
-}
-#summit ~ #writing .blog-card__compact {
-  gap: 12px;
-}
-#summit ~ #activity .entry {
-  background: color-mix(in oklab, var(--surface-page) 68%, transparent);
-  border-color: color-mix(in oklab, var(--tone) 20%, transparent);
-}
-#summit ~ #activity .mark {
-  box-shadow:
-    0 0 0 4px var(--surface-page),
-    0 0 18px color-mix(in oklab, var(--tone) 26%, transparent);
-}
-#summit ~ #contact .profiles a {
-  min-height: 46px;
-}
-@container (min-width:760px) {
-  #summit ~ #work .works {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 16px;
-  }
-  #summit ~ #work .works article:first-child {
-    grid-area: 1/1/3/2;
-    display: flex;
-  }
-  #summit ~ #work .works .cover {
-    aspect-ratio: 2.08;
-  }
-  #summit ~ #writing #latest-blog {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  #summit ~ #writing #latest-blog > li:first-child {
-    grid-area: 1/1/2/3;
-  }
-  #summit ~ #writing #latest-blog > li:first-child .blog-card {
-    display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    grid-template-rows: 1fr auto;
-  }
-  #summit ~ #writing .media-card__media {
-    grid-area: 1/1/3/2;
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 215px;
-  }
-  #summit ~ #writing .media-card__media .card-art {
-    height: 100%;
-    width: 100%;
-    aspect-ratio: auto;
-  }
-  #summit ~ #writing .media-card__body {
-    padding: 24px;
-  }
-}
-@media (width < 760px) {
-  #summit ~ #work .works .meta svg {
-    width: 66px;
-  }
-}
-/* On phones the illustrations lead the headings, clear of the previous card. */
 .heading-art {
   display: none;
 }
@@ -471,107 +362,6 @@ main:has(> #summit) {
     color: var(--ink);
     flex: none;
   }
-  #summit ~ #hero .paths {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  #summit ~ #hero .paths li {
-    display: block;
-    padding: 0;
-    border: 0;
-  }
-  #summit ~ #hero .paths p {
-    margin-top: 4px;
-    line-height: 1.45;
-    text-wrap: pretty;
-  }
-  #summit ~ #hero .approach {
-    gap: 12px;
-    margin-top: 16px;
-    padding-top: 14px;
-  }
-  #summit ~ #hero .intro {
-    row-gap: 8px;
-  }
-  #summit ~ #hero .groups a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  #summit ~ #hero .groups {
-    margin-block: -4px;
-  }
-  #summit ~ #interests .interest {
-    padding: 12px;
-    column-gap: 12px;
-  }
-  #summit ~ #interests .question {
-    line-height: 1.42;
-  }
-  #summit ~ #work header {
-    row-gap: 0;
-  }
-  #summit ~ #work .works,
-  #summit ~ #writing #latest-blog {
-    gap: 12px;
-  }
-  #summit ~ #work .works .copy {
-    gap: 8px;
-  }
-  #summit ~ #work article + article h3 {
-    font-size: var(--type-home-statement);
-  }
-  #summit ~ #work .works p {
-    line-height: 1.5;
-  }
-  #summit ~ #work .works .links {
-    padding-top: 4px;
-  }
-  #summit ~ #work .works .meta svg {
-    height: 24px;
-  }
-  #summit ~ #writing .blog-card--compact-note .type-card-title {
-    display: block;
-    overflow: visible;
-  }
-  #summit ~ #activity .updates li {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
-    gap: 4px 10px;
-    align-items: center;
-    margin: 0;
-    padding: 10px 0;
-  }
-  #summit ~ #activity .updates li:not(:last-child)::before {
-    top: 26px;
-    bottom: -24px;
-  }
-  #summit ~ #activity .entry {
-    display: contents;
-  }
-  #summit ~ #activity .kind {
-    grid-area: 1/2;
-  }
-  #summit ~ #activity time {
-    grid-area: 1/3;
-  }
-  #summit ~ #activity h3 {
-    grid-column: 2/-1;
-    line-height: 1.42;
-  }
-  #summit ~ #activity .archive-card {
-    margin: 12px 0 0;
-  }
-  #summit ~ #activity header {
-    margin-bottom: 4px;
-  }
-  #summit ~ #contact .profiles a {
-    min-height: 44px;
-  }
-  #summit ~ #contact header {
-    margin-bottom: 16px;
-  }
   body:has(#summit) .site-footer__main {
     align-items: center;
     gap: 0;
@@ -591,23 +381,6 @@ main:has(> #summit) {
   }
 }
 @media (width < 520px) {
-  #summit ~ #work .actions {
-    width: 100%;
-    gap: 8px;
-  }
-  #summit ~ #work .actions a {
-    flex: 1 0 auto;
-    padding-inline: 3px;
-  }
-  #summit ~ #interests .interest {
-    grid-template-columns: clamp(62px, 21cqw, 96px) minmax(0, 1fr);
-  }
-  #summit ~ #work .works .cover {
-    aspect-ratio: 2.32;
-  }
-  #summit ~ #hero .orbit-box {
-    width: min(46%, 175px);
-  }
   #summit ~ section header h2 {
     font-size: var(--type-home-statement);
   }
@@ -617,32 +390,5 @@ main:has(> #summit) {
   #summit ~ section header h2 > svg {
     width: 28px;
     height: 28px;
-  }
-  #summit ~ #activity .entry a:focus-visible {
-    outline-offset: 2px;
-  }
-  #summit ~ #activity .updates .kind {
-    font-size: var(--type-control);
-  }
-}
-@media (width < 365px) {
-  #summit ~ #hero .paths {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  #summit ~ #hero .paths li {
-    display: grid;
-    grid-template-columns: 92px 1fr;
-    align-items: baseline;
-  }
-  #summit ~ #hero .paths p {
-    margin: 0;
-  }
-  #summit ~ #work .actions a {
-    gap: 3px;
-    padding-inline: 0;
-  }
-  #summit ~ #interests h2 {
-    font-size: var(--type-home-path);
   }
 }

@@ -14,7 +14,7 @@ const icons = {
 interface Props {
   id: keyof typeof icons;
   th: boolean;
-  title?: string;
+  title?: string | undefined;
   artwork?: boolean;
 
   links?: { href: string; label: string }[];
@@ -24,7 +24,12 @@ const title = Astro.props.title ?? getSiteCopy(Astro.props.th ? 'th' : 'en').hom
 const Icon = icons[id];
 ---
 
-<section class="page-section" id={id} aria-labelledby={id + '-title'}>
+<section
+  data-home-section={artwork || undefined}
+  class="page-section"
+  id={id}
+  aria-labelledby={id + '-title'}
+>
   {artwork && <SectionArt id={id} />}
   <header class:list={{ multiple: links.length > 1 }}>
     <h2 id={id + '-title'}>

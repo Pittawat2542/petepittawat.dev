@@ -1,7 +1,7 @@
 ---
-import HomeSection from './HomeSection.astro';
+import WritingList from './WritingList.astro';
 import { buildSeriesIndex } from '@/lib/listing';
-import { BlogCard } from '@/components/ui/cards/BlogCard';
+
 import type { BlogPost } from '@/lib/content';
 interface Props {
   th: boolean;
@@ -11,38 +11,7 @@ const { th, posts } = Astro.props;
 const series = buildSeriesIndex(posts);
 ---
 
-<HomeSection
+<WritingList
   th={th}
-  id="writing"
-  links={[{ href: th ? '/blog/?lang=th' : '/blog/', label: th ? 'บทความทั้งหมด' : 'All posts' }]}
->
-  <ul id="latest-blog">
-    {posts.slice(0, 3).map((post, i) => (
-      <BlogCard
-        locale={th ? 'th' : 'en'}
-        post={post}
-        seriesInfo={series.get(post.id)}
-        presentation={i === 0 ? 'standard' : 'compact'}
-      />
-    ))}
-  </ul>
-</HomeSection>
-<style>
-  ul {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: var(--space-4) var(--space-6);
-  }
-  ul :global(li:first-child) {
-    grid-row: span 2;
-  }
-
-  @container (max-width:700px) {
-    ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    ul :global(li:first-child) {
-      grid-row: auto;
-    }
-  }
-</style>
+  items={posts.slice(0, 3).map(post => ({ post, seriesInfo: series.get(post.id) }))}
+/>

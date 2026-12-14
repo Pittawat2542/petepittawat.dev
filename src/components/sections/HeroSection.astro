@@ -1,4 +1,5 @@
 ---
+import './HeroSection.css';
 import SectionArt from './summit/SectionArt.astro';
 import HeroPortrait from './hero/HeroPortrait.astro';
 import { GraduationCap } from 'lucide-react';
@@ -8,7 +9,7 @@ interface Props {
 const { th } = Astro.props;
 ---
 
-<section id="hero">
+<section id="hero" data-home-section>
   <SectionArt id="hero" />
   <div class="hero">
     <div class="intro">

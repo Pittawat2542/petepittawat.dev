@@ -1,0 +1,93 @@
+#work[data-home-section] .works article {
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--tone) 9%, var(--surface-page)),
+    var(--surface-page)
+  );
+  border: 1px solid color-mix(in oklab, var(--tone) 23%, var(--surface-page));
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape);
+  overflow: hidden;
+}
+#work[data-home-section] .works .copy {
+  padding: clamp(16px, 2vw, 26px);
+  gap: 9px;
+}
+#work[data-home-section] .works article + article .meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#work[data-home-section] .meta svg {
+  width: 84px;
+  height: 32px;
+  margin-left: auto;
+  color: var(--tone);
+}
+#work[data-home-section] .works .cover {
+  min-height: 0;
+  align-self: start;
+}
+#work[data-home-section] .works .links {
+  margin-top: auto;
+}
+@container (min-width:760px) {
+  #work[data-home-section] .works {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+  }
+  #work[data-home-section] .works article:first-child {
+    grid-area: 1/1/3/2;
+    display: flex;
+  }
+  #work[data-home-section] .works .cover {
+    aspect-ratio: 2.08;
+  }
+}
+@media (width < 760px) {
+  #work[data-home-section] .works .meta svg {
+    width: 66px;
+  }
+}
+@media (width <= 759px) {
+  #work[data-home-section] header {
+    row-gap: 0;
+  }
+  #work[data-home-section] .works {
+    gap: 12px;
+  }
+  #work[data-home-section] .works .copy {
+    gap: 8px;
+  }
+  #work[data-home-section] article + article h3 {
+    font-size: var(--type-home-statement);
+  }
+  #work[data-home-section] .works p {
+    line-height: 1.5;
+  }
+  #work[data-home-section] .works .links {
+    padding-top: 4px;
+  }
+  #work[data-home-section] .works .meta svg {
+    height: 24px;
+  }
+}
+@media (width < 520px) {
+  #work[data-home-section] .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  #work[data-home-section] .actions a {
+    flex: 1 0 auto;
+    padding-inline: 3px;
+  }
+  #work[data-home-section] .works .cover {
+    aspect-ratio: 2.32;
+  }
+}
+@media (width < 365px) {
+  #work[data-home-section] .actions a {
+    gap: 3px;
+    padding-inline: 0;
+  }
+}

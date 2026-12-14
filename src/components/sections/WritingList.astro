@@ -1,0 +1,76 @@
+---
+import './WritingList.css';
+import HomeSection from './HomeSection.astro';
+import { BlogCard } from '@/components/ui/cards/BlogCard';
+import type { BlogPost } from '@/lib/content';
+import type { SeriesInfo } from '@/lib/listing';
+interface Props {
+  th: boolean;
+  related?: boolean;
+  items: {
+    post: BlogPost;
+    seriesInfo?: SeriesInfo | undefined;
+    reason?: string;
+    nextInSeries?: boolean;
+  }[];
+}
+const { th, related = false, items } = Astro.props;
+---
+
+<HomeSection
+  th={th}
+  id="writing"
+  artwork={!related}
+  title={related ? (th ? 'บทความแนะนำ' : 'Suggested reading') : undefined}
+  links={[{ href: th ? '/blog/?lang=th' : '/blog/', label: th ? 'บทความทั้งหมด' : 'All posts' }]}
+>
+  <ul
+    id={related ? undefined : 'latest-blog'}
+    class:list={['writing-list', { 'article-related-list': related }]}
+  >
+    {items.map((item, index) => (
+      <BlogCard
+        {...item}
+        locale={th ? 'th' : 'en'}
+        presentation={index === 0 ? 'standard' : 'compact'}
+      />
+    ))}
+  </ul>
+</HomeSection>
+<style>
+  .writing-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: var(--space-4) var(--space-6);
+  }
+  .article-related-list {
+    list-style: none;
+    padding: 0;
+  }
+  .article-related-list :global(li) {
+    flex-direction: column;
+    gap: var(--space-2);
+    height: auto;
+  }
+  .article-related-list :global(li:only-child) {
+    grid-column: 1 / -1;
+    max-width: 45rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .writing-list :global(li:first-child) {
+    grid-row: span 2;
+  }
+  .article-related-list :global(.blog-card) {
+    height: auto;
+    flex: 1;
+  }
+  @container (max-width:700px) {
+    #latest-blog :global(li:first-child) {
+      grid-row: auto;
+    }
+    .writing-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

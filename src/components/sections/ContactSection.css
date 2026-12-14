@@ -1,0 +1,20 @@
+#contact[data-home-section] header {
+  padding-inline-end: clamp(94px, 14vw, 149px);
+}
+#contact[data-home-section] .profiles a {
+  border-color: color-mix(in oklab, var(--tone) 40%, var(--surface-page));
+}
+#contact[data-home-section] .profiles a:is(:hover, :focus-visible) {
+  border-color: var(--tone);
+}
+#contact[data-home-section] .profiles a {
+  min-height: 46px;
+}
+@media (width <= 759px) {
+  #contact[data-home-section] .profiles a {
+    min-height: 44px;
+  }
+  #contact[data-home-section] header {
+    margin-bottom: 16px;
+  }
+}

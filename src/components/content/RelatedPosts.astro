@@ -1,6 +1,5 @@
 ---
-import { BlogCard } from '@/components/ui/cards/BlogCard';
-import HomeSection from '@/components/sections/HomeSection.astro';
+import WritingList from '@/components/sections/WritingList.astro';
 import type { BlogPost } from '@/types';
 import type { SuggestedReadingResult } from '@/lib/blog-recommendations';
 interface Props {
@@ -22,55 +21,13 @@ function reason(post: BlogPost) {
 ---
 
 {posts.length > 0 && (
-  <HomeSection
-    id="writing"
-    artwork={false}
+  <WritingList
     th={th}
-    title={th ? 'บทความแนะนำ' : 'Suggested reading'}
-    links={[{ href: th ? '/blog/?lang=th' : '/blog/', label: th ? 'บทความทั้งหมด' : 'All posts' }]}
-  >
-    <ul class="article-related-list">
-      {posts.map((post, index) => (
-        <BlogCard
-          locale={th ? 'th' : 'en'}
-          {post}
-          reason={reason(post)}
-          presentation={index === 0 ? 'standard' : 'compact'}
-          nextInSeries={mode === 'series-led' && index === 0}
-        />
-      ))}
-    </ul>
-  </HomeSection>
+    related
+    items={posts.map((post, index) => ({
+      post,
+      reason: reason(post),
+      nextInSeries: mode === 'series-led' && index === 0,
+    }))}
+  />
 )}
-<style>
-  .article-related-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: var(--space-4) var(--space-6);
-    list-style: none;
-    padding: 0;
-  }
-  .article-related-list :global(li) {
-    flex-direction: column;
-    gap: var(--space-2);
-    height: auto;
-  }
-  .article-related-list :global(li:only-child) {
-    grid-column: 1 / -1;
-    max-width: 45rem;
-    width: 100%;
-    justify-self: center;
-  }
-  .article-related-list :global(li:first-child) {
-    grid-row: span 2;
-  }
-  .article-related-list :global(.blog-card) {
-    height: auto;
-    flex: 1;
-  }
-  @container (max-width:700px) {
-    .article-related-list {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

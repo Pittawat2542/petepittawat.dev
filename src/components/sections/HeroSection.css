@@ -1,0 +1,52 @@
+@media (width <= 759px) {
+  #hero[data-home-section] .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #hero[data-home-section] .paths li {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  #hero[data-home-section] .paths p {
+    margin-top: 4px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  #hero[data-home-section] .approach {
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  #hero[data-home-section] .intro {
+    row-gap: 8px;
+  }
+  #hero[data-home-section] .groups a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #hero[data-home-section] .groups {
+    margin-block: -4px;
+  }
+}
+@media (width < 520px) {
+  #hero[data-home-section] .orbit-box {
+    width: min(46%, 175px);
+  }
+}
+@media (width < 365px) {
+  #hero[data-home-section] .paths {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #hero[data-home-section] .paths li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: baseline;
+  }
+  #hero[data-home-section] .paths p {
+    margin: 0;
+  }
+}

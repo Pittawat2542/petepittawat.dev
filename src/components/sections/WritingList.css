@@ -1,0 +1,46 @@
+#writing[data-home-section] .blog-card {
+  background-color: var(--surface-page);
+}
+#writing[data-home-section] .blog-card--compact-note {
+  min-height: auto;
+}
+#writing[data-home-section] .blog-card__compact {
+  gap: 12px;
+}
+@container (min-width:760px) {
+  #writing[data-home-section] #latest-blog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #writing[data-home-section] #latest-blog > li:first-child {
+    grid-area: 1/1/2/3;
+  }
+  #writing[data-home-section] #latest-blog > li:first-child .blog-card {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-rows: 1fr auto;
+  }
+  #writing[data-home-section] .media-card__media {
+    grid-area: 1/1/3/2;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 215px;
+  }
+  #writing[data-home-section] .media-card__media .card-art {
+    height: 100%;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  #writing[data-home-section] .media-card__body {
+    padding: 24px;
+  }
+}
+@media (width <= 759px) {
+  #writing[data-home-section] #latest-blog {
+    gap: 12px;
+  }
+  #writing[data-home-section] .blog-card--compact-note .type-card-title {
+    display: block;
+    overflow: visible;
+  }
+}
