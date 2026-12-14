@@ -25,3 +25,12 @@ test('Thai article has localized controls and homepage destination', async t => 
   assert.equal(await page.getByText('Skip to main content').count(), 0);
   assert.equal(await page.getByRole('link', { name: /^Read (external )?blog post/ }).count(), 0);
 });
+test('all nondefault sort orders and short queries can be reset', async t => {
+  const page = await open(t, '/projects/');
+  for (const query of ['sort=oldest', 'sort=title-az', 'sort=title-za', 'q=a']) {
+    await page.goto('/projects/?' + query);
+    await page.locator('[data-clear-all]').click();
+    await page.locator('[data-clear-all]').waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).search, '');
+  }
+});

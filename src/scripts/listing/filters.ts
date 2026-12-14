@@ -1,6 +1,7 @@
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   archiveTopics,
+  canResetListing,
   filterLabel,
   sortOptions,
   titleOrder,
@@ -163,8 +164,7 @@ export function createFilters(
       ),
     ];
     syncRail(getItems());
-    requiredElement(root, '[data-clear-all]').hidden =
-      !active.length && !state.q && options !== titleOrder;
+    requiredElement(root, '[data-clear-all]').hidden = !canResetListing(state);
     const chips = requiredElement(root, '[data-active-chips]');
     chips.hidden = !active.length;
     chips.replaceChildren(

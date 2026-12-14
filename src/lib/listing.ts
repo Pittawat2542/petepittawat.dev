@@ -14,6 +14,14 @@ export interface ListingState {
   filters: Record<string, string[]>;
   locale: 'en' | 'th';
 }
+export function canResetListing(state: ListingState) {
+  return (
+    state.sort !== 'newest' ||
+    !!state.q ||
+    state.tags.some(Boolean) ||
+    Object.values(state.filters).some(values => values.length > 0)
+  );
+}
 const filterFields = ['year', 'series', 'type', 'mode', 'venue', 'audience'] as const;
 
 export function allowsMultiple(field: string) {
