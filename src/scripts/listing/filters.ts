@@ -195,8 +195,13 @@ export function createFilters(
         button.dataset['removeKey'] = key;
         button.dataset['removeValue'] = value;
         const label = key === 'tag' ? value : filterLabel(key, value);
-        button.textContent = `${key === 'tag' ? '' : `${key}: `}${label} ×`;
-        button.setAttribute('aria-label', `Remove ${key} ${label}`);
+        const type = document.createElement('span');
+        type.className = 'archive-filter-type';
+        type.textContent = key === 'tag' ? 'topic' : key;
+        const close = document.createElement('span');
+        close.textContent = '×';
+        button.append(type, label, close);
+        button.setAttribute('aria-label', `Remove ${type.textContent} ${label}`);
         return button;
       })
     );
