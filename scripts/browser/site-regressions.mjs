@@ -150,3 +150,28 @@ test('article tips and information headings use the accessible status text color
     }
   }
 });
+
+test('search failure uses the shared warning foreground and tint in both themes', async t => {
+  const page = await open(t, '/blog/');
+  await page.route('**/search.json', route => route.fulfill({ status: 503 }));
+  await page.reload();
+  await search(page, 'Flutter');
+  const alert = page.getByRole('alert');
+  await alert.waitFor();
+  for (const light of [true, false]) {
+    const [actual, expected] = await alert.evaluate((el, light) => {
+      document.documentElement.classList.toggle('light', light);
+      const sample = document.createElement('span');
+      sample.style.cssText = 'color:var(--text-warning);background:var(--surface-warning)';
+      el.append(sample);
+      const pair = node => {
+        const css = getComputedStyle(node);
+        return [css.color, css.backgroundColor];
+      };
+      const pairs = [pair(el.querySelector('.search-feedback__icon')), pair(sample)];
+      sample.remove();
+      return pairs;
+    }, light);
+    assert.deepEqual(actual, expected);
+  }
+});

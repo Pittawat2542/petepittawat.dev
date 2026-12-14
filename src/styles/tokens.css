@@ -248,7 +248,6 @@
   --surface-success: color-mix(in oklab, var(--text-success) var(--tint-subtle), transparent);
   --fill-success: var(--brand-success);
   --text-on-success: var(--brand-on-success);
-  --icon-warning: var(--color-accent-warm);
   --text-warning: var(--color-accent-warm);
   --border-warning: var(--text-warning);
   --surface-warning: color-mix(in oklab, var(--text-warning) var(--tint-subtle), transparent);

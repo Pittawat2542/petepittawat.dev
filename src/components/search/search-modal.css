@@ -70,7 +70,8 @@
   background: color-mix(in oklab, currentColor var(--tint-subtle), transparent);
 }
 .search-feedback [role='alert'] .search-feedback__icon {
-  color: var(--icon-warning);
+  color: var(--text-warning);
+  background: var(--surface-warning);
 }
 .search-feedback h3 {
   margin: 0;

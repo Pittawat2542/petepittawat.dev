@@ -182,7 +182,7 @@ Keep canvas geometry, illustration palettes, hairlines, relative inline sizing, 
 
 Change `--pittawat-blue` in `brand.css` to update the palette and static browser metadata together. Keep it an opaque six-digit hex value. The site generates the manifest and tile configuration at their original URLs. The performance audit compares both files and the homepage metadata with the source color.
 
-- Pick a theme-aware role in `tokens.css` for each foreground, border and surface. Use [matching status pairs](brand/README.md#redesign-color-roles) for messages and controls. Warning icons can retain the brighter `--icon-warning` because smaller text has a higher contrast requirement.
+- Pick a theme-aware role in `tokens.css` for each foreground, border and surface. Use [matching status pairs](brand/README.md#redesign-color-roles) for messages and controls. Search alerts use the same warning foreground and tint as badges. Keep the warm accent for decorative artwork and topic identity.
 - Use `--surface-interactive`, `--surface-hover`, `--surface-selected`, `--border-hover`, `--border-focus` and `--opacity-disabled` for shared states. Keep mixes involving `currentColor` on the element and use the shared tint percentages.
 - For media, use `--text-on-dark` on fixed dark surfaces. Use `--highlight-rgb` and `--scrim-rgb` for layered gradients. Keep mask coverage, content-derived tag hues and illustration palettes local.
 - The library uses `palette-light` for light colors in comparison frames. The site uses `light` to activate its full styling, including card elevation. Historical examples retain their own appearance.
