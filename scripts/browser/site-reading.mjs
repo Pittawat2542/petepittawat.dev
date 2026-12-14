@@ -3,12 +3,7 @@ import { test } from 'node:test';
 import { fixture, open, search } from './site.mjs';
 async function checkArticleColumns(page) {
   const column = await page.locator('.site-header__container').boundingBox();
-  for (const selector of [
-    '.article-hero',
-    '.article-main .toc-root',
-    '.article-main > .callout.tldr',
-    '.article-related-list',
-  ]) {
+  for (const selector of ['.article-hero', '.article-related-list']) {
     const box = await page.locator(selector).boundingBox();
     assert.equal(box.x, column.x, selector + ' left edge');
     assert.equal(box.width, column.width, selector + ' width');
@@ -16,6 +11,11 @@ async function checkArticleColumns(page) {
   const body = await page.locator('#post-article').boundingBox();
   assert.equal(body.width, Math.min(720, column.width));
   assert.equal(body.x, column.x + (column.width - body.width) / 2);
+  for (const selector of ['.article-main .toc-root', '.article-main > .callout.tldr']) {
+    const box = await page.locator(selector).boundingBox();
+    assert.equal(box.x, body.x, selector + ' left edge');
+    assert.equal(box.width, body.width, selector + ' width');
+  }
   assert.ok(
     await page.locator('#post-article').evaluate(el => el.scrollWidth <= el.clientWidth),
     'article content extends into the gutter'
@@ -49,17 +49,29 @@ for (const width of [390, 768, 1280, 1440, 1536, 1615, 1616, 1728]) {
     await links.nth(2).click();
     const bar = page.locator('.reading-bar.pinned');
     await bar.waitFor();
+    const toolbar = await bar.boundingBox();
+    const header = await page.locator('.site-header__container').boundingBox();
+    assert.ok(toolbar.y > header.y + header.height);
+    assert.equal(toolbar.x, header.x);
+    assert.equal(toolbar.width, header.width);
     await bar.locator('summary').click();
     await bar
       .locator('[aria-current=location][href="' + (await links.nth(2).getAttribute('href')) + '"]')
       .waitFor();
     await page.keyboard.press('Escape');
     assert.equal(await bar.locator('details').evaluate(el => el.open), false);
-    await bar.locator('[data-size-toggle]').click();
-    assert.equal(
-      await page.locator('#post-article').evaluate(el => el.classList.contains('large')),
-      true
-    );
+    const standard = bar.getByRole('button', { name: 'Standard text' });
+    const large = bar.getByRole('button', { name: 'Larger text' });
+    assert.equal(await standard.getAttribute('aria-pressed'), 'true');
+    for (const option of [large, large, standard]) {
+      await option.click();
+      assert.equal(await standard.getAttribute('aria-pressed'), String(option === standard));
+      assert.equal(await large.getAttribute('aria-pressed'), String(option === large));
+      assert.equal(
+        await page.locator('#post-article').evaluate(el => el.classList.contains('large')),
+        option === large
+      );
+    }
     await bar.locator('a[href="#main-content"]').click();
     await language.click();
     await page.waitForURL('**/th/blog/flutter-whats-new-in-1-20/');

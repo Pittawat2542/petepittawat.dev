@@ -4,6 +4,7 @@ import Callout from '@/components/content/Callout';
 import Prose from '@/components/content/Prose.astro';
 import OutlineRows from '../blog/OutlineRows.astro';
 import Toc from '@/components/layout/blog/Toc.astro';
+import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
 import { Button } from '@/components/ui/navigation/Button';
 import { ArrowUp, List, ChevronDown } from 'lucide-react';
 interface Props {
@@ -18,6 +19,26 @@ const th = lang === 'th';
 const title = th ? 'สารบัญ' : 'Contents';
 ---
 
+<div class="article-divider" aria-hidden="true">
+  <svg viewBox="-42 -20 84 40" width="84" height="40" fill="currentColor">
+    <defs>
+      <linearGradient id="article-star-gold" x2="0.4" y2="1">
+        <stop stop-color="color-mix(in oklab, var(--color-star-gold), white 35%)" />
+        <stop offset=".54" stop-color="var(--color-star-gold)" />
+        <stop offset="1" stop-color="color-mix(in oklab, var(--color-star-gold), black 15%)" />
+      </linearGradient>
+      <path
+        id="article-star"
+        d="M0-12C1.4-3 2-1.7 11 0C2 1.7 1.4 3 0 12C-1.4 3-2 1.7-11 0C-2-1.7-1.4-3 0-12Z"
+      />
+    </defs>
+    <circle cx="-42" r="1.65" />
+    <circle cx="42" r="1.65" />
+    <use href="#article-star" transform="translate(-23 0) scale(.46)" />
+    <use href="#article-star" fill="url(#article-star-gold)" />
+    <use href="#article-star" transform="translate(23 0) scale(.46)" />
+  </svg>
+</div>
 <div class="article-main">
   {excerpt && (
     <Callout type="tldr">
@@ -27,7 +48,7 @@ const title = th ? 'สารบัญ' : 'Contents';
   {outline.length > 0 && <Toc {title} headings={outline} />}
   <div class="reading-column">
     {outline.length > 0 && (
-      <nav class="reading-bar glass-surface" aria-label={title} hidden>
+      <nav class="reading-bar" aria-label={title} hidden>
         <details>
           <summary class="toc-summary">
             <List size={16} aria-hidden="true" />
@@ -35,7 +56,7 @@ const title = th ? 'สารบัญ' : 'Contents';
             <span data-current></span>
             <ChevronDown className="toc-summary__chevron" aria-hidden="true" />
           </summary>
-          <ul class="toc-list glass-surface">
+          <ul class="toc-list">
             <li>
               <a class="toc-link" href="#post-article" data-heading-id="post-article">
                 {th ? 'บทนำ' : 'Introduction'}
@@ -51,14 +72,15 @@ const title = th ? 'สารบัญ' : 'Contents';
             )}
           </ul>
         </details>
-        <Button
-          variant="subtle"
-          aria-label={th ? 'ขยายตัวอักษร' : 'Larger text'}
-          aria-pressed="false"
-          data-size-toggle
-        >
-          Aa
-        </Button>
+        <SegmentedControl
+          ariaLabel={th ? 'ขนาดตัวอักษร' : 'Text size'}
+          dataAttribute="data-reading-size"
+          value="standard"
+          options={[
+            { value: 'standard', label: 'Aa', ariaLabel: th ? 'ขนาดปกติ' : 'Standard text' },
+            { value: 'large', label: 'Aa', ariaLabel: th ? 'ขนาดใหญ่' : 'Larger text' },
+          ]}
+        />
         <Button variant="subtle" href="#main-content" aria-label={th ? 'กลับด้านบน' : 'Back to top'}>
           <ArrowUp size={18} aria-hidden="true" />
         </Button>
@@ -70,39 +92,88 @@ const title = th ? 'สารบัญ' : 'Contents';
   </div>
 </div>
 <style>
-  .article-main {
-    margin-top: var(--space-6);
-  }
-  .article-main :global(.article-body-container) {
+  .article-divider,
+  .article-main > :global(.callout.tldr),
+  .article-main > :global(.toc-root),
+  .reading-column > :global(.article-body-container) {
     max-width: 45rem;
     margin-inline: auto;
+  }
+  .article-divider {
+    display: flex;
+    align-items: center;
+    width: 86%;
+    height: clamp(44px, 5vw, 64px);
+    color: var(--color-accent-primary);
+  }
+  .article-divider::before,
+  .article-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor 95%);
+    opacity: 0.44;
+  }
+  .article-divider::after {
+    transform: rotate(180deg);
+  }
+  .article-divider svg {
+    overflow: visible;
+  }
+  @media (max-width: 36rem) {
+    .article-divider svg {
+      width: 68px;
+      height: 34px;
+    }
+  }
+  .article-main > :global(.callout.tldr) {
+    margin-top: 0;
   }
   .reading-column :global(.mdx-figure img:not([width])) {
     aspect-ratio: auto 3 / 2;
   }
   .reading-column {
-    padding-top: var(--space-4);
+    --bar-top: calc(
+      env(safe-area-inset-top, 0px) + var(--nav-height) + var(--nav-inset) + var(--space-2)
+    );
+    --bar-height: calc(var(--control-height) + 2 * var(--space-1));
+    display: flow-root;
   }
   .reading-column :global(#post-article > :first-child) {
-    margin-top: var(--space-4);
+    margin-top: var(--space-8);
   }
   .reading-column :global(#post-article) {
-    scroll-margin-top: calc(var(--nav-height) + var(--control-height) + var(--nav-inset));
+    scroll-margin-top: calc(var(--bar-top) + var(--bar-height) + var(--space-4));
   }
   .reading-bar:not([hidden]) {
     position: sticky;
-    top: calc(env(safe-area-inset-top, 0px) + var(--nav-height) + var(--nav-inset));
+    top: var(--bar-top);
     z-index: 24;
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    height: var(--control-height);
-    margin-bottom: calc(-1 * var(--control-height));
+    height: var(--bar-height);
+    margin-bottom: calc(-1 * var(--bar-height));
+    padding: var(--space-1);
     visibility: hidden;
-    border-bottom: 1px solid var(--border-default);
+    border-radius: calc(var(--radius-control) + var(--space-1));
+    background: var(--color-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--border-default),
+      var(--shadow-surface);
   }
   .reading-bar.pinned:not([hidden]) {
     visibility: visible;
+  }
+  /* Keep scrolling text out of the gap below the site header. */
+  .reading-bar::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--bar-top);
+    background: var(--color-canvas);
+    pointer-events: none;
   }
   .reading-bar details {
     position: relative;
@@ -130,9 +201,11 @@ const title = th ? 'สารบัญ' : 'Contents';
   }
   .reading-bar .toc-list {
     position: absolute;
-    top: 100%;
+    top: calc(100% + var(--space-3));
+    inset-inline-start: calc(-1 * var(--space-1));
+    background: var(--color-surface);
     width: min(32rem, calc(100vw - 2 * var(--page-gutter)));
-    max-height: 60dvh;
+    max-height: min(60dvh, 100dvh - var(--bar-top) - var(--bar-height) - var(--space-6));
     overflow: auto;
     border: 1px solid var(--border-default);
     box-shadow: var(--shadow-menu);
@@ -145,9 +218,8 @@ const title = th ? 'สารบัญ' : 'Contents';
     min-height: var(--control-height);
     padding: 0;
   }
-  .reading-bar :global([aria-pressed='true']) {
-    background: var(--surface-selected);
-    color: var(--accent);
+  .reading-bar :global([data-reading-size='large'] span) {
+    font-size: var(--size-large);
   }
   @media (width<36rem) {
     .reading-bar .toc-summary__label {

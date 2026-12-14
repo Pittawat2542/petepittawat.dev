@@ -5,8 +5,8 @@ export function initReadingBar(root: HTMLElement) {
   const menu = bar?.querySelector('details');
   const list = menu?.querySelector('ul');
   const label = menu?.querySelector<HTMLElement>('[data-current]');
-  const size = bar?.querySelector<HTMLButtonElement>('[data-size-toggle]');
-  if (!bar || !outline || !article || !menu || !list || !label || !size) return;
+  const sizes = bar?.querySelectorAll<HTMLButtonElement>('[data-reading-size]');
+  if (!bar || !outline || !article || !menu || !list || !label || !sizes?.length) return;
   const links = Array.from(outline.querySelectorAll<HTMLAnchorElement>('a[data-heading-id]'));
 
   const targets = Array.from(list.querySelectorAll<HTMLAnchorElement>('a[data-heading-id]')).map(
@@ -98,15 +98,19 @@ export function initReadingBar(root: HTMLElement) {
     if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget))
       menu.open = false;
   });
-  size.addEventListener('click', () => {
-    const anchor = Array.from(article.children).find(
-      el => el.getBoundingClientRect().bottom > bar.getBoundingClientRect().bottom
-    );
-    const before = anchor?.getBoundingClientRect().top;
-    size.setAttribute('aria-pressed', String(article.classList.toggle('large')));
-    if (anchor && before !== undefined)
-      window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
-    schedule();
-  });
+  for (const size of sizes) {
+    size.addEventListener('click', () => {
+      if (size.getAttribute('aria-pressed') === 'true') return;
+      const anchor = Array.from(article.children).find(
+        el => el.getBoundingClientRect().bottom > bar.getBoundingClientRect().bottom
+      );
+      const before = anchor?.getBoundingClientRect().top;
+      article.classList.toggle('large', size.dataset['readingSize'] === 'large');
+      for (const option of sizes) option.setAttribute('aria-pressed', String(option === size));
+      if (anchor && before !== undefined)
+        window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+      schedule();
+    });
+  }
   update();
 }

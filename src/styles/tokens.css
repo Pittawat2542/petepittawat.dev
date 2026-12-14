@@ -181,7 +181,7 @@
   --type-body-sm: var(--type-meta);
   --type-body: var(--size-body);
   --type-body-lg: var(--type-body);
-  --type-prose: var(--size-large);
+  --type-prose: var(--type-body);
   --type-code: var(--size-field);
   --type-code-meta: var(--size-caption);
   --type-card-title: var(--size-subtitle);
@@ -462,7 +462,6 @@
     --type-home-feature: var(--size-lead);
     --type-home-lead: var(--size-statement);
     --type-article-title: var(--size-lead);
-    --type-prose: var(--size-body);
     --leading-prose: 1.68;
     --type-body: var(--size-base);
     --type-meta: var(--size-small);
