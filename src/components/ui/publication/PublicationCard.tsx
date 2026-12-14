@@ -1,16 +1,20 @@
 import { getImage } from 'astro:assets';
 import profile from '@/assets/images/profile.jpg';
-import { Building2, CalendarDays, FileText, Users } from 'lucide-react';
+import { Building2, CalendarDays, FileText, Shapes, Users } from 'lucide-react';
 import { toPublicationCardVisualInput } from '@/lib/card-visual';
 import type { Publication } from '@/types';
 import CollectionCard from '../cards/CollectionCard';
-import { Badge } from '../core/badge';
 import { deduplicateArtifacts, renderAuthorsBold, toTitleCase } from './utils';
 
 const portrait = await getImage({ src: profile, width: 60, height: 60, format: 'webp' });
 
-function AuthorList({ authors, compact = false }: { authors: string; compact?: boolean }) {
-  const all = renderAuthorsBold(authors);
+function AuthorList({
+  all,
+  compact = false,
+}: {
+  all: ReturnType<typeof renderAuthorsBold>;
+  compact?: boolean;
+}) {
   const abbreviated = compact && all.length > 3;
   const ownerIndex = all.findIndex(author => author.isOwner);
 
@@ -24,7 +28,7 @@ function AuthorList({ authors, compact = false }: { authors: string; compact?: b
         return (
           <span key={name + i}>
             {i > 0 && !abbreviated && ', '}
-            {compact && isOwner && (
+            {isOwner && (
               <img
                 className="publication-byline__portrait"
                 src={portrait.src}
@@ -50,6 +54,7 @@ export function PublicationCard({
   featured?: boolean;
 }) {
   const resources = deduplicateArtifacts(item);
+  const authors = renderAuthorsBold(item.authors);
   const metadata = (
     <>
       <span>
@@ -74,7 +79,12 @@ export function PublicationCard({
       detailsMetadata={
         <>
           {metadata}
-          {item.type && <Badge>{toTitleCase(item.type)}</Badge>}
+          {item.type && (
+            <span>
+              <Shapes size={15} role="img" aria-label="Publication type" />
+              {toTitleCase(item.type)}
+            </span>
+          )}
         </>
       }
       resources={
@@ -86,7 +96,7 @@ export function PublicationCard({
         {
           title: 'Authors',
           icon: Users,
-          content: <AuthorList authors={item.authors} />,
+          content: <AuthorList all={authors} />,
         },
         {
           title: 'Abstract',
@@ -95,7 +105,7 @@ export function PublicationCard({
         },
       ]}
     >
-      <AuthorList authors={item.authors} compact />
+      <AuthorList all={authors} compact />
     </CollectionCard>
   );
 }

@@ -699,11 +699,14 @@ test('Collection cards default to direct links with topics and cover in details'
       assert.equal(await card.locator('[data-card-overflow-more]').count(), 0);
       const meta = dialog.locator('.collection-card__meta');
       assert.match(await meta.innerText(), /2026.*arXiv.*Preprint/s);
+      const credits = dialog.locator('.publication-byline');
+      assert.equal(await credits.locator('img').count(), 1);
+      assert.equal(await credits.locator('.publication-byline__count').count(), 0);
       assert.equal(
-        await dialog.locator('.publication-byline').innerText(),
+        await credits.innerText(),
         'Pakhapoom Sarapat, Saksorn Ruangtanusak, Kunat Pipatanakul, Pittawat Taveekitworachai'
       );
-      const owner = dialog.locator('.publication-byline strong');
+      const owner = credits.locator('strong');
       assert.equal(await owner.innerText(), 'Pittawat Taveekitworachai');
       assert.ok(await owner.evaluate(el => Number(getComputedStyle(el).fontWeight) >= 700));
     }

@@ -114,6 +114,26 @@
   min-width: 0;
 }
 
+.card-details-modal .talk-audience {
+  justify-self: start;
+}
+
+.card-details-modal .talk-audience:is(:hover, :focus-visible) {
+  color: var(--color-accent-primary);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.card-details-modal .talk-audience > span {
+  white-space: nowrap;
+}
+
+.card-details-modal .talk-audience svg {
+  display: inline-block;
+  margin-inline-start: var(--space-1);
+  vertical-align: -0.1em;
+}
+
 .card-details-modal footer {
   padding: var(--space-3-5) var(--details-inset);
   max-height: 30dvh;
