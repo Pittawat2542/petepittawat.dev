@@ -2203,7 +2203,7 @@ test('Utility footer keeps localized links aligned and hands off the floating co
                   r.left >= row.left - 1 &&
                   r.right <= row.right + 1
               ) &&
-              (document.querySelector('#summit') && innerWidth < 760
+              (innerWidth <= 800
                 ? [...el.querySelectorAll('.identity, nav')].every(group => {
                     const rect = box(group);
                     return Math.abs(rect.left + rect.right - row.left - row.right) < 2;

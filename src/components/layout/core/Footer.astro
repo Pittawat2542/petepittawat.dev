@@ -130,19 +130,20 @@ const home = locale === 'th' ? '/th/' : '/';
   @media (max-width: 800px) {
     .site-footer :global(.site-footer__main) {
       flex-direction: column;
-      align-items: flex-start;
+      text-align: center;
     }
     .identity {
       font-size: var(--type-field-sm);
     }
     nav {
+      margin-inline-start: 0;
+      justify-content: center;
       column-gap: var(--space-4);
     }
   }
   @media (max-width: 480px) {
     .identity {
       flex-direction: column;
-      align-items: flex-start;
     }
     nav {
       font-size: var(--type-field-sm);
