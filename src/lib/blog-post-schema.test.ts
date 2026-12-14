@@ -23,7 +23,6 @@ test('computes locale-specific OG fallback image URLs for English blog posts', (
   const metadata = computeBlogPostMetadata({
     slug: 'agentic-workflows',
     lang: 'en',
-    tags: ['AI'],
     site: new URL('https://petepittawat.dev'),
   });
 
@@ -34,7 +33,6 @@ test('computes locale-specific OG fallback image URLs for Thai blog posts', () =
   const metadata = computeBlogPostMetadata({
     slug: 'agentic-workflows',
     lang: 'th',
-    tags: ['AI'],
     site: new URL('https://petepittawat.dev'),
   });
 

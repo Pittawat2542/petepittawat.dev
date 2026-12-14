@@ -56,11 +56,9 @@ const twitterHandle = import.meta.env.PUBLIC_TWITTER_HANDLE;
 const metadata = computeBlogPostMetadata({
   slug,
   lang,
-  tags,
   site: Astro.site,
   twitterHandle,
 });
-const { canonicalUrl, imageUrl, authorUrl, authorSameAs } = metadata;
 
 const siteUrl = Astro.site ? Astro.site.href : '/';
 const schema = generateBlogPostSchema({
@@ -68,10 +66,7 @@ const schema = generateBlogPostSchema({
   excerpt,
   pubDate,
   wordCount,
-  canonicalUrl,
-  imageUrl,
-  authorUrl,
-  authorSameAs,
+  ...metadata,
   siteUrl,
   seriesSlug,
   seriesTitle,

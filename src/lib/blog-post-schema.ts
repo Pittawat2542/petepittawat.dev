@@ -29,22 +29,20 @@ interface BlogPostSchemaParams {
   seriesOrder?: number | undefined;
 }
 
-export function generateBlogPostSchema(params: BlogPostSchemaParams) {
-  const {
-    title,
-    excerpt,
-    pubDate,
-    wordCount,
-    canonicalUrl,
-    imageUrl,
-    authorUrl,
-    authorSameAs,
-    siteUrl,
-    seriesSlug,
-    seriesTitle,
-    seriesOrder,
-  } = params;
-
+export function generateBlogPostSchema({
+  title,
+  excerpt,
+  pubDate,
+  wordCount,
+  canonicalUrl,
+  imageUrl,
+  authorUrl,
+  authorSameAs,
+  siteUrl,
+  seriesSlug,
+  seriesTitle,
+  seriesOrder,
+}: BlogPostSchemaParams) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -83,25 +81,17 @@ export function generateBlogPostSchema(params: BlogPostSchemaParams) {
   };
 }
 
-interface BlogPostMetadata {
-  canonicalUrl: string;
-  imageUrl: string;
-  authorUrl: string;
-  authorSameAs: string[];
-  coverOrientation: 'portrait' | 'landscape';
-  visibleTags: string[];
-  hiddenTagCount: number;
-}
-
-export function computeBlogPostMetadata(params: {
+export function computeBlogPostMetadata({
+  slug,
+  lang = 'en',
+  site,
+  twitterHandle,
+}: {
   slug?: string | undefined;
   lang?: BlogTranslationLocale | undefined;
-  tags?: string[] | undefined;
   site?: URL | undefined;
   twitterHandle?: string | undefined;
-}): BlogPostMetadata {
-  const { slug, lang = 'en', tags = [], site, twitterHandle } = params;
-
+}) {
   const authorUrl = site ? new URL('/about', site).href : '/about';
   const blogPostPath = slug ? getBlogPostPath({ data: { slug, lang } }) : '/';
   const canonicalUrl = slug ? (site ? new URL(blogPostPath, site).href : blogPostPath) : '/';
@@ -109,21 +99,5 @@ export function computeBlogPostMetadata(params: {
   const src = slug ? getBlogOgImagePath({ lang, routeSlug: slug }) : '/home-og-image.jpeg';
   const imageUrl = site ? new URL(src, site).href : src;
 
-  const coverOrientation = 'landscape';
-
-  const authorSameAs = getAuthorProfiles(twitterHandle);
-
-  const maxTagsToShow = 6;
-  const visibleTags = tags.slice(0, maxTagsToShow);
-  const hiddenTagCount = Math.max(0, tags.length - maxTagsToShow);
-
-  return {
-    canonicalUrl,
-    imageUrl,
-    authorUrl,
-    authorSameAs,
-    coverOrientation,
-    visibleTags,
-    hiddenTagCount,
-  };
+  return { canonicalUrl, imageUrl, authorUrl, authorSameAs: getAuthorProfiles(twitterHandle) };
 }
