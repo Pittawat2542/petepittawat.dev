@@ -40,3 +40,43 @@ test('expands recurring service newest first with the correct link for each year
     ]
   );
 });
+
+test('orders service by latest cycle or event month, then year-only journals', () => {
+  const base = { year: 2026, roles: ['Reviewer'] };
+  const [group] = academicTimeline([
+    { ...base, venue: 'Journal', journal: true },
+    { ...base, venue: 'ARR', cycle: 'October' },
+    { ...base, venue: 'ARR', cycle: 'May' },
+    { ...base, venue: 'ARR', cycle: 'May' },
+    { ...base, venue: 'Workshop', eventMonth: 11 },
+    { ...base, venue: 'Conference', eventMonth: 1 },
+  ]);
+  assert.deepEqual(
+    group?.entries.map(e => [e.venue, e.cycles]),
+    [
+      ['Workshop', []],
+      ['ARR', ['May', 'October']],
+      ['Conference', []],
+      ['Journal', []],
+    ]
+  );
+});
+
+test('keeps separate journal and conference badges and groups cycles within one year', () => {
+  const review = { venue: 'Example', roles: ['Reviewer'], year: 2026 };
+  const timeline = academicTimeline([
+    { ...review, cycle: 'June' },
+    { ...review, journal: true },
+    { ...review, year: 2025, cycle: 'May' },
+  ]);
+  assert.deepEqual(
+    timeline.map(({ entries }) => entries.map(e => [e.journal, e.cycles])),
+    [
+      [
+        [false, ['June']],
+        [true, []],
+      ],
+      [[false, ['May']]],
+    ]
+  );
+});

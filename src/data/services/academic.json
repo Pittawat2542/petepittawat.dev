@@ -8,46 +8,57 @@
           "venue": "ACM CIKM 2026 Workshop LASS",
           "year": 2026,
           "url": "https://lassworkshop26.github.io/",
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "LASS",
+          "eventMonth": 11
         },
         {
           "venue": "ACL ARR",
           "roles": ["Reviewer"],
           "year": 2026,
           "cycle": "May",
-          "url": "https://aclrollingreview.org/"
+          "url": "https://aclrollingreview.org/",
+          "badge": "ACL ARR"
         },
         {
           "venue": "ACL ARR",
           "roles": ["Reviewer"],
           "year": 2026,
           "cycle": "August",
-          "url": "https://aclrollingreview.org/"
+          "url": "https://aclrollingreview.org/",
+          "badge": "ACL ARR"
         },
         {
           "venue": "ACL ARR",
           "roles": ["Reviewer"],
           "year": 2026,
           "cycle": "October",
-          "url": "https://aclrollingreview.org/"
+          "url": "https://aclrollingreview.org/",
+          "badge": "ACL ARR"
         },
         {
           "venue": "ACL 2025 SRW",
           "year": 2025,
           "url": "https://acl2025-srw.github.io",
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "SRW",
+          "eventMonth": 7
         },
         {
           "venue": "ICIDS 2023",
           "year": 2023,
           "url": "https://icids2023.ardin.online",
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "ICIDS",
+          "eventMonth": 11
         },
         {
           "venue": "ACM FDG 2024",
           "year": 2024,
           "url": "https://fdg2024.org",
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "FDG",
+          "eventMonth": 5
         },
         {
           "venue": "IEEE ICCE",
@@ -61,19 +72,25 @@
               "url": "https://icce.org/2026/"
             }
           ],
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "ICCE",
+          "eventMonth": 1
         },
         {
           "venue": "IEEE CoG 2024",
           "year": 2024,
           "url": "https://2024.ieee-cog.org",
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "CoG",
+          "eventMonth": 8
         },
         {
           "venue": "EMNLP 2025 Workshop WiNLP",
           "year": 2025,
           "url": "https://openreview.net/group?id=EMNLP%2F2025%2FWorkshop%2FWiNLP",
-          "roles": ["Area chair"]
+          "roles": ["Area chair"],
+          "badge": "WiNLP",
+          "eventMonth": 11
         }
       ]
     },
@@ -85,7 +102,8 @@
           "venue": "IEEE Transactions on Games (ToG)",
           "years": [2024, 2025, 2026],
           "url": "https://transactions.games",
-          "roles": ["Reviewer"]
+          "roles": ["Reviewer"],
+          "badge": "ToG"
         }
       ]
     }
