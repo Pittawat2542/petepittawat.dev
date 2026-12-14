@@ -61,11 +61,6 @@
   line-height: var(--leading-control);
 }
 
-@utility type-caption {
-  font-size: var(--type-caption);
-  line-height: var(--leading-control);
-}
-
 @utility type-meta {
   font-size: var(--type-meta);
   line-height: var(--leading-body);
@@ -76,18 +71,8 @@
   line-height: var(--leading-control);
 }
 
-@utility type-body-sm {
-  font-size: var(--type-body-sm);
-  line-height: var(--leading-body);
-}
-
 @utility type-body {
   font-size: var(--type-body);
-  line-height: var(--leading-body);
-}
-
-@utility type-body-lg {
-  font-size: var(--type-body-lg);
   line-height: var(--leading-body);
 }
 
@@ -96,24 +81,8 @@
   line-height: var(--leading-prose);
 }
 
-@utility type-code {
-  font-size: var(--type-code);
-  line-height: var(--leading-body);
-}
-
-@utility type-code-meta {
-  font-size: var(--type-code-meta);
-  line-height: var(--leading-control);
-}
-
 @utility type-card-title {
   font-size: var(--type-card-title);
-  line-height: var(--leading-title);
-  letter-spacing: -0.035em;
-}
-
-@utility type-featured-card-title {
-  font-size: var(--type-featured-card-title);
   line-height: var(--leading-title);
   letter-spacing: -0.035em;
 }
@@ -136,10 +105,18 @@
   letter-spacing: -0.035em;
 }
 
-@utility hover-card {
-  transition: border-color var(--motion-duration-fast) var(--motion-spring-settle);
-  &:hover {
-    border-color: var(--border-selected);
+/* Reserve three lines and use spare height above the card footer for complete lines. */
+@utility adaptive-excerpt {
+  flex: 1;
+  min-height: 3lh;
+  container-type: size;
+
+  & > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    -webkit-line-clamp: max(3, round(down, 100cqh / 1lh, 1));
   }
 }
 
@@ -148,7 +125,7 @@
   :where(body *) {
     corner-shape: var(--corner-shape);
   }
-  :where(.avatar-round, .rounded-full, .current-work-list__dot) {
+  :where(.current-work-list__dot) {
     corner-shape: round;
   }
 }
@@ -176,16 +153,6 @@
   &:hover {
     translate: none;
     scale: 1;
-  }
-}
-
-@layer components {
-  .shape-squircle {
-    border-radius: var(--shape-squircle-radius-lg);
-  }
-
-  .shape-squircle-sm {
-    border-radius: var(--shape-squircle-radius-md);
   }
 }
 
@@ -227,59 +194,6 @@
   }
 }
 
-@utility gradient-text-primary {
-  /* Gradient text enhancement */
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@utility gradient-text-secondary {
-  background: var(--gradient-secondary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@utility gradient-text-accent {
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@utility glass-border-animated {
-  /* Animated gradient border */
-  position: relative;
-  border: 2px solid transparent;
-  background:
-    var(--gradient-surface) padding-box,
-    var(--gradient-border) border-box;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: var(--space-1);
-    background: var(--gradient-primary);
-    border-radius: inherit;
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: xor;
-    -webkit-mask-composite: xor;
-    animation: rotate-border 8s linear infinite;
-    opacity: 0;
-    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-  &:hover::before {
-    opacity: 1;
-  }
-}
-
 @layer utilities {
   /*
   The CSS in this style tag is based off of Bear Blog's default CSS.
@@ -298,7 +212,6 @@
     background-color: var(--surface-page);
     --page-accent: var(--accent);
     --card-accent: var(--page-accent, var(--accent));
-    --card-accent-resolved: var(--card-accent, var(--page-accent, var(--accent)));
     word-wrap: break-word;
     overflow-wrap: break-word;
     position: relative;

@@ -18,7 +18,7 @@ const featured = entries.find(entry => entry.meta.id === featuredId);
 
 <ul
   hidden={!featured}
-  class="blog-index__featured"
+  class="archive-blog-featured"
   data-featured-list
   aria-label="Featured blog post"
 >
@@ -31,7 +31,7 @@ const featured = entries.find(entry => entry.meta.id === featuredId);
     />
   )}
 </ul>
-<ul class="blog-index__grid" data-grid-list aria-label="Blog posts">
+<ul class="archive-blog-grid" data-grid-list aria-label="Blog posts">
   {entries
     .filter(entry => entry !== featured)
     .map(entry => (

@@ -323,7 +323,7 @@ test('archive filters and cards keep their positions while the controller loads'
         '.archive-rail',
         '[data-topic-query]',
         '[data-topics]',
-        '.editorial-filter-groups',
+        '.archive-filter-groups',
         '[data-featured-list] > li',
         '[data-grid-list] > li',
       ];

@@ -248,7 +248,7 @@ test('Dark buttons share the same snow fill and blue ink across pages and dialog
     '.search-modal [aria-label="Close search"]'
   );
   await page.goto('/talks/');
-  await check('.editorial-filter-toggle', '.collection-card__resources a');
+  await check('.archive-filter-toggle', '.collection-card__resources a');
   await page.locator('.collection-card .media-card__details:visible').first().click();
   await check('[data-listing-dialog] header button', '[data-listing-dialog] footer a');
   await page.goto('/series/');
@@ -370,15 +370,15 @@ test('archive controls share translucent glass while panels retain contrast', as
       return elevation;
     };
     await check('.collection-card', { ...material, highlight: 'none' });
-    await check('.editorial-filter-toggle');
+    await check('.archive-filter-toggle');
     await page.locator('[data-topic-query] .glass-input').first().hover();
     const { shadow: hoverShadow, ...hover } = await surface('[data-topic-query] .glass-input');
     assert.notEqual(hoverShadow, fieldShadow);
     if (light) assert.deepEqual(hover, control);
     else assert.notEqual(hover.fill, control.fill);
-    await page.locator('.editorial-filter-toggle').first().hover();
-    if (light) await check('.editorial-filter-toggle', hover);
-    else assert.equal((await surface('.editorial-filter-toggle')).fill, 'rgba(248, 252, 255, 0.9)');
+    await page.locator('.archive-filter-toggle').first().hover();
+    if (light) await check('.archive-filter-toggle', hover);
+    else assert.equal((await surface('.archive-filter-toggle')).fill, 'rgba(248, 252, 255, 0.9)');
     const topic = ".archive-rail [data-topic][aria-pressed='true']";
     await page.locator(topic).first().hover();
     const checked = await surface(topic);

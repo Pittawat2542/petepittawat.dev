@@ -58,21 +58,3 @@ a.card-surface:hover {
     outline-color: Highlight;
   }
 }
-
-.media-card__badges {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  z-index: 5;
-  display: flex;
-  max-width: calc(100% - 2 * var(--space-4));
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gap-icon);
-  pointer-events: none;
-}
-
-/* Keep media labels readable over light and dark covers. */
-.media-card__badges .site-badge:not(.site-tag) {
-  color: var(--text-primary);
-}

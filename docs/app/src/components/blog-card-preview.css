@@ -1,4 +1,4 @@
-@import '../../../../src/styles/components/editorial-card-layout.css';
+@import '../../../../src/styles/components/featured-blog-card.css';
 .specimen .postcard.blog-card {
   position: relative;
 }
@@ -56,14 +56,14 @@
     width: 100%;
   }
 
-  .blog-index__featured {
+  .archive-blog-featured {
     width: min(100%, 26rem);
     list-style: none;
     padding: 0;
     margin: 0;
     --text-secondary: var(--caption);
   }
-  .blog-index__featured[data-layout='Featured'] {
+  .archive-blog-featured[data-layout='Featured'] {
     width: min(100%, 58rem);
   }
   .blog-card {

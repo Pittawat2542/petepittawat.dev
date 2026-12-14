@@ -2,7 +2,6 @@
   box-sizing: border-box;
 }
 :root {
-  --side: 232px;
   color-scheme: light;
   font:
     16px/1.45 -apple-system,
@@ -124,7 +123,6 @@ p {
 .intro,
 .filters,
 .filters > *,
-.filterbox,
 .result-count,
 .badges,
 .topics > div,
@@ -295,8 +293,7 @@ p {
 .focus,
 .feature,
 .citation,
-.jump,
-.filterbox {
+.jump {
   border: 1px solid var(--brand-border);
   border-radius: var(--preview-radius-card);
 }
@@ -361,8 +358,7 @@ p {
 .topics > div,
 .feature,
 .citation,
-.filters > *,
-.filterbox > div {
+.filters > * {
   background: var(--brand-surface);
   color: var(--brand-on-surface);
 }
@@ -401,11 +397,6 @@ p {
 #mock .feature h3,
 #mock .citation h3 {
   font-size: 34px;
-}
-.meta {
-  margin-top: var(--ds-margin-4);
-  color: var(--brand-muted);
-  font-size: 16px;
 }
 .work-row {
   padding: var(--preview-inset-row) 0;
@@ -474,24 +465,6 @@ p {
   color: var(--brand-muted);
   font-weight: 430;
 }
-.filterbox {
-  margin-top: var(--ds-margin-3);
-  padding: var(--ds-padding-5);
-  gap: var(--ds-space-5);
-  background: var(--brand-secondary-background);
-}
-.filterbox > div {
-  flex: 1;
-  padding: var(--ds-padding-3);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--preview-radius-control);
-}
-.filterbox b {
-  display: block;
-}
-.filterbox .icon {
-  float: right;
-}
 .result-count {
   margin: var(--ds-margin-6) 0;
   gap: var(--ds-space-3);
@@ -547,8 +520,7 @@ p {
 .topics span {
   margin-left: auto;
 }
-.missing,
-.nothing {
+.missing {
   display: grid;
   justify-items: center;
   text-align: center;
@@ -562,10 +534,6 @@ p {
 .missing > .plate {
   background: var(--surface-error);
   color: var(--text-error);
-}
-.nothing > .plate {
-  background: var(--surface-warning);
-  color: var(--text-warning);
 }
 .shade,
 .behind {
@@ -645,14 +613,6 @@ mark {
   color: var(--brand-on-selection);
   font-weight: 700;
   background: var(--brand-selection);
-}
-.nothing {
-  padding: var(--ds-padding-8) 0;
-  gap: var(--ds-space-3);
-}
-.nothing h3,
-#mock .nothing p {
-  margin: 0;
 }
 .facts > div {
   padding: var(--ds-padding-4) 0;
@@ -771,8 +731,7 @@ mark {
   padding: var(--preview-inset-row) var(--preview-inset-card);
   gap: var(--ds-space-3);
 }
-.small .feature,
-.small .filterbox {
+.small .feature {
   flex-direction: column;
   align-items: stretch;
 }

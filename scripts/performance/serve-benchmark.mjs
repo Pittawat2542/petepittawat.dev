@@ -47,7 +47,7 @@ const watch = setInterval(() => { if (!ready()) return; clearInterval(watch); re
 document.getElementById('run-benchmark').onclick = async () => {
   if (!ready()) return;
   const input = document.querySelector('input[placeholder*="Search"]');
-  const status = document.querySelector('[data-results-count], .editorial-results-info');
+  const status = document.querySelector('[data-results-count], .archive-results-count');
   report.filterMs = [];
   for (const query of ['flutter', 'python', 'dart', 'ai', 'no-match-xyz', '', 'flutter', 'python', 'dart', 'ai', 'no-match-xyz', '']) {
     const previous = status.textContent; const start = performance.now();

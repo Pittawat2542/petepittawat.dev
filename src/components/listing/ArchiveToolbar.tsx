@@ -85,7 +85,7 @@ export default function ArchiveToolbar({
       <Button
         type="button"
         variant="subtle"
-        className="editorial-filter-toggle"
+        className="archive-filter-toggle"
         aria-controls="listing-filters"
         data-toggle-filters
       >
@@ -158,10 +158,10 @@ export default function ArchiveToolbar({
           + All topics
         </Button>
 
-        <div className="editorial-filter-groups">
+        <div className="archive-filter-groups">
           {Object.entries(listingOptions(items, fields)).map(([key, values]) => (
-            <div key={key} className="editorial-filter-group">
-              <label htmlFor={'listing-' + key} className="editorial-control-label">
+            <div key={key} className="archive-filter-group">
+              <label htmlFor={'listing-' + key} className="archive-filter-label">
                 {key === 'type' && kind === 'projects' ? 'Project type' : key}
               </label>
               <div data-field={key}>

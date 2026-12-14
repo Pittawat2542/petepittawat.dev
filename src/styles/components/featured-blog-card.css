@@ -1,21 +1,21 @@
-/* Listing-specific media card layout adaptations. */
+/* Featured blog post layout on wide screens. */
 
 @media (min-width: 1024px) {
-  .blog-index__featured .blog-card--featured-essay {
+  .archive-blog-featured .blog-card--featured-essay {
     display: grid;
     grid-template-columns: var(--blog-card-cover-width) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    min-height: var(--blog-index-featured-min-height);
+    min-height: var(--archive-featured-min-height);
   }
 
-  .blog-index__featured .blog-card--featured-essay .media-card__media {
+  .archive-blog-featured .blog-card--featured-essay .media-card__media {
     grid-row: 1 / span 2;
     aspect-ratio: auto;
     min-height: 100%;
     border-radius: var(--media-card-media-radius) 0 0 var(--media-card-media-radius);
   }
 
-  .blog-index__featured .blog-card--featured-essay .media-card__footer {
+  .archive-blog-featured .blog-card--featured-essay .media-card__footer {
     grid-column: 2;
   }
 

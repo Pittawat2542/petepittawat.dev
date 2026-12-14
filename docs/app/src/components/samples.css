@@ -2,10 +2,12 @@
 @import '../../../../src/styles/components/card-details.css';
 @import './forms.css';
 @import '../../../../src/styles/components/card-cover.css';
-@import '../../../../src/styles/components/card-surface.css';
+@import '../../../../src/styles/components/card-interactions.css';
 @import '../../../../src/components/ui/navigation/button.css';
 @import '../../../../src/components/ui/core/badge.css';
-@import '../../../../src/components/ui/core/surfaces.css';
+@import '../../../../src/components/ui/core/brand-icon.css';
+@import '../../../../src/components/ui/core/tooltip.css';
+@import '../../../../src/components/ui/core/separator.css';
 @scope (.specimen) {
   :scope {
     --shadow: 0 1px 3px rgb(14 23 40 / 5%);
@@ -87,9 +89,6 @@
   }
   .new .sample :lang(th) {
     letter-spacing: normal;
-  }
-  .new .serif {
-    font-family: var(--font-editorial);
   }
   .new :is(.tag, .switch, .option, .tip, .sample kbd) {
     border-radius: var(--preview-radius-control);
@@ -185,9 +184,7 @@
   .field,
   .nav,
   .iconbox,
-  .switch,
-  .avatar,
-  .mesh {
+  .switch {
     display: flex;
     align-items: center;
     gap: var(--preview-gap-actions);
@@ -258,8 +255,7 @@
     letter-spacing: -0.03em;
     font-weight: 675;
   }
-  .balanced,
-  .oldtitle {
+  .balanced {
     font-size: 1.52em;
     line-height: 1.25;
     font-weight: 660;
@@ -282,16 +278,6 @@
     font-size: 0.78em;
     font-weight: 650;
     color: var(--accent);
-  }
-  .desc {
-    font-size: 0.92em;
-    color: var(--text);
-    line-height: 1.48;
-  }
-  .serif {
-    font:
-      1.18em/1.5 Georgia,
-      serif;
   }
   .formula {
     font:
@@ -1096,28 +1082,10 @@
     color: white;
     background: #000;
   }
-  .infobox {
-    background: var(--success-wash);
-    border-color: transparent;
-    border-left: 3px solid var(--brand-success);
-    width: 18em;
-  }
-  .infobox .stack {
-    gap: var(--ds-space-1);
-    :where(.current) & {
-      gap: 0.2em;
-    }
-  }
-  .infobox strong,
-  .infobox .icon {
-    color: var(--success-text);
-  }
   .old-note {
     border: 1px solid var(--accent);
   }
-  .iconbox,
-  .avatar,
-  .mesh {
+  .iconbox {
     flex: none;
     padding: 0;
     width: 2.6em;
@@ -1137,15 +1105,6 @@
   .current .iconbox {
     color: var(--caption);
     background: var(--soft);
-  }
-  .avatar {
-    border-radius: 50%;
-    font-size: 0.83em;
-    font-weight: 600;
-  }
-  .avatar.coauthor {
-    background: var(--secondary-wash);
-    color: var(--secondary-text);
   }
   .authors {
     font-size: 0.9em;
@@ -1171,15 +1130,6 @@
     width: 100%;
     font-size: 0.9em;
   }
-  .navbar-current {
-    display: flex;
-    align-items: center;
-    gap: 0.35em;
-    align-self: stretch;
-    padding-inline: 0.6em;
-    background: color-mix(in oklab, currentColor 10%, transparent);
-    box-shadow: inset 0 calc(-1 * var(--nav-active-rule-height)) var(--brand-primary);
-  }
   .new .nav {
     min-height: var(--preview-nav-height);
     background: var(--panel-background);
@@ -1187,14 +1137,10 @@
     -webkit-backdrop-filter: var(--brand-nav-filter);
     backdrop-filter: var(--brand-nav-filter);
   }
-  .rule,
-  .fade-line {
+  .rule {
     height: 1px;
     width: 100%;
     background: var(--border);
-  }
-  .fade-line {
-    background: linear-gradient(to right, var(--accent), transparent);
   }
   .lines {
     flex: auto;
@@ -1207,13 +1153,6 @@
       linear-gradient(currentColor, currentColor) 0 0.8em/89% 0.4em,
       linear-gradient(currentColor, currentColor) 0 1.6em/65% 0.4em;
     background-repeat: no-repeat;
-  }
-  .skeleton {
-    background: var(--border);
-    height: 2.25em;
-    width: 2.25em;
-    border-radius: var(--corner);
-    flex: none;
   }
   .minibox {
     background: var(--surface);
@@ -1289,12 +1228,6 @@
       padding-left: 2.5em;
     }
   }
-  .separated {
-    margin: var(--ds-margin-3) 0;
-    :where(.current) & {
-      margin: 0.65em 0;
-    }
-  }
   .langs {
     padding: var(--ds-padding-2);
     :where(.current) & {
@@ -1330,9 +1263,6 @@
     height: 100%;
     background: var(--primary);
   }
-  .steps {
-    mask-image: repeating-linear-gradient(to right, #000 0 18%, transparent 18% 20%);
-  }
   .frame {
     border: 1px dashed var(--accent);
     padding: var(--ds-padding-3);
@@ -1341,10 +1271,7 @@
     }
     background: var(--wash);
   }
-  .old-hero,
-  .cover,
-  .video,
-  .veil {
+  .cover {
     position: relative;
     overflow: hidden;
     display: flex;
@@ -1355,50 +1282,14 @@
     height: 9em;
     background: var(--surface);
   }
-  .mesh {
-    width: 4.8em;
-    height: 4.8em;
-    background:
-      repeating-radial-gradient(
-        circle,
-        color-mix(in oklab, var(--accent) 12%, transparent) 0 1px,
-        transparent 1px 6px
-      ),
-      var(--wash);
-    border-radius: 1em;
-  }
-  .mesh .icon {
-    width: 2.4em;
-    height: 2.4em;
-    stroke-width: 1.4;
-  }
   .stage.intro {
     background: var(--brand-page-glow), var(--brand-background);
-  }
-  .intro .mesh {
-    position: relative;
-    isolation: isolate;
-  }
-  .intro .mesh::before {
-    content: '';
-    position: absolute;
-    inset: -8%;
-    border-radius: 50%;
-    background-image: var(--brand-orbit-glow);
-    filter: var(--brand-orbit-blur);
-    opacity: 0.5;
-    z-index: -1;
   }
   .cover {
     background: var(--soft);
     color: var(--on-soft);
   }
-  .veil,
-  .video {
-    background: var(--brand-dark-canvas);
-    color: var(--brand-dark-ink);
-  }
-  .current :is(.cover, .veil) {
+  .current .cover {
     background: #102344;
     color: white;
   }
@@ -1416,29 +1307,7 @@
     --accent: #99bfff;
     padding: 1.5em;
   }
-  .glow {
-    background:
-      radial-gradient(circle at 88% 42%, var(--brand-primary), transparent 49%), var(--soft);
-  }
-  .rings {
-    width: 9em;
-    height: 9em;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 0.8;
-  }
-  .current .rings {
-    stroke: #80b6ff;
-  }
-  .offset .rings {
-    margin-left: auto;
-    margin-right: calc(-1 * var(--ds-margin-8));
-    :where(.current) & {
-      margin-right: -2em;
-    }
-  }
-  .current .original,
-  .old-hero {
+  .current .original {
     background:
       repeating-linear-gradient(100deg, #ffffff09 0 1px, transparent 1px 1em),
       linear-gradient(135deg, #144486, #57265e);
@@ -1506,37 +1375,6 @@
     height: 1.12em;
     color: var(--accent);
   }
-  .veil .art,
-  .video .art {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .veil:after,
-  .video:after {
-    position: absolute;
-    content: '';
-    inset: 0;
-    background: linear-gradient(transparent 22%, var(--brand-dark-canvas));
-  }
-  .veil.old:after {
-    background: linear-gradient(135deg, #5851ceb8, #b7338099, #2494e2aa);
-  }
-  .veil strong,
-  .video strong,
-  .veil .stack {
-    position: absolute;
-    z-index: 1;
-    left: 0.9em;
-    bottom: 0.9em;
-  }
-  .veil.hero:after {
-    background: #06152cb8;
-  }
-  .veil.hero small {
-    color: #e9efff;
-  }
   .zoom {
     position: relative;
   }
@@ -1544,19 +1382,6 @@
     position: absolute;
     right: 0.6em;
     top: 0.6em;
-  }
-  .video .iconbox {
-    z-index: 1;
-    color: var(--brand-on-primary);
-    border-radius: 50%;
-    background: var(--brand-primary);
-  }
-  .player .iconbox {
-    z-index: 1;
-    color: white;
-    border-radius: 0.65em;
-    width: 3.6em;
-    background: #b71e35;
   }
   mark {
     background: var(--wash);

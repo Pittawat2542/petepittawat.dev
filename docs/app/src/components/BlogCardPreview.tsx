@@ -36,7 +36,7 @@ export function BlogCardPreview({ dark, sample }: { dark: boolean; sample: strin
   function card(layout: Variant, previewState?: string) {
     return (
       <ul
-        className="blog-index__featured"
+        className="archive-blog-featured"
         data-layout={layout}
         data-fallback={cover === 'Fallback'}
         ref={list => {

@@ -28,7 +28,7 @@ const placeholder =
 >
   {[true, false].map(featured => (
     <ul
-      class={featured ? 'editorial-listing__featured' : 'editorial-listing__grid'}
+      class={featured ? 'archive-work-featured' : 'archive-work-grid'}
       data-featured-list={featured ? '' : undefined}
       data-grid-list={featured ? undefined : ''}
       aria-label={featured ? 'Latest ' + kind : kind}
@@ -39,7 +39,7 @@ const placeholder =
           data-listing-item
           data-featured={String(featured)}
           data-meta={JSON.stringify(entry.meta)}
-          class="editorial-listing__item target-highlight"
+          class="archive-work-item target-highlight"
         >
           {entry.kind === 'projects' ? (
             <ProjectCard item={entry.item} featured={featured} />

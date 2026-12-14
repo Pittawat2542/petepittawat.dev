@@ -1,3 +1,4 @@
+@reference '../global.css';
 @import './card-art.css';
 .blog-card {
   --blog-card-cover-width: 50%;
@@ -46,19 +47,8 @@
   flex-direction: column;
 }
 
-/* Reserve three lines and use any extra height above the footer for complete lines. */
 .blog-card--featured-essay .blog-card__excerpt {
-  flex: 1;
-  min-height: 3lh;
-  container-type: size;
-}
-
-.blog-card--featured-essay .blog-card__excerpt p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  -webkit-line-clamp: 3;
-  -webkit-line-clamp: max(3, round(down, 100cqh / 1lh, 1));
+  @apply adaptive-excerpt;
 }
 
 .blog-card__footer {

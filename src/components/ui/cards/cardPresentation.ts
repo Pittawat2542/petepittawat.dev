@@ -3,7 +3,7 @@ export const featuredClasses = {
   card: 'media-card--featured',
   blogCard: 'blog-card--featured-essay',
   blogItem: 'latest-blog__featured-item',
-  blogFooter: 'blog-card__footer--editorial-note',
+  blogFooter: 'blog-card__footer--subtle',
 } as const;
 
 export function updateCardPresentation(node: HTMLElement, featured: boolean) {

@@ -61,7 +61,6 @@
   --surface-overlay: var(--panel);
   --tint-hover: 8%;
   --tint-subtle: 10%;
-  --tint-emphasis: 12%;
   --opacity-disabled: 0.5;
   /* Mix white into the glass so the backdrop stays visible and opaque fallbacks stay solid. */
   --hover-white: 10%;
@@ -151,7 +150,6 @@
   --shadow-thumb-raised:
     0 4px 6px -1px rgb(var(--shadow-ink) / 38%), 0 1px 2px rgb(var(--shadow-ink) / 20%);
   --shadow-menu: 0 8px 30px rgb(var(--shadow-ink) / 16%);
-  --surface-highlight: rgb(var(--highlight-rgb) / 10%);
   --surface-search-tags: rgb(var(--highlight-rgb) / 1%);
 
   /* Typography */
@@ -183,8 +181,6 @@
   --type-body-lg: var(--type-body);
   --type-prose: var(--type-body);
   --type-reading-size-large: var(--size-large);
-  --type-code: var(--size-field);
-  --type-code-meta: var(--size-caption);
   --type-card-title: var(--size-subtitle);
   --type-featured-card-title: var(--type-card-title);
   --type-section-title: 2rem;
@@ -216,10 +212,8 @@
   --color-canvas-ink: var(--brand-dark-ink);
   --color-canvas-muted: var(--brand-dark-muted);
   --color-canvas-soft: var(--brand-dark-body);
-  --color-surface-deep: color-mix(in oklab, var(--color-canvas), var(--color-surface));
   --color-surface: var(--brand-dark-surface);
   --color-surface-raised: var(--brand-dark-raised);
-  --color-surface-glass: var(--panel);
   --color-border-subtle: color-mix(in oklab, var(--color-border) 65%, transparent);
   --color-border: var(--border);
   --color-border-strong: color-mix(in oklab, var(--color-border) 88%, var(--color-canvas-ink));
@@ -237,12 +231,10 @@
   --color-accent-rose: var(--brand-dark-rose);
   --surface-page: var(--color-canvas);
   --surface-page-themed: var(--surface-page);
-  --surface-panel: var(--panel);
   --surface-panel-strong: var(--panel);
   --surface-card: var(--panel);
   --card-hover-fill: light-dark(var(--surface-card), var(--surface-hover));
   --surface-card-hover: var(--surface-hover);
-  --surface-glass: var(--color-surface-glass);
   --text-primary: var(--color-canvas-ink);
   --text-secondary: var(--color-canvas-soft);
   --text-muted: var(--color-canvas-muted);
@@ -255,8 +247,6 @@
   --editorial-rule: var(--border-default);
   --editorial-serif: var(--font-editorial);
   --editorial-display: var(--type-page-title);
-  --editorial-radius: var(--radius-card);
-  --editorial-control-radius: var(--radius-control);
 
   /* Status text and borders on canvas, tints and opaque fills. */
   --text-success: var(--color-accent-mint);
@@ -285,9 +275,7 @@
   --site-chrome-padding-x: var(--page-gutter);
   --site-chrome-border: var(--border-subtle);
   --site-chrome-border-strong: var(--border-default);
-  --site-chrome-link-color: var(--text-secondary);
   --site-chrome-link-color-active: var(--text-primary);
-  --site-chrome-control-size: var(--control-height);
   --site-chrome-focus-ring: var(--focus-ring);
 
   /* Navigation */
@@ -313,62 +301,23 @@
   --accent-publications: var(--color-accent-mint);
   --accent-talks: var(--color-accent-warm);
 
-  /* Glass and elevation */
-  --glass-border-hover: var(--border-strong);
-  --glass-shadow-hover: transparent;
-
-  /* Gradients */
-  --gradient-primary: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--color-primary) 18%, transparent) 0%,
-    color-mix(in oklab, var(--color-accent-primary) 14%, transparent) 48%,
-    color-mix(in oklab, var(--color-accent-cyan) 12%, transparent) 100%
-  );
-  --gradient-secondary: linear-gradient(
-    225deg,
-    color-mix(in oklab, var(--color-accent-mint) 12%, transparent) 0%,
-    color-mix(in oklab, var(--color-accent-warm) 12%, transparent) 100%
-  );
-  --gradient-accent: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--color-accent-primary) 24%, transparent) 0%,
-    color-mix(in oklab, var(--color-accent-cyan) 18%, transparent) 55%,
-    color-mix(in oklab, var(--color-canvas-soft) 14%, transparent) 100%
-  );
-  --gradient-surface: linear-gradient(
-    180deg,
-    rgb(var(--highlight-rgb) / 0.06) 0%,
-    rgb(var(--highlight-rgb) / 0.02) 100%
-  );
-  --gradient-border: linear-gradient(
-    135deg,
-    rgb(var(--highlight-rgb) / 0.15) 0%,
-    rgb(var(--highlight-rgb) / 0.05) 50%,
-    rgb(var(--highlight-rgb) / 0.15) 100%
-  );
-
-  /* Editorial listing and filters */
-  --listing-toolbar-muted: var(--text-muted);
-
+  /* Form controls */
   --field-height: calc(var(--control-height) + var(--space-half));
   --field-height-sm: calc(var(--field-height) - var(--space-2));
   --field-height-lg: calc(var(--field-height) + var(--space-2));
-  --filter-pane-label: var(--text-muted);
 
-  /* Blog index layout */
-
-  --blog-index-stack-gap: var(--inset-row);
-  --blog-index-featured-min-height: clamp(19rem, 28vw, 23rem);
-  --blog-index-featured-media-width: minmax(19rem, 42%);
-  --blog-index-grid-gap: var(--inset-card);
-  --blog-index-grid-min: minmax(min(100%, 19rem), 1fr);
+  /* Archive grids and featured cards */
+  --archive-stack-gap: var(--inset-row);
+  --archive-featured-min-height: clamp(19rem, 28vw, 23rem);
+  --collection-featured-media-width: minmax(19rem, 42%);
+  --archive-grid-gap: var(--inset-card);
+  --archive-grid-min: minmax(min(100%, 19rem), 1fr);
 
   /* Shared media card */
   --media-card-media-radius: calc(var(--radius-card) - 1px);
   --media-card-media-aspect: 16 / 7;
   --media-card-padding: var(--inset-card);
   --media-card-footer-padding-y: var(--space-4);
-  --media-card-footer-surface: transparent;
   --media-card-accent-soft: color-mix(in oklab, var(--card-accent, var(--accent)) 12%, transparent);
 }
 

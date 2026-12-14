@@ -1,43 +1,38 @@
-/* Listing grids, empty states, and shared listing hero support chips. */
-
-/* Shared editorial listing, filter, and toolbar surfaces. */
-
-.blog-index__items,
-.editorial-listing__items {
+.archive-items {
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: var(--blog-index-stack-gap);
+  gap: var(--archive-stack-gap);
   padding-block: var(--space-1) var(--space-2);
 }
 
-.editorial-listing__featured,
-.blog-index__featured,
-.blog-index__grid,
-.editorial-listing__grid {
+.archive-work-featured,
+.archive-blog-featured,
+.archive-blog-grid,
+.archive-work-grid {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.editorial-listing__item {
+.archive-work-item {
   margin: calc(-1 * var(--space-3));
   padding: var(--space-3);
 }
 
-.blog-index__featured,
-.editorial-listing__featured {
+.archive-blog-featured,
+.archive-work-featured {
   display: grid;
 }
 
-.blog-index__grid,
-.editorial-listing__grid {
+.archive-blog-grid,
+.archive-work-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, var(--blog-index-grid-min));
-  gap: var(--blog-index-grid-gap);
+  grid-template-columns: repeat(auto-fit, var(--archive-grid-min));
+  gap: var(--archive-grid-gap);
 }
 
-.editorial-listing__empty {
+.archive-empty {
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -55,7 +50,7 @@
   color: var(--color-accent-violet);
 }
 
-.editorial-listing__empty-actions {
+.archive-empty-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
@@ -63,7 +58,7 @@
 }
 
 @media (max-width: 45rem) {
-  .editorial-listing__empty {
+  .archive-empty {
     --scope-position: 50% 0%;
     flex-direction: column;
     gap: var(--space-4);
@@ -75,12 +70,12 @@
     width: 9rem;
   }
 
-  .editorial-listing__empty-actions {
+  .archive-empty-actions {
     justify-content: center;
   }
 }
 
-.editorial-listing__empty-title {
+.archive-empty-title {
   margin: 0;
   color: var(--text-primary);
   font-size: var(--type-card-title);
@@ -88,9 +83,9 @@
   line-height: var(--leading-title);
 }
 
-.editorial-listing__empty-copy {
+.archive-empty-copy {
   margin: var(--space-1) 0 0;
-  color: var(--listing-toolbar-muted);
+  color: var(--text-muted);
   font-size: var(--type-body);
   line-height: var(--leading-body);
 }

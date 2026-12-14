@@ -1,3 +1,5 @@
+@reference '../global.css';
+
 @import './card-art.css';
 
 .collection-card {
@@ -125,7 +127,7 @@
 }
 
 /* Switch with the available listing width, including the docs preview. */
-.editorial-listing__featured {
+.archive-work-featured {
   container: collection / inline-size;
 }
 
@@ -134,9 +136,9 @@
     --card-fade: to right;
     --card-art-inset: 0 -2rem 0 0;
     display: grid;
-    grid-template-columns: var(--blog-index-featured-media-width) minmax(0, 1fr);
+    grid-template-columns: var(--collection-featured-media-width) minmax(0, 1fr);
     grid-template-rows: 1fr auto;
-    min-height: var(--blog-index-featured-min-height);
+    min-height: var(--archive-featured-min-height);
   }
 
   .collection-card.media-card--featured .media-card__media {
@@ -152,19 +154,9 @@
 /* Small screens retain the complete summary. Larger cards expand to use spare lines. */
 @media (min-width: 640px) {
   .collection-card__summary {
-    container-type: size;
-    flex: 1;
+    @apply adaptive-excerpt;
     font-size: var(--type-field-lg);
     line-height: var(--leading-body);
-    min-height: 3lh;
-  }
-
-  .collection-card__summary p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    -webkit-line-clamp: 3;
-    -webkit-line-clamp: max(3, round(down, 100cqh / 1lh, 1));
   }
 }
 

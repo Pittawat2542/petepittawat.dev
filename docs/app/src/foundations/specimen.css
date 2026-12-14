@@ -2,8 +2,6 @@
 :root {
   color-scheme: light;
   --shadow: 0 1px 3px rgb(21 39 77 / 4%);
-  --side: clamp(235px, 18.7vw, 274px);
-  --gutter: var(--ds-padding-12);
   --gap: var(--ds-space-5);
   --bar: 76px;
   font:
@@ -1187,7 +1185,6 @@ dd {
 }
 @media (max-width: 740px) {
   :root {
-    --gutter: var(--ds-padding-4);
     --bar: 62px;
     --gap: var(--ds-space-3);
   }
@@ -1345,7 +1342,6 @@ dd {
 }
 @media (max-width: 395px) {
   :root {
-    --gutter: var(--ds-padding-3);
     --gap: var(--ds-space-2);
   }
   .segment button {

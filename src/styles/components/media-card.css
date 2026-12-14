@@ -1,4 +1,4 @@
-@import './card-surface.css';
+@import './card-interactions.css';
 
 /* Shared media-led card shell. Imported by Card. */
 
@@ -49,6 +49,24 @@
   height: 100%;
 }
 
+.media-card__badges {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 5;
+  display: flex;
+  max-width: calc(100% - 2 * var(--space-4));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-icon);
+  pointer-events: none;
+}
+
+/* Keep media labels readable over light and dark covers. */
+.media-card__badges .site-badge:not(.site-tag) {
+  color: var(--text-primary);
+}
+
 .media-card__body {
   position: relative;
   z-index: 2;
@@ -68,7 +86,7 @@
 }
 
 /* Let wrapped tags expand the row while keeping adjacent card footers aligned. */
-.editorial-listing__item .media-card {
+.archive-work-item .media-card {
   height: auto;
   min-height: 100%;
 }
@@ -88,7 +106,7 @@
   --media-card-media-aspect: 16 / 6.4;
 }
 
-.blog-card__footer--editorial-note {
+.blog-card__footer--subtle {
   border-top-color: color-mix(in oklab, var(--text-primary) 7%, transparent);
 }
 

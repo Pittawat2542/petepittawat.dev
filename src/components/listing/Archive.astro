@@ -7,8 +7,8 @@ import type { ListingKind } from '@/lib/collection-listing';
 import { ArrowRight } from 'lucide-react';
 import Telescope from './Telescope.astro';
 import ArchiveToolbar from './ArchiveToolbar';
-import '@/styles/components/editorial-listing.css';
-import '@/styles/components/static-listing.css';
+import '@/styles/components/archive.css';
+import '@/styles/components/archive-states.css';
 import { selectListing, readListingState, type ListingItem } from '@/lib/listing';
 interface Props {
   title?: string | undefined;
@@ -54,33 +54,23 @@ const initialCount = selectListing(items, initialState).length;
     initialState={initialState}
     placeholder={placeholder}
   />
-  <span class="editorial-results-info" role="status" data-results-count>
+  <span class="archive-results-count" role="status" data-results-count>
     {initialCount} {kind === 'blog' ? 'posts' : kind}
   </span>
   <div class="archive-results">
     <h2 class="sr-only">Archive results</h2>
-    <div
-      data-listing-content
-      class:list={[kind === 'blog' ? 'blog-index__items' : 'editorial-listing__items', 'w-full']}
-    >
+    <div data-listing-content class="archive-items">
       <slot />
     </div>
-    <Card
-      as="div"
-      padding="none"
-      data-listing-empty
-      hidden
-      className="editorial-listing__empty"
-      role="status"
-    >
+    <Card as="div" padding="none" data-listing-empty hidden className="archive-empty" role="status">
       <Telescope />
       <div>
-        <h2 class="editorial-listing__empty-title">{emptyTitle}</h2>
-        <p class="editorial-listing__empty-copy" data-empty-copy>
+        <h2 class="archive-empty-title">{emptyTitle}</h2>
+        <p class="archive-empty-copy" data-empty-copy>
           Try a different keyword or remove a filter.
         </p>
-        <p class="editorial-listing__empty-copy" data-year-count hidden></p>
-        <div class="editorial-listing__empty-actions">
+        <p class="archive-empty-copy" data-year-count hidden></p>
+        <div class="archive-empty-actions">
           <Button type="button" data-all-years hidden>
             <span>Search all years</span> <ArrowRight size={16} aria-hidden="true" />
           </Button>

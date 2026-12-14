@@ -1,19 +1,19 @@
 /* Archive filter controls. */
 
-.site-button.editorial-filter-toggle {
+.site-button.archive-filter-toggle {
   --button-height: var(--control-height);
   padding-inline: var(--space-2);
 }
 
-.archive .editorial-filter-toggle {
+.archive .archive-filter-toggle {
   background: var(--control-background);
   -webkit-backdrop-filter: var(--control-filter);
   backdrop-filter: var(--control-filter);
   box-shadow: var(--shadow-surface);
 }
 
-.editorial-control-label {
-  color: var(--filter-pane-label);
+.archive-filter-label {
+  color: var(--text-muted);
   font-size: var(--type-meta);
   line-height: var(--leading-body);
   font-weight: 700;
@@ -21,7 +21,7 @@
   text-transform: uppercase;
 }
 
-.editorial-results-info {
+.archive-results-count {
   font-size: var(--type-control);
   color: var(--text-secondary);
   font-weight: 600;
