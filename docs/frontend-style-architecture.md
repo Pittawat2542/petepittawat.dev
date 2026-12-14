@@ -17,7 +17,7 @@ It exists to prevent a specific failure mode:
 | Homepage section details and About cards       | Adjacent component styles. Load About shared styles before section rules.       |
 | Writing grid and localized archive link        | WritingList, with explicit latest and related variants                          |
 | Reading outline and active heading             | OutlineRows and the reading bar controller, keyed by heading ID                 |
-| Choice selection, keyboard movement and forms  | Select, its private navigation hook, option tree and native form proxy          |
+| Choice selection, keyboard movement and forms  | Select, its private navigation hook, option tree and `HiddenNativeSelect`       |
 | Search loading and completion                  | The lazy search entry, search feature and framework-independent search contract |
 | Routes, sorting, filters and series position   | Pure listing, collection, slug and series modules                               |
 | Published content and artwork                  | Structured frontmatter reader, asset manifest and independent file validation   |

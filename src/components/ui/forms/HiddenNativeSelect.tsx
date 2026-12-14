@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { sections, type Row } from './choiceTree';
-export function ChoiceFormProxy({
+export function HiddenNativeSelect({
   name,
   disabled,
   required,
@@ -21,9 +21,9 @@ export function ChoiceFormProxy({
   onReset: () => void;
   onInvalid: () => void;
 }) {
-  const proxy = useRef<HTMLSelectElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
   useEffect(() => {
-    const form = proxy.current?.form;
+    const form = selectRef.current?.form;
     if (!form) return;
     form.addEventListener('reset', onReset);
     return () => {
@@ -32,7 +32,7 @@ export function ChoiceFormProxy({
   }, [onReset]);
   return (
     <select
-      ref={proxy}
+      ref={selectRef}
       hidden
       aria-hidden="true"
       tabIndex={-1}

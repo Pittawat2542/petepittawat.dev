@@ -18,7 +18,7 @@ import { Slot } from '@radix-ui/react-slot';
 
 import { leaves, sections, type Row, type Group, type Item, type Submenu } from './choiceTree';
 import { useChoiceNavigation } from './useChoiceNavigation';
-import { ChoiceFormProxy } from './ChoiceFormProxy';
+import { HiddenNativeSelect } from './HiddenNativeSelect';
 type Field = {
   children: ReactNode;
   id?: string;
@@ -474,7 +474,7 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
       </div>
       {/* The native control handles required validation and repeated form values. */}
       {(name !== undefined || required) && (
-        <ChoiceFormProxy
+        <HiddenNativeSelect
           name={name}
           disabled={disabled}
           required={required}
