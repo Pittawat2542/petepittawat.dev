@@ -21,9 +21,10 @@ test('form previews support editing, variants and reset', async t => {
   const restFill = await fill(frame);
   await input.hover();
   const hover = await border(frame);
-  assert.notEqual(await fill(frame), restFill);
+  assert.equal(await fill(frame), restFill);
   assert.equal(await fill(frame), await fill(cell('Default, Hover').locator('.field')));
-  assert.deepEqual(hover.slice(1), ['none', 'none']);
+  assert.equal(hover[1], 'none');
+  assert.notEqual(hover[2], 'none');
   await input.click();
   assert.deepEqual(await border(frame), hover);
   await page.mouse.move(1, 1);
@@ -175,7 +176,7 @@ test('form backgrounds blur in both themes and stay solid with reduced transpare
       assert.ok(styles.length);
       for (const [filter, color] of styles) {
         assert.match(filter, /blur\(/, c.id);
-        assert.match(color, /\/ 0\.78\)/, c.id);
+        assert.match(color, /\/ 0\.\d+\)/, c.id);
       }
       if (c.id === 'Textarea') {
         const fill = field =>
@@ -193,7 +194,7 @@ test('form backgrounds blur in both themes and stay solid with reduced transpare
           const rest = await fill(target);
           await target.hover();
           const hover = await fill(target);
-          assert.notEqual(hover, rest);
+          assert.equal(hover, rest);
           assert.equal(hover, await fill(field('Hover')));
         }
       }
@@ -211,29 +212,36 @@ test('form backgrounds blur in both themes and stay solid with reduced transpare
   );
 });
 
-test('Soft buttons take on the Primary surface during interaction', async t => {
+test('Primary, soft and subtle buttons share glass across interaction states', async t => {
   const page = await open(t, '/components/Button/');
-  const primary = page.locator('.button-set .site-button--primary').first();
-  const soft = page.locator('.button-set .site-button--soft').first();
   const surface = target =>
     target.evaluate(async el => {
       await Promise.all(el.getAnimations().map(animation => animation.finished));
-      const { backgroundColor, backgroundImage, color } = getComputedStyle(el);
-      return { backgroundColor, backgroundImage, color };
+      const { backgroundColor, backgroundImage, backdropFilter } = getComputedStyle(el);
+      return { backgroundColor, backgroundImage, backdropFilter };
     });
-  const rest = await surface(soft);
-  assert.equal(rest.backgroundImage, 'none');
-  await primary.hover();
-  const hover = await surface(primary);
-  assert.match(hover.backgroundImage, /gradient/);
-  await soft.hover();
-  assert.deepEqual(await surface(soft), hover);
-  await page.mouse.move(1, 1);
-  assert.deepEqual(await surface(soft), rest);
-  for (const state of ['focus', 'pressed']) {
-    const preview = variant =>
-      page.locator(`.state-sheet .site-button--${variant}[data-preview="${state}"]`).first();
-    assert.deepEqual(await surface(preview('soft')), await surface(preview('primary')));
+  for (const dark of [false, true]) {
+    if (dark) await button(page, 'Dark mode').click();
+    await page.mouse.move(1, 1);
+    const glass = await surface(page.locator('.button-set .site-button--soft').first());
+    assert.match(glass.backgroundColor, /\/ 0\.\d+\)/);
+    assert.match(glass.backdropFilter, /blur\(/);
+    for (const variant of ['primary', 'soft', 'subtle']) {
+      const target = page.locator('.button-set .site-button--' + variant).first();
+      const rest = await surface(target);
+      if (variant === 'subtle') assert.equal(rest.backgroundColor, 'rgba(0, 0, 0, 0)');
+      else assert.deepEqual(rest, glass);
+      await target.hover();
+      assert.deepEqual(await surface(target), glass);
+      await page.mouse.move(1, 1);
+      assert.deepEqual(await surface(target), rest);
+      for (const state of ['focus', 'pressed']) {
+        const preview = page
+          .locator(`.state-sheet .site-button--${variant}[data-preview="${state}"]`)
+          .first();
+        assert.deepEqual(await surface(preview), glass);
+      }
+    }
   }
 });
 
@@ -255,9 +263,9 @@ test('Core and Forms hover feedback reverses and respects reduced motion', async
     ['BrandIcon', '.brand-icon svg', 'translate'],
     ['Separator', '.site-rule', 'background-color'],
     ['Input', '.field', 'border-color'],
-    ['Input', '.field', 'background-color'],
+    ['Input', '.field', 'box-shadow'],
     ['Textarea', '.field', 'border-color'],
-    ['Textarea', '.field', 'background-color'],
+    ['Textarea', '.field', 'box-shadow'],
     ['Label', 'label', 'color'],
     ['Switch', '.switch-thumb', 'transform'],
   ];

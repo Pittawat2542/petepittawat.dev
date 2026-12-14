@@ -120,15 +120,18 @@ function ButtonExamples() {
 export function CorePreview({
   id,
   before,
+  dark,
   detail,
 }: {
   id: string;
   before: string;
+  dark: boolean;
   detail: boolean;
 }) {
   const [size, setSize] = useState<keyof typeof sizes>('Default');
   const [icon, setIcon] = useState(false);
-  const [opacity, setOpacity] = useState(32);
+  const [transparency, setTransparency] = useState<number>();
+  const opacity = transparency ?? (dark ? 36 : 80);
   const [side, setSide] = useState<(typeof sides)[number]>('top');
   let stage, controls, matrix, heading, note;
   switch (id) {
@@ -175,7 +178,7 @@ export function CorePreview({
         </Matrix>
       );
       note =
-        'Hover lifts the button. Pressing lowers and darkens it. Keyboard focus adds a blue ring.';
+        'Hover lifts the button. Pressing lowers it and adds an inset shadow. Keyboard focus adds a blue ring.';
       break;
     case 'Badge':
       stage = (
@@ -372,13 +375,13 @@ export function CorePreview({
           <input
             type="range"
             min="0"
-            max="60"
+            max="100"
             value={opacity}
             aria-label="Primary button transparency"
             aria-valuetext={opacity + '%'}
-            style={{ '--progress': (opacity / 60) * 100 + '%' } as CSSProperties}
+            style={{ '--progress': opacity + '%' } as CSSProperties}
             onChange={e => {
-              setOpacity(e.target.valueAsNumber);
+              setTransparency(e.target.valueAsNumber);
             }}
           />
           <output>{opacity}%</output>

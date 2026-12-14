@@ -193,7 +193,13 @@ function ComponentPreview({ entry, sample, state, detail }: Props) {
           </div>
         </div>
       ) : entry.preview === 'core' ? (
-        <CorePreview key={entry.id} id={entry.id} before={sample ?? ''} detail={Boolean(detail)} />
+        <CorePreview
+          dark={state.dark}
+          key={entry.id}
+          id={entry.id}
+          before={sample ?? ''}
+          detail={Boolean(detail)}
+        />
       ) : entry.preview === 'card' ? (
         <CardPreview
           key={entry.id}

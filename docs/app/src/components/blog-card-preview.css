@@ -70,7 +70,10 @@
     color: var(--content);
     text-decoration: none;
     border-radius: var(--radius-card);
-    background-image: var(--preview-panel-gradient);
+    background: var(--panel-background);
+    -webkit-backdrop-filter: var(--panel-filter);
+    backdrop-filter: var(--panel-filter);
+    box-shadow: var(--shadow-surface);
     height: auto;
   }
   .blog-card :is(h3, p) {

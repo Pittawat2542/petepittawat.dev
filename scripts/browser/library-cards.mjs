@@ -192,7 +192,7 @@ test('Media cover switches between image and fallback without resizing', async t
   assert.deepEqual(await sizes(), initial);
 });
 
-test('Card matches Input fill, hover and focus in both themes', async t => {
+test('Cards and inputs share borders and retain their own glass across states', async t => {
   const page = await open(t, '/components/Input/?mode=new');
   const appearance = locator =>
     locator.evaluate(async el => {
@@ -213,23 +213,32 @@ test('Card matches Input fill, hover and focus in both themes', async t => {
       await button(page, 'Dark mode').click();
     }
     await page.mouse.move(1, 1);
-    const rest = { ...(await appearance(state('Default, Rest', '.field'))), shadow: 'none' };
+    const field = await appearance(state('Default, Rest', '.field'));
     const hover = await appearance(state('Default, Hover', '.field'));
     const focus = await appearance(state('Default, Focus', '.field'));
     await visit(page, '/components/Card/?mode=new');
     const media = state('Media, Rest', 'a');
-    assert.deepEqual(await appearance(media), rest);
+    const rest = await appearance(media);
+    assert.equal(rest.border, field.border);
+    assert.equal(rest.shadow, field.shadow);
+    if (dark) assert.deepEqual(rest, field);
+    else {
+      assert.match(field.fill, /\/ 0\.2\)/);
+      assert.notEqual(field.fill, rest.fill);
+    }
     await media.hover();
-    assert.deepEqual(await appearance(media), hover);
+    const raised = await appearance(media);
+    assert.notEqual(raised.shadow, rest.shadow);
+    assert.deepEqual(raised, { ...rest, border: hover.border, shadow: raised.shadow });
     await page.mouse.move(1, 1);
     await media.focus();
-    assert.deepEqual(await appearance(media), focus);
+    assert.deepEqual(await appearance(media), { ...rest, border: focus.border });
     const featured = state('Featured, Rest', 'article');
     await featured.locator('button').hover();
-    assert.deepEqual(await appearance(featured), hover);
+    assert.deepEqual(await appearance(featured), raised);
     await page.mouse.move(1, 1);
     await featured.locator('button').focus();
-    assert.deepEqual(await appearance(featured), focus);
+    assert.deepEqual(await appearance(featured), { ...rest, border: focus.border });
     const basic = state('Basic, Rest', '.card-surface');
     await basic.hover();
     assert.deepEqual(await appearance(basic), rest);

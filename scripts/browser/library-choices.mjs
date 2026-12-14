@@ -121,7 +121,8 @@ test('field hover and keyboard focus use one shared border', async t => {
     assert.equal(hover.innerBorder, '0px');
     assert.equal(hover.innerOutline, 'none');
     assert.equal(hover.outline, 'none');
-    assert.equal(hover.shadow, 'none');
+    assert.notEqual(hover.shadow, 'none');
+    assert.notEqual(hover.shadow, rest.shadow);
     await control.focus();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');

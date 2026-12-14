@@ -8,13 +8,9 @@
 
 :root {
   --preview-corner-shape: squircle;
-  --preview-panel: color-mix(
-    in oklab,
-    var(--brand-surface) var(--brand-panel-opacity),
-    transparent
-  );
-  --preview-panel-gradient: var(--brand-nav-gradient);
-  --preview-panel-filter: var(--brand-nav-filter);
+  --preview-panel: var(--panel);
+  --preview-panel-gradient: var(--panel-gradient);
+  --preview-panel-filter: var(--panel-filter);
 }
 
 /* Keep ordinary radii as the fallback when corner-shape is unavailable. */

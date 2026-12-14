@@ -1,7 +1,11 @@
 @import '../../../../src/styles/components/glass-input.css';
 
 @scope (.specimen[data-category='Forms']) {
-  .new .sample :is(.field, .switch) {
+  .new .sample .field {
+    background: var(--control-background);
+    box-shadow: var(--shadow-surface);
+  }
+  .new .sample .switch {
     background: color-mix(
       in oklab,
       var(--form-fill, var(--surface)) var(--brand-nav-opacity),
@@ -22,16 +26,10 @@
   .new .switch.on {
     --form-fill: var(--primary);
   }
-  .new .field:has(> :where(input, textarea, select, .choice-trigger):is([readonly], :disabled)) {
-    --form-fill: var(--soft);
-  }
-  .new [data-preview='Hover'] .field {
-    --form-fill: var(--surface-hover);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .new .demo-field:has(label:hover) .field:has(> :is(input, textarea):read-write) {
-      --form-fill: var(--surface-hover);
-    }
+  .new
+    .sample
+    .field:is(:hover, :focus-within, [data-preview='Hover'] *, [data-preview='Focus'] *) {
+    box-shadow: var(--shadow-control-active);
   }
 }
 

@@ -34,10 +34,12 @@
 }
 .collection-preview {
   --accent: var(--brand-link);
-  --panel-background: var(--preview-panel-gradient), var(--brand-surface);
 }
 .collection-preview .collection-card {
-  background-image: var(--preview-panel-gradient);
+  background: var(--panel-background);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  box-shadow: var(--shadow-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
   text-align: start;
@@ -68,7 +70,7 @@
 }
 .collection-example[data-state='Hover'] .collection-card {
   --card-cover-scale: 1.035;
-  --card-fill: var(--card-hover-fill);
+  box-shadow: var(--shadow-floating);
 }
 .collection-example[data-state='Focus'] .media-card__details {
   outline: 2px solid var(--accent);
