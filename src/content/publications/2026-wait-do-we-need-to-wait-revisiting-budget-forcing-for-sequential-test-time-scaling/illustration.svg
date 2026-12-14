@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="blue" cx="32%" cy="17%" r="89%"><stop stop-color="#8fcaff"/><stop offset=".57" stop-color="#4372eb"/><stop offset="1" stop-color="#223d9e"/></radialGradient>
+    <radialGradient id="ink" cx="32%" cy="17%" r="89%"><stop stop-color="#798cc8"/><stop offset=".57" stop-color="#364379"/><stop offset="1" stop-color="#19254b"/></radialGradient>
+    <radialGradient id="skyblue" cx="32%" cy="17%" r="89%"><stop stop-color="#e4ffff"/><stop offset=".57" stop-color="#a4d5ff"/><stop offset="1" stop-color="#6995d6"/></radialGradient>
+    <radialGradient id="cloud" cx="32%" cy="17%" r="89%"><stop stop-color="#ffffff"/><stop offset=".57" stop-color="#f4f5ff"/><stop offset="1" stop-color="#b0c4ea"/></radialGradient>
+    <radialGradient id="cream" cx="32%" cy="17%" r="89%"><stop stop-color="#fffdf2"/><stop offset=".57" stop-color="#ffeac6"/><stop offset="1" stop-color="#e1a568"/></radialGradient>
+    <radialGradient id="red" cx="32%" cy="17%" r="89%"><stop stop-color="#ffae89"/><stop offset=".57" stop-color="#ff6b4e"/><stop offset="1" stop-color="#c03944"/></radialGradient>
+    <radialGradient id="gold" cx="32%" cy="17%" r="89%"><stop stop-color="#fff68b"/><stop offset=".57" stop-color="#ffc037"/><stop offset="1" stop-color="#e58418"/></radialGradient>
+    <radialGradient id="aqua" cx="32%" cy="17%" r="89%"><stop stop-color="#c7fffa"/><stop offset=".57" stop-color="#63dbdf"/><stop offset="1" stop-color="#2e9bbc"/></radialGradient>
+    <radialGradient id="skin" cx="32%" cy="17%" r="89%"><stop stop-color="#ffdfae"/><stop offset=".57" stop-color="#f4af77"/><stop offset="1" stop-color="#c07250"/></radialGradient>
+    <radialGradient id="hair" cx="32%" cy="17%" r="89%"><stop stop-color="#a36844"/><stop offset=".57" stop-color="#603b30"/><stop offset="1" stop-color="#38212a"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#202452" stop-opacity=".48"/><stop offset="1" stop-color="#32407a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="507" rx="325" ry="39" fill="url(#shade)"/>
+    <ellipse cx="129" cy="363" rx="67" ry="51" fill="url(#blue)"/>
+    <ellipse cx="206" cy="395" rx="67" ry="45" fill="url(#blue)"/>
+    <ellipse cx="284" cy="417" rx="67" ry="51" fill="url(#blue)"/>
+    <ellipse cx="361" cy="428" rx="67" ry="45" fill="url(#blue)"/>
+    <ellipse cx="439" cy="428" rx="67" ry="51" fill="url(#blue)"/>
+    <ellipse cx="516" cy="417" rx="67" ry="45" fill="url(#blue)"/>
+    <ellipse cx="594" cy="395" rx="67" ry="51" fill="url(#blue)"/>
+    <ellipse cx="671" cy="363" rx="67" ry="45" fill="url(#blue)"/>
+    <ellipse cx="121" cy="339" rx="69" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="201" cy="368" rx="69" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="280" cy="387" rx="69" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="360" cy="397" rx="69" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="440" cy="397" rx="69" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="520" cy="387" rx="69" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="599" cy="368" rx="69" ry="47" fill="url(#aqua)"/>
+    <ellipse cx="679" cy="339" rx="69" ry="41" fill="url(#aqua)"/>
+    <ellipse cx="400" cy="351" rx="347" ry="90" fill="url(#aqua)"/>
+    <path d="M118 369q68 39 126 19t133 10t157-3t123-19" stroke="#d7fff3" stroke-width="9" fill="none"/>
+    <g transform="translate(599 411) scale(0.8)">
+      <g transform="translate(0 0) rotate(-54)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0) rotate(-27)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0) rotate(27)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <g transform="translate(0 0) rotate(54)">
+        <ellipse cx="0" cy="-12" rx="7" ry="17" fill="url(#red)"/>
+      </g>
+      <rect x="-10" y="-3" width="20" height="8" rx="4" fill="url(#cream)"/>
+    </g>
+    <!-- Wait or answer within a fixed budget -->
+    <g transform="translate(197 197) scale(1.03)">
+      <ellipse cx="0" cy="191" rx="88" ry="16" fill="url(#shade)"/>
+      <g transform="translate(-20 0)">
+        <rect x="-14" y="106" width="30" height="69" rx="11" fill="url(#ink)"/>
+        <rect x="-17" y="163" width="45" height="25" rx="11" fill="url(#cloud)"/>
+        <rect x="-17" y="181" width="46" height="7" rx="3" fill="url(#blue)"/>
+      </g>
+      <g transform="translate(18 0)">
+        <rect x="-14" y="106" width="30" height="69" rx="11" fill="url(#ink)"/>
+        <rect x="-17" y="163" width="45" height="25" rx="11" fill="url(#cloud)"/>
+        <rect x="-17" y="181" width="46" height="7" rx="3" fill="url(#blue)"/>
+      </g>
+      <rect x="-41" y="35" width="86" height="91" rx="26" fill="url(#red)"/>
+      <path d="M-28 59Q-55 83-35 111" stroke="url(#red)" stroke-width="25" fill="none"/>
+      <ellipse cx="-36" cy="112" rx="13" ry="13" fill="url(#skin)"/>
+      <g transform="translate(33 60) rotate(-32)">
+        <rect x="-12" y="0" width="25" height="63" rx="12" fill="url(#red)"/>
+        <ellipse cx="0" cy="62" rx="13" ry="13" fill="url(#skin)"/>
+      </g>
+      <g transform="translate(0 0) rotate(9)">
+        <ellipse cx="-5" cy="-9" rx="50" ry="50" fill="url(#hair)"/>
+        <ellipse cx="-47" cy="8" rx="12" ry="12" fill="url(#skin)"/>
+        <ellipse cx="4" cy="2" rx="46" ry="46" fill="url(#skin)"/>
+        <g transform="translate(-35 -20) rotate(28)">
+          <ellipse cx="0" cy="0" rx="15" ry="29" fill="url(#hair)"/>
+        </g>
+        <g transform="translate(-16 -39) rotate(-32)">
+          <ellipse cx="0" cy="0" rx="29" ry="14" fill="url(#hair)"/>
+        </g>
+        <g transform="translate(14 -45) rotate(-22)">
+          <ellipse cx="0" cy="0" rx="31" ry="14" fill="url(#hair)"/>
+        </g>
+        <g transform="translate(38 -39) rotate(38)">
+          <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#hair)"/>
+        </g>
+        <path d="M-6-11q6-5 13-2M28-14q6-3 10 1" stroke="#553436" stroke-width="4" fill="none"/>
+        <ellipse cx="1" cy="17" rx="9" ry="5" fill="#f39b69"/>
+        <ellipse cx="42" cy="16" rx="7" ry="5" fill="#f39b69"/>
+        <g fill="#fffcdf" fill-opacity=".18" stroke="#482a2d" stroke-width="4">
+          <ellipse cx="5" cy="4" rx="18" ry="19"/>
+          <ellipse cx="42" cy="3" rx="14" ry="18"/>
+          <path d="M-13 0L-43-6M23 3Q26 0 28 3" stroke="#482a2d" stroke-width="4" fill="none"/>
+        </g>
+        <ellipse cx="9" cy="5" rx="4" ry="6" fill="#291f2b"/>
+        <ellipse cx="43" cy="4" rx="3.5" ry="5.5" fill="#291f2b"/>
+        <ellipse cx="26" cy="13" rx="5" ry="4" fill="url(#skin)"/>
+        <path d="M16 25q9 9 18-2" stroke="#753533" stroke-width="3" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(414 225) scale(1.11)">
+      <rect x="-89" y="-136" width="178" height="26" rx="13" fill="url(#blue)"/>
+      <rect x="-89" y="108" width="178" height="26" rx="13" fill="url(#blue)"/>
+      <path d="M-68-111H68C68-12 27-27 12 0Q75 31 68 109H-68Q-75 31-12 0C-27-27-68-12-68-111" fill="url(#skyblue)"/>
+      <path d="M-57-76H57Q51-39 4-7V65L56 99H-56L-4 65V-7Q-51-39-57-76" fill="url(#gold)"/>
+    </g>
+    <g transform="translate(614 155) scale(0.69)">
+      <path d="M-50 39L-71 86L5 44Z" fill="url(#blue)"/>
+      <rect x="-102" y="-66" width="204" height="121" rx="42" fill="url(#blue)"/>
+      <rect x="-24" y="-29" width="16" height="52" rx="6" fill="url(#cloud)"/>
+      <rect x="10" y="-29" width="16" height="52" rx="6" fill="url(#cloud)"/>
+    </g>
+    <g transform="translate(608 309)">
+      <path d="M-41 0L36 .1M8-28L39 0 8 28" stroke="#476fcb" stroke-width="15" fill="none"/>
+    </g>
+  </g>
+</svg>

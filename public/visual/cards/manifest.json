@@ -910,24 +910,24 @@
     "generatedAt": "2026-12-14T08:13:46.950Z"
   },
   "publications:2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models": {
-    "hash": "3a494cc38dddb59e2015daba094d85a097b753249ad6b016f4086cc807c49a71",
-    "inputHash": "e23245491af30eb035ef0b2579626f66f70e402c9f3782d86dcac6903556b33e",
-    "generatedAt": "2026-12-12T17:46:46.345Z"
+    "hash": "47fb7ee5696969fd2f820e4dcd339d75e30904653f1ee33460cdc187f2775d87",
+    "inputHash": "21ddf5fe7c6902023a3b4d4f7374bad3bdf8aeabbb50ed5debe696a56ce4a4c9",
+    "generatedAt": "2026-12-14T10:37:41.788Z"
   },
   "publications:2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models:light": {
-    "hash": "050c88d8dafaa3622e1c89c6c9e2a1c400fb94a60a0a76a017fdba7f83705789",
-    "inputHash": "7d1120f4f3d2ba74f8c48cf00a51c518fb42d369899d23dc8bcb7a29bd5bda85",
-    "generatedAt": "2026-12-12T17:48:06.703Z"
+    "hash": "c68f2732c9e9d33adc867d18a38bf7ac4cc6d7d12b3446e9d7e00249a36a1b7a",
+    "inputHash": "c87c17282fa24840dfdc2d0afe2b75524dc3d315d24fe54d9f6660141b8f3edd",
+    "generatedAt": "2026-12-14T10:37:41.954Z"
   },
   "publications:2026-exploring-extrinsic-and-intrinsic-properties-for-effective-reasoning-with-code-interpreter": {
-    "hash": "eabd3c08d20538c42c167c977b2608bb80c5d54930c32264f3e6d30b63c54fa9",
-    "inputHash": "3a3b9e557413db06f602606e294f0ab2e96d806854149effa50398deffff4dbb",
-    "generatedAt": "2026-12-14T02:57:39.644Z"
+    "hash": "16917666f90ec9e633c8a39a9d80f63d8bee7b64f67c15099266f8b0486df9cc",
+    "inputHash": "3264a240bec32591395df34d831ea88d9fba26c6c526a826d60003626efafc38",
+    "generatedAt": "2026-12-14T10:37:42.110Z"
   },
   "publications:2026-exploring-extrinsic-and-intrinsic-properties-for-effective-reasoning-with-code-interpreter:light": {
-    "hash": "a08e5a500fbab41473a294998d4a5445b431b9b79c6ef97f1733787631c9421c",
-    "inputHash": "8686b6248287f9ad3acc00a0a57906abee66ff799013cc498a6f0813f88095a5",
-    "generatedAt": "2026-12-14T02:57:39.800Z"
+    "hash": "fcd8e0bf95e94125e68541c74cd8dbed62ffdd51ab0b21799608f1980f00789c",
+    "inputHash": "a90c0fd9d1732bb4baf33fc6830328976a565547f969d80aa54ca75951daca8d",
+    "generatedAt": "2026-12-14T10:37:42.266Z"
   },
   "publications:2023-driving-scenarios-and-environmental-settings-in-simulator-based-driving-assessment-systems-for-stroke-a-systematic-review": {
     "hash": "142a88363458e91bd438bc149e6a67ce019634ea8e4d74474277ce1d53b6fcdc",
@@ -1010,14 +1010,14 @@
     "generatedAt": "2026-12-12T17:48:08.095Z"
   },
   "publications:2025-prior-prompt-engineering-for-reinforcement-fine-tuning": {
-    "hash": "762f368daccc986259309b2fe17a083643255ec33a1c7dc6773a12b85cdddad8",
-    "inputHash": "f21feff802abdb3f3ef88b5a68e5691ec39a909a885435e48ae61aa29e06693a",
-    "generatedAt": "2026-12-12T17:46:47.916Z"
+    "hash": "7d2bd52081d9445ab96d69b160ab91dead7290caf87c474626c31057688a86db",
+    "inputHash": "8611b7e8a0cebaf5c7eb82da6c41ae478b72d6f58ebad62ab64f5a5e0fb44e8a",
+    "generatedAt": "2026-12-14T10:37:42.440Z"
   },
   "publications:2025-prior-prompt-engineering-for-reinforcement-fine-tuning:light": {
-    "hash": "c4b2225b9493ce2bb45eed8480f797242d2983f7662afe4c217687f9d89e6aae",
-    "inputHash": "16f375ed90f65a8e92baa4a32a3cac9c944c2f2b363a0f05c43034b2a2f4d608",
-    "generatedAt": "2026-12-12T17:48:08.250Z"
+    "hash": "0d7603a2476608f7a0cc5646fd5515b9cba472921601e0c1cab4de4c2f1bca96",
+    "inputHash": "b89d792813374dc670f08354008452fcba1e92db25188addc2be1d4d475e2309",
+    "generatedAt": "2026-12-14T10:37:42.611Z"
   },
   "publications:2025-typhoon-t1-an-open-thai-reasoning-model": {
     "hash": "99ebd36eacc71cdc48d47af84609173a365909c1f0d13cb49c59ff0b27d16435",
@@ -1050,24 +1050,24 @@
     "generatedAt": "2026-12-12T17:48:08.712Z"
   },
   "publications:2024-null-shot-prompting-rethinking-prompting-large-language-models-with-hallucination": {
-    "hash": "aa6c6d6c97b2fc1c4ef5a4f4dd027b8f6e3476bbaa41fc40680b24344561efd2",
-    "inputHash": "093e176a914b7a7e32130b6550417a2bf1cce1f8dacaa958db5e7b36b638ac1b",
-    "generatedAt": "2026-12-12T17:46:48.562Z"
+    "hash": "714413dd859a7003e836e33c3447e13ad7dbba4cc970a5ed825a4c1429d8a25b",
+    "inputHash": "48f13ec13f829f6a3d81cd8ab9ec8b83bd0ed7cdce3608bd1a857785ea0c3f82",
+    "generatedAt": "2026-12-14T10:37:42.781Z"
   },
   "publications:2024-null-shot-prompting-rethinking-prompting-large-language-models-with-hallucination:light": {
-    "hash": "32ed74cdf14f9627caf1e879d3d4a8104410d1f73fc472237804cc165a4d5217",
-    "inputHash": "429f1f7f9980abbd82d94a1d5809267f68636473e039abfdf2fd6e0348224145",
-    "generatedAt": "2026-12-12T17:48:08.877Z"
+    "hash": "9d98c322014d09b91bc82438d0c453276861b1af15f94e7edb75514954cbd14b",
+    "inputHash": "67a1c6e6d7180ec40d2ffb9f428c93a21b5f4539c16b8e1fc6713d71608b1281",
+    "generatedAt": "2026-12-14T10:37:42.949Z"
   },
   "publications:2024-don-t-do-that-reverse-role-prompting-helps-large-language-models-stay-in-personality-traits": {
-    "hash": "045e2df71aa3d4b9ef08ab3b8cce3d2ca925f600ac3c39d15b3dbc2e2f22cab8",
-    "inputHash": "aadc0600782b2e0d97854b9cc2118a202a25f76a7a04cbc90f7a02afb97a43a9",
-    "generatedAt": "2026-12-12T17:46:48.722Z"
+    "hash": "83d9cf68c78c2780565b819e7dcabf6ddc6d56d7693bf3f974144a9e0a74e598",
+    "inputHash": "fce0285ef1bf7648fefb1b5dc18c225903604b964e4010188a80db056e16a953",
+    "generatedAt": "2026-12-14T10:37:43.121Z"
   },
   "publications:2024-don-t-do-that-reverse-role-prompting-helps-large-language-models-stay-in-personality-traits:light": {
-    "hash": "dc5a34f7487535e4f7f83a20cc7c7d77cc033090f48583d4060d6628ca36671c",
-    "inputHash": "1f577790297a9f85e908f5849cda1b771dd8d57f2f80b186375b793f26dbbb39",
-    "generatedAt": "2026-12-12T17:48:09.036Z"
+    "hash": "dbb52c46d6887ca584d00e2d51a7be9f1f5a190adfc8fd4c6b42b19a6b358542",
+    "inputHash": "6db2fb6872ad6a22b161752f0e01f61330e6a6bea6b31941cc5810c1b6d9df58",
+    "generatedAt": "2026-12-14T10:37:43.291Z"
   },
   "publications:2024-llms-in-eduverse-llm-integrated-english-educational-game-in-metaverse": {
     "hash": "68c67646857a808ce817356965852727eb902e70cb0693a1ba8ca6e9dde68952",
@@ -1130,24 +1130,24 @@
     "generatedAt": "2026-12-12T17:48:09.975Z"
   },
   "publications:2024-prompt-evolution-through-examples-for-large-language-models-a-case-study-in-game-comment-toxicity-classification": {
-    "hash": "8e68b0b95e07128c66e9144f77c22df1185b4552107d15d00bbf6128feebbb1f",
-    "inputHash": "6510a7be26f4565f9079be2e15627436e001f07acad27da0be31485733296eab",
-    "generatedAt": "2026-12-12T17:43:38.010Z"
+    "hash": "31a034964b66f96939f6f29978ec3ce78db466048998ea943340ac299cdbf354",
+    "inputHash": "d56c9687aec96adc3d117139739a6b302fd84e8ad4e2d93218982ff029aca8d2",
+    "generatedAt": "2026-12-14T10:37:43.462Z"
   },
   "publications:2024-prompt-evolution-through-examples-for-large-language-models-a-case-study-in-game-comment-toxicity-classification:light": {
-    "hash": "d04db356e5374c00d9ffd930539205d6ee546a09118aae5e13510931d128e044",
-    "inputHash": "600a57746fc7abdcd07fb1a9c1f0de6a79c08b7affe4731e5dece8176fc91853",
-    "generatedAt": "2026-12-12T17:48:10.129Z"
+    "hash": "875ba6ac0117254f7ae084969010722b267a20fd42b12a8999e970afe110ebfb",
+    "inputHash": "9b482ee22243683aa35fcdefaa50776a88978a5bc91cf8e6f0f5175cb35da046",
+    "generatedAt": "2026-12-14T10:37:43.631Z"
   },
   "publications:2023-enhancing-novelty-in-chatgpt-responses-incorporating-random-word-brainstorming": {
-    "hash": "d253dc4a13326bd15e842309095ba5c51a8634bda553b87db435bc595d3e0e51",
-    "inputHash": "c1961fb183d3eda87b14cec113f8df0f31a1503c4d21e6603c6db3a96d2f2388",
-    "generatedAt": "2026-12-12T17:46:49.652Z"
+    "hash": "a927f63e33fcbc98db12853bd800b9549e0e491ce70c003aeed8b50b7a046506",
+    "inputHash": "98f9727c6fc650b2abcb9fc72d83992a6e7d2d016db7c252db85738661a9a645",
+    "generatedAt": "2026-12-14T10:37:43.793Z"
   },
   "publications:2023-enhancing-novelty-in-chatgpt-responses-incorporating-random-word-brainstorming:light": {
-    "hash": "c87c076d1bace52999f683ba969edcd96248850f0b59afbee1f2e272c697a91d",
-    "inputHash": "3991aa74267425b19b556c6574f9910245716e10ce5371963e2713675f72e8f6",
-    "generatedAt": "2026-12-12T17:48:10.288Z"
+    "hash": "5a8b6283396b7f986b037b3046d6cb1bbed6555d3d6cf406ffbd1639dca5176e",
+    "inputHash": "93eea46b75a280e31866b5973c04edc802f82a9d6412c5a1a8b3936cb873e961",
+    "generatedAt": "2026-12-14T10:37:43.953Z"
   },
   "publications:2023-am-i-fighting-well-fighting-game-commentary-generation-with-chatgpt": {
     "hash": "ff6c513f11634db744823eaca952fc65391f97d00a4e82030382ed53765ce493",
@@ -1230,24 +1230,24 @@
     "generatedAt": "2026-12-14T10:36:24.610Z"
   },
   "publications:2026-wait-do-we-need-to-wait-revisiting-budget-forcing-for-sequential-test-time-scaling": {
-    "hash": "2a6fbeb1e03d94b486f2f3fecca61ff2a9b102f07cd6b05df6d3c7fee05cc3f8",
-    "inputHash": "2c68aa7abdf656a5530b79206dd1f0e93c22d148ea4319eae9afbc8ef65d0d7a",
-    "generatedAt": "2026-12-12T17:46:50.765Z"
+    "hash": "47853a119cad498245d0cc56f852ad4621380372f18aada063f7910dadfd09b5",
+    "inputHash": "417ec09704ee19e756e797f304b1e5156e0612e4d97700fd8fbc6a232ac46efe",
+    "generatedAt": "2026-12-14T10:37:44.112Z"
   },
   "publications:2026-wait-do-we-need-to-wait-revisiting-budget-forcing-for-sequential-test-time-scaling:light": {
-    "hash": "1307e912c7fd51f57dcda522de84a3f0f456251264f6f363632931571c3a8703",
-    "inputHash": "20f59fc19b618ba7d10f7f04750d063c9cbaf50255565235bf3a3782488996ac",
-    "generatedAt": "2026-12-12T17:48:11.727Z"
+    "hash": "d681000aa21a7966ecdc9c60760cea88300383497763d16ebbccf4c00cf7877f",
+    "inputHash": "46d6b9f36b92b5a2d18449d2917aa919aa4c950f85a548781bbd641a95b2e87a",
+    "generatedAt": "2026-12-14T10:37:44.268Z"
   },
   "publications:2025-talk-less-call-right-enhancing-role-play-llm-agents-with-automatic-prompt-optimization-and-role-prompting": {
-    "hash": "284b3e0b912303a6918ffb17e49db2b15648ca3345854fa8af80287bf1a27098",
-    "inputHash": "3f93ad96ff835c79adb0e87b0633e4ab90f00d65b6321dc8151b88ed99c02b22",
-    "generatedAt": "2026-12-12T17:46:50.922Z"
+    "hash": "e092ed73aebe9acbdc26f378eda218e4d3a88c28a719253fecda25aa41c8b38e",
+    "inputHash": "9e3e0b892f6b7df87168b736b63febb0a44a00c7df8055265f79b6c5bb156d59",
+    "generatedAt": "2026-12-14T10:37:44.416Z"
   },
   "publications:2025-talk-less-call-right-enhancing-role-play-llm-agents-with-automatic-prompt-optimization-and-role-prompting:light": {
-    "hash": "7bc62c35d3e7a61bfca15628bb7338ea293d8ce9b4ff8ea60a170a52becd1e82",
-    "inputHash": "8c71000ec8c71776cf2784acff47ccb56aeb63b9102537475822734f15989071",
-    "generatedAt": "2026-12-12T17:48:11.896Z"
+    "hash": "3165db797aa233e3cfeee095e9d69f6aaef13d617aa58378fdf4b47c208bd7ec",
+    "inputHash": "f58ffd090d16c986963449c47775f0e2c07a6ee3167bd2a4e6a20a7278fb5483",
+    "generatedAt": "2026-12-14T10:37:44.563Z"
   },
   "publications:2025-fincot-grounding-chain-of-thought-in-expert-financial-reasoning": {
     "hash": "a482f587b6dc9dc136343df7d8df0070568984dfe5700171fe4b4e82d9b9da4c",
@@ -1280,14 +1280,14 @@
     "generatedAt": "2026-12-14T08:13:47.641Z"
   },
   "publications:2026-formula-one-prompting-adaptive-reasoning-through-equations-for-applied-mathematics": {
-    "hash": "ab1d329b37b04c8eb6797115b17618bf33ee760b7fe82d32e25ae23fb7bf9fa1",
-    "inputHash": "25e091d58a5238beac7de6cc65120b39ee9433b113b64f415d01c829d18c3c8a",
-    "generatedAt": "2026-12-12T17:46:51.567Z"
+    "hash": "0c99b27056a7aef0d6d9f14415dbf550c785709eb900d761d18b76d755c889c1",
+    "inputHash": "a002f4d6c4b375dc6b62d38743e6c9dca9dd788ba0f5460ceed84c87b5acddac",
+    "generatedAt": "2026-12-14T10:37:44.719Z"
   },
   "publications:2026-formula-one-prompting-adaptive-reasoning-through-equations-for-applied-mathematics:light": {
-    "hash": "7a37105fb2a153db07ce5cf23f534fd057724fa83470107a4bc648c97e897db7",
-    "inputHash": "61afcef8aa2bdd8e2507f30a1b08a89617676ade3fb4e4732f11be715bdd5d43",
-    "generatedAt": "2026-12-12T17:48:12.532Z"
+    "hash": "e254a059d8754569934488e94884c6b3554592439582de8308219717d0c24eea",
+    "inputHash": "03ef43a73d34ff261feee0663924f4108a95b53463afd396d8829595d665530a",
+    "generatedAt": "2026-12-14T10:37:44.869Z"
   },
   "publications:2026-typhoon-s-minimal-open-post-training-for-sovereign-large-language-models": {
     "hash": "2bc2a2c00c962c65157e849ff37c16761ba3bdad5b181ac226056d5173b9768e",
