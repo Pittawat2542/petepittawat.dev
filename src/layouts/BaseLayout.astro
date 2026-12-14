@@ -46,6 +46,8 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
   <head>
     <script is:inline>
       try {
+        if (localStorage.getItem('site-motion-paused') === 'true')
+          document.documentElement.setAttribute('data-motion-paused', '');
         document.documentElement.classList.toggle(
           'light',
           localStorage.getItem('site-theme') === 'light'
@@ -116,6 +118,7 @@ const bodyClasses = pageKey ? ['page-theme', `page-theme--${pageKey}`] : [];
 </html>
 
 <script>
+  import '@/scripts/site-motion';
   import '@/scripts/reveal';
   import '@/scripts/scroll-controls';
 </script>

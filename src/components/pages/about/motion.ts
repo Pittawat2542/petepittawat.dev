@@ -1,7 +1,6 @@
 function initAbout(page: HTMLElement, scene: SVGSVGElement, moon: HTMLButtonElement) {
   page.dataset['ready'] = '';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const controls = page.querySelectorAll<HTMLButtonElement>('.sky-toggle');
   let paused = false;
   let flight: Animation | undefined;
   function setSpeed(rate: number) {
@@ -128,11 +127,7 @@ function initAbout(page: HTMLElement, scene: SVGSVGElement, moon: HTMLButtonElem
     };
   }
   function syncMotion() {
-    page.toggleAttribute('data-paused', paused);
-    controls.forEach(button => {
-      button.hidden = reduced.matches;
-      button.setAttribute('aria-pressed', String(paused));
-    });
+    paused = document.documentElement.hasAttribute('data-motion-paused');
     moon.disabled = reduced.matches || paused;
     for (const hit of targets) {
       const button = hit.querySelector('[role=button]');
@@ -146,13 +141,7 @@ function initAbout(page: HTMLElement, scene: SVGSVGElement, moon: HTMLButtonElem
     } else if (paused && flight?.playState === 'running') flight.pause();
     else if (!paused && flight?.playState === 'paused') flight.play();
   }
-  controls.forEach(
-    button =>
-      (button.onclick = () => {
-        paused = !paused;
-        syncMotion();
-      })
-  );
+  document.addEventListener('site-motion-change', syncMotion);
   reduced.addEventListener('change', syncMotion);
   syncMotion();
   const observer = new IntersectionObserver(

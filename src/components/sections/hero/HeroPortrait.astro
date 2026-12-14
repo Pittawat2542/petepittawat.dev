@@ -203,6 +203,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     type="button"
     variant="subtle"
     className="pause"
+    data-motion-toggle=""
     aria-pressed="false"
     aria-label={th ? 'หยุดภาพเคลื่อนไหวชั่วคราว' : 'Pause motion'}
   >
@@ -235,14 +236,11 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     for (const [target, state] of [
       ['face', 'cool'],
       ['planet', 'launched'],
-      ['pause', 'paused'],
     ] as const) {
       const control = orbit.querySelector('.' + target)!;
       control.addEventListener('click', () => {
         const pressed = orbit.classList.toggle(state);
         control.setAttribute('aria-pressed', String(pressed));
-        if (state === 'paused')
-          document.documentElement.toggleAttribute('data-motion-paused', pressed);
       });
     }
   }
@@ -527,8 +525,8 @@ const stars = Array.from({ length: 100 }, (_, i) => {
       transform-origin: -192% -162%;
       animation: fly 9s ease-in-out infinite;
     }
-    .orbit.paused :is(.spin, .flash, .comet, .ship),
-    .orbit.paused:after {
+    :global(html[data-motion-paused]) .orbit :is(.spin, .flash, .comet, .ship),
+    :global(html[data-motion-paused]) .orbit:after {
       animation-play-state: paused;
     }
   }
@@ -578,10 +576,10 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     height: 16px;
   }
   .orbit .pause .play,
-  .orbit.paused .pause .stop {
+  :global(html[data-motion-paused]) .orbit .pause .stop {
     display: none;
   }
-  .orbit.paused .pause .play {
+  :global(html[data-motion-paused]) .orbit .pause .play {
     display: block;
   }
   @media (prefers-reduced-motion: reduce) {

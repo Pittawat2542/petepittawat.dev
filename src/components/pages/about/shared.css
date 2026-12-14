@@ -36,7 +36,7 @@
   display: none;
 }
 .about-page:not([data-ready]) *,
-.about-page[data-paused] * {
+html[data-motion-paused] .about-page * {
   animation-play-state: paused !important;
 }
 .about-page .moonwalk {
@@ -73,6 +73,16 @@
 .lunar-scene {
   position: relative;
   display: flow-root;
+}
+.stops .sky-toggle,
+.orrery .sky-toggle {
+  right: 0;
+  top: 0;
+}
+@media (max-width: 820px) {
+  .stops .sky-toggle {
+    top: -36px;
+  }
 }
 .lunar-scene .sky-toggle {
   right: 0;
@@ -131,4 +141,13 @@
   scale: none;
   transition: none;
   box-shadow: none;
+}
+
+.about-page .moonwalk.site-button {
+  --action-lift: 0px;
+  --action-shadow: none;
+  --button-hover-ink: currentColor;
+}
+.about-page .moonwalk.site-button::after {
+  display: none;
 }

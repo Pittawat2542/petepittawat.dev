@@ -1,4 +1,5 @@
 ---
+import AboutMotionToggle from './AboutMotionToggle.astro';
 import './AboutMotivation.css';
 ---
 
@@ -59,6 +60,7 @@ import './AboutMotivation.css';
     What drives me
   </h2>
   <div class="orrery">
+    <AboutMotionToggle />
     <blockquote>
       <svg viewBox="0 0 300 148" aria-hidden="true">
         <ellipse
@@ -108,17 +110,21 @@ import './AboutMotivation.css';
         stroke-dasharray="28 310 86 175"
         opacity=".33"
       ></ellipse>
-      <g fill="currentColor" stroke="none">
-        <circle cx="280" cy="39" r="4"></circle>
-        <circle cx="811" cy="61" r="4"></circle>
-        <circle cx="60" cy="160" r="4"></circle>
-        <circle cx="940" cy="160" r="4"></circle>
-        <circle cx="720" cy="281" r="3.5"></circle>
-        <circle cx="280" cy="281" r="3.5"></circle>
+      <g class="orbit-markers" fill="currentColor" stroke="none">
+        <circle r="4" style="--start: 0%"></circle>
+        <circle r="3.5" style="--start: 13.6%"></circle>
+        <circle r="3.5" style="--start: 36.4%"></circle>
+        <circle r="4" style="--start: 50%"></circle>
+        <g style="--start: 55%">
+          <use href="#motivation-spark" transform="scale(.68)"></use>
+        </g>
+        <circle r="4" style="--start: 63.6%"></circle>
+        <use href="#motivation-spark" style="--start: 75%"></use>
+        <circle r="4" style="--start: 91.2%"></circle>
+        <g style="--start: 95%">
+          <use href="#motivation-spark" transform="scale(.68)"></use>
+        </g>
       </g>
-      <use href="#motivation-spark" x="500" y="20"></use>
-      <use href="#motivation-spark" transform="translate(119 90) scale(.68)"></use>
-      <use href="#motivation-spark" transform="translate(881 90) scale(.68)"></use>
     </svg>
     <article>
       <svg viewBox="-12 -1 180 112" aria-hidden="true">

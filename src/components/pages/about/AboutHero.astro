@@ -1,4 +1,5 @@
 ---
+import AboutMotionToggle from './AboutMotionToggle.astro';
 import './AboutHero.css';
 import { Image } from 'astro:assets';
 import profile from '@/assets/images/profile.jpg';
@@ -161,6 +162,7 @@ import profile from '@/assets/images/profile.jpg';
       </div>
     </div>
     <div class="stops">
+      <AboutMotionToggle />
       <div>
         <svg viewBox="0 0 160 120" aria-hidden="true">
           <g class="window">
@@ -244,10 +246,6 @@ import profile from '@/assets/images/profile.jpg';
             <path d="M22 50Q62 23 92 27" stroke-dasharray="1 6"></path>
             <use href="#shine" x="124" y="39" fill="var(--star-gold)" stroke="none"></use>
           </g>
-          <g id="waves">
-            <path d="M0 105.75 C35 105.75 35 82 70 94S112 105.75 140 105.75"></path>
-            <path d="M10 111 Q44 105 61 98 T127 112" opacity=".45"></path>
-          </g>
         </defs>
         <g class="wide">
           <use x="230" href="#comet-line"></use>
@@ -258,14 +256,14 @@ import profile from '@/assets/images/profile.jpg';
           <use transform="translate(545 10) scale(.785)" href="#comet-line"></use>
         </g>
         <g class="wave-layer">
-          <g class="wide">
-            <use href="#waves" x="230"></use>
-            <use href="#waves" x="530"></use>
-          </g>
-          <g class="compact">
-            <use href="#waves" transform="translate(264 97.06) scale(.514)"></use>
-            <use href="#waves" transform="translate(564 97.06) scale(.514)"></use>
-          </g>
+          {[0, 300].map(x => (
+            <g transform={`translate(${x} 0)`}>
+              <g class="shoreline">
+                <path d="M0 105.75 C35 105.75 35 82 70 94S112 105.75 140 105.75"></path>
+                <path d="M10 111 Q44 105 61 98 T127 112" opacity=".45"></path>
+              </g>
+            </g>
+          ))}
         </g>
       </svg>
     </div>

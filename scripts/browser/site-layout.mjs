@@ -233,7 +233,7 @@ test('About renders the complete story without JavaScript', async t => {
   await about.getByRole('link', { name: /AARG.*Autonomous Agents Research Group/ }).waitFor();
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
-    const labels = about.locator('.stops span');
+    const labels = about.locator('.stops > div > span');
     assert.deepEqual(await labels.allInnerTexts(), ['Thailand', 'Japan', 'Singapore']);
     const tops = await labels.evaluateAll(items => items.map(el => el.getBoundingClientRect().top));
     assert.ok(Math.max(...tops) - Math.min(...tops) < 1, 'Landmark labels share a baseline');
@@ -268,6 +268,19 @@ test('About connects the principles to the timeline and keeps the night sky deco
   }
 });
 
+test('Motion preference follows navigation and reloads', async t => {
+  const page = await open(t, '/about/', 390, { reducedMotion: 'no-preference' });
+  await page.locator('.stops .sky-toggle').click();
+  await page.goto('/');
+  assert.equal(await page.locator('.orbit .pause').getAttribute('aria-pressed'), 'true');
+  await page.goto('/404.html');
+  assert.equal(await page.locator('.lost .motion').getAttribute('aria-pressed'), 'true');
+  await page.goto('/about/');
+  await page.locator('.orrery .sky-toggle').click();
+  await page.reload();
+  assert.equal(await page.locator('.sky-toggle[aria-pressed="false"]').count(), 4);
+});
+
 test('About sky pauses across sections and honors changes to reduced motion', async t => {
   const page = await open(t, '/about/', 1280, { reducedMotion: 'no-preference' });
   const moon = page.locator('.moonwalk');
@@ -288,8 +301,8 @@ test('About sky pauses across sections and honors changes to reduced motion', as
     );
   }
   await page.locator('.sky-toggle').last().press('Space');
-  assert.equal(await page.getByRole('button', { name: 'Pause motion', pressed: true }).count(), 2);
-  assert.equal(await page.locator('.sky-toggle .play:visible').count(), 2);
+  assert.equal(await page.getByRole('button', { name: 'Pause motion', pressed: true }).count(), 4);
+  assert.equal(await page.locator('.sky-toggle .play:visible').count(), 4);
   assert.equal(await page.locator('.sky-toggle .stop:visible').count(), 0);
   const running = () =>
     page
@@ -302,7 +315,7 @@ test('About sky pauses across sections and honors changes to reduced motion', as
       );
   assert.equal(await running(), 0);
   await page.locator('.sky-toggle').first().press('Enter');
-  assert.equal(await page.locator('.sky-toggle .stop:visible').count(), 2);
+  assert.equal(await page.locator('.sky-toggle .stop:visible').count(), 4);
   assert.ok((await running()) > 0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('.sky-toggle').first().waitFor({ state: 'hidden' });
