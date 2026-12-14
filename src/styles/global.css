@@ -334,36 +334,26 @@
  */
   /* Fonts are loaded via <BaseHead /> with preconnect+preload for performance. */
 
-  /* Enable cross-document View Transitions with sensible defaults */
-  @view-transition {
-    navigation: auto;
-  }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: no-preference) {
     @view-transition {
-      navigation: none;
+      navigation: auto;
     }
   }
 
-  /* Opt the whole page into a named transition group */
-  :root {
-    view-transition-name: root;
+  /* Crossfade the viewport so different document heights never stretch the content. */
+  ::view-transition-group(root) {
+    animation-duration: var(--motion-duration-fast);
+    animation-timing-function: linear;
   }
 
-  /* Crossfade content without moving the shared navigation. */
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-old(page),
-  ::view-transition-new(page) {
-    animation-duration: var(--motion-duration-normal);
-    animation-timing-function: var(--motion-spring-settle);
-  }
-
-  /* Keep shared elements layered above page content during transitions */
+  /* Show the destination navigation immediately, including its active link. */
   ::view-transition-group(site-header) {
     z-index: 5;
+    animation-duration: 0s;
   }
-  ::view-transition-group(site-footer) {
-    z-index: 4;
+
+  :root[data-motion-paused]::view-transition-group(*) {
+    animation-duration: 0s;
   }
 
   body {
