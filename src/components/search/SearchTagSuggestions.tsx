@@ -23,7 +23,7 @@ export const SearchTagSuggestionsComponent: FC<SearchTagSuggestionsProps> = ({
   query,
 }) => {
   return (
-    <div className="flex flex-col bg-white/[0.01] px-6 py-8">
+    <div className="flex flex-col bg-[var(--surface-search-tags)] px-6 py-8">
       <div className="text-muted-foreground mb-4 flex items-center gap-2">
         <Tag size={14} className="animate-pulse-subtle" />
         <h3 className="type-micro font-bold tracking-wider uppercase">

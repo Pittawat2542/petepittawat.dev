@@ -1,4 +1,8 @@
 .choice {
+  --choice-enter: 180ms;
+  --choice-exit: 120ms;
+  --choice-highlight: 130ms;
+  --choice-fade: 110ms;
   min-width: 0;
   max-width: 100%;
 }
@@ -65,7 +69,7 @@
   max-height: var(--panel-height);
   position: fixed;
   inset: auto;
-  box-shadow: 0 8px 30px rgb(10 23 48 / 16%);
+  box-shadow: var(--shadow-choice);
 }
 .choice-panel:focus-visible {
   outline: none;
@@ -105,7 +109,7 @@
   padding: 0;
   background: transparent;
   font-size: 0.84em;
-  color: var(--caption, var(--brand-muted));
+  color: var(--caption, var(--text-muted));
 }
 .select-item[aria-selected='false'] > .select-check {
   visibility: hidden;
@@ -156,10 +160,10 @@
   padding: 0.65em 0.8em 0.35em;
   font-size: 0.82em;
   font-weight: 600;
-  color: var(--caption, var(--brand-muted));
+  color: var(--caption, var(--text-muted));
 }
 .choice-level > [role='group']:not(:first-child) {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   border-top: 1px solid var(--brand-border, var(--border-default));
 }
 .choice-panel .select-item[aria-expanded='true'] {
@@ -185,7 +189,7 @@
   width: var(--flyout-width);
   left: calc(100% + 5px);
   max-height: min(368px, 100dvh - 16px);
-  box-shadow: 0 8px 30px rgb(10 23 48 / 16%);
+  box-shadow: var(--shadow-choice);
 }
 .choice-panel[data-flip='true'] > .choice-level[role='group'] {
   left: auto;
@@ -202,12 +206,12 @@
   font: inherit;
   font-weight: 600;
   color: var(--color-accent-primary);
-  padding-inline: 8px;
+  padding-inline: var(--space-2);
   min-height: 44px;
   border: 0;
   border-bottom: 1px solid var(--brand-border, var(--border-default));
   border-radius: 0;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
   background: transparent;
   cursor: pointer;
 }
@@ -310,10 +314,10 @@
   }
   .choice[data-input='pointer'] .choice-panel[popover] {
     transition:
-      opacity 110ms ease,
-      transform 120ms var(--choice-ease),
-      display 120ms allow-discrete,
-      overlay 120ms allow-discrete;
+      opacity var(--choice-fade) ease,
+      transform var(--choice-exit) var(--choice-ease),
+      display var(--choice-exit) allow-discrete,
+      overlay var(--choice-exit) allow-discrete;
   }
   .choice[data-input='pointer'] .choice-panel[popover]:not(:popover-open) {
     opacity: 0;
@@ -321,24 +325,24 @@
     pointer-events: none;
   }
   .choice[data-input='pointer'] .choice-panel:popover-open {
-    transition-duration: 140ms, 180ms, 180ms, 180ms;
+    transition-duration: 140ms, var(--choice-enter), var(--choice-enter), var(--choice-enter);
     @starting-style {
       opacity: 0;
       transform: scale(0.97);
     }
   }
   .choice[data-input='pointer'] .choice-trigger > svg {
-    transition: transform 180ms var(--choice-ease);
+    transition: transform var(--choice-enter) var(--choice-ease);
   }
   .choice[data-input='pointer'] .choice-mark {
     transition:
-      background-color 130ms ease,
-      border-color 130ms ease;
+      background-color var(--choice-highlight) ease,
+      border-color var(--choice-highlight) ease;
   }
   .choice[data-input='pointer'] .choice-mark > svg,
   .choice[data-input='pointer'] .choice-chip {
     transition:
-      opacity 110ms ease,
+      opacity var(--choice-fade) ease,
       transform 150ms var(--choice-ease);
   }
   .choice[data-input='pointer'] .choice-chip {
@@ -349,7 +353,7 @@
   }
   .choice[data-input='pointer'] .choice-level[role='group'] {
     transition:
-      opacity 120ms ease,
+      opacity var(--choice-exit) ease,
       transform 160ms var(--choice-ease);
     @starting-style {
       opacity: 0;

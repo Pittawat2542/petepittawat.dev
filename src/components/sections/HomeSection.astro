@@ -99,7 +99,7 @@ const Icon = icons[id];
   }
   .actions :global(a) {
     white-space: nowrap;
-    margin-block: 4px;
+    margin-block: var(--space-1);
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .actions :global(svg) {
@@ -111,11 +111,11 @@ const Icon = icons[id];
   }
   @container (max-width:650px) {
     header {
-      margin-bottom: 16px;
+      margin-bottom: var(--space-4);
     }
     h2 {
       font-size: var(--type-home-support);
-      gap: 8px;
+      gap: var(--space-2);
     }
     h2 :global(svg) {
       width: 22px;

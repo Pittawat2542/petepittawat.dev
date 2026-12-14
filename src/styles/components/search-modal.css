@@ -74,7 +74,7 @@
 }
 .search-feedback h3 {
   margin: 0;
-  font: 600 1.125rem/1.35 var(--font-heading);
+  font: 600 var(--type-search-feedback)/var(--leading-control) var(--font-heading);
 }
 .search-feedback bdi {
   overflow-wrap: anywhere;

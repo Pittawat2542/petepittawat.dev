@@ -1,0 +1,396 @@
+file at 575a56a7,line,category,disposition,original
+src/components/layout/blog-post/ArticleHero.astro,167,leading,retain role-specific leading,font: 400 0.63em/1.4 var(--font-editorial);
+src/components/layout/blog-post/ArticleHero.astro,173,leading,retain role-specific leading,line-height: 1.45;
+src/components/layout/blog-post/ArticleReading.astro,147,color,tokenized or replaced,box-shadow: 0 12px 32px rgb(0 0 0 / 15%);
+src/components/layout/core/BaseHead.astro,31,color,component-local color,const brandColor = '#2c61ce';
+src/components/layout/core/Footer.astro,188,time,retain interaction timing,animation: browline-peek 540ms ease-in-out;
+src/components/search/SearchTagSuggestions.tsx,26,palette utility,tokenized or replaced,"<div className=""flex flex-col bg-white/[0.01] px-6 py-8"">"
+src/components/sections/BlogSection.astro,33,spacing,tokenized or replaced,gap: 16px 24px;
+src/components/sections/ContactSection.astro,52,leading,retain role-specific leading,font: 600 var(--type-control)/1.5 var(--font-body);
+src/components/sections/HeroSection.astro,130,spacing,component-local spacing,gap: 28px;
+src/components/sections/HeroSection.astro,134,spacing,tokenized or replaced,gap: 12px;
+src/components/sections/HeroSection.astro,139,leading,retain role-specific leading,line-height: 1.1;
+src/components/sections/HeroSection.astro,158,leading,retain role-specific leading,font: 600 var(--type-wordmark)/1.4 var(--font-heading);
+src/components/sections/HeroSection.astro,161,spacing,component-local spacing,margin-top: -6px;
+src/components/sections/HeroSection.astro,165,spacing,tokenized or replaced,gap: 2px 20px;
+src/components/sections/HeroSection.astro,172,spacing,tokenized or replaced,gap: 8px;
+src/components/sections/HeroSection.astro,191,spacing,tokenized or replaced,gap: 0 12px;
+src/components/sections/HeroSection.astro,205,spacing,component-local spacing,gap: 5px;
+src/components/sections/HeroSection.astro,207,leading,retain role-specific leading,font: 500 var(--type-control)/1.6 var(--font-body);
+src/components/sections/HeroSection.astro,208,spacing,component-local spacing,padding-block: 3px;
+src/components/sections/HeroSection.astro,219,leading,retain role-specific leading,font: 600 var(--type-home-question)/1.32 var(--font-heading);
+src/components/sections/HeroSection.astro,222,spacing,tokenized or replaced,margin-top: 12px;
+src/components/sections/HeroSection.astro,232,leading,retain role-specific leading,line-height: 1.45;
+src/components/sections/HeroSection.astro,254,spacing,tokenized or replaced,gap: 32px;
+src/components/sections/HeroSection.astro,256,spacing,tokenized or replaced,margin-top: 32px;
+src/components/sections/HeroSection.astro,257,spacing,tokenized or replaced,padding-top: 24px;
+src/components/sections/HeroSection.astro,260,leading,retain role-specific leading,font: 600 var(--type-home-statement)/1.4 var(--font-heading);
+src/components/sections/HeroSection.astro,266,spacing,tokenized or replaced,gap: 24px;
+src/components/sections/HeroSection.astro,273,spacing,tokenized or replaced,padding-left: 24px;
+src/components/sections/HeroSection.astro,276,leading,retain role-specific leading,font: 700 var(--type-home-path)/1.3 var(--font-heading);
+src/components/sections/HeroSection.astro,277,spacing,component-local spacing,margin: 0 0 6px;
+src/components/sections/HeroSection.astro,280,leading,retain role-specific leading,font: 400 var(--type-field-lg)/1.5 var(--font-body);
+src/components/sections/HeroSection.astro,287,spacing,tokenized or replaced,gap: 20px;
+src/components/sections/HeroSection.astro,291,spacing,component-local spacing,gap: 18px;
+src/components/sections/HeroSection.astro,292,spacing,tokenized or replaced,padding-top: 20px;
+src/components/sections/HeroSection.astro,293,spacing,tokenized or replaced,margin-top: 24px;
+src/components/sections/HeroSection.astro,300,spacing,tokenized or replaced,gap: 16px;
+src/components/sections/HeroSection.astro,303,spacing,tokenized or replaced,padding-left: 16px;
+src/components/sections/HeroSection.astro,318,spacing,tokenized or replaced,gap: 12px 8px;
+src/components/sections/HeroSection.astro,353,spacing,component-local spacing,gap: 0 14px;
+src/components/sections/HeroSection.astro,357,spacing,tokenized or replaced,padding-block: 4px;
+src/components/sections/HeroSection.astro,361,spacing,component-local spacing,margin-top: 6px;
+src/components/sections/HeroSection.astro,365,spacing,tokenized or replaced,gap: 16px;
+src/components/sections/HeroSection.astro,366,spacing,tokenized or replaced,margin-top: 20px;
+src/components/sections/HeroSection.astro,367,spacing,tokenized or replaced,padding-top: 16px;
+src/components/sections/HeroSection.astro,395,spacing,component-local spacing,gap: 10px;
+src/components/sections/HeroSection.astro,419,spacing,tokenized or replaced,gap: 8px;
+src/components/sections/HeroSection.astro,425,spacing,component-local spacing,padding-top: 10px;
+src/components/sections/HeroSection.astro,429,spacing,component-local spacing,gap: 5px;
+src/components/sections/HeroSection.astro,435,spacing,tokenized or replaced,column-gap: 16px;
+src/components/sections/HeroSection.astro,448,spacing,component-local spacing,padding-left: 34px;
+src/components/sections/HomeSection.astro,71,leading,retain role-specific leading,font: 700 var(--type-section-title)/1.18 var(--font-heading);
+src/components/sections/HomeSection.astro,77,leading,retain role-specific leading,line-height: 1.45;
+src/components/sections/HomeSection.astro,102,spacing,tokenized or replaced,margin-block: 4px;
+src/components/sections/HomeSection.astro,114,spacing,tokenized or replaced,margin-bottom: 16px;
+src/components/sections/HomeSection.astro,118,spacing,tokenized or replaced,gap: 8px;
+src/components/sections/RecentActivity.astro,95,spacing,tokenized or replaced,gap: 12px;
+src/components/sections/RecentActivity.astro,125,leading,retain role-specific leading,font: 500 var(--type-control)/1.5 var(--font-body);
+src/components/sections/RecentActivity.astro,148,spacing,component-local spacing,gap: 14px;
+src/components/sections/RecentActivity.astro,149,spacing,tokenized or replaced,padding: 12px 17px;
+src/components/sections/RecentActivity.astro,151,radius,component-local radius,border-radius: 14px;
+src/components/sections/RecentActivity.astro,156,leading,retain role-specific leading,font: 600 var(--type-control)/1.5 var(--font-body);
+src/components/sections/RecentActivity.astro,160,leading,retain role-specific leading,font: 600 var(--type-body)/1.4 var(--font-heading);
+src/components/sections/RecentActivity.astro,186,spacing,tokenized or replaced,gap: 4px 10px;
+src/components/sections/RecentActivity.astro,208,spacing,component-local spacing,gap: 2px;
+src/components/sections/RecentActivity.astro,209,spacing,tokenized or replaced,padding: 10px 12px;
+src/components/sections/RecentActivity.astro,220,spacing,component-local spacing,margin: 10px 0 0 162px;
+src/components/sections/RecentActivity.astro,222,radius,component-local radius,border-radius: 14px;
+src/components/sections/RecentActivity.astro,226,leading,retain role-specific leading,font: 600 var(--type-field)/1.4 var(--font-body);
+src/components/sections/RecentActivity.astro,236,spacing,component-local spacing,gap: 10px;
+src/components/sections/RecentActivity.astro,249,spacing,tokenized or replaced,gap: 8px;
+src/components/sections/RecentActivity.astro,251,spacing,tokenized or replaced,padding: 0 24px;
+src/components/sections/RecentActivity.astro,269,radius,component-local radius,border-radius: 10px;
+src/components/sections/RecentActivity.astro,273,spacing,component-local spacing,margin: 14px 0 0 38px;
+src/components/sections/RecentActivity.astro,278,spacing,component-local spacing,"padding: 0 clamp(6px, 2cqw, 14px);"
+src/components/sections/RecentActivity.astro,287,spacing,tokenized or replaced,padding: 0 4px;
+src/components/sections/RecentActivity.astro,288,spacing,component-local spacing,gap: 6px;
+src/components/sections/RecentActivity.astro,340,important,retain cascade override pending selector removal,transform: none !important;
+src/components/sections/RecentActivity.astro,341,time,retain interaction timing,transition: opacity 100ms ease !important;
+src/components/sections/RecentActivity.astro,341,important,retain cascade override pending selector removal,transition: opacity 100ms ease !important;
+src/components/sections/ResearchInterests.astro,74,spacing,tokenized or replaced,padding: 20px;
+src/components/sections/ResearchInterests.astro,78,spacing,tokenized or replaced,gap: 12px;
+src/components/sections/ResearchInterests.astro,80,radius,component-local radius,border-radius: 18px;
+src/components/sections/ResearchInterests.astro,93,spacing,tokenized or replaced,gap: 16px;
+src/components/sections/ResearchInterests.astro,97,leading,retain role-specific leading,font: 600 var(--type-wordmark)/1.3 var(--font-heading);
+src/components/sections/ResearchInterests.astro,102,leading,retain role-specific leading,font: 500 var(--type-home-topic)/1.5 var(--font-body);
+src/components/sections/ResearchInterests.astro,117,spacing,tokenized or replaced,margin-bottom: 4px;
+src/components/sections/ResearchInterests.astro,131,spacing,tokenized or replaced,gap: 12px;
+src/components/sections/ResearchInterests.astro,134,spacing,component-local spacing,padding: 14px;
+src/components/sections/ResearchInterests.astro,135,spacing,tokenized or replaced,gap: 8px;
+src/components/sections/ResearchInterests.astro,150,spacing,tokenized or replaced,gap: 4px 16px;
+src/components/sections/ResearchInterests.astro,151,spacing,tokenized or replaced,padding: 16px;
+src/components/sections/ResearchInterests.astro,165,spacing,tokenized or replaced,padding: 12px;
+src/components/sections/ResearchInterests.astro,166,spacing,tokenized or replaced,column-gap: 12px;
+src/components/sections/SelectedWork.astro,106,spacing,tokenized or replaced,gap: 20px;
+src/components/sections/SelectedWork.astro,145,spacing,tokenized or replaced,gap: 12px;
+src/components/sections/SelectedWork.astro,147,spacing,component-local spacing,padding: 28px;
+src/components/sections/SelectedWork.astro,151,leading,retain role-specific leading,font: 600 var(--type-control)/1.5 var(--font-body);
+src/components/sections/SelectedWork.astro,158,leading,retain role-specific leading,font: 700 var(--type-home-support)/1.18 var(--font-heading);
+src/components/sections/SelectedWork.astro,175,spacing,tokenized or replaced,padding: 16px 0;
+src/components/sections/SelectedWork.astro,178,leading,retain role-specific leading,font: 400 var(--type-field-lg)/1.55 var(--font-body);
+src/components/sections/SelectedWork.astro,184,spacing,tokenized or replaced,gap: 4px;
+src/components/sections/SelectedWork.astro,186,spacing,tokenized or replaced,padding-top: 8px;
+src/components/sections/SelectedWork.astro,194,spacing,tokenized or replaced,padding-inline: 12px;
+src/components/sections/SelectedWork.astro,202,spacing,tokenized or replaced,gap: 16px;
+src/components/sections/SelectedWork.astro,205,spacing,tokenized or replaced,padding: 16px;
+src/components/sections/hero/HeroPortrait.astro,56,color,retain artwork geometry and palette,"<stop offset=""1"" stop-color=""#272474"" />"
+src/components/sections/hero/HeroPortrait.astro,94,time,retain artwork geometry and palette,"<use href=""#glint"" x=""323"" y=""234"" class=""flash"" style=""--delay: -1.7s"" />"
+src/components/sections/hero/HeroPortrait.astro,95,time,retain artwork geometry and palette,"<use href=""#glint"" x=""123"" y=""323"" class=""flash"" style=""--delay: -2.5s"" />"
+src/components/sections/hero/HeroPortrait.astro,156,color,retain artwork geometry and palette,"<stop stop-color=""#f7e6c4"" />"
+src/components/sections/hero/HeroPortrait.astro,157,color,retain artwork geometry and palette,"<stop offset="".4"" stop-color=""#e1ad79"" />"
+src/components/sections/hero/HeroPortrait.astro,158,color,retain artwork geometry and palette,"<stop offset="".75"" stop-color=""#bf7880"" />"
+src/components/sections/hero/HeroPortrait.astro,159,color,retain artwork geometry and palette,"<stop offset=""1"" stop-color=""#745d8b"" />"
+src/components/sections/hero/HeroPortrait.astro,163,color,retain artwork geometry and palette,"<ellipse cx=""30"" cy=""30"" rx=""28"" ry=""7"" stroke=""#dbac96"" fill=""none"" stroke-width=""3"" />"
+src/components/sections/hero/HeroPortrait.astro,165,color,retain artwork geometry and palette,"<path d=""M2 30a28 7 0 0 0 56 0"" stroke=""#f6dfbf"" fill=""none"" stroke-width=""3"" />"
+src/components/sections/hero/HeroPortrait.astro,166,color,retain artwork geometry and palette,"<path d=""M15 22q15 7 30 0"" stroke=""#fff"" opacity="".45"" fill=""none"" stroke-width=""2"" />"
+src/components/sections/hero/HeroPortrait.astro,172,color,retain artwork geometry and palette,"<path fill=""#ffae37"" d=""M19 32L24 47L29 32"" />"
+src/components/sections/hero/HeroPortrait.astro,173,color,retain artwork geometry and palette,"<path fill=""#ff5e68"" d=""M16 20L9 36L24 30L39 36L32 20"" />"
+src/components/sections/hero/HeroPortrait.astro,174,color,retain artwork geometry and palette,"<path d=""M24 2Q10 15 18 33H30Q38 15 24 2"" fill=""white"" stroke=""#3655b9"" stroke-width=""1.5"" />"
+src/components/sections/hero/HeroPortrait.astro,175,color,retain artwork geometry and palette,"<circle cx=""24"" cy=""19"" r=""4"" fill=""#33c9ff"" stroke=""#3655b9"" />"
+src/components/sections/hero/HeroPortrait.astro,251,color,retain artwork geometry and palette,--ice: #82b9cc;
+src/components/sections/hero/HeroPortrait.astro,252,color,retain artwork geometry and palette,--sky: #607fc1;
+src/components/sections/hero/HeroPortrait.astro,253,color,retain artwork geometry and palette,--violet: #998abb;
+src/components/sections/hero/HeroPortrait.astro,254,color,retain artwork geometry and palette,--gold: #ddb578;
+src/components/sections/hero/HeroPortrait.astro,262,color,retain artwork geometry and palette,--ice: #e5bd8b;
+src/components/sections/hero/HeroPortrait.astro,263,color,retain artwork geometry and palette,--sky: #c67e85;
+src/components/sections/hero/HeroPortrait.astro,264,color,retain artwork geometry and palette,--violet: #936ea2;
+src/components/sections/hero/HeroPortrait.astro,267,color,retain artwork geometry and palette,--ice: #b2cc94;
+src/components/sections/hero/HeroPortrait.astro,268,color,retain artwork geometry and palette,--sky: #529f93;
+src/components/sections/hero/HeroPortrait.astro,269,color,retain artwork geometry and palette,--violet: #638abb;
+src/components/sections/hero/HeroPortrait.astro,347,color,retain artwork geometry and palette,filter: drop-shadow(0 1px 1px #10192d88) drop-shadow(0 0 0.5px white);
+src/components/sections/hero/HeroPortrait.astro,348,time,retain artwork geometry and palette,transition: opacity 140ms ease;
+src/components/sections/hero/HeroPortrait.astro,371,time,retain artwork geometry and palette,"transform 160ms ease,"
+src/components/sections/hero/HeroPortrait.astro,372,time,retain artwork geometry and palette,opacity 120ms ease;
+src/components/sections/hero/HeroPortrait.astro,377,time,retain artwork geometry and palette,"transform 280ms var(--settle),"
+src/components/sections/hero/HeroPortrait.astro,378,time,retain artwork geometry and palette,opacity 140ms ease;
+src/components/sections/hero/HeroPortrait.astro,385,time,retain artwork geometry and palette,"transform 260ms var(--settle),"
+src/components/sections/hero/HeroPortrait.astro,386,time,retain artwork geometry and palette,opacity 200ms ease;
+src/components/sections/hero/HeroPortrait.astro,409,time,retain artwork geometry and palette,transition-duration: 120ms;
+src/components/sections/hero/HeroPortrait.astro,434,color,retain artwork geometry and palette,filter: drop-shadow(0 2px 6px #5824be55);
+src/components/sections/hero/HeroPortrait.astro,486,time,retain artwork geometry and palette,animation: turn 60s linear infinite;
+src/components/sections/hero/HeroPortrait.astro,490,time,retain artwork geometry and palette,animation-duration: 90s;
+src/components/sections/hero/HeroPortrait.astro,493,time,retain artwork geometry and palette,animation: shimmer 5s ease-in-out infinite;
+src/components/sections/hero/HeroPortrait.astro,494,time,retain artwork geometry and palette,"animation-delay: var(--delay, 0s);"
+src/components/sections/hero/HeroPortrait.astro,497,time,retain artwork geometry and palette,animation: streak 14s linear infinite;
+src/components/sections/hero/HeroPortrait.astro,501,time,retain artwork geometry and palette,animation: fly 9s ease-in-out infinite;
+src/components/ui/core/actions.css,3,color,component-local color,--action-shadow: 0 4px 12px -4px rgb(3 12 35 / 18%);
+src/components/ui/core/actions.css,142,color,component-local color,box-shadow: inset 0 0 0 var(--button-height) rgb(4 15 53 / 32%);
+src/components/ui/core/segmented-control.css,55,radius,component-local radius,border-radius: 1px;
+src/components/ui/core/surfaces.css,53,color,component-local color,box-shadow: 0 6px 16px -4px rgb(3 12 35 / 32%);
+src/components/ui/core/tag.css,8,color,component-local color,"color: light-dark(oklch(38% 0.14 var(--tag-hue)), oklch(88% 0.105 var(--tag-hue)));"
+src/components/ui/core/tag.css,10,color,component-local color,"oklch(93% 0.055 var(--tag-hue) / var(--tag-alpha)),"
+src/components/ui/core/tag.css,11,color,component-local color,oklch(26% 0.085 var(--tag-hue) / var(--tag-alpha))
+src/components/ui/forms/label.css,6,leading,retain role-specific leading,line-height: 0;
+src/components/ui/forms/select.css,68,color,tokenized or replaced,box-shadow: 0 8px 30px rgb(10 23 48 / 16%);
+src/components/ui/forms/select.css,85,leading,retain role-specific leading,line-height: 1.35;
+src/components/ui/forms/select.css,90,spacing,component-local spacing,gap: 2px;
+src/components/ui/forms/select.css,162,spacing,tokenized or replaced,margin-top: 4px;
+src/components/ui/forms/select.css,188,color,tokenized or replaced,box-shadow: 0 8px 30px rgb(10 23 48 / 16%);
+src/components/ui/forms/select.css,201,spacing,component-local spacing,gap: 6px;
+src/components/ui/forms/select.css,205,spacing,tokenized or replaced,padding-inline: 8px;
+src/components/ui/forms/select.css,210,spacing,tokenized or replaced,margin-bottom: 4px;
+src/components/ui/forms/select.css,226,radius,component-local radius,border-radius: 7px;
+src/components/ui/forms/select.css,248,spacing,component-local spacing,gap: 5px;
+src/components/ui/forms/select.css,250,spacing,component-local spacing,padding-block: 6px;
+src/components/ui/forms/select.css,257,spacing,component-local spacing,gap: 5px;
+src/components/ui/forms/select.css,258,spacing,component-local spacing,padding: 5px 9px;
+src/components/ui/forms/select.css,262,radius,component-local radius,border-radius: 999px;
+src/components/ui/forms/select.css,264,leading,retain role-specific leading,line-height: 1.4;
+src/components/ui/forms/select.css,286,spacing,component-local spacing,padding-inline-start: 7px;
+src/components/ui/forms/select.css,293,spacing,component-local spacing,padding-inline-start: 7px;
+src/components/ui/forms/select.css,313,time,tokenized or replaced,"opacity 110ms ease,"
+src/components/ui/forms/select.css,314,time,tokenized or replaced,"transform 120ms var(--choice-ease),"
+src/components/ui/forms/select.css,315,time,tokenized or replaced,"display 120ms allow-discrete,"
+src/components/ui/forms/select.css,316,time,tokenized or replaced,overlay 120ms allow-discrete;
+src/components/ui/forms/select.css,324,time,tokenized or replaced,"transition-duration: 140ms, 180ms, 180ms, 180ms;"
+src/components/ui/forms/select.css,331,time,tokenized or replaced,transition: transform 180ms var(--choice-ease);
+src/components/ui/forms/select.css,335,time,tokenized or replaced,"background-color 130ms ease,"
+src/components/ui/forms/select.css,336,time,tokenized or replaced,border-color 130ms ease;
+src/components/ui/forms/select.css,341,time,tokenized or replaced,"opacity 110ms ease,"
+src/components/ui/forms/select.css,342,time,retain interaction timing,transform 150ms var(--choice-ease);
+src/components/ui/forms/select.css,352,time,tokenized or replaced,"opacity 120ms ease,"
+src/components/ui/forms/select.css,353,time,retain interaction timing,transform 160ms var(--choice-ease);
+src/components/ui/forms/switch.css,2,color,component-local color,"--raised-shadow: 0 4px 6px -1px rgb(3 12 35 / 38%), 0 1px 2px rgb(3 12 35 / 20%);"
+src/components/ui/forms/switch.css,82,color,component-local color,"box-shadow: var(--thumb-shadow, 0 1px 3px rgb(3 12 35 / 20%));"
+src/components/ui/navigation/button.css,38,color,component-local color,--subtle-hover-fill: rgb(255 255 255 / 10%);
+src/pages/404.astro,101,leading,retain role-specific leading,line-height: 1.75;
+src/styles/components/academic-services.css,10,spacing,component-local spacing,margin-bottom: 1.75rem;
+src/styles/components/academic-services.css,11,leading,retain role-specific leading,font: 600 var(--type-section-title)/1.2 var(--font-heading);
+src/styles/components/academic-services.css,21,leading,retain role-specific leading,font: 400 var(--type-section-title)/1.3 var(--font-editorial);
+src/styles/components/academic-services.css,28,spacing,component-local spacing,padding: 0 0 var(--space-6) 2.25rem;
+src/styles/components/academic-services.css,57,spacing,component-local spacing,padding-block: 0.625rem;
+src/styles/components/academic-services.css,58,leading,retain role-specific leading,font: 500 var(--type-body-sm)/1.55 var(--font-body);
+src/styles/components/academic-services.css,109,spacing,component-local spacing,padding-left: 1.125rem;
+src/styles/components/academic-services.css,113,spacing,component-local spacing,gap: 3px 10px;
+src/styles/components/blog-card.css,76,spacing,component-local spacing,gap: 0.75rem;
+src/styles/components/blog-card.css,123,spacing,component-local spacing,gap: 0.375rem;
+src/styles/components/card-art.css,23,color,component-local color,"#000b 62%,"
+src/styles/components/card-art.css,24,color,component-local color,"#0002 84%,"
+src/styles/components/card-cover.css,4,color,component-local color,"linear-gradient(rgb(255 255 255 / 2.25%) 1px, transparent 1px) 0 0 / var(--cover-grid, 72px)"
+src/styles/components/card-cover.css,6,color,component-local color,"linear-gradient(90deg, rgb(255 255 255 / 1.75%) 1px, transparent 1px) 0 0 /"
+src/styles/components/card-cover.css,10,color,component-local color,"linear-gradient(120deg, transparent, rgb(255 255 255 / 8%) 45%, transparent 72%),"
+src/styles/components/card-cover.css,14,color,component-local color,"radial-gradient(circle at 80% 30%, var(--card-visual-spot-secondary), transparent 50%), #faf9ff;"
+src/styles/components/card-cover.css,24,color,component-local color,"radial-gradient(circle at top right, rgb(255 255 255 / 15%), transparent 38%),"
+src/styles/components/card-cover.css,25,color,component-local color,"linear-gradient(rgb(255 255 255 / 8%), transparent 36%, rgb(0 0 0 / 12%)),"
+src/styles/components/card-cover.css,26,color,component-local color,"linear-gradient(transparent calc(100% - 2.5rem), rgb(2 6 23 / 28%));"
+src/styles/components/card-details.css,18,spacing,component-local spacing,"padding: clamp(5rem, 16dvh, 9rem) var(--details-inset) 0;"
+src/styles/components/card-details.css,34,color,component-local color,"mask-image: linear-gradient(black 18%, rgb(0 0 0 / 60%) 53%, transparent 93%);"
+src/styles/components/card-details.css,49,color,component-local color,background: rgb(8 15 32 / 68%);
+src/styles/components/card-details.css,56,color,component-local color,background: rgb(8 15 32 / 90%);
+src/styles/components/card-details.css,62,leading,retain role-specific leading,font: 650 var(--type-card-title)/1.25 var(--font-heading);
+src/styles/components/card-details.css,70,spacing,component-local spacing,gap: 0.375rem;
+src/styles/components/card-details.css,74,leading,retain role-specific leading,line-height: 1.4;
+src/styles/components/card-details.css,82,spacing,component-local spacing,padding: 0.875rem var(--details-inset) var(--details-inset);
+src/styles/components/card-details.css,95,spacing,component-local spacing,column-gap: 0.375rem;
+src/styles/components/card-details.css,107,leading,retain role-specific leading,line-height: 1.6;
+src/styles/components/card-details.css,113,spacing,component-local spacing,gap: 0.5rem;
+src/styles/components/card-details.css,118,spacing,component-local spacing,padding: 0.875rem var(--details-inset);
+src/styles/components/card-details.css,129,spacing,component-local spacing,padding-inline: 0.875rem;
+src/styles/components/card-surface.css,15,color,component-local color,"background-image: linear-gradient(135deg, rgb(255 255 255 / 80%), transparent 60%);"
+src/styles/components/card-surface.css,84,color,component-local color,--card-elevation: 0 12px 28px -8px rgb(0 0 0 / 48%);
+src/styles/components/collection-card.css,53,spacing,component-local spacing,margin-block-start: calc((1lh - 15px) / 2);
+src/styles/components/collection-card.css,61,leading,retain role-specific leading,line-height: 1.55;
+src/styles/components/collection-card.css,79,spacing,component-local spacing,gap: 0.125rem;
+src/styles/components/collection-card.css,154,leading,retain role-specific leading,line-height: 1.55;
+src/styles/components/collection-card.css,183,spacing,component-local spacing,gap: 0.3rem;
+src/styles/components/collection-card.css,199,leading,retain role-specific leading,line-height: 1.6;
+src/styles/components/collection-card.css,208,radius,component-local radius,border-radius: 0.25rem;
+src/styles/components/dialog-surface.css,46,leading,retain role-specific leading,line-height: 1.25;
+src/styles/components/editorial-filter-panel.css,148,spacing,component-local spacing,padding: 3px;
+src/styles/components/editorial-filter-panel.css,149,spacing,component-local spacing,margin-inline: -3px;
+src/styles/components/glass-input.css,29,leading,retain role-specific leading,line-height: 1.6;
+src/styles/components/glass-input.css,65,leading,retain role-specific leading,line-height: 1.5;
+src/styles/components/listing-horizon.css,3,color,component-local color,--sky-star: #b8dfff;
+src/styles/components/listing-horizon.css,8,color,component-local color,--sky-star: #3565ad;
+src/styles/components/listing-horizon.css,128,color,component-local color,--spark: #ffe3ad;
+src/styles/components/listing-horizon.css,153,color,component-local color,"url('../../assets/summit/contact.svg'), linear-gradient(transparent 22%, #0003 43%, black 74%);"
+src/styles/components/media-card.css,30,color,component-local color,"rgba(8, 14, 28, 0.72);"
+src/styles/components/media-card.css,39,color,component-local color,"linear-gradient(180deg, rgba(2, 6, 16, 0.06), transparent 52%, rgba(3, 7, 18, 0.34)),"
+src/styles/components/media-card.css,40,color,component-local color,"radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.12), transparent 38%);"
+src/styles/components/media-card.css,86,color,component-local color,"linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),"
+src/styles/components/prose.css,144,important,retain cascade override pending selector removal,background: var(--surface-panel) !important;
+src/styles/components/prose.css,147,important,retain cascade override pending selector removal,color: var(--shiki-light) !important;
+src/styles/components/search-modal.css,11,spacing,component-local spacing,gap: 6px;
+src/styles/components/search-modal.css,29,leading,retain role-specific leading,line-height: 1.5;
+src/styles/components/search-modal.css,37,spacing,component-local spacing,gap: 2px;
+src/styles/components/search-modal.css,77,leading,tokenized or replaced,font: 600 1.125rem/1.35 var(--font-heading);
+src/styles/components/search-modal.css,77,type shorthand,tokenized or replaced,font: 600 1.125rem/1.35 var(--font-heading);
+src/styles/components/search-results.css,15,leading,tokenized or replaced,font: 600 1rem/1.3 var(--font-heading);
+src/styles/components/search-results.css,15,type shorthand,tokenized or replaced,font: 600 1rem/1.3 var(--font-heading);
+src/styles/components/search-results.css,19,spacing,component-local spacing,margin-top: 2px;
+src/styles/components/search-results.css,21,leading,retain role-specific leading,line-height: 1.5;
+src/styles/components/site-header.css,112,leading,retain role-specific leading,font: 500 var(--type-caption)/1.6 system-ui;
+src/styles/components/site-header.css,184,spacing,component-local spacing,padding-inline: calc(var(--nav-padding-x) - var(--nav-inset) - 1px);
+src/styles/components/static-listing.css,15,important,retain cascade override pending selector removal,display: none !important;
+src/styles/components/summit.css,4,color,retain artwork geometry and palette,--sky-star: #b8dfff;
+src/styles/components/summit.css,8,color,retain artwork geometry and palette,--sky-star: #3565ad;
+src/styles/components/summit.css,124,color,retain artwork geometry and palette,"linear-gradient(90deg, black, #0001 19% 81%, black),"
+src/styles/components/summit.css,125,color,retain artwork geometry and palette,"linear-gradient(transparent 41%, #0007 50%, transparent 57%);"
+src/styles/components/summit.css,204,color,retain artwork geometry and palette,"mask-image: linear-gradient(90deg, #0007, transparent 17% 83%, #0007);"
+src/styles/components/summit.css,227,color,retain artwork geometry and palette,"mask-image: linear-gradient(90deg, #0009, transparent 18% 82%, #0009);"
+src/styles/components/summit.css,243,color,retain artwork geometry and palette,--ridge: #101933;
+src/styles/components/summit.css,244,color,retain artwork geometry and palette,--near: #10162b;
+src/styles/components/summit.css,245,color,retain artwork geometry and palette,--skyline: #49507d;
+src/styles/components/summit.css,246,color,retain artwork geometry and palette,--lamp: #ffca87;
+src/styles/components/summit.css,247,color,retain artwork geometry and palette,--haze: #df857e;
+src/styles/components/summit.css,251,color,retain artwork geometry and palette,"radial-gradient(ellipse 65% 25% at 94% 2%, #336ec887, transparent),"
+src/styles/components/summit.css,252,color,retain artwork geometry and palette,"radial-gradient(ellipse 50% 20% at 0 25%, #553ba353, transparent),"
+src/styles/components/summit.css,253,color,retain artwork geometry and palette,"radial-gradient(ellipse 50% 25% at 98% 44%, #174f694d, transparent),"
+src/styles/components/summit.css,254,color,retain artwork geometry and palette,"radial-gradient(ellipse 46% 18% at 0 65%, #4639874f, transparent),"
+src/styles/components/summit.css,256,color,retain artwork geometry and palette,"#0c2043,"
+src/styles/components/summit.css,257,color,retain artwork geometry and palette,"#0f2445 14%,"
+src/styles/components/summit.css,258,color,retain artwork geometry and palette,"#0e1830 29%,"
+src/styles/components/summit.css,259,color,retain artwork geometry and palette,"#081421 45%,"
+src/styles/components/summit.css,260,color,retain artwork geometry and palette,"#101932 64%,"
+src/styles/components/summit.css,261,color,retain artwork geometry and palette,"#171a35 85%,"
+src/styles/components/summit.css,262,color,retain artwork geometry and palette,#423960 97%
+src/styles/components/summit.css,266,color,retain artwork geometry and palette,--ridge: #8ba5ce;
+src/styles/components/summit.css,267,color,retain artwork geometry and palette,--near: #597ca9;
+src/styles/components/summit.css,268,color,retain artwork geometry and palette,--skyline: #bcb7d6;
+src/styles/components/summit.css,269,color,retain artwork geometry and palette,--lamp: #fff2cb;
+src/styles/components/summit.css,270,color,retain artwork geometry and palette,--haze: #ffba89;
+src/styles/components/summit.css,274,color,retain artwork geometry and palette,"radial-gradient(ellipse 60% 22% at 77% 0%, #78baff96, transparent),"
+src/styles/components/summit.css,276,color,retain artwork geometry and palette,"#c5e3ff,"
+src/styles/components/summit.css,277,color,retain artwork geometry and palette,"#dfedff 14%,"
+src/styles/components/summit.css,278,color,retain artwork geometry and palette,"#f2efff 25%,"
+src/styles/components/summit.css,279,color,retain artwork geometry and palette,"#e6f5ff 42%,"
+src/styles/components/summit.css,280,color,retain artwork geometry and palette,"#f2f3ff 62%,"
+src/styles/components/summit.css,281,color,retain artwork geometry and palette,"#f7f3ff 80%,"
+src/styles/components/summit.css,282,color,retain artwork geometry and palette,#ffdcc8
+src/styles/components/summit.css,315,spacing,retain artwork geometry and palette,"padding-inline-end: clamp(94px, 14vw, 149px);"
+src/styles/components/summit.css,337,spacing,retain artwork geometry and palette,"margin-top: clamp(44px, 5.4vw, 86px);"
+src/styles/components/summit.css,341,spacing,retain artwork geometry and palette,"margin-top: max(52px, 6vw);"
+src/styles/components/summit.css,356,spacing,retain artwork geometry and palette,"padding: clamp(16px, 2vw, 26px);"
+src/styles/components/summit.css,357,spacing,retain artwork geometry and palette,gap: 9px;
+src/styles/components/summit.css,362,spacing,retain artwork geometry and palette,gap: 6px;
+src/styles/components/summit.css,384,spacing,retain artwork geometry and palette,gap: 12px;
+src/styles/components/summit.css,401,spacing,retain artwork geometry and palette,gap: 16px;
+src/styles/components/summit.css,412,spacing,retain artwork geometry and palette,gap: 16px;
+src/styles/components/summit.css,434,spacing,retain artwork geometry and palette,padding: 24px;
+src/styles/components/summit.css,448,spacing,retain artwork geometry and palette,padding-top: calc(var(--nav-height) + 22px);
+src/styles/components/summit.css,449,spacing,retain artwork geometry and palette,padding-bottom: 16px;
+src/styles/components/summit.css,452,spacing,retain artwork geometry and palette,margin-top: 32px;
+src/styles/components/summit.css,455,spacing,retain artwork geometry and palette,margin-top: 48px;
+src/styles/components/summit.css,458,spacing,retain artwork geometry and palette,margin-bottom: 12px;
+src/styles/components/summit.css,477,spacing,retain artwork geometry and palette,gap: 16px;
+src/styles/components/summit.css,485,spacing,retain artwork geometry and palette,margin-top: 4px;
+src/styles/components/summit.css,486,leading,retain artwork geometry and palette,line-height: 1.45;
+src/styles/components/summit.css,490,spacing,retain artwork geometry and palette,gap: 12px;
+src/styles/components/summit.css,491,spacing,retain artwork geometry and palette,margin-top: 16px;
+src/styles/components/summit.css,492,spacing,retain artwork geometry and palette,padding-top: 14px;
+src/styles/components/summit.css,495,spacing,retain artwork geometry and palette,row-gap: 8px;
+src/styles/components/summit.css,503,spacing,retain artwork geometry and palette,margin-block: -4px;
+src/styles/components/summit.css,506,spacing,retain artwork geometry and palette,padding: 12px;
+src/styles/components/summit.css,507,spacing,retain artwork geometry and palette,column-gap: 12px;
+src/styles/components/summit.css,510,leading,retain artwork geometry and palette,line-height: 1.42;
+src/styles/components/summit.css,517,spacing,retain artwork geometry and palette,gap: 12px;
+src/styles/components/summit.css,520,spacing,retain artwork geometry and palette,gap: 8px;
+src/styles/components/summit.css,526,leading,retain artwork geometry and palette,line-height: 1.5;
+src/styles/components/summit.css,529,spacing,retain artwork geometry and palette,padding-top: 4px;
+src/styles/components/summit.css,541,spacing,retain artwork geometry and palette,gap: 4px 10px;
+src/styles/components/summit.css,544,spacing,retain artwork geometry and palette,padding: 10px 0;
+src/styles/components/summit.css,561,leading,retain artwork geometry and palette,line-height: 1.42;
+src/styles/components/summit.css,564,spacing,retain artwork geometry and palette,margin: 12px 0 0;
+src/styles/components/summit.css,567,spacing,retain artwork geometry and palette,margin-bottom: 4px;
+src/styles/components/summit.css,573,spacing,retain artwork geometry and palette,margin-bottom: 16px;
+src/styles/components/summit.css,578,spacing,retain artwork geometry and palette,padding-block: 8px 16px;
+src/styles/components/summit.css,582,spacing,retain artwork geometry and palette,gap: 10px;
+src/styles/components/summit.css,587,spacing,retain artwork geometry and palette,column-gap: 20px;
+src/styles/components/summit.css,596,spacing,retain artwork geometry and palette,gap: 8px;
+src/styles/components/summit.css,600,spacing,retain artwork geometry and palette,padding-inline: 3px;
+src/styles/components/summit.css,631,spacing,retain artwork geometry and palette,gap: 8px;
+src/styles/components/summit.css,642,spacing,retain artwork geometry and palette,gap: 3px;
+src/styles/global.css,63,time,retain interaction timing,"--animate-shake: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;"
+src/styles/global.css,292,time,retain interaction timing,animation: flash-highlight 1.6s ease-out;
+src/styles/global.css,334,color,component-local color,"linear-gradient(#fff 0 0) content-box,"
+src/styles/global.css,335,color,component-local color,linear-gradient(#fff 0 0);
+src/styles/global.css,337,color,component-local color,"linear-gradient(#fff 0 0) content-box,"
+src/styles/global.css,338,color,component-local color,linear-gradient(#fff 0 0);
+src/styles/global.css,341,time,retain interaction timing,animation: rotate-border 8s linear infinite;
+src/styles/global.css,458,radius,component-local radius,border-radius: 0.5rem;
+src/styles/global.css,491,important,retain cascade override pending selector removal,position: absolute !important;
+src/styles/global.css,596,time,retain interaction timing,animation-duration: 300ms;
+src/styles/global.css,600,time,retain interaction timing,animation-duration: 200ms;
+src/styles/global.css,647,color,component-local color,"box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);"
+src/styles/global.css,658,color,component-local color,"box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.3);"
+src/styles/global.css,716,color,component-local color,"rgba(59, 130, 246, 0.26),"
+src/styles/global.css,717,color,component-local color,"rgba(125, 211, 252, 0.18),"
+src/styles/global.css,718,color,component-local color,"rgba(249, 115, 22, 0.14)"
+src/styles/global.css,726,color,component-local color,"radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.22), transparent 60%),"
+src/styles/global.css,727,color,component-local color,"radial-gradient(circle at 78% 74%, rgba(106, 193, 255, 0.32), transparent 68%);"
+src/styles/global.css,734,color,component-local color,"box-shadow: 0 24px 54px -24px rgba(6, 14, 28, 0.85);"
+src/styles/global.css,751,color,component-local color,"background: radial-gradient(circle at 80% -10%, rgba(255, 255, 255, 0.22), transparent 62%);"
+src/styles/global.css,769,color,component-local color,"border-top: 1px solid rgba(255, 255, 255, 0.12);"
+src/styles/global.css,770,color,component-local color,"background: rgba(255, 255, 255, 0.028);"
+src/styles/global.css,781,color,component-local color,"border-color: rgba(255, 255, 255, 0.2);"
+src/styles/global.css,782,color,component-local color,"background: rgba(255, 255, 255, 0.075);"
+src/styles/global.css,783,color,component-local color,"color: rgba(255, 255, 255, 0.96);"
+src/styles/global.css,793,color,component-local color,"rgba(255, 255, 255, 0.32) 50%,"
+src/styles/global.css,806,time,retain interaction timing,"animation: glass-entry-sheen 900ms cubic-bezier(0.34, 0.7, 0.28, 1) forwards;"
+src/styles/global.css,818,color,component-local color,"filter: drop-shadow(0 6px 12px rgba(106, 193, 255, 0.35));"
+src/styles/global.css,916,time,retain interaction timing,animation-delay: 0ms;
+src/styles/global.css,919,time,retain interaction timing,animation-delay: 100ms;
+src/styles/global.css,922,time,retain interaction timing,animation-delay: 200ms;
+src/styles/global.css,925,time,retain interaction timing,animation-delay: 300ms;
+src/styles/global.css,928,time,retain interaction timing,animation-delay: 400ms;
+src/styles/global.css,931,time,retain interaction timing,animation-delay: 500ms;
+src/styles/global.css,934,time,retain interaction timing,animation-delay: 600ms;
+src/styles/global.css,937,time,retain interaction timing,animation-delay: 700ms;
+src/styles/global.css,940,time,retain interaction timing,animation-delay: 800ms;
+src/styles/global.css,1007,color,component-local color,"inset 0 1px 0 rgba(255, 255, 255, 0.2);"
+src/styles/global.css,1064,important,retain cascade override pending selector removal,animation-delay: -1ms !important;
+src/styles/global.css,1065,time,retain interaction timing,animation-duration: 1ms !important;
+src/styles/global.css,1065,important,retain cascade override pending selector removal,animation-duration: 1ms !important;
+src/styles/global.css,1066,important,retain cascade override pending selector removal,animation-iteration-count: 1 !important;
+src/styles/global.css,1067,important,retain cascade override pending selector removal,background-attachment: initial !important;
+src/styles/global.css,1068,important,retain cascade override pending selector removal,scroll-behavior: auto !important;
+src/styles/global.css,1069,important,retain cascade override pending selector removal,transition: none !important;
+src/styles/global.css,1075,important,retain cascade override pending selector removal,animation: none !important;
+src/styles/global.css,1080,important,retain cascade override pending selector removal,transform: none !important;
+src/styles/global.css,1084,important,retain cascade override pending selector removal,opacity: 1 !important;
+src/styles/global.css,1085,important,retain cascade override pending selector removal,transform: none !important;
+src/styles/global.css,1153,important,retain cascade override pending selector removal,border: 1px solid transparent !important;
+src/styles/global.css,1167,time,retain interaction timing,animation: rotate-border 8s linear infinite;
+src/styles/global.css,1171,color,component-local color,box-shadow: 0 12px 20px -6px rgb(0 0 0 / 0.35);
+src/styles/global.css,1210,important,retain cascade override pending selector removal,"border-color: color-mix(in oklab, var(--white) 18%, transparent) !important;"
+src/styles/global.css,1211,color,component-local color,box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.55);
+src/styles/global.css,1250,color,component-local color,box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.5);
+src/styles/global.css,1260,color,component-local color,"-webkit-mask-image: linear-gradient(180deg, #000 65%, rgba(0, 0, 0, 0.7) 85%, transparent 100%);"
+src/styles/global.css,1261,color,component-local color,"mask-image: linear-gradient(180deg, #000 65%, rgba(0, 0, 0, 0.7) 85%, transparent 100%);"
+src/styles/global.css,1273,radius,component-local radius,"border-radius: clamp(2.5rem, 6vw, 4rem);"
+src/styles/global.css,1277,color,component-local color,"color-mix(in oklab, var(--page-accent) 22%, rgba(255, 255, 255, 0.08)),"
+src/styles/global.css,1282,color,component-local color,"color-mix(in oklab, var(--page-accent) 18%, rgba(12, 18, 34, 0.78)),"
+src/styles/global.css,1283,color,component-local color,"rgba(12, 18, 34, 0.12)"
+src/styles/global.css,1293,radius,component-local radius,border-radius: 9999px;
+src/styles/global.css,1303,important,retain cascade override pending selector removal,letter-spacing: normal !important;

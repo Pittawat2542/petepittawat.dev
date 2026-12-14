@@ -92,6 +92,11 @@
   --motion-stagger-lg: 160ms;
 
   /* Typography */
+  --type-search-result: 1rem;
+  --type-search-feedback: 1.125rem;
+  --shadow-choice: 0 8px 30px rgb(10 23 48 / 16%);
+  --shadow-reading-menu: 0 12px 32px rgb(0 0 0 / 15%);
+  --surface-search-tags: rgb(255 255 255 / 1%);
   --type-micro: 0.625rem;
   --type-caption: 0.6875rem;
   --type-caption-lg: 0.75rem;
@@ -362,6 +367,9 @@
 }
 
 :root.light {
+  --success-text: color-mix(in oklab, var(--brand-success) 84%, black);
+  --error-text: color-mix(in oklab, var(--brand-error) 86%, black);
+  --warning-text: color-mix(in oklab, var(--brand-warning) 84%, black);
   color-scheme: light;
   --color-canvas: var(--brand-light-canvas);
   --color-canvas-ink: var(--brand-light-ink);

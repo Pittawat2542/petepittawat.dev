@@ -15,7 +15,7 @@ const RecentSearchesComponent: FC<RecentSearchesProps> = ({ recent, onSelect, on
 
   return (
     <ItemList className="px-6 pt-5">
-      <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+      <span className="text-muted-foreground type-meta inline-flex items-center gap-1">
         <Clock size={12} /> Recent:
       </span>
       {recent.map(entry => (

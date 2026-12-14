@@ -6,7 +6,7 @@ export function SearchSuggestions({ suggestions }: { suggestions: readonly Searc
   if (!suggestions.length) return null;
   return (
     <div className="space-y-3 px-6 py-5">
-      <h3 className="text-sm font-semibold">Suggested pages</h3>
+      <h3 className="type-control font-semibold">Suggested pages</h3>
       <ItemList>
         {suggestions.map(page => (
           <Button size="sm" variant="subtle" key={page.id} href={page.localizedUrl}>
