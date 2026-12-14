@@ -67,8 +67,8 @@
   --muted: var(--color-surface);
   --muted-foreground: var(--color-canvas-muted);
   --accent-foreground: var(--color-canvas);
-  --destructive: hsl(0 64% 42%);
-  --destructive-foreground: var(--color-canvas-ink);
+  --destructive: var(--fill-error);
+  --destructive-foreground: var(--text-on-error);
   --border: var(--brand-dark-border);
   --input: var(--border);
   --ring: var(--color-accent-primary);
@@ -218,6 +218,28 @@
   --editorial-radius: var(--radius-card);
   --editorial-control-radius: var(--radius-control);
 
+  /* Status text and borders on canvas, tints and opaque fills. */
+  --text-success: var(--color-accent-mint);
+  --border-success: var(--text-success);
+  --surface-success: color-mix(in oklab, var(--text-success) 10%, transparent);
+  --fill-success: var(--brand-success);
+  --text-on-success: var(--brand-on-success);
+  --text-warning: var(--color-accent-warm);
+  --border-warning: var(--text-warning);
+  --surface-warning: color-mix(in oklab, var(--text-warning) 10%, transparent);
+  --fill-warning: var(--brand-warning);
+  --text-on-warning: var(--brand-on-warning);
+  --text-error: var(--color-accent-rose);
+  --border-error: var(--text-error);
+  --surface-error: color-mix(in oklab, var(--text-error) 10%, transparent);
+  --fill-error: var(--brand-error);
+  --text-on-error: var(--brand-on-error);
+  --text-info: var(--color-accent-primary);
+  --border-info: var(--text-info);
+  --surface-info: color-mix(in oklab, var(--text-info) 10%, transparent);
+  --fill-info: var(--brand-primary);
+  --text-on-info: var(--brand-on-primary);
+
   /* Page chrome */
   --site-chrome-max-width: var(--content-width);
   --site-chrome-padding-x: var(--page-gutter);
@@ -321,9 +343,10 @@
 }
 
 :root.light {
-  --success-text: color-mix(in oklab, var(--brand-success) 84%, black);
-  --error-text: color-mix(in oklab, var(--brand-error) 86%, black);
-  --warning-text: color-mix(in oklab, var(--brand-warning) 84%, black);
+  --text-info: var(--brand-primary-variant);
+  --text-success: color-mix(in oklab, var(--brand-success) 84%, black);
+  --text-error: color-mix(in oklab, var(--brand-error) 86%, black);
+  --text-warning: color-mix(in oklab, var(--brand-warning) 84%, black);
   color-scheme: light;
   --color-canvas: var(--brand-light-canvas);
   --color-canvas-ink: var(--brand-light-ink);

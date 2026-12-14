@@ -238,13 +238,13 @@
     cursor: not-allowed;
   }
   .demo-field .lucide.valid {
-    color: var(--success-text);
+    color: var(--text-success);
   }
   .demo-field .error {
-    color: var(--error-text);
+    color: var(--text-error);
   }
   .demo-field .field:has(> :where(input, textarea, select, .choice-trigger)[aria-invalid='true']) {
-    border-color: var(--error-text);
+    border-color: var(--border-error);
   }
   .sample .switch {
     min-height: 0;

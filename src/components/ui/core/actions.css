@@ -34,7 +34,7 @@
   --action-indigo: oklch(from var(--action-color) calc(l - 0.08) c calc(h + 23));
   --rest-opacity: min(100%, calc(var(--action-opacity) + 12%));
   --fill-opacity: var(--rest-opacity);
-  color: var(--brand-on-primary);
+  color: var(--badge-ink, var(--color-on-accent));
   background-color: var(--action-fill);
   /* Echo the landing page's off-center glow without highlighting the edge. */
   background-image:

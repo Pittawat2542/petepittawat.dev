@@ -12,10 +12,10 @@
   --tone: var(--text-secondary);
 }
 .callout.tip {
-  --tone: var(--color-accent-mint);
+  --tone: var(--text-success);
 }
 .callout.warn {
-  --tone: var(--color-accent-warm);
+  --tone: var(--text-warning);
 }
 .callout .callout-title {
   display: flex;

@@ -116,7 +116,7 @@
   }
 }
 .glass-input:has(> :where(input, textarea, select, .choice-trigger)[aria-invalid='true']) {
-  border-color: var(--error-text, var(--brand-error));
+  border-color: var(--border-error);
 }
 /* The wrapper owns the focus border. Keep separate focus cues for action buttons. */
 .glass-input > :is(input, textarea, select, .choice-trigger):focus {

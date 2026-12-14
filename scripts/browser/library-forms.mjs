@@ -1,3 +1,4 @@
+import { checkColors } from './colors.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { open, visit, button } from './library.mjs';
@@ -357,3 +358,11 @@ test('touch switch drags can be cancelled without toggling', async t => {
 });
 
 import components from '../../docs/app/src/components/catalog.json' with { type: 'json' };
+
+test('live badges consume the production status pairs in both preview themes', async t => {
+  const page = await open(t, '/components/Badge/?mode=new');
+  await checkColors(page, true);
+  await button(page, 'Dark mode').click();
+  await page.locator('html.dark').waitFor({ state: 'attached' });
+  await checkColors(page, true);
+});

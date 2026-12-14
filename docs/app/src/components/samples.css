@@ -353,12 +353,6 @@
     --button-height: 2.57em;
     font-size: inherit;
   }
-  :scope:not(.dark) :is(.variants, .state-sheet) .site-badge {
-    --success-text: color-mix(in oklab, var(--brand-success) 84%, black);
-    --error-text: color-mix(in oklab, var(--brand-error) 86%, black);
-    --warning-text: color-mix(in oklab, var(--brand-warning) 84%, black);
-    --color-accent-primary: var(--brand-primary-variant);
-  }
   .variants .site-badge {
     font-size: 0.88em;
   }

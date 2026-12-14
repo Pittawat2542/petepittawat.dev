@@ -39,16 +39,22 @@
     color: var(--text-primary);
   }
   .site-badge--error {
-    --badge-solid: var(--brand-error);
-    color: var(--error-text, var(--brand-dark-rose));
+    --badge-solid: var(--fill-error);
+    --badge-ink: var(--text-on-error);
+    --status-wash: var(--surface-error);
+    color: var(--text-error);
   }
   .site-badge--success {
-    --badge-solid: var(--brand-success);
-    color: var(--success-text, var(--brand-dark-mint));
+    --badge-solid: var(--fill-success);
+    --badge-ink: var(--text-on-success);
+    --status-wash: var(--surface-success);
+    color: var(--text-success);
   }
   .site-badge--warning {
-    --badge-solid: var(--brand-warning);
-    color: var(--warning-text, var(--brand-dark-amber));
+    --badge-solid: var(--fill-warning);
+    --badge-ink: var(--text-on-warning);
+    --status-wash: var(--surface-warning);
+    color: var(--text-warning);
   }
   .site-badge:is(.site-badge--success, .site-badge--warning, .site-badge--error)::before {
     content: '';
@@ -58,6 +64,11 @@
     border-radius: 50%;
     corner-shape: round;
     background: currentColor;
+  }
+  @media (prefers-reduced-transparency: no-preference) {
+    .site-badge--subtle:is(.site-badge--success, .site-badge--error, .site-badge--warning) {
+      background-color: var(--status-wash);
+    }
   }
   @media (prefers-reduced-transparency: reduce) {
     .site-badge {

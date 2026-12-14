@@ -1,6 +1,6 @@
 .required-mark {
   margin-inline-start: 0.15em;
-  color: var(--error-text, var(--brand-error));
+  color: var(--text-error);
   font-size: 0.9em;
   font-weight: 700;
   line-height: 0;
@@ -14,6 +14,6 @@
   height: 0.85em;
   margin-inline-start: 0.35em;
   vertical-align: -0.05em;
-  color: var(--caption, var(--muted-foreground));
+  color: var(--text-muted);
   stroke-width: 1.75;
 }

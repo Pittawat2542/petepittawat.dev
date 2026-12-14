@@ -70,7 +70,7 @@
   background: color-mix(in oklab, currentColor 10%, transparent);
 }
 .search-feedback [role='alert'] .search-feedback__icon {
-  color: var(--color-accent-warm);
+  color: var(--text-warning);
 }
 .search-feedback h3 {
   margin: 0;

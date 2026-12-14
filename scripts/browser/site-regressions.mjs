@@ -1,3 +1,4 @@
+import { checkColors } from './colors.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { open, search } from './site.mjs';
@@ -109,4 +110,14 @@ test('IME confirmation leaves search open and modified Enter opens the selected 
   await clicked.close();
   await dialog.waitFor({ state: 'hidden' });
   assert.equal(new URL(page.url()).pathname, '/projects/');
+});
+
+test('status text, borders and solid fills have contrast in both site themes', async t => {
+  const page = await open(t, '/projects/');
+  for (const light of [false, true]) {
+    await page
+      .locator('html')
+      .evaluate((root, light) => root.classList.toggle('light', light), light);
+    await checkColors(page);
+  }
 });

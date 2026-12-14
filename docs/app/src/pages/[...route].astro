@@ -71,6 +71,10 @@ const Article = decisions ? Decisions : Philosophy;
           localStorage.getItem('pete.library.dark') === 'true'
         );
       } catch {}
+      document.documentElement.classList.toggle(
+        'light',
+        !document.documentElement.classList.contains('dark')
+      );
     </script>
   </head>
   <body>
