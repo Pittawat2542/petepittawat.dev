@@ -256,12 +256,12 @@ import profile from '@/assets/images/profile.jpg';
           <use transform="translate(545 10) scale(.785)" href="#comet-line"></use>
         </g>
         <g class="wave-layer">
-          {[0, 300].map(x => (
-            <g transform={`translate(${x} 0)`}>
-              <g class="shoreline">
-                <path d="M0 105.75 C35 105.75 35 82 70 94S112 105.75 140 105.75"></path>
-                <path d="M10 111 Q44 105 61 98 T127 112" opacity=".45"></path>
-              </g>
+          {[0, 1].map(() => (
+            <g class="shoreline">
+              <path class="waterline" d="M0 0C18 0 24 0 38 -3S57 1 70 1S88 -5 102 -3S122 0 140 0" />
+              <path class="ripple" d="M29 6q11 -2 22 0" opacity=".8" />
+              <path class="ripple" d="M91 6q11 -2 22 0" opacity=".5" />
+              <path class="ripple" d="M61 12q11 -2 22 0" opacity=".35" />
             </g>
           ))}
         </g>

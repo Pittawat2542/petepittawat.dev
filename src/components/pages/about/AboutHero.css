@@ -144,18 +144,32 @@
   .connector path {
     vector-effect: non-scaling-stroke;
   }
+  /* Fit the 140-unit waterline between the ends of each pair of landmarks. */
   .shoreline {
-    transform: translateX(230px);
+    transform: translate(231px, 105.75px) scaleX(0.962);
+    --phase: 0s;
+  }
+  .shoreline + .shoreline {
+    transform: translate(534.375px, 105.75px) scaleX(0.954);
+    --phase: -2.2s;
+  }
+  .waterline {
+    stroke-width: 1.65;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .shoreline path {
-      /* Keep the ends on the shoreline as the crest drifts. */
-      transform-origin: 0 105.75px;
-      animation: shoreline-wave 5s ease-in-out infinite alternate;
+    .waterline {
+      animation: shoreline-current 3.4s linear var(--phase) infinite;
     }
-    .shoreline path + path {
-      transform-origin: 0 111px;
-      animation-delay: -3s;
+    .ripple {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: shoreline-ripple 4.25s ease-in-out var(--phase) infinite;
+    }
+    .ripple + .ripple {
+      animation-delay: calc(var(--phase) - 3.03s);
+    }
+    .ripple:last-child {
+      animation-delay: calc(var(--phase) - 1.81s);
     }
   }
   .compact {
@@ -172,7 +186,10 @@
       stroke-width: 2.6;
     }
     .shoreline {
-      transform: translate(264px, 97.06px) scale(0.514);
+      transform: translate(266.1px, 151.575px) scale(0.45, 0.514);
+    }
+    .shoreline + .shoreline {
+      transform: translate(570.94px, 151.575px) scale(0.439, 0.514);
     }
     .wide {
       display: none;
@@ -188,11 +205,39 @@
   }
 }
 
-@keyframes shoreline-wave {
-  from {
-    transform: skewX(18deg) scaleY(0.87);
+/* Move the crest across the gap while keeping both ends level. */
+@keyframes shoreline-current {
+  0%,
+  100% {
+    d: path('M0 0C18 0 24 0 38 -3S57 1 70 1S88 -5 102 -3S122 0 140 0');
   }
-  to {
-    transform: skewX(-18deg) scaleY(1.08);
+  25% {
+    d: path('M0 0C18 0 24 1 38 -1S57 -6 70 -2S88 1 102 0S122 0 140 0');
+  }
+  50% {
+    d: path('M0 0C18 0 24 -2 38 0S57 -5 70 -5S88 2 102 0S122 0 140 0');
+  }
+  75% {
+    d: path('M0 0C18 0 24 -1 38 -2S57 2 70 -2S88 -5 102 -2S122 0 140 0');
+  }
+}
+
+@keyframes shoreline-ripple {
+  0%,
+  100% {
+    transform: scaleX(1.36);
+    opacity: 0.83;
+  }
+  25% {
+    transform: translateX(9px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleX(0.64);
+    opacity: 0.27;
+  }
+  75% {
+    transform: translateX(-9px);
+    opacity: 0.55;
   }
 }
