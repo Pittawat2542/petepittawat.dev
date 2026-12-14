@@ -216,7 +216,6 @@ function format(date: string) {
     }
   }
   .archive-card {
-    --reveal: var(--motion-duration-fast) var(--motion-spring-settle);
     display: grid;
     margin: 10px 0 0 162px;
     border: 1px dashed var(--border-default);
@@ -298,32 +297,48 @@ function format(date: string) {
       .prompt-label {
         display: flex;
         opacity: 0;
-        translate: -0.35rem 0;
+        transform: scale(0.85);
+        transition:
+          opacity var(--motion-duration-press) ease-out,
+          transform var(--motion-duration-fast) ease-out;
       }
-      .prompt-label,
       .destinations a {
         transition:
-          opacity var(--reveal),
-          translate var(--reveal);
+          opacity var(--motion-duration-fast) ease-out,
+          transform var(--motion-duration-emphasized) var(--motion-spring-accent);
+      }
+      /* The outer pair travels farther so both pairs fan out from the middle. */
+      .destinations a:nth-child(1) {
+        --collapse-x: 7.5rem;
+      }
+      .destinations a:nth-child(2) {
+        --collapse-x: 2.5rem;
+      }
+      .destinations a:nth-child(3) {
+        --collapse-x: -2.5rem;
+      }
+      .destinations a:nth-child(4) {
+        --collapse-x: -7.5rem;
       }
       .archive-card:not(:hover, :has(:focus-visible)) .prompt-label {
         opacity: 1;
-        translate: 0;
+        transform: none;
+        transition-delay: var(--motion-duration-press);
       }
       .archive-card:not(:hover, :has(:focus-visible)) a {
         opacity: 0;
         pointer-events: none;
-        translate: 0.35rem 0;
-      }
-      .archive-card:not(:hover, :has(:focus-visible)) a:nth-child(-n + 2) {
-        translate: -0.35rem 0;
+        transform: translateX(var(--collapse-x)) scale(0.72);
+        transition:
+          opacity var(--motion-duration-fast) ease-out,
+          transform var(--motion-duration-fast) ease-in;
       }
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .archive-card :is(.prompt-label, a) {
-      translate: none !important;
-      transition: opacity 100ms ease;
+      transform: none !important;
+      transition: opacity 100ms ease !important;
     }
   }
 </style>
