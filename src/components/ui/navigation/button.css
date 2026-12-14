@@ -35,7 +35,7 @@ a.site-button:any-link,
 }
 
 .site-button--subtle {
-  --subtle-hover-fill: color-mix(in oklab, var(--color-canvas-soft) 16%, var(--color-canvas));
+  --subtle-hover-fill: rgb(255 255 255 / 10%);
   --subtle-hover-ink: var(--color-accent-primary);
   background: transparent;
   color: var(--text-secondary);

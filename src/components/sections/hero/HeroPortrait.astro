@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
+import { Button, buttonVariants } from '@/components/ui/navigation/Button';
 import profileImage from '@/assets/images/profile.jpg';
 import mark from '@/assets/images/browline.svg';
 interface Props {
@@ -175,19 +175,22 @@ const stars = Array.from({ length: 100 }, (_, i) => {
       <circle cx="24" cy="19" r="4" fill="#33c9ff" stroke="#3655b9" />
     </g>
   </svg>
-  <button
+  <Button
     type="button"
-    class={buttonVariants({ variant: 'subtle', className: 'pause' })}
+    variant="subtle"
+    className="pause"
     aria-pressed="false"
     aria-label={th ? 'หยุดภาพเคลื่อนไหวชั่วคราว' : 'Pause motion'}
   >
-    <svg class="stop" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M3 2h4v12H3zm6 0h4v12H9z" />
-    </svg>
-    <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M3 1l11 7-11 7z" />
-    </svg>
-  </button>
+    <span data-button-icon>
+      <svg class="stop" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 2h4v12H3zm6 0h4v12H9z" />
+      </svg>
+      <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 1l11 7-11 7z" />
+      </svg>
+    </span>
+  </Button>
   <span class="sr-only" role="status"></span>
 </div>
 
@@ -317,8 +320,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
   .orbit .field {
     z-index: -3;
   }
-  .orbit button,
-  .orbit button:hover {
+  .orbit button:where(:not(.pause)) {
     position: absolute;
     display: block;
     padding: 0;
@@ -356,7 +358,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
   .orbit:has(.face:focus-visible)::before {
     opacity: 0.36;
   }
-  .orbit button:active {
+  .orbit button:where(:not(.pause)):active {
     opacity: 0.88;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -376,7 +378,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
         opacity 140ms ease;
     }
     .orbit .portrait,
-    .orbit button svg,
+    .orbit button:where(:not(.pause)) svg,
     .orbit .field,
     .orbit:before {
       transition:
@@ -401,7 +403,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
         transform: rotate(-9deg) scale(1.09);
       }
     }
-    .orbit button:active svg,
+    .orbit button:where(:not(.pause)):active svg,
     .orbit:has(.face:active) .portrait {
       transform: scale(0.98);
       transition-duration: 120ms;
@@ -525,7 +527,7 @@ const stars = Array.from({ length: 100 }, (_, i) => {
   .orbit {
     margin: auto;
   }
-  .orbit button {
+  .orbit button:where(:not(.pause)) {
     cursor: pointer;
     --action-lift: 0px;
     --action-shadow: none;
@@ -533,24 +535,20 @@ const stars = Array.from({ length: 100 }, (_, i) => {
     translate: none;
     scale: 1;
   }
-  .orbit button::after {
+  .orbit button:where(:not(.pause))::after {
     display: none;
   }
   .orbit .pause {
+    position: absolute;
     right: 0;
     bottom: 0;
-    color: var(--text-secondary);
-    display: grid;
-    place-items: center;
+    z-index: 2;
   }
   .orbit .pause svg {
     position: static;
+    display: block;
     width: 16px;
     height: 16px;
-  }
-  .orbit .pause:hover {
-    background: var(--color-surface);
-    display: grid;
   }
   .orbit .pause .play,
   .orbit.paused .pause .stop {
