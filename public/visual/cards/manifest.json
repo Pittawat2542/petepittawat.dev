@@ -930,14 +930,14 @@
     "generatedAt": "2026-12-14T10:37:42.266Z"
   },
   "publications:2023-driving-scenarios-and-environmental-settings-in-simulator-based-driving-assessment-systems-for-stroke-a-systematic-review": {
-    "hash": "142a88363458e91bd438bc149e6a67ce019634ea8e4d74474277ce1d53b6fcdc",
-    "inputHash": "fca6c20cdd74600dc5ace9968e9408b45a8d4e532efac9c4425aaaad9fb17eaf",
-    "generatedAt": "2026-12-12T17:46:46.664Z"
+    "hash": "0e0b7ac25491d0c2f833401be6d90f85b7877433c5cdbfedebefe304164712d6",
+    "inputHash": "d7fb54788e8737555cf4b2cd0dd96ded0c850f296be0f019820a8b3462fc9a9b",
+    "generatedAt": "2026-12-14T10:38:48.409Z"
   },
   "publications:2023-driving-scenarios-and-environmental-settings-in-simulator-based-driving-assessment-systems-for-stroke-a-systematic-review:light": {
-    "hash": "5d8805fd6cf04d37f9cd37542c34530b92b54eeeaf0136a2fe436ef1311fe998",
-    "inputHash": "545a7694c96056528de070edd39048ac6320a94430cbcc7be21b08ee075a90e1",
-    "generatedAt": "2026-12-12T17:48:07.012Z"
+    "hash": "a688e72bdf6a09c6c99521c9d61694b62856a3ab23b28b66fea0b44cf530ba89",
+    "inputHash": "035b9a46270593db0868ccbe4f882a67e7ecb3892c2c16b79b63f945fc598238",
+    "generatedAt": "2026-12-14T10:38:48.556Z"
   },
   "publications:2025-the-role-of-large-language-model-generated-stories-in-the-narrative-experience-of-serious-visual-novel-games": {
     "hash": "e00faad80b9ba8144d08ba2861b8b93ecc017e2510a629a7295b6d0308f602d5",
@@ -950,14 +950,14 @@
     "generatedAt": "2026-12-12T17:48:07.169Z"
   },
   "publications:2025-benching-a-benchmark-for-evaluating-large-language-models-in-following-structured-output-format-instruction-in-text-based-narrative-game-tasks": {
-    "hash": "ddc35715aa9c820d58bd3839c9adaf500554455953e5a7efd2eeaec91c4fa13d",
-    "inputHash": "285587b29805e229aa52ebf088f44e1a6539a80708a0221ddd7655523bf3a3b7",
-    "generatedAt": "2026-12-12T17:46:46.976Z"
+    "hash": "2a3695c522482164325ded6178fa9bcc97837f9a3bd12f4be128284e8d777a2d",
+    "inputHash": "ce1f270150954c3f9b08b88740c8109c33101d330d8d014493586e6db25a6133",
+    "generatedAt": "2026-12-14T10:38:48.716Z"
   },
   "publications:2025-benching-a-benchmark-for-evaluating-large-language-models-in-following-structured-output-format-instruction-in-text-based-narrative-game-tasks:light": {
-    "hash": "74f7dee303a6ec141aa2e31efad664cf873e30b819d252271d37d15a4cbcd5e5",
-    "inputHash": "7a22d1de7d2e28f154730f69d2d627288ec39912b08efcac09de4b0aa360c5e7",
-    "generatedAt": "2026-12-12T17:48:07.316Z"
+    "hash": "1a3e28c8ec70ca4e16cb3bbdaa47bce068c4ec702fba782cfdf6f3fa98f9b7c8",
+    "inputHash": "07af12471cb7c3b70d0a1b27eabb7ca1f49cb157dfab3e78a585b8062217358d",
+    "generatedAt": "2026-12-14T10:38:48.875Z"
   },
   "publications:2026-extending-audio-context-for-long-form-understanding-in-large-audio-language-models": {
     "hash": "5c460a07de39872c494c793a6dc2eed2eac052196d737524cb7a781e8ccc1e68",
@@ -980,34 +980,34 @@
     "generatedAt": "2026-12-14T10:36:23.358Z"
   },
   "publications:2024-driving-assistant-using-generative-ai-pre-generated-messages-in-simulator-based-driving-assessment-a-step-towards-low-cost-simulator-based-driving-assessment": {
-    "hash": "cfe674ba7907f998a388ae342b08d93758b25aec06a959743f7e6b8cacc1bee8",
-    "inputHash": "78f2f8daf3730baa0b65bcef6b2a767befcc6603a2facb3e9da10ba82f0ba960",
-    "generatedAt": "2026-12-12T17:46:47.444Z"
+    "hash": "e4620689275bff7f7fe51c98d0daf61b4029d419817d0f9408dd02a77ca2c142",
+    "inputHash": "715712b7d933e8a8e5ea77a4bf6ae6479d5a8543a6953130bcb0c0ddb2d8d8a9",
+    "generatedAt": "2026-12-14T10:38:49.037Z"
   },
   "publications:2024-driving-assistant-using-generative-ai-pre-generated-messages-in-simulator-based-driving-assessment-a-step-towards-low-cost-simulator-based-driving-assessment:light": {
-    "hash": "29f5030a1240d8c03c14d15635fe375fd739927cb4a69902d7b6339a2127ffea",
-    "inputHash": "1195b3ae360a3f60aeb43b6406d2722699986d266a4152ce2e53824178523ec0",
-    "generatedAt": "2026-12-12T17:48:07.781Z"
+    "hash": "a840b255d5a58142b8ddce027a48eafe83563b3298a284cf2c7aa175d2cd67ad",
+    "inputHash": "919f9e48af1b03b89ba8da6515e1ebc8bcd2241f6587262e7bc21cb696962880",
+    "generatedAt": "2026-12-14T10:38:49.198Z"
   },
   "publications:2024-a-systematic-review-of-major-evaluation-metrics-for-simulator-based-automatic-assessment-of-driving-after-stroke": {
-    "hash": "68991ca1ea3eabc242bffb85d05b8ed7c2be08fd7f24d815c4f130ffc6b51312",
-    "inputHash": "235b1fc6c3e0b77aeeaa438baad9be458559e3eea2ade9256fc0105df9ad0264",
-    "generatedAt": "2026-12-12T17:46:47.596Z"
+    "hash": "b04f6be1b320a71d65883e75b4bf2e49d11f1ec651479618ee7c84cb2f4df76c",
+    "inputHash": "57b4d42a1e3859742cf76d2a7777c8c7348c2ce4621a414b1540530d597fd7de",
+    "generatedAt": "2026-12-14T10:38:49.351Z"
   },
   "publications:2024-a-systematic-review-of-major-evaluation-metrics-for-simulator-based-automatic-assessment-of-driving-after-stroke:light": {
-    "hash": "017754eded5908f38b7fe0f93b6d87f108fd7d5eba5074a05045886624c7e169",
-    "inputHash": "2ad4e8b24b2218fd226195db3d712d1feb6b449e8e563f5ade6292283a5006b5",
-    "generatedAt": "2026-12-12T17:48:07.937Z"
+    "hash": "c1974a6358ec5dc65c27e8fa045513d52a8386bd735dfc9fd6bae65230db0b1b",
+    "inputHash": "725c23b04dc57d1f34d576cc55e65665d979b32c0a3d3007c33f60c320b44a0b",
+    "generatedAt": "2026-12-14T10:38:49.501Z"
   },
   "publications:2024-the-1st-chatgpt4pcg-competition": {
-    "hash": "77d58cc16761026782d468533d9553d8997e3a7cffde8a15137e74dbc91462c3",
-    "inputHash": "a9c53ae9809344b6163b9782da8d5708b936b3e3f4022fa20ff8b9b8a44a4fd8",
-    "generatedAt": "2026-12-12T17:46:47.754Z"
+    "hash": "491e61dd698044a89722ddadd53a47d84b3da8540ff0e97ec3a185d2c6393f1d",
+    "inputHash": "c3f646ccfa30623dd2da5b91ebbb6c0ef20074b6c433d29d0331d21205cd529a",
+    "generatedAt": "2026-12-14T10:38:49.663Z"
   },
   "publications:2024-the-1st-chatgpt4pcg-competition:light": {
-    "hash": "bf6610246f9eda39ad076433fba1aa368d9623d7dfa100bccf2fc89e8c07d8f5",
-    "inputHash": "564a68e8f26206d037225d7a90d4227071dc5212f66f2fe9c197d8b1f3ed1dc5",
-    "generatedAt": "2026-12-12T17:48:08.095Z"
+    "hash": "f6b83360e7e6a8ccb66b7576eb60a0c0cce621b6c94ff8f3f4539cb1577140b8",
+    "inputHash": "8b532dd863d91cbb9161b3f9e1c1ba25136854a3f8f690b16ea792d8f8075511",
+    "generatedAt": "2026-12-14T10:38:49.823Z"
   },
   "publications:2025-prior-prompt-engineering-for-reinforcement-fine-tuning": {
     "hash": "7d2bd52081d9445ab96d69b160ab91dead7290caf87c474626c31057688a86db",
@@ -1040,14 +1040,14 @@
     "generatedAt": "2026-12-14T10:36:24.201Z"
   },
   "publications:2024-temporal-collage-prompting-a-cost-effective-simulator-based-driving-accident-video-recognition-with-gpt-4o": {
-    "hash": "60d793c31fde21b098b6c0080e0e5efa76920f0da9f46e46e3f7ec768de58a1e",
-    "inputHash": "173a3574418d201cdc9588b705d4c565994550d6841dca233203a13b3315bcdb",
-    "generatedAt": "2026-12-12T17:46:48.398Z"
+    "hash": "343e29e7b7e0871aa7dedc620a8d85e6cd447e0becebf5be999f694ecd098e6c",
+    "inputHash": "34c00e6f5aeb55bcc8009c467812c0f1b468d70bbdea6751d2253c42fdbe7ad3",
+    "generatedAt": "2026-12-14T10:38:49.978Z"
   },
   "publications:2024-temporal-collage-prompting-a-cost-effective-simulator-based-driving-accident-video-recognition-with-gpt-4o:light": {
-    "hash": "104248735268e3fc2e0e1f6a058c8b9889e9cddf3056f2336c6c2f781f9d436f",
-    "inputHash": "dcbbb853bd126c68bba9e97c791161999dc328dedb3faa1e0f1cfb065306c40e",
-    "generatedAt": "2026-12-12T17:48:08.712Z"
+    "hash": "46e73122645bd591ac81989d6701d614318c3c1bc7d21f1a6d5f95c2c4f4228c",
+    "inputHash": "d41bddccac2d696049d307710f8017c722f66dcd41a6b216ef22181fe4b4f157",
+    "generatedAt": "2026-12-14T10:38:50.131Z"
   },
   "publications:2024-null-shot-prompting-rethinking-prompting-large-language-models-with-hallucination": {
     "hash": "714413dd859a7003e836e33c3447e13ad7dbba4cc970a5ed825a4c1429d8a25b",
@@ -1090,24 +1090,24 @@
     "generatedAt": "2026-12-12T17:48:09.355Z"
   },
   "publications:2024-towards-llm4pcg-a-preliminary-evaluation-of-open-weight-large-language-models-beyond-chatgpt4pcg": {
-    "hash": "b1b2a4f9248e6703f47ff41f8fd9f97b76e281af607c015a8ba1fd9f843c122f",
-    "inputHash": "2195058dd8865bf00bf08402969303a0700bfa9ec7a0a3b598c9ee27cbcc2a70",
-    "generatedAt": "2026-12-12T17:46:49.183Z"
+    "hash": "1bd4b22d40c0bca7e7aece83336e164ec3cf835e74a79115950f79be46abb66a",
+    "inputHash": "e0b36a7977350560f8a4a2ef0fe777eae27971267a5688532a6dd607248b4254",
+    "generatedAt": "2026-12-14T10:38:50.300Z"
   },
   "publications:2024-towards-llm4pcg-a-preliminary-evaluation-of-open-weight-large-language-models-beyond-chatgpt4pcg:light": {
-    "hash": "6c35cd90d61ec89559d815a5ee39ce501f00dee1529209440f1541c311c90228",
-    "inputHash": "f7adc22a39027100f28cab6a9de87bb593d987b5fb3d1d1dd6e6d3936c2023ff",
-    "generatedAt": "2026-12-12T17:48:09.507Z"
+    "hash": "18629c4c9c9b1aef480159b47e1e3e6d9376af614629682bbaa16472d32e4f8e",
+    "inputHash": "8fbbd4a5890d5457bafcc1eb2f6f21131a51a845a0469b8e6c233f56c7c9146d",
+    "generatedAt": "2026-12-14T10:38:50.466Z"
   },
   "publications:2024-chatgpt4pcg-2-competition-prompt-engineering-for-science-birds-level-generation": {
-    "hash": "c33380feb866c837fa6520dec96c15c25e045e644873ae8bf47e47164b284c3e",
-    "inputHash": "5db7e34ac0a9faf2a02120cd48c39509e68e7ea120e84db1e034d351335571b4",
-    "generatedAt": "2026-12-12T17:46:49.337Z"
+    "hash": "d651629cd65c1a3be1083a9a2b806b1c2cdbc7814cd8a72b24b11d3208787a54",
+    "inputHash": "1954a46d4c432e65f6fcd2a78fadbe0e3c733c1f10cd184df5b3e8edd1b1c801",
+    "generatedAt": "2026-12-14T10:38:50.624Z"
   },
   "publications:2024-chatgpt4pcg-2-competition-prompt-engineering-for-science-birds-level-generation:light": {
-    "hash": "844fd9584804d748240862e7dbbea476610400f4b5c7524f453f68e9e222838b",
-    "inputHash": "67e4a23c1753ca6eb77384636da2deb43df84f714c135a5f879bcf72ae175c2f",
-    "generatedAt": "2026-12-12T17:48:09.664Z"
+    "hash": "44f70a0aca09734c3533fd4a8c7acc75eb065cfbf305f5e074033ac90ccc6b7c",
+    "inputHash": "0b2d4de311a62871eda957f013b8b452d4769e6ae76300b39f7ce6e5f322f60d",
+    "generatedAt": "2026-12-14T10:38:50.781Z"
   },
   "publications:2024-dungeons-dragons-and-emotions-a-preliminary-study-of-player-sentiment-in-llm-driven-ttrpgs": {
     "hash": "d4146e73fe407c5c9d374e6e0a549de3c1a904ab321f95af2e010c4d783874e3",
@@ -1120,14 +1120,14 @@
     "generatedAt": "2026-12-12T17:48:09.821Z"
   },
   "publications:2024-speed-up-cost-effective-large-language-model-for-adas-via-knowledge-distillation": {
-    "hash": "6f21ccb9d9caf9096f509effbcecb73c3115812feabb7c512321950d251a92c7",
-    "inputHash": "45b7391a73b8b41fbbd2faf7f2c676f04dde80e850bee47f4a25fce9d1b9ed2b",
-    "generatedAt": "2026-12-12T17:43:37.846Z"
+    "hash": "19c3310a60fb2d2f62516ba2d8e61c2f2ddc2bfbabeeab4ed204672f28309cfb",
+    "inputHash": "3e11d43d0212c8406747e9a89b4b69712b20fa9afcc7f1c08235f693cb7c93ca",
+    "generatedAt": "2026-12-14T10:38:50.957Z"
   },
   "publications:2024-speed-up-cost-effective-large-language-model-for-adas-via-knowledge-distillation:light": {
-    "hash": "44920fb8931e7250fed92d31f9089a05ad1b879f135063d7537262388cc7f8fe",
-    "inputHash": "ccc28ae5c9e3868f221bab935b1f6ce93489fd0582d88bc57e0c90f708acd17e",
-    "generatedAt": "2026-12-12T17:48:09.975Z"
+    "hash": "a376b42988349a663898ec60b3907fd94ee409ad0ca848d8ab3defb5ec4f20c4",
+    "inputHash": "7efa1e4fe85b61f525a55741fe5806265903b725de523dfca6ccfe4ce4e7c243",
+    "generatedAt": "2026-12-14T10:38:51.131Z"
   },
   "publications:2024-prompt-evolution-through-examples-for-large-language-models-a-case-study-in-game-comment-toxicity-classification": {
     "hash": "31a034964b66f96939f6f29978ec3ce78db466048998ea943340ac299cdbf354",
@@ -1160,14 +1160,14 @@
     "generatedAt": "2026-12-12T17:48:10.452Z"
   },
   "publications:2023-chatgpt4pcg-competition-character-like-level-generation-for-science-birds": {
-    "hash": "225f4909375d9fc18ec5d7cce7374def4a2c01708c6d71d148f2e1a70382fe2f",
-    "inputHash": "3744e981eb8c158ecaa4c42906e646647e4045860b7e4843a6784295e339108d",
-    "generatedAt": "2026-12-12T17:43:38.511Z"
+    "hash": "35aa1ddb615edfc5852ae0535454bfc3914b7f8c042e8e1b3890520443386163",
+    "inputHash": "12ee4be1b47f9db6c73b804ce72c62c2b03e46ac91393c91c5444dc727e90f61",
+    "generatedAt": "2026-12-14T10:38:51.294Z"
   },
   "publications:2023-chatgpt4pcg-competition-character-like-level-generation-for-science-birds:light": {
-    "hash": "19b77c355625805836e6b65bd2400d76dd78dfc7682bb5569ead9c5e5ca4d0e1",
-    "inputHash": "3057ea86f8fc2278d654b6fb627d45045e182aed6f5e31a04cac4ec793bda1df",
-    "generatedAt": "2026-12-12T17:48:10.607Z"
+    "hash": "a6b02c53db381836ce65dc7d0db6b931b59d65fb3edd8d1d24432f68df29c24c",
+    "inputHash": "a8005970cdb4f2c8e000beb36683916f2262d2b20cd3f8c24331da9489fc2986",
+    "generatedAt": "2026-12-14T10:38:51.455Z"
   },
   "publications:2023-what-is-waiting-for-us-at-the-end-inherent-biases-of-game-story-endings-in-large-language-models": {
     "hash": "d1f31ba61d4c2882524f814957a3df15a9118bb209d0e4c25bb8666d369118b2",
