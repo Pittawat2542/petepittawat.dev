@@ -79,3 +79,34 @@ test('long Thai article preserves native outline targets at phone width', async 
   );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+
+test('IME confirmation leaves search open and modified Enter opens the selected link separately', async t => {
+  const page = await open(t, '/projects/');
+  const input = await search(page, 'Flutter');
+  const dialog = page.getByRole('dialog');
+  const selected = dialog.getByRole('row', { selected: true });
+  await selected.waitFor();
+  const destination = new URL(await selected.getByRole('link').getAttribute('href'), page.url())
+    .href;
+  for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+    await input.dispatchEvent('keydown', { key: 'Enter', ...init });
+    assert.ok(await dialog.isVisible());
+    assert.equal(await input.inputValue(), 'Flutter');
+  }
+  const opened = page.context().waitForEvent('page', { timeout: 5000 });
+  await input.press('Control+Enter');
+  const target = await opened;
+  await target.waitForURL(destination, { waitUntil: 'commit', timeout: 5000 });
+  await target.close();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(new URL(page.url()).pathname, '/projects/');
+  await search(page, 'Flutter');
+  const [clicked] = await Promise.all([
+    page.context().waitForEvent('page', { timeout: 5000 }),
+    selected.getByRole('link').click({ modifiers: ['ControlOrMeta'] }),
+  ]);
+  await clicked.waitForURL(destination, { waitUntil: 'commit', timeout: 5000 });
+  await clicked.close();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(new URL(page.url()).pathname, '/projects/');
+});

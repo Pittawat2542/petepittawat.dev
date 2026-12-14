@@ -22,6 +22,12 @@ try {
       await field.press('Escape');
       await page.getByRole('dialog').waitFor({ state: 'hidden' });
       await page.waitForFunction(() => document.activeElement?.id === 'navbar-search');
+      const year = page.getByRole('combobox', { name: 'Filter by year' });
+      await year.click();
+      const option = page.getByRole('option', { name: '2025', exact: true });
+      await option.click({ timeout: 5000 });
+      await page.waitForURL(/year=2025/, { timeout: 5000 });
+      await page.keyboard.press('Escape');
       await page.setViewportSize({ width: 390, height: 844 });
       await page.locator('.site-logo-link').click();
       await page.waitForURL('**/');
