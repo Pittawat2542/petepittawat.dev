@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
+import ListingHorizon from '@/components/listing/ListingHorizon.astro';
 import RelatedPosts from '@/components/content/RelatedPosts.astro';
 import BlogPost from '@/layouts/BlogPost.astro';
 import type { SuggestedReadingResult } from '@/lib/blog-recommendations';
@@ -49,5 +50,6 @@ const alternateLanguages = languageState.alternate
 
   <Fragment slot="after">
     <RelatedPosts {suggestions} lang={post.data.lang} />
+    <ListingHorizon kind="blog" />
   </Fragment>
 </BlogPost>

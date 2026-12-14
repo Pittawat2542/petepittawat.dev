@@ -147,11 +147,6 @@ main:has(> .listing-horizon) {
   --skyline: color-mix(in oklab, var(--sky-star) 19%, var(--surface-page));
   --ridge: color-mix(in oklab, var(--sky-star) 11%, var(--surface-page));
   --near: color-mix(in oklab, var(--sky-star) 6%, var(--surface-page));
-
-  --spark: #ffe3ad;
-}
-.light main .listing-horizon {
-  --spark: var(--horizon-ink);
 }
 .listing-horizon::before,
 .listing-horizon::after {
@@ -198,8 +193,10 @@ main:has(> .listing-horizon) {
   position: absolute;
   left: var(--horizon-x);
   transform: translateX(-50%);
-  color: color-mix(in oklab, var(--horizon-ink) 68%, var(--ridge));
-  fill: currentColor;
+  color: var(--horizon-ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
