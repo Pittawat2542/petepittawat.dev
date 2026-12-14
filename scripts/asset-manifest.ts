@@ -20,8 +20,10 @@ const PUBLICATIONS_FILE = path.join(ROOT, 'src', 'content', 'publications', 'pub
 const TALKS_FILE = path.join(ROOT, 'src', 'content', 'talks', 'talks.json');
 
 export type BlogFrontmatter = {
+  pubDate: string | Date;
   title: string;
   translationKey: string;
+  tags: string[];
   lang: BlogCoverLocale;
   routeSlug: string;
   coverImage: string;
@@ -88,8 +90,10 @@ export async function cardVariants() {
 export function extractBlogFrontmatter(content: string): BlogFrontmatter | undefined {
   if (!content.startsWith('---')) return;
   const { data } = readArticle(content);
-  const { title, lang, routeSlug, coverImage, translationId, slug } = data;
+  const { title, pubDate, lang, routeSlug, coverImage, translationId, slug, tags } = data;
   if (
+    (typeof pubDate !== 'string' && !(pubDate instanceof Date)) ||
+    !Number.isFinite(new Date(pubDate).getTime()) ||
     typeof title !== 'string' ||
     !title ||
     typeof routeSlug !== 'string' ||
@@ -101,9 +105,11 @@ export function extractBlogFrontmatter(content: string): BlogFrontmatter | undef
     return;
   return {
     title,
+    pubDate,
     lang,
     routeSlug,
     coverImage,
+    tags: Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string') : [],
     translationKey:
       typeof translationId === 'string'
         ? translationId

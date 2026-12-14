@@ -34,10 +34,10 @@ jobs:
       - run: pnpm run format:check
       - run: pnpm exec eslint .
       - run: pnpm run test:content
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
       # Build runs astro check and generates the types used by tsc.
       - run: pnpm run build
       - run: pnpm run type-check
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm run test:browser
       - if: failure()
         uses: actions/upload-artifact@v4

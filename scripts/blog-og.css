@@ -1,0 +1,103 @@
+:root {
+  color-scheme: dark;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--brand-page-glow), var(--surface-media);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: var(--space-12) var(--page-gutter);
+  display: grid;
+  grid-template-rows: var(--space-14) 1fr var(--space-14);
+  gap: var(--space-6);
+}
+
+header,
+footer,
+.identity,
+.topics {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+header,
+footer {
+  justify-content: space-between;
+}
+
+.identity {
+  font: 500 calc(var(--type-wordmark) * 1.5)/1 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.identity img {
+  width: var(--space-14);
+  height: var(--space-14);
+}
+
+.topics {
+  gap: var(--gap-actions);
+}
+
+.topics .site-tag {
+  font-size: var(--type-card-title);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
+  line-height: var(--leading-control);
+  font-weight: 600;
+}
+
+main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+  font: 600 var(--type-home-display)/var(--leading-title) var(--font-heading);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1:lang(th) {
+  letter-spacing: normal;
+  line-height: var(--leading-heading);
+}
+
+.art {
+  position: relative;
+  height: 100%;
+  margin-inline: var(--space-3) calc(-1 * var(--space-8));
+  background: radial-gradient(ellipse closest-side, var(--story-glow), transparent);
+}
+
+.art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.art.raster img {
+  height: auto;
+  top: 50%;
+  translate: 0 -50%;
+  mix-blend-mode: screen;
+  mask-image:
+    linear-gradient(to right, transparent, black 8% 92%, transparent),
+    linear-gradient(to bottom, transparent, black 12% 88%, transparent);
+  mask-composite: intersect;
+}
+
+footer {
+  font-size: var(--size-heading);
+  font-weight: 500;
+  color: var(--text-secondary);
+}

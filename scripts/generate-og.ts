@@ -2,7 +2,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { CONTENT_IMAGE_VERSION, renderCoverPng } from './content-image.ts';
+import { readIllustration } from './read-illustration.ts';
+import { createSocialRenderer, socialArtwork } from './blog-og.ts';
+import { CONTENT_IMAGE_VERSION } from './content-image.ts';
 
 import { getBlogOgImagePath, getBlogOgManifestKey } from '../src/lib/blog-cover/index.ts';
 import { extractBlogFrontmatter, type BlogFrontmatter } from './asset-manifest.ts';
@@ -11,46 +13,43 @@ const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const MANIFEST_FILE = path.join(ROOT, 'public', 'og', 'manifest.json');
-const RENDER_VERSION = `blog-raster-og-v2:${CONTENT_IMAGE_VERSION}`;
+const RENDER_VERSION = `blog-og-v3:${CONTENT_IMAGE_VERSION}`;
 type OgManifest = Record<string, { hash: string; generatedAt: string; inputHash?: string }>;
 
-await generate();
+const renderer = createSocialRenderer();
+try {
+  await generate();
+} finally {
+  await renderer.close();
+}
 
 async function generate() {
   const [files, manifest] = await Promise.all([collectContentFiles(BLOG_DIR), loadManifest()]);
-
-  // Fail-fast validation step: ensure all posts have valid cover image frontmatter
-  let hasValidationErrors = false;
-  for (const file of files) {
-    const content = await fs.readFile(file, 'utf8');
-    const validated = extractBlogFrontmatter(content);
-    if (!validated) {
-      console.error(
-        `Error: Post is missing required cover-asset frontmatter fields (coverImage, lang, routeSlug): ${path.relative(ROOT, file)}`
-      );
-      hasValidationErrors = true;
-    }
-  }
-  if (hasValidationErrors) {
-    console.error('Build aborted: Cover asset validation failed.');
-    process.exit(1);
-  }
+  const posts = await Promise.all(
+    files.map(async file => {
+      const frontmatter = extractBlogFrontmatter(await fs.readFile(file, 'utf8'));
+      if (!frontmatter)
+        throw new Error(`Invalid blog cover metadata in ${path.relative(ROOT, file)}`);
+      return { file, frontmatter };
+    })
+  );
 
   const updatedManifest: OgManifest = {};
   let generatedCount = 0;
   let skippedCount = 0;
 
-  for (const file of files) {
-    const content = await fs.readFile(file, 'utf8');
-    const frontmatter = extractBlogFrontmatter(content);
-    if (!frontmatter) {
-      throw new Error(
-        `Failed to parse frontmatter from ${path.relative(ROOT, file)} in generator pass.`
-      );
-    }
-
-    const sourcePath = path.resolve(path.dirname(file), frontmatter.coverImage);
-    const sourceHash = await hashFile(sourcePath);
+  for (const { file, frontmatter } of posts) {
+    const art = await readIllustration(frontmatter.translationKey);
+    const source =
+      art === undefined
+        ? await fs.readFile(path.resolve(path.dirname(file), frontmatter.coverImage))
+        : Buffer.from(art);
+    const social = socialArtwork(frontmatter, source, art !== undefined);
+    const sourceHash = crypto
+      .createHash('sha256')
+      .update(renderer.hash)
+      .update(JSON.stringify(social))
+      .digest('hex');
     const manifestKey = getBlogOgManifestKey({
       lang: frontmatter.lang,
       routeSlug: frontmatter.routeSlug,
@@ -65,16 +64,13 @@ async function generate() {
     const currentHash = createPostHash(frontmatter, sourceHash);
     const inputHash = createPostHash(frontmatter, sourceHash, 'blog-input-v1');
     const previous = manifest[manifestKey];
-    const unchangedInput = previous?.inputHash
-      ? previous.inputHash === inputHash
-      : previous?.hash === createPostHash(frontmatter, sourceHash, 'blog-raster-og-v1') ||
-        previous?.hash === currentHash;
+    const unchangedInput = previous?.inputHash === inputHash;
     const fileExists = await exists(outPath);
     const isUnchanged = fileExists && unchangedInput && !process.argv.includes('--refresh');
 
     if (!isUnchanged) {
       await fs.mkdir(path.dirname(outPath), { recursive: true });
-      await fs.writeFile(outPath, await renderCoverPng(await fs.readFile(sourcePath)));
+      await fs.writeFile(outPath, await renderer.render(social));
       generatedCount += 1;
       console.log(`OG synced: ${path.relative(ROOT, outPath)}`);
     } else {
@@ -131,11 +127,6 @@ function createPostHash(
       })
     )
     .digest('hex');
-}
-
-async function hashFile(filePath: string) {
-  const buffer = await fs.readFile(filePath);
-  return crypto.createHash('sha1').update(buffer).digest('hex');
 }
 
 async function loadManifest() {

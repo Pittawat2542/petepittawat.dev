@@ -1,6 +1,11 @@
 @import './brand.css';
 
 :root {
+  /* Match the outer edges of the generated blog illustrations. */
+  --story-sky-dark: #080f1d;
+  --story-sky-light: #e3eeff;
+  --story-glow: #709dea30;
+
   /* Foundations */
   --font-heading: 'Anuphan', sans-serif;
   --font-body: 'Krub', sans-serif;

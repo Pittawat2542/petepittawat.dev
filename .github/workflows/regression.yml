@@ -32,8 +32,7 @@ jobs:
           package_json_file: candidate/package.json
       - run: pnpm install --frozen-lockfile
         working-directory: candidate
-      - if: matrix.suite != 'smoke'
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
         working-directory: candidate
       - if: matrix.suite == 'library'
         working-directory: candidate

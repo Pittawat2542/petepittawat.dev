@@ -26,8 +26,15 @@ converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbin
   Legacy PNGs are ignored. Run `node scripts/generate-card-visuals.ts --export-svg`
   to inspect the SVGs in `output/card-visuals/<collection>/` without updating the
   public images or manifest.
-- `generate-og.ts` derives lossless blog sharing PNGs from each post's
-  `coverImage`. English and Thai variants continue to share their source artwork.
+- `generate-og.ts` renders blog previews from `blog-og.css`, the site's brand and
+  design tokens, topic colors, and local Fontsource fonts. It uses the shared
+  illustration when available and the post's `coverImage` otherwise. Both use
+  the same layout with a localized title and publication date, tags, wordmark and author.
+  Run `pnpm exec playwright install --only-shell chromium` once before generating
+  new previews. A single offline Chromium page renders changed inputs. Cached
+  builds skip launching Chromium. Changes to the embedded CSS, logo
+  or fonts refresh all blog previews. If a title overflows, the build reports
+  the title instead of publishing a clipped image.
 
 Caches track source image bytes and metadata separately from the export version.
 Replacing or removing source artwork regenerates its derivative on the next run.
