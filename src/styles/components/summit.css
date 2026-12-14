@@ -167,7 +167,8 @@ main:has(> #summit)::before {
 }
 #interests .summit-art .sketch {
   --span: 144px;
-  top: 40%;
+  top: 84%;
+  left: calc(var(--edge) / 2);
 }
 #writing .summit-art .sketch {
   --span: 154px;
