@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 const fromAstro = createRequire(createRequire(import.meta.url).resolve('astro'));
 const { createServer } = fromAstro('vite');
-const { parse } = fromAstro('yaml');
+import { readArticle } from '../../scripts/frontmatter.ts';
 const vite = await createServer({
   configFile: false,
   resolve: { alias: { '@': path.resolve('src') } },
@@ -47,10 +47,9 @@ try {
   for (const lang of ['en', 'th']) {
     const t = (a, b) => (lang === 'th' ? b : a);
     const read = slug => {
-      const [, front, body] = fs
-        .readFileSync('src/content/blog/' + lang + '/' + slug + '.mdx', 'utf8')
-        .split(/^---$/m);
-      const data = parse(front);
+      const { data, body } = readArticle(
+        fs.readFileSync('src/content/blog/' + lang + '/' + slug + '.mdx', 'utf8')
+      );
       data.pubDate = new Date(data.pubDate);
       return { id: lang + '/' + slug, data, body };
     };
