@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About · SectionHeader comparison</title>
+    <link rel="icon" href="brand/pete-icon.svg" />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/palette.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: grid;
+        height: 100dvh;
+        grid-template-rows: auto minmax(0, 1fr);
+        background: var(--neutral);
+        color: var(--ink);
+        font: 600 14px var(--font-heading);
+      }
+      header,
+      nav,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--line);
+        gap: 8px 18px;
+        background: var(--bg);
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0;
+        letter-spacing: -0.025em;
+      }
+      nav {
+        border-radius: 14px;
+        background: var(--neutral);
+        padding: 4px;
+      }
+      a,
+      button,
+      select {
+        font: inherit;
+        color: var(--text);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        border-radius: 10px;
+        min-height: 44px;
+        padding: 0 12px;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      a[aria-current],
+      a:hover,
+      button:hover {
+        color: var(--blue);
+        background: var(--selection);
+      }
+      select {
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      main {
+        overflow: auto;
+        min-width: 0;
+      }
+      iframe {
+        display: block;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        outline: 1px solid var(--line);
+      }
+      @media (max-width: 920px) {
+        h1 {
+          display: none;
+        }
+        header {
+          justify-content: center;
+          padding: 6px;
+          gap: 4px 12px;
+        }
+        a,
+        button,
+        select {
+          padding: 0 7px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 440px) {
+        nav {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 520px) {
+        nav,
+        .tools {
+          width: 100%;
+          justify-content: space-between;
+          gap: 0;
+        }
+        a {
+          flex: 1;
+          justify-content: center;
+        }
+        select {
+          padding: 0 3px;
+        }
+        #width {
+          max-width: 28%;
+        }
+      }
+
+      #transitions:not([hidden]) {
+        display: flex;
+        justify-content: center;
+        gap: 8px 24px;
+        flex-wrap: wrap;
+        width: 100%;
+        border-top: 1px solid var(--line);
+        padding-top: 6px;
+      }
+      #transitions label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+      }
+      @media (max-width: 620px) {
+        #transitions:not([hidden]) {
+          gap: 6px;
+          justify-content: space-evenly;
+        }
+        #transitions label {
+          flex-direction: column;
+          gap: 2px;
+          font-size: 12px;
+        }
+        #transitions select {
+          font-size: 13px;
+          min-height: 38px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>About · Section headers</h1>
+      <nav aria-label="Header variants">
+        <a href="#current">A · Current</a><a href="#homepage">B · Homepage</a
+        ><a href="#editorial">C · Editorial</a><a href="#story">D · Story</a>
+      </nav>
+      <div class="tools">
+        <select id="section" aria-label="Jump to section">
+          <option value="top">Top</option>
+          <option value="hero">Hero</option>
+          <option value="motivation" selected>What drives me</option>
+          <option value="journey">My journey</option>
+          <option value="personal">Beyond research</option>
+        </select>
+        <select id="width" aria-label="Preview width">
+          <option value="100%">Fit</option>
+          <option value="390px">Phone</option>
+          <option value="768px">Tablet</option>
+          <option value="1280px">Desktop</option>
+        </select>
+        <button id="theme">Light</button>
+      </div>
+      <div id="transitions" hidden>
+        <label
+          >Skyline → Principles<select id="opening">
+            <option value="space">Open space</option>
+            <option value="tide">Reflections</option>
+            <option value="trail">Original trail</option>
+          </select></label
+        >
+        <label
+          >Rocket → Reflection<select id="ending">
+            <option value="earthlight">Earthlight</option>
+            <option value="stars">Stardust</option>
+            <option value="space">Open space</option>
+            <option value="trail">Original trail</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main><iframe title="About page with selected section headers"></iframe></main>
+    <script>
+      const frame = document.querySelector('iframe');
+      const options = [...document.querySelectorAll('nav a')];
+      const section = document.querySelector('#section');
+      const width = document.querySelector('#width');
+      const theme = document.querySelector('#theme');
+      let transition =
+        location.hash === '#story' && new URLSearchParams(location.search).has('ending')
+          ? 'ending'
+          : null;
+      function returnToView() {
+        if (transition) send(transition, document.getElementById(transition).value);
+        else send('jump', section.value);
+      }
+      function send(action, value) {
+        frame.contentWindow.postMessage({ action, value }, '*');
+      }
+      function show() {
+        const selected = options.find(link => link.hash === location.hash) ?? options[2];
+        for (const link of options) {
+          if (link === selected) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+        document.querySelector('#transitions').hidden = selected.hash !== '#story';
+        if (selected.hash !== '#story') transition = null;
+        send('headers', selected.hash.slice(1));
+      }
+      window.addEventListener('hashchange', show);
+      window.addEventListener('message', event => {
+        if (event.source !== frame.contentWindow || event.data?.action !== 'metrics') return;
+        document.documentElement.classList.toggle('dark', event.data.dark);
+        theme.textContent = event.data.dark ? 'Light' : 'Dark';
+        section.value = event.data.section;
+        if (event.data.manual) transition = null;
+      });
+      for (const select of document.querySelectorAll('#transitions select')) {
+        select.onchange = () => {
+          transition = select.id;
+          returnToView();
+        };
+      }
+      section.onchange = () => {
+        transition = null;
+        returnToView();
+      };
+      theme.onclick = () => send('theme');
+      width.onchange = () => {
+        frame.style.width = width.value;
+      };
+      new ResizeObserver(returnToView).observe(frame);
+      frame.onload = () => {
+        show();
+        if (new URLSearchParams(location.search).get('theme') === 'light') send('theme');
+        if (transition) returnToView();
+        else send('jump', location.hash === '#story' ? 'top' : 'motivation');
+      };
+      frame.src = 'about-composition.html';
+    </script>
+  </body>
+</html>

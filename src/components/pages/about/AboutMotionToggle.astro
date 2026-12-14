@@ -1,0 +1,21 @@
+---
+import { Button } from '@/components/ui/navigation/Button';
+---
+
+<Button
+  variant="subtle"
+  type="button"
+  className="sky-toggle"
+  aria-label="Pause motion"
+  aria-pressed="false"
+  hidden
+>
+  <span data-button-icon>
+    <svg class="stop" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3 2h4v12H3zm6 0h4v12H9z" />
+    </svg>
+    <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3 1l11 7-11 7z" />
+    </svg>
+  </span>
+</Button>

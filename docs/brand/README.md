@@ -345,3 +345,27 @@ Approved on 14 December 2026. The [English article](/screens/article/) and [Thai
 Give the [TL;DR](/components/Callout/) and [contents](/components/TableOfContents/) the full 67rem column. Start with one collapsed list. Keep the article within 45rem. After the list scrolls past, show the current section, section menu, text size and return link under the navbar. Keep headings reachable without scripts. An [external article](/screens/external/) links directly to the publisher and omits the reading tools.
 
 Use one standard [BlogCard](/components/BlogCard/) and up to two compact cards. Show the connection above each suggestion. The next installment takes priority, followed by an optional editorial pick. Rank other posts by distinctive shared tags and wording, preferring varied connections. Label external destinations and language changes. Leave out suggestions without a meaningful connection.
+
+## 42 · AboutHero
+
+Approved on 14 December 2026. Use Skyline with Comet + Wave. Center the orbital portrait above “I’m Pete, now in Singapore.” Follow it with the introduction below.
+
+> My name is Pittawat Taveekitworachai. I’m a PhD student at NTU, where I study how language models decide what to do with extra time to think.
+
+Use the homepage icons alongside NAIL and AARG. Keep full group names accessible. Connect Thailand, Japan and Singapore with comets above and waves along the waterfront. Show only the country names under the landmarks. Keep all three in one row on phones.
+
+## 43 · AboutMotivation
+
+Approved on 14 December 2026. Use Orrery under “What drives me”. Center the compass and “Deepen, discover, and distribute knowledge.” inside the orbit. Place Deepen, Discover and Distribute in that order along its lower edge. Center the magnifying glass, galaxy and open book inside their rings. On phones, keep the compass and quote inside the orbit and stack the three principles beneath it.
+
+## 44 · AboutJourney
+
+Approved on 14 December 2026. Use Flyby with the Comet path under “My journey”. Follow the four chapters in chronological order from Thailand to Japan, back to Thailand with Typhoon, then to Singapore. Alternate the stories and celestial illustrations across the winding path. Stack the stories on phones with the illustrations in the timeline margin.
+
+Let the stars twinkle gently. On hover, the planets drift and the compass rotates continuously. Pause on pointer exit and resume from the same position. End the path with a golden arc beneath the compass and a rocket heading up and left. On hover, flicker the flame and gently vibrate the rocket. Keep the ending wordless. Respect reduced motion and provide a pause control for ambient motion.
+
+## 45 · AboutPersonal
+
+Approved on 14 December 2026. Use [Interlude](../about-personal-alternatives.html#interlude) under “Beyond research”. Center “I want to contribute to the world _and experience it._” above the Earthrise illustration. Set the closing phrase in blue italics. Place the paragraph about _eudaimonia_ below the scene. Give both text blocks the full section width and let them wrap naturally on phones.
+
+Let the astronaut walk across the lunar surface, leaving footprints as the terrain, mountains, Earth and stars move at different speeds. On hover, slow the scene to 20% and show one event at normal speed. Cycle through a comet, a satellite, a whale constellation and a flying saucer on successive hovers. Resume full speed from the current position on pointer exit. Respect reduced motion and provide a pause control.

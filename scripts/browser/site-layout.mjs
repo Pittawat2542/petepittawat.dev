@@ -201,55 +201,111 @@ test('article tags are navigable links and card badges are static labels', async
   const badgeBox = await label.boundingBox();
   await page.mouse.move(badgeBox.x + badgeBox.width / 2, badgeBox.y + badgeBox.height / 2);
   assert.deepEqual((await label.evaluate(feedback)).slice(0, 2), ['none', 'none']);
-  await page.goto('/about/');
-  const rule = page.locator('.site-rule').first();
-  assert.equal((await rule.boundingBox()).height, 1);
+  await search(page, '');
+  const rule = page.locator('.search-modal .site-rule').first();
+  await rule.waitFor();
+  assert.equal(await rule.evaluate(el => getComputedStyle(el).height), '1px');
   assert.equal(await rule.getAttribute('role'), 'none');
 });
 
-test('About renders basic cards without media wrappers or hydration', async t => {
+test('About renders the complete story without JavaScript', async t => {
   const page = await open(t, '/about/', 390, { javaScriptEnabled: false });
-  const cards = page.locator('.about-page section.card-surface');
-  assert.ok(await cards.count());
-  assert.equal(
-    await cards.locator('.media-card__media, .media-card__body, astro-island').count(),
-    0
+  const about = page.locator('.about-page');
+  assert.deepEqual(
+    await about
+      .locator('h1,h2')
+      .allTextContents()
+      .then(items => items.map(s => s.trim())),
+    ['I’m Pete, now in Singapore.', 'What drives me', 'My journey', 'Beyond research']
   );
-  await page.locator('section.card-surface.spotlight-card > .milestone-timeline').waitFor();
-  for (const width of [390, 1280]) {
+  assert.deepEqual(await about.locator('.orrery h3').allTextContents(), [
+    'Deepen',
+    'Discover',
+    'Distribute',
+  ]);
+  assert.equal(await about.locator('.transit li').count(), 4);
+  assert.equal(await about.locator('astro-island, .sky-toggle:visible').count(), 0);
+  await about
+    .getByRole('link', { name: /NAIL.*Nanyang Technological University AI Language Group/ })
+    .waitFor();
+  await about.getByRole('link', { name: /AARG.*Autonomous Agents Research Group/ }).waitFor();
+  for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
-    assert.ok(
-      await cards.evaluateAll(elements =>
-        elements.every(
-          el =>
-            parseFloat(getComputedStyle(el).padding) > 0 &&
-            getComputedStyle(el).backgroundImage.includes('gradient') &&
-            el.getBoundingClientRect().right <= innerWidth
-        )
-      )
-    );
+    const labels = about.locator('.stops span');
+    assert.deepEqual(await labels.allInnerTexts(), ['Thailand', 'Japan', 'Singapore']);
+    const tops = await labels.evaluateAll(items => items.map(el => el.getBoundingClientRect().top));
+    assert.ok(Math.max(...tops) - Math.min(...tops) < 1, 'Landmark labels share a baseline');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
 
-test('About social links use small decorative brand marks', async t => {
-  const page = await open(t, '/about/');
-  for (const width of [390, 1280]) {
+test('About connects the principles to the timeline and keeps the night sky decorative', async t => {
+  const page = await open(t, '/about/', 1280);
+  const about = page.locator('.about-page');
+  assert.equal(await about.getByRole('heading', { level: 2 }).count(), 3);
+  assert.ok(
+    await about.locator('h2').evaluateAll(headings => headings.every(el => el.offsetWidth === 1))
+  );
+  assert.ok(await about.locator('.earthlight[aria-hidden=true]').isVisible());
+  const star = about.locator('.earthlight .ember').first();
+  const color = () => star.evaluate(el => getComputedStyle(el).fill);
+  const dark = await color();
+  await page.locator('#navbar-theme').click();
+  assert.notEqual(await color(), dark);
+  for (const width of [1280, 768, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    const selector = '.about-hero__social-link';
-    const links = page.locator(selector);
-    assert.ok(await links.count());
-    assert.ok(
-      await links.evaluateAll(items =>
-        items.every(link => {
-          const mark = link.querySelector('.brand-icon[data-size="sm"] > svg[aria-hidden="true"]');
-          if (!mark) return false;
-          const { width, height } = mark.getBoundingClientRect();
-          return width === 16 && height === 16;
-        })
-      ),
-      selector
+    await page.waitForFunction(() => {
+      const path = document.querySelector('.story-path path[d]');
+      if (!path) return false;
+      const end = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM());
+      const beacon = document.querySelector('.transit .beacon').getBoundingClientRect();
+      return (
+        Math.abs(end.x - (beacon.left + beacon.width / 2)) < 1 && Math.abs(end.y - beacon.top) < 1
+      );
+    });
+  }
+});
+
+test('About sky pauses across sections and honors changes to reduced motion', async t => {
+  const page = await open(t, '/about/', 1280, { reducedMotion: 'no-preference' });
+  const moon = page.locator('.moonwalk');
+  for (const name of ['comet', 'satellite', 'whale', 'saucer']) {
+    await moon.hover();
+    await page.waitForFunction(
+      name =>
+        document
+          .querySelector('.' + name)
+          .getAnimations()
+          .some(a => a.playbackRate === 1) &&
+        document.querySelector('.explorer').getAnimations()[0]?.playbackRate === 0.2,
+      name
+    );
+    await page.mouse.move(0, 0);
+    await page.waitForFunction(
+      () => document.querySelector('.explorer').getAnimations()[0]?.playbackRate === 1
     );
   }
+  await page.locator('.sky-toggle').last().press('Space');
+  assert.equal(await page.getByRole('button', { name: 'Pause motion', pressed: true }).count(), 2);
+  assert.equal(await page.locator('.sky-toggle .play:visible').count(), 2);
+  assert.equal(await page.locator('.sky-toggle .stop:visible').count(), 0);
+  const running = () =>
+    page
+      .locator('.about-page')
+      .evaluate(
+        el =>
+          el
+            .getAnimations({ subtree: true })
+            .filter(a => !(a instanceof CSSTransition) && a.playState === 'running').length
+      );
+  assert.equal(await running(), 0);
+  await page.locator('.sky-toggle').first().press('Enter');
+  assert.equal(await page.locator('.sky-toggle .stop:visible').count(), 2);
+  assert.ok((await running()) > 0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('.sky-toggle').first().waitFor({ state: 'hidden' });
+  assert.ok(await moon.isDisabled());
+  assert.equal(await running(), 0);
 });
 
 test('both widget extraction articles expose all four photos through Figure', async t => {

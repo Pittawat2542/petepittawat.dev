@@ -1,0 +1,316 @@
+---
+import AboutMotionToggle from './AboutMotionToggle.astro';
+import { buttonVariants } from '@/components/ui/navigation/Button';
+import './AboutPersonal.css';
+---
+
+<section class="about-personal" aria-labelledby="personal-title">
+  <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+    <defs>
+      <radialGradient id="earthglow">
+        <stop stop-color="var(--cyan)" stop-opacity=".18"></stop>
+        <stop offset="1" stop-color="var(--cyan)" stop-opacity="0"></stop>
+      </radialGradient>
+      <linearGradient id="ocean" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="var(--cyan)" stop-opacity=".5"></stop>
+        <stop offset="1" stop-color="var(--blue)" stop-opacity=".05"></stop>
+      </linearGradient>
+      <linearGradient id="tail">
+        <stop stop-color="var(--blue)" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="var(--blue)"></stop>
+      </linearGradient>
+      <pattern
+        id="starscape"
+        width="243"
+        height="137"
+        patternUnits="userSpaceOnUse"
+        stroke="none"
+        fill="currentColor"
+      >
+        <circle cx="21" cy="19" r="1.6"></circle>
+        <circle cx="76" cy="64" r="1"></circle>
+        <circle cx="138" cy="26" r="1.5"></circle>
+        <circle cx="210" cy="47" r="2"></circle>
+        <circle cx="36" cy="94" r="1"></circle>
+        <circle cx="120" cy="98" r="2"></circle>
+        <circle cx="229" cy="116" r="1.4"></circle>
+        <circle cx="188" cy="86" r="1"></circle>
+        <circle cx="92" cy="33" r="1.2"></circle>
+      </pattern>
+      <g id="earth">
+        <circle r="110" fill="url(#earthglow)" stroke="none"></circle>
+        <circle r="57" fill="var(--brand-background)"></circle>
+        <circle r="57" fill="url(#ocean)" stroke="var(--cyan)" stroke-width="2"></circle>
+        <g stroke="var(--cyan)" fill="var(--cyan)" fill-opacity=".28" stroke-width="1.3">
+          <path d="M-53 -21L-41 -20L-34 -26L-23 -23L-15 -30L-8 -22L-13 -11L-28 -5L-31 6L-22 14L-13 14L-3 25L-11 34L-20 39L-22 48L-28 40L-29 24L-37 13L-40 0L-52 -6Z"></path>
+          <path d="M-12 -49L4 -53L13 -49L9 -40L-2 -36ZM8 -24L18 -37L29 -43L44 -32L51 -20L38 -15L31 -4L24 -9L15 -8L13 -14L6 -14ZM11 -3L23 -5L37 4L33 15L26 18L22 32L14 29L12 16L3 11Z"></path>
+        </g>
+        <path
+          d="M-50 -29A57 57 0 0 1 46 -34M-47 17Q-36 21 -19 18M-24 -16Q-9 -20 5 -17M25 4L47 2M-4 41L15 40"
+          opacity=".8"
+        ></path>
+        <path
+          d="M22 -52A57 57 0 0 1 -27 50Q42 29 22 -52Z"
+          fill="var(--brand-background)"
+          fill-opacity=".32"
+          stroke="none"
+        ></path>
+        <path d="M-63 -5A64 64 0 0 1 41 -49" stroke-dasharray="1 6" opacity=".65"></path>
+      </g>
+      <g id="meteor">
+        <path d="M0 0Q97 1 188 24Q94 5 0 0" fill="url(#tail)" stroke="none"></path>
+        <path d="M62 10L164 25" stroke="url(#tail)" opacity=".55"></path>
+        <use href="#personal-spark" x="188" y="24"></use>
+      </g>
+      <path
+        id="personal-spark"
+        d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10Z"
+        fill="var(--star-gold)"
+        stroke="none"
+      ></path>
+      <linearGradient id="water" x2="0" y2="1">
+        <stop stop-color="var(--blue)" stop-opacity=".17"></stop>
+        <stop offset="1" stop-color="var(--blue)" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+  <h2 class="sr-only" id="personal-title">
+    Beyond research
+  </h2>
+  <div class="interlude">
+    <div class="reflection">
+      <div class="earthlight" aria-hidden="true">
+        <svg class="field">
+          <defs>
+            <pattern id="distant-stars" width="287" height="163" patternUnits="userSpaceOnUse">
+              <circle cx="21" cy="32" r="1.25" />
+              <circle cx="77" cy="17" r=".9" />
+              <circle cx="111" cy="62" r=".75" />
+              <circle cx="168" cy="39" r="1.6" />
+              <circle cx="193" cy="14" r=".7" />
+              <circle cx="248" cy="54" r=".95" />
+              <circle cx="27" cy="107" r=".9" />
+              <circle cx="72" cy="94" r="1.4" />
+              <circle cx="121" cy="145" r="1.1" />
+              <circle cx="148" cy="117" r=".75" />
+              <circle cx="215" cy="84" r="1.1" />
+              <circle cx="198" cy="149" r=".85" />
+              <circle cx="272" cy="128" r="1.4" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#distant-stars)" />
+        </svg>
+        <svg class="rim" viewBox="0 0 1200 400" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="earth-limb">
+              <stop stop-color="var(--blue)" stop-opacity="0" />
+              <stop offset=".31" stop-color="var(--blue)" stop-opacity=".28" />
+              <stop offset=".56" stop-color="var(--cyan)" stop-opacity=".66" />
+              <stop offset=".79" stop-color="var(--blue)" stop-opacity=".22" />
+              <stop offset="1" stop-color="var(--blue)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M50 358 Q600 122 1150 358" stroke="url(#earth-limb)" />
+          <path
+            d="M140 309 Q600 146 1060 309"
+            stroke="url(#earth-limb)"
+            stroke-dasharray="1 8"
+            stroke-linecap="round"
+            opacity=".65"
+          />
+        </svg>
+        <svg class="lights">
+          <g class="outer">
+            <use
+              href="#shine"
+              x="13%"
+              y="54%"
+              class="ember"
+              style="transform-origin: 13% 54%; transform: scale(0.54)"
+            />
+            <use
+              href="#shine"
+              x="86%"
+              y="32%"
+              style="transform-origin: 86% 32%; transform: scale(0.67)"
+            />
+            <circle cx="10%" cy="46%" r="1.4" />
+            <circle cx="89%" cy="43%" r="1.6" />
+          </g>
+          <use
+            href="#shine"
+            x="32%"
+            y="22%"
+            class="ember"
+            style="transform-origin: 32% 22%; transform: scale(0.48)"
+          />
+          <use
+            href="#shine"
+            x="74%"
+            y="66%"
+            style="transform-origin: 74% 66%; transform: scale(0.52)"
+          />
+          <circle cx="62%" cy="24%" r="1.5" />
+          <circle class="ember" cx="26%" cy="65%" r="1.7" />
+        </svg>
+      </div>
+      <h3>
+        I want to contribute to the world <strong>and experience it.</strong>
+      </h3>
+    </div>
+    <div class="lunar-scene">
+      <AboutMotionToggle />
+      <button
+        class={buttonVariants({ variant: 'subtle', className: 'moonwalk' })}
+        type="button"
+        disabled
+        aria-label="Show a surprise in the lunar sky"
+      >
+        <svg
+          class="panorama"
+          viewBox="0 -40 1000 340"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <path
+              id="peaks"
+              d="M0 191L104 157L137 172L191 141L242 174L310 164L395 204L481 177L532 189L602 167L635 181L681 157L721 178L782 132L856 183L910 161L1000 191"
+            ></path>
+            <g id="terrain">
+              <ellipse cx="306" cy="231" rx="51" ry="8"></ellipse>
+              <path d="M272 232Q308 224 341 232M640 226Q695 211 761 226Q700 239 640 226ZM671 226H728M173 251H240M790 254H880M590 254L628 251M380 217L394 218M63 235H118M901 226H948"></path>
+            </g>
+            <linearGradient id="dust">
+              <stop stop-color="white" stop-opacity="0"></stop>
+              <stop offset="1" stop-color="white"></stop>
+            </linearGradient>
+            <mask id="trail">
+              <rect x="-188" y="-2" width="180" height="16" fill="url(#dust)"></rect>
+            </mask>
+            <radialGradient id="ember">
+              <stop stop-color="var(--amber)" stop-opacity=".55"></stop>
+              <stop offset="1" stop-color="var(--amber)" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <g class="starlight">
+            <path d="M0 0H1030V217H0Z" fill="url(#starscape)" opacity=".8" stroke="none"></path>
+            <path d="M197 100L256 54L315 70L370 36" opacity=".46"></path>
+            <g fill="currentColor">
+              <circle cx="197" cy="100" r="2"></circle>
+              <circle cx="256" cy="54" r="3"></circle>
+              <circle cx="315" cy="70" r="2"></circle>
+            </g>
+            <use href="#personal-spark" x="370" y="36"></use>
+            <use href="#personal-spark" x="708" y="66"></use>
+            <use href="#personal-spark" x="465" y="98"></use>
+          </g>
+          <g class="blue-planet">
+            <use href="#earth" transform="translate(555 96) scale(1.08)"></use>
+          </g>
+          <g class="surprise comet">
+            <g transform="translate(-188 -24)">
+              <use href="#meteor"></use>
+              <circle cx="188" cy="24" r="22" fill="url(#ember)" stroke="none"></circle>
+              <path d="M72 3L180 22" stroke="var(--amber)" stroke-dasharray="1 9"></path>
+              <circle cx="188" cy="24" r="3" fill="white" stroke="none"></circle>
+            </g>
+          </g>
+          <g class="surprise satellite">
+            <path d="M-31 0H31M0 -7V-15"></path>
+            <g fill="var(--cyan)" fill-opacity=".22" stroke="var(--cyan)" stroke-width="1.4">
+              <path d="M-34 -7H-12V7H-34ZM12 -7H34V7H12Z"></path>
+              <path d="M-27 -7V7M-19 -7V7M19 -7V7M27 -7V7M-34 0H-12M12 0H34"></path>
+            </g>
+            <rect x="-7" y="-9" width="14" height="18" rx="3" fill="var(--brand-background)"></rect>
+            <path d="M-7 -17Q0 -8 7 -17M-4 9Q0 21 11 14L4 11" stroke="var(--amber)"></path>
+            <use href="#personal-spark" transform="translate(34 -7) scale(.55)"></use>
+          </g>
+          <g class="surprise saucer">
+            <ellipse cy="5" rx="39" ry="19" fill="url(#earthglow)" stroke="none"></ellipse>
+            <path
+              d="M-14 0C-14 -23 14 -23 14 0Z"
+              fill="var(--cyan)"
+              fill-opacity=".28"
+              stroke="var(--cyan)"
+            ></path>
+            <path d="M-7 -8Q-6 -11 -2 -12" stroke="var(--ink)"></path>
+            <ellipse rx="25" ry="7" stroke="var(--violet)" fill="var(--brand-background)"></ellipse>
+            <path
+              d="M-16 0H16"
+              stroke="var(--amber)"
+              stroke-width="3"
+              stroke-dasharray="1 7"
+            ></path>
+            <path d="M-11 9Q0 13 11 9" stroke="var(--cyan)"></path>
+          </g>
+          <g class="surprise whale">
+            <g transform="translate(393 22)">
+              <path
+                d="M-93 -10L-73 -4L-58 -15L-63 1L-76 5L-47 21L-21 -4L21 -19L65 -13L88 8L74 25L33 34L8 46L12 32L-47 21M-76 5L-93 -10M33 34L12 32M88 8L61 15L48 11"
+                stroke="var(--cyan)"
+                stroke-width="1.4"
+              ></path>
+              <path
+                d="M-93 -10H-92M-73 -4H-72M-58 -15H-57M-63 1H-62M-76 5H-75M-47 21H-46M-21 -4H-20M21 -19H22M65 -13H66M88 8H89M74 25H75M33 34H34M8 46H9M12 32H13M58 1H59"
+                stroke="var(--ink)"
+                stroke-width="4"
+              ></path>
+              <use href="#personal-spark" x="21" y="-19"></use>
+              <use href="#personal-spark" x="-47" y="21"></use>
+              <circle cx="21" cy="-19" r="24" fill="url(#ember)" stroke="none"></circle>
+            </g>
+          </g>
+          <g class="ridge" opacity=".5">
+            <use href="#peaks"></use>
+            <use href="#peaks" x="1000"></use>
+          </g>
+          <path
+            d="M-2 230Q500 157 1002 230V301H-2Z"
+            fill="var(--brand-background)"
+            stroke="none"
+          ></path>
+          <path d="M-2 230Q500 157 1002 230V301H-2Z" fill="url(#water)" stroke="none"></path>
+          <path d="M-2 230Q500 157 1002 230"></path>
+          <g class="craters" opacity=".58">
+            <use href="#terrain"></use>
+            <use href="#terrain" x="1000"></use>
+          </g>
+          <g transform="translate(392 195)">
+            <g class="explorer">
+              <g mask="url(#trail)" stroke-width="3" stroke-dasharray="5 35" opacity=".75">
+                <path class="tracks" d="M-200 12H40M-180 8H40"></path>
+              </g>
+              <ellipse rx="22" ry="2.5" fill="currentColor" opacity=".2" stroke="none"></ellipse>
+              <g fill="var(--brand-background)" stroke-width="2.2">
+                <g class="boot far" transform="translate(-9 0) skewX(-27)">
+                  <path d="M-6 -17L-5 0H6V-4L2 -6L4 -17M-5 -6H2"></path>
+                </g>
+                <g class="boot" transform="translate(9 0) skewX(27)">
+                  <path d="M-6 -17L-5 0H6V-4L2 -6L4 -17M-5 -6H2"></path>
+                </g>
+                <g class="suit">
+                  <rect x="-20" y="-39" width="18" height="26" rx="4"></rect>
+                  <path d="M-12 -41L-10 -14Q0 -10 10 -15V-37L2 -45Z"></path>
+                  <path d="M-9 -18L9 -19M-11 -23L9 -24M-17 -39V-58M-10 -33H1V-28H-10Z"></path>
+                  <path class="sleeve" d="M7 -37L15 -28L23 -30L24 -24L14 -21L2 -31"></path>
+                  <circle cy="-52" r="14"></circle>
+                  <path
+                    d="M-3 -61Q11 -66 14 -54Q16 -43 4 -43Q-5 -48 -3 -61Z"
+                    fill="var(--amber)"
+                    fill-opacity=".42"
+                    stroke="var(--amber)"
+                  ></path>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <p>
+      There’s a word I keep coming back to, <em>eudaimonia</em>. It means human flourishing. For me,
+      that includes the joy of discovering something new and the pleasure of an ordinary walk.
+    </p>
+  </div>
+</section>

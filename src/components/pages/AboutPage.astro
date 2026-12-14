@@ -2,20 +2,12 @@
 import './about/shared.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '@/lib/constants';
-import Container from '@/components/ui/core/Container.astro';
-import AboutBackground from '@/components/pages/about/AboutBackground.astro';
-import AboutCurrentWork from '@/components/pages/about/AboutCurrentWork.astro';
-import AboutHero from '@/components/pages/about/AboutHero.astro';
-import AboutMilestones from '@/components/pages/about/AboutMilestones.astro';
-import AboutProofPoints from '@/components/pages/about/AboutProofPoints.astro';
-import AboutThemes from '@/components/pages/about/AboutThemes.astro';
+import AboutHero from './about/AboutHero.astro';
+import AboutMotivation from './about/AboutMotivation.astro';
+import AboutJourney from './about/AboutJourney.astro';
+import AboutPersonal from './about/AboutPersonal.astro';
 import { siteCopyEn } from '@/data/site/copy';
-import { getAboutTimeline } from '@/lib/content';
-
-const aboutCopy = siteCopyEn.about;
 const aboutPage = siteCopyEn.listingPages.about;
-const timeline = await getAboutTimeline();
-const spotlightTimeline = timeline.filter(item => item.highlight);
 ---
 
 <BaseLayout
@@ -23,16 +15,13 @@ const spotlightTimeline = timeline.filter(item => item.highlight);
   description={aboutPage.metaDescription || SITE_CONFIG.description}
   page="about"
 >
-  <Container className="about-page page-stack">
-    <AboutHero aboutCopy={aboutCopy} />
-    <AboutProofPoints proofPoints={aboutCopy.proofPoints} />
-    <AboutThemes focusAreas={aboutCopy.focusAreas} />
-    <AboutCurrentWork currentWork={aboutCopy.currentWork} />
-    <AboutBackground background={aboutCopy.background} />
-    <AboutMilestones
-      milestones={aboutCopy.milestones}
-      spotlightTimeline={spotlightTimeline}
-      timeline={timeline}
-    />
-  </Container>
+  <div class="about-page">
+    <AboutHero />
+    <AboutMotivation />
+    <AboutJourney />
+    <AboutPersonal />
+  </div>
 </BaseLayout>
+<script>
+  import './about/motion';
+</script>

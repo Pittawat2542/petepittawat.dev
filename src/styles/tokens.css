@@ -198,6 +198,7 @@
   --leading-title: 1.16;
   --leading-heading: 1.25;
   --leading-body: 1.55;
+  --leading-reading: 1.65;
   --leading-lead: 1.43;
   --leading-prose: 1.8;
   --leading-control: 1.35;
@@ -386,6 +387,10 @@
   --color-accent-cyan: var(--brand-light-cyan);
   --color-accent-mint: var(--brand-light-mint);
   --color-accent-warm: var(--brand-light-amber);
+  /* Small decorative marks on the light canvas. Keep text on the accent scale. */
+  --color-orbit-amber: oklch(72% 0.165 62);
+  --color-star-gold: oklch(77% 0.165 72);
+  --color-star-blue: oklch(59% 0.205 261);
   --color-accent-violet: var(--brand-light-violet);
   --color-accent-gold: var(--brand-light-gold);
   --color-accent-rose: var(--brand-light-rose);

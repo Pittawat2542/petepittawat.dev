@@ -53,7 +53,6 @@ test('site cards share surfaces and fit narrow and wide layouts', async t => {
   const page = await open(t, '/', 390);
   for (const [path, selectors] of [
     ['/', ['#latest-blog .blog-card']],
-    ['/about/', ['.about-hero__profile']],
     ['/series/', ['.series-directory article']],
     ['/tags/', ['.topic-directory a']],
     ['/blog/the-common-language-of-knowledge/', ['.article-related-list .blog-card']],

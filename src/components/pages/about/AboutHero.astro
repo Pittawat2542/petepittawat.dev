@@ -1,92 +1,273 @@
 ---
 import './AboutHero.css';
-import Card from '@/components/ui/cards/Card';
-import { Separator } from '@/components/ui/core/separator';
-import { buttonVariants } from '@/components/ui/navigation/Button';
-import type { SiteCopy } from '@/data/site/copy';
 import { Image } from 'astro:assets';
-import { MapPin } from 'lucide-react';
-import BrandIcon from '@/components/ui/icons/BrandIcon';
-import profileImage from '@/assets/images/profile.jpg';
-import { socialLinks } from '@/components/layout/core/footer-social-links';
-
-interface Props {
-  aboutCopy: Pick<SiteCopy['about'], 'intro'>;
-}
-
-const { aboutCopy } = Astro.props as Props;
-const featuredLinks = socialLinks.filter(link =>
-  ['LinkedIn', 'GitHub', 'Google Scholar', 'ORCID'].includes(link.label)
-);
+import profile from '@/assets/images/profile.jpg';
 ---
 
-<section class="about-hero reveal" aria-labelledby="about-hero-title">
-  <div class="about-hero__copy">
-    <h1 id="about-hero-title" class="about-hero__title">
-      {aboutCopy.intro.title}
-    </h1>
-    <p class="about-hero__subtitle">{aboutCopy.intro.subtitle}</p>
-    <div class="about-hero__summary">
-      <p>{aboutCopy.intro.summary}</p>
+<section class="about-hero" aria-labelledby="hero-title">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <path id="shine" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11Z"></path>
+      <pattern
+        id="stars"
+        width="278"
+        height="233"
+        patternUnits="userSpaceOnUse"
+        fill="currentColor"
+      >
+        <circle cx="22" cy="42" r="1.2"></circle>
+        <circle cx="165" cy="73" r="1.5"></circle>
+        <circle cx="103" cy="195" r="1"></circle>
+        <circle cx="40" cy="176" r="1.6"></circle>
+        <circle cx="227" cy="122" r="1"></circle>
+        <circle cx="135" cy="25" r=".9"></circle>
+        <circle cx="15" cy="91" r="1"></circle>
+        <circle cx="242" cy="210" r="1.4"></circle>
+        <circle cx="84" cy="112" r="1"></circle>
+        <use href="#shine" transform="translate(205 34) scale(.55)"></use>
+      </pattern>
+      <linearGradient id="ring">
+        <stop stop-color="var(--violet)"></stop>
+        <stop offset=".55" stop-color="var(--blue)"></stop>
+        <stop offset="1" stop-color="var(--cyan)"></stop>
+      </linearGradient>
+      <g id="spire" fill="var(--land)">
+        <path d="M-20 0V-8H-16V-17H-13V-26L-9 -33L-7 -50L-4 -55L0 -72L4 -55L7 -50L9 -33L13 -26V-17H16V-8H20V0Z"></path>
+        <path d="M0 -72V-82M-5 -50H5M-8 -36H8M-12 -26H12M-16 -17H16M-19 -8H19M0 -47V-34M-6 -23V-20M0 -23V-20M6 -23V-20M-6 -1V-8L0 -15L6 -8V-1"></path>
+      </g>
+      <g id="thai">
+        <circle cx="102" cy="49" r="22" fill="var(--sun)" stroke="none"></circle>
+        <path d="M9 94V74H20V63H26V84H138V71H148V94" opacity=".5"></path>
+        <use href="#spire" transform="translate(48 94) scale(.64)"></use>
+        <use href="#spire" transform="translate(114 94) scale(.64)"></use>
+        <use href="#spire" transform="translate(81 94)"></use>
+        <path
+          d="M20 94V85L33 73L46 85V94M15 85H51M117 94V85L130 73L143 85V94M112 85H147"
+          fill="var(--land)"
+        ></path>
+        <path d="M8 94H152M23 100H61M77 100H136M48 106H90M105 106H116"></path>
+      </g>
+      <g id="japan">
+        <circle cx="103" cy="41" r="23" stroke="none" fill="var(--sun)"></circle>
+        <path d="M8 91Q40 79 65 36L84 36Q101 66 145 89L146 94H8Z" fill="var(--land)"></path>
+        <path d="M48 61L60 55L64 60L73 48L80 55L84 51L98 58M66 67L55 78M79 64L89 75"></path>
+        <path d="M11 81Q29 75 51 84T96 84T149 78V94H11Z" fill="var(--land)"></path>
+        <g transform="translate(117 93)" fill="var(--land)">
+          <path d="M-12 0V-42H12V0ZM0 -51V-67"></path>
+          <path d="M-20 -37Q-6 -42 0 -52Q6 -42 20 -37Q0 -33 -20 -37ZM-22 -23Q-6 -28 0 -35Q6 -28 22 -23Q0 -19 -22 -23ZM-24 -9Q-6 -14 0 -21Q6 -14 24 -9Q0 -5 -24 -9Z"></path>
+        </g>
+        <path d="M5 94H155M18 100H83M97 100H139M62 106H105M19 46H41M27 41H50"></path>
+      </g>
+      <g id="sg">
+        <circle cx="61" cy="46" r="24" fill="var(--sun)" stroke="none"></circle>
+        <path d="M12 94V65H20V50H28V62H37V94M121 94V65H133V79H145V94" opacity=".55"></path>
+        <path
+          d="M34 94Q42 65 41 37H57L50 94ZM62 94L66 37H81L80 94ZM91 94L89 37H104Q105 73 111 94Z"
+          fill="var(--land)"
+        ></path>
+        <path d="M27 29Q64 33 117 22Q112 36 101 37H42Q33 37 27 29Z" fill="var(--land)"></path>
+        <path d="M48 44L43 88M73 44L71 88M96 44L101 88M45 56H54M66 56H80M91 56H104M28 94V80Q23 77 19 68Q29 74 37 68Q34 78 28 80"></path>
+        <g transform="translate(126 94)" fill="var(--land)">
+          <path d="M-3 0Q-1 -20 -17 -31Q0 -24 17 -31Q2 -18 3 0ZM0 -9V-26M-9 -28L0 -15L9 -28"></path>
+        </g>
+        <path d="M7 94H154M19 100H78M98 100H133M56 106H106"></path>
+      </g>
+      <g
+        id="satellite"
+        stroke="currentColor"
+        stroke-width="1.7"
+        fill="var(--brand-background)"
+        stroke-linejoin="round"
+      >
+        <path d="M-6 -6H6V6H-6ZM-22 -5H-10V5H-22ZM10 -5H22V5H10ZM-16 -5V5M16 -5V5M-10 0H-6M6 0H10M0 -6V-10M-7 -13Q0 -4 7 -13ZM0 -13V-17"></path>
+      </g>
+    </defs>
+  </svg>
+  <div class="skyline">
+    <svg class="sky" aria-hidden="true">
+      <rect width="100%" height="100%" fill="url(#stars)" opacity=".72"></rect>
+    </svg>
+    <div class="intro">
+      <div class="orb">
+        <Image src={profile} width={320} height={320} alt="Pete" loading="eager" />
+        <svg viewBox="0 0 360 200" aria-hidden="true" fill="none">
+          <g transform="rotate(-17 180 100)">
+            <path
+              d="M100 70C-86 102 42 144 180 144S446 102 260 70"
+              stroke="url(#ring)"
+              stroke-width="2.8"
+            ></path>
+            <path
+              d="M104 59C-116 98 16 157 180 157S476 98 256 59"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-dasharray="1 7"
+              stroke-linecap="round"
+            ></path>
+            <use href="#satellite" transform="translate(307 130) rotate(-18) scale(1.15)"></use>
+            <circle cx="64" cy="128" r="5" fill="var(--cyan)"></circle>
+          </g>
+          <g transform="translate(76 55) rotate(-30)" stroke="currentColor" stroke-width="2">
+            <circle r="16" fill="var(--land)"></circle>
+            <path d="M-15 -4C-54 0 0 16 27 4Q35 0 15 -4M-10 -10H7M-11 -5H-2"></path>
+          </g>
+          <use href="#shine" x="273" y="30" fill="var(--star-gold)"></use>
+          <use href="#shine" x="289" y="147" fill="currentColor"></use>
+          <circle cx="253" cy="163" r="3" fill="var(--violet)"></circle>
+          <circle cx="45" cy="97" r="2.5" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <h1 id="hero-title">
+        I’m Pete, <em>now in Singapore.</em>
+      </h1>
       <p>
-        {aboutCopy.intro.affiliationsLabel}:{' '}
-        {aboutCopy.intro.affiliations.map((affiliation, index) => (
-          <>
-            {index > 0 && ' · '}
-            <a href={affiliation.href} class="underline underline-offset-4">
-              {affiliation.label}
-            </a>
-          </>
-        ))}
+        My name is Pittawat Taveekitworachai. I’m a PhD student at NTU, where I study how language
+        models decide what to do with extra time to think.
       </p>
-    </div>
-  </div>
-
-  <Card
-    as="aside"
-    padding="none"
-    className="about-hero__profile"
-    aria-label="Profile and social links"
-  >
-    <div class="about-hero__profile-main">
-      <div class="about-hero__portrait">
-        <Image
-          src={profileImage}
-          alt="Pete's profile picture"
-          widths={[180, 240, 320, 420]}
-          sizes="(min-width: 1024px) 11rem, (min-width: 768px) 9rem, 7.5rem"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          class="about-hero__image"
-        />
-      </div>
-      <div class="about-hero__profile-copy">
-        <p class="about-hero__profile-name">Pittawat (Pete)</p>
-        <p class="about-hero__profile-role">{aboutCopy.intro.role}</p>
-        <p class="about-hero__profile-location">
-          <MapPin className="h-4 w-4" aria-hidden="true" />
-          <span>{aboutCopy.intro.location}</span>
-        </p>
-      </div>
-    </div>
-    <Separator className="my-5" />
-    <div class="about-hero__socials" aria-label="Connect">
-      {featuredLinks.map(link => (
+      <div class="groups" role="group" aria-label="Research groups">
         <a
-          class={buttonVariants({
-            variant: 'subtle',
-            className: 'about-hero__social-link',
-            size: 'sm',
-          })}
-          href={link.href}
+          href="https://ntu-nail.github.io/people/"
+          aria-label="NAIL — Nanyang Technological University AI Language Group"
+          title="Nanyang Technological University AI Language Group"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <BrandIcon icon={link.brandIcon} size="sm" className="about-hero__social-icon" />
-          <span>{link.label}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 8 6 6"></path>
+            <path d="m4 14 6-6 2-3"></path>
+            <path d="M2 5h12"></path>
+            <path d="M7 2h1"></path>
+            <path d="m22 22-5-10-5 10"></path>
+            <path d="M14 18h6"></path>
+          </svg>
+          NAIL
         </a>
-      ))}
+        <a
+          href="https://agents-lab.org/people/"
+          aria-label="AARG — Autonomous Agents Research Group"
+          title="Autonomous Agents Research Group"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+            <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+            <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+            <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+            <path d="M12 12V8"></path>
+          </svg>
+          AARG
+        </a>
+      </div>
     </div>
-  </Card>
+    <div class="stops">
+      <div>
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <g class="window">
+            <g class="scene">
+              <use href="#thai"></use>
+            </g>
+          </g>
+          <use
+            href="#shine"
+            transform="translate(36 32) scale(.62)"
+            fill="var(--star-gold)"
+            stroke="none"
+          ></use>
+          <use
+            href="#shine"
+            transform="translate(133 45) scale(.42)"
+            fill="currentColor"
+            stroke="none"
+          ></use>
+        </svg>
+        <span>Thailand</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <g class="window">
+            <g class="scene">
+              <use href="#japan"></use>
+            </g>
+          </g>
+          <use
+            href="#shine"
+            transform="translate(36 32) scale(.62)"
+            fill="var(--star-gold)"
+            stroke="none"
+          ></use>
+          <use
+            href="#shine"
+            transform="translate(133 45) scale(.42)"
+            fill="currentColor"
+            stroke="none"
+          ></use>
+        </svg>
+        <span>Japan</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <g class="window">
+            <g class="scene">
+              <use href="#sg"></use>
+            </g>
+          </g>
+          <use
+            href="#shine"
+            transform="translate(36 32) scale(.62)"
+            fill="var(--star-gold)"
+            stroke="none"
+          ></use>
+          <use
+            href="#shine"
+            transform="translate(133 45) scale(.42)"
+            fill="currentColor"
+            stroke="none"
+          ></use>
+        </svg>
+        <span>Singapore</span>
+      </div>
+      <svg
+        class="connector"
+        viewBox="0 0 900 180"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+      >
+        <defs>
+          <g id="comet-line">
+            <path d="M0 82Q54 23 119 38Q58 31 0 82Z" fill="currentColor" stroke="none"></path>
+            <path d="M30 72Q64 42 104 44" opacity=".6"></path>
+            <path d="M22 50Q62 23 92 27" stroke-dasharray="1 6"></path>
+            <use href="#shine" x="124" y="39" fill="var(--star-gold)" stroke="none"></use>
+          </g>
+          <g id="waves">
+            <path d="M0 105.75 C35 105.75 35 82 70 94S112 105.75 140 105.75"></path>
+            <path d="M10 111 Q44 105 61 98 T127 112" opacity=".45"></path>
+          </g>
+        </defs>
+        <g class="wide">
+          <use x="230" href="#comet-line"></use>
+          <use x="530" href="#comet-line"></use>
+        </g>
+        <g class="compact">
+          <use transform="translate(245 10) scale(.785)" href="#comet-line"></use>
+          <use transform="translate(545 10) scale(.785)" href="#comet-line"></use>
+        </g>
+        <g class="wave-layer">
+          <g class="wide">
+            <use href="#waves" x="230"></use>
+            <use href="#waves" x="530"></use>
+          </g>
+          <g class="compact">
+            <use href="#waves" transform="translate(264 97.06) scale(.514)"></use>
+            <use href="#waves" transform="translate(564 97.06) scale(.514)"></use>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
 </section>
