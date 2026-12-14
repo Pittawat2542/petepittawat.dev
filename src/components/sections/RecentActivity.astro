@@ -50,7 +50,7 @@ function format(date: string) {
       return (
         <li data-kind={kind}>
           <time datetime={date}>{format(date)}</time>
-          <span class="mark glass-surface">
+          <span class="activity-icon glass-surface">
             <Icon size={16} aria-hidden="true" />
           </span>
           <div class="entry glass-card">
@@ -69,12 +69,12 @@ function format(date: string) {
       );
     })}
   </ol>
-  <nav class="archive-card glass-card" aria-label={more}>
+  <nav class="activity-archive-nav glass-card" aria-label={more}>
     <div class="prompt-label" aria-hidden="true">
       <Ellipsis size={18} />
       {more}
     </div>
-    <div class="destinations">
+    <div class="archive-links">
       {archives.map(({ Icon, label, href }) => (
         <a href={href}>
           <Icon size={18} aria-hidden="true" />
@@ -86,7 +86,7 @@ function format(date: string) {
 </HomeSection>
 <style>
   .updates,
-  .archive-card {
+  .activity-archive-nav {
     --activity-date: 106px;
     --track: var(--space-8);
     --gap: var(--space-2-5);
@@ -131,7 +131,7 @@ function format(date: string) {
     text-align: right;
     white-space: nowrap;
   }
-  .mark {
+  .activity-icon {
     display: grid;
     place-items: center;
     color: var(--tone);
@@ -190,7 +190,7 @@ function format(date: string) {
   }
   @container (max-width:720px) {
     li,
-    .archive-card {
+    .activity-archive-nav {
       --track: calc(var(--space-6) + var(--space-1));
       --gap: var(--space-3-5);
     }
@@ -206,7 +206,7 @@ function format(date: string) {
       top: 12px;
       bottom: -24px;
     }
-    .mark {
+    .activity-icon {
       grid-area: 1/1;
       width: 26px;
       height: 26px;
@@ -228,7 +228,7 @@ function format(date: string) {
       font-size: var(--type-home-topic);
     }
   }
-  .archive-card {
+  .activity-archive-nav {
     display: grid;
     margin: var(--space-2-5) 0 0 calc(var(--activity-date) + var(--track) + 2 * var(--space-3));
     border: 1px dashed var(--border-default);
@@ -237,7 +237,7 @@ function format(date: string) {
     color: var(--color-accent-primary);
     font: 600 var(--type-field)/var(--leading-lead) var(--font-body);
   }
-  .archive-card > * {
+  .activity-archive-nav > * {
     grid-area: 1/1;
   }
   .prompt-label {
@@ -248,12 +248,12 @@ function format(date: string) {
     gap: var(--space-2-5);
   }
 
-  .destinations {
+  .archive-links {
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .destinations a {
+  .archive-links a {
     display: flex;
     position: relative;
     align-items: center;
@@ -264,7 +264,7 @@ function format(date: string) {
     text-decoration: none;
     color: inherit;
   }
-  .destinations a + a:before {
+  .archive-links a + a:before {
     content: '';
     position: absolute;
     left: 0;
@@ -272,35 +272,35 @@ function format(date: string) {
     height: 18px;
     background: color-mix(in oklab, var(--color-accent-primary) 25%, var(--surface-page));
   }
-  .destinations a:is(:hover, :focus-visible) {
+  .archive-links a:is(:hover, :focus-visible) {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .destinations a:focus-visible {
+  .archive-links a:focus-visible {
     outline-offset: -4px;
     border-radius: var(--radius-control);
   }
   @container (max-width:720px) {
-    .archive-card {
+    .activity-archive-nav {
       margin: var(--space-3-5) 0 0 calc(var(--track) + var(--space-2-5));
     }
   }
   @container (max-width:850px) {
-    .destinations a {
+    .archive-links a {
       padding: 0 clamp(var(--space-1-5), 2cqw, var(--space-3-5));
     }
   }
   @container (max-width:510px) {
-    .destinations {
+    .archive-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
-    .destinations a {
+    .archive-links a {
       padding: 0 var(--space-1);
       gap: var(--space-1-5);
       font-size: var(--type-control);
     }
-    .destinations a:nth-child(3):before {
+    .archive-links a:nth-child(3):before {
       display: none;
     }
   }
@@ -314,30 +314,30 @@ function format(date: string) {
           opacity var(--motion-duration-press) ease-out,
           transform var(--motion-duration-fast) ease-out;
       }
-      .destinations a {
+      .archive-links a {
         transition:
           opacity var(--motion-duration-fast) ease-out,
           transform var(--motion-duration-emphasized) var(--motion-spring-accent);
       }
       /* The outer pair travels farther so both pairs fan out from the middle. */
-      .destinations a:nth-child(1) {
+      .archive-links a:nth-child(1) {
         --collapse-x: 7.5rem;
       }
-      .destinations a:nth-child(2) {
+      .archive-links a:nth-child(2) {
         --collapse-x: 2.5rem;
       }
-      .destinations a:nth-child(3) {
+      .archive-links a:nth-child(3) {
         --collapse-x: -2.5rem;
       }
-      .destinations a:nth-child(4) {
+      .archive-links a:nth-child(4) {
         --collapse-x: -7.5rem;
       }
-      .archive-card:not(:hover, :has(:focus-visible)) .prompt-label {
+      .activity-archive-nav:not(:hover, :has(:focus-visible)) .prompt-label {
         opacity: 1;
         transform: none;
         transition-delay: var(--motion-duration-press);
       }
-      .archive-card:not(:hover, :has(:focus-visible)) a {
+      .activity-archive-nav:not(:hover, :has(:focus-visible)) a {
         opacity: 0;
         pointer-events: none;
         transform: translateX(var(--collapse-x)) scale(0.72);
@@ -348,7 +348,7 @@ function format(date: string) {
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .archive-card :is(.prompt-label, a) {
+    .activity-archive-nav :is(.prompt-label, a) {
       transform: none !important;
       transition: opacity 100ms ease !important;
     }

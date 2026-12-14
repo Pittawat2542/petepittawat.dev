@@ -24,7 +24,7 @@
     grid-column: 2/-1;
     line-height: var(--leading-lead);
   }
-  #activity[data-home-section] .archive-card {
+  #activity[data-home-section] .activity-archive-nav {
     margin: var(--space-3) 0 0;
   }
   #activity[data-home-section] header {

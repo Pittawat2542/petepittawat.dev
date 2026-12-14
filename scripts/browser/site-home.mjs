@@ -149,7 +149,7 @@ test('homepage presents research first and stacks diagram cards on phones', asyn
     );
     assert.equal(await page.locator('#latest-blog .blog-card').count(), 3);
     assert.equal(await page.locator('#activity li').count(), 3);
-    assert.equal(await page.locator('#activity .destinations a svg').count(), 4);
+    assert.equal(await page.locator('#activity .archive-links a svg').count(), 4);
     assert.deepEqual(await page.locator('#contact nav a').allInnerTexts(), [
       'Google Scholar',
       'ORCID',
@@ -304,13 +304,13 @@ test('Orbit controls work with the keyboard and pause ambient motion', async t =
   await page.locator('.updates a').last().focus();
   await page.keyboard.press('Tab');
   await page.waitForFunction(
-    () => getComputedStyle(document.querySelector('.destinations a')).opacity === '1'
+    () => getComputedStyle(document.querySelector('.archive-links a')).opacity === '1'
   );
 });
 
 test('homepage keeps all four archive links available on touch and uses static localized routes', async t => {
   const page = await open(t, '/', 1024, { hasTouch: true, locale: 'th-TH' });
-  const links = page.locator('#activity .destinations a');
+  const links = page.locator('#activity .archive-links a');
   assert.deepEqual(
     await links.evaluateAll(nodes => nodes.map(a => [a.pathname, getComputedStyle(a).opacity])),
     [

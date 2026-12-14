@@ -278,7 +278,10 @@ test('Motion preference follows navigation and reloads', async t => {
   await page.goto('/');
   assert.equal(await page.locator('.orbit .pause').getAttribute('aria-pressed'), 'true');
   await page.goto('/404.html');
-  assert.equal(await page.locator('.lost .motion').getAttribute('aria-pressed'), 'true');
+  assert.equal(
+    await page.locator('.lost .star-motion-toggle').getAttribute('aria-pressed'),
+    'true'
+  );
   await page.goto('/about/');
   await page.locator('.orrery .sky-toggle').click();
   await page.reload();

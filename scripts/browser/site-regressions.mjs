@@ -76,11 +76,11 @@ test('404 stars stay centered on the orbit across screen sizes', async t => {
     if (width <= 850) {
       const buttons = await page.locator('.recovery-actions').boundingBox();
       const top = await page
-        .locator('.destinations a')
+        .locator('.star-links a')
         .evaluateAll(links => Math.min(...links.map(link => link.getBoundingClientRect().top)));
       assert.ok(top > buttons.y + buttons.height, `Stars must follow the actions at ${width}px`);
     }
-    const offsets = await page.locator('.destinations').evaluate(nav => {
+    const offsets = await page.locator('.star-links').evaluate(nav => {
       const ellipse = nav.querySelector('ellipse').getBoundingClientRect();
       const rx = ellipse.width / 2;
       const ry = ellipse.height / 2;
@@ -101,7 +101,7 @@ test('404 stars stay centered on the orbit across screen sizes', async t => {
 
 test('404 orbit pauses on hover, focus and request, and respects reduced motion', async t => {
   const page = await open(t, '/404.html', 1280, { reducedMotion: 'no-preference' });
-  const artwork = page.locator('.planet, .destinations .star use');
+  const artwork = page.locator('.planet, .star-links .star use');
   const states = () =>
     artwork.evaluateAll(nodes => nodes.map(el => getComputedStyle(el).animationPlayState));
   const running = Array(5).fill('running');
