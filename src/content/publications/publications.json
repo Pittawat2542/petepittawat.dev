@@ -1,6 +1,30 @@
 [
   {
     "year": 2026,
+    "type": "conference",
+    "title": "Changing the Script Is Not Recovering the Answer: Donor-Content Controls for Multilingual OCR-VQA",
+    "authors": "Surapon Nonesung, Pakin Siwathammarat, Natapong Nitarach, Warit Sirichotedumrong, Pittawat Taveekitworachai, and Kunat Pipatanakul",
+    "venue": "CV4DC 2026 Workshop at ACCV 2026 (non-archival track)",
+    "url": "https://arxiv.org/abs/2611.39588",
+    "artifacts": [
+      { "label": "Code", "href": "https://github.com/srn-source/donor-content-controls" }
+    ],
+    "tags": ["Vision-Language Models", "OCR", "Visual Question Answering", "Activation Patching"],
+    "abstract": "Can a vision-language model recover a missed answer by switching the language it uses to respond? The authors test three models on multilingual reading tasks. When they shuffle the English examples used for activation patching, models still change scripts but rarely recover the correct answer. The results show why researchers need to check whether the English example supplied the answer itself."
+  },
+  {
+    "year": 2026,
+    "type": "preprint",
+    "title": "Truth in Contrast: Calibrated Factual Evidence from Language Model Likelihoods",
+    "authors": "Ponhvoan Srey, Jason Lucas, Pittawat Taveekitworachai, Junyoung Lee, and Anh Tuan Luu",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2610.23527",
+    "artifacts": [],
+    "tags": ["Large Language Models", "Factuality", "Calibration", "Multilingual NLP"],
+    "abstract": "The authors estimate confidence in a claim by comparing how likely a language model finds it under two assumptions, one that the claim is true and one that it is false. This comparison improves calibration, but models still struggle to distinguish true claims from false ones in lower-resource languages. Transferring factual evidence from English improves that distinction and helps models generate more accurate answers without labeled examples in the target language."
+  },
+  {
+    "year": 2026,
     "type": "preprint",
     "title": "When a Kindergartener Solves Calculus: Measuring Capability Leakage in Role-Prompted Reasoning Models",
     "authors": "Pakhapoom Sarapat, Saksorn Ruangtanusak, Kunat Pipatanakul, and Pittawat Taveekitworachai",
@@ -12,12 +36,15 @@
   },
   {
     "year": 2026,
-    "type": "preprint",
+    "type": "journal",
     "title": "Exploring Extrinsic and Intrinsic Properties for Effective Reasoning with Code Interpreter",
     "authors": "Patomporn Payoungkhamdee, Napat Laosaengpha, Jenta Wonglertsakul, Pittawat Taveekitworachai, Pume Tuchinda, Panjapong Poobanchuen, Ekapol Chuangsuwanich, Can Udomcharoenchaikit, Samuel Cahyawijaya, Peerat Limkonchotiwat, and Sarana Nutanong",
-    "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2606.16934",
-    "artifacts": [],
+    "venue": "Transactions on Machine Learning Research (TMLR)",
+    "url": "https://openreview.net/forum?id=CGGLbPh6qb",
+    "artifacts": [
+      { "label": "Code", "href": "https://github.com/calzonelover/properties-reasoning-with-ci" },
+      { "label": "arXiv", "href": "https://arxiv.org/abs/2606.16934" }
+    ],
     "tags": [
       "Large Language Models",
       "Code Interpreter",

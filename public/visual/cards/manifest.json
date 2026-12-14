@@ -889,6 +889,26 @@
     "inputHash": "443eb351ff1791ef035767befdc0d879d5122817093a568f413898123697acdc",
     "generatedAt": "2026-12-12T17:48:06.547Z"
   },
+  "publications:2026-changing-the-script-is-not-recovering-the-answer-donor-content-controls-for-multilingual-ocr-vqa": {
+    "hash": "7da5f8949b0dba2ecf241d5443be58609ac36141d979e45787d488bb25c4a86d",
+    "inputHash": "209de2ba04bcbd75e5ba738d92d2e0459c2615690435edc35539f9beee83acb8",
+    "generatedAt": "2026-12-14T02:57:39.038Z"
+  },
+  "publications:2026-changing-the-script-is-not-recovering-the-answer-donor-content-controls-for-multilingual-ocr-vqa:light": {
+    "hash": "fd21b9d8e2e56b06d51d2d877b3127a8de17e4fdbc62a27ed27eb6447f4f81af",
+    "inputHash": "7bc7a4cb513cda032585dc5b1c4dea6d4a8fe283f167db31c2e362e21b4147a5",
+    "generatedAt": "2026-12-14T02:57:39.187Z"
+  },
+  "publications:2026-truth-in-contrast-calibrated-factual-evidence-from-language-model-likelihoods": {
+    "hash": "7c8f35e48ec7dea7c664e37f47245252df0b8c711f3fa79b6b5b1388f6485c3b",
+    "inputHash": "ca8e551dada2cfb70c97ac7ccaf3d02741df8e8de9ca2a1d808154f8beb15e50",
+    "generatedAt": "2026-12-14T02:57:39.336Z"
+  },
+  "publications:2026-truth-in-contrast-calibrated-factual-evidence-from-language-model-likelihoods:light": {
+    "hash": "925b11f618a2441c77b2a4992e1e1e700fe659c31b4d30c1ff3ec4c926254f8c",
+    "inputHash": "e5f0e6eab7f5b37ef63f14da0a8296d7a947aa41da07627ac693c5efc0d4c8b7",
+    "generatedAt": "2026-12-14T02:57:39.488Z"
+  },
   "publications:2026-when-a-kindergartener-solves-calculus-measuring-capability-leakage-in-role-prompted-reasoning-models": {
     "hash": "3a494cc38dddb59e2015daba094d85a097b753249ad6b016f4086cc807c49a71",
     "inputHash": "e23245491af30eb035ef0b2579626f66f70e402c9f3782d86dcac6903556b33e",
@@ -900,14 +920,14 @@
     "generatedAt": "2026-12-12T17:48:06.703Z"
   },
   "publications:2026-exploring-extrinsic-and-intrinsic-properties-for-effective-reasoning-with-code-interpreter": {
-    "hash": "eb6b065326912afed765e5dfc2e66155d74ccdd03c0d57d48c0b8fbfcb7383ad",
-    "inputHash": "357834a71e22d24ad39fa19511f7806e0f3841a260134f08528fb41ad5bbca58",
-    "generatedAt": "2026-12-12T17:46:46.505Z"
+    "hash": "eabd3c08d20538c42c167c977b2608bb80c5d54930c32264f3e6d30b63c54fa9",
+    "inputHash": "3a3b9e557413db06f602606e294f0ab2e96d806854149effa50398deffff4dbb",
+    "generatedAt": "2026-12-14T02:57:39.644Z"
   },
   "publications:2026-exploring-extrinsic-and-intrinsic-properties-for-effective-reasoning-with-code-interpreter:light": {
-    "hash": "60d6c55edc345d9aa302ba0c80ddb37d5f567222bbb29607f364b9eceee1195a",
-    "inputHash": "6e3516524a700b68337f47d003cbf2b2b8c216e474af0e5bf1c1df436e44fa2a",
-    "generatedAt": "2026-12-12T17:48:06.858Z"
+    "hash": "a08e5a500fbab41473a294998d4a5445b431b9b79c6ef97f1733787631c9421c",
+    "inputHash": "8686b6248287f9ad3acc00a0a57906abee66ff799013cc498a6f0813f88095a5",
+    "generatedAt": "2026-12-14T02:57:39.800Z"
   },
   "publications:2023-driving-scenarios-and-environmental-settings-in-simulator-based-driving-assessment-systems-for-stroke-a-systematic-review": {
     "hash": "142a88363458e91bd438bc149e6a67ce019634ea8e4d74474277ce1d53b6fcdc",
