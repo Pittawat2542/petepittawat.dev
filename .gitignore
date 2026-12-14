@@ -28,5 +28,6 @@ pnpm-debug.log*
 /.pnpm-store
 
 # Local browser verification artifacts
+/.playwright-cli/
 output/playwright/
 /output/card-visuals/

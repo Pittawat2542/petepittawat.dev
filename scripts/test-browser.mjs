@@ -15,7 +15,7 @@ before(async () => {
   });
   origin = 'http://127.0.0.1:' + server.port;
   browser = await chromium.launch(
-    existsSync(chromium.executablePath()) ? {} : { channel: 'chrome' }
+    process.env.CI || existsSync(chromium.executablePath()) ? {} : { channel: 'chrome' }
   );
 });
 after(async () => {

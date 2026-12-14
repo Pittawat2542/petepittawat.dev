@@ -412,9 +412,9 @@ Node Version: 26.13.1 or higher
 
 **Workflow:**
 
-- Push to `main` to trigger `.github/workflows/deploy.yml`
-- The workflow uses `withastro/action@v3`
-- The build runs on Node `26.13.1` with `pnpm@12.21.0`
+- Pull requests, pushes to `main`, and manual runs share the Site quality workflow.
+- CI reads Node from `.nvmrc` and pnpm from `package.json`.
+- Pushes and manual runs on `main` deploy the same `dist/` that passed the browser tests.
 - `public/CNAME` preserves the custom domain configuration during deployment
 
 ### Manual Deployment
