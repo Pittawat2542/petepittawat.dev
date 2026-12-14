@@ -1,4 +1,4 @@
-import { blogDecoration, projectDecoration } from './blog-decoration.ts';
+import { blogDecoration, projectDecoration, talkDecoration } from './blog-decoration.ts';
 import { readIllustration } from './read-illustration.ts';
 import { renderCardVisualSvg, type CardVisualSpec } from '../src/lib/card-visual/index.ts';
 
@@ -27,10 +27,13 @@ export async function cardArtwork(
   mode: 'light' | 'dark',
   tags: readonly string[] = []
 ) {
-  if (spec.collection === 'projects') {
-    const art = await readIllustration(spec.slug, 'projects');
+  if (spec.collection === 'projects' || spec.collection === 'talks') {
+    const art = await readIllustration(spec.slug, spec.collection);
     if (art) {
-      const decoration = projectDecoration(spec.slug, spec.type, spec.tags, mode === 'light');
+      const decoration =
+        spec.collection === 'talks'
+          ? talkDecoration(spec.slug, spec.tags, mode === 'light')
+          : projectDecoration(spec.slug, spec.type, spec.tags, mode === 'light');
       return composeIllustration(art, mode, decoration);
     }
   }

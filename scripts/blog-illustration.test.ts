@@ -173,3 +173,25 @@ test('project types select motifs and tags tint a stable layout in both themes',
     svg.match(/stroke="currentColor" opacity="[^"]+">(.+?)<\/g>/g)?.sort();
   assert.notDeepEqual(shapes(dark), shapes(draw('open source', tags)));
 });
+
+test('voxel talk covers use the same drawing in both themes and fall back when absent', async () => {
+  const talks = (await cardVariants()).filter(card => card.spec.collection === 'talks');
+  for (const date of ['2025-05-29', '2025-11-08', '2024-07-26']) {
+    const pair = talks.filter(card => card.spec.slug.startsWith(date));
+    assert.equal(pair.length, 2);
+    const art = await readIllustration(pair[0]!.spec.slug, 'talks');
+    assert.ok(art);
+    assert.match(art, /viewBox="0 0 800 560"/);
+    assert.doesNotMatch(art, /<(text|image|script)\b/);
+    const covers = await Promise.all(pair.map(({ spec, mode }) => cardArtwork(spec, mode)));
+    assert.notEqual(covers[0], covers[1]);
+    for (const svg of covers) {
+      assert.ok(svg.includes(art));
+      assert.match(svg, /id="tag-glow-0"/);
+    }
+  }
+  for (const mode of ['light', 'dark'] as const) {
+    const spec = { ...talks[0]!.spec, slug: 'unillustrated-test-talk' };
+    assert.equal(await cardArtwork(spec, mode), renderCardVisualSvg(spec, mode));
+  }
+});

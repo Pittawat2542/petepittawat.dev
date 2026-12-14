@@ -129,21 +129,12 @@ export function blogDecoration(key: string, tags: readonly string[], light: bool
   return decoration(key, tags, light);
 }
 
-function decoration(
-  key: string,
-  tags: readonly string[],
-  light: boolean,
-  projectShapes?: readonly Motif[]
-) {
+function tagBackground(key: string, tags: readonly string[], light: boolean) {
   const topics = dedupeTags(tags)
     .map(tag => tag.toLowerCase())
     .sort();
   const seed = JSON.stringify([key, topics]);
   const random = (slot: string) => hashToUint32(slot + seed) / 2 ** 32;
-  const pool = projectShapes
-    ? [...projectShapes]
-    : [...new Set(topics.flatMap(tag => (Object.hasOwn(families, tag) ? families[tag]! : [])))];
-  if (!pool.length) pool.push('compass', 'layers', 'orbit', 'constellation');
   const colors = topics.map(topic => motifColor(topic, light ? 0.49 : 0.8));
   // Give each tag its own patch of sky instead of averaging complementary hues.
   const rotation = (random('glow') - 0.5) * 0.85;
@@ -160,6 +151,52 @@ function decoration(
       <stop offset="1" stop-color="${color}" stop-opacity="0"/>
     </radialGradient><rect width="1200" height="630" fill="url(#tag-glow-${i})"/>`;
   });
+  // Contained covers can leave space on either side. Meet the card sky at
+  // every image edge without fading the motifs or the illustration.
+  const edge = `<radialGradient id="tag-edge">
+    <stop offset="0.64" stop-color="white"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient><mask id="tag-mask"><rect width="1200" height="630" fill="url(#tag-edge)"/></mask>`;
+  const sky = `${edge}<g mask="url(#tag-mask)">${glows.join('')}</g>`;
+  if (!colors.length) colors.push(light ? '#2857ad' : '#88bbff');
+  return { sky, colors, topics, random };
+}
+
+export function talkDecoration(key: string, tags: readonly string[], light: boolean) {
+  const { sky, colors, random, topics } = tagBackground(key, tags, light);
+  const glyph = topics.includes('career advice')
+    ? 'M-30 15H-10V-5H10V-25H30M10-25H30V-5'
+    : topics.includes('visual novels')
+      ? 'M-28 0H-16V-14H0V-30H16V-2H30V14H14V28H-14V14H-28Z'
+      : 'M-8-20H-20V-8H-32V8H-20V20H-8M8-20H20V-8H32V8H20V20H8';
+  const positions = [
+    [138, 176],
+    [148, 423],
+    [1050, 203],
+    [1062, 454],
+  ] as const;
+  const marks = positions.map(([x, y], i) => {
+    const color = colors[i % colors.length];
+    const shape =
+      i === 0 || i === 3
+        ? '<path d="M-42 16h31M-20 0h39M8-16h34" stroke-width="9"/>'
+        : `<path d="${glyph}" stroke-width="6"/>`;
+    return `<g transform="translate(${x} ${y + Math.round(random('step' + i) * 50) - 25})" stroke="${color}">${shape}</g>`;
+  });
+  return sky + `<g fill="none" stroke-linejoin="round" opacity=".42">${marks.join('')}</g>`;
+}
+
+function decoration(
+  key: string,
+  tags: readonly string[],
+  light: boolean,
+  projectShapes?: readonly Motif[]
+) {
+  const { sky, colors, random, topics } = tagBackground(key, tags, light);
+  const pool = projectShapes
+    ? [...projectShapes]
+    : [...new Set(topics.flatMap(tag => (Object.hasOwn(families, tag) ? families[tag]! : [])))];
+  if (!pool.length) pool.push('compass', 'layers', 'orbit', 'constellation');
   // Keep the subject and the upper-right badge clear, even at thumbnail size.
   const slots = projectShapes
     ? ([
@@ -179,7 +216,6 @@ function decoration(
         [933, 552, true],
       ] as const);
   const choices = [...pool];
-  if (!colors.length) colors.push(light ? '#2857ad' : '#88bbff');
   let nextColor = Math.floor(random('color') * colors.length);
   const marks = slots.map(([x, y, small], i) => {
     if (!choices.length) choices.push(...pool);
@@ -193,11 +229,5 @@ function decoration(
     const dy = Math.round(y + random('y' + i) * 52 - 26);
     return `<g transform="translate(${dx} ${dy}) rotate(${angle}) scale(${scale.toFixed(2)})" color="${color}" stroke="currentColor" opacity="${small ? 0.56 : light ? 0.32 : 0.39}">${motifs[motif]}</g>`;
   });
-  // Contained covers can leave space on either side. Meet the card sky at
-  // every image edge without fading the motifs or the illustration.
-  const edge = `<radialGradient id="tag-edge">
-    <stop offset="0.64" stop-color="white"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
-  </radialGradient><mask id="tag-mask"><rect width="1200" height="630" fill="url(#tag-edge)"/></mask>`;
-  return `${edge}<g mask="url(#tag-mask)">${glows.join('')}</g><g fill="none" stroke-width="${projectShapes ? 5 : 4}" stroke-linecap="round" stroke-linejoin="round">${marks.join('')}</g>`;
+  return `${sky}<g fill="none" stroke-width="${projectShapes ? 5 : 4}" stroke-linecap="round" stroke-linejoin="round">${marks.join('')}</g>`;
 }

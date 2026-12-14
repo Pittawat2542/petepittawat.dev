@@ -1420,14 +1420,14 @@
     "generatedAt": "2026-12-12T17:48:14.469Z"
   },
   "talks:2025-11-08-after-a-phd-what-is-waiting-for-us-a-discussion-and-experience-from-industry-academia-and-startups": {
-    "hash": "3113b448e13ecc267c1edc79e5f74fd86fbf2939f8b6eb09c7230fe7707e778a",
-    "inputHash": "5933823b4b61955bb2446661f5d98223500f35c1a8164f9fda7367c18783687b",
-    "generatedAt": "2026-12-12T17:46:53.846Z"
+    "hash": "8ca68f1e9b79ae69a54adebb3db3d2f305bf2288e09f4ba2956dbed54e7a0bc4",
+    "inputHash": "551ce715c4cb1dfed986aede1a3df333ea178b7b051d2eee2b2b401dff91750d",
+    "generatedAt": "2026-12-14T07:43:15.836Z"
   },
   "talks:2025-11-08-after-a-phd-what-is-waiting-for-us-a-discussion-and-experience-from-industry-academia-and-startups:light": {
-    "hash": "b9a4371a36bcf672a110dc419035312d929c689c3c627a58a2a0e555929addc5",
-    "inputHash": "f3647c15f8c8e2a920ad1d98361ab81f933a41a170c3c3c3386e6f59ae23c5ef",
-    "generatedAt": "2026-12-12T17:48:14.614Z"
+    "hash": "4015ce68e3d63338649a75b13c6644a6921db729a7fec9c31c2682c39643c4ee",
+    "inputHash": "d57791fd0230008c92323b7308ca6cde0445cf41dd2a0547fad9db2b8efb4da6",
+    "generatedAt": "2026-12-14T07:43:15.981Z"
   },
   "talks:2025-10-23-prior-prompt-engineering-for-reinforcement-fine-tuning": {
     "hash": "d2a1177c9e554e5930fb1dc1f75d39de5c2abb64781007579d4045c4423c4282",
@@ -1460,14 +1460,14 @@
     "generatedAt": "2026-12-12T17:48:15.061Z"
   },
   "talks:2025-05-29-8-web-apps-under-100-hours-insights-from-typhoon-application-week": {
-    "hash": "53e00ff948438656f6f4cf802c3a69cd3526b52134f9e8a31a8b42f2d9419297",
-    "inputHash": "157afee9ec78fe9df94d5a98a52277f8046f0c11f0301e2065c7c6467aa10efd",
-    "generatedAt": "2026-12-12T17:46:54.458Z"
+    "hash": "8adb4421f0ec5dd14cf03651e0ad0b8eb57f4f430784e60a9d55741aca11b942",
+    "inputHash": "3e75ed98ec401d555d33d119324f0b610164978237de5343705444c962a0a3ad",
+    "generatedAt": "2026-12-14T07:43:16.144Z"
   },
   "talks:2025-05-29-8-web-apps-under-100-hours-insights-from-typhoon-application-week:light": {
-    "hash": "924d7277427bb8058ab0d7705e6b3e91379912531a9cc65f1a72a7a64352ae27",
-    "inputHash": "1f171dbe478fb9ab3dd2fd2bb49052e67cef5a5031c4320539fd6998412f0a5d",
-    "generatedAt": "2026-12-12T17:48:15.206Z"
+    "hash": "b1bc655a72376f01134ea3e731d1abe86d866fb1d85d47746060a3cfade72970",
+    "inputHash": "9361a4b1427042e6d024dc68f2f5faebea2b774c1c35bed85b3d409bce9c5b4b",
+    "generatedAt": "2026-12-14T07:43:16.305Z"
   },
   "talks:2025-05-07-how-to-train-your-reasoning-models": {
     "hash": "a69da4b7a8411b3c95ba12d8444e36a7e2230492f027ffe20ac55fb616f42c2f",
@@ -1540,14 +1540,14 @@
     "generatedAt": "2026-12-12T17:48:16.316Z"
   },
   "talks:2024-07-26-a-tale-from-ais-generating-a-mythology-based-visual-novel-using-generative-ais": {
-    "hash": "feea0430df51803dd98f99760859897033d3fd181d0a58ae36cb3065474aeb27",
-    "inputHash": "b9b666546504f87588a73a953b37eed958ba33c760c6d4592f4e7e4f2ff2f95e",
-    "generatedAt": "2026-12-12T17:46:55.664Z"
+    "hash": "83ad4004b79435f8ce72984f30d560abc5f441109ba2765f7b07e5763a8ccb64",
+    "inputHash": "7590625ac5c3c87a9190dc66408b20ce38ed3cb96f3b7308327438ec1e7dada9",
+    "generatedAt": "2026-12-14T07:43:16.464Z"
   },
   "talks:2024-07-26-a-tale-from-ais-generating-a-mythology-based-visual-novel-using-generative-ais:light": {
-    "hash": "07fe725f7bb8f5fa66099669ee3e806cd2c6a83da2d358083bdaab2725ee0d1a",
-    "inputHash": "cd25e6b3dceba421e10c851d2a951b17be28f643cdfecb2970b0c50649e99699",
-    "generatedAt": "2026-12-12T17:48:16.480Z"
+    "hash": "73e3d65f77f3c72f82bd04e0f43c66fe6dec3e5cd04a9cc404487a78665ceb43",
+    "inputHash": "1c97907e8fcd6b6a398abdb6fd5aa2a00506b508a5c2f986c58f99cb39cd8b2a",
+    "generatedAt": "2026-12-14T07:43:16.674Z"
   },
   "talks:2024-07-25-prompt-engineering-for-game-content-generation-using-large-language-models": {
     "hash": "a064f15c98a80839ff2cfaf4d12d6455c23745ee39e5bad7afad05843f318d36",

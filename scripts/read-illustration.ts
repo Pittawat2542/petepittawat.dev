@@ -1,7 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export async function readIllustration(key: string, collection: 'blog' | 'projects' = 'blog') {
+export async function readIllustration(
+  key: string,
+  collection: 'blog' | 'projects' | 'talks' = 'blog'
+) {
   if (path.basename(key) !== key || key === '..') return;
   try {
     return await fs.readFile(path.join('src/content', collection, key, 'illustration.svg'), 'utf8');
