@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const server = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
 try {
   for (const engine of [firefox, webkit]) {
+    console.log(engine.name());
     const browser = await engine.launch();
     try {
       const page = await browser.newPage({

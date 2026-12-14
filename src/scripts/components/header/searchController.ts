@@ -21,8 +21,8 @@ export function createSearchController(): SearchController {
       });
       return modulePromise;
     };
-    const requestSearch = () => {
-      openSearch();
+    const requestSearch = (event?: Event) => {
+      openSearch(event?.currentTarget instanceof HTMLElement ? event.currentTarget : null);
       void loadModule()
         .then(module => {
           module.mountSearch();
