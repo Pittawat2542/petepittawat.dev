@@ -285,14 +285,23 @@ test('search on a Thai article keeps English instructions and native editing key
   await input.fill('AI');
   await page.locator('.search-result').first().waitFor();
   assert.equal(await input.evaluate(el => el.closest('[lang]').lang), 'en');
-  await input.press('Home');
+  // Use the platform's line-editing shortcuts while focus stays in the query.
+  const mac = process.platform === 'darwin';
+  await input.press(mac ? 'Meta+ArrowLeft' : 'Home');
   assert.equal(await input.evaluate(el => el.selectionStart), 0);
-  await input.press('Shift+End');
+  await input.press(mac ? 'Meta+Shift+ArrowRight' : 'Shift+End');
   assert.equal(await input.evaluate(el => el.selectionEnd - el.selectionStart), 2);
+
+  // Once navigating results, Home and End belong to the grid on every platform.
   await input.press('ArrowDown');
   await input.press('End');
   assert.equal(
     await input.getAttribute('aria-activedescendant'),
     await page.getByRole('row').last().getAttribute('id')
+  );
+  await input.press('Home');
+  assert.equal(
+    await input.getAttribute('aria-activedescendant'),
+    await page.getByRole('row').first().getAttribute('id')
   );
 });
