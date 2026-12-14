@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-12 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Each group of leaves shares one branch -->
+    <g stroke="#79a7eb" fill="none" stroke-width="8">
+      <path d="M173 294V190H400V240M286 190V110H627V240"/>
+      <path d="M123 321V240H223V321M350 321V240H450V321M577 321V240H677V321"/>
+    </g>
+    <g stroke="#eff6ff" fill="url(#blue)"><circle cx="286" cy="190" r="13"/><circle cx="173" cy="240" r="11"/><circle cx="400" cy="240" r="11"/><circle cx="627" cy="240" r="11"/></g>
+    <defs><g id="group">
+      <circle r="101" fill="url(#ice)"/>
+      <circle r="86" fill="none" stroke="currentColor" stroke-dasharray="3 10" stroke-width="3"/>
+      <g stroke="#fff" stroke-width="4" fill="currentColor">
+        <circle cx="-54" cy="-25" r="12"/><circle cx="27" cy="-51" r="15"/><circle cx="-19" cy="57" r="15"/>
+        <circle cx="58" cy="5" r="13"/><circle cx="37" cy="43" r="10"/><circle cx="-51" cy="23" r="11"/><circle cx="-16" cy="-54" r="9"/>
+        <circle r="27"/>
+      </g>
+      <use xlink:href="#glint" stroke="none" transform="scale(.75)"/>
+    </g></defs>
+    <use xlink:href="#group" color="#2f64cd" transform="translate(173 379) rotate(15)"/>
+    <use xlink:href="#group" color="#0aab9c" transform="translate(400 379) rotate(72)"/>
+    <use xlink:href="#group" color="#8868df" transform="translate(627 379) rotate(-34)"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(139 122) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(491 184) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(697 228) scale(1)"/>
+</svg>

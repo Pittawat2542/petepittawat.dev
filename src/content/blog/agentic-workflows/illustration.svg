@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#a9cdff"/>
+    </linearGradient>
+    <path id="spark" fill="#ffb640" d="M0-23Q2-2 21 0Q2 2 0 23Q-2 2-21 0Q-2-2 0-23"/>
+    <g id="tool">
+      <circle r="62" fill="#2659bd" stroke="#84afff" stroke-width="3"/>
+      <circle r="55" cy="-4" fill="url(#shell)"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="252" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="188" opacity=".5"/>
+    <ellipse cx="400" cy="280" rx="372" ry="154" transform="rotate(-19 400 280)"/>
+    <path d="M157 169Q342 -35 565 89M650 397Q458 601 235 471" stroke-width="4"/>
+    <path stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M538 96L565 89 558 62M262 464L235 471 242 498"/>
+    <path stroke-width="4" d="M150 162V270Q150 302 182 302H622Q654 302 654 270V118M132 426H260Q290 426 290 396V339H510V390Q510 420 540 420H662"/>
+  </g>
+  <g fill="#2e60d1" stroke="#f3f8ff" stroke-width="5">
+    <circle cx="150" cy="267" r="10"/><circle cx="654" cy="243" r="11" fill="#9983ef"/>
+    <circle cx="226" cy="426" r="10" fill="#10b59e"/><circle cx="558" cy="420" r="10"/>
+  </g>
+  <use xlink:href="#tool" x="150" y="158"/><use xlink:href="#tool" x="654" y="138"/>
+  <use xlink:href="#tool" x="132" y="426"/><use xlink:href="#tool" x="662" y="420"/>
+  <g stroke="#2858b7" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="144" cy="147" r="21"/><path d="M159 162L180 183"/>
+    <path d="M637 118L619 136 637 154M671 118L689 136 671 154M660 109L648 163" stroke-width="7" stroke="#785adc"/>
+    <path d="M102 422L123 442 162 401" stroke="#0c9d89" stroke-width="12"/>
+    <g stroke-width="5" fill="#96bcff">
+      <path d="M633 394V437A29 11 0 0 0 691 437V394Z"/>
+      <path d="M633 415A29 11 0 0 0 691 415"/><ellipse cx="662" cy="394" rx="29" ry="11" fill="#fff"/>
+    </g>
+  </g>
+  <g stroke="#305fb5" stroke-width="5">
+    <path d="M400 157V221" stroke="#8fbaff" stroke-width="9"/>
+    <circle cx="400" cy="150" r="27" fill="#2e60d1" stroke="#fff"/>
+    <rect x="240" y="261" width="320" height="83" rx="28" fill="#5d91ef"/>
+    <rect x="268" y="204" width="264" height="208" rx="79" fill="#2c60ce"/>
+    <rect x="268" y="193" width="264" height="205" rx="79" fill="url(#shell)"/>
+    <rect x="296" y="230" width="208" height="126" rx="54" fill="#142f68"/>
+  </g>
+  <path stroke="#88edec" stroke-width="18" stroke-linecap="round" d="M354 275V295M446 275V295"/>
+  <path stroke="#f2f8ff" stroke-width="6" fill="none" stroke-linecap="round" d="M382 314Q400 332 418 314"/>
+  <use xlink:href="#spark" transform="translate(400 150) scale(.76)"/>
+  <use xlink:href="#spark" x="247" y="119"/><use xlink:href="#spark" x="733" y="297"/>
+  <use xlink:href="#spark" x="364" y="487"/>
+</svg>

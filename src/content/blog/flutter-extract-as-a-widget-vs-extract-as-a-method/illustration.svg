@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A standalone widget or a helper inside the same parent -->
+    <rect x="80" y="118" width="321" height="328" rx="30" fill="url(#ice)"/>
+    <path fill="url(#blue)" d="M80 192V148Q80 118 110 118H371Q401 118 401 148V192Z"/>
+    <path d="M113 156H174" stroke="#e8f3ff" stroke-width="13" stroke-dasharray="1 22"/>
+    <rect x="115" y="227" width="250" height="107" rx="15" fill="#bfd7ff" stroke="#779fe1" stroke-dasharray="9 12"/>
+    <path stroke="#80a6e3" stroke-width="14" d="M123 371H335M123 405H263"/>
+    <path stroke="#7faff9" stroke-width="10" fill="none" d="M319 279H431Q479 279 479 231V166H535M509 143L535 166 509 189M431 279Q479 279 479 327V381H534M508 358L534 381 508 404"/>
+    <g transform="rotate(7 634 159)">
+      <rect x="551" y="81" width="167" height="159" rx="25" fill="url(#blue)" stroke="#d1e2ff"/>
+      <rect x="573" y="108" width="123" height="52" rx="10" fill="#f7fbff" stroke="none"/>
+      <path stroke="#c9eaff" stroke-width="11" d="M581 183H688M581 208H649"/>
+    </g>
+    <circle cx="632" cy="382" r="78" fill="#8868dc" stroke="#e7dfff"/>
+    <path fill="none" stroke="#fff" stroke-width="10" d="M604 345Q575 382 604 419M660 345Q689 382 660 419"/>
+    <circle cx="632" cy="382" r="17" fill="#ffbd49" stroke="none"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(239 78) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(416 420) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(650 278) scale(0.65)"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A hollow value stays outside the non-null boundary -->
+    <path fill="none" stroke-width="8" stroke="#91b1ed" stroke-dasharray="10 17" d="M101 270H646"/>
+    <circle cx="136" cy="270" r="62" fill="none" stroke="#eb7980" stroke-width="12" stroke-dasharray="13 18"/>
+    <path fill="none" stroke-width="10" stroke="#ee7a80" d="M219 247L241 270 219 293"/>
+    <path fill="url(#blue)" stroke="#94bfff" stroke-width="7" d="M460 54Q537 121 665 135V258Q665 415 460 513Q255 415 255 258V135Q383 121 460 54Z"/>
+    <path fill="url(#ice)" d="M460 98Q557 162 627 163V261Q627 385 460 467Q293 385 293 261V163Q363 162 460 98Z"/>
+    <path fill="#91baff" stroke="none" d="M460 102Q557 166 624 166V261Q624 381 460 463Z"/>
+    <circle cx="460" cy="267" r="100" fill="#0aaa98" stroke="#e1fff9" stroke-width="9"/>
+    <path fill="none" stroke="white" stroke-width="25" d="M404 265L445 306 520 229"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(167 145) scale(0.77)"/>
+  <use xlink:href="#glint" transform="translate(588 88) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(653 397) scale(1.14)"/>
+  <use xlink:href="#glint" transform="translate(274 433) scale(0.71)"/>
+</svg>

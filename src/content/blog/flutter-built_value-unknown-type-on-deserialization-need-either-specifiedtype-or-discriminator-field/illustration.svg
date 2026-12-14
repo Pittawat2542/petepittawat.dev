@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(14 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Register a matching type card in the index -->
+    <path fill="#3159b4" d="M133 246L177 146H616L664 246 634 473H163Z"/>
+    <path fill="#ae9af7" d="M181 290V119H304L337 153H592V290Z"/>
+    <path fill="#7fa7ef" d="M163 316V189H312L342 157H465L494 189H615V316Z"/>
+    <g transform="rotate(13 513 193)">
+      <rect x="407" y="53" width="231" height="236" rx="23" fill="url(#ice)"/>
+      <path d="M523 88L574 140 523 192 472 140Z" fill="#18b3a0"/>
+      <path stroke="#7ea4e4" stroke-width="12" d="M453 224H592M453 251H545"/>
+    </g>
+    <path fill="url(#blue)" d="M132 254H663L631 482H165Z"/>
+    <rect x="288" y="300" width="217" height="135" rx="25" fill="url(#ice)"/>
+    <path d="M397 319L445 367 397 415 349 367Z" fill="#18b3a0"/>
+    <path d="M360 60V132M334 108L360 134 386 108" fill="none" stroke="#ffbe48" stroke-width="15"/>
+    <circle cx="604" cy="406" r="58" fill="#0da997" stroke="#d5fff8"/>
+    <path d="M572 406L595 426 633 383" stroke="#fff" stroke-width="13" fill="none"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(146 156) scale(0.78)"/>
+  <use xlink:href="#glint" transform="translate(684 273) scale(0.95)"/>
+  <use xlink:href="#glint" transform="translate(213 420) scale(0.66)"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-22 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A crowd within a finite hourglass -->
+    <defs>
+      <linearGradient id="glass" x2="1" y2="0">
+        <stop stop-color="#83aff1"/><stop offset=".38" stop-color="#f3faff"/><stop offset="1" stop-color="#a5c9fe"/>
+      </linearGradient>
+      <linearGradient id="fire" x2="0" y2="1">
+        <stop stop-color="#ffbb47"/><stop offset="1" stop-color="#f15345"/>
+      </linearGradient>
+      <g id="person" fill="currentColor" stroke="#e4efff" stroke-width="3">
+        <circle cy="-14" r="14"/><path d="M-23 22Q-23 0 0 0Q23 0 23 22Z"/>
+      </g>
+    </defs>
+    <path stroke-width="17" stroke="#79a3ea" d="M194 93V471M606 93V471"/>
+    <path fill="url(#glass)" d="M232 86C232 214 318 208 373 278C318 350 232 339 232 475H568C568 339 482 350 427 278C482 208 568 214 568 86Z"/>
+    <g color="#2856b7">
+      <use xlink:href="#person" x="290" y="130"/><use xlink:href="#person" x="345" y="130"/>
+      <use xlink:href="#person" x="400" y="130"/><use xlink:href="#person" x="455" y="130"/>
+      <use xlink:href="#person" x="510" y="130"/>
+    </g>
+    <g color="#8564d0">
+      <use xlink:href="#person" x="320" y="170"/><use xlink:href="#person" x="373" y="170"/>
+      <use xlink:href="#person" x="427" y="170"/><use xlink:href="#person" x="480" y="170"/>
+    </g>
+    <g color="#e47842">
+      <use xlink:href="#person" x="368" y="210"/><use xlink:href="#person" x="432" y="210"/>
+    </g>
+    <circle cx="400" cy="252" r="9" fill="#ff9944" stroke="none"/>
+    <circle cx="400" cy="282" r="6" fill="#ff9944" stroke="none"/>
+    <path fill="url(#fire)" stroke="#de623c" d="M302 475Q269 423 329 377Q322 410 353 414C336 361 410 350 397 309Q448 351 422 397Q462 387 456 363Q526 427 493 475Z"/>
+    <path fill="#ffdf79" stroke="none" d="M352 475Q345 448 387 409Q377 445 412 437L431 410Q463 440 447 475Z"/>
+    <rect x="160" y="53" width="480" height="46" rx="23" fill="url(#blue)"/>
+    <rect x="160" y="461" width="480" height="46" rx="23" fill="url(#blue)"/>
+    <path stroke="#f8c561" stroke-width="6" d="M201 74H599M201 483H599"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(138 212) scale(0.89)"/>
+  <use xlink:href="#glint" transform="translate(665 356) scale(1.1)"/>
+  <use xlink:href="#glint" transform="translate(586 269) scale(0.68)"/>
+</svg>

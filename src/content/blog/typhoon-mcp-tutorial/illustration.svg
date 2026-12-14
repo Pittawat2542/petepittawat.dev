@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(14 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The weather tool connects to a folded itinerary -->
+    <path fill="url(#ice)" d="M80 466L137 208 294 161 459 219 613 175 579 440 425 489 250 428Z"/>
+    <path fill="#91b8fa" d="M294 161L459 219 425 489 250 428Z"/>
+    <path fill="none" stroke="#729bdf" stroke-width="4" d="M109 337L270 297M166 446L206 187M192 260L279 235M448 306L594 265M539 197L510 462"/>
+    <path fill="none" stroke="#295ab8" stroke-width="9" stroke-dasharray="8 18" d="M166 389C189 273 291 428 327 312S464 298 511 349"/>
+    <circle cx="166" cy="389" r="18" fill="#16b4a2" stroke="white"/>
+    <path fill="url(#blue)" d="M279 283Q199 195 199 154A80 80 0 0 1 359 154Q359 195 279 283Z"/>
+    <circle cx="279" cy="154" r="41" fill="#fff"/>
+    <circle cx="540" cy="129" r="65" fill="#ffbf55" stroke="#ffdf88"/>
+    <path fill="none" stroke="#ffbf55" stroke-width="9" d="M540 29V42M469 58L480 69M610 58L600 69M628 129H642M439 129H452"/>
+    <path fill="none" stroke="#2355af" stroke-width="18" d="M612 200C807 254 694 460 582 390"/>
+    <path fill="url(#ice)" d="M469 249C395 249 392 154 465 154C502 61 635 101 631 177C692 182 682 249 631 249Z"/>
+    <path stroke="#649cff" stroke-width="10" d="M518 273L508 294M565 273L555 294M612 273L602 294"/>
+    <g transform="translate(532 366) rotate(24)">
+      <path stroke="#315699" stroke-width="14" d="M-35-21H-70M-35 21H-70"/>
+      <path fill="#15b9ac" d="M-32-48H10A48 48 0 0 1 10 48H-32Z"/>
+      <rect x="-43" y="-55" width="28" height="110" rx="12" fill="url(#ice)"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(279 154) scale(1.12)"/>
+  <use xlink:href="#glint" transform="translate(124 123) scale(0.76)"/>
+  <use xlink:href="#glint" transform="translate(660 443) scale(0.84)"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-11 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A form is checked and ready to submit -->
+    <defs>
+      <clipPath id="vessel">
+        <path d="M175 185H261V301L349 441Q364 475 328 475H108Q72 475 87 441L175 301Z"/>
+      </clipPath>
+    </defs>
+    <rect x="275" y="69" width="369" height="401" rx="33" fill="#254fa3"/>
+    <rect x="275" y="55" width="369" height="401" rx="33" fill="url(#ice)"/>
+    <g stroke="#749ad8" stroke-width="4" fill="#fff">
+      <rect x="324" y="112" width="270" height="91" rx="15"/>
+      <rect x="324" y="228" width="270" height="74" rx="15"/>
+    </g>
+    <circle cx="370" cy="143" r="14" fill="#5490e3" stroke="none"/>
+    <path fill="#5490e3" stroke="none" d="M345 184Q345 159 370 159T395 184Z"/>
+    <path stroke="#87a8dc" stroke-width="11" d="M420 157H512M353 265H483"/>
+    <path stroke="#10a991" stroke-width="9" fill="none" d="M538 154L551 168 574 143M538 263L551 277 574 252"/>
+    <rect x="324" y="337" width="270" height="73" rx="25" fill="url(#blue)"/>
+    <path stroke="#fff" stroke-width="10" d="M386 374H487M464 355L487 374 464 393" fill="none"/>
+    <path fill="url(#ice)" d="M175 185H261V301L349 441Q364 475 328 475H108Q72 475 87 441L175 301Z"/>
+    <g clip-path="url(#vessel)">
+      <path fill="#13b6a2" d="M74 338Q150 311 211 341T349 334L370 497H64Z"/>
+      <g stroke="none" fill="#a2f5e3"><circle cx="165" cy="410" r="13"/><circle cx="202" cy="375" r="9"/><circle cx="250" cy="423" r="19"/></g>
+    </g>
+    <rect x="159" y="168" width="117" height="32" rx="14" fill="#90b9ff"/>
+    <path d="M176 238H202M176 270H194M176 302H202"/>
+    <g stroke="#d7f7ff" fill="#1cb7a4"><circle cx="212" cy="124" r="14"/><circle cx="168" cy="82" r="9"/></g>
+    <circle cx="603" cy="400" r="80" fill="#12ad99" stroke="#e3fff7" stroke-width="7"/>
+    <path fill="none" stroke="#fff" stroke-width="19" d="M562 397L592 428 648 371"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(103 238) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(667 117) scale(1)"/>
+  <use xlink:href="#glint" transform="translate(440 486) scale(0.7)"/>
+</svg>

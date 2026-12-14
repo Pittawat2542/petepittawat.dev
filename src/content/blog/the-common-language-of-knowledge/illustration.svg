@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#bad6ff"/>
+    </linearGradient>
+    <path id="spark" fill="#ffb640" d="M0-23Q2-2 21 0Q2 2 0 23Q-2 2-21 0Q-2-2 0-23"/>
+    <g id="pages" stroke="#3263ba" stroke-width="4" stroke-linejoin="round">
+      <path fill="#275ac6" d="M400 449Q316 342 163 371L85 491Q277 464 400 531Z"/>
+      <path fill="#89b7ff" d="M400 440Q315 344 173 366L99 477Q264 451 400 518Z"/>
+      <path fill="url(#paper)" d="M400 431Q320 326 183 345L118 458Q284 438 400 507Z"/>
+      <path fill="none" stroke="#89a9df" d="M204 373Q290 365 360 410M190 395Q275 385 349 425M179 416Q244 408 293 423"/>
+    </g>
+  </defs>
+  <g stroke="#78a5f0" fill="none" stroke-width="2">
+    <circle cx="400" cy="280" r="268" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".45"/>
+    <ellipse cx="400" cy="277" rx="390" ry="110" transform="rotate(-25 400 277)"/>
+    <ellipse cx="400" cy="277" rx="365" ry="88" stroke-dasharray="10 12" transform="rotate(26 400 277)"/>
+    <path stroke-width="3.5" d="M136 223L271 108 261 278 393 242 271 108M393 242L528 73 645 217 554 291 393 242 400 434"/>
+  </g>
+  <g stroke="#f3f8ff" stroke-width="6" fill="#2e60d1">
+    <circle cx="136" cy="223" r="12"/><circle cx="271" cy="108" r="18"/>
+    <circle cx="261" cy="278" r="12" fill="#10b59e"/><circle cx="393" cy="242" r="47"/>
+    <circle cx="528" cy="73" r="14" fill="#9983ef"/><circle cx="645" cy="217" r="16"/>
+    <circle cx="554" cy="291" r="10"/>
+  </g>
+  <use xlink:href="#pages"/><use xlink:href="#pages" transform="translate(800) scale(-1 1)"/>
+  <use xlink:href="#spark" x="393" y="242"/><use xlink:href="#spark" x="419" y="51"/>
+  <use xlink:href="#spark" x="120" y="111"/><use xlink:href="#spark" x="710" y="335"/>
+</svg>

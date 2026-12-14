@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-14 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Three operations share one receiver -->
+    <path fill="none" stroke="#81adf9" stroke-width="10" d="M293 281H558M393 281V148Q393 114 427 114H558M393 281V414Q393 448 427 448H558"/>
+    <circle cx="229" cy="281" r="128" fill="url(#blue)" stroke="#b4d3ff"/>
+    <circle cx="229" cy="242" r="48" fill="url(#ice)"/>
+    <path fill="url(#ice)" d="M139 346Q156 294 229 294T319 346Q229 430 139 346Z"/>
+    <defs>
+      <g id="action">
+        <circle cx="459" r="10" fill="#ffb647" stroke="#fff2d0"/>
+        <circle cx="494" r="10" fill="#ffb647" stroke="#fff2d0"/>
+        <circle cx="599" r="68" fill="url(#ice)"/>
+      </g>
+    </defs>
+    <use xlink:href="#action" y="114"/><use xlink:href="#action" y="281"/><use xlink:href="#action" y="448"/>
+    <g transform="rotate(31 599 114)">
+      <rect x="580" y="67" width="38" height="94" rx="6" fill="#ffbe56"/>
+      <path d="M580 85H597M580 104H590M580 123H597M580 142H590"/>
+    </g>
+    <path fill="#9b83ea" d="M560 257Q599 236 638 257L633 314H565Z"/>
+    <path fill="#fff" d="M579 265Q599 255 619 265L611 283H587Z"/><path d="M599 281L607 269"/>
+    <path fill="#1db7a5" d="M563 420H635V465H603L580 482V465H563Z"/>
+    <path stroke="#fff" stroke-width="7" d="M579 442H619"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(194 108) scale(1.07)"/>
+  <use xlink:href="#glint" transform="translate(315 445) scale(0.87)"/>
+  <use xlink:href="#glint" transform="translate(684 201) scale(0.7)"/>
+</svg>

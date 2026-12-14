@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-19 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Six rows split into three batches with a header on every sheet -->
+    <defs>
+      <g id="batch">
+        <rect width="191" height="118" rx="14" fill="url(#ice)"/>
+        <path fill="#3769c8" d="M0 31V14Q0 0 14 0H177Q191 0 191 14V31Z"/>
+        <rect x="10" y="39" width="171" height="69" rx="6" fill="currentColor" stroke="none"/>
+        <path d="M10 74H181M63 39V108M121 39V108" stroke="#f1f7ff" stroke-width="6"/>
+      </g>
+    </defs>
+    <rect x="96" y="105" width="239" height="359" rx="25" fill="url(#ice)"/>
+    <path fill="url(#blue)" d="M96 156V130Q96 105 121 105H310Q335 105 335 130V156Z"/>
+    <g stroke="none">
+      <rect x="109" y="167" width="213" height="88" rx="7" fill="#1ab6a3"/>
+      <rect x="109" y="265" width="213" height="88" rx="7" fill="#8d70d9"/>
+      <rect x="109" y="363" width="213" height="88" rx="7" fill="#eea039"/>
+    </g>
+    <path stroke="#f0f6ff" stroke-width="7" d="M109 211H322M109 309H322M109 407H322M178 167V451M250 167V451"/>
+    <g fill="none" stroke="#86aff5" stroke-width="9">
+      <path d="M358 209H379Q405 209 405 183V143Q405 118 431 118H477M452 97L477 118 452 139"/>
+      <path d="M358 307H477M452 286L477 307 452 328"/>
+      <path d="M358 404H382Q405 404 405 426Q405 448 431 448H477M452 427L477 448 452 469"/>
+    </g>
+    <use xlink:href="#batch" x="510" y="59" color="#1ab6a3"/>
+    <use xlink:href="#batch" x="510" y="223" color="#8d70d9"/>
+    <use xlink:href="#batch" x="510" y="387" color="#eea039"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(352 87) scale(0.77)"/>
+  <use xlink:href="#glint" transform="translate(155 498) scale(0.69)"/>
+  <use xlink:href="#glint" transform="translate(726 201) scale(0.7)"/>
+</svg>

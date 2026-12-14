@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-17 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Three rows of skills and philosophies, with growth in focus -->
+    <defs>
+      <g id="row">
+        <rect width="124" height="124" rx="26"/>
+        <rect x="140" width="124" height="124" rx="26"/>
+        <rect x="280" width="124" height="124" rx="26"/>
+      </g>
+    </defs>
+    <g transform="translate(147 74)">
+      <use xlink:href="#row" fill="url(#ice)"/>
+      <use xlink:href="#row" y="140" fill="url(#blue)"/>
+      <use xlink:href="#row" y="280" fill="#8568d7"/>
+      <g stroke-width="7" fill="none">
+        <path fill="#1ab89e" d="M62 95L31 64C9 38 45 18 62 43C79 18 115 38 93 64Z"/>
+        <path d="M166 86L192 42 204 62 216 48 240 86ZM181 61L192 67 202 60"/>
+        <path d="M308 39Q327 35 342 47Q357 35 376 39V86Q357 82 342 94Q327 82 308 86ZM342 47V94"/>
+        <g stroke="white">
+          <path d="M28 177H96V220H68L48 235V220H28ZM46 198H78"/>
+          <path d="M188 182L168 202 188 222M216 182L236 202 216 222"/>
+          <path d="M342 171L375 190V223L342 242 309 223V190ZM309 190L342 209 375 190M342 209V242"/>
+          <circle cx="62" cy="342" r="32"/><circle cx="62" cy="342" r="12"/>
+          <path d="M171 332H222V353Q222 376 196 376Q171 376 171 353ZM222 337Q252 337 239 354Q234 360 222 359M189 312V318M204 309V315"/>
+        </g>
+      </g>
+    </g>
+    <path stroke="#1e4898" stroke-width="57" d="M544 321L678 455"/>
+    <path stroke="#78aaff" stroke-width="41" d="M544 321L678 455"/>
+    <path stroke="#e6f2ff" stroke-width="10" d="M582 348L673 439"/>
+    <circle cx="477" cy="254" r="115" fill="url(#blue)"/>
+    <circle cx="477" cy="254" r="96" fill="url(#ice)" stroke="#fff"/>
+    <path fill="#1dbc9f" stroke-width="7" d="M474 314V258Q417 260 415 211Q471 210 474 258Q477 201 539 195Q539 251 474 258"/>
+    <path stroke="#91e6cc" d="M433 228L462 248M490 242L522 212"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(489 415) scale(1.25)"/>
+  <use xlink:href="#glint" transform="translate(124 258) scale(0.84)"/>
+  <use xlink:href="#glint" transform="translate(632 125) scale(1.06)"/>
+  <use xlink:href="#glint" transform="translate(668 324) scale(0.65)"/>
+</svg>

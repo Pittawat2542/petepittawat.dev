@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-14 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A tidy source file and the fragments swept away -->
+    <path fill="#214ea8" d="M208 77H447L556 190V455Q556 491 520 491H208Q172 491 172 455V113Q172 77 208 77Z"/>
+    <path fill="url(#ice)" d="M208 62H447L556 175V440Q556 476 520 476H208Q172 476 172 440V98Q172 62 208 62Z"/>
+    <path fill="#8cb6fc" d="M447 62V147Q447 175 475 175H556Z"/>
+    <g fill="none" stroke-width="14">
+      <path d="M274 131L235 164 274 197M360 131L399 164 360 197M330 116L304 212"/>
+      <path stroke="#0ea99a" d="M234 264H318M352 264H466"/>
+      <path stroke="#608dde" d="M269 306H413M269 347H374M234 388H309"/>
+    </g>
+    <g transform="rotate(34 515 358)">
+      <rect x="498" y="70" width="34" height="284" rx="17" fill="url(#blue)"/>
+      <path fill="#ffbc4b" d="M454 350H576Q584 419 634 450Q563 506 388 451Q449 416 454 350Z"/>
+      <path fill="none" stroke="#d47b35" stroke-width="7" d="M483 388Q477 431 443 462M521 398L507 474M553 390Q560 435 590 468"/>
+      <rect x="443" y="322" width="144" height="54" rx="14" fill="url(#blue)"/>
+      <path d="M466 342H555" stroke="#b3d9ff"/>
+    </g>
+    <g stroke="#e9f3ff" stroke-width="3">
+      <rect x="293" y="442" width="27" height="27" rx="4" transform="rotate(21 306 455)" fill="#926fe4"/>
+      <rect x="217" y="489" width="48" height="17" rx="7" fill="#0eaf9f"/>
+      <circle cx="347" cy="491" r="10" fill="#3671d7"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(142 198) scale(0.95)"/>
+  <use xlink:href="#glint" transform="translate(578 96) scale(1.1)"/>
+  <use xlink:href="#glint" transform="translate(661 339) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(430 210) scale(0.61)"/>
+</svg>

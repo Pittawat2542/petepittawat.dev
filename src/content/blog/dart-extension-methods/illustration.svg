@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-19 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Candy factory with a detachable flavor module -->
+    <defs>
+      <g id="sweet" stroke="#fff" stroke-width="4">
+        <path fill="currentColor" d="M-21 0L-54-24V24ZM21 0L54-24V24Z"/>
+        <circle r="28" fill="currentColor"/>
+        <path stroke-width="6" d="M-14-10Q-11-16-4-17"/>
+      </g>
+    </defs>
+    <path fill="url(#ice)" d="M188 110H458L426 256H220Z"/>
+    <use xlink:href="#sweet" transform="translate(262 164) rotate(-16)" color="#9568d9"/>
+    <use xlink:href="#sweet" transform="translate(386 155) rotate(20)" color="#f79049"/>
+    <use xlink:href="#sweet" transform="translate(330 211) rotate(-12)" color="#13ad9a"/>
+    <rect x="169" y="74" width="309" height="42" rx="21" fill="url(#blue)"/>
+    <path fill="url(#blue)" d="M191 246H456Q479 246 479 269V424H168V269Q168 246 191 246Z"/>
+    <rect x="213" y="289" width="153" height="117" rx="15" fill="#153775"/>
+    <use xlink:href="#sweet" transform="translate(290 371) rotate(12)" color="#ffa534"/>
+    <rect x="86" y="406" width="555" height="74" rx="37" fill="url(#ice)"/>
+    <g fill="#709ded">
+      <circle cx="127" cy="443" r="17"/><circle cx="204" cy="443" r="17"/><circle cx="281" cy="443" r="17"/><circle cx="358" cy="443" r="17"/><circle cx="435" cy="443" r="17"/><circle cx="512" cy="443" r="17"/><circle cx="589" cy="443" r="17"/>
+    </g>
+    <path fill="#90b7f8" d="M445 299H563V348H445Z"/>
+    <path fill="#1eb5a2" d="M531 207H682V364H531V305C453 341 453 231 531 265Z" stroke="#c2fff6"/>
+    <path stroke="#fff" stroke-width="18" d="M570 285H643M607 249V321"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(135 207) scale(0.88)"/>
+  <use xlink:href="#glint" transform="translate(558 119) scale(1.12)"/>
+  <use xlink:href="#glint" transform="translate(693 394) scale(0.73)"/>
+</svg>

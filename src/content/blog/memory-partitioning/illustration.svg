@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-16 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Equal amounts of free memory before and after compaction -->
+    <defs>
+      <g id="bank">
+        <path stroke="#eab654" stroke-width="12" d="M-95 53H95M-95 89H95M-95 125H95M-95 161H95M-95 197H95M-95 233H95M-95 269H95M-95 305H95M-95 341H95"/>
+        <rect x="-81" width="162" height="394" rx="28" fill="url(#ice)"/>
+        <rect x="-62" y="23" width="124" height="348" rx="9" fill="#233f7b"/>
+      </g>
+      <rect id="first" width="112" height="94" rx="9" fill="url(#blue)" stroke="#9dc7ff" stroke-width="3"/>
+      <rect id="second" width="112" height="60" rx="9" fill="#13ab99" stroke="#85ecdb" stroke-width="3"/>
+      <rect id="third" width="112" height="70" rx="9" fill="#8d69db" stroke="#d1b9ff" stroke-width="3"/>
+    </defs>
+    <use xlink:href="#bank" x="204" y="82"/>
+    <use xlink:href="#bank" x="596" y="82"/>
+    <use xlink:href="#first" x="148" y="111"/><use xlink:href="#first" x="540" y="111"/>
+    <use xlink:href="#second" x="148" y="245"/><use xlink:href="#second" x="540" y="211"/>
+    <use xlink:href="#third" x="148" y="345"/><use xlink:href="#third" x="540" y="277"/>
+    <g stroke="#c3daff" stroke-width="3" fill="none" stroke-dasharray="6 8">
+      <rect x="150" y="212" width="108" height="26" rx="5"/>
+      <rect x="150" y="312" width="108" height="26" rx="5"/>
+      <rect x="150" y="422" width="108" height="23" rx="5"/>
+      <rect x="542" y="354" width="108" height="91" rx="8"/>
+    </g>
+    <path fill="#ffbd4e" stroke="#ffeac4" d="M337 257H403V219L465 279 403 339V301H337Z"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(402 134) scale(0.92)"/>
+  <use xlink:href="#glint" transform="translate(596 399) scale(0.96)"/>
+  <use xlink:href="#glint" transform="translate(347 436) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(703 162) scale(0.72)"/>
+</svg>

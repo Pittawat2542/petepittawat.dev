@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A long paper trail stops at a breakpoint -->
+    <path fill="url(#ice)" d="M235 210V62H517L566 109V210Z"/>
+    <path fill="#99bdf4" d="M517 62V109H566Z"/>
+    <path stroke="#85a7e1" stroke-width="9" d="M271 108H382M271 137H469"/>
+    <rect x="135" y="173" width="527" height="212" rx="48" fill="#1d469b"/>
+    <rect x="135" y="157" width="527" height="195" rx="44" fill="url(#blue)"/>
+    <rect x="187" y="252" width="424" height="56" rx="21" fill="#132f65"/>
+    <path d="M178 207H286" stroke="#9fcaff" stroke-width="13"/>
+    <circle cx="604" cy="207" r="13" fill="#42e4bc" stroke="#c6fff1"/>
+    <path fill="#8cb2ef" d="M181 433H463Q454 505 395 505H181Q127 504 133 433Z"/>
+    <path fill="url(#ice)" d="M229 280H558V438Q558 505 503 505H171Q229 505 229 438Z"/>
+    <path stroke-width="10" stroke="#82a5da" d="M270 320H376M270 352H336M270 384H363M270 416H322M270 448H375"/>
+    <g transform="translate(446 390)">
+      <g stroke-width="9" fill="none">
+        <path d="M-23-43L-40-62M23-43L40-62M-35-14L-58-30M35-14L58-30M-38 10H-64M38 10H64M-34 34L-54 53M34 34L54 53"/>
+      </g>
+      <circle cy="-30" r="26" fill="#2756ad"/>
+      <rect x="-40" y="-20" width="80" height="79" rx="34" fill="#ffae3b"/>
+      <path d="M0-19V56"/>
+    </g>
+    <circle cx="606" cy="365" r="69" fill="#e55563" stroke="#fff2e4" stroke-width="7"/>
+    <path stroke="white" stroke-width="20" d="M588 338V392M624 338V392"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(139 118) scale(0.87)"/>
+  <use xlink:href="#glint" transform="translate(647 98) scale(1.04)"/>
+  <use xlink:href="#glint" transform="translate(101 349) scale(0.68)"/>
+  <use xlink:href="#glint" transform="translate(665 466) scale(0.7)"/>
+</svg>

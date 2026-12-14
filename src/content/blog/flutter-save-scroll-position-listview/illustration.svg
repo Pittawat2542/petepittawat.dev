@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A bookmarked row survives the round trip between tabs -->
+    <g transform="rotate(-10 300 283)">
+      <path fill="url(#ice)" d="M121 445V116Q121 89 148 89H285L326 137H461V445Z"/>
+      <g fill="#7298e2" stroke="none">
+        <rect x="148" y="155" width="208" height="46" rx="14"/>
+        <rect x="148" y="222" width="208" height="46" rx="14"/>
+        <rect x="148" y="289" width="208" height="46" rx="14"/>
+        <rect x="148" y="356" width="208" height="46" rx="14"/>
+      </g>
+    </g>
+    <path fill="url(#blue)" d="M253 452V198Q253 165 286 165H435L471 118H612Q645 118 645 151V452Q645 485 612 485H286Q253 485 253 452Z"/>
+    <g stroke-width="13" stroke="#cde3ff">
+      <path d="M300 217H481M300 269H531M300 384H463M300 436H502"/>
+      <path d="M611 193V442" stroke="#244f9e"/>
+      <path d="M611 295V356" stroke="#a7ffeb"/>
+    </g>
+    <rect x="267" y="296" width="307" height="62" rx="17" fill="#fff" stroke="none"/>
+    <path d="M296 327H466" stroke="#15a898" stroke-width="15"/>
+    <path fill="#ffb93f" stroke="#ae632c" stroke-width="4" d="M490 284H551V369L520 345 490 369Z"/>
+    <path fill="none" d="M320 103Q401 18 521 75M501 37L525 76 480 86" stroke="#78a9f4" stroke-width="11"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(156 101) scale(0.91)"/>
+  <use xlink:href="#glint" transform="translate(690 360) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(265 390) scale(0.62)"/>
+</svg>

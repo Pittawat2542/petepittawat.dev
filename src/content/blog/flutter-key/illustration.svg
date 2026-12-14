@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-8 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The state follows each keyed widget when positions swap -->
+    <defs>
+      <g id="keyed">
+        <rect x="-84" y="-81" width="168" height="162" rx="36" fill="currentColor" stroke="#e4f0ff"/>
+        <circle cx="-17" cy="-18" r="32" stroke="#ffdb7a" stroke-width="15" fill="none"/>
+        <path stroke="#ffdb7a" stroke-width="16" d="M6 5L49 48M20 19L36 3M36 35L50 21"/>
+      </g>
+      <g id="round">
+        <circle r="85" fill="#896bde" stroke="#eeeaff"/>
+        <path fill="#fff" stroke="none" d="M0 47L-46 3C-78-36-23-66 0-29C23-66 78-36 46 3Z"/>
+      </g>
+    </defs>
+    <path fill="none" stroke="#ab94fd" stroke-width="14" d="M282 405C353 405 375 330 389 304M408 249C427 195 452 153 506 153M471 123L506 153 471 183"/>
+
+    <path fill="none" stroke="#77bdff" stroke-width="14" d="M282 153C418 153 382 405 506 405M471 375L506 405 471 435"/>
+    <g color="#2361cb">
+      <use xlink:href="#keyed" x="172" y="153"/><use xlink:href="#keyed" x="628" y="405"/>
+    </g>
+    <use xlink:href="#round" x="172" y="405"/><use xlink:href="#round" x="628" y="153"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(383 84) scale(0.99)"/>
+  <use xlink:href="#glint" transform="translate(676 273) scale(0.68)"/>
+  <use xlink:href="#glint" transform="translate(344 473) scale(0.77)"/>
+</svg>

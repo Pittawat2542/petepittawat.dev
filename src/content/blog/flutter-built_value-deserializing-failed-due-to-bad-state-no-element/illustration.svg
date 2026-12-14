@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-12 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A field becomes specific when its expected shape is supplied -->
+    <path fill="url(#blue)" d="M92 323H708L657 469H143Z"/>
+    <path fill="url(#ice)" d="M92 323L161 211H639L708 323Z"/>
+    <path fill="#193a78" d="M176 296L198 242H302L289 296Z"/>
+    <ellipse cx="400" cy="269" rx="64" ry="30" fill="#193a78"/>
+    <path fill="#193a78" d="M509 297L548 234 635 297Z"/>
+    <path fill="#16b7a4" stroke="#c7fff3" d="M164 85H278V183H164Z"/>
+    <circle cx="400" cy="98" r="58" fill="#9479e4" stroke="#ede7ff"/>
+    <path fill="#ffb641" stroke="#ffe4a7" d="M564 51L635 174H493Z"/>
+    <path stroke="#8fbaff" stroke-width="6" stroke-dasharray="5 14" d="M221 190V262M564 184V263"/>
+    <path fill="none" stroke="#8764d4" stroke-width="11" d="M400 175V257M375 233L400 257 425 233"/>
+    <path stroke="white" stroke-width="12" fill="none" d="M344 365L311 395 344 425M456 365L489 395 456 425"/>
+    <circle cx="400" cy="395" r="30" stroke="#fff" fill="#967ae9"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(128 193) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(666 190) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(530 421) scale(0.65)"/>
+</svg>

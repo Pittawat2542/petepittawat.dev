@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(13 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 60V500" stroke="#8cb5ff" stroke-dasharray="2 14"/>
+    <!-- One profile, reflected in silicon -->
+    <path id="profile" fill="url(#ice)" d="M98 445Q140 419 194 403L196 348C72 222 191 73 305 120Q368 145 356 225L375 279Q379 289 356 290L352 306 341 312 350 323 344 355Q340 371 288 363L284 399Q328 415 355 445Q225 499 98 445Z"/>
+    <use xlink:href="#profile" transform="translate(800) scale(-1 1)"/>
+    <path fill="url(#blue)" d="M194 363C137 317 106 248 145 177C172 127 248 81 305 120Q338 121 348 159Q299 169 258 210L245 259Q207 222 200 260Q194 284 221 303Z"/>
+    <path fill="none" d="M299 232Q310 245 327 232M473 232Q490 245 501 232"/>
+    <g fill="none" stroke-width="6">
+      <rect x="525" y="183" width="100" height="100" rx="18" fill="url(#blue)"/>
+      <path d="M545 183V157M575 183V135M605 183V163M625 203H654M625 233H674M625 263H651M545 283V326L522 349M575 283V395L624 444M605 283V330L641 366M525 203H491L469 181M525 261H499L475 285"/>
+      <path d="M553 206H597V260H553Z" stroke="#cbe5ff" stroke-width="4"/>
+    </g>
+    <g fill="#17b8aa" stroke="#fff" stroke-width="4"><circle cx="522" cy="349" r="10"/><circle cx="641" cy="366" r="10"/><circle cx="469" cy="181" r="10" fill="#9178eb"/></g>
+  </g>
+  <use xlink:href="#glint" transform="translate(400 275) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(575 233) scale(0.7)"/>
+  <use xlink:href="#glint" transform="translate(107 142) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(671 396) scale(0.88)"/>
+  <use xlink:href="#glint" transform="translate(436 79) scale(0.7)"/>
+</svg>

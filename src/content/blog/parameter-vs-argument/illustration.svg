@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(13 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A concrete name badge slides into the declared input slot -->
+    <rect x="310" y="123" width="390" height="340" rx="34" fill="#214ea9"/>
+    <rect x="310" y="107" width="390" height="340" rx="34" fill="url(#ice)"/>
+    <path fill="url(#blue)" d="M310 177V141Q310 107 344 107H666Q700 107 700 141V177Z"/>
+    <g stroke="none" fill="#fff"><circle cx="348" cy="144" r="9"/><circle cx="379" cy="144" r="9" fill="#86eddb"/><circle cx="410" cy="144" r="9" fill="#ffcc61"/></g>
+    <path fill="none" stroke-width="13" d="M409 238Q363 302 409 368M601 238Q647 302 601 368"/>
+    <rect x="439" y="224" width="132" height="159" rx="20" stroke-dasharray="9 12" fill="#c2daff"/>
+    <path fill="#ffb544" stroke="#c67524" stroke-width="4" d="M307 289H466V261L515 303 466 345V317H307Z"/>
+    <g transform="rotate(-9 190 303)">
+      <rect x="77" y="184" width="226" height="251" rx="31" fill="#1645a9"/>
+      <rect x="77" y="172" width="226" height="251" rx="31" fill="url(#blue)" stroke="#aacdff"/>
+      <path stroke="#d0e5ff" stroke-width="12" d="M162 198H218"/>
+      <circle cx="190" cy="265" r="40" fill="url(#ice)"/>
+      <path fill="url(#ice)" d="M114 366Q119 309 190 309Q261 309 266 366Z"/>
+      <path stroke="#8eead6" stroke-width="10" d="M145 393H235"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(243 108) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(682 67) scale(0.72)"/>
+  <use xlink:href="#glint" transform="translate(360 474) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(505 144) scale(0.65)"/>
+</svg>

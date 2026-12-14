@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-13 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Knowledge gives direction when the waters turn rough -->
+    <defs>
+      <linearGradient id="beam">
+        <stop stop-color="#ffbf42" stop-opacity="0"/><stop offset="1" stop-color="#ffe398" stop-opacity=".92"/>
+      </linearGradient>
+      <g id="leaf">
+        <path fill="#2a5dcc" d="M400 455L150 387 79 449Q257 436 400 512Z"/>
+        <path fill="#8bbafa" d="M400 452L157 377 96 435Q261 422 400 500Z"/>
+        <path fill="url(#ice)" d="M400 442Q295 348 169 352L113 418Q275 408 400 484Z"/>
+        <path stroke="#88a9df" stroke-width="4" fill="none" d="M175 374Q259 374 325 412M159 393Q263 388 346 442"/>
+      </g>
+    </defs>
+    <path fill="url(#beam)" stroke="none" d="M68 58L400 150V187L68 276Z"/>
+    <path fill="url(#beam)" stroke="none" transform="translate(800) scale(-1 1)" d="M68 58L400 150V187L68 276Z"/>
+    <path fill="url(#ice)" d="M352 213H448L486 425H314Z"/>
+    <path fill="url(#blue)" d="M346 248L450 224 460 281 335 313ZM325 366L469 330 478 384 316 421Z"/>
+    <rect x="343" y="114" width="114" height="99" rx="8" fill="#ffdf86"/>
+    <path fill="url(#blue)" d="M319 120L400 66 481 120Z"/>
+    <path stroke="#3362ac" stroke-width="8" d="M400 66V46M362 122V208M438 122V208"/>
+    <rect x="317" y="202" width="166" height="23" rx="10" fill="url(#ice)"/>
+    <path fill="#129f9f" d="M111 348Q160 296 225 335T353 335Q311 396 400 388Q469 392 532 341T686 330Q629 324 642 370L495 434 303 428Z"/>
+    <path fill="#427de0" d="M162 374Q270 343 357 394Q416 426 501 375Q583 323 658 382L400 471Z"/>
+    <use xlink:href="#leaf"/><use xlink:href="#leaf" transform="translate(800) scale(-1 1)"/>
+    <circle cx="400" cy="162" r="23" fill="#fff8d3" stroke="none"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(400 162) scale(0.83)"/>
+  <use xlink:href="#glint" transform="translate(200 115) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(614 249) scale(1.02)"/>
+  <use xlink:href="#glint" transform="translate(89 296) scale(0.7)"/>
+</svg>

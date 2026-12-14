@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(10 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Progressively deeper refreshes reach the app and then the platform -->
+    <defs>
+      <g id="layer">
+        <path fill="#214896" d="M-103 0V23L0 71 103 23V0Z"/>
+        <path fill="currentColor" d="M-103 0L0-48 103 0 0 48Z"/>
+      </g>
+      <g id="refresh" fill="none" stroke-width="14" stroke="currentColor">
+        <path d="M51-18A55 55 0 1 0 50 22M54-56V-16H15"/>
+      </g>
+    </defs>
+    <g transform="translate(151 0)">
+      <use xlink:href="#layer" y="391" color="#b8d4ff"/>
+      <use xlink:href="#layer" y="317" color="#b8d4ff"/>
+      <use xlink:href="#layer" y="243" color="#21bbaa"/>
+      <use xlink:href="#refresh" y="117" color="#21bbaa"/>
+    </g>
+    <g transform="translate(400 0)">
+      <use xlink:href="#layer" y="391" color="#b8d4ff"/>
+      <use xlink:href="#layer" y="317" color="#9476e3"/>
+      <use xlink:href="#layer" y="243" color="#21bbaa"/>
+      <use xlink:href="#refresh" y="117" color="#a38df7"/>
+    </g>
+    <g transform="translate(649 0)">
+      <use xlink:href="#layer" y="391" color="#ffbc50"/>
+      <use xlink:href="#layer" y="317" color="#9476e3"/>
+      <use xlink:href="#layer" y="243" color="#21bbaa"/>
+      <use xlink:href="#refresh" y="117" color="#ffba48"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(273 189) scale(0.85)"/>
+  <use xlink:href="#glint" transform="translate(520 192) scale(0.7)"/>
+  <use xlink:href="#glint" transform="translate(405 492) scale(0.75)"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-13 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- An early morning broadcast, slowly dissolving into pixels -->
+    <defs>
+      <linearGradient id="dawn" x2="0" y2="1">
+        <stop stop-color="#735ace"/><stop offset=".55" stop-color="#fc8f87"/><stop offset="1" stop-color="#ffd275"/>
+      </linearGradient>
+    </defs>
+    <path fill="none" stroke-width="11" stroke="#81acf0" d="M266 59L386 159 473 74"/>
+    <circle cx="266" cy="59" r="11" fill="#9986eb"/><circle cx="473" cy="74" r="11" fill="#1abba5"/>
+    <path fill="#254ca4" d="M190 438H258L244 493H191ZM538 438H606V493H552Z"/>
+    <rect x="125" y="153" width="545" height="309" rx="51" fill="#224ea8"/>
+    <rect x="116" y="136" width="545" height="309" rx="51" fill="url(#ice)"/>
+    <rect x="144" y="166" width="380" height="251" rx="52" fill="#172f68"/>
+    <rect x="158" y="180" width="352" height="223" rx="42" fill="url(#dawn)" stroke="none"/>
+    <circle cx="331" cy="320" r="65" fill="#fff2bb" stroke="none"/>
+    <path stroke="none" fill="#574da8" d="M158 323Q239 293 292 338L383 334Q442 301 510 309V359Q510 403 465 403H201Q158 403 158 359Z"/>
+    <path fill="#273f8a" stroke="none" d="M158 364Q211 335 284 357L404 350Q460 323 510 350V359Q510 403 465 403H201Q158 403 158 364Z"/>
+    <path fill="#ffb657" stroke="none" d="M275 332H390L350 347 394 358 327 372 350 386 289 403H238L306 384 277 366 350 358 312 347Z"/>
+    <g fill="url(#blue)">
+      <circle cx="591" cy="215" r="31"/><circle cx="591" cy="299" r="31"/>
+      <path stroke="#fff" stroke-width="8" d="M582 227L600 203M579 289L603 309"/>
+      <path stroke-width="8" d="M563 360H619M563 379H619M563 398H619"/>
+    </g>
+    <path fill="#fff" stroke="none" d="M208 216H228V230H243V216H263V229H275V250H263V262H250V275H237V285H224V272H211V259H198V229H208Z"/>
+    <g fill="#ffce79" stroke="none">
+      <path d="M397 230H417V250H397ZM426 201H449V224H426ZM462 178H479V195H462Z"/>
+      <path fill="#896ce3" d="M489 147H514V172H489ZM530 109H552V131H530Z"/>
+      <path fill="#21bfa9" d="M565 72H583V90H565ZM605 98H619V112H605Z"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(338 231) scale(0.7)"/>
+  <use xlink:href="#glint" transform="translate(112 113) scale(1)"/>
+  <use xlink:href="#glint" transform="translate(703 322) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(437 485) scale(0.75)"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(16 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Loose fit leaves room. Tight fit fills the same allocation. -->
+    <defs>
+      <g id="frame">
+        <rect x="102" y="-80" width="596" height="160" rx="32" fill="url(#ice)"/>
+        <rect x="120" y="-61" width="118" height="122" rx="17" fill="#997ae4"/>
+        <circle cx="179" r="19" fill="#e6dbff" stroke="none"/>
+        <path d="M256-60V60" stroke-dasharray="5 10"/>
+      </g>
+    </defs>
+    <use xlink:href="#frame" y="175"/>
+    <use xlink:href="#frame" y="388"/>
+    <rect x="275" y="114" width="405" height="122" rx="17" fill="none" stroke="#89abe4" stroke-dasharray="8 12"/>
+    <rect x="275" y="114" width="196" height="122" rx="17" fill="url(#blue)"/>
+    <rect x="275" y="327" width="405" height="122" rx="17" fill="#0eae9b"/>
+    <path stroke="#fff" stroke-width="10" fill="none" d="M311 175H435M331 154L311 175 331 196M415 154L435 175 415 196M311 388H645M331 367L311 388 331 409M625 367L645 388 625 409"/>
+    <path d="M278 64H680M278 53V75M680 53V75" stroke="#79a6ec"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(580 175) scale(1.05)"/>
+  <use xlink:href="#glint" transform="translate(125 293) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(621 493) scale(0.69)"/>
+</svg>

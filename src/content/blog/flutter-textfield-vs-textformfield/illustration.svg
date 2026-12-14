@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A standalone field and its counterpart inside a validated form -->
+    <defs>
+      <g id="field">
+        <rect width="351" height="98" rx="20" fill="url(#ice)"/>
+        <path d="M33 49H131" stroke-width="15" stroke="#739ee4"/>
+        <path d="M160 22V76M148 22H172M148 76H172" stroke-width="7"/>
+      </g>
+    </defs>
+    <g transform="translate(81 193) rotate(-9)">
+      <rect y="13" width="351" height="98" rx="20" fill="#254ba4"/>
+      <use xlink:href="#field"/>
+    </g>
+    <g transform="translate(235 178) rotate(-37)">
+      <path fill="#ffbe4f" d="M0-23H208V23H0L-61 0Z"/>
+      <path fill="#ffedca" d="M0-23L-61 0 0 23Z"/>
+      <path fill="#1e468d" d="M-38-8L-61 0-38 8Z"/>
+      <path fill="#f67b89" d="M187-23H215Q238-23 238 0Q238 23 215 23H187Z"/>
+      <rect x="165" y="-23" width="25" height="46" fill="url(#ice)"/>
+    </g>
+    <rect x="298" y="240" width="409" height="250" rx="38" fill="url(#blue)" stroke="#bbdaff"/>
+    <use xlink:href="#field" x="327" y="265"/>
+    <path fill="none" stroke="#0da792" stroke-width="12" d="M583 312L602 331 641 292"/>
+    <rect x="327" y="385" width="218" height="71" rx="18" fill="#294d9a" stroke="#8db8fb"/>
+    <path d="M358 420H473" stroke="#94b3ed" stroke-width="11"/>
+    <rect x="563" y="385" width="114" height="71" rx="18" fill="#0dab99" stroke="#8df4e6"/>
+    <path d="M594 420H647M629 402L647 420 629 438" fill="none" stroke="#fff" stroke-width="8"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(126 111) scale(0.88)"/>
+  <use xlink:href="#glint" transform="translate(578 152) scale(1.08)"/>
+  <use xlink:href="#glint" transform="translate(182 389) scale(0.8)"/>
+</svg>

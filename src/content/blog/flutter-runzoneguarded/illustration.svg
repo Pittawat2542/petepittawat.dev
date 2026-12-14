@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-17 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Asynchronous failures fall into a net inside their zone -->
+    <rect x="141" y="62" width="518" height="427" rx="80" fill="#77a4ef" fill-opacity=".09" stroke="#86acf1" stroke-dasharray="10 14"/>
+    <path stroke="#8caef6" stroke-width="9" fill="none" d="M221 121V221M197 197L221 222 245 197M578 132V221M554 197L578 222 602 197"/>
+    <g transform="translate(399 207)">
+      <path fill="none" stroke="#85b0f6" stroke-width="9" d="M-30-43L-51-69M30-43L51-69M-43-12L-75-30M43-12L75-30M-43 15H-82M43 15H82M-36 44L-67 68M36 44L67 68"/>
+      <circle cy="-34" r="37" fill="#254695"/>
+      <rect x="-50" y="-24" width="100" height="96" rx="44" fill="#fa806b"/>
+      <path d="M0-23V69" stroke-width="8"/>
+    </g>
+    <g fill="none" stroke="#6ba2f3" stroke-width="5">
+      <path d="M179 279Q400 599 621 279Q400 431 179 279Z" fill="#3266be" fill-opacity=".65"/>
+      <path d="M233 316Q400 480 567 316M277 338Q400 507 523 338M333 353Q400 523 467 353M400 356V439M253 363Q400 423 547 363M305 409Q400 427 495 409"/>
+      <path d="M179 279Q400 431 621 279" stroke="#47d6bb" stroke-width="14"/>
+    </g>
+    <g fill="url(#ice)"><circle cx="179" cy="279" r="21"/><circle cx="621" cy="279" r="21"/></g>
+  </g>
+  <use xlink:href="#glint" transform="translate(308 146) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(510 116) scale(0.78)"/>
+  <use xlink:href="#glint" transform="translate(668 348) scale(1)"/>
+</svg>

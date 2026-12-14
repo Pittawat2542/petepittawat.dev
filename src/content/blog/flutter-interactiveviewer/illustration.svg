@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(15 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A larger table continues beyond the viewport -->
+    <defs>
+      <pattern id="cells" width="68" height="47" patternUnits="userSpaceOnUse">
+        <rect x="3" y="3" width="62" height="41" rx="7" fill="#6e9dee"/>
+      </pattern>
+      <clipPath id="lens"><circle cx="408" cy="260" r="139"/></clipPath>
+    </defs>
+    <rect x="73" y="93" width="654" height="330" rx="22" fill="url(#cells)" opacity=".49"/>
+    <path fill="none" stroke="#4c83df" stroke-width="15" d="M146 158V85H219M581 85H654V158M654 361V434H581M219 434H146V361"/>
+    <path stroke="#214898" stroke-width="56" d="M518 369L648 495"/>
+    <path stroke="#87b5ff" stroke-width="38" d="M518 369L648 495"/>
+    <circle cx="408" cy="260" r="164" fill="url(#blue)"/>
+    <circle cx="408" cy="260" r="143" fill="url(#ice)" stroke="#fff" stroke-width="7"/>
+    <g clip-path="url(#lens)" stroke="#a3c5fa" stroke-width="8">
+      <path fill="none" d="M345 115V405M471 115V405M260 211H556M260 309H556"/>
+      <rect x="345" y="211" width="126" height="98" rx="12" fill="#16b49e"/>
+    </g>
+    <path d="M378 260H438M408 230V290" stroke="#fff" stroke-width="13"/>
+    <path fill="none" stroke="#295fcb" stroke-width="9" d="M386 186L408 164 430 186M386 334L408 356 430 334M320 241L301 260 320 279M496 241L515 260 496 279"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(256 74) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(133 305) scale(0.77)"/>
+  <use xlink:href="#glint" transform="translate(601 199) scale(0.88)"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(12 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The same phrase remains whole on a wide screen and wraps on a narrow one -->
+    <rect x="81" y="112" width="473" height="317" rx="28" fill="#1d4ca3"/>
+    <rect x="81" y="96" width="473" height="317" rx="28" fill="url(#ice)"/>
+    <path fill="url(#blue)" d="M81 159V124Q81 96 109 96H526Q554 96 554 124V159Z"/>
+    <path stroke="#f6fbff" stroke-width="14" stroke-dasharray="1 26" d="M117 128H176"/>
+    <path stroke="#87a9df" stroke-width="17" d="M126 206H369M126 335H289M319 335H395"/>
+    <path stroke="#3164cb" stroke-width="34" d="M134 270H251"/>
+    <path stroke="#10a793" stroke-width="34" d="M310 270H410"/>
+    <path stroke="#ef9c27" stroke-width="7" stroke-dasharray="6 10" d="M280 232V310"/>
+    <rect x="452" y="152" width="243" height="342" rx="39" fill="#2856ad"/>
+    <rect x="466" y="165" width="215" height="314" rx="28" fill="url(#ice)"/>
+    <path stroke-width="10" d="M546 186H601M550 455H597"/>
+    <path stroke="#89a9de" stroke-width="13" d="M500 231H622M500 407H581"/>
+    <path stroke="#3164cb" stroke-width="29" d="M506 276H612"/>
+    <path stroke="#10a793" stroke-width="29" d="M506 359H588"/>
+    <path fill="none" stroke="#e89720" stroke-width="10" d="M648 276V301Q648 317 630 317H512M530 301L512 317 530 333"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(175 66) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(628 106) scale(0.94)"/>
+  <use xlink:href="#glint" transform="translate(348 466) scale(0.9)"/>
+</svg>

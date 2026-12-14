@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-17 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A key-value map passes through the configured adapter -->
+    <rect x="60" y="153" width="210" height="252" rx="34" fill="url(#ice)"/>
+    <g stroke-width="10" stroke="#86acec">
+      <path d="M118 213H206M118 279H206M118 345H206"/>
+    </g>
+    <g stroke="white">
+      <circle cx="111" cy="213" r="21" fill="#2f60ce"/><circle cx="111" cy="279" r="21" fill="#8264d4"/><circle cx="111" cy="345" r="21" fill="#10ab98"/>
+    </g>
+    <path stroke="#497bd6" stroke-width="18" d="M174 213H220M174 279H220M174 345H220"/>
+    <g fill="none" stroke-width="12">
+      <path d="M274 278H354Q398 278 398 225V183Q398 142 443 142H531" stroke="#87a4d8" stroke-dasharray="8 19"/>
+      <path d="M274 278H354Q398 278 398 332V385Q398 423 443 423H547M519 397L547 423 519 449" stroke="#11ba9c"/>
+    </g>
+    <rect x="323" y="203" width="154" height="154" rx="35" fill="url(#blue)" stroke="#b8d6ff"/>
+    <path d="M397 258V325" stroke="#163774" stroke-width="35"/>
+    <circle cx="397" cy="310" r="30" fill="#ffba45" stroke="#fff3d9"/>
+    <g transform="translate(628 145)">
+      <rect x="-81" y="-60" width="162" height="120" rx="27" fill="url(#ice)"/>
+      <path stroke="#6d91cd" stroke-width="12" d="M-51-22H50M-51 2H50M-51 26H50"/>
+      <circle cx="60" cy="48" r="33" fill="#e65d6c" stroke="#fff"/>
+      <path d="M47 35L73 61M47 61L73 35" stroke="#fff" stroke-width="9"/>
+    </g>
+    <path d="M571 363L641 328 711 363V438L641 477 571 438Z" fill="url(#ice)"/>
+    <path d="M571 363L641 400 711 363M641 400V477" fill="none"/>
+    <circle cx="688" cy="438" r="37" fill="#06ac94" stroke="#fff"/>
+    <path d="M670 437L684 451 705 425" stroke="#fff" stroke-width="9" fill="none"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(247 96) scale(0.86)"/>
+  <use xlink:href="#glint" transform="translate(491 238) scale(0.7)"/>
+  <use xlink:href="#glint" transform="translate(290 437) scale(0.92)"/>
+</svg>

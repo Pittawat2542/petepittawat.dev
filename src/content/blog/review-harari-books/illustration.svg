@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(16 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Three volumes carry a world from the past into orbit -->
+    <defs>
+      <g id="volume">
+        <path fill="currentColor" d="M-202 0H202V74H-202Q-240 74-240 37Q-240 0-202 0Z"/>
+        <path fill="url(#ice)" d="M-126 11H195Q183 37 195 63H-126Q-151 37-126 11Z"/>
+        <path stroke="#8eaee4" stroke-width="3" d="M-116 28H177M-112 43H173"/>
+        <path stroke="#f6e0a8" stroke-width="7" d="M-186 9V65M-165 9V65"/>
+      </g>
+    </defs>
+    <circle cx="389" cy="189" r="135" fill="url(#blue)"/>
+    <g fill="#45cdb1" stroke-width="3">
+      <path d="M278 113Q312 63 377 55L365 85 334 93 346 111 321 150 339 170 362 154 373 184 356 204 316 191 297 161Z"/>
+      <path d="M351 196L403 211 427 236 394 265 380 308 356 289 359 253 337 226Z"/>
+      <path d="M410 85L444 67Q510 96 521 164L487 144 462 161 444 140 412 143 399 123 431 114Z"/>
+      <path d="M460 163L495 170 509 203 477 252 452 246 448 218 421 210 424 182Z"/>
+    </g>
+    <path fill="none" stroke="#eaf6ff" stroke-width="3" d="M258 169Q284 87 367 64"/>
+    <path fill="none" stroke="#93bfff" stroke-width="5" d="M258 150C67 273 297 292 510 166S590 40 495 85"/>
+    <circle cx="548" cy="143" r="13" fill="#ffb640" stroke="white"/>
+    <use xlink:href="#volume" color="#285cce" transform="translate(420 423) scale(1.13 1)"/>
+    <use xlink:href="#volume" color="#8971db" transform="translate(393 349) scale(-1.08 1)"/>
+    <use xlink:href="#volume" color="#11a79d" transform="translate(399 275)"/>
+    <path fill="#ffb544" stroke-width="3" d="M480 305H524V387L502 369 480 387Z"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(157 141) scale(1.04)"/>
+  <use xlink:href="#glint" transform="translate(620 225) scale(0.87)"/>
+  <use xlink:href="#glint" transform="translate(690 423) scale(0.76)"/>
+</svg>

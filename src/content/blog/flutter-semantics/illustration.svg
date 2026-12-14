@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-16 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The article's red-shirt portrait gains a spoken description -->
+    <g transform="rotate(-9 315 280)">
+      <rect x="134" y="92" width="358" height="372" rx="30" fill="url(#ice)"/>
+      <rect x="159" y="117" width="308" height="275" rx="17" fill="url(#blue)"/>
+      <path fill="#ef6066" d="M194 390L214 320Q224 296 291 281H338Q404 295 414 320L435 390Z"/>
+      <path d="M289 261V304Q314 335 339 304V261" fill="#ffcd96"/>
+      <path fill="#ffdbaf" d="M245 204Q243 146 314 146Q385 146 383 204L374 243Q363 289 314 289Q265 289 254 243Z"/>
+      <path fill="#1b3977" d="M250 233Q212 153 280 139Q310 101 386 155Q398 209 376 229L360 180Q317 206 266 186Z"/>
+      <path d="M287 220V225M342 220V225" stroke-width="10" stroke="#1b3977"/>
+      <path d="M300 248Q314 262 328 248" fill="none"/>
+      <path d="M243 429H385" stroke="#759be1" stroke-width="12"/>
+    </g>
+    <path fill="#0fa89b" stroke="#bcfff3" d="M471 192H656Q712 192 712 248V330Q712 386 656 386H546L460 449 476 386Q415 386 415 330V248Q415 192 471 192Z"/>
+    <path stroke="white" stroke-width="16" d="M464 278V302M497 261V319M530 231V349M563 271V309M596 244V336M629 264V316M662 280V300"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(111 143) scale(0.84)"/>
+  <use xlink:href="#glint" transform="translate(578 121) scale(1.11)"/>
+  <use xlink:href="#glint" transform="translate(668 423) scale(0.81)"/>
+</svg>

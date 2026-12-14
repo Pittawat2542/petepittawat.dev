@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-24 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A trajectory of discoveries leads to a telescope -->
+    <path fill="none" stroke="#81acf5" stroke-width="4" stroke-dasharray="7 11" d="M87 418Q115 150 328 120Q509 96 661 78"/>
+    <g stroke="#f4faff" fill="url(#blue)">
+      <circle cx="94" cy="369" r="12"/><circle cx="137" cy="249" r="15" fill="#19b4a1"/>
+      <circle cx="240" cy="151" r="18"/><circle cx="383" cy="113" r="21" fill="#937ce9"/>
+    </g>
+    <g transform="translate(385 310)">
+      <path fill="#719eec" d="M-22 0L-147 183Q-155 202-133 199L0 46 133 199Q155 202 147 183L22 0Z"/>
+      <path fill="url(#ice)" d="M-16 0L-10 186Q0 203 10 186L16 0Z"/>
+      <g transform="rotate(-24) translate(0 -43)">
+        <rect x="-245" y="-25" width="108" height="50" rx="8" fill="url(#ice)"/>
+        <rect x="-252" y="-36" width="26" height="72" rx="8" fill="#709ef0"/>
+        <path fill="url(#blue)" d="M-169-48H-35V48H-169Q-186 0-169-48Z"/>
+        <path fill="url(#ice)" d="M-62-61L183-90V90L-62 61Q-91 0-62-61Z"/>
+        <path fill="#8eb7f9" d="M-38-64L-16-66Q-41 0-16 66L-38 64Q-62 0-38-64Z"/>
+        <path fill="#3263c6" d="M159-92H208V92H159Q114 0 159-92Z"/>
+        <ellipse cx="208" rx="36" ry="92" fill="#132c64" stroke="#79acf8" stroke-width="7"/>
+        <path fill="none" stroke="#75e6d8" stroke-width="9" d="M212-59Q190-24 202 36"/>
+      </g>
+      <circle r="44" fill="url(#blue)" stroke="#e0eeff"/>
+      <circle r="17" fill="#78ddcf"/>
+    </g>
+    <g fill="#9a84ee" stroke="#e0eaff" stroke-width="4">
+      <circle cx="663" cy="86" r="38"/>
+      <ellipse cx="663" cy="86" rx="65" ry="14" transform="rotate(-24 663 86)" fill="none"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(293 83) scale(0.8)"/>
+  <use xlink:href="#glint" transform="translate(647 327) scale(1.16)"/>
+  <use xlink:href="#glint" transform="translate(164 451) scale(0.82)"/>
+</svg>

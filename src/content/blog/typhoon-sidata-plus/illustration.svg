@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(-16 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Ranked alternatives on a clinical chart -->
+    <g transform="rotate(-7 375 280)">
+      <rect x="204" y="71" width="363" height="429" rx="36" fill="url(#blue)"/>
+      <rect x="224" y="92" width="323" height="384" rx="18" fill="url(#ice)"/>
+      <path fill="#94baff" d="M305 76H346A40 40 0 0 1 426 76H467V127H305Z"/>
+      <circle cx="386" cy="76" r="13" fill="#fff"/>
+      <g stroke="none">
+        <circle cx="282" cy="195" r="18" fill="#00ac99"/><rect x="322" y="181" rx="14" width="189" height="28" fill="#00ac99"/>
+        <circle cx="282" cy="270" r="18" fill="#3568d0"/><rect x="322" y="256" rx="14" width="131" height="28" fill="#3568d0"/>
+        <circle cx="282" cy="345" r="18" fill="#967be2"/><rect x="322" y="331" rx="14" width="75" height="28" fill="#967be2"/>
+      </g>
+      <path stroke="#86a9df" stroke-width="9" d="M269 415H427"/>
+    </g>
+    <path fill="none" stroke="#739cec" stroke-width="19" d="M518 408C518 552 722 500 680 403"/>
+    <path fill="none" stroke="#2252aa" stroke-width="19" d="M543 116C493 100 477 162 490 225L510 290C550 405 692 352 684 242L680 182Q676 94 626 110"/>
+    <path fill="none" stroke="#92bfff" stroke-width="8" d="M543 116C493 100 477 162 490 225L510 290C550 405 692 352 684 242L680 182Q676 94 626 110"/>
+    <path fill="none" stroke="#2252aa" stroke-width="16" d="M596 352Q604 465 680 403"/>
+    <g fill="#8b76e3"><circle cx="543" cy="116" r="16"/><circle cx="626" cy="110" r="16"/></g>
+    <circle cx="518" cy="376" r="55" fill="url(#ice)"/>
+    <circle cx="518" cy="376" r="36" fill="#16ad99" stroke="white"/>
+    <path stroke="white" stroke-width="12" d="M499 376H537M518 357V395"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(141 160) scale(0.9)"/>
+  <use xlink:href="#glint" transform="translate(625 65) scale(0.7)"/>
+  <use xlink:href="#glint" transform="translate(161 391) scale(1.13)"/>
+</svg>

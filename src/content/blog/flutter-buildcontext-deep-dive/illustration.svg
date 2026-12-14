@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afceff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#649cff"/><stop offset="1" stop-color="#214fba"/></linearGradient>
+    <path id="glint" fill="#ffb640" d="M0-26Q2-3 23 0Q2 3 0 26Q-2 3-23 0Q-2-3 0-26"/>
+  </defs>
+  <g fill="none" stroke="#78a5f0" stroke-width="2">
+    <circle cx="400" cy="280" r="255" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="280" r="205" opacity=".42"/>
+    <ellipse cx="400" cy="280" rx="369" ry="142" transform="rotate(14 400 280)"/>
+  </g>
+  <g stroke="#305eb6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A location inside the widget tree and the path to its nearest ancestor -->
+    <g stroke="#7fa7eb" stroke-width="10" fill="none">
+      <path d="M400 104V163M216 239V163H584V239M216 239V337M116 435V337H316V435M584 239V337M484 435V337H684V435"/>
+      <path stroke="#ffbd55" d="M484 434V337H584V281M562 308L584 282 606 308"/>
+    </g>
+    <defs>
+      <g id="node">
+        <rect x="-56" y="-42" width="112" height="84" rx="23" fill="url(#ice)"/>
+        <path d="M-29-13H29M-29 11H6" stroke="#6b97e5" stroke-width="10"/>
+      </g>
+    </defs>
+    <rect x="329" y="49" width="142" height="83" rx="24" fill="url(#blue)" stroke="#bedaff"/>
+    <use xlink:href="#node" x="216" y="229"/><use xlink:href="#node" x="116" y="435"/>
+    <use xlink:href="#node" x="316" y="435"/><use xlink:href="#node" x="684" y="435"/>
+    <rect x="528" y="187" width="112" height="84" rx="23" fill="#0ba994" stroke="#aef6e9"/>
+    <path d="M555 216H613M555 241H590" stroke="#fff" stroke-width="10"/>
+    <ellipse cx="484" cy="491" rx="70" ry="17" fill="#5184d9" fill-opacity=".32" stroke="#89b6ff"/>
+    <path fill="url(#blue)" stroke="#dbeeff" stroke-width="7" d="M484 491Q396 400 403 355A81 81 0 0 1 565 355Q572 400 484 491Z"/>
+    <circle cx="484" cy="356" r="39" fill="#f5faff"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(484 356) scale(1)"/>
+  <use xlink:href="#glint" transform="translate(400 90) scale(0.85)"/>
+  <use xlink:href="#glint" transform="translate(142 112) scale(0.82)"/>
+  <use xlink:href="#glint" transform="translate(698 279) scale(0.7)"/>
+</svg>
