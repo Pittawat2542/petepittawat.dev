@@ -1530,14 +1530,14 @@
     "generatedAt": "2026-12-14T07:47:03.692Z"
   },
   "talks:2024-08-06-prompt-engineering-for-science-birds-level-generation-and-beyond": {
-    "hash": "87140835a50245caaa64ad04fb2d4a013ae7d2d94ad198f4a805343080e6159a",
-    "inputHash": "83659104a13a6bbfbf8f2b79450bd9240ceff38fe53629b3e2434c92f3b1925e",
-    "generatedAt": "2026-12-12T17:46:55.500Z"
+    "hash": "38783944e76684056ed8bf24fb6601afcb41cabd3b323e7d531746ecdfab1c6d",
+    "inputHash": "417acc0a6af05ae0d68837e22e477c0fe5ef0858c98f108709da77f2fd963fb2",
+    "generatedAt": "2026-12-14T07:48:06.802Z"
   },
   "talks:2024-08-06-prompt-engineering-for-science-birds-level-generation-and-beyond:light": {
-    "hash": "c52f2ba40ce60953ca126a0e939d0b4cb61bd8f1c9ae47a6b57effcfe0e05913",
-    "inputHash": "a77be8ff84fc46a5b96863321f60e49aab76842167bc93cd8f72ebeef73595c7",
-    "generatedAt": "2026-12-12T17:48:16.316Z"
+    "hash": "677ee2d4f1cdbeccaf3f48a7be45cc055c7bb252e8ca1c7cf9e1ad591c3613f3",
+    "inputHash": "2ea3afbf06e50acd9936fbe087cbd140eb55b97a8dbfcac3c8497452cb35f302",
+    "generatedAt": "2026-12-14T07:48:06.959Z"
   },
   "talks:2024-07-26-a-tale-from-ais-generating-a-mythology-based-visual-novel-using-generative-ais": {
     "hash": "c757a2829bfbfe425830c6bde61ced8925b06489b55b35ef2fbe426bf0499e4e",
@@ -1550,74 +1550,74 @@
     "generatedAt": "2026-12-14T07:44:16.853Z"
   },
   "talks:2024-07-25-prompt-engineering-for-game-content-generation-using-large-language-models": {
-    "hash": "a064f15c98a80839ff2cfaf4d12d6455c23745ee39e5bad7afad05843f318d36",
-    "inputHash": "7e111841c58daac0658f567e3dcf489f3c9381311b7cfee6a1240f6476b008d2",
-    "generatedAt": "2026-12-12T17:46:55.815Z"
+    "hash": "cc58867dc18e54d26dd06455825465a0f8d0d2fde115210176edd5bec3b9401c",
+    "inputHash": "bd1b7cc9c3b1b2019e29650fdd6a5bb44584f96f427abecfe4da7ffdb751fb5a",
+    "generatedAt": "2026-12-14T07:48:07.114Z"
   },
   "talks:2024-07-25-prompt-engineering-for-game-content-generation-using-large-language-models:light": {
-    "hash": "2d218658007280e4c4493acdc6c18f55522538ede299d370a84651ef1019f07f",
-    "inputHash": "5f54f01a27fae1fa331d907afdb90b45a1b8a8e6ef1403c52dadb52bd4358733",
-    "generatedAt": "2026-12-12T17:48:16.634Z"
+    "hash": "189597028c847e146ad16c15e8374725e46deefda3d95a5d29b4d44d130be98c",
+    "inputHash": "0c1d0171356c842fb62854f33b30f4869a6ccc1a73ab72d245e4fc5662132ca9",
+    "generatedAt": "2026-12-14T07:48:07.264Z"
   },
   "talks:2024-07-21-a-brief-introduction-to-prompt-engineering-chatgpt4pcg-2-edition": {
-    "hash": "6e16821aa91ab74f1164f25a3b02f925263d1e3d56b1d093d39c3f8b1cd3ede2",
-    "inputHash": "183c9c52fc7d9449ef7d2f97b76576a51d25e0977ad6b02f0f035c3f5d23a27c",
-    "generatedAt": "2026-12-12T17:46:55.962Z"
+    "hash": "2f1b111c0aa0d1e31a6f971cc06711adc7b79e3727eab3965eeb7ca2752bbce8",
+    "inputHash": "48e3158dfb99dc3351b223b091d1e8d80b18e9c83a2c8ba953d1c1089c38d16f",
+    "generatedAt": "2026-12-14T07:48:07.418Z"
   },
   "talks:2024-07-21-a-brief-introduction-to-prompt-engineering-chatgpt4pcg-2-edition:light": {
-    "hash": "2d340ef8cbedd091bc985cd6fbb9a3f6bc06172db322fc85216406e9cc2bc6e3",
-    "inputHash": "6c98864d36a8406526a9cc67e87a15bff8f0b49de96ca386f5a1d7bb887dc927",
-    "generatedAt": "2026-12-12T17:48:16.794Z"
+    "hash": "55b1fa259db93b7b7a833e850bdb88ec7612c3bc74486b99cc9a3bb34aa1b29a",
+    "inputHash": "d5d9169e47c3100bb55a039f3d0684cf4376db2e480654762f8709c340891cb7",
+    "generatedAt": "2026-12-14T07:48:07.563Z"
   },
   "talks:2024-02-19-fantastic-llms-and-how-to-train-run-them": {
-    "hash": "9b6dd8e85c6f431bd64bde6c472e73ff94a2c7b67bc7aa1c491ffa0109118b44",
-    "inputHash": "b0c969ab214550e5c2a9cf4061b21c06d2dd49ec3c9d8703e23ea0dd11283ecf",
-    "generatedAt": "2026-12-12T17:46:56.136Z"
+    "hash": "6f3886079659f72bb29f591fedee763c1ba62d2abf70aee38a3df98838c32bfa",
+    "inputHash": "864c51ea2e67a58b9a4c11848c440667a3b8dc5543960835509a09a44cbfb56c",
+    "generatedAt": "2026-12-14T07:48:07.716Z"
   },
   "talks:2024-02-19-fantastic-llms-and-how-to-train-run-them:light": {
-    "hash": "6d6333d5dfefd3ab1ebca87a671c4670f02214527b5fb9b832bf21e1323f29e9",
-    "inputHash": "f7b5e867f098441b66b36bfd6dc9ac7a016dd1b8416e5bf5ce7b08d12b8080f6",
-    "generatedAt": "2026-12-12T17:48:16.952Z"
+    "hash": "2f4c425c6ebec5583e7cb5b57ffff551d476df88f486c6c4db572faad78a96c9",
+    "inputHash": "60a3e6454b8320b68b03720304ea1ea2164141eafa6aa51e665aae89560b25da",
+    "generatedAt": "2026-12-14T07:48:07.866Z"
   },
   "talks:2023-07-21-generative-ais-for-games-panel-generative-ai": {
-    "hash": "7a12b3216523c70d94b45b8a334ad3b348a6fbf71006cf777043e9fe46f36120",
-    "inputHash": "ef3eff705f7422131bfc6743323e246026dfce65ce0017216e6f562400118181",
-    "generatedAt": "2026-12-12T17:46:56.282Z"
+    "hash": "49b8dea40050b2b8c6a935982f4d6cdf959a88db0680a1c3ba1b8cea8adf4966",
+    "inputHash": "257e18f1cdef34b5908c286ccbc44fc8fdbd3ecb80b7c8d6776ba477b770e862",
+    "generatedAt": "2026-12-14T07:48:08.019Z"
   },
   "talks:2023-07-21-generative-ais-for-games-panel-generative-ai:light": {
-    "hash": "9fc7b3413558d665e7715b379f0d9204fcfe7f6042da15858ec37d15d23f37e2",
-    "inputHash": "e002e2f54ecd0182619d9ffc315f6322708a0879e54c3b0a043b39fdc66f687a",
-    "generatedAt": "2026-12-12T17:48:17.100Z"
+    "hash": "bc574faf9a1687245c6935c5410c573db32a9ad14afdd91cbec2558f25844f1f",
+    "inputHash": "4473e115967d2d4372bf1f719058f1f22f4d7264f7bcb6864b3b9e954d6682fb",
+    "generatedAt": "2026-12-14T07:48:08.172Z"
   },
   "talks:2023-06-13-a-brief-introduction-to-prompt-engineering": {
-    "hash": "0ff347744e33fe4244906d26e7b7e163a245fa24d10d0efc2dd260647935cd1d",
-    "inputHash": "9ad842fc94b4d1da3469499b7e4b45b955bf53d4f78050512976bf2267ff17b8",
-    "generatedAt": "2026-12-12T17:46:56.436Z"
+    "hash": "7ddc62c4e248492ae5aea46248a65deb884ec864a184082866d20595bf5a2fd1",
+    "inputHash": "eadb763c3da195d15b9a90696d88606122840b5d25a7e54a310f5570e47ad61e",
+    "generatedAt": "2026-12-14T07:48:08.330Z"
   },
   "talks:2023-06-13-a-brief-introduction-to-prompt-engineering:light": {
-    "hash": "5f25575ab8f4f6b2145874e3129b880fb3d68f7d8d74675808eb520c249cbd4a",
-    "inputHash": "2367324781c63373808fbd49a02f8f3a6fa544df22c4ed1dd9ab4aaca0b47248",
-    "generatedAt": "2026-12-12T17:48:17.241Z"
+    "hash": "4c2142b7c312ba75e928accab16ad30ba1a16754a61b1188186fca3eb5fa6d77",
+    "inputHash": "31eee1fb3cec578bfb3f894be0e73dbded5fea9cd657ea56bbb7ef6840855b33",
+    "generatedAt": "2026-12-14T07:48:08.478Z"
   },
   "talks:2023-04-12-collaborate-with-ais-introduction-to-prompt-engineering-for-learning-writing-coding-and-designing-with-ais": {
-    "hash": "340a24193c8f9e3a9c461a71bf486dfbc37ca3df53a2073dc35288d5a0d075c3",
-    "inputHash": "2303b687b0a9f7b151f7ccbe8768657af31f93b2245e417b59746bff66f8bcf0",
-    "generatedAt": "2026-12-12T17:46:56.588Z"
+    "hash": "f8905e8d7b45963caabb89dd46262441bcb66eafaf593fbc3a28bb6291d73b3c",
+    "inputHash": "864bce87c81dde932d496c7ce15e6b0e20dfcfb128715ea9e15d41070b603318",
+    "generatedAt": "2026-12-14T07:48:08.628Z"
   },
   "talks:2023-04-12-collaborate-with-ais-introduction-to-prompt-engineering-for-learning-writing-coding-and-designing-with-ais:light": {
-    "hash": "42548af55dfb32ec2b46f4f882d857a4cbd84c3a1da0495f39a4f09baf8c8dce",
-    "inputHash": "c02908d177cb644a354865375bb1d07806491ce556bc32e01c62faf0a0671712",
-    "generatedAt": "2026-12-12T17:48:17.390Z"
+    "hash": "7deb7eb75d1bb38dce717e7ee9b859a6a5cbedbd0f6d264ae5354e85bd55a04b",
+    "inputHash": "5ff8a57629e3cc8dd672996b9d50c5e3b0cffc3d4a31f0bf99e43a399ffd908d",
+    "generatedAt": "2026-12-14T07:48:08.772Z"
   },
   "talks:2022-05-18-ar-poster-tutorial-using-mindar": {
-    "hash": "ba14ff50e3f512d433a1523106e2c3f8ff11067a2ca5e0984d6aea4455662e25",
-    "inputHash": "ef4fd1d2d35b374b8ec6a7ea17c583d5acd5ac95fa1b514f94faba91abc972ec",
-    "generatedAt": "2026-12-12T17:46:56.730Z"
+    "hash": "e1caa8a48fb4e34faf8aa72290205820015bbd6fb5fd58235a7af959d40a3063",
+    "inputHash": "11b124ae2bdff81025c87097946c9813a77726ce6ae14cd10b71222f79d56bb6",
+    "generatedAt": "2026-12-14T07:48:08.920Z"
   },
   "talks:2022-05-18-ar-poster-tutorial-using-mindar:light": {
-    "hash": "c5aca7751482d59c0f468c048614ffc308a65ccceab8f92909419a3e6e5eb994",
-    "inputHash": "d8ba04270bc5ec567dd74ef8195b22848eb44d2fcab7b5f60ba01f1917dd68dc",
-    "generatedAt": "2026-12-12T17:48:17.536Z"
+    "hash": "d9a597e33e58d639b9f73c3614a8ea35067fb2520a7c925bb76438f4d3856f2c",
+    "inputHash": "18e703717d4b3db4cc72d753f02630aedbb0f263554ac31c9c3a5439048ba6fd",
+    "generatedAt": "2026-12-14T07:48:09.069Z"
   },
   "talks:2022-04-25-developing-software-for-humans-human-centered-design-codebase": {
     "hash": "8d3ee4c005811d84b82513ec4cd6b74745a814cc5a5e9f90ae3cfd0091c62c12",
