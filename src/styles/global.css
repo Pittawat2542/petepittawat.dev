@@ -234,28 +234,6 @@
   }
 }
 
-@utility glass-option {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--gap-icon);
-  min-height: var(--control-height);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  color: var(--text-secondary);
-  transition: background-color var(--motion-duration-fast) var(--motion-spring-settle);
-  &:is(:hover, :focus-visible) {
-    background: var(--surface-card-hover);
-    color: var(--text-primary);
-  }
-  &[data-selected='true'] {
-    background: var(--surface-selected);
-    border-color: var(--border-selected);
-    color: var(--text-primary);
-  }
-}
-
 @utility glass-menu-item {
   position: relative;
   display: flex;
@@ -524,20 +502,6 @@
     scroll-behavior: smooth;
   }
 
-  /* Reveal on scroll */
-  .reveal {
-    opacity: 0.96;
-    transform: translateY(6px);
-    transition:
-      opacity var(--motion-duration-fast) var(--motion-spring-settle),
-      transform var(--motion-duration-normal) var(--motion-spring-default);
-    will-change: transform, opacity;
-  }
-  .reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   /* Selection color */
   ::selection {
     background: color-mix(in oklab, var(--accent) 30%, transparent);
@@ -683,148 +647,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-stack);
   }
-  /* Shared glass entry aesthetic */
-  .glass-entry {
-    position: relative;
-    border-radius: inherit;
-    overflow: hidden;
-    isolation: isolate;
-    transition:
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      background var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .glass-entry::before,
-  .glass-entry::after {
-    content: '';
-    position: absolute;
-    inset: -12%;
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      opacity var(--motion-duration-fast) var(--motion-spring-settle),
-      transform var(--motion-duration-normal) var(--motion-spring-default);
-    z-index: 0;
-  }
-
-  .glass-entry::before {
-    background: linear-gradient(
-      140deg,
-      rgba(59, 130, 246, 0.26),
-      rgba(125, 211, 252, 0.18),
-      rgba(249, 115, 22, 0.14)
-    );
-    filter: blur(120px);
-    transform: scale(0.92);
-  }
-
-  .glass-entry::after {
-    background:
-      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.22), transparent 60%),
-      radial-gradient(circle at 78% 74%, rgba(106, 193, 255, 0.32), transparent 68%);
-    transform: scale(0.86);
-  }
-
-  .glass-entry:hover,
-  .glass-entry:focus-within {
-    transform: translateY(-3px) scale(1.008);
-    box-shadow: 0 24px 54px -24px rgba(6, 14, 28, 0.85);
-  }
-
-  .glass-entry:hover::before,
-  .glass-entry:hover::after,
-  .glass-entry:focus-within::before,
-  .glass-entry:focus-within::after {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-
-  .glass-entry__glow {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(circle at 80% -10%, rgba(255, 255, 255, 0.22), transparent 62%);
-    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
-    z-index: 1;
-  }
-
-  .glass-entry:hover .glass-entry__glow,
-  .glass-entry:focus-within .glass-entry__glow {
-    opacity: 0.85;
-  }
-
-  .glass-entry__content {
-    position: relative;
-    z-index: 2;
-  }
-
-  .glass-entry__footer {
-    position: relative;
-    z-index: 2;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.028);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    transition:
-      border-color var(--motion-duration-fast) var(--motion-spring-settle),
-      background-color var(--motion-duration-fast) var(--motion-spring-settle),
-      color var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .glass-entry:hover .glass-entry__footer,
-  .glass-entry:focus-within .glass-entry__footer {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.075);
-    color: rgba(255, 255, 255, 0.96);
-  }
-
-  .glass-entry__footer::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      120deg,
-      transparent 15%,
-      rgba(255, 255, 255, 0.32) 50%,
-      transparent 85%
-    );
-    mix-blend-mode: screen;
-    opacity: 0;
-    transform: translateX(-120%) skewX(-8deg);
-    transition: opacity var(--motion-duration-fast) var(--motion-spring-settle);
-    pointer-events: none;
-  }
-
-  .glass-entry:hover .glass-entry__footer::after,
-  .glass-entry:focus-within .glass-entry__footer::after {
-    opacity: 1;
-    animation: glass-entry-sheen 900ms cubic-bezier(0.34, 0.7, 0.28, 1) forwards;
-  }
-
-  .glass-entry__footer .arrow-hint {
-    transition:
-      transform var(--motion-duration-normal) var(--motion-spring-default),
-      filter var(--motion-duration-fast) var(--motion-spring-settle);
-  }
-
-  .glass-entry:hover .glass-entry__footer .arrow-hint,
-  .glass-entry:focus-within .glass-entry__footer .arrow-hint {
-    transform: translateX(3px) translateY(-2px);
-    filter: drop-shadow(0 6px 12px rgba(106, 193, 255, 0.35));
-  }
-
-  @keyframes glass-entry-sheen {
-    to {
-      transform: translateX(140%) skewX(4deg);
-      opacity: 0;
-    }
-  }
-
   /* Generic sketch outline utility (for buttons, cards, etc.) */
   .sketch-container {
     position: relative;
@@ -1137,45 +959,6 @@
   }
 }
 
-/* Featured card with animated accent border */
-@property --angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes rotate-border {
-  to {
-    --angle: 360deg;
-  }
-}
-.card-featured {
-  position: relative;
-  border: 1px solid transparent !important;
-  background:
-    linear-gradient(
-        color-mix(in oklab, var(--black) 92%, transparent),
-        color-mix(in oklab, var(--black) 92%, transparent)
-      )
-      padding-box,
-    conic-gradient(
-        from var(--angle),
-        color-mix(in oklab, var(--accent) 60%, transparent),
-        color-mix(in oklab, var(--white) 20%, transparent),
-        color-mix(in oklab, var(--accent) 60%, transparent)
-      )
-      border-box;
-  animation: rotate-border 8s linear infinite;
-}
-.card-featured:hover {
-  transform: translateY(-0.3rem) scale(1.015);
-  box-shadow: 0 12px 20px -6px rgb(0 0 0 / 0.35);
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-featured {
-    animation: none;
-  }
-}
-
 /* Mobile-friendly overflow handling for content */
 /* Hide scrollbars where decorative (e.g., header scroller) */
 .scrollbar-none {
@@ -1188,27 +971,6 @@
 /* Avoid hover float on modal cards */
 .modal-card:hover {
   transform: none;
-}
-
-/* Subtle highlight for first/co-first author publications */
-.first-author {
-  /* Subtly brighter surface instead of a colored ring */
-  background:
-    /* slightly stronger top highlight */
-    linear-gradient(180deg, color-mix(in oklab, var(--white) 12%, transparent), transparent)
-      padding-box,
-    /* faint inner glow for depth */
-    radial-gradient(
-        120% 140% at 100% -20%,
-        color-mix(in oklab, var(--white) 10%, transparent),
-        transparent 40%
-      )
-      padding-box,
-    /* brighten base translucency */ color-mix(in oklab, var(--black-nav) 50%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  backdrop-filter: blur(14px) saturate(125%);
-  border-color: color-mix(in oklab, var(--white) 18%, transparent) !important;
-  box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.55);
 }
 
 /* Smooth expand/collapse for details sections */
@@ -1227,27 +989,6 @@
 }
 .collapsible > div {
   min-height: 0;
-}
-
-/* Glass nav refinement */
-.glass-nav {
-  border: 1px solid color-mix(in oklab, var(--white) 12%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in oklab, var(--white) 6%, transparent), transparent)
-      padding-box,
-    color-mix(in oklab, var(--black-nav) 70%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transition:
-    backdrop-filter var(--motion-duration-fast) var(--motion-spring-settle),
-    box-shadow var(--motion-duration-fast) var(--motion-spring-settle),
-    border-color var(--motion-duration-fast) var(--motion-spring-settle);
-}
-.glass-nav[data-scrolled='true'] {
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border-color: color-mix(in oklab, var(--white) 18%, transparent);
-  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.5);
 }
 
 /* Multi-line clamp with smooth fade-out (improves long description cut-off) */

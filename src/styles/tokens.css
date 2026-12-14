@@ -202,17 +202,12 @@
   --nav-height: var(--space-16);
   --nav-content-max-width: var(--site-chrome-max-width);
   --nav-padding-x: var(--site-chrome-padding-x);
-  --nav-control-size: var(--site-chrome-control-size);
   --nav-border: var(--site-chrome-border);
   --nav-border-scrolled: var(--site-chrome-border-strong);
   --nav-bg: var(--site-chrome-bg);
-  --nav-bg-scrolled: var(--site-chrome-bg-strong);
-  --nav-link-color: var(--site-chrome-link-color);
-  --nav-link-color-active: var(--site-chrome-link-color-active);
   --nav-active-rule: var(--brand-primary);
   --nav-inset: 0px;
   --nav-active-rule-height: 3px;
-  --nav-focus-ring: var(--site-chrome-focus-ring);
 
   /* Shape */
   --shape-squircle-radius-lg: var(--radius-card);
@@ -230,11 +225,6 @@
   --black-nav: var(--surface-glass);
 
   /* Glass and elevation */
-  --glass-bg-primary: var(--surface-card);
-  --glass-bg-secondary: var(--surface-card);
-  --glass-bg-tertiary: var(--surface-card-hover);
-  --glass-border-primary: var(--border-subtle);
-  --glass-border-secondary: var(--border-default);
   --glass-border-hover: var(--border-strong);
   --glass-shadow: transparent;
   --glass-shadow-hover: transparent;
@@ -269,90 +259,19 @@
     rgba(255, 255, 255, 0.15) 100%
   );
 
-  --glass-surface-1: var(--surface-card);
-  --glass-surface-2: var(--surface-card-hover);
-  --glass-surface-3: var(--surface-card);
-
-  /* Homepage output cards */
-  --output-card-bg: var(--color-surface-deep);
-  --output-card-border: color-mix(in oklab, var(--white) 10%, transparent);
-  --output-card-hover-border: color-mix(in oklab, var(--accent) 36%, var(--white) 9%);
-  --output-card-text: color-mix(in oklab, var(--white) 94%, transparent);
-  --output-card-muted: color-mix(in oklab, var(--white) 66%, transparent);
-  --output-card-shadow: none;
-  --output-card-shadow-hover: none;
-  --output-card-focus-ring: var(--focus-ring);
-
   /* Editorial listing and filters */
-  --listing-toolbar-radius: var(--editorial-radius);
-  --listing-toolbar-padding: var(--space-4);
-  --listing-toolbar-gap: var(--gap-actions);
-  --listing-toolbar-surface: var(--color-surface-deep);
-  --listing-toolbar-border: var(--border-default);
-  --listing-toolbar-shadow: none;
   --listing-toolbar-muted: var(--text-muted);
-  --listing-toolbar-muted-strong: color-mix(in oklab, var(--white) 74%, transparent);
-
-  --listing-control-radius: var(--editorial-control-radius);
-  --listing-control-shadow: none;
-  --listing-control-shadow-hover: none;
-  --listing-control-focus-ring: var(--focus-ring);
 
   --field-height: 2.875rem;
-  --filter-pane-gap: var(--gap-actions);
-  --filter-pane-section-gap: var(--inset-row);
-  --filter-pane-divider: color-mix(in oklab, var(--white) 12%, transparent);
   --filter-pane-label: var(--text-muted);
-  --filter-pane-label-strong: color-mix(in oklab, var(--white) 76%, transparent);
-  --filter-pane-control-surface: color-mix(
-    in oklab,
-    var(--color-surface) var(--brand-nav-opacity),
-    transparent
-  );
-  --filter-pane-control-border: var(--border-default);
-  --filter-pane-control-text: color-mix(in oklab, var(--white) 88%, transparent);
-  --filter-pane-control-muted: var(--text-muted);
 
-  /* Blog and article index hero */
-  --blog-hero-radius: clamp(1.9rem, 4vw, 2.7rem);
-  --blog-hero-surface:
-    radial-gradient(
-      920px circle at 77% 40%,
-      color-mix(in oklab, var(--page-accent, var(--accent)) 18%, transparent),
-      transparent 62%
-    ),
-    linear-gradient(90deg, rgba(3, 8, 16, 0.99), rgba(5, 18, 34, 0.97) 58%, rgba(5, 14, 28, 0.99));
-  --blog-hero-border: color-mix(in oklab, var(--white) 6%, transparent);
-  --blog-hero-shadow:
-    0 32px 82px -58px rgba(3, 7, 18, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  --blog-hero-rule: color-mix(in oklab, var(--page-accent, var(--accent)) 64%, var(--white) 10%);
-  --blog-hero-orbit-line: color-mix(in oklab, var(--page-accent, var(--accent)) 16%, transparent);
-  --blog-hero-star: radial-gradient(
-    circle at 32% 30%,
-    rgba(255, 255, 255, 0.92),
-    color-mix(in oklab, var(--page-accent, var(--accent)) 74%, white 10%) 46%,
-    transparent 74%
-  );
-  --blog-hero-star-shadow:
-    0 0 10px color-mix(in oklab, var(--page-accent, var(--accent)) 34%, transparent),
-    0 0 20px color-mix(in oklab, var(--page-accent, var(--accent)) 16%, transparent);
-  --blog-hero-star-warm: radial-gradient(
-    circle at 32% 30%,
-    rgba(255, 255, 255, 0.9),
-    color-mix(in oklab, var(--accent-2, #fb923c) 62%, white 12%) 46%,
-    transparent 74%
-  );
-  --blog-hero-star-warm-shadow:
-    0 0 9px color-mix(in oklab, var(--accent-2, #fb923c) 30%, transparent),
-    0 0 18px color-mix(in oklab, var(--accent-2, #fb923c) 14%, transparent);
+  /* Blog index layout */
 
   --blog-index-stack-gap: var(--inset-row);
   --blog-index-featured-min-height: clamp(19rem, 28vw, 23rem);
   --blog-index-featured-media-width: minmax(19rem, 42%);
   --blog-index-grid-gap: var(--inset-card);
   --blog-index-grid-min: minmax(min(100%, 19rem), 1fr);
-  --blog-index-empty-surface: var(--panel-background);
-  --blog-index-empty-border: color-mix(in oklab, var(--white) 10%, transparent);
 
   /* Shared media card */
   --media-card-media-radius: calc(var(--radius-card) - 1px);
@@ -360,10 +279,7 @@
   --media-card-padding: var(--inset-card);
   --media-card-footer-padding-y: var(--space-4);
   --media-card-footer-surface: transparent;
-  --media-card-muted: var(--text-muted);
-  --media-card-muted-strong: color-mix(in oklab, var(--white) 78%, transparent);
   --media-card-accent-soft: color-mix(in oklab, var(--card-accent, var(--accent)) 12%, transparent);
-  --media-card-accent-line: color-mix(in oklab, var(--card-accent, var(--accent)) 30%, transparent);
 }
 
 :root.light {
