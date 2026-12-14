@@ -1320,14 +1320,14 @@
     "generatedAt": "2026-12-12T17:48:13.003Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al": {
-    "hash": "636f24b2b5da2f9fd80de8b4c42f13aaa3c9521c0e13567681f4c3906c7fa6b4",
-    "inputHash": "d59bcf5022efea7e6e8ce5ff712b7c55b05ade96b8dfa9370469ead80b140087",
-    "generatedAt": "2026-12-13T04:59:34.852Z"
+    "hash": "657225e6cdb0207992f23132cc1a2c9c7d7a3df2f7c50e531e7f2e49c840669d",
+    "inputHash": "610a7f860d719eedce7ba510ad9493a017c145f4c10cc358f296a85b4d90c8f2",
+    "generatedAt": "2026-12-14T07:49:13.279Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al:light": {
-    "hash": "a6c17138ca67db304fc3e8d9543de2e48592dae349c62e09cdf6f8d60d21c94c",
-    "inputHash": "e3e8b31a8704398a89e36a54811656991945d1524348c47a9b932bb8d2b23cec",
-    "generatedAt": "2026-12-13T04:59:34.990Z"
+    "hash": "808bda03880ee344a766843bb01a8e86577c436695daf6b19b049507b1a25681",
+    "inputHash": "8b5971d58432a3017839eb50916a657e4a5b1885e340bdcd1059aaeb5f99a379",
+    "generatedAt": "2026-12-14T07:49:13.439Z"
   },
   "talks:2026-05-31-sit-hackathon-2026": {
     "hash": "1896c9010d810e3a6655bfa83ce5f8df0c6791e139433c48833fa225408914f1",
@@ -1350,34 +1350,34 @@
     "generatedAt": "2026-12-13T04:59:35.565Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026": {
-    "hash": "7aa40edd301e7bc171bf8ff68aca6f1cc29e9231a9b23129d4d3c0d0368583c1",
-    "inputHash": "39f270e0619a2ced9efef34db4be8607b2394a6d469d0a91717e45c6e0ab256e",
-    "generatedAt": "2026-12-13T04:59:35.708Z"
+    "hash": "4982cb36ee69e632d348bf39a6c7353d1a47698480859edbb6345121c8b2946d",
+    "inputHash": "61a6d18edfe5215199a85332966ac17af1b7db9986e73efbac29ba4a8a56157c",
+    "generatedAt": "2026-12-14T07:49:13.591Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026:light": {
-    "hash": "bbc66a8e2e2549e5b81f2c76aaecbfb17819cefe3a2769811e341f7d27aeb065",
-    "inputHash": "7338be31b092dcf84ee7bc3155424761e945c340eb059915cea5841e88c22203",
-    "generatedAt": "2026-12-13T04:59:35.853Z"
+    "hash": "b8af6a8ffcc02e578fd5138a5e35f9840f7d4d71caca9aa7775d74de99f9d6f6",
+    "inputHash": "775267e53d411462a935a61bc6c77ac346da7b029dbd97889032ba18ce771ae8",
+    "generatedAt": "2026-12-14T07:49:13.745Z"
   },
   "talks:2026-05-08-where-are-we-in-the-ai-world-from-ai-adoption-to-building-national-capability": {
-    "hash": "7e0c57e5575a383b778f471d71b6d985afc2f2cdd45680ea24a0745ed878bc6e",
-    "inputHash": "9811dd61da7de1dfed9a1d3e8aac2346a4e16fe2d63174b18080037e7ea49ed9",
-    "generatedAt": "2026-12-12T17:46:52.958Z"
+    "hash": "0613c0327469eda4c44ce0318abe388a8ee9561ee1dc8470e0a7d78bb1d509bb",
+    "inputHash": "9ee051e218a66a93611034759b1b91166627c99e82ca36777144c778879bb1cc",
+    "generatedAt": "2026-12-14T07:49:13.908Z"
   },
   "talks:2026-05-08-where-are-we-in-the-ai-world-from-ai-adoption-to-building-national-capability:light": {
-    "hash": "cc6edfb93061472e2d63f6e9fd419c2b0ed73d24aef5df93138eb47379c45cef",
-    "inputHash": "70ef28864453995053fdb77d3283967a06051fe955dc83356f9b6ddbe36c8970",
-    "generatedAt": "2026-12-12T17:48:13.723Z"
+    "hash": "51399c8b3bee96dd0d2fd4f663ed66a5de99d1ebca45fd470e59cafc60fd8421",
+    "inputHash": "a8ffe9e70cca3f3973306699f007835bea44486f7272327cc549f34ed670f0e2",
+    "generatedAt": "2026-12-14T07:49:14.073Z"
   },
   "talks:2026-03-13-ai-research-for-thailand-and-beyond": {
-    "hash": "c4807b369e6f3072b3383ed79df022d4a03c211405e438a05e64639fc6156852",
-    "inputHash": "41e1e5dfa302129efb5b230b1d93833e705f0ae136e883ae1b7951a6024388f8",
-    "generatedAt": "2026-12-12T17:46:53.100Z"
+    "hash": "b68fa81a136ff0752b5ca39b2770658d0e78ae26d4cdc1202959a83b547e9a17",
+    "inputHash": "697e3600d882fd09abfc4525cc62919a205cae36dff73f616d91b14bdb21661d",
+    "generatedAt": "2026-12-14T07:49:14.229Z"
   },
   "talks:2026-03-13-ai-research-for-thailand-and-beyond:light": {
-    "hash": "ef089b945816d6d1c82dfe48e7314a358b06626891a9278fdf3c9ed730143b3e",
-    "inputHash": "e07fa9e2452b91e2f5707632f1d589479d3affa30edde1b476133903c64cfb8f",
-    "generatedAt": "2026-12-12T17:48:13.862Z"
+    "hash": "8f5bf91383f037ceab606785bb0bafc6e076d16a4bcb128e38581fd3a4863d25",
+    "inputHash": "c3dfae295eb16dc7210d38c79b5336153f8dbe1b5f335fd8b8771ff50ceeb4fd",
+    "generatedAt": "2026-12-14T07:49:14.382Z"
   },
   "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows": {
     "hash": "f1b1f5cb301f94735dab52ab8d5bbeca6ffbbb18f92363110041beb7e39970f0",
@@ -1400,24 +1400,24 @@
     "generatedAt": "2026-12-14T07:47:01.880Z"
   },
   "talks:2026-02-18-global-south-research-posters-showcase-prior-prompt-engineering-for-reinforcement-fine-tuning": {
-    "hash": "34f6da43e88640c7ceb67677c3f323828c5d03040e1915564d1f35eb494f991c",
-    "inputHash": "715d7ea4c6202247849a4d62a9a74892a2e1b28a1b23ed3abd4827f1cf3b4575",
-    "generatedAt": "2026-12-12T17:46:53.547Z"
+    "hash": "62af494a37869a018f3fc975f467e23b834ce67b6e9b9aaa7afc38f7c9dc42a1",
+    "inputHash": "a85049d5af6457f45384e93fbb2aafc0762133742d52718bb6e63c09c20a14b8",
+    "generatedAt": "2026-12-14T07:49:14.522Z"
   },
   "talks:2026-02-18-global-south-research-posters-showcase-prior-prompt-engineering-for-reinforcement-fine-tuning:light": {
-    "hash": "8294e93514de9f5bcf37d4c1d380a844943a5fc973b1c47bf53216c22fbb3f30",
-    "inputHash": "b9631f980450990adf742c458d912091db96935830f0d9617ad6e0ade62e4d75",
-    "generatedAt": "2026-12-12T17:48:14.308Z"
+    "hash": "338074aff25b1811329767b23e633854ff6eba571f200b472a3f99d13545318c",
+    "inputHash": "a1f444166b98185a69e8baf3cedb2280230fd26cff9f4257eafabaca5f791bcf",
+    "generatedAt": "2026-12-14T07:49:14.663Z"
   },
   "talks:2026-01-23-a-single-answer-is-not-enough-on-generating-ranked-lists-with-medical-reasoning-models": {
-    "hash": "75d8cbd87a515fff6ba223ff86824cb8eb621c656cea6769977349eba5b8505a",
-    "inputHash": "db6329af1c3f1ac64e2b33e426fb156e7d8be4e042c8c96f2eb9648345317a50",
-    "generatedAt": "2026-12-12T17:46:53.694Z"
+    "hash": "68e59f5ee6c06686c77e9dcdaf26611c98d08c1b4838e1c0e83de1204011529e",
+    "inputHash": "52efac4263c0c04c2c97dea08533601ce2ff25aa2af613ddb2849036903de7bf",
+    "generatedAt": "2026-12-14T07:49:14.806Z"
   },
   "talks:2026-01-23-a-single-answer-is-not-enough-on-generating-ranked-lists-with-medical-reasoning-models:light": {
-    "hash": "6b70d4e1c49349c5e8b79d4c7ddb4f45bc696afdbd128e8fc5dc9f6b473587bf",
-    "inputHash": "b49d316bcf06780ed36ff3d4947397721fc1503dd7065ec2f6231e19e542e794",
-    "generatedAt": "2026-12-12T17:48:14.469Z"
+    "hash": "3af3171cc97f6eadbb48a8f88de85409130ba09ac70d346e7711d6eb508bc9d7",
+    "inputHash": "eecd7958d08d703a757395777d5ca8554b8e5ac78b1941ad8eab88820c0ce3c2",
+    "generatedAt": "2026-12-14T07:49:14.950Z"
   },
   "talks:2025-11-08-after-a-phd-what-is-waiting-for-us-a-discussion-and-experience-from-industry-academia-and-startups": {
     "hash": "340bab6e05580067b0109beeeb45a0437133a91b0e124bf061ab45e103158518",
@@ -1430,14 +1430,14 @@
     "generatedAt": "2026-12-14T07:44:16.212Z"
   },
   "talks:2025-10-23-prior-prompt-engineering-for-reinforcement-fine-tuning": {
-    "hash": "d2a1177c9e554e5930fb1dc1f75d39de5c2abb64781007579d4045c4423c4282",
-    "inputHash": "d42c6dc3a8f8850560660c9c895bcd65e0e69a85d00a6f45b61f39d49aa33aad",
-    "generatedAt": "2026-12-12T17:46:54.014Z"
+    "hash": "2a56acb4976082f4b3fd396dec67735e9254fd2915b790b72cb909d622d30cd8",
+    "inputHash": "3b8ff661fe32a690b90279ac5a502156d57b755c1b43399bf87b04f2f9278e57",
+    "generatedAt": "2026-12-14T07:49:15.113Z"
   },
   "talks:2025-10-23-prior-prompt-engineering-for-reinforcement-fine-tuning:light": {
-    "hash": "8487862f7b4dd5eed64111838eed4deba82640706e108afb2ed0e3160145376a",
-    "inputHash": "3ec2bbf26158a3d315fce4bec789426b219c426fa27cb2fafde62caed11f1433",
-    "generatedAt": "2026-12-12T17:48:14.772Z"
+    "hash": "dd265ae4db0c783078055d84d5fff879604cb4795f17488687bd09c964886e71",
+    "inputHash": "5846aff3a53ccd01ce02fe8b3dad8e484c693663d60c4424e12750e6a45e17ce",
+    "generatedAt": "2026-12-14T07:49:15.277Z"
   },
   "talks:2025-07-31-agentic-ai-with-context-engineering": {
     "hash": "0c3d6af36cf678cfa684724810e98a85fc0efacdc9cac4a90584307ae027b572",
@@ -1490,14 +1490,14 @@
     "generatedAt": "2026-12-14T07:47:02.799Z"
   },
   "talks:2025-03-15-open-source-typhoon-democratizing-advanced-ai": {
-    "hash": "4948a5225e096ead0342c0a41110071bfd927c25cd681315cea9170a069e8a69",
-    "inputHash": "d491e43e94f2ed9c5328edbe176996859ed45b1be30acbee562d91c29ba35eca",
-    "generatedAt": "2026-12-12T17:46:54.924Z"
+    "hash": "fdfeefc760e6f63c78010052a9e446f59a373f0d155064bda2d03e8100c6c336",
+    "inputHash": "0732a685d882af6c3e5836a7957fc598e1bca2777aafcc7d2d1e5f5439c7295a",
+    "generatedAt": "2026-12-14T07:49:15.435Z"
   },
   "talks:2025-03-15-open-source-typhoon-democratizing-advanced-ai:light": {
-    "hash": "5fa263001f5314a964f9c06f133cdc259d53ee880949326b5535311ae6cf9681",
-    "inputHash": "61cdf027be4acf5d32e4d8b3662fd3cdeadd3f4718592a8c8b66cd20c94c0459",
-    "generatedAt": "2026-12-12T17:48:15.739Z"
+    "hash": "864abcee57f5a50b909638ab69151d1cda8628fb627fdb331282972233c25326",
+    "inputHash": "46e373b649162cc6f25bc40107ca3853f636e40d2f2f0242d6677cd34d82efef",
+    "generatedAt": "2026-12-14T07:49:15.590Z"
   },
   "talks:2025-02-27-sidata-journal-club-typhoon-t1-typhoon-r1": {
     "hash": "23e623766d85ace74eacdd59e88bc521ae6e3571d57f2091740f5651d9d83611",
