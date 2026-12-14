@@ -1,0 +1,58 @@
+name: Regression checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [library, visual, smoke]
+    env:
+      HUSKY: '0'
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          path: candidate
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: candidate/.nvmrc
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: candidate/package.json
+      - run: pnpm install --frozen-lockfile
+        working-directory: candidate
+      - if: matrix.suite != 'smoke'
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+        working-directory: candidate
+      - if: matrix.suite == 'library'
+        working-directory: candidate
+        run: pnpm docs:test
+      - if: matrix.suite != 'library'
+        working-directory: candidate
+        run: pnpm run build
+      - if: matrix.suite == 'smoke'
+        working-directory: candidate
+        run: |
+          pnpm exec playwright install --with-deps firefox webkit
+          node scripts/browser/smoke.mjs
+      - if: matrix.suite == 'visual'
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: baseline
+      - if: matrix.suite == 'visual'
+        working-directory: baseline
+        run: pnpm install --frozen-lockfile && pnpm run build
+      - if: matrix.suite == 'visual'
+        working-directory: candidate
+        run: node scripts/browser/compare.mjs ../baseline/dist dist
+      - if: always() && matrix.suite == 'visual'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-comparisons
+          path: candidate/output/playwright/compare/
