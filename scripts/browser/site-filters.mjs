@@ -361,3 +361,151 @@ test('archive filters and cards keep their positions while the controller loads'
     }
   }
 });
+
+test('publication details load only on demand and can retry a failed request', async t => {
+  const page = await open(t, '/publications/');
+  const card = page.locator('[data-featured-list] [data-listing-item]');
+  const trigger = card.locator('[data-details-trigger]');
+  const template = card.locator('template[data-details-src]');
+  assert.equal(await template.evaluate(el => el.content.childElementCount), 0);
+  const src = await template.getAttribute('data-details-src');
+  assert.equal(
+    await page.evaluate(
+      url => performance.getEntriesByName(new URL(url, location).href).length,
+      src
+    ),
+    0
+  );
+  let requests = 0;
+  await page.route(src, route =>
+    ++requests === 1 ? route.fulfill({ status: 503 }) : route.continue()
+  );
+  await trigger.click();
+  await card.locator('[data-details-error]').waitFor();
+  await trigger.click();
+  const dialog = page.locator('[data-listing-dialog]');
+  await dialog.getByRole('heading', { name: 'Abstract' }).waitFor();
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await trigger.click();
+  await dialog.getByRole('heading', { name: 'Abstract' }).waitFor();
+  assert.equal(requests, 2);
+});
+
+test('card hover prepares the dialog and shares the pending request with a click', async t => {
+  const page = await open(t, '/publications/');
+  const card = page.locator('[data-featured-list] [data-listing-item]');
+  const src = await card.locator('template').getAttribute('data-details-src');
+  const trigger = card.locator('[data-details-trigger]');
+  const dialog = page.locator('[data-listing-dialog]');
+  const pending = Promise.withResolvers();
+  let requests = 0;
+  await page.route(src, async route => {
+    requests++;
+    await pending.promise;
+    await route.continue();
+  });
+  const started = page.waitForRequest(src);
+  try {
+    await trigger.hover();
+    await started;
+    assert.equal(await dialog.count(), 0);
+    await trigger.click();
+  } finally {
+    pending.resolve();
+  }
+  await dialog.getByRole('heading', { name: 'Abstract' }).waitFor();
+  assert.equal(requests, 1);
+});
+
+test('failed hover stays silent and the first click retries', async t => {
+  const page = await open(t, '/projects/');
+  const card = page.locator('[data-featured-list] [data-listing-item]');
+  const src = await card.locator('template').getAttribute('data-details-src');
+  await page.route(src, route => route.fulfill({ status: 503 }), { times: 1 });
+  const failed = page.waitForResponse(src);
+  await card.locator('.card-art').hover();
+  await (await failed).finished();
+  assert.equal(await card.locator('[data-details-error]').count(), 0);
+  await card.locator('[data-details-trigger]').click();
+  await page.locator('[data-listing-dialog]').waitFor();
+});
+
+test('scrolling past a card cancels hover and keyboard focus warms it', async t => {
+  const page = await open(t, '/talks/');
+  const card = page.locator('[data-featured-list] [data-listing-item]');
+  const trigger = card.locator('[data-details-trigger]');
+  const src = await card.locator('template').getAttribute('data-details-src');
+  let requests = 0;
+  await page.route(src, route => {
+    requests++;
+    return route.continue();
+  });
+  await trigger.evaluate(el => {
+    el.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }));
+    window.dispatchEvent(new Event('scroll'));
+  });
+  await page.waitForTimeout(150);
+  assert.equal(requests, 0);
+  const ready = page.waitForResponse(src);
+  await page.keyboard.press('Tab');
+  await trigger.focus();
+  await ready;
+  await page.waitForFunction(
+    () => document.querySelector('[data-featured-list] template').content.childElementCount > 0
+  );
+  assert.equal(await page.locator('[data-listing-dialog]').count(), 0);
+  await trigger.press('Enter');
+  await page.locator('[data-listing-dialog]').waitFor();
+  assert.equal(requests, 1);
+});
+
+test('touch archives prepare visible cards after scrolling and reuse details on tap', async t => {
+  const page = await open(t, '/', 390, { hasTouch: true });
+  const requests = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/_astro/details-')) requests.push(path);
+  });
+  await page.goto('/publications/');
+  const card = page.locator('[data-grid-list] [data-listing-item]').last();
+  const trigger = card.locator('[data-details-trigger]');
+  const src = await card.locator('template').getAttribute('data-details-src');
+  await page.waitForTimeout(350);
+  assert.ok(requests.length <= 2);
+  assert.ok(!requests.includes(src));
+  const initial = requests.length;
+  // The button may have no layout yet inside a content-visibility: auto item.
+  await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    url =>
+      document.querySelector(`template[data-details-src="${url}"]`).content.childElementCount > 0,
+    src
+  );
+  assert.ok(requests.length - initial <= 2);
+  assert.equal(await page.locator('[data-listing-dialog]').count(), 0);
+  await trigger.tap();
+  await page.locator('[data-listing-dialog]').waitFor();
+  assert.equal(requests.filter(path => path === src).length, 1);
+});
+
+test('Data Saver leaves touch details on demand', async t => {
+  const page = await open(t, '/', 390, { hasTouch: true });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
+  });
+  let requests = 0;
+  await page.route('**/_astro/details-*.json', route => {
+    requests++;
+    return route.continue();
+  });
+  await page.goto('/projects/');
+  const trigger = page.locator('[data-featured-list] [data-details-trigger]');
+  await trigger.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(350);
+  assert.equal(requests, 0);
+  await trigger.tap();
+  await page.locator('[data-listing-dialog]').waitFor();
+  assert.equal(requests, 1);
+});
