@@ -106,8 +106,8 @@
         <rect x="47" y="29" width="11" height="6" rx="2" fill="#f18e79"/>
       </g>
     </g>
-    <path d="M358 428L436 180L526 424M436 180V434" fill="none" stroke="#567be0" stroke-width="19"/>
-    <g transform="translate(423 160) rotate(-19) scale(0.98)">
+    <path d="M358 428L436 213L526 424M436 213V434" fill="none" stroke="#567be0" stroke-width="19"/>
+    <g transform="translate(423 193) rotate(-19) scale(0.98)">
       <path d="M-119 -19l-15 -8h201l15 8Z" fill="#7a91d3"/>
       <path d="M-119 -19l-15 -8v41l15 8Z" fill="#19275c"/>
       <rect x="-120" y="-20" width="202" height="42" rx="3" fill="url(#jeans)"/>

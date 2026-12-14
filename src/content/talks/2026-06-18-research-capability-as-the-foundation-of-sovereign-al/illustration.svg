@@ -165,7 +165,7 @@
       <path d="M73 -105l-6 -3v42l6 3Z" fill="#c94458"/>
       <rect x="72" y="-106" width="33" height="43" rx="3" fill="url(#coral)"/>
     </g>
-    <g transform="translate(71 130) scale(0.82)">
+    <g transform="translate(71 87) scale(0.82)">
       <path d="M-7 -22l-4 -2h14l4 2Z" fill="#fff39a"/>
       <path d="M-7 -22l-4 -2v44l4 2Z" fill="#dc710e"/>
       <rect x="-8" y="-23" width="15" height="45" rx="2" fill="url(#gold)"/>

@@ -1320,14 +1320,14 @@
     "generatedAt": "2026-12-12T17:48:13.003Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al": {
-    "hash": "657225e6cdb0207992f23132cc1a2c9c7d7a3df2f7c50e531e7f2e49c840669d",
-    "inputHash": "610a7f860d719eedce7ba510ad9493a017c145f4c10cc358f296a85b4d90c8f2",
-    "generatedAt": "2026-12-14T07:49:13.279Z"
+    "hash": "c249269c273a95b0ef34fdd57c5660ad6de63e0e7cc4d30d50ae3c9d5e20a583",
+    "inputHash": "4eb03ae2125b35d5c58e543600728b770d22c976e3cbbd2875491d4a2455cfd5",
+    "generatedAt": "2026-12-14T07:51:01.612Z"
   },
   "talks:2026-06-18-research-capability-as-the-foundation-of-sovereign-al:light": {
-    "hash": "808bda03880ee344a766843bb01a8e86577c436695daf6b19b049507b1a25681",
-    "inputHash": "8b5971d58432a3017839eb50916a657e4a5b1885e340bdcd1059aaeb5f99a379",
-    "generatedAt": "2026-12-14T07:49:13.439Z"
+    "hash": "dbfbccc300ab86b77257db98e96e1967f7d765673107e18093e70c6abd22146a",
+    "inputHash": "51f11925a3deec2090663217466b1d82f023eae329cd0fb3beb8dfae88b22638",
+    "generatedAt": "2026-12-14T07:51:01.767Z"
   },
   "talks:2026-05-31-sit-hackathon-2026": {
     "hash": "a275e4643659ea02597bb7b1b1509ed8b780c9e2842d954227047c921e084ac4",
@@ -1350,14 +1350,14 @@
     "generatedAt": "2026-12-14T07:50:16.823Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026": {
-    "hash": "4982cb36ee69e632d348bf39a6c7353d1a47698480859edbb6345121c8b2946d",
-    "inputHash": "61a6d18edfe5215199a85332966ac17af1b7db9986e73efbac29ba4a8a56157c",
-    "generatedAt": "2026-12-14T07:49:13.591Z"
+    "hash": "85036996002e76c3e43309da9a93b8baf624c65df286de0f32dd32ec516a9ee2",
+    "inputHash": "38c3544b69296dec87638090a2e8814939a78f5d4e47d921e4a7b85085ef21ae",
+    "generatedAt": "2026-12-14T07:51:01.918Z"
   },
   "talks:2026-05-28-scbx-ai-outlook-2026:light": {
-    "hash": "b8af6a8ffcc02e578fd5138a5e35f9840f7d4d71caca9aa7775d74de99f9d6f6",
-    "inputHash": "775267e53d411462a935a61bc6c77ac346da7b029dbd97889032ba18ce771ae8",
-    "generatedAt": "2026-12-14T07:49:13.745Z"
+    "hash": "32c891ab2665829891953cea543b72e4b49fa8ada2d09dd202adee3882e320e6",
+    "inputHash": "e98ee048431f10ab3acad1d632be640cfbebd51a057df1549c69ca6075002974",
+    "generatedAt": "2026-12-14T07:51:02.067Z"
   },
   "talks:2026-05-08-where-are-we-in-the-ai-world-from-ai-adoption-to-building-national-capability": {
     "hash": "0613c0327469eda4c44ce0318abe388a8ee9561ee1dc8470e0a7d78bb1d509bb",
@@ -1380,14 +1380,14 @@
     "generatedAt": "2026-12-14T07:49:14.382Z"
   },
   "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows": {
-    "hash": "f1b1f5cb301f94735dab52ab8d5bbeca6ffbbb18f92363110041beb7e39970f0",
-    "inputHash": "fb8b1b335194de0883fce2ade131698becbcbd92de3673f7ee90704a6cd275da",
-    "generatedAt": "2026-12-14T07:47:01.442Z"
+    "hash": "8a9d0876c8e87df40ab35c482c611eceb265954015cd9fe5e152573f10ee40c3",
+    "inputHash": "13e22157d22c362ded85cc36b7185e9a55c4e3640d06214b8825796765493fbb",
+    "generatedAt": "2026-12-14T07:51:02.222Z"
   },
   "talks:2026-03-09-open-models-smarter-agents-practical-lessons-from-modern-agentic-workflows:light": {
-    "hash": "91ea4188089e03de5ac1d70e8a5c5b3bfc6cf1c3e2d9b160b91b168d90b3ef98",
-    "inputHash": "3327b815f3ecf03940297ef4913ebb8f279891c95e5f4332c8201eebacd41075",
-    "generatedAt": "2026-12-14T07:47:01.592Z"
+    "hash": "72fa7aadee210bc3f63138847e9d8a4c1f04b4309236642e8a3af6af6510eedc",
+    "inputHash": "e080ba4c56a5cce553395b628fa903751f2aba0917bdef26e53ada11cf8914ac",
+    "generatedAt": "2026-12-14T07:51:02.380Z"
   },
   "talks:2026-02-26-agentic-ai-with-context-engineering": {
     "hash": "9b8c1846c0a8a71665d058c4552cb01e89ebb66b74a3a6320166519668a0d3c4",
