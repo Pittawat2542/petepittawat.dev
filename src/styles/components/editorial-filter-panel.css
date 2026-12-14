@@ -145,8 +145,8 @@
   max-height: min(22rem, 40dvh);
   overflow-y: auto;
   scrollbar-width: thin;
-  padding: 3px;
-  margin-inline: -3px;
+  padding: var(--space-1);
+  margin-inline: calc(-1 * var(--space-1));
 }
 [data-active-chips] {
   min-width: 0;
@@ -181,7 +181,7 @@
 }
 @media (width < 23rem) {
   .archive-sort-field {
-    --switch-width: 2.75rem;
+    --switch-width: var(--control-height);
   }
   .archive-sort-field > svg {
     display: none;

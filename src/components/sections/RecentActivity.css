@@ -10,11 +10,11 @@
 @media (width <= 759px) {
   #activity[data-home-section] .updates li {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
-    gap: 4px 10px;
+    grid-template-columns: var(--track) minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-2-5);
     align-items: center;
     margin: 0;
-    padding: 10px 0;
+    padding: var(--space-2-5) 0;
   }
   #activity[data-home-section] .updates li:not(:last-child)::before {
     top: 26px;
@@ -31,13 +31,13 @@
   }
   #activity[data-home-section] h3 {
     grid-column: 2/-1;
-    line-height: 1.42;
+    line-height: var(--leading-lead);
   }
   #activity[data-home-section] .archive-card {
-    margin: 12px 0 0;
+    margin: var(--space-3) 0 0;
   }
   #activity[data-home-section] header {
-    margin-bottom: 4px;
+    margin-bottom: var(--space-1);
   }
 }
 @media (width < 520px) {

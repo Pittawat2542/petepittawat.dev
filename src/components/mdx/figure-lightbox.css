@@ -15,7 +15,7 @@
   top: calc(env(safe-area-inset-top) + var(--space-3));
   right: calc(env(safe-area-inset-right) + var(--space-3));
   z-index: 1;
-  --button-height: 2.75rem;
+  --button-height: var(--control-height);
   color: var(--brand-on-solid);
   background: var(--color-overlay-backdrop);
   border-radius: 50%;

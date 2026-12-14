@@ -109,7 +109,7 @@
   border: 1px solid var(--border-default);
   padding: 0 var(--space-1);
   border-radius: var(--space-1);
-  font: 500 var(--type-caption)/1.6 system-ui;
+  font: 500 var(--type-caption)/var(--leading-body) system-ui;
 }
 .navbar-icons {
   display: grid;

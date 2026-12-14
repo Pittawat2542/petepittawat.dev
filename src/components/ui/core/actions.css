@@ -1,6 +1,6 @@
 /* Buttons and static badges share a primary fill. Only buttons have interaction states. */
 .site-button {
-  --action-shadow: 0 4px 12px -4px rgb(3 12 35 / 18%);
+  --action-shadow: var(--shadow-action);
   transition:
     translate var(--motion-duration-fast) ease-out,
     box-shadow var(--motion-duration-fast) ease,
@@ -139,7 +139,7 @@
     [aria-disabled='true']
   ) {
   /* Darken the entire gradient without dimming the label. */
-  box-shadow: inset 0 0 0 var(--button-height) rgb(4 15 53 / 32%);
+  box-shadow: inset 0 0 0 var(--button-height) var(--surface-pressed);
 }
 .site-button:is(:disabled, [aria-disabled='true'], [data-preview='disabled']) {
   opacity: 0.5;

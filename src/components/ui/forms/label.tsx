@@ -13,7 +13,7 @@ export function Label({ className, children, required, readOnly, onClick, ...pro
   return (
     <label
       className={cn(
-        'form-label text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+        'form-label type-control leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
         className
       )}
       onClick={event => {

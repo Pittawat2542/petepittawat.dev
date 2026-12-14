@@ -324,11 +324,11 @@ main:has(> #summit) {
   }
 }
 #summit ~ :is(#work, #writing, #activity, #contact) {
-  margin-top: clamp(44px, 5.4vw, 86px);
+  margin-top: clamp(var(--space-10), 5.4vw, calc(var(--space-16) + var(--space-6)));
 }
 @media (width<1248px) {
   #summit ~ #work {
-    margin-top: max(52px, 6vw);
+    margin-top: max(var(--space-14), 6vw);
   }
 }
 .heading-art {
@@ -336,20 +336,20 @@ main:has(> #summit) {
 }
 @media (width <= 759px) {
   main:has(> #summit) {
-    padding-top: calc(var(--nav-height) + 22px);
-    padding-bottom: 16px;
+    padding-top: calc(var(--nav-height) + var(--space-6));
+    padding-bottom: var(--space-4);
   }
   #summit ~ section:not(#hero, #work) {
-    margin-top: 32px;
+    margin-top: var(--space-8);
   }
   #summit ~ #contact {
-    margin-top: 48px;
+    margin-top: var(--space-12);
   }
   #summit ~ section header {
-    margin-bottom: 12px;
+    margin-bottom: var(--space-3);
   }
   #summit ~ section header .actions a {
-    min-height: 44px;
+    min-height: var(--control-height);
     margin-block: 0;
   }
   #summit ~ section h2:has(.heading-art) > svg:not(.heading-art) {
@@ -365,19 +365,19 @@ main:has(> #summit) {
   body:has(#summit) .site-footer__main {
     align-items: center;
     gap: 0;
-    padding-block: 8px 16px;
+    padding-block: var(--space-2) var(--space-4);
   }
   body:has(#summit) .site-footer__main .identity {
     flex-flow: row nowrap;
-    gap: 10px;
+    gap: var(--space-2-5);
     align-items: center;
   }
   body:has(#summit) .site-footer__main nav {
     margin-inline: auto;
-    column-gap: 20px;
+    column-gap: var(--space-5);
   }
   body:has(#summit) .site-footer__main a {
-    min-height: 44px;
+    min-height: var(--control-height);
   }
 }
 @media (width < 520px) {

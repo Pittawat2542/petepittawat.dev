@@ -1,8 +1,8 @@
 .choice {
-  --choice-enter: 180ms;
-  --choice-exit: 120ms;
-  --choice-highlight: 130ms;
-  --choice-fade: 110ms;
+  --choice-enter: var(--motion-duration-enter);
+  --choice-exit: var(--motion-duration-exit);
+  --choice-highlight: var(--motion-duration-fast);
+  --choice-fade: var(--motion-duration-exit);
   min-width: 0;
   max-width: 100%;
 }
@@ -40,12 +40,12 @@
 }
 .choice-value[data-placeholder='true'],
 .choice-empty {
-  color: var(--caption, var(--muted-foreground));
+  color: var(--text-muted);
 }
 /* Keep the item and its panel concentric. */
 .choice-panel {
-  --choice-inset: 6px;
-  --choice-radius: var(--radius-card, 18px);
+  --choice-inset: var(--space-1-5);
+  --choice-radius: var(--radius-card);
 }
 .choice-panel .select-item {
   border-radius: calc(var(--choice-radius) - var(--choice-inset));
@@ -55,10 +55,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: var(--choice-inset);
-  border: 1px solid var(--brand-border, var(--border-default));
+  border: 1px solid var(--border-default);
   border-radius: var(--choice-radius);
-  color: var(--text-primary, var(--brand-on-surface));
-  background: var(--color-surface, var(--brand-surface));
+  color: var(--text-primary);
+  background: var(--color-surface);
   text-align: start;
   font: inherit;
   font-size: var(--type-field);
@@ -69,7 +69,7 @@
   max-height: var(--panel-height);
   position: fixed;
   inset: auto;
-  box-shadow: var(--shadow-choice);
+  box-shadow: var(--shadow-menu);
 }
 .choice-panel:focus-visible {
   outline: none;
@@ -84,14 +84,14 @@
   display: flex;
   gap: 0.65em;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control-height);
   cursor: pointer;
-  line-height: 1.35;
+  line-height: var(--leading-control);
 }
 .choice-icon,
 .choice-text {
   display: grid;
-  gap: 2px;
+  gap: var(--space-half);
 }
 .choice-icon svg,
 .choice-panel .select-item > svg {
@@ -109,7 +109,7 @@
   padding: 0;
   background: transparent;
   font-size: 0.84em;
-  color: var(--caption, var(--text-muted));
+  color: var(--text-muted);
 }
 .select-item[aria-selected='false'] > .select-check {
   visibility: hidden;
@@ -160,11 +160,11 @@
   padding: 0.65em 0.8em 0.35em;
   font-size: 0.82em;
   font-weight: 600;
-  color: var(--caption, var(--text-muted));
+  color: var(--text-muted);
 }
 .choice-level > [role='group']:not(:first-child) {
   margin-top: var(--space-1);
-  border-top: 1px solid var(--brand-border, var(--border-default));
+  border-top: 1px solid var(--border-default);
 }
 .choice-panel .select-item[aria-expanded='true'] {
   color: var(--color-accent-primary);
@@ -189,7 +189,7 @@
   width: var(--flyout-width);
   left: calc(100% + 5px);
   max-height: min(368px, 100dvh - 16px);
-  box-shadow: var(--shadow-choice);
+  box-shadow: var(--shadow-menu);
 }
 .choice-panel[data-flip='true'] > .choice-level[role='group'] {
   left: auto;
@@ -202,14 +202,14 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1-5);
   font: inherit;
   font-weight: 600;
   color: var(--color-accent-primary);
   padding-inline: var(--space-2);
-  min-height: 44px;
+  min-height: var(--control-height);
   border: 0;
-  border-bottom: 1px solid var(--brand-border, var(--border-default));
+  border-bottom: 1px solid var(--border-default);
   border-radius: 0;
   margin-bottom: var(--space-1);
   background: transparent;
@@ -227,8 +227,8 @@
   width: 19px;
   height: 19px;
   border: 1.5px solid color-mix(in oklab, currentColor 36%, transparent);
-  border-radius: 7px;
-  corner-shape: squircle;
+  border-radius: var(--radius-inner);
+  corner-shape: var(--corner-shape);
 }
 .choice-panel .choice-mark > svg {
   width: 13px;
@@ -249,23 +249,23 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--space-1);
   min-width: 0;
-  padding-block: 6px;
+  padding-block: var(--space-1-5);
 }
 .choice-chip {
   corner-shape: round;
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  gap: 5px;
-  padding: 5px 9px;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
   box-sizing: border-box;
   background: var(--brand-selection, var(--surface-selected));
   color: var(--brand-on-selection, var(--text-primary));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.88em;
-  line-height: 1.4;
+  line-height: var(--leading-lead);
   font-weight: 500;
 }
 .choice-separator {
@@ -287,14 +287,14 @@
   color: inherit;
 }
 .choice-trigger:has(.choice-values) {
-  padding-inline-start: 7px;
+  padding-inline-start: var(--space-2);
 }
 .choice-summary {
   min-width: 0;
   pointer-events: none;
 }
 .choice-search:has(.choice-summary) {
-  padding-inline-start: 7px;
+  padding-inline-start: var(--space-2);
 }
 .choice-search .choice-summary + input {
   position: absolute;
@@ -325,7 +325,8 @@
     pointer-events: none;
   }
   .choice[data-input='pointer'] .choice-panel:popover-open {
-    transition-duration: 140ms, var(--choice-enter), var(--choice-enter), var(--choice-enter);
+    transition-duration:
+      var(--motion-duration-fast), var(--choice-enter), var(--choice-enter), var(--choice-enter);
     @starting-style {
       opacity: 0;
       transform: scale(0.97);
@@ -343,7 +344,7 @@
   .choice[data-input='pointer'] .choice-chip {
     transition:
       opacity var(--choice-fade) ease,
-      transform 150ms var(--choice-ease);
+      transform var(--motion-duration-fast) var(--choice-ease);
   }
   .choice[data-input='pointer'] .choice-chip {
     @starting-style {
@@ -354,7 +355,7 @@
   .choice[data-input='pointer'] .choice-level[role='group'] {
     transition:
       opacity var(--choice-exit) ease,
-      transform 160ms var(--choice-ease);
+      transform var(--motion-duration-fast) var(--choice-ease);
     @starting-style {
       opacity: 0;
       transform: translateX(5px);

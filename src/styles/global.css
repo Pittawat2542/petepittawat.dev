@@ -43,10 +43,6 @@
   --radius-md: var(--radius-control);
   --radius-sm: var(--radius-control);
 
-  --text-xs: var(--type-meta);
-  --text-xs--line-height: var(--leading-body);
-  --text-sm: var(--type-control);
-  --text-sm--line-height: var(--leading-control);
   --text-base: var(--type-body);
   --text-base--line-height: var(--leading-body);
   --text-lg: var(--type-body-lg);
@@ -433,7 +429,7 @@
   :where(a, button, [role='button']):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-inner);
   }
 
   h1,
@@ -557,11 +553,11 @@
   }
 
   .duration-300 {
-    animation-duration: 300ms;
+    animation-duration: var(--motion-duration-slow);
   }
 
   .duration-200 {
-    animation-duration: 200ms;
+    animation-duration: calc(2 * var(--motion-stagger-md));
   }
 
   /* Enhanced micro-interactions */
@@ -608,7 +604,7 @@
 
   .card-hover-lift:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-floating);
   }
 
   .card-subtle-lift {
@@ -619,7 +615,7 @@
 
   .card-subtle-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-raised);
   }
 
   .page-shell {
@@ -738,28 +734,28 @@
     animation-delay: 0ms;
   }
   .stagger-fade-in:nth-child(2) {
-    animation-delay: 100ms;
+    animation-delay: calc(1 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(3) {
-    animation-delay: 200ms;
+    animation-delay: calc(2 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(4) {
-    animation-delay: 300ms;
+    animation-delay: calc(3 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(5) {
-    animation-delay: 400ms;
+    animation-delay: calc(4 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(6) {
-    animation-delay: 500ms;
+    animation-delay: calc(5 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(7) {
-    animation-delay: 600ms;
+    animation-delay: calc(6 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(8) {
-    animation-delay: 700ms;
+    animation-delay: calc(7 * var(--motion-stagger-md));
   }
   .stagger-fade-in:nth-child(9) {
-    animation-delay: 800ms;
+    animation-delay: calc(8 * var(--motion-stagger-md));
   }
 
   @keyframes fade-slide-up {
@@ -1031,7 +1027,7 @@ body.page-theme .glass-section::before {
 
 /* Avatar helpers: keep profile images perfectly round */
 .avatar-round {
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }

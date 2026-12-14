@@ -5,12 +5,12 @@
   min-height: auto;
 }
 #writing[data-home-section] .blog-card__compact {
-  gap: 12px;
+  gap: var(--space-3);
 }
 @container (min-width:760px) {
   #writing[data-home-section] #latest-blog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--space-4);
   }
   #writing[data-home-section] #latest-blog > li:first-child {
     grid-area: 1/1/2/3;
@@ -32,12 +32,12 @@
     aspect-ratio: auto;
   }
   #writing[data-home-section] .media-card__body {
-    padding: 24px;
+    padding: var(--space-6);
   }
 }
 @media (width <= 759px) {
   #writing[data-home-section] #latest-blog {
-    gap: 12px;
+    gap: var(--space-3);
   }
   #writing[data-home-section] .blog-card--compact-note .type-card-title {
     display: block;

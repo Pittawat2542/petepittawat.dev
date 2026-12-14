@@ -77,7 +77,7 @@ export function BlogCard({
   const action = (
     <span
       className={cn(
-        'blog-card__detail text-card-foreground text-sm font-semibold',
+        'blog-card__detail text-card-foreground type-control font-semibold',
         !compact && 'ml-auto'
       )}
     >

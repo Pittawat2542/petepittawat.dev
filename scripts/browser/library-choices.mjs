@@ -382,7 +382,15 @@ test('pointer opening leaves focus on the trigger and nests the selected corners
         const style = getComputedStyle(el);
         return [style.borderTopLeftRadius, style.getPropertyValue('corner-top-left-shape')];
       });
-      assert.equal(radius, '7px');
+      assert.equal(radius, '8px');
+      // Verify the shared inner radius drives both checked and unchecked marks.
+      const themedRadius = await mark.evaluate(el => {
+        el.style.setProperty('--radius-inner', '5px');
+        const value = getComputedStyle(el).borderTopLeftRadius;
+        el.style.removeProperty('--radius-inner');
+        return value;
+      });
+      assert.equal(themedRadius, '5px');
       if (shape) assert.match(shape, /^(squircle|superellipse\(2\))$/);
     }
     await trigger.press('ArrowDown');

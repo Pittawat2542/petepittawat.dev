@@ -85,14 +85,16 @@ function format(date: string) {
   </nav>
 </HomeSection>
 <style>
-  .updates {
-    --track: 32px;
-    --gap: 10px;
+  .updates,
+  .archive-card {
+    --activity-date: 106px;
+    --track: var(--space-8);
+    --gap: var(--space-2-5);
   }
   li {
     --tone: var(--color-accent-primary);
     display: grid;
-    grid-template-columns: 106px var(--track) minmax(0, 1fr);
+    grid-template-columns: var(--activity-date) var(--track) minmax(0, 1fr);
     gap: var(--space-3);
     align-items: center;
     position: relative;
@@ -110,7 +112,7 @@ function format(date: string) {
   li + li:after {
     content: '';
     position: absolute;
-    left: 133px;
+    left: calc(var(--activity-date) + var(--space-3) + var(--track) / 2 - 1px);
     width: 2px;
     background: var(--border-default);
   }
@@ -123,7 +125,7 @@ function format(date: string) {
     bottom: 50%;
   }
   time {
-    font: 500 var(--type-control)/1.5 var(--font-body);
+    font: 500 var(--type-control)/var(--leading-body) var(--font-body);
     font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
     text-align: right;
@@ -146,19 +148,19 @@ function format(date: string) {
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr);
     align-items: center;
-    gap: 14px;
-    padding: var(--space-3) 17px;
+    gap: var(--space-3-5);
+    padding: var(--space-3) var(--space-4);
     border: 1px solid var(--border-default);
-    border-radius: 14px;
-    corner-shape: squircle;
+    border-radius: var(--radius-card);
+    corner-shape: var(--corner-shape);
   }
   .kind {
     color: var(--tone);
-    font: 600 var(--type-control)/1.5 var(--font-body);
+    font: 600 var(--type-control)/var(--leading-body) var(--font-body);
     border-right: 1px solid var(--border-default);
   }
   h3 {
-    font: 600 var(--type-body)/1.4 var(--font-heading);
+    font: 600 var(--type-body)/var(--leading-lead) var(--font-heading);
     overflow-wrap: anywhere;
   }
   .entry a {
@@ -180,17 +182,20 @@ function format(date: string) {
     border-color: var(--tone);
   }
   @container (max-width:720px) {
+    li,
+    .archive-card {
+      --track: calc(var(--space-6) + var(--space-1));
+      --gap: var(--space-3-5);
+    }
     li {
-      --track: 28px;
-      --gap: 14px;
       grid-template-columns: var(--track) minmax(0, 1fr);
-      gap: var(--space-1) 10px;
+      gap: var(--space-1) var(--space-2-5);
     }
     li + li:after {
       display: none;
     }
     li:not(:last-child):before {
-      left: 13px;
+      left: calc(var(--track) / 2 - 1px);
       top: 12px;
       bottom: -24px;
     }
@@ -206,8 +211,8 @@ function format(date: string) {
     .entry {
       grid-column: 2;
       grid-template-columns: minmax(0, 1fr);
-      gap: 2px;
-      padding: 10px var(--space-3);
+      gap: var(--space-half);
+      padding: var(--space-2-5) var(--space-3);
     }
     .kind {
       border: 0;
@@ -218,13 +223,13 @@ function format(date: string) {
   }
   .archive-card {
     display: grid;
-    margin: 10px 0 0 162px;
+    margin: var(--space-2-5) 0 0 calc(var(--activity-date) + var(--track) + 2 * var(--space-3));
     border: 1px dashed var(--border-default);
-    border-radius: 14px;
-    corner-shape: squircle;
+    border-radius: var(--radius-card);
+    corner-shape: var(--corner-shape);
     background: color-mix(in oklab, var(--color-accent-primary) 3%, var(--surface-page));
     color: var(--color-accent-primary);
-    font: 600 var(--type-field)/1.4 var(--font-body);
+    font: 600 var(--type-field)/var(--leading-lead) var(--font-body);
   }
   .archive-card > * {
     grid-area: 1/1;
@@ -234,7 +239,7 @@ function format(date: string) {
     pointer-events: none;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: var(--space-2-5);
   }
 
   .destinations {
@@ -248,7 +253,7 @@ function format(date: string) {
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control-height);
     padding: 0 var(--space-6);
     text-decoration: none;
     color: inherit;
@@ -267,16 +272,16 @@ function format(date: string) {
   }
   .destinations a:focus-visible {
     outline-offset: -4px;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
   }
   @container (max-width:720px) {
     .archive-card {
-      margin: 14px 0 0 38px;
+      margin: var(--space-3-5) 0 0 calc(var(--track) + var(--space-2-5));
     }
   }
   @container (max-width:850px) {
     .destinations a {
-      padding: 0 clamp(6px, 2cqw, 14px);
+      padding: 0 clamp(var(--space-1-5), 2cqw, var(--space-3-5));
     }
   }
   @container (max-width:510px) {
@@ -286,7 +291,7 @@ function format(date: string) {
     }
     .destinations a {
       padding: 0 var(--space-1);
-      gap: 6px;
+      gap: var(--space-1-5);
       font-size: var(--type-control);
     }
     .destinations a:nth-child(3):before {

@@ -2,7 +2,7 @@
   #hero[data-home-section] .paths {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--space-4);
   }
   #hero[data-home-section] .paths li {
     display: block;
@@ -10,25 +10,25 @@
     border: 0;
   }
   #hero[data-home-section] .paths p {
-    margin-top: 4px;
-    line-height: 1.45;
+    margin-top: var(--space-1);
+    line-height: var(--leading-lead);
     text-wrap: pretty;
   }
   #hero[data-home-section] .approach {
-    gap: 12px;
-    margin-top: 16px;
-    padding-top: 14px;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3-5);
   }
   #hero[data-home-section] .intro {
-    row-gap: 8px;
+    row-gap: var(--space-2);
   }
   #hero[data-home-section] .groups a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--control-height);
   }
   #hero[data-home-section] .groups {
-    margin-block: -4px;
+    margin-block: calc(-1 * var(--space-1));
   }
 }
 @media (width < 520px) {
@@ -39,7 +39,7 @@
 @media (width < 365px) {
   #hero[data-home-section] .paths {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space-2);
   }
   #hero[data-home-section] .paths li {
     display: grid;

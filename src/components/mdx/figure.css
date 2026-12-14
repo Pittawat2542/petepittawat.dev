@@ -9,7 +9,7 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-card);
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape);
   border: 1px solid var(--border-default);
 }
 .mdx-figure figcaption {

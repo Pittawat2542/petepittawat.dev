@@ -6,7 +6,7 @@
   border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--surface-page));
   background: color-mix(in oklab, var(--tone) 7%, var(--surface-page));
   color: var(--text-primary);
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape);
 }
 .callout.note {
   --tone: var(--text-secondary);

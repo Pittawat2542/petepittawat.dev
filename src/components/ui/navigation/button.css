@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-icon);
-  --button-height: 2.25rem;
+  --button-height: var(--button-size-md);
   min-height: var(--button-height);
   box-sizing: border-box;
   border: 0;
@@ -35,7 +35,7 @@ a.site-button:any-link,
 }
 
 .site-button--subtle {
-  --subtle-hover-fill: rgb(255 255 255 / 10%);
+  --subtle-hover-fill: var(--surface-highlight);
   --subtle-hover-ink: var(--color-accent-primary);
   background: transparent;
   color: var(--text-secondary);
@@ -55,11 +55,11 @@ a.site-button:any-link,
   background-color: var(--button-hover-fill, var(--subtle-hover-fill));
 }
 .site-button--sm {
-  --button-height: 2rem;
+  --button-height: var(--button-size-sm);
   padding-inline: var(--space-4);
 }
 .site-button--lg {
-  --button-height: 2.5rem;
+  --button-height: var(--button-size-lg);
   padding-inline: calc(var(--space-6) + var(--space-1));
 }
 .site-button[data-single-child]:has(> :is(svg, [data-button-icon]):only-child) {

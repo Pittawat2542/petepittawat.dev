@@ -25,7 +25,7 @@ export function TooltipContent({
         sideOffset={sideOffset}
         collisionPadding={8}
         className={cn(
-          'site-tip z-[2000] w-fit max-w-[min(18rem,var(--radix-tooltip-content-available-width))] px-3 py-1.5 text-xs wrap-anywhere',
+          'site-tip type-meta z-[2000] w-fit max-w-[min(18rem,var(--radix-tooltip-content-available-width))] px-3 py-1.5 wrap-anywhere',
           className
         )}
         {...props}

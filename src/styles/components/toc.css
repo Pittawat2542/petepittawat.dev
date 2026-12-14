@@ -59,7 +59,7 @@
   display: block;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-control);
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape);
   color: var(--text-secondary);
   font-size: var(--type-body-sm);
   line-height: var(--leading-body);

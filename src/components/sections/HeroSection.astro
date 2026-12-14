@@ -128,7 +128,7 @@ const { th } = Astro.props;
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     align-items: center;
-    gap: 28px;
+    gap: var(--space-6);
   }
   .personal {
     display: grid;
@@ -137,7 +137,7 @@ const { th } = Astro.props;
   }
   h1 {
     font-size: min(6.5cqw, var(--type-home-display));
-    line-height: 1.1;
+    line-height: var(--leading-title);
     letter-spacing: -0.035em;
   }
   h1 b {
@@ -156,14 +156,14 @@ const { th } = Astro.props;
     stroke-linecap: round;
   }
   .byline {
-    font: 600 var(--type-wordmark)/1.4 var(--font-heading);
+    font: 600 var(--type-wordmark)/var(--leading-lead) var(--font-heading);
   }
   .affiliations {
-    margin-top: -6px;
+    margin-top: calc(-1 * var(--space-1-5));
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 2px var(--space-5);
+    gap: var(--space-half) var(--space-5);
   }
   .position,
   .groups,
@@ -203,10 +203,10 @@ const { th } = Astro.props;
   .groups a {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--space-1);
     color: var(--text-muted);
-    font: 500 var(--type-control)/1.6 var(--font-body);
-    padding-block: 3px;
+    font: 500 var(--type-control)/var(--leading-body) var(--font-body);
+    padding-block: var(--space-1);
     text-decoration: none;
     text-underline-offset: 4px;
     text-decoration-color: var(--border-default);
@@ -217,7 +217,7 @@ const { th } = Astro.props;
     text-decoration: underline;
   }
   .lead {
-    font: 600 var(--type-home-question)/1.32 var(--font-heading);
+    font: 600 var(--type-home-question)/var(--leading-control) var(--font-heading);
     letter-spacing: -0.015em;
     text-wrap: balance;
     margin-top: var(--space-3);
@@ -230,7 +230,7 @@ const { th } = Astro.props;
     white-space: nowrap;
   }
   :lang(th):is(.lead, h1) {
-    line-height: 1.45;
+    line-height: var(--leading-lead);
     letter-spacing: normal;
     text-wrap: balance;
   }
@@ -258,7 +258,7 @@ const { th } = Astro.props;
     padding-top: var(--space-6);
   }
   .approach > div {
-    font: 600 var(--type-home-statement)/1.4 var(--font-heading);
+    font: 600 var(--type-home-statement)/var(--leading-lead) var(--font-heading);
     text-wrap: pretty;
   }
   .paths {
@@ -274,11 +274,11 @@ const { th } = Astro.props;
     padding-left: var(--space-6);
   }
   h2 {
-    font: 700 var(--type-home-path)/1.3 var(--font-heading);
-    margin: 0 0 6px;
+    font: 700 var(--type-home-path)/var(--leading-control) var(--font-heading);
+    margin: 0 0 var(--space-1-5);
   }
   .paths p {
-    font: 400 var(--type-field-lg)/1.5 var(--font-body);
+    font: 400 var(--type-field-lg)/var(--leading-body) var(--font-body);
     color: var(--text-secondary);
     text-wrap: pretty;
   }
@@ -289,7 +289,7 @@ const { th } = Astro.props;
     }
 
     .approach {
-      gap: 18px;
+      gap: var(--space-4);
       padding-top: var(--space-5);
       margin-top: var(--space-6);
       grid-template-columns: 1.15fr 2fr;
@@ -351,7 +351,7 @@ const { th } = Astro.props;
       margin: 0;
     }
     .groups {
-      gap: 0 14px;
+      gap: 0 var(--space-3-5);
       flex-direction: row;
     }
     .groups a {
@@ -359,7 +359,7 @@ const { th } = Astro.props;
     }
     .lead {
       font-size: clamp(var(--type-wordmark), 4.5cqw, var(--type-home-support));
-      margin-top: 6px;
+      margin-top: var(--space-1-5);
     }
     .approach {
       grid-template-columns: 1fr;
@@ -393,7 +393,7 @@ const { th } = Astro.props;
     .intro {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--space-2-5);
     }
     .orbit-box {
       order: -1;
@@ -423,11 +423,11 @@ const { th } = Astro.props;
       display: grid;
       grid-template-columns: 106px 1fr;
       align-items: baseline;
-      padding-top: 10px;
+      padding-top: var(--space-2-5);
     }
     h2 {
       font-size: var(--type-field-lg);
-      gap: 5px;
+      gap: var(--space-1);
     }
   }
   @container intro (480px <= width <= 700px) {
@@ -446,7 +446,7 @@ const { th } = Astro.props;
     }
     .paths li {
       position: relative;
-      padding-left: 34px;
+      padding-left: var(--space-8);
     }
     .paths svg {
       position: absolute;
@@ -499,7 +499,7 @@ const { th } = Astro.props;
     position: absolute;
     inset-inline: 0;
     top: 50%;
-    height: 44px;
+    height: var(--control-height);
     transform: translateY(-50%);
   }
 </style>

@@ -7,8 +7,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: 1.75rem;
-  font: 600 var(--type-section-title)/1.2 var(--font-heading);
+  margin-bottom: var(--space-6);
+  font: 600 var(--type-section-title)/var(--leading-heading) var(--font-heading);
   letter-spacing: -0.035em;
 }
 
@@ -18,14 +18,14 @@
 }
 
 .academic-services__year h3 {
-  font: 400 var(--type-section-title)/1.3 var(--font-editorial);
+  font: 400 var(--type-section-title)/var(--leading-control) var(--font-editorial);
   color: var(--color-accent-primary);
 }
 
 .academic-services__year ul {
   position: relative;
   border-left: 1px solid var(--editorial-rule);
-  padding: 0 0 var(--space-6) 2.25rem;
+  padding: 0 0 var(--space-6) var(--space-8);
 }
 
 .academic-services__year ul::before {
@@ -54,8 +54,8 @@
   grid-template-columns: minmax(0, 1fr) max-content 1.125rem;
   align-items: baseline;
   gap: var(--space-4);
-  padding-block: 0.625rem;
-  font: 500 var(--type-body-sm)/1.55 var(--font-body);
+  padding-block: var(--space-2-5);
+  font: 500 var(--type-body-sm)/var(--leading-body) var(--font-body);
   color: var(--text-primary);
   text-decoration: none;
 }
@@ -106,11 +106,11 @@
     margin-bottom: var(--space-3);
   }
   .academic-services__year ul {
-    padding-left: 1.125rem;
+    padding-left: var(--space-4);
   }
   .academic-services__entry {
     grid-template-columns: 1fr auto;
-    gap: 3px 10px;
+    gap: var(--space-1) var(--space-2-5);
   }
   .academic-services__entry > small {
     grid-column: 1;

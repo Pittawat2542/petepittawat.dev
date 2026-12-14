@@ -241,6 +241,7 @@ for (const width of [390, 1200]) {
     const page = await open(t, '/', width);
     const gutter = mobile ? 20 : 64;
     const column = width - 2 * gutter;
+    const titleLeading = 1.16;
     async function checkType(selector, family, size, leading) {
       const style = await page
         .locator(selector)
@@ -290,9 +291,9 @@ for (const width of [390, 1200]) {
       assert.equal((await page.locator('#mobile-menu').boundingBox()).y, header.y + header.height);
       await page.keyboard.press('Escape');
     }
-    await checkType('#hero .lead', 'Anuphan', mobile ? 19 : 26.264, 1.32);
-    await checkType('#hero .paths p', 'Krub', mobile ? 15 : 16, mobile ? 1.45 : 1.5);
-    await checkType('#writing-title', 'Anuphan', mobile ? 21 : 32, 1.18);
+    await checkType('#hero .lead', 'Anuphan', mobile ? 19 : 26.264, 1.35);
+    await checkType('#hero .paths p', 'Krub', mobile ? 15 : 16, mobile ? 1.43 : 1.55);
+    await checkType('#writing-title', 'Anuphan', mobile ? 21 : 32, titleLeading);
     assert.equal(await page.locator('main header .site-button--subtle').count(), 4);
     assert.equal(
       await page.locator('#work .actions').evaluate(el => getComputedStyle(el).columnGap),
@@ -307,8 +308,8 @@ for (const width of [390, 1200]) {
     );
 
     await page.goto('/projects/');
-    await checkType('.page-title', 'Anuphan', mobile ? 40 : 60, 1.14);
-    await checkType('[data-featured-list] h3', 'Anuphan', mobile ? 18 : 22, 1.14);
+    await checkType('.page-title', 'Anuphan', mobile ? 40 : 60, titleLeading);
+    await checkType('[data-featured-list] h3', 'Anuphan', mobile ? 18 : 22, titleLeading);
     assert.equal(
       await page
         .locator('.media-card__body')

@@ -11,7 +11,7 @@
   corner-shape: var(--corner-shape);
   font-weight: 550;
   line-height: var(--leading-control);
-  box-shadow: 0 6px 16px -4px rgb(3 12 35 / 32%);
+  box-shadow: var(--shadow-raised);
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-tip[data-state='instant-open'],

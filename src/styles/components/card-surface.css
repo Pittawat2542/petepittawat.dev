@@ -81,7 +81,7 @@ a.card-surface:hover {
     ):hover,
   .card-surface:has(:is(a[href], button:enabled):hover) {
     --card-shadow-opacity: 18%;
-    --card-elevation: 0 12px 28px -8px rgb(0 0 0 / 48%);
+    --card-elevation: var(--shadow-floating);
     --card-fill: color-mix(in oklab, var(--card-hover-fill) var(--brand-nav-opacity), transparent);
     border-color: var(--color-accent-primary);
 

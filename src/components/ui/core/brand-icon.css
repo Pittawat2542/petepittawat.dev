@@ -1,7 +1,7 @@
 /* The size always describes the mark. A tile adds space around it. */
 .brand-icon {
   --mark-size: 1.5rem;
-  --tile-size: 2.75rem;
+  --tile-size: var(--control-height);
   display: inline-grid;
   flex: none;
   place-items: center;

@@ -164,13 +164,27 @@ Typical split direction:
 - component visuals move into the component or a colocated stylesheet
 - shared tokens stay in global styles
 
+### Shared scales
+
+Edit [the foundation tokens](../src/styles/tokens.css) to adjust the whole site. Keep theme colors in [the brand palette](../src/styles/brand.css). Both Astro applications load the same foundations.
+
+| Intent                 | Use                                                                                                                                                                                                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spacing                | Start with `--gap-icon`, `--gap-actions`, `--inset-card`, `--inset-row`, `--space-stack` or `--space-section`. For local layout, use multiples of `--space-1` (0.25rem). The half steps `--space-half`, `--space-1-5`, `--space-2-5` and `--space-3-5` support dense clusters. |
+| Shape and controls     | Use inner, control, card, dialog or pill radii. Derive related corners from the same control radius. `--control-height` keeps a 44px floor. Button and field variants use their own sizes.                                                                                     |
+| Type                   | Use `--type-*` roles in components. The shared `--size-*` primitives stay in the foundation. Choose `--leading-title`, `--leading-heading`, `--leading-control`, `--leading-lead`, `--leading-body` or `--leading-prose` for line spacing.                                     |
+| Elevation and feedback | Reuse menu, action, raised, floating or overlay shadows. Use `--surface-on-image` with `--brand-on-solid` for controls over artwork.                                                                                                                                           |
+| Motion                 | Use `--motion-duration-*` for state changes. Popovers share enter and exit times. Use the duration aliases to pick up reduced motion.                                                                                                                                          |
+
+Keep canvas geometry, illustration palettes, hairlines, relative inline sizing, responsive image crops and animation choreography with their owners. Use calculations for alignment constraints such as the activity timeline. Avoid creating an alias for every individual measurement.
+
 ### 5. Use the project typography system
 
 Font sizes must communicate intent, not isolated pixel matching.
 
 Use these project-level typography APIs for runtime UI:
 
-- standard Tailwind text utilities (`text-xs`, `text-sm`, `text-base`, etc.), which are backed by the project scale in `src/styles/global.css`
+- `type-control` for interactive labels and `type-meta` for supporting information. Avoid `text-xs` and `text-sm` because the project roles change independently on phones.
 - semantic type utilities such as `type-meta`, `type-body`, `type-prose`, `type-card-title`, `type-section-title`, `type-page-title`, and `type-home-display`
 - component-local `font-size: var(--type-*)` declarations when the component owns a distinctive visual surface
 
@@ -310,7 +324,7 @@ The [footer](../src/components/layout/core/Footer.astro) owns the bilingual home
 - Compose React dialogs from `ui/core/dialog`. Place the title in `DialogHeader`, scrolling content in `DialogBody` and optional actions in `DialogFooter`. The header includes a close button. Set `closeLabel` to name it or pass `false` to hide it. Use `DialogClose asChild` for a custom dismiss action. Set `--dialog-width` on the content for a wider panel.
 - Listing details load `CardDialog` on demand. Card previews use the same Radix dialog. Keep shared panel and backdrop rules in `dialog-surface.css`, card layout in `card-details.css` and search layout in `search-modal.css`.
 - `BaseLayout` owns content width, gutters and top clearance. `Container` adds no second gutter. Component-owned introduction spacing uses `--page-intro-top` and `--page-intro-bottom`.
-- `src/styles/typography.architecture.test.ts` checks runtime Astro, React and CSS for independent numeric font sizes. Fixed-canvas content/assets and article-relative `em` sizes are deliberate exceptions.
+- `src/styles/typography.architecture.test.ts` checks runtime Astro, React and CSS for independent numeric font sizes. It also checks fixed spacing, radii and line heights in CSS and Astro style blocks. Fixed-canvas content/assets and article-relative `em` sizes are deliberate exceptions.
 - Verify normal, hover, keyboard focus, selected, expanded, disabled and relevant loading/empty/retry states. Capture desktop and mobile production previews; JavaScript-disabled content and reduced-motion illustrations must remain usable.
 
 Component stylesheets must not establish a cascade layer before the global Tailwind layer order. In particular, prose styles load before the base stylesheet on article routes: keep those component-owned rules unlayered so they cannot place `utilities` below the reset and remove page-shell padding.

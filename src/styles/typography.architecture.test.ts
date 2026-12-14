@@ -59,3 +59,43 @@ test('runtime typography uses the shared scale instead of independent font sizes
   );
   assert.deepEqual(violations, [], `Use a semantic --type-* token:\n${violations.join('\n')}`);
 });
+
+function fixedUiValues(css: string) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split(/[;{}]/)
+    .flatMap(rule => {
+      const declaration = rule.trim();
+      if (/^line-height:\s*\d*\.\d+|^font:[^;]*\/\s*\d*\.\d/.test(declaration))
+        return [declaration];
+      if (
+        /^(?:(?:row-|column-)?gap|(?:padding|margin)(?:-[\w-]+)?|border-radius):/.test(
+          declaration
+        ) &&
+        /(?:^|\s)-?[\d.]+(?:px|rem)\b/.test(declaration) &&
+        !/(?:calc|clamp|max|min)\(/.test(declaration)
+      )
+        return [declaration];
+      return [];
+    });
+}
+
+test('UI spacing, corners and leading follow the shared scale', () => {
+  assert.deepEqual(
+    fixedUiValues(
+      '.sample { gap: 6px; border-radius: 1rem; font: 500 var(--type-body)/1.4 serif; }'
+    ),
+    ['gap: 6px', 'border-radius: 1rem', 'font: 500 var(--type-body)/1.4 serif']
+  );
+  const violations = runtimeFiles(join(root, 'src')).flatMap(path => {
+    const source = readFileSync(path, 'utf8');
+    if (!path.endsWith('.css')) {
+      assert.doesNotMatch(source, /\btext-(?:xs|sm)\b/, relative(root, path));
+    }
+    const styles = path.endsWith('.css')
+      ? [source]
+      : Array.from(source.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g), m => m[1] ?? '');
+    return styles.flatMap(fixedUiValues).map(value => relative(root, path) + ': ' + value);
+  });
+  assert.deepEqual(violations, []);
+});

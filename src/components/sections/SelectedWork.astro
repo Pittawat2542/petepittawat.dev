@@ -156,18 +156,18 @@ const cover = resolveCardVisualSpec(toProjectCardVisualInput(typhoon));
     flex-direction: column;
     gap: var(--space-3);
     justify-content: center;
-    padding: 28px;
+    padding: var(--space-6);
     min-width: 0;
   }
   .meta {
-    font: 600 var(--type-control)/1.5 var(--font-body);
+    font: 600 var(--type-control)/var(--leading-body) var(--font-body);
     color: var(--text-muted);
   }
   .meta span {
     color: var(--tone);
   }
   h3 {
-    font: 700 var(--type-home-support)/1.18 var(--font-heading);
+    font: 700 var(--type-home-support)/var(--leading-title) var(--font-heading);
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
@@ -187,7 +187,7 @@ const cover = resolveCardVisualSpec(toProjectCardVisualInput(typhoon));
     padding: var(--space-4) 0;
   }
   p {
-    font: 400 var(--type-field-lg)/1.55 var(--font-body);
+    font: 400 var(--type-field-lg)/var(--leading-body) var(--font-body);
     color: var(--text-secondary);
     text-wrap: pretty;
   }
@@ -201,7 +201,7 @@ const cover = resolveCardVisualSpec(toProjectCardVisualInput(typhoon));
     margin-top: auto;
   }
   .links a {
-    min-height: 44px;
+    min-height: var(--control-height);
     white-space: nowrap;
     padding-inline: var(--space-3);
   }
