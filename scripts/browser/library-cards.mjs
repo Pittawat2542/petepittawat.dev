@@ -646,8 +646,10 @@ test('Preview theme selects card and dialog artwork independently of the system'
   const theme = button(page, 'Dark mode');
   const main = page.locator('#comparison');
   async function checkCover(image, dark) {
-    await image.evaluate(img => img.decode());
-    const src = await image.evaluate(img => new URL(img.currentSrc).pathname);
+    const src = await image.evaluate(async img => {
+      await img.decode();
+      return new URL(img.currentSrc).pathname;
+    });
     assert.match(src, /\.webp$/);
     assert.equal(src.endsWith('.light.webp'), !dark, src);
     // A larger dialog can select a different resolution of the same artwork.
