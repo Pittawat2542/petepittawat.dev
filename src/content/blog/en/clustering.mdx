@@ -32,7 +32,7 @@ K-Means Clustering is a centroid-based approach, where each cluster is represent
 
 **Inter-cluster variance** measures the separation between different clusters, often calculated as the distance between centroids. We want this value to be high, as it means clusters are well-separated and less likely to overlap.
 
-<Figure src="https://upload.wikimedia.org/wikipedia/commons/e/ea/K-means_convergence.gif" alt="" />
+<ClusteringDiagram mode="kmeans" lang="en" />
 
 To run K-Means, we must first specify K—the number of clusters we expect. This might come from downstream requirements; for example, a marketing team might need exactly 3 customer tiers. Once K is set, the algorithm proceeds as follows:
 
@@ -40,7 +40,7 @@ To run K-Means, we must first specify K—the number of clusters we expect. This
 2. Each data point calculates its proximity to every centroid
 3. Each point assigns itself to the nearest centroid (minimum distance)
 4. After all points are assigned, recalculate each centroid as the mean of its cluster members
-5. Repeat steps 1–4, with the algorithm tracking previous iterations to check for convergence
+5. Repeat steps 2–4, with the algorithm tracking previous iterations to check for convergence
 6. The algorithm terminates when the current and previous iterations show no changes
 
 However, this approach requires us to specify K upfront. If we don't know K or need to change it, we must rerun the entire computation. K-Means is also sensitive to cluster shape, as it assumes spherical clusters. Data with other geometries may yield poor results, though we can sometimes work around this by increasing K to create smaller subclusters that better fit non-spherical shapes.

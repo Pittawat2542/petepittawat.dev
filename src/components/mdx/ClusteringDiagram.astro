@@ -1,28 +1,56 @@
 ---
+import { iterations } from './kmeans';
+
 interface Props {
-  mode: 'tree' | 'linkage';
+  mode: 'kmeans' | 'tree' | 'linkage';
   lang: 'en' | 'th';
 }
 
 const { mode, lang } = Astro.props;
+const kmeans = mode === 'kmeans';
 const tree = mode === 'tree';
 const t = (en: string, th: string) => (lang === 'th' ? th : en);
-const title = tree
-  ? t('Cut the dendrogram', 'ลองตัดเดนโดรแกรม')
-  : t('Measure the distance between groups', 'ลองวัดระยะห่างระหว่างกลุ่ม');
-const choices = tree ? ['K = 2', 'K = 3', 'K = 4'] : ['Single', 'Complete', 'Average', 'Centroid'];
-const captions = tree
-  ? [
-      t('Two groups', '2 กลุ่ม') + ' · ABCD / EFGH',
-      t('Three groups', '3 กลุ่ม') + ' · AB / CD / EFGH',
-      t('Four groups', '4 กลุ่ม') + ' · AB / CD / EF / GH',
-    ]
-  : [
-      t('B and C are the closest pair.', 'B กับ C เป็นคู่ที่อยู่ใกล้กันที่สุด'),
-      t('A and E are the farthest pair.', 'A กับ E เป็นคู่ที่อยู่ไกลกันที่สุด'),
-      t('Take the mean of all six distances.', 'หาค่าเฉลี่ยของระยะทางทั้ง 6 คู่'),
-      t('Measure between the two group centers.', 'วัดระยะระหว่างจุดศูนย์กลางของทั้งสองกลุ่ม'),
-    ];
+const title = kmeans
+  ? t('K-means · Choose an iteration', 'K-means · เลือกรอบการคำนวณ')
+  : tree
+    ? t('Cut the dendrogram', 'ลองตัดเดนโดรแกรม')
+    : t('Measure the distance between groups', 'ลองวัดระยะห่างระหว่างกลุ่ม');
+const choices = kmeans
+  ? iterations.map((_, i) => String(i))
+  : tree
+    ? ['K = 2', 'K = 3', 'K = 4']
+    : ['Single', 'Complete', 'Average', 'Centroid'];
+const captions = kmeans
+  ? iterations.map(({ changed, error }, i) => {
+      const summary =
+        i === 0
+          ? t(
+              'Each point joins its nearest centroid (◆).',
+              'จัดแต่ละจุดเข้ากลุ่มตามจุดศูนย์กลาง (◆) ที่ใกล้ที่สุด'
+            )
+          : changed
+            ? t(
+                `Centroids move to the group means. ${changed} points change groups.`,
+                `เลื่อนจุดศูนย์กลางไปที่ค่าเฉลี่ยของกลุ่ม มี ${changed} จุดที่ย้ายกลุ่ม`
+              )
+            : t(
+                'No points change groups. K-means has converged.',
+                'ไม่มีจุดย้ายกลุ่มแล้ว K-means จึงหยุดทำงาน'
+              );
+      return `${summary} · SSE ${error.toLocaleString('en-US')}`;
+    })
+  : tree
+    ? [
+        t('Two groups', '2 กลุ่ม') + ' · ABCD / EFGH',
+        t('Three groups', '3 กลุ่ม') + ' · AB / CD / EFGH',
+        t('Four groups', '4 กลุ่ม') + ' · AB / CD / EF / GH',
+      ]
+    : [
+        t('B and C are the closest pair.', 'B กับ C เป็นคู่ที่อยู่ใกล้กันที่สุด'),
+        t('A and E are the farthest pair.', 'A กับ E เป็นคู่ที่อยู่ไกลกันที่สุด'),
+        t('Take the mean of all six distances.', 'หาค่าเฉลี่ยของระยะทางทั้ง 6 คู่'),
+        t('Measure between the two group centers.', 'วัดระยะระหว่างจุดศูนย์กลางของทั้งสองกลุ่ม'),
+      ];
 const points = [
   { x: 64, y: 66 },
   { x: 132, y: 144 },
@@ -42,7 +70,40 @@ const points = [
       </label>
     ))}
   </div>
-  {tree ? (
+  {kmeans ? (
+    <svg
+      viewBox="0 0 480 260"
+      role="img"
+      aria-label={t(
+        'Lines connect 21 points to the three centroids marked with diamonds.',
+        'เส้นเชื่อมจุดข้อมูล 21 จุดกับจุดศูนย์กลาง 3 จุดที่แสดงด้วยรูปข้าวหลามตัด'
+      )}
+    >
+      {iterations.map(({ clusters }) => (
+        <g class="frame">
+          {clusters.map(({ center: [cx, cy], members }, index) => (
+            <g class={'cluster-' + index} fill="currentColor">
+              <path
+                d={members.map(([x, y]) => `M${cx} ${cy}L${x} ${y}`).join(' ')}
+                stroke="currentColor"
+                stroke-width="2"
+                opacity=".55"
+              />
+              {members.map(([x, y]) => (
+                <circle cx={x} cy={y} r="7" />
+              ))}
+              <path
+                transform={`translate(${cx} ${cy})`}
+                d="M0 -13L13 0 0 13 -13 0Z"
+                stroke="var(--color-surface)"
+                stroke-width="3"
+              />
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+  ) : tree ? (
     <svg
       viewBox="0 0 480 222"
       role="img"
@@ -198,11 +259,20 @@ const points = [
     font-weight: 700;
     fill: currentColor;
   }
+  .kmeans label {
+    padding-inline: 0;
+    width: min(16%, var(--control-height));
+  }
+  .cluster-1 {
+    color: var(--color-accent-violet);
+  }
+  .cluster-0,
   .group-0,
   .left,
   .group-1 {
     color: var(--color-accent-primary);
   }
+  .cluster-2,
   .group-2,
   .right,
   .group-3 {
@@ -227,15 +297,17 @@ const points = [
     color: var(--text-secondary);
     font-size: var(--type-meta);
   }
+  .frame,
   .caption span,
   .pair,
   .centers {
     display: none;
   }
-  fieldset:has([value='0']:checked) :is(.near, span:nth-child(1)),
-  fieldset:has([value='1']:checked) :is(.far, span:nth-child(2)),
-  fieldset:has([value='2']:checked) :is(.pair, span:nth-child(3)),
-  fieldset:has([value='3']:checked) :is(.centers, span:nth-child(4)) {
+  fieldset:has([value='0']:checked) :is(.near, .frame:nth-child(1), span:nth-child(1)),
+  fieldset:has([value='1']:checked) :is(.far, .frame:nth-child(2), span:nth-child(2)),
+  fieldset:has([value='2']:checked) :is(.pair, .frame:nth-child(3), span:nth-child(3)),
+  fieldset:has([value='3']:checked) :is(.centers, .frame:nth-child(4), span:nth-child(4)),
+  fieldset:has([value='4']:checked) :is(.frame:nth-child(5), span:nth-child(5)) {
     display: inline;
   }
 </style>
