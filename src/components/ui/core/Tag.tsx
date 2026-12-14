@@ -13,7 +13,7 @@ export const tagHues: Readonly<Record<string, number>> = {
   Flutter: 238,
   General: 248,
   HTML: 36,
-  JavaScript: 100,
+  JavaScript: 268,
   MCP: 275,
   Medical: 160,
   Movie: 348,
