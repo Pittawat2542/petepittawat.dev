@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import sanitizeHtml from 'sanitize-html';
 
-export async function checkInternalLinks(root) {
+export async function checkInternalLinks(root, drafts = new Set()) {
   const origin = 'https://petepittawat.dev';
   const files = new Set(await readdir(root, { recursive: true }));
   const routes = new Map();
@@ -31,6 +31,8 @@ export async function checkInternalLinks(root) {
     const target = new URL(href, origin + page);
     if (target.origin !== origin) continue;
     const path = decodeURIComponent(target.pathname);
+    const route = path.replace(/index\.html$/, '').replace(/\/?$/, '/');
+    assert(page === route || !drafts.has(route), page + ' links to draft ' + href);
     const ids = routes.get(path) ?? routes.get(path + '/');
     const message = page + ' links to ' + href;
     if (!ids) {

@@ -60,7 +60,7 @@ async function validateBlogCoverReferences() {
       continue;
     }
 
-    for (const tag of frontmatter.tags) tags.add(tag);
+    if (!frontmatter.draft) for (const tag of frontmatter.tags) tags.add(tag);
     const sourcePath = path.resolve(path.dirname(file), frontmatter.coverImage);
     await assertFileExists(sourcePath, `Blog cover source missing for ${relativeFile}`);
 

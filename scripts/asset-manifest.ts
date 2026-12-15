@@ -20,6 +20,7 @@ const PUBLICATIONS_FILE = path.join(ROOT, 'src', 'content', 'publications', 'pub
 const TALKS_FILE = path.join(ROOT, 'src', 'content', 'talks', 'talks.json');
 
 export type BlogFrontmatter = {
+  draft: boolean;
   pubDate: string | Date;
   title: string;
   translationKey: string;
@@ -50,12 +51,13 @@ type TalkJson = {
   mode?: string | undefined;
 };
 
-export async function blogCardSources() {
+export async function blogCardSources(root = ROOT) {
   const sources = new Map<string, { source: string; tags: string[] }>();
-  for await (const file of fs.glob('src/content/blog/**/*.{md,mdx}', { cwd: ROOT })) {
-    const post = extractBlogFrontmatter(await fs.readFile(path.join(ROOT, file), 'utf8'));
+  for await (const file of fs.glob('src/content/blog/**/*.{md,mdx}', { cwd: root })) {
+    const post = extractBlogFrontmatter(await fs.readFile(path.join(root, file), 'utf8'));
     if (!post) throw new Error(`Missing blog cover metadata in ${file}`);
-    const source = path.resolve(ROOT, path.dirname(file), post.coverImage);
+    if (post.draft) continue;
+    const source = path.resolve(root, path.dirname(file), post.coverImage);
     if (!sources.has(post.translationKey) || post.lang === 'en')
       sources.set(post.translationKey, { source, tags: post.tags });
   }
@@ -106,6 +108,7 @@ export function extractBlogFrontmatter(content: string): BlogFrontmatter | undef
   )
     return;
   return {
+    draft: data['draft'] === true,
     title,
     pubDate,
     lang,

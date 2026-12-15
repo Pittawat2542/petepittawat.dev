@@ -71,7 +71,7 @@ async function generate() {
     await sync(manifestKey, outPath, social, currentHash, inputHash);
   }
 
-  const tags = posts.flatMap(({ frontmatter }) => frontmatter.tags);
+  const tags = posts.flatMap(({ frontmatter }) => (frontmatter.draft ? [] : frontmatter.tags));
   for (const [route, title] of pageOgEntries(tags)) {
     const svg = await pageArtwork(route);
     const social: ReturnType<typeof socialArtwork> = {

@@ -1,4 +1,5 @@
 import { readBrandColor } from '../../src/lib/brand-color.ts';
+import { draftPaths } from '../blog-drafts.mjs';
 import { checkInternalLinks } from './internal-links.mjs';
 import assert from 'node:assert/strict';
 import { blogCardSources } from '../asset-manifest.ts';
@@ -128,11 +129,21 @@ for (const route of routes) {
     htmlGzipKiB: +(gzipSync(html).length / 1024).toFixed(2),
   });
 }
-validateRss(await readFile(join(root, 'rss.xml'), 'utf8'));
-const index = JSON.parse(await readFile(join(root, 'search.json'), 'utf8'));
+const rss = await readFile(join(root, 'rss.xml'), 'utf8');
+validateRss(rss);
+const search = await readFile(join(root, 'search.json'), 'utf8');
+const index = JSON.parse(search);
 const checkedSearchAnchors = validateSearchAnchors(index.items, routeHtml);
 const sitemap = await readFile(join(root, 'sitemap-0.xml'), 'utf8');
 assert(!sitemap.includes('/listing-assets/'), 'Locale fragments must stay out of the sitemap');
+const drafts = await draftPaths();
+for (const path of drafts) {
+  const preview = await readFile(join(root, path, 'index.html'), 'utf8');
+  assert(preview.includes('name="robots" content="noindex'), path + ' must be noindex');
+  assert(!sitemap.includes('https://petepittawat.dev' + path), path + ' in sitemap');
+  assert(!rss.includes('https://petepittawat.dev' + path), path + ' in RSS');
+  assert(!search.includes(JSON.stringify(path)), path + ' in search');
+}
 // Social preview images and downloadable resources remain available.
 assert((await readdir(join(root, 'og'))).length > 0);
 assert((await readFile(join(root, 'CNAME'), 'utf8')).trim() === 'petepittawat.dev');
@@ -190,7 +201,7 @@ console.log(
   JSON.stringify(
     {
       routes: report,
-      checkedHtmlFiles: await checkInternalLinks(root),
+      checkedHtmlFiles: await checkInternalLinks(root, drafts),
       checkedArticlePages: articleRoutes.length,
       checkedSearchAnchors,
       largestCoverDownloadReductionPercent: +(

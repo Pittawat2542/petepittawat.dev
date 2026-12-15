@@ -1,3 +1,4 @@
+import { rm } from 'node:fs/promises';
 import { draftPaths } from './scripts/blog-drafts.mjs';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
@@ -18,6 +19,9 @@ export default defineConfig({
 			name: 'finalize-site',
 			hooks: {
 				'astro:build:done': async ({ dir }) => {
+					// Image generation caches enumerate every article, including drafts.
+					await rm(new URL('og/manifest.json', dir), { force: true });
+					await rm(new URL('visual/cards/manifest.json', dir), { force: true });
 					await finalizeListingAssets(dir);
 					drafts = await draftPaths();
 				},
