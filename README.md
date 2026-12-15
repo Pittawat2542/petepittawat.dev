@@ -9,12 +9,12 @@ Personal website and blog of **Pittawat Taveekitworachai** — showcasing resear
 - **Framework**: Astro 7 with static generation, Content Collections, MDX, and minimal React 19 islands
 - **Language**: TypeScript (strict mode)
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`), CSS custom properties (`src/styles/brand.css`, `src/styles/tokens.css`), and accessible primitives (`@radix-ui/react-dialog`, `@radix-ui/react-separator`, `@radix-ui/react-slot`, `@radix-ui/react-tooltip`, `lucide-react`)
-- **Tooling**: Node.js `>=26.13.1`, pnpm `12.21.0`, ESLint 10, Prettier, Playwright, Sharp, Husky + `lint-staged`
+- **Tooling**: Node.js `>=26.13.1`, pnpm `12.29.0`, ESLint 10, Prettier, Playwright, Sharp, Husky + `lint-staged`
 
 ## Prerequisites
 
 - **Node.js `>=26.13.1`** (matches `.nvmrc` / `package.json` `engines`)
-- **pnpm `12.21.0`** (`corepack enable` or `npm install -g pnpm@12.21.0`)
+- **pnpm `12.29.0`** (`corepack enable` or `npm install -g pnpm@12.29.0`)
 
 ## Getting started
 
