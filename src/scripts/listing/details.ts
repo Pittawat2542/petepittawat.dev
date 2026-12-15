@@ -1,4 +1,5 @@
 import { measureResources } from '@/components/ui/cards/measureResources';
+import { isSlowConnection } from '@/scripts/network';
 import { SEARCH_OPEN_EVENT } from '@/scripts/openSearch';
 import type { mountListingDialog } from '@/components/listing/ListingDialog';
 
@@ -87,11 +88,6 @@ export function createDetails(root: HTMLElement) {
     return request;
   }
 
-  const connection = (
-    navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }
-  ).connection;
   let candidate: Element | null = null;
   let timer: number | undefined;
   function cancelHover() {
@@ -99,7 +95,7 @@ export function createDetails(root: HTMLElement) {
     candidate = null;
   }
   function warm(card: Element) {
-    if (active || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
+    if (active || isSlowConnection()) return;
     const template = card.querySelector<HTMLTemplateElement>('[data-details-template]');
     if (template) void prepare(template);
   }

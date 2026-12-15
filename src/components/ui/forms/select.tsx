@@ -1,35 +1,45 @@
 import '../../../styles/components/glass-input.css';
 import './select.css';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import {
   Children,
   Fragment,
   isValidElement,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   type MouseEvent,
-  type ReactNode,
   type ReactElement,
+  type ReactNode,
 } from 'react';
 import { cn } from '../../../lib/utils';
-import { Input } from './input';
 import { Slot } from '@radix-ui/react-slot';
-
-import { leaves, sections, type Row, type Group, type Item, type Submenu } from './choiceTree';
 import { useChoiceNavigation } from './useChoiceNavigation';
-import { HiddenNativeSelect } from './HiddenNativeSelect';
+
+export interface SelectItemProps {
+  value: string;
+  children: string;
+  description?: string;
+  icon?: ReactNode;
+  trailing?: ReactNode;
+  disabled?: boolean;
+  className?: string;
+  'data-example'?: string;
+}
+
+export interface SelectOption extends SelectItemProps {
+  key: string;
+}
+
 type Field = {
   children: ReactNode;
   id?: string;
-  name?: string;
   'aria-label'?: string;
   'aria-describedby'?: string;
   wrapperClassName?: string;
   placeholder?: string;
   disabled?: boolean;
-  required?: boolean;
-  inline?: boolean;
   trigger?: ReactElement;
   onFocus?: () => void;
   onPointerEnter?: () => void;
@@ -65,7 +75,7 @@ function choiceIcon(icon: ReactNode) {
   );
 }
 
-function SelectedValues({ items }: { items: Item[] }) {
+function SelectedValues({ items }: { items: SelectOption[] }) {
   return (
     <span className="choice-values">
       {items.map((item, index) => (
@@ -81,7 +91,7 @@ function SelectedValues({ items }: { items: Item[] }) {
   );
 }
 
-export function SelectItem({ multiple, ...item }: Item & { multiple?: boolean }) {
+export function SelectItem({ multiple, ...item }: SelectItemProps & { multiple?: boolean }) {
   return (
     <>
       {choiceIcon(item.icon)}
@@ -101,54 +111,27 @@ export function SelectItem({ multiple, ...item }: Item & { multiple?: boolean })
   );
 }
 
-export function SelectItemGroup({ label, disabled, children }: Group) {
-  return (
-    <div role="group" aria-label={label} aria-disabled={disabled}>
-      <div className="choice-heading" aria-hidden="true">
-        {label}
-      </div>
-      {children}
-    </div>
-  );
-}
-
-// Classify the composed children once for pointer, keyboard and native form rendering.
-function itemsFrom(children: ReactNode, prefix = 'root', group?: Group, disabled = false): Row[] {
-  return Children.toArray(children).flatMap((child, index): Row[] => {
+function itemsFrom(children: ReactNode, prefix = 'root'): SelectOption[] {
+  return Children.toArray(children).flatMap((child, index): SelectOption[] => {
     const key = prefix + '-' + index;
     if (isValidElement<{ children: ReactNode }>(child) && child.type === Fragment)
-      return itemsFrom(child.props.children, key, group, disabled);
-    if (isValidElement<Group>(child) && child.type === SelectItemGroup)
-      return itemsFrom(child.props.children, key, child.props, disabled || child.props.disabled);
-    if (isValidElement<Submenu>(child) && child.type === Select && 'label' in child.props) {
-      const nested = child.props;
-      return [
-        {
-          key,
-          group,
-          children: nested.label,
-          icon: nested.icon,
-          value: key,
-          disabled: disabled || nested.disabled,
-          submenu: itemsFrom(nested.children, key, undefined, disabled || nested.disabled),
-        },
-      ];
-    }
-    if (!isValidElement<Item>(child) || child.type !== SelectItem)
-      throw new Error('Expected SelectItem, SelectItemGroup or a nested Select with a label');
-    return [{ ...child.props, key, group, disabled: disabled || child.props.disabled }];
+      return itemsFrom(child.props.children, key);
+    if (!isValidElement<SelectItemProps>(child) || child.type !== SelectItem)
+      throw new Error('Expected SelectItem');
+    return [{ ...child.props, key }];
   });
 }
 
-function usePanel(open: boolean, branchKey?: string) {
+function usePanel(open: boolean) {
   const root = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const menu = panel.current;
-    if (!open || !menu) return;
+    if (!open || !menu || typeof menu.showPopover !== 'function') return;
     menu.showPopover();
     return () => {
-      if (menu.matches(':popover-open')) menu.hidePopover();
+      if (typeof menu.hidePopover === 'function' && menu.matches(':popover-open'))
+        menu.hidePopover();
     };
   }, [open]);
 
@@ -159,149 +142,73 @@ function usePanel(open: boolean, branchKey?: string) {
     function position() {
       if (!anchor || !menu) return;
       const rect = anchor.getBoundingClientRect();
-      const width = Math.min(Math.max(220, rect.width), window.innerWidth - 16);
-      const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-      const rightSpace = window.innerWidth - left - width - 12;
-      const leftSpace = left - 12;
-      const split = Math.max(leftSpace, rightSpace) >= 220;
-      const flip = rightSpace < Math.min(width, 300) && leftSpace > rightSpace;
-      menu.dataset['split'] = String(split);
-      menu.dataset['flip'] = String(flip);
-      menu.style.width = width + 'px';
-      const below = window.innerHeight - rect.bottom - 12;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const menuHeight = menu.scrollHeight;
+      const width = Math.min(Math.max(220, rect.width), viewportWidth - 16);
+      const left = Math.max(8, Math.min(rect.left, viewportWidth - width - 8));
+      const below = viewportHeight - rect.bottom - 12;
       const above = rect.top - 12;
-      const first = menu.querySelector<HTMLElement>('.choice-level');
-      const up = below < Math.min(300, first?.scrollHeight ?? menu.scrollHeight) && above > below;
+      const up = below < Math.min(300, menuHeight) && above > below;
       menu.style.setProperty(
         '--panel-height',
         Math.min(368, Math.max(0, up ? above : below)) + 'px'
       );
       Object.assign(menu.style, {
+        width: width + 'px',
         left: left + 'px',
         transformOrigin: rect.left + rect.width / 2 - left + 'px ' + (up ? 'bottom' : 'top'),
         top: up ? 'auto' : rect.bottom + 5 + 'px',
-        bottom: up ? window.innerHeight - rect.top + 5 + 'px' : 'auto',
+        bottom: up ? viewportHeight - rect.top + 5 + 'px' : 'auto',
       });
-      if (!split || !branchKey || !first) return;
-      const row = first.querySelector<HTMLElement>('[aria-expanded=true]');
-      const flyout = menu.querySelector<HTMLElement>('.choice-level[role=group]');
-      if (!row || !flyout) return;
-      flyout.style.setProperty(
-        '--flyout-width',
-        Math.min(width, 300, flip ? leftSpace : rightSpace) + 'px'
-      );
-      const top = menu.offsetTop;
-      const offset = row.offsetTop - first.scrollTop - menu.clientTop;
-      const limit = window.innerHeight - top - flyout.offsetHeight - 8;
-      flyout.style.top = Math.max(8 - top, Math.min(offset, limit)) + 'px';
     }
-    position();
-    const resize = new ResizeObserver(position);
-    resize.observe(anchor);
-    window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, true);
-    return () => {
-      resize.disconnect();
-      window.removeEventListener('resize', position);
-      window.removeEventListener('scroll', position, true);
+    let frame = 0;
+    const schedule = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          position();
+        });
+      }
     };
-  }, [open, branchKey]);
+    position();
+    const resize = new ResizeObserver(schedule);
+    resize.observe(anchor);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, { capture: true, passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule, { capture: true });
+    };
+  }, [open]);
   return { root, panel };
 }
 
-export function Combobox(props: SelectProps) {
-  return <ChoiceField {...props} searchable />;
-}
-
-function ChoiceField(props: SelectProps & { searchable?: boolean }) {
+export function Select(props: SelectProps) {
   const {
     children,
     disabled,
-    required,
-    name,
     multiple = false,
-    searchable = false,
-    inline = false,
     placeholder = multiple ? 'Select options' : 'Select an option',
   } = props;
   const uid = useId();
   const id = props.id ?? uid;
-  const listId = inline ? id : uid + '-list';
-  const rows = itemsFrom(children);
-  const items = leaves(rows);
-  const navigation = useChoiceNavigation(props, rows, items, uid);
-  const { branch, branches, currentId, open, selected, text, tree } = navigation;
-  const { root, panel } = usePanel(open && !inline, branch?.key);
-  function renderRows(options: Row[], fromParent = false): ReactNode {
-    return sections(options).map(({ group, items: entries }) => {
-      const content = entries.map(item => {
-        const { key, ...option } = item;
-        const selected = item.submenu
-          ? leaves(item.submenu).some(leaf => navigation.values.includes(leaf.value))
-          : navigation.values.includes(item.value);
-        return (
-          <div
-            key={key}
-            id={navigation.optionId(item)}
-            role={tree ? 'treeitem' : 'option'}
-            aria-level={tree ? branches.length + (fromParent ? 0 : 1) : undefined}
-            aria-expanded={item.submenu ? item === branch : undefined}
-            aria-controls={item === branch ? uid + '-submenu' : undefined}
-            aria-selected={item.submenu ? undefined : selected}
-            aria-disabled={item.disabled}
-            data-example={item['data-example']}
-            data-active={item === navigation.current}
-            className={cn('select-item glass-menu-item', item.className)}
-            onPointerEnter={event => {
-              if (event.pointerType !== 'mouse' || panel.current?.dataset['split'] !== 'true')
-                return;
-              if (item.disabled || item === branch || (!fromParent && !item.submenu)) return;
-              // Allow diagonal movement into the flyout before switching branches.
-              navigation.hoverTimer.current = window.setTimeout(() => {
-                if (item.submenu) navigation.choose(item, fromParent);
-                else navigation.back();
-              }, 150);
-            }}
-            onPointerLeave={navigation.cancelHover}
-            onClick={() => {
-              if (item === branch && panel.current?.dataset['split'] === 'true') return;
-              if (inline) panel.current?.focus();
-              navigation.choose(item, fromParent);
-            }}
-          >
-            {item.submenu ? (
-              <>
-                {choiceIcon(item.icon)}
-                <span className="choice-text">{item.children}</span>
-                {selected && <SelectIndicator />}
-                <ChevronRight size={16} aria-hidden="true" />
-              </>
-            ) : (
-              <SelectItem {...option} multiple={multiple} />
-            )}
-          </div>
-        );
-      });
-      return group ? (
-        <SelectItemGroup key={entries[0]?.key} {...group}>
-          {content}
-        </SelectItemGroup>
-      ) : (
-        content
-      );
-    });
-  }
+  const listId = uid + '-list';
+  const items = useMemo(() => itemsFrom(children), [children]);
+  const navigation = useChoiceNavigation(props, items, uid);
+  const { currentId, open, selected, text } = navigation;
+  const { root, panel } = usePanel(open);
   const common = {
     id,
     disabled,
     role: 'combobox',
     'aria-expanded': open,
     'aria-controls': listId,
-    'aria-haspopup': tree ? ('tree' as const) : ('listbox' as const),
+    'aria-haspopup': 'listbox' as const,
     'aria-label': props['aria-label'],
     'aria-describedby': props['aria-describedby'],
-    'aria-required': required,
-    'aria-invalid': navigation.invalid || undefined,
     'aria-activedescendant': open ? currentId : undefined,
     onBlur: navigation.close,
     onKeyDown: navigation.keyboard,
@@ -317,7 +224,7 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
   return (
     <div
       className="choice"
-      data-choice-open={(open && !inline) || undefined}
+      data-choice-open={open || undefined}
       ref={root}
       onPointerEnter={props.onPointerEnter}
       onPointerDownCapture={e => {
@@ -327,134 +234,66 @@ function ChoiceField(props: SelectProps & { searchable?: boolean }) {
         e.currentTarget.dataset['input'] = 'keyboard';
       }}
     >
-      {!inline &&
-        (searchable ? (
-          <Input
-            {...common}
-            onFocus={event => {
-              event.currentTarget.select();
-              props.onFocus?.();
-            }}
-            autoComplete="off"
-            aria-autocomplete="list"
-            wrapperClassName={cn('choice-search', props.wrapperClassName)}
-            leadingIcon={
-              !open && chips ? (
-                <span className="choice-summary" aria-hidden="true">
-                  {chips}
+      {props.trigger ? (
+        <Slot {...common} onClick={toggle}>
+          {props.trigger}
+        </Slot>
+      ) : (
+        <div className={wrapper}>
+          <button {...common} type="button" className="choice-trigger" onClick={toggle}>
+            {chips ?? (
+              <>
+                {selected.length === 1 && choiceIcon(selected[0]?.icon)}
+                <span className="choice-value" data-placeholder={!text}>
+                  {text || placeholder}
                 </span>
-              ) : (
-                <Search aria-hidden="true" />
-              )
-            }
-            value={open ? navigation.query : text}
-            placeholder={open && text ? text : placeholder}
-            onClick={() => {
-              if (!open) navigation.show();
-            }}
-            onChange={e => {
-              navigation.search(e.target.value);
-            }}
-          />
-        ) : props.trigger ? (
-          <Slot {...common} onClick={toggle}>
-            {props.trigger}
-          </Slot>
-        ) : (
-          <div className={wrapper}>
-            <button {...common} type="button" className="choice-trigger" onClick={toggle}>
-              {chips ?? (
-                <>
-                  {selected.length === 1 && choiceIcon(selected[0]?.icon)}
-                  <span className="choice-value" data-placeholder={!text}>
-                    {text || placeholder}
-                  </span>
-                </>
-              )}
-              <ChevronDown size={16} aria-hidden="true" />
-            </button>
-          </div>
-        ))}
+              </>
+            )}
+            <ChevronDown size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <div
         ref={panel}
-        role={tree ? 'tree' : 'listbox'}
+        role="listbox"
         id={listId}
         className="choice-panel glass-menu-panel"
-        popover={inline ? undefined : 'manual'}
+        popover="manual"
         aria-multiselectable={multiple}
         aria-label={props['aria-label']}
-        aria-labelledby={inline || props['aria-label'] ? undefined : id}
-        aria-activedescendant={inline ? currentId : undefined}
+        aria-labelledby={props['aria-label'] ? undefined : id}
         aria-disabled={disabled}
-        tabIndex={inline && !disabled ? 0 : undefined}
-        onFocus={
-          inline
-            ? () => {
-                props.onFocus?.();
-                navigation.show();
-              }
-            : undefined
-        }
-        onBlur={inline ? navigation.close : undefined}
-        onKeyDown={inline ? navigation.keyboard : undefined}
         onMouseDown={e => {
-          if (!inline) e.preventDefault();
+          e.preventDefault();
         }}
       >
-        {navigation.parent && (
-          <div className="choice-level choice-parent" key={branches.at(-2)?.key ?? 'root'}>
-            {renderRows(navigation.parent, true)}
-          </div>
-        )}
-        <div
-          className="choice-level"
-          id={branch ? uid + '-submenu' : undefined}
-          key={branch?.key ?? 'root'}
-          role={branch ? 'group' : undefined}
-          aria-label={branch?.children}
-        >
-          {branch && (
-            <button
-              type="button"
-              className="choice-back"
-              data-deep={branches.length > 1}
-              aria-label={'Back from ' + branch.children}
-              tabIndex={-1}
+        {items.map(item => {
+          const { key, ...option } = item;
+          const isSelected = navigation.values.includes(item.value);
+          return (
+            <div
+              key={key}
+              id={navigation.optionId(item)}
+              role="option"
+              aria-selected={isSelected}
+              aria-disabled={item.disabled}
+              data-example={item['data-example']}
+              data-active={item === navigation.current}
+              className={cn('select-item glass-menu-item', item.className)}
               onClick={() => {
-                navigation.back();
+                navigation.choose(item);
               }}
             >
-              <ChevronLeft size={16} aria-hidden="true" /> {branch.children}
-            </button>
-          )}
-          {renderRows(navigation.matches)}
-        </div>
-        {!navigation.matches.length && (
+              <SelectItem {...option} multiple={multiple} />
+            </div>
+          );
+        })}
+        {!items.length && (
           <div className="choice-empty" role="status">
             No matches
           </div>
         )}
       </div>
-      {/* The native control handles required validation and repeated form values. */}
-      {(name !== undefined || required) && (
-        <HiddenNativeSelect
-          name={name}
-          disabled={disabled}
-          required={required}
-          multiple={multiple}
-          values={navigation.values}
-          items={items}
-          id={id}
-          onReset={navigation.reset}
-          onInvalid={navigation.invalidate}
-        />
-      )}
     </div>
   );
-}
-
-export function Select(props: SelectProps | Submenu) {
-  if ('label' in props)
-    return <ChoiceField {...props} aria-label={props.label} placeholder={props.label} />;
-  return <ChoiceField {...props} />;
 }

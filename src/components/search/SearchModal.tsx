@@ -17,7 +17,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/core/dialog';
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { SearchHeader } from '@/components/search/SearchHeader';
 import { SearchResultList } from '@/components/search/SearchResultList';
 import { SearchSkeleton } from '@/components/search/SearchSkeleton';
@@ -107,6 +107,19 @@ export function SearchDialog({ session }: { session: ReturnType<typeof useSearch
   const showResults = visibleResults.length > 0;
   const hasMore = showResults && visibleResults.length < filtered.length;
   const showEmpty = loaded && hasQuery && filtered.length === 0 && !showTagSuggestions;
+
+  const fieldProps = useMemo(
+    () => ({
+      ref: inputRef,
+      role: 'combobox' as const,
+      'aria-haspopup': 'grid' as const,
+      'aria-expanded': showResults,
+      'aria-controls': showResults ? searchResultsId : undefined,
+      'aria-activedescendant': showResults ? searchResultId(activeIndex) : undefined,
+      onKeyDown: onResultKeyDown,
+    }),
+    [inputRef, showResults, activeIndex, onResultKeyDown]
+  );
 
   function feedback() {
     function focusSearch() {
@@ -204,15 +217,7 @@ export function SearchDialog({ session }: { session: ReturnType<typeof useSearch
           results.
         </DialogDescription>
         <SearchHeader
-          fieldProps={{
-            ref: inputRef,
-            role: 'combobox',
-            'aria-haspopup': 'grid',
-            'aria-expanded': showResults,
-            'aria-controls': showResults ? searchResultsId : undefined,
-            'aria-activedescendant': showResults ? searchResultId(activeIndex) : undefined,
-            onKeyDown: onResultKeyDown,
-          }}
+          fieldProps={fieldProps}
           query={query}
           onQueryChange={setQuery}
           typeFilter={typeFilter}

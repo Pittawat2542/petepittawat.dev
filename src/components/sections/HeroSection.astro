@@ -2,6 +2,7 @@
 import './HeroSection.css';
 import SectionArt from './summit/SectionArt.astro';
 import HeroPortrait from './hero/HeroPortrait.astro';
+import ResearchGroups from './ResearchGroups.astro';
 import { GraduationCap } from 'lucide-react';
 interface Props {
   th: boolean;
@@ -31,41 +32,7 @@ const { th } = Astro.props;
             <span>{th ? 'นักศึกษาปริญญาเอกที่ NTU สิงคโปร์' : 'PhD student at NTU Singapore'}</span>
           </div>
 
-          <div class="groups" role="group" aria-label={th ? 'กลุ่มวิจัย' : 'Research groups'}>
-            <a
-              href="https://ntu-nail.github.io/people/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="NAIL — Nanyang Technological University AI Language Group"
-              title="Nanyang Technological University AI Language Group"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m5 8 6 6"></path>
-                <path d="m4 14 6-6 2-3"></path>
-                <path d="M2 5h12"></path>
-                <path d="M7 2h1"></path>
-                <path d="m22 22-5-10-5 10"></path>
-                <path d="M14 18h6"></path>
-              </svg>
-              NAIL
-            </a>
-            <a
-              href="https://agents-lab.org/people/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="AARG — Autonomous Agents Research Group"
-              title="Autonomous Agents Research Group"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="16" y="16" width="6" height="6" rx="1"></rect>
-                <rect x="2" y="16" width="6" height="6" rx="1"></rect>
-                <rect x="9" y="2" width="6" height="6" rx="1"></rect>
-                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
-                <path d="M12 12V8"></path>
-              </svg>
-              AARG
-            </a>
-          </div>
+          <ResearchGroups label={th ? 'กลุ่มวิจัย' : 'Research groups'} />
         </div>
         {!th && (
           <p class="lead en">
@@ -166,7 +133,7 @@ const { th } = Astro.props;
     gap: var(--space-half) var(--space-5);
   }
   .position,
-  .groups,
+  .affiliations :global(.groups),
   h2 {
     display: flex;
     align-items: center;
@@ -186,11 +153,11 @@ const { th } = Astro.props;
     fill: none;
     flex: none;
   }
-  .groups {
+  .affiliations :global(.groups) {
     flex-wrap: wrap;
     gap: 0 var(--space-3);
   }
-  .groups svg {
+  .affiliations :global(.groups svg) {
     width: 15px;
     height: 15px;
     stroke: currentColor;
@@ -199,7 +166,7 @@ const { th } = Astro.props;
     stroke-linejoin: round;
     stroke-linecap: round;
   }
-  .groups a {
+  .affiliations :global(.groups a) {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
@@ -210,8 +177,8 @@ const { th } = Astro.props;
     text-underline-offset: 4px;
     text-decoration-color: var(--border-default);
   }
-  .groups a:hover,
-  .groups a:focus-visible {
+  .affiliations :global(.groups a:hover),
+  .affiliations :global(.groups a:focus-visible) {
     color: var(--color-accent-primary);
     text-decoration: underline;
   }
@@ -349,11 +316,11 @@ const { th } = Astro.props;
     .affiliations {
       margin: 0;
     }
-    .groups {
+    .affiliations :global(.groups) {
       gap: 0 var(--space-3-5);
       flex-direction: row;
     }
-    .groups a {
+    .affiliations :global(.groups a) {
       padding-block: var(--space-1);
     }
     .lead {
@@ -369,11 +336,6 @@ const { th } = Astro.props;
     .approach > div {
       font-size: var(--type-home-topic);
     }
-    .paths li {
-      border: 0;
-      padding: 0;
-    }
-
     .paths {
       grid-template-columns: 1fr;
     }
@@ -411,7 +373,7 @@ const { th } = Astro.props;
     }
     .affiliations,
     .position,
-    .groups {
+    .affiliations :global(.groups) {
       justify-content: center;
     }
     .lead {
@@ -493,10 +455,10 @@ const { th } = Astro.props;
   .orbit-size {
     container: portrait / inline-size;
   }
-  .groups a {
+  .affiliations :global(.groups a) {
     position: relative;
   }
-  .groups a:after {
+  .affiliations :global(.groups a:after) {
     content: '';
     position: absolute;
     inset-inline: 0;

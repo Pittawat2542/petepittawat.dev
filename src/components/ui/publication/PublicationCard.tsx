@@ -2,7 +2,7 @@ import { getImage } from 'astro:assets';
 import profile from '@/assets/images/profile.jpg';
 import { Building2, CalendarDays, FileText, Shapes, Users } from 'lucide-react';
 import { toPublicationCardVisualInput } from '@/lib/card-visual';
-import type { Publication } from '@/types';
+import type { Publication } from '@/lib/content';
 import CollectionCard from '../cards/CollectionCard';
 import { deduplicateArtifacts, renderAuthorsBold, toTitleCase } from './utils';
 

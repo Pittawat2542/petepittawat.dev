@@ -9,11 +9,23 @@ import { createFilters } from './listing/filters';
 import { createLocaleController } from './listing/locale';
 import { readResults } from './listing/results';
 
+function parseInitialTags(raw: string | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((tag): tag is string => typeof tag === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 function initListing(root: HTMLElement) {
   if (root.dataset['initialized']) return;
   root.dataset['initialized'] = 'true';
   const blog = root.dataset['kind'] === 'blog';
-  const initialTags: string[] = JSON.parse(root.dataset['initialTags'] ?? '[]');
+  const initialTags = parseInitialTags(root.dataset['initialTags']);
   const content = requiredElement(root, '[data-listing-content]');
   const toolbar = requiredElement(root, '[data-listing-toolbar]');
 
@@ -112,6 +124,12 @@ function initListing(root: HTMLElement) {
     }
   });
   window.addEventListener('hashchange', revealHash);
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) {
+      details?.dispose();
+      filters.dispose();
+    }
+  });
   restore();
 }
 

@@ -1,4 +1,3 @@
-// This file is bundled by Astro and loaded directly by the offline design previews.
 const browlineMotion = (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const turnDuration = 360;
@@ -9,19 +8,31 @@ const browlineMotion = (() => {
     const damping = 0.9;
     const cycle = 2 * Math.PI;
     const intervals = 48;
-    const response = t => 1 - Math.exp(-damping * t) * (Math.cos(t) + damping * Math.sin(t));
+    const response = (t: number) =>
+      1 - Math.exp(-damping * t) * (Math.cos(t) + damping * Math.sin(t));
     const stops = Array.from({ length: intervals + 1 }, (_, i) =>
       (response((cycle * i) / intervals) / response(cycle)).toFixed(4)
     );
     return `linear(${stops.join(',')})`;
   }
   const spring = springEasing();
-  const turnTransition = `${turnDuration}ms ${spring}`;
 
-  function playLogo(logo) {
-    if (reducedMotion.matches || logo.classList.contains('initials')) return;
-    const letters = logo.querySelectorAll('.letter');
-    if (letters[0].getAnimations().length) return;
+  function cancelLogoAnimations() {
+    for (const animation of document.getAnimations()) {
+      if (animation.id === 'pete-logo') animation.cancel();
+    }
+  }
+
+  function playLogo(logo: HTMLElement | null) {
+    if (
+      !logo ||
+      reducedMotion.matches ||
+      document.documentElement.hasAttribute('data-motion-paused') ||
+      logo.classList.contains('initials')
+    )
+      return;
+    const letters = logo.querySelectorAll<HTMLElement>('.letter');
+    if (!letters.length || letters[0]?.getAnimations().length) return;
 
     // Keep the stems apart through the fast part of the turn. The bridge
     // closes while the two Ps are settling back from the overshoot.
@@ -29,11 +40,12 @@ const browlineMotion = (() => {
     const turn = split + 300;
     const join = turn + 120;
     const duration = turn + turnDuration;
-    const at = ms => ({ offset: ms / duration, easing: spring });
-    const timing = { duration, id: 'pete-logo' };
+    const step = Number(logo.dataset['step']) || 0;
+    const at = (ms: number) => ({ offset: ms / duration, easing: spring });
+    const timing: KeyframeAnimationOptions = { duration, id: 'pete-logo' };
     letters.forEach((letter, index) => {
       const side = index ? 1 : -1;
-      const center = `${(-side * logo.dataset.step) / 2}px`;
+      const center = `${(-side * step) / 2}px`;
       const apart = `${side * 8}px`;
       // Shift both pivots to the bridge so the joined frame rebounds in one piece.
       const bridge = `calc(50% + ${center}) 50%`;
@@ -55,22 +67,25 @@ const browlineMotion = (() => {
   }
 
   reducedMotion.addEventListener('change', () => {
-    if (!reducedMotion.matches) return;
-    for (const animation of document.getAnimations()) {
-      if (animation.id === 'pete-logo') animation.cancel();
-    }
+    if (reducedMotion.matches) cancelLogoAnimations();
+  });
+  document.addEventListener('site-motion-change', () => {
+    if (document.documentElement.hasAttribute('data-motion-paused')) cancelLogoAnimations();
   });
 
-  function bindLogo(trigger, logo) {
-    trigger.addEventListener('pointerenter', () => playLogo(logo));
+  function bindLogo(trigger: HTMLElement, logo: HTMLElement | null) {
+    if (!logo) return;
+    trigger.addEventListener('pointerenter', () => {
+      playLogo(logo);
+    });
     trigger.addEventListener('focus', () => {
       if (trigger.matches(':focus-visible')) playLogo(logo);
     });
   }
 
-  return { bindLogo, playLogo, reducedMotion, turnTransition };
+  return { bindLogo, playLogo };
 })();
 
-for (const link of document.querySelectorAll('.site-logo-link')) {
-  browlineMotion.bindLogo(link, link.querySelector('.site-logo'));
+for (const link of document.querySelectorAll<HTMLElement>('.site-logo-link')) {
+  browlineMotion.bindLogo(link, link.querySelector<HTMLElement>('.site-logo'));
 }

@@ -13,8 +13,8 @@ import {
 } from '@/lib/blog-translations';
 import { estimateReadingMetrics } from '@/lib/reading-time';
 import '@/styles/components/blog-card.css';
-import type { BlogPost } from '@/types';
-import type { ListingItem, SeriesInfo } from '@/lib/listing';
+import type { BlogPost } from '@/lib/content';
+import type { ListingItem, ListingSeriesMeta } from '@/lib/listing';
 import { cn, formatDate } from '@/lib/utils';
 import Card from './Card';
 import { featuredClasses } from './cardPresentation';
@@ -24,7 +24,7 @@ interface BlogCardProps {
   readonly post: BlogPost;
   readonly presentation?: 'standard' | 'featured' | 'compact';
   readonly listingMeta?: ListingItem;
-  readonly seriesInfo?: SeriesInfo | undefined;
+  readonly seriesInfo?: ListingSeriesMeta | undefined;
   readonly reason?: string;
   readonly nextInSeries?: boolean;
   readonly hidden?: boolean;
@@ -194,7 +194,7 @@ export function BlogCard({
             lang={lang}
             className={cn(
               'type-card-title text-card-foreground font-semibold',
-              compact && 'line-clamp-3'
+              compact ? 'line-clamp-3' : 'mb-2'
             )}
           >
             {title}

@@ -1,19 +1,21 @@
 ---
 import { buttonVariants } from '@/components/ui/navigation/Button';
-import { academicTimeline } from '@/lib/academic-service';
+import { academicTimeline, parseAcademicServices } from '@/lib/academic-service';
 import { servicePatch } from '@/lib/service-patch';
-import services from '@/data/services/academic.json';
+import servicesRaw from '@/data/services/academic.json';
 import '@/styles/components/academic-services.css';
 
 interface Props {
   title: string;
 }
 const { title } = Astro.props;
+const services = parseAcademicServices(servicesRaw);
 const timeline = academicTimeline(
   services.sections.flatMap(section =>
     section.items.map(item => ({ ...item, journal: section.type === 'journals' }))
   )
 );
+const referenceYear = timeline[0]?.year;
 const entries = timeline.flatMap(({ year, entries }) => entries.map(entry => ({ ...entry, year })));
 ---
 
@@ -57,7 +59,7 @@ const entries = timeline.flatMap(({ year, entries }) => entries.map(entry => ({ 
               aria-label={`${venue} ${year} review cycles, ${cycles.join(', ')}`}
             >
               {cycles.map((_, i) => (
-                <Fragment set:html={servicePatch(entry, year, index, i)} />
+                <Fragment set:html={servicePatch(entry, year, index, i, referenceYear)} />
               ))}
             </button>
           )}
@@ -68,7 +70,7 @@ const entries = timeline.flatMap(({ year, entries }) => entries.map(entry => ({ 
             rel="noopener noreferrer"
             aria-label={description}
           >
-            {!stack && <Fragment set:html={servicePatch(entry, year, index, 0)} />}
+            {!stack && <Fragment set:html={servicePatch(entry, year, index, 0, referenceYear)} />}
             <b>
               {venue}
               {url && <sup aria-hidden="true">↗</sup>}

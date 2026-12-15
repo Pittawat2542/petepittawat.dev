@@ -1,5 +1,6 @@
 ---
 import MotionToggle from '@/components/ui/navigation/MotionToggle.astro';
+import ResearchGroups from '@/components/sections/ResearchGroups.astro';
 import './AboutHero.css';
 import { Image } from 'astro:assets';
 import profile from '@/assets/images/profile.jpg';
@@ -125,41 +126,7 @@ import profile from '@/assets/images/profile.jpg';
         My name is Pittawat Taveekitworachai. I’m a PhD student at NTU, where I study how language
         models decide what to do with extra time to think.
       </p>
-      <div class="groups" role="group" aria-label="Research groups">
-        <a
-          href="https://ntu-nail.github.io/people/"
-          aria-label="NAIL — Nanyang Technological University AI Language Group"
-          title="Nanyang Technological University AI Language Group"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m5 8 6 6"></path>
-            <path d="m4 14 6-6 2-3"></path>
-            <path d="M2 5h12"></path>
-            <path d="M7 2h1"></path>
-            <path d="m22 22-5-10-5 10"></path>
-            <path d="M14 18h6"></path>
-          </svg>
-          NAIL
-        </a>
-        <a
-          href="https://agents-lab.org/people/"
-          aria-label="AARG — Autonomous Agents Research Group"
-          title="Autonomous Agents Research Group"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="16" y="16" width="6" height="6" rx="1"></rect>
-            <rect x="2" y="16" width="6" height="6" rx="1"></rect>
-            <rect x="9" y="2" width="6" height="6" rx="1"></rect>
-            <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
-            <path d="M12 12V8"></path>
-          </svg>
-          AARG
-        </a>
-      </div>
+      <ResearchGroups />
     </div>
     <div class="stops">
       <MotionToggle class="sky-toggle" hidden />

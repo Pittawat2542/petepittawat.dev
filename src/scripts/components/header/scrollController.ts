@@ -8,7 +8,7 @@ export interface ScrollController {
 }
 
 export function createScrollController(): ScrollController {
-  let scrollTicking = false;
+  let scrollFrame = 0;
   let header: HTMLElement | null = null;
 
   const readScrollState = () => (window.scrollY > 6 ? 'true' : 'false');
@@ -20,26 +20,24 @@ export function createScrollController(): ScrollController {
   };
 
   const scheduleScrollUpdate = () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      const value = readScrollState();
-      writeScrollState(value);
-      scrollTicking = false;
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      writeScrollState(readScrollState());
     });
   };
 
   const init = () => {
     header = document.getElementById('site-header');
-
-    // Initial scroll state
-    requestAnimationFrame(scheduleScrollUpdate);
-
-    // Setup scroll handler
+    scheduleScrollUpdate();
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
   };
 
   const cleanup = () => {
+    if (scrollFrame) {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = 0;
+    }
     window.removeEventListener('scroll', scheduleScrollUpdate);
     header = null;
   };

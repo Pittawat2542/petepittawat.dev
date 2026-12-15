@@ -1,4 +1,4 @@
-import { filterLabel } from '@/lib/listing';
+import { allFieldLabel, filterLabel } from '@/lib/listing';
 import { Select, SelectItem } from '@/components/ui/forms/select';
 
 interface Props {
@@ -19,7 +19,7 @@ export default function ArchiveSelect({ field, values = [], value, onChange }: P
     'aria-label': 'Filter by ' + field,
     onValueChange: onChange ?? (() => {}),
   };
-  const all = 'All ' + field + 's';
+  const all = allFieldLabel(field);
   return Array.isArray(value) ? (
     <Select {...props} multiple placeholder={all} value={value}>
       {options}

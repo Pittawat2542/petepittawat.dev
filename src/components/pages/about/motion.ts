@@ -174,9 +174,9 @@ function connectJourney(page: HTMLElement) {
   const trail = page.querySelector<SVGSVGElement>('.story-path');
   const line = trail?.querySelector('path');
   const star = trail?.querySelector('g');
-  const desktop = page.querySelector('.orrery article:nth-of-type(2) p');
-  const stacked = page.querySelector('.orrery article:last-of-type svg');
-  const beacon = page.querySelector('.transit li:first-child .beacon');
+  const desktop = page.querySelector('[data-journey-from-desktop]');
+  const stacked = page.querySelector('[data-journey-from-compact]');
+  const beacon = page.querySelector('[data-journey-beacon]');
   if (!trail || !line || !star || !desktop || !stacked || !beacon) return;
 
   const compact = matchMedia('(max-width: 820px)');
@@ -193,8 +193,17 @@ function connectJourney(page: HTMLElement) {
     const point = line.getPointAtLength(line.getTotalLength() * 0.51);
     star.setAttribute('transform', `translate(${point.x} ${point.y})`);
   };
-  const observer = new ResizeObserver(draw);
+  let drawFrame = 0;
+  const scheduleDraw = () => {
+    if (!drawFrame) {
+      drawFrame = requestAnimationFrame(() => {
+        drawFrame = 0;
+        draw();
+      });
+    }
+  };
+  const observer = new ResizeObserver(scheduleDraw);
   for (const element of [page, desktop, stacked, beacon]) observer.observe(element);
-  compact.addEventListener('change', draw);
+  compact.addEventListener('change', scheduleDraw);
 }
 if (page) connectJourney(page);

@@ -12,7 +12,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 type Props = CollectionEntry<'blog'>['data'] & {
   headings: MarkdownHeading[];
-  slug?: string;
+  routeSlug?: string;
   lang?: 'en' | 'th';
   hasSuggestions: boolean;
   wordCount?: number;
@@ -30,7 +30,7 @@ const {
   headings,
   lead,
   externalUrl,
-  slug,
+  routeSlug,
   lang = 'en',
   wordCount,
   readingTimeMin,
@@ -42,12 +42,12 @@ const {
 } = Astro.props as Props;
 
 const coverSpec =
-  slug !== undefined
+  routeSlug !== undefined
     ? resolveBlogCoverSpec({
         title,
         excerpt,
         lang,
-        routeSlug: slug,
+        routeSlug,
         tags,
         pubDate,
       })
@@ -55,13 +55,14 @@ const coverSpec =
 const coverThemeVariables = coverSpec ? getBlogCoverCssVariables(coverSpec.theme) : {};
 const twitterHandle = import.meta.env.PUBLIC_TWITTER_HANDLE;
 const metadata = computeBlogPostMetadata({
-  slug,
+  routeSlug,
   lang,
+  ogImagePath: coverSpec?.ogImagePath,
   site: Astro.site,
   twitterHandle,
 });
 
-const siteUrl = Astro.site ? Astro.site.href : '/';
+const siteUrl = Astro.site ? Astro.site.href : SITE_CONFIG.url;
 const schema = generateBlogPostSchema({
   title,
   excerpt,

@@ -62,6 +62,7 @@ export function initServiceWall(board: HTMLElement) {
       const travel = event.clientX - held.startX;
       if (!blockClick && Math.abs(travel) < 5) return;
       blockClick = true;
+      if (held.width <= 0) return;
       turn(dial, held.initial + (180 * travel) / held.width);
     };
     dial.onpointercancel = () => {
@@ -130,14 +131,20 @@ export function initServiceWall(board: HTMLElement) {
       bounds.left + width / 2 + 4 - center,
       Math.min(0, bounds.right - width / 2 - 4 - center)
     );
-    for (const other of board.querySelectorAll('figure .patch')) {
-      if (button.contains(other)) continue;
+    const patches = [...board.querySelectorAll('figure .patch')].filter(
+      other => !button.contains(other)
+    );
+    const placements = patches.map(other => {
       const r = other.getBoundingClientRect();
-      other.classList.toggle(
-        'covered',
-        Math.abs(r.top - box.top) < 30 &&
-          Math.abs(r.left + r.width / 2 - center - offset) < (width + r.width) / 2 + 6
-      );
+      return {
+        other,
+        covered:
+          Math.abs(r.top - box.top) < 30 &&
+          Math.abs(r.left + r.width / 2 - center - offset) < (width + r.width) / 2 + 6,
+      };
+    });
+    for (const { other, covered } of placements) {
+      other.classList.toggle('covered', covered);
     }
     button.style.setProperty('--offset', offset + 'px');
     button.style.setProperty('--step', step + 'px');
@@ -160,7 +167,16 @@ export function initServiceWall(board: HTMLElement) {
       patch.classList.remove('covered', 'chosen');
   }
 
-  new ResizeObserver(fit).observe(board);
+  let fitFrame = 0;
+  const scheduleFit = () => {
+    if (!fitFrame) {
+      fitFrame = requestAnimationFrame(() => {
+        fitFrame = 0;
+        fit();
+      });
+    }
+  };
+  new ResizeObserver(scheduleFit).observe(board);
   for (const button of board.querySelectorAll<HTMLButtonElement>('.cycles')) {
     button.disabled = false;
     button.onpointerenter = event => {

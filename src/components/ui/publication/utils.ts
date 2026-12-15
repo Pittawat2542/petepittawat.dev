@@ -1,4 +1,4 @@
-import type { Artifact, Publication } from '@/types';
+import type { Artifact, Publication } from '@/lib/content';
 
 export function toTitleCase(input?: string) {
   if (!input) return '';

@@ -1,6 +1,6 @@
 import { CalendarDays, ExternalLink, MapPin, MonitorSmartphone, Users, Video } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
-import type { Talk } from '@/types';
+import type { Talk } from '@/lib/content';
 import { toTalkCardVisualInput } from '@/lib/card-visual';
 import CollectionCard from './CollectionCard';
 

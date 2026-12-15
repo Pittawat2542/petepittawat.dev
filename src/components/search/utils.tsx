@@ -1,7 +1,7 @@
 import { searchTypes } from '@/lib/search-contract';
 import type { AugmentedSearchItem, SearchItem, SearchItemType, SearchLocale } from './types';
 import type { ReactNode } from 'react';
-import { getLangFromPathname } from '@/i18n/utils';
+import { getLangFromPathname } from '@/lib/locale';
 import {
   getStoredBlogLocalePreference,
   resolveBlogLocalePreference,

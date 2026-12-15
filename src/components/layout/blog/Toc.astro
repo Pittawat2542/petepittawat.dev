@@ -27,7 +27,6 @@ const {
   data-selector={selector}
   data-levels={JSON.stringify(levels)}
   hidden={!headings?.length}
-  data-static-outline={headings ? true : undefined}
 >
   <details class="toc-card">
     <summary class="toc-summary">
@@ -41,7 +40,3 @@ const {
     </ul>
   </details>
 </nav>
-
-<script>
-  import '@/scripts/toc';
-</script>

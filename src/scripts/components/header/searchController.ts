@@ -1,19 +1,22 @@
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
-/**
- * Search functionality management for header
- */
-
 import type * as SearchModule from '@/scripts/mount-search';
-import { loadSearchData } from '@/scripts/search-data';
+import { isSaveDataEnabled } from '@/scripts/network';
 import { openSearch } from '@/scripts/openSearch';
+import { loadSearchData } from '@/scripts/search-data';
 
 export interface SearchController {
-  init(): () => void; // Returns cleanup function
+  init(): void;
+  cleanup(): void;
 }
 
 export function createSearchController(): SearchController {
+  let activeCleanup: (() => void) | null = null;
+
   const init = () => {
+    if (activeCleanup) return;
     let modulePromise: Promise<typeof SearchModule> | undefined;
+    let connectTimer: number | undefined;
+
     const loadModule = () => {
       modulePromise ??= import('@/scripts/mount-search').catch(error => {
         modulePromise = undefined;
@@ -21,6 +24,7 @@ export function createSearchController(): SearchController {
       });
       return modulePromise;
     };
+
     const requestSearch = (event?: Event) => {
       openSearch(event?.currentTarget instanceof HTMLElement ? event.currentTarget : null);
       void loadModule()
@@ -32,7 +36,10 @@ export function createSearchController(): SearchController {
           if (!host) return;
           host.replaceChildren();
           const retry = document.createElement('button');
-          retry.textContent = 'Search could not load. Retry';
+          retry.textContent =
+            document.documentElement.lang === 'th'
+              ? 'ไม่สามารถโหลดการค้นหาได้ ลองใหม่'
+              : 'Search could not load. Retry';
           retry.className = buttonVariants({ className: 'top-20 right-6 z-50' });
           retry.style.position = 'fixed';
           retry.type = 'button';
@@ -47,17 +54,11 @@ export function createSearchController(): SearchController {
           retry.focus();
         });
     };
+
     const trackedButtons = new Set<HTMLButtonElement>();
 
     const prefetchSearchIndex = () => {
-      try {
-        // Respect Data Saver
-        // @ts-ignore
-        if (navigator?.connection?.saveData) return;
-      } catch {
-        // Ignore browsers without the Network Information API.
-      }
-
+      if (isSaveDataEnabled()) return;
       void loadModule().catch(() => {});
       void loadSearchData().catch(() => {});
     };
@@ -74,13 +75,14 @@ export function createSearchController(): SearchController {
     };
 
     const connectButtons = () => {
+      connectTimer = undefined;
       document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach(registerButton);
     };
 
     connectButtons();
 
     if (trackedButtons.size === 0) {
-      setTimeout(connectButtons, 150);
+      connectTimer = window.setTimeout(connectButtons, 150);
     }
 
     const handleKeydown = (e: KeyboardEvent) => {
@@ -101,7 +103,9 @@ export function createSearchController(): SearchController {
       requestSearch();
     } else if (document.documentElement.dataset['searchRequested'] === 'true') requestSearch();
 
-    return () => {
+    activeCleanup = () => {
+      window.clearTimeout(connectTimer);
+      connectTimer = undefined;
       trackedButtons.forEach(button => {
         button.removeEventListener('click', requestSearch);
         button.removeEventListener('mouseenter', prefetchSearchIndex);
@@ -113,5 +117,10 @@ export function createSearchController(): SearchController {
     };
   };
 
-  return { init };
+  const cleanup = () => {
+    activeCleanup?.();
+    activeCleanup = null;
+  };
+
+  return { init, cleanup };
 }

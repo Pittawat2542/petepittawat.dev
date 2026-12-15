@@ -9,7 +9,12 @@ import Telescope from './Telescope.astro';
 import ArchiveToolbar from './ArchiveToolbar';
 import '@/styles/components/archive.css';
 import '@/styles/components/archive-states.css';
-import { selectListing, readListingState, type ListingItem } from '@/lib/listing';
+import {
+  selectListing,
+  readListingState,
+  formatResultCount,
+  type ListingItem,
+} from '@/lib/listing';
 interface Props {
   title?: string | undefined;
   items: ListingItem[];
@@ -55,7 +60,7 @@ const initialCount = selectListing(items, initialState).length;
     placeholder={placeholder}
   />
   <span class="archive-results-count" role="status" data-results-count>
-    {initialCount} {kind === 'blog' ? 'posts' : kind}
+    {formatResultCount(initialCount, kind)}
   </span>
   <div class="archive-results">
     <h2 class="sr-only">Archive results</h2>

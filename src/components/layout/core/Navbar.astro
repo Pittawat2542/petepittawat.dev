@@ -89,45 +89,48 @@ const dark = locale === 'th' ? 'เปลี่ยนเป็นโหมดม
     }
   }
   const shortcut = document.querySelector('#navbar-search kbd');
-  if (shortcut && /Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
+  if (shortcut && /Mac|iPhone|iPad/.test(navigator.userAgent)) shortcut.textContent = '⌘ K';
 
   const root = document.documentElement;
-  const theme = document.querySelector<HTMLButtonElement>('#navbar-theme')!;
-  function updateThemeLabel() {
-    if (root.hasAttribute('data-save-theme')) syncCardArtwork();
-    const label = root.classList.contains('light')
-      ? theme.dataset['darkLabel']
-      : theme.dataset['lightLabel'];
-    if (!label) return;
-    theme.title = label;
-    theme.setAttribute('aria-label', label);
-  }
-  updateThemeLabel();
-  if (root.hasAttribute('data-save-theme')) {
-    document.addEventListener('listing:locale', syncCardArtwork);
-    function restoreTheme() {
-      try {
-        root.classList.toggle('light', localStorage.getItem('site-theme') === 'light');
-        updateThemeLabel();
-      } catch {
-        /* Keep the page's theme when storage is unavailable. */
-      }
+  const theme = document.querySelector<HTMLButtonElement>('#navbar-theme');
+  if (theme) {
+    function updateThemeLabel() {
+      if (!theme) return;
+      if (root.hasAttribute('data-save-theme')) syncCardArtwork();
+      const label = root.classList.contains('light')
+        ? theme.dataset['darkLabel']
+        : theme.dataset['lightLabel'];
+      if (!label) return;
+      theme.title = label;
+      theme.setAttribute('aria-label', label);
     }
-    document.addEventListener('prerenderingchange', restoreTheme, { once: true });
-    window.addEventListener('pageshow', event => {
-      if (event.persisted) restoreTheme();
-    });
-  }
-  theme.addEventListener('click', event => {
-    theme.toggleAttribute('data-motion', event.detail > 0);
-    const light = root.classList.toggle('light');
     updateThemeLabel();
     if (root.hasAttribute('data-save-theme')) {
-      try {
-        localStorage.setItem('site-theme', light ? 'light' : 'dark');
-      } catch {
-        /* Storage may be unavailable. */
+      document.addEventListener('listing:locale', syncCardArtwork);
+      function restoreTheme() {
+        try {
+          root.classList.toggle('light', localStorage.getItem('site-theme') === 'light');
+          updateThemeLabel();
+        } catch {
+          /* Keep the page's theme when storage is unavailable. */
+        }
       }
+      document.addEventListener('prerenderingchange', restoreTheme, { once: true });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) restoreTheme();
+      });
     }
-  });
+    theme.addEventListener('click', event => {
+      theme.toggleAttribute('data-motion', event.detail > 0);
+      const light = root.classList.toggle('light');
+      updateThemeLabel();
+      if (root.hasAttribute('data-save-theme')) {
+        try {
+          localStorage.setItem('site-theme', light ? 'light' : 'dark');
+        } catch {
+          /* Storage may be unavailable. */
+        }
+      }
+    });
+  }
 </script>

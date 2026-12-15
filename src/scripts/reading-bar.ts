@@ -7,6 +7,8 @@ export function initReadingBar(root: HTMLElement) {
   const label = menu?.querySelector<HTMLElement>('[data-current]');
   const sizes = bar?.querySelectorAll<HTMLButtonElement>('[data-reading-size]');
   if (!bar || !outline || !article || !menu || !list || !label || !sizes?.length) return;
+  if (bar.dataset['readingBarInit'] === 'true') return;
+  bar.dataset['readingBarInit'] = 'true';
   const links = Array.from(outline.querySelectorAll<HTMLAnchorElement>('a[data-heading-id]'));
 
   const targets = Array.from(list.querySelectorAll<HTMLAnchorElement>('a[data-heading-id]')).map(
@@ -38,19 +40,19 @@ export function initReadingBar(root: HTMLElement) {
   bar.hidden = false;
   let previous = -1;
   const update = () => {
-    const top = parseFloat(window.getComputedStyle(bar).top);
+    const top = parseFloat(window.getComputedStyle(bar).top) || 0;
     const bottom = top + bar.offsetHeight;
     const pinned =
       outline.getBoundingClientRect().bottom <= top &&
       article.getBoundingClientRect().bottom > bottom;
-    bar.classList.toggle('pinned', pinned);
-    if (!pinned) menu.open = false;
     let index = targets.length - 1;
     while (index > 0) {
       const heading = targets[index]?.heading;
       if (heading && heading.getBoundingClientRect().top <= bottom + 48) break;
       index--;
     }
+    bar.classList.toggle('pinned', pinned);
+    if (!pinned) menu.open = false;
     if (index === previous) return;
     previous = index;
     label.textContent =
@@ -101,8 +103,9 @@ export function initReadingBar(root: HTMLElement) {
   for (const size of sizes) {
     size.addEventListener('click', () => {
       if (size.getAttribute('aria-pressed') === 'true') return;
+      const barBottom = bar.getBoundingClientRect().bottom;
       const anchor = Array.from(article.children).find(
-        el => el.getBoundingClientRect().bottom > bar.getBoundingClientRect().bottom
+        el => el.getBoundingClientRect().bottom > barBottom
       );
       const before = anchor?.getBoundingClientRect().top;
       article.classList.toggle('large', size.dataset['readingSize'] === 'large');

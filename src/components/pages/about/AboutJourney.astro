@@ -248,7 +248,12 @@ function starTiming(index: number, star: number) {
                 </g>
               </svg>
             )}
-            <svg class="beacon" viewBox="-13 -13 26 26" aria-hidden="true">
+            <svg
+              class="beacon"
+              viewBox="-13 -13 26 26"
+              aria-hidden="true"
+              data-journey-beacon={index === 0 ? '' : undefined}
+            >
               <circle r="12" opacity=".45"></circle>
               <use href="#journey-spark" transform="scale(.82)"></use>
             </svg>

@@ -228,24 +228,24 @@ const stars = Array.from({ length: 100 }, (_, i) => {
       document.documentElement.lang === 'th'
         ? ['ฟ้ายามพลบค่ำ', 'อาทิตย์อัสดง', 'แสงเหนือ']
         : ['Blue hour', 'Solar sunset', 'Northern lights'];
+    const status = orbit.querySelector('[role=status]');
     orbit.querySelector('.star')?.addEventListener('click', () => {
       const sky = (Number(orbit.dataset['sky'] || 0) + 1) % names.length;
       orbit.dataset['sky'] = String(sky);
-      orbit.querySelector('[role=status]')!.textContent = names[sky]!;
+      if (status) status.textContent = names[sky] ?? '';
     });
     for (const [target, state] of [
       ['face', 'cool'],
       ['planet', 'launched'],
     ] as const) {
-      const control = orbit.querySelector('.' + target)!;
-      control.addEventListener('click', () => {
+      const control = orbit.querySelector('.' + target);
+      control?.addEventListener('click', () => {
         const pressed = orbit.classList.toggle(state);
         control.setAttribute('aria-pressed', String(pressed));
       });
     }
   }
   enableOrbit();
-  document.addEventListener('astro:page-load', enableOrbit);
 </script>
 <style>
   .art {

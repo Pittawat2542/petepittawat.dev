@@ -11,7 +11,7 @@ const aboutPage = siteCopyEn.listingPages.about;
 ---
 
 <BaseLayout
-  title={`${SITE_CONFIG.title} - ${aboutPage.title}`}
+  title={`${aboutPage.title} - ${SITE_CONFIG.title}`}
   description={aboutPage.metaDescription || SITE_CONFIG.description}
   page="about"
 >
@@ -24,5 +24,4 @@ const aboutPage = siteCopyEn.listingPages.about;
 </BaseLayout>
 <script>
   import './about/motion';
-  import '@/scripts/reveal';
 </script>

@@ -72,7 +72,7 @@ const websiteSchema = {
   author: {
     '@type': 'Person',
     name: SITE_CONFIG.author,
-    url: new URL('/about', Astro.site ?? Astro.url).href,
+    url: new URL('/about/', Astro.site ?? Astro.url).href,
     sameAs: getAuthorProfiles(import.meta.env.PUBLIC_TWITTER_HANDLE),
   },
   publisher: {
@@ -119,8 +119,8 @@ const websiteSchema = {
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<!-- Hint UA to render dark form controls and UI affordances -->
-<meta name="color-scheme" content="dark" />
+<!-- Hint UA to render dark and light form controls and UI affordances -->
+<meta name="color-scheme" content="dark light" />
 
 <!-- Canonical URL & hreflang -->
 {!errorPage && <link rel="canonical" href={canonicalURL} />}

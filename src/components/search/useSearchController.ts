@@ -7,7 +7,7 @@
 import type { SearchItemType } from './types';
 import { ensureAllTypes, getActiveSearchLocale } from './utils';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SEARCH_OPEN_EVENT, searchReturnTarget } from '@/scripts/openSearch';
+import { SEARCH_OPEN_EVENT, consumeSearchReturnTarget } from '@/scripts/openSearch';
 import { useSearchData, useRecentSearches, useSearchFiltering, useSearchNavigation } from './hooks';
 
 const resultBatchSize = 50;
@@ -31,7 +31,8 @@ export function useSearchController() {
   // The header handles both Ctrl/Cmd+K and search button clicks.
   useEffect(() => {
     const openRequestedSearch = () => {
-      if (searchReturnTarget) opener.current = searchReturnTarget;
+      const returnTarget = consumeSearchReturnTarget();
+      if (returnTarget) opener.current = returnTarget;
       else rememberOpener();
       delete document.documentElement.dataset['searchRequested'];
       setOpen(true);

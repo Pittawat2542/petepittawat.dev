@@ -3,13 +3,13 @@ import './WritingList.css';
 import HomeSection from './HomeSection.astro';
 import { BlogCard } from '@/components/ui/cards/BlogCard';
 import type { BlogPost } from '@/lib/content';
-import type { SeriesInfo } from '@/lib/listing';
+import type { ListingSeriesMeta } from '@/lib/listing';
 interface Props {
   th: boolean;
   related?: boolean;
   items: {
     post: BlogPost;
-    seriesInfo?: SeriesInfo | undefined;
+    seriesInfo?: ListingSeriesMeta | undefined;
     reason?: string;
     nextInSeries?: boolean;
   }[];

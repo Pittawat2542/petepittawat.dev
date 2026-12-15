@@ -13,7 +13,7 @@ import {
   type BlogPostLanguageState,
   type BlogTranslationPostLike,
 } from '@/lib/blog-translations';
-import { useTranslations } from '@/i18n/utils';
+import { getSiteCopy } from '@/data/site/copy';
 import atlas from '@/assets/summit/atlas.svg?url';
 
 interface Props {
@@ -28,7 +28,7 @@ const { title, lead, languageState, tags, pubDate, readingTimeMin } = Astro.prop
 const { lang, draft } = languageState.current.data;
 const illustration = blogIllustration(languageState.key);
 const th = lang === 'th';
-const t = useTranslations(lang);
+const { article: articleCopy } = getSiteCopy(lang);
 const split = title.indexOf(': ');
 const { availability } = languageState;
 ---
@@ -36,7 +36,7 @@ const { availability } = languageState;
 <div class="article-hero">
   <div class="article-bar">
     <Button href={th ? '/blog/?lang=th' : '/blog/'} variant="subtle">
-      <ArrowLeft size={18} aria-hidden="true" /> <span>{t('allPosts')}</span>
+      <ArrowLeft size={18} aria-hidden="true" /> <span>{articleCopy.allPosts}</span>
     </Button>
     <div class="reading-language">
       <Languages size={18} aria-hidden="true" />
@@ -54,7 +54,7 @@ const { availability } = languageState;
           }))}
         />
       ) : (
-        <span>{th ? t('blog.onlyInThai') : t('blog.onlyInEnglish')}</span>
+        <span>{th ? articleCopy.onlyInThai : articleCopy.onlyInEnglish}</span>
       )}
     </div>
   </div>

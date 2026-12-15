@@ -1,9 +1,14 @@
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
-  listingPolicy,
+  ARCHIVE_DESKTOP_QUERY,
+  ARCHIVE_FILTER_LABELS,
+  allFieldLabel,
+  allTopicsLabel,
   archiveTopics,
   canResetListing,
   filterLabel,
+  isListingSort,
+  listingPolicy,
   sortOptions,
   titleOrder,
   type ListingItem,
@@ -18,20 +23,21 @@ function setupFilterLayout(
   shortPlaceholder: string
 ) {
   const placeholder = input.placeholder;
-  new ResizeObserver(([entry]) => {
+  const placeholderObserver = new ResizeObserver(([entry]) => {
     if (!entry) return;
     const width = entry.contentRect.width;
     const short = shortPlaceholder;
     input.placeholder = [placeholder, short].find(text => text.length * 8 <= width) ?? 'Search';
-  }).observe(input);
+  });
+  placeholderObserver.observe(input);
   const topics = requiredElement(root, '[data-topics]');
-  const desktop = window.matchMedia('(min-width: 60rem)');
+  const desktop = window.matchMedia(ARCHIVE_DESKTOP_QUERY);
   const label = requiredElement(toggle, '[data-filter-label]');
   let sidebarOpen = true;
   function expand(open: boolean) {
     if (desktop.matches) sidebarOpen = open;
     toggle.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? 'Hide filters' : 'Show filters';
+    label.textContent = open ? ARCHIVE_FILTER_LABELS.close : ARCHIVE_FILTER_LABELS.open;
   }
   function syncLayout() {
     expand(desktop.matches && sidebarOpen);
@@ -52,7 +58,15 @@ function setupFilterLayout(
     });
   }
 
-  return { desktop, expand, topics };
+  return {
+    desktop,
+    expand,
+    topics,
+    dispose() {
+      placeholderObserver.disconnect();
+      desktop.removeEventListener('change', syncLayout);
+    },
+  };
 }
 
 function setupArchiveSelects(
@@ -104,7 +118,7 @@ function setupArchiveSelects(
       const selected = state.filters[field] ?? [];
       label.textContent = selected.length
         ? selected.map(value => filterLabel(field, value)).join(', ')
-        : 'All ' + field + 's';
+        : allFieldLabel(field);
       label.dataset['placeholder'] = String(!selected.length);
     };
   });
@@ -122,8 +136,13 @@ export function createFilters(
   const toggle = requiredElement(root, '[data-toggle-filters]');
   const more = requiredElement(root, '[data-more-topics]');
   let expanded = false;
-  const { noun, minQueryLength, shortPlaceholder } = listingPolicy(kind);
-  const { desktop, expand, topics } = setupFilterLayout(root, input, toggle, shortPlaceholder);
+  const { minQueryLength, shortPlaceholder } = listingPolicy(kind);
+  const {
+    desktop,
+    expand,
+    topics,
+    dispose: disposeLayout,
+  } = setupFilterLayout(root, input, toggle, shortPlaceholder);
   const sortButtons = root.querySelectorAll<HTMLButtonElement>('[data-sort-by]');
   const orderButtons = root.querySelectorAll<HTMLButtonElement>('[data-order]');
   let topicBase: ListingItem[];
@@ -133,14 +152,20 @@ export function createFilters(
       total,
       topics: matches,
       expandable,
-    } = archiveTopics(items, state, minQueryLength, topicQuery.value, expanded, topicBase);
+    } = archiveTopics(items, state, minQueryLength, {
+      query: topicQuery.value,
+      expanded,
+      base: topicBase,
+    });
     const searching = !!topicQuery.value.trim();
     const rows = searching ? matches : [{ tag: '', count: total }, ...matches];
     requiredElement(root, '[data-no-topics]').hidden = rows.length > 0;
     requiredElement(root, '[data-topic-query] [data-clear-query]').hidden = !topicQuery.value;
     more.hidden = !expandable;
     more.setAttribute('aria-expanded', String(expanded));
-    more.textContent = expanded ? '− Fewer topics' : '+ All topics';
+    more.textContent = expanded
+      ? ARCHIVE_FILTER_LABELS.collapseTopics
+      : ARCHIVE_FILTER_LABELS.expandTopics;
     for (const [index, { tag, count }] of rows.entries()) {
       let button = topics.children[index] as HTMLButtonElement | undefined;
       if (!button) {
@@ -155,7 +180,7 @@ export function createFilters(
         'aria-pressed',
         String(tag ? state.tags.includes(tag) : !state.tags.length)
       );
-      requiredElement(button, 'span').textContent = tag || 'All ' + noun;
+      requiredElement(button, 'span').textContent = tag || allTopicsLabel(kind);
       requiredElement(button, 'small').textContent = String(count);
     }
     while (topics.children.length > rows.length) topics.lastElementChild?.remove();
@@ -240,7 +265,7 @@ export function createFilters(
       render();
       return;
     }
-    if (button?.dataset['order']) {
+    if (button?.dataset['order'] && isListingSort(button.dataset['order'])) {
       state.sort = button.dataset['order'];
       render();
       return;
@@ -305,5 +330,5 @@ export function createFilters(
     }
   });
 
-  return { syncControls, clearAll };
+  return { syncControls, clearAll, dispose: disposeLayout };
 }

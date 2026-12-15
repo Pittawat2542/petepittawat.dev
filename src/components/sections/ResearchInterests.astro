@@ -138,9 +138,13 @@ const { th } = Astro.props;
   </ul>
 </HomeSection>
 <script>
+  const isMotionPaused = () => document.documentElement.hasAttribute('data-motion-paused');
   for (const art of document.querySelectorAll<SVGSVGElement>('#interests .art')) {
-    art.addEventListener('pointerenter', () => art.classList.add('is-playing'));
+    art.addEventListener('pointerenter', () => {
+      if (!isMotionPaused()) art.classList.add('is-playing');
+    });
     art.addEventListener('pointerleave', () => {
+      if (!art.classList.contains('is-playing')) return;
       // Capture the current pose before removing the CSS loops. An implicit
       // end frame follows the underlying artwork, even if hover resumes.
       const poses = new Map<Element, Keyframe>();
@@ -161,6 +165,7 @@ const { th } = Astro.props;
       }
 
       art.classList.remove('is-playing');
+      if (isMotionPaused()) return;
       for (const [target, pose] of poses) {
         target.animate([pose, {}], { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
       }
@@ -241,21 +246,24 @@ const { th } = Astro.props;
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     /* Keep the moving vertices and their rings on the same timeline. */
     @supports (d: path('M0 0L1 1')) {
-      .art.is-playing .constellation > :is(.network, .link, .upper-node, .lower-node) {
+      :global(html:not([data-motion-paused]))
+        .art.is-playing
+        .constellation
+        > :is(.network, .link, .upper-node, .lower-node) {
         animation-duration: 4s;
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
       }
-      .art.is-playing .network {
+      :global(html:not([data-motion-paused])) .art.is-playing .network {
         animation-name: reshape;
       }
-      .art.is-playing .link {
+      :global(html:not([data-motion-paused])) .art.is-playing .link {
         animation-name: reconnect;
       }
-      .art.is-playing .upper-node {
+      :global(html:not([data-motion-paused])) .art.is-playing .upper-node {
         animation-name: move-upper;
       }
-      .art.is-playing .lower-node {
+      :global(html:not([data-motion-paused])) .art.is-playing .lower-node {
         animation-name: move-lower;
       }
     }
@@ -263,7 +271,7 @@ const { th } = Astro.props;
       .art .constellation {
         transform-origin: 109px 63px;
       }
-      .art.is-playing .constellation {
+      :global(html:not([data-motion-paused])) .art.is-playing .constellation {
         animation: shift-stars 2s ease-in-out infinite alternate;
       }
     }
@@ -304,14 +312,14 @@ const { th } = Astro.props;
         translate: -34px -1px;
       }
     }
-    .art.is-playing .rocket {
+    :global(html:not([data-motion-paused])) .art.is-playing .rocket {
       animation: boost 3s ease-in-out infinite;
     }
     .art .flame {
       fill: transparent;
       transform-origin: 0 26px;
     }
-    .art.is-playing .flame {
+    :global(html:not([data-motion-paused])) .art.is-playing .flame {
       animation:
         thrust 3s ease-in-out infinite,
         flicker 180ms ease-in-out infinite alternate;
@@ -358,11 +366,11 @@ const { th } = Astro.props;
     .art .crosshair {
       transform-origin: 108px 72px;
     }
-    .art.is-playing .detail,
-    .art.is-playing .crosshair {
+    :global(html:not([data-motion-paused])) .art.is-playing .detail,
+    :global(html:not([data-motion-paused])) .art.is-playing .crosshair {
       animation: focus 3.6s ease-in-out infinite;
     }
-    .art.is-playing .crosshair {
+    :global(html:not([data-motion-paused])) .art.is-playing .crosshair {
       animation-name: aim;
     }
     @keyframes focus {

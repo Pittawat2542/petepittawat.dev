@@ -38,8 +38,14 @@ function update() {
 function scheduleUpdate() {
   if (!frame) frame = requestAnimationFrame(update);
 }
+const isMotionInstant = () =>
+  reducedMotion.matches || document.documentElement.hasAttribute('data-motion-paused');
+
 button?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  document
+    .querySelector<HTMLElement>('#site-header .site-logo-link')
+    ?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: isMotionInstant() ? 'instant' : 'smooth' });
 });
 window.addEventListener('scroll', scheduleUpdate, { passive: true });
 window.addEventListener('resize', scheduleUpdate, { passive: true });

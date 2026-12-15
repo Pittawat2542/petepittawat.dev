@@ -20,7 +20,7 @@ function detectLanguage(preEl: Element, codeEl: HTMLElement) {
 
   if (!lang) {
     const classes = `${codeEl.className ?? ''} ${preEl.className ?? ''}`.toLowerCase();
-    const match = classes.match(/(?:language|lang)-([a-z0-9+#\\-]+)/);
+    const match = classes.match(/(?:language|lang)-([a-z0-9+#-]+)/);
     if (match) {
       lang = match[1] ?? '';
     }
@@ -150,16 +150,6 @@ const setupCopyButtons = () => {
   });
 };
 
-// Improve loading behavior for article images from Markdown
-const improveImages = () => {
-  const imgs = document.querySelectorAll('article img');
-  imgs.forEach(img => {
-    if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
-    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
-    if (!img.hasAttribute('fetchpriority')) img.setAttribute('fetchpriority', 'low');
-  });
-};
-
 const onReady = () => {
   document.querySelectorAll('.article-body table').forEach(table => {
     if (table.parentElement?.classList.contains('table-scroll')) return;
@@ -169,7 +159,6 @@ const onReady = () => {
     scroll.append(table);
   });
   setupCopyButtons();
-  improveImages();
 };
 
 if (document.readyState === 'loading') {

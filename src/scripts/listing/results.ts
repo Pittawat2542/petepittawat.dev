@@ -2,6 +2,7 @@ import { updateCardPresentation } from '@/components/ui/cards/cardPresentation';
 import { buttonVariants } from '@/components/ui/navigation/buttonVariants';
 import {
   filterListing,
+  formatResultCount,
   listingPolicy,
   sortListing,
   type ListingItem,
@@ -103,7 +104,7 @@ export function readResults(root: HTMLElement, content: ParentNode) {
     if (!matches.length) showRecovery(state);
     empty.hidden = Boolean(matches.length);
 
-    count.textContent = matches.length + ' ' + (matches.length === 1 ? noun.slice(0, -1) : noun);
+    count.textContent = formatResultCount(matches.length, root.dataset['kind']);
     return topicBase;
   }
 

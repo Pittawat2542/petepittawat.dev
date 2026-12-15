@@ -11,6 +11,8 @@ import {
 import SearchInput from '@/components/ui/interaction/SearchInput';
 import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
 import {
+  ARCHIVE_FILTER_LABELS,
+  allTopicsLabel,
   allowsMultiple,
   archiveTopics,
   dateOrder,
@@ -92,7 +94,7 @@ export default function ArchiveToolbar({
         <SlidersHorizontal size={16} />
         <span className="min-[60rem]:hidden">Filters</span>
         <span className="max-[60rem]:hidden" data-filter-label>
-          Hide filters
+          {ARCHIVE_FILTER_LABELS.close}
         </span>
         <Badge variant="minimal" data-active-count hidden={!initialTags.length}>
           {initialTags.length}
@@ -138,7 +140,7 @@ export default function ArchiveToolbar({
               data-topic={tag}
               aria-pressed={tag ? initialTags.includes(tag) : !initialTags.length}
             >
-              <span>{tag || 'All ' + noun}</span>
+              <span>{tag || allTopicsLabel(kind)}</span>
               <small>{count}</small>
             </Button>
           ))}
@@ -155,7 +157,7 @@ export default function ArchiveToolbar({
           aria-expanded="false"
           aria-controls="archive-tags"
         >
-          + All topics
+          {ARCHIVE_FILTER_LABELS.expandTopics}
         </Button>
 
         <div className="archive-filter-groups">

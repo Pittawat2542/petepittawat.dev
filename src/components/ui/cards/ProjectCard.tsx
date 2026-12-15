@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, CalendarDays, Tag, Users } from 'lucide-react';
 import { toProjectCardVisualInput } from '@/lib/card-visual';
-import type { Project } from '@/types';
+import type { Project } from '@/lib/content';
 import CollectionCard from './CollectionCard';
 
 export function ProjectCard({ item, featured = false }: { item: Project; featured?: boolean }) {

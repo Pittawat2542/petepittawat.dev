@@ -19,7 +19,6 @@ export function createHeaderController(): HeaderController {
   let scrollController: ScrollController | null = null;
   let menuController: MenuController | null = null;
   let searchController: SearchController | null = null;
-  let searchCleanup: (() => void) | null = null;
 
   const init = () => {
     if (isInitialized) return;
@@ -32,7 +31,7 @@ export function createHeaderController(): HeaderController {
     // Start all controllers
     scrollController.init();
     menuController.init();
-    searchCleanup = searchController.init();
+    searchController.init();
 
     isInitialized = true;
   };
@@ -43,13 +42,12 @@ export function createHeaderController(): HeaderController {
     // Cleanup all controllers
     scrollController?.cleanup();
     menuController?.cleanup();
-    searchCleanup?.();
+    searchController?.cleanup();
 
     // Clear references
     scrollController = null;
     menuController = null;
     searchController = null;
-    searchCleanup = null;
 
     isInitialized = false;
   };
