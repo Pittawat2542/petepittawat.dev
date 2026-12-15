@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { isPublished } from './blog-translations';
 import { sortAboutTimelineItems } from './about-timeline';
 
 export type BlogPost = CollectionEntry<'blog'>;
@@ -12,7 +13,7 @@ export type TalkResource = Talk['resources'][number];
 export type ProjectLink = Project['links'][number];
 
 export async function getBlogPosts() {
-  return getCollection('blog');
+  return getCollection('blog', isPublished);
 }
 
 export async function getTalks() {

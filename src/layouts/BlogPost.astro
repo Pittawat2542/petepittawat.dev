@@ -23,6 +23,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 
 const {
   title,
+  draft = false,
   excerpt,
   pubDate,
   tags,
@@ -75,6 +76,7 @@ const schema = generateBlogPostSchema({
 ---
 
 <BaseLayout
+  noIndex={draft}
   title={`${title} - ${SITE_CONFIG.title}`}
   description={excerpt}
   lang={lang}

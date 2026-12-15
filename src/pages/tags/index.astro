@@ -2,7 +2,7 @@
 import Card from '@/components/ui/cards/Card';
 import TopicSort from '@/components/listing/TopicSort';
 import { Badge } from '@/components/ui/core/badge';
-import { getCollection } from 'astro:content';
+import { getBlogPosts } from '@/lib/content';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 import { getPreferredBlogPosts, groupBlogPostsByTranslation } from '@/lib/blog-translations';
@@ -12,7 +12,7 @@ import Container from '@/components/ui/core/Container.astro';
 import PageIntro from '@/components/ui/core/PageIntro.astro';
 import '@/styles/components/post-directories.css';
 
-const posts = getPreferredBlogPosts(groupBlogPostsByTranslation(await getCollection('blog')), 'en');
+const posts = getPreferredBlogPosts(groupBlogPostsByTranslation(await getBlogPosts()), 'en');
 const tagCounts = new Map<string, number>();
 for (const post of posts) {
   for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);

@@ -10,6 +10,7 @@ import {
   getPreferredBlogPostStates,
   getPreferredBlogPosts,
   groupBlogPostsByTranslation,
+  isPublished,
 } from './blog-translations.ts';
 
 type BlogPostFixture = {
@@ -137,6 +138,29 @@ test('builds locale-aware list states with explicit fallback metadata', () => {
       },
     ]
   );
+});
+
+test('a direct draft can link to its published translation without exposing the draft', () => {
+  const draft = { ...pairedEn, data: { ...pairedEn.data, draft: true } };
+  const published = groupBlogPostsByTranslation([draft, pairedTh].filter(isPublished));
+  const preview = getBlogPostLanguageState(draft, published);
+  assert.equal(preview.availability.en.post, draft);
+  assert.equal(preview.alternate, pairedTh);
+  assert.equal(getBlogPostLanguageState(pairedTh, published).alternate, undefined);
+  assert.deepEqual(getPreferredBlogPosts(published, 'en'), [pairedTh]);
+});
+
+test('draft-only groups stay out of discovery in both locales until published', () => {
+  const drafts = [pairedEn, pairedTh].map(post => ({
+    ...post,
+    data: { ...post.data, draft: true },
+  }));
+  const groups = groupBlogPostsByTranslation(drafts.filter(isPublished));
+  for (const post of drafts) {
+    assert.deepEqual(getPreferredBlogPosts(groups, post.data.lang), []);
+    assert.equal(getBlogPostLanguageState(post, groups).alternate, undefined);
+    assert.equal(isPublished({ ...post, data: { ...post.data, draft: false } }), true);
+  }
 });
 
 test('describes per-post language availability for paired and single-language posts', () => {

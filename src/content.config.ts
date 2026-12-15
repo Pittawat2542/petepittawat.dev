@@ -62,6 +62,7 @@ const blog = defineCollection({
     z
       .object({
         slug: z.string(),
+        draft: z.boolean().optional(),
         routeSlug: z.string().optional(),
         title: z.string(),
         lead: z.string().optional(),

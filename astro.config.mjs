@@ -1,3 +1,4 @@
+import { draftPaths } from './scripts/blog-drafts.mjs';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
@@ -6,14 +7,27 @@ import sitemap from '@astrojs/sitemap';
 import { finalizeListingAssets } from './scripts/finalize-listing-assets.mjs';
 import tailwindcss from '@tailwindcss/vite';
 
+let drafts = new Set();
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://petepittawat.dev',
 	integrations: [
 		mdx(),
-		{ name: 'content-hashed-listing-fragments', hooks: { 'astro:build:done': ({ dir }) => finalizeListingAssets(dir) } },
+		{
+			name: 'finalize-site',
+			hooks: {
+				'astro:build:done': async ({ dir }) => {
+					await finalizeListingAssets(dir);
+					drafts = await draftPaths();
+				},
+			},
+		},
 		sitemap({
-			filter: page => !new URL(page).pathname.startsWith('/listing-assets/'),
+			filter: page => {
+				const { pathname } = new URL(page);
+				return !pathname.startsWith('/listing-assets/') && !drafts.has(decodeURI(pathname));
+			},
 			changefreq: 'weekly',
 			priority: 0.7,
 			lastmod: new Date(),

@@ -1,11 +1,11 @@
-import { getCollection } from 'astro:content';
+import { getBlogPosts } from '@/lib/content';
 import { getPreferredBlogPostStates, groupBlogPostsByTranslation } from './blog-translations';
 import { buildSeriesIndex } from './listing';
 import type { ListingItem } from './listing';
 import { slugify } from './slug';
 
 export async function buildBlogListing(locale: 'en' | 'th') {
-  const all = await getCollection('blog');
+  const all = await getBlogPosts();
   const states = getPreferredBlogPostStates(groupBlogPostsByTranslation(all), locale).sort(
     (a, b) => +b.current.data.pubDate - +a.current.data.pubDate
   );

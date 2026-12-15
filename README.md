@@ -214,6 +214,7 @@ All content is validated using Astro content-layer schemas defined in `src/conte
 ```typescript
 // Blog post frontmatter
 {
+  draft?: boolean
   title: string
   excerpt: string
   tags: string[]
@@ -225,6 +226,11 @@ All content is validated using Astro content-layer schemas defined in `src/conte
   seriesOrder?: number
 }
 ```
+
+Set `draft: true` in an article’s frontmatter to share a preview at its usual URL.
+Drafts show a localized label and stay out of listings, search, RSS, and the sitemap.
+Each translation is independent. Remove the flag or set it to `false` to publish.
+Anyone with the URL can read a draft, so keep confidential content out of it.
 
 ### 🪝 Git Hooks
 

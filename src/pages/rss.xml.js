@@ -4,7 +4,8 @@ import { getContainerRenderer as reactRenderer } from '@astrojs/react/container-
 import rss from '@astrojs/rss';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getBlogPosts } from '@/lib/content';
 import { SITE_CONFIG } from '@/lib/constants';
 import { externalFeedHtml, feedArticleHtml } from '@/lib/feed-html';
 import {
@@ -16,10 +17,9 @@ import {
 export async function GET(context) {
   const renderers = await loadRenderers([mdxRenderer(), reactRenderer()]);
   const container = await AstroContainer.create({ renderers });
-  const posts = getPreferredBlogPosts(
-    groupBlogPostsByTranslation(await getCollection('blog')),
-    'en'
-  ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = getPreferredBlogPosts(groupBlogPostsByTranslation(await getBlogPosts()), 'en').sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
   const items = await Promise.all(
     posts.map(async post => {
       let title = post.data.title;

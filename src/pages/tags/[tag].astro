@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getBlogPosts } from '@/lib/content';
 import BlogArchive from '@/components/listing/BlogArchive.astro';
 import { SITE_CONFIG } from '@/lib/constants';
 import { createTagSlugMap } from '@/lib/slug';
@@ -8,7 +8,7 @@ import Container from '@/components/ui/core/Container.astro';
 import PageIntro from '@/components/ui/core/PageIntro.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getBlogPosts();
   const allTags = Array.from(new Set(posts.flatMap(p => p.data.tags)));
   const map = createTagSlugMap(allTags);
   return Object.entries(map).map(([tag, selectedTag]) => ({

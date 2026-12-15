@@ -12,24 +12,25 @@ test('blog content uses locale folders only', () => {
   assert.deepEqual(rootLevel, []);
 });
 
-test('every translation group has exactly one English and one Thai variant', () => {
+test('translation pairs have one variant per locale, allowing a standalone draft', () => {
   const files = collectMdxFiles(BLOG_ROOT);
   const groups = new Map();
 
   for (const file of files) {
-    const frontmatter = readFrontmatter(fs.readFileSync(file, 'utf8'));
-    const translationId = readScalar(frontmatter, 'translationId');
-    const lang = readScalar(frontmatter, 'lang');
+    const {
+      data: { translationId, lang, draft },
+    } = readArticle(fs.readFileSync(file, 'utf8'));
 
     assert.ok(translationId, `Missing translationId in ${path.relative(REPO_ROOT, file)}`);
     assert.ok(lang === 'en' || lang === 'th', `Invalid lang in ${path.relative(REPO_ROOT, file)}`);
 
     const group = groups.get(translationId) ?? [];
-    group.push({ file, lang });
+    group.push({ lang, draft });
     groups.set(translationId, group);
   }
 
   for (const [translationId, group] of groups) {
+    if (group.length === 1 && group[0].draft === true) continue;
     const langs = group.map(item => item.lang).sort();
     assert.deepEqual(
       langs,
@@ -172,7 +173,11 @@ function collectImportedNames(content) {
   return importedNames;
 }
 
-import { splitFrontmatter, readFrontmatterScalar as readScalar } from './frontmatter.ts';
+import {
+  readArticle,
+  splitFrontmatter,
+  readFrontmatterScalar as readScalar,
+} from './frontmatter.ts';
 function readFrontmatter(content) {
   return splitFrontmatter(content).frontmatter;
 }

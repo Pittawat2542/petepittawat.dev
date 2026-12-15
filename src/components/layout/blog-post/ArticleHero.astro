@@ -2,6 +2,7 @@
 import { ArrowLeft, Calendar, Clock3, Languages, UserRound } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/navigation/Button';
 import { SegmentedControl } from '@/components/ui/core/SegmentedControl';
+import { Badge } from '@/components/ui/core/badge';
 import { Tag } from '@/components/ui/core/Tag';
 import FormattedDate from '@/components/content/FormattedDate';
 import { blogIllustration } from '@/lib/blog-illustration';
@@ -24,7 +25,7 @@ interface Props {
   readingTimeMin?: number | undefined;
 }
 const { title, lead, languageState, tags, pubDate, readingTimeMin } = Astro.props;
-const { lang } = languageState.current.data;
+const { lang, draft } = languageState.current.data;
 const illustration = blogIllustration(languageState.key);
 const th = lang === 'th';
 const t = useTranslations(lang);
@@ -59,11 +60,16 @@ const { availability } = languageState;
   </div>
   <div class="article-intro">
     <div class="article-tags-inline">
-      {tags.map(tag => (
-        <a href={`/tags/${slugifyTag(tag)}/`} class={buttonVariants({ variant: 'subtle' })}>
+      {draft && <Badge tone="warning">{th ? 'ฉบับร่าง' : 'Draft'}</Badge>}
+      {tags.map(tag =>
+        draft ? (
           <Tag tag={tag} />
-        </a>
-      ))}
+        ) : (
+          <a href={`/tags/${slugifyTag(tag)}/`} class={buttonVariants({ variant: 'subtle' })}>
+            <Tag tag={tag} />
+          </a>
+        )
+      )}
     </div>
     <img
       class:list={['orbit-art', { 'story-art': illustration }]}

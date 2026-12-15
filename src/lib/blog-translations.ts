@@ -5,6 +5,7 @@ export type BlogTranslationPostLike = {
   id: string;
   data: {
     slug: string;
+    draft?: boolean | undefined;
     routeSlug?: string | undefined;
     lang: BlogTranslationLocale;
     translationId?: string | undefined;
@@ -30,6 +31,10 @@ export type BlogPostLanguageState<T extends BlogTranslationPostLike> = {
   availability: Record<BlogTranslationLocale, BlogLanguageAvailability<T>>;
   alternate?: T | undefined;
 };
+
+export function isPublished(post: BlogTranslationPostLike) {
+  return !post.data.draft;
+}
 
 export function getBlogTranslationKey(post: BlogTranslationPostLike) {
   return post.data.translationId ?? post.data.slug;
@@ -129,7 +134,9 @@ export function getBlogPostLanguageState<T extends BlogTranslationPostLike>(
   post: T,
   groups: BlogTranslationGroups<T>
 ) {
-  const group = groups[getBlogTranslationKey(post)] ?? [post];
+  const published = groups[getBlogTranslationKey(post)] ?? [];
+  // A preview may link to its published sibling, never the reverse.
+  const group = [post, ...published.filter(other => other.id !== post.id)];
   return buildBlogLanguageState(group, post, post.data.lang);
 }
 

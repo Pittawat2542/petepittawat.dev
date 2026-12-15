@@ -18,6 +18,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { getAuthorProfiles } from '@/lib/blog-post-schema';
 
 interface Props {
+  noIndex?: boolean;
   title: string;
   description: string;
   lang?: 'en' | 'th';
@@ -31,6 +32,7 @@ interface Props {
 const errorPage = Astro.response.status === 404 || Astro.url.pathname === '/404/';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const {
+  noIndex = false,
   title,
   description,
   lang = 'en',
@@ -100,7 +102,7 @@ const websiteSchema = {
 <meta
   name="robots"
   content={
-    errorPage
+    errorPage || noIndex
       ? 'noindex, follow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   }
@@ -108,7 +110,7 @@ const websiteSchema = {
 <meta
   name="googlebot"
   content={
-    errorPage
+    errorPage || noIndex
       ? 'noindex, follow'
       : 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1'
   }
