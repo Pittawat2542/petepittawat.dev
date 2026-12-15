@@ -1,8 +1,0 @@
-<title>Screen preview</title>
-<script>
-  import { screens } from '../../screens/catalog';
-  const query = new URLSearchParams(location.search);
-  const id = screens.find(screen => screen.id === query.get('id'))?.id ?? 'home';
-  query.delete('id');
-  location.replace('/preview/screen/' + id + '/?' + query);
-</script>

@@ -1,8 +1,0 @@
-.about-page .background-principle {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-}
-.about-page .background-principle p {
-  margin-top: var(--space-3);
-}
