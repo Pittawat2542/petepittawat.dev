@@ -26,7 +26,7 @@ else
     exit 1
 fi
 
-BRAND_COLOR=$(sed -n 's/.*<rect [^>]*fill="\(#[[:xdigit:]]\{6\}\)".*/\1/p' "$SOURCE_SVG")
+BRAND_COLOR=$(sed -n 's/.*<rect [^>]*fill="\(#[[:xdigit:]]\{6\}\)".*/\1/p' "$SOURCE_SVG" | head -n 1)
 if [[ -z "$BRAND_COLOR" ]]; then
     echo "Missing brand color in $SOURCE_SVG" >&2
     exit 1

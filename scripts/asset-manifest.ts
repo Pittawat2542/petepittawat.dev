@@ -1,9 +1,10 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { readArticle } from './frontmatter.ts';
 
-import { type BlogCoverLocale } from '../src/lib/blog-cover/index.ts';
+import type { Locale } from '../src/lib/locale.ts';
 import {
   blogCardSpec,
   cardVisualModes,
@@ -25,7 +26,7 @@ export type BlogFrontmatter = {
   title: string;
   translationKey: string;
   tags: string[];
-  lang: BlogCoverLocale;
+  lang: Locale;
   routeSlug: string;
   coverImage: string;
 };
@@ -61,7 +62,11 @@ export async function blogCardSources(root = ROOT) {
     if (!sources.has(post.translationKey) || post.lang === 'en')
       sources.set(post.translationKey, { source, tags: post.tags });
   }
-  return [...sources.keys()].sort().map(key => ({ spec: blogCardSpec(key), ...sources.get(key)! }));
+  return [...sources.keys()].sort().map(key => {
+    const entry = sources.get(key);
+    if (!entry) throw new Error(`Missing blog source entry for ${key}`);
+    return { key, spec: blogCardSpec(key), ...entry };
+  });
 }
 
 export async function cardVariants() {
@@ -123,6 +128,64 @@ export function extractBlogFrontmatter(content: string): BlogFrontmatter | undef
           : routeSlug,
   };
 }
+export async function collectBlogFiles(dir: string): Promise<string[]> {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const nestedFiles = await Promise.all(
+    entries.map(async entry => {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        return collectBlogFiles(fullPath);
+      }
+      return /\.(md|mdx)$/i.test(entry.name) ? [fullPath] : [];
+    })
+  );
+  return nestedFiles.flat();
+}
+
+export async function readJsonManifest<T extends Record<string, unknown>>(
+  filePath: string
+): Promise<T> {
+  try {
+    return JSON.parse(await fs.readFile(filePath, 'utf8')) as T;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return {} as T;
+    throw error;
+  }
+}
+
+export async function pathExists(filePath: string) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function sha256Hex(...parts: Array<string | Buffer>) {
+  const hash = createHash('sha256');
+  for (const part of parts) hash.update(part);
+  return hash.digest('hex');
+}
+
+export async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const current = next++;
+      const item = items[current];
+      if (item !== undefined) results[current] = await fn(item, current);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, Math.max(1, items.length)) }, worker));
+  return results;
+}
+
 async function readJsonArray<T>(filePath: string): Promise<T[]> {
   const content = await fs.readFile(filePath, 'utf8');
   const parsed = JSON.parse(content) as unknown;

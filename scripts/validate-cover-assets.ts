@@ -6,7 +6,14 @@ import sharp from 'sharp';
 
 import { getBlogOgImagePath } from '../src/lib/blog-cover/index.ts';
 import { pageOgEntries, pageOgImagePath } from '../src/lib/page-og.ts';
-import { cardVariants, extractBlogFrontmatter } from './asset-manifest.ts';
+import {
+  cardVariants,
+  collectBlogFiles,
+  extractBlogFrontmatter,
+  mapWithConcurrency,
+} from './asset-manifest.ts';
+import { COVER_HEIGHT, COVER_WIDTH } from './content-image.ts';
+
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -30,34 +37,34 @@ if (isMain) {
 async function validate() {
   await assertImageDimensions(
     path.join(PUBLIC_DIR, 'home-og-image.jpeg'),
-    1200,
-    630,
+    COVER_WIDTH,
+    COVER_HEIGHT,
     'Site cover invalid'
   );
   const tags = await validateBlogCoverReferences();
-  for (const [route] of pageOgEntries(tags)) {
+  await mapWithConcurrency(pageOgEntries(tags), 6, async ([route]) => {
     await assertImageDimensions(
       path.join(PUBLIC_DIR, pageOgImagePath(route)),
-      1200,
-      630,
+      COVER_WIDTH,
+      COVER_HEIGHT,
       `Page OG image invalid for /${route}`
     );
-  }
+  });
   await validateCardVisualReferences();
 }
 
 async function validateBlogCoverReferences() {
-  const files = await collectContentFiles(BLOG_DIR);
+  const files = await collectBlogFiles(BLOG_DIR);
   const tags = new Set<string>();
 
-  for (const file of files) {
+  await mapWithConcurrency(files, 6, async file => {
     const content = await fs.readFile(file, 'utf8');
     const frontmatter = extractBlogFrontmatter(content);
     const relativeFile = path.relative(ROOT, file);
 
     if (!frontmatter) {
       errors.push(`Missing required blog image frontmatter: ${relativeFile}`);
-      continue;
+      return;
     }
 
     if (!frontmatter.draft) for (const tag of frontmatter.tags) tags.add(tag);
@@ -71,34 +78,25 @@ async function validateBlogCoverReferences() {
         ''
       )
     );
-    await assertImageDimensions(ogPath, 1200, 630, `Blog OG image invalid for ${relativeFile}`);
-  }
+    await assertImageDimensions(
+      ogPath,
+      COVER_WIDTH,
+      COVER_HEIGHT,
+      `Blog OG image invalid for ${relativeFile}`
+    );
+  });
   return [...tags];
 }
 
 async function validateCardVisualReferences() {
-  for (const { spec, mode, imagePath } of await cardVariants()) {
+  await mapWithConcurrency(await cardVariants(), 6, async ({ spec, mode, imagePath }) => {
     await assertImageDimensions(
       path.join(PUBLIC_DIR, imagePath),
-      1200,
-      630,
+      COVER_WIDTH,
+      COVER_HEIGHT,
       `Card visual invalid for ${spec.manifestKey} (${mode})`
     );
-  }
-}
-async function collectContentFiles(dir: string): Promise<string[]> {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  const nestedFiles = await Promise.all(
-    entries.map(async entry => {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        return collectContentFiles(fullPath);
-      }
-      return /\.(md|mdx)$/i.test(entry.name) ? [fullPath] : [];
-    })
-  );
-
-  return nestedFiles.flat();
+  });
 }
 
 async function assertFileExists(filePath: string, message: string) {

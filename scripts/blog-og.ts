@@ -47,10 +47,20 @@ export function socialTemplate() {
   return { html, hash: createHash('sha256').update(html).digest('hex') };
 }
 
+function mimeTypeForSource(vector: boolean, sourcePath?: string) {
+  if (vector) return 'image/svg+xml';
+  const ext = sourcePath?.split('.').pop()?.toLowerCase();
+  if (ext === 'webp') return 'image/webp';
+  if (ext === 'jpg' || ext === 'jpeg') return 'image/jpeg';
+  if (ext === 'svg') return 'image/svg+xml';
+  return 'image/png';
+}
+
 export function socialArtwork(
   post: Pick<BlogFrontmatter, 'title' | 'lang' | 'tags' | 'pubDate'>,
   source: Buffer,
-  vector: boolean
+  vector: boolean,
+  sourcePath?: string
 ) {
   return {
     title: post.title.replace(/`([^`]+)`/g, '$1'),
@@ -58,7 +68,7 @@ export function socialArtwork(
     published: formatDate(post.pubDate, post.lang),
     tags: post.tags.map(tag => ({ tag, hue: topicHue(tag) })),
     vector,
-    src: `data:image/${vector ? 'svg+xml' : 'png'};base64,${source.toString('base64')}`,
+    src: `data:${mimeTypeForSource(vector, sourcePath)};base64,${source.toString('base64')}`,
   };
 }
 
@@ -66,13 +76,19 @@ type Artwork = ReturnType<typeof socialArtwork>;
 
 export async function renderSocialImage(page: Page, input: Artwork) {
   await page.evaluate(async ({ title, lang, tags, src, vector, published }) => {
-    const heading = document.querySelector('h1')!;
-    const topics = document.querySelector<HTMLElement>('.topics')!;
-    const art = document.querySelector<HTMLElement>('.art')!;
-    const main = document.querySelector('main')!;
+    const heading = document.querySelector('h1');
+    const topics = document.querySelector<HTMLElement>('.topics');
+    const art = document.querySelector<HTMLElement>('.art');
+    const main = document.querySelector('main');
+    const time = document.querySelector('footer time');
+    const artImg = art?.querySelector('img');
+    const identity = document.querySelector('.identity');
+    if (!heading || !topics || !art || !main || !time || !artImg || !identity) {
+      throw new Error('Missing blog OG template elements.');
+    }
     document.documentElement.lang = lang;
     heading.textContent = title;
-    document.querySelector('footer time')!.textContent = published;
+    time.textContent = published;
     heading.style.removeProperty('font-size');
     heading.style.removeProperty('overflow-wrap');
     topics.replaceChildren(
@@ -85,7 +101,7 @@ export async function renderSocialImage(page: Page, input: Artwork) {
       })
     );
     art.classList.toggle('raster', !vector);
-    art.querySelector('img')!.src = src;
+    artImg.src = src;
     await Promise.all([...document.images].map(img => img.decode()));
     // Trigger layout after changing scripts so the correct font subsets load.
     heading.getBoundingClientRect();
@@ -107,8 +123,7 @@ export async function renderSocialImage(page: Page, input: Artwork) {
     if (
       heading.offsetHeight > main.clientHeight ||
       heading.scrollWidth > heading.clientWidth ||
-      topics.getBoundingClientRect().left <
-        document.querySelector('.identity')!.getBoundingClientRect().right ||
+      topics.getBoundingClientRect().left < identity.getBoundingClientRect().right ||
       document.body.scrollWidth > innerWidth ||
       document.body.scrollHeight > innerHeight
     ) {

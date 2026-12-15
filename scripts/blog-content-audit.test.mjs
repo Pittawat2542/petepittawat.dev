@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import {
+  readArticle,
+  splitFrontmatter,
+  readFrontmatterScalar as readScalar,
+} from './frontmatter.ts';
 
 const REPO_ROOT = process.cwd();
 const BLOG_ROOT = path.join(REPO_ROOT, 'src/content/blog');
@@ -173,11 +178,6 @@ function collectImportedNames(content) {
   return importedNames;
 }
 
-import {
-  readArticle,
-  splitFrontmatter,
-  readFrontmatterScalar as readScalar,
-} from './frontmatter.ts';
 function readFrontmatter(content) {
   return splitFrontmatter(content).frontmatter;
 }

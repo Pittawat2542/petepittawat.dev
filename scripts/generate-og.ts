@@ -8,8 +8,13 @@ import { readIllustration } from './read-illustration.ts';
 import { createSocialRenderer, socialArtwork } from './blog-og.ts';
 import { CONTENT_IMAGE_VERSION } from './content-image.ts';
 
+import {
+  extractBlogFrontmatter,
+  readJsonManifest,
+  type BlogFrontmatter,
+} from './asset-manifest.ts';
 import { getBlogOgImagePath, getBlogOgManifestKey } from '../src/lib/blog-cover/index.ts';
-import { extractBlogFrontmatter, type BlogFrontmatter } from './asset-manifest.ts';
+import { collectBlogFiles, pathExists, sha256Hex } from './asset-manifest.ts';
 
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
@@ -17,6 +22,7 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const MANIFEST_FILE = path.join(ROOT, 'public', 'og', 'manifest.json');
 const RENDER_VERSION = `blog-og-v3:${CONTENT_IMAGE_VERSION}`;
 type OgManifest = Record<string, { hash: string; generatedAt: string; inputHash?: string }>;
+const verbose = process.argv.includes('--verbose');
 
 const renderer = createSocialRenderer();
 try {
@@ -26,7 +32,10 @@ try {
 }
 
 async function generate() {
-  const [files, manifest] = await Promise.all([collectContentFiles(BLOG_DIR), loadManifest()]);
+  const [files, manifest] = await Promise.all([
+    collectBlogFiles(BLOG_DIR),
+    readJsonManifest<OgManifest>(MANIFEST_FILE),
+  ]);
   const posts = await Promise.all(
     files.map(async file => {
       const frontmatter = extractBlogFrontmatter(await fs.readFile(file, 'utf8'));
@@ -44,17 +53,11 @@ async function generate() {
   let skippedCount = 0;
 
   for (const { file, frontmatter } of pagesOnly ? [] : posts) {
+    const coverPath = path.resolve(path.dirname(file), frontmatter.coverImage);
     const art = await readIllustration(frontmatter.translationKey);
-    const source =
-      art === undefined
-        ? await fs.readFile(path.resolve(path.dirname(file), frontmatter.coverImage))
-        : Buffer.from(art);
-    const social = socialArtwork(frontmatter, source, art !== undefined);
-    const sourceHash = crypto
-      .createHash('sha256')
-      .update(renderer.hash)
-      .update(JSON.stringify(social))
-      .digest('hex');
+    const source = art === undefined ? await fs.readFile(coverPath) : Buffer.from(art);
+    const social = socialArtwork(frontmatter, source, art !== undefined, coverPath);
+    const sourceHash = sha256Hex(renderer.hash, JSON.stringify(social));
     const manifestKey = getBlogOgManifestKey({
       lang: frontmatter.lang,
       routeSlug: frontmatter.routeSlug,
@@ -82,12 +85,7 @@ async function generate() {
       vector: true,
       src: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'),
     };
-    const hash = crypto
-      .createHash('sha256')
-      .update(RENDER_VERSION)
-      .update(renderer.hash)
-      .update(JSON.stringify(social))
-      .digest('hex');
+    const hash = sha256Hex(RENDER_VERSION, renderer.hash, JSON.stringify(social));
     await sync(`page:${route}`, path.join(PUBLIC_DIR, pageOgImagePath(route)), social, hash, hash);
   }
 
@@ -100,7 +98,7 @@ async function generate() {
   ) {
     const previous = manifest[manifestKey];
     const unchangedInput = previous?.inputHash === inputHash;
-    const fileExists = await exists(outPath);
+    const fileExists = await pathExists(outPath);
     const isUnchanged = fileExists && unchangedInput && !process.argv.includes('--refresh');
 
     if (!isUnchanged) {
@@ -110,7 +108,7 @@ async function generate() {
       console.log(`OG synced: ${path.relative(ROOT, outPath)}`);
     } else {
       skippedCount += 1;
-      console.log(`OG skipped: ${path.relative(ROOT, outPath)}`);
+      if (verbose) console.log(`OG skipped: ${path.relative(ROOT, outPath)}`);
     }
 
     updatedManifest[manifestKey] = {
@@ -127,21 +125,6 @@ async function generate() {
   await fs.writeFile(MANIFEST_FILE, JSON.stringify(updatedManifest, null, 2));
 
   console.log(`OG sync complete: ${generatedCount} generated, ${skippedCount} skipped`);
-}
-
-async function collectContentFiles(dir: string): Promise<string[]> {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  const nestedFiles = await Promise.all(
-    entries.map(async entry => {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        return collectContentFiles(fullPath);
-      }
-      return /\.(md|mdx)$/i.test(entry.name) ? [fullPath] : [];
-    })
-  );
-
-  return nestedFiles.flat();
 }
 
 function createPostHash(
@@ -162,22 +145,4 @@ function createPostHash(
       })
     )
     .digest('hex');
-}
-
-async function loadManifest() {
-  try {
-    const content = await fs.readFile(MANIFEST_FILE, 'utf8');
-    return JSON.parse(content) as OgManifest;
-  } catch {
-    return {};
-  }
-}
-
-async function exists(filePath: string) {
-  try {
-    await fs.access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
 }

@@ -15,7 +15,7 @@ run('update', '--latest', ...packageNames.filter(name => name !== 'typescript'))
 run('update', 'typescript');
 for (const name of ['@astrojs/check', '@typescript-eslint/parser']) {
   const { peerDependencies } = readJson(`../node_modules/${name}/package.json`);
-  console.log(`${name} supports TypeScript ${peerDependencies.typescript}`);
+  console.log(`${name} supports TypeScript ${peerDependencies?.typescript ?? 'unknown'}`);
 }
 
 run('lint');

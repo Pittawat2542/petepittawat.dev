@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 
 const validFeed =
@@ -91,18 +94,52 @@ test('collection search URLs must resolve to an existing ID in the expected arch
   const publication = {
     type: 'publication',
     title: 'Example paper',
-    localizedUrl: '/publications#publication-example',
+    localizedUrl: '/publications/#publication-example',
   };
   assert.equal(validateSearchAnchors([publication], html), 1);
   for (const localizedUrl of [
     undefined,
-    '/publications',
-    '/publications#missing',
-    '/talks#publication-example',
+    '/publications/',
+    '/publications/#missing',
+    '/talks/#publication-example',
   ]) {
     assert.throws(
       () => validateSearchAnchors([{ ...publication, localizedUrl }], html),
       /Example paper/
     );
+  }
+});
+
+test('checkInternalLinks validates routes, trailing slashes, duplicate IDs, drafts, and malformed URIs', async () => {
+  const { checkInternalLinks } = await import('./internal-links.mjs');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'internal-links-'));
+  try {
+    await fs.mkdir(path.join(dir, 'blog'), { recursive: true });
+    await fs.mkdir(path.join(dir, 'drafts'), { recursive: true });
+    await fs.writeFile(
+      path.join(dir, 'index.html'),
+      '<a href="/blog/#intro">Go</a><a href="/blog#top">Top</a>'
+    );
+    await fs.writeFile(path.join(dir, 'blog/index.html'), '<h1 id="intro">Blog</h1>');
+    await fs.writeFile(path.join(dir, 'drafts/index.html'), '<p>Draft</p>');
+
+    assert.equal(await checkInternalLinks(dir, new Set(['/drafts/'])), 3);
+
+    await fs.writeFile(path.join(dir, 'index.html'), '<a href="/blog/#missing">Bad</a>');
+    await assert.rejects(() => checkInternalLinks(dir), /\/blog\/#missing/);
+
+    await fs.writeFile(path.join(dir, 'index.html'), '<a href="/drafts/">Secret</a>');
+    await assert.rejects(() => checkInternalLinks(dir, new Set(['/drafts/'])), /links to draft/);
+
+    await fs.writeFile(path.join(dir, 'index.html'), '<a href="/bad%ZZ">Bad URI</a>');
+    await assert.rejects(() => checkInternalLinks(dir), /Malformed URI component/);
+
+    await fs.writeFile(
+      path.join(dir, 'index.html'),
+      '<span id="dup">1</span><span id="dup">2</span>'
+    );
+    await assert.rejects(() => checkInternalLinks(dir), /duplicate id dup/);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
   }
 });

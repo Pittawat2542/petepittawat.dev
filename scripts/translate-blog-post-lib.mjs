@@ -20,6 +20,21 @@ export function loadProjectEnv(repoRoot) {
   }
 }
 
+function applyFrontmatterUpdates(frontmatter, updates) {
+  const doc = parseDocument(frontmatter);
+  if (doc.errors.length) throw doc.errors[0];
+  let changed = false;
+  for (const [pathOrKey, value] of updates) {
+    const keys = Array.isArray(pathOrKey) ? pathOrKey : [pathOrKey];
+    if (keys.length === 1 && doc.get(keys[0]) === value) continue;
+    const node = new Scalar(value);
+    node.type = Scalar.QUOTE_SINGLE;
+    doc.setIn(keys, node);
+    changed = true;
+  }
+  return changed ? doc.toString({ lineWidth: 0 }).trimEnd() : frontmatter;
+}
+
 export function deriveTranslationPlan({ repoRoot, sourcePath, sourceMdx, targetLang }) {
   if (!SUPPORTED_LANGS.has(targetLang)) {
     throw new Error(`Unsupported target language "${targetLang}". Expected "en" or "th".`);
@@ -47,13 +62,10 @@ export function deriveTranslationPlan({ repoRoot, sourcePath, sourceMdx, targetL
   const targetInternalSlug = `${publicRouteSlug}-${targetLang}`;
   const targetPath = path.join(repoRoot, 'src/content/blog', targetLang, `${publicRouteSlug}.mdx`);
 
-  let normalizedFrontmatter = frontmatter;
-  normalizedFrontmatter = setFrontmatterScalar(normalizedFrontmatter, 'lang', sourceLang);
-  normalizedFrontmatter = setFrontmatterScalar(
-    normalizedFrontmatter,
-    'translationId',
-    translationId
-  );
+  const normalizedFrontmatter = applyFrontmatterUpdates(frontmatter, [
+    ['lang', sourceLang],
+    ['translationId', translationId],
+  ]);
 
   const normalizedSourceMdx = composeMdx(normalizedFrontmatter, body);
 
@@ -79,33 +91,39 @@ export function buildTargetMdx({
   translatedLead,
   translatedReason,
 }) {
-  let frontmatter = plan.frontmatter;
-  frontmatter = setFrontmatterScalar(frontmatter, 'slug', plan.targetInternalSlug);
-  frontmatter = setFrontmatterScalar(frontmatter, 'routeSlug', plan.publicRouteSlug);
-  frontmatter = setFrontmatterScalar(frontmatter, 'title', translatedTitle);
-  frontmatter = setFrontmatterScalar(frontmatter, 'excerpt', translatedExcerpt);
-  frontmatter = setFrontmatterScalar(frontmatter, 'lang', plan.targetLang);
-  frontmatter = setFrontmatterScalar(frontmatter, 'translationId', plan.translationId);
+  if (
+    ![translatedTitle, translatedExcerpt, translatedBodyMdx].every(
+      v => typeof v === 'string' && v.trim()
+    )
+  ) {
+    throw Error('Incomplete translation');
+  }
 
-  const doc = parseDocument(frontmatter);
+  const doc = parseDocument(plan.frontmatter);
   if (doc.errors.length) throw doc.errors[0];
+  const updates = [
+    [['slug'], plan.targetInternalSlug],
+    [['routeSlug'], plan.publicRouteSlug],
+    [['title'], translatedTitle],
+    [['excerpt'], translatedExcerpt],
+    [['lang'], plan.targetLang],
+    [['translationId'], plan.translationId],
+  ];
   for (const [keys, value] of [
     [['lead'], translatedLead],
     [['related', 'reason'], translatedReason],
   ]) {
     if (!doc.hasIn(keys)) continue;
-    if (typeof value !== 'string' || !value.trim())
+    if (typeof value !== 'string' || !value.trim()) {
       throw Error('Missing translation for ' + keys.join('.'));
+    }
+    updates.push([keys, value]);
+  }
+  for (const [keys, value] of updates) {
     const node = new Scalar(value);
     node.type = Scalar.QUOTE_SINGLE;
     doc.setIn(keys, node);
   }
-  if (
-    ![translatedTitle, translatedExcerpt, translatedBodyMdx].every(
-      v => typeof v === 'string' && v.trim()
-    )
-  )
-    throw Error('Incomplete translation');
   return composeMdx(doc.toString({ lineWidth: 0 }).trimEnd(), translatedBodyMdx);
 }
 
@@ -170,7 +188,7 @@ export function parseNimChatCompletion(payload) {
     parsed = JSON.parse(jsonText);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`NVIDIA NIM response was not valid JSON: ${message}`);
+    throw new Error(`NVIDIA NIM response was not valid JSON: ${message}`, { cause: error });
   }
 
   if (

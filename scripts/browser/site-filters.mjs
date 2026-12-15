@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fixture, open, search } from './site.mjs';
+import { fixture, open } from './site.mjs';
 test('Search First pairs language with sort and the live count with search', async t => {
   const page = await open(t, '/blog/?lang=en');
   const track = page.locator('.segmented-control:has([data-locale])');
@@ -445,7 +445,9 @@ test('scrolling past a card cancels hover and keyboard focus warms it', async t 
     el.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }));
     window.dispatchEvent(new Event('scroll'));
   });
-  await page.waitForTimeout(150);
+  await page.evaluate(
+    () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+  );
   assert.equal(requests, 0);
   const ready = page.waitForResponse(src);
   await page.keyboard.press('Tab');
@@ -471,7 +473,9 @@ test('touch archives prepare visible cards after scrolling and reuse details on 
   const card = page.locator('[data-grid-list] [data-listing-item]').last();
   const trigger = card.locator('[data-details-trigger]');
   const src = await card.locator('template').getAttribute('data-details-src');
-  await page.waitForTimeout(350);
+  await page.evaluate(
+    () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+  );
   assert.ok(requests.length <= 2);
   assert.ok(!requests.includes(src));
   const initial = requests.length;
@@ -503,7 +507,9 @@ test('Data Saver leaves touch details on demand', async t => {
   await page.goto('/projects/');
   const trigger = page.locator('[data-featured-list] [data-details-trigger]');
   await trigger.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(350);
+  await page.evaluate(
+    () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+  );
   assert.equal(requests, 0);
   await trigger.tap();
   await page.locator('[data-listing-dialog]').waitFor();

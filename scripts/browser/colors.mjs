@@ -1,5 +1,21 @@
 import assert from 'node:assert/strict';
 
+export function srgbLuminance(pixels) {
+  return pixels
+    .map(v => v / 255)
+    .reduce(
+      (sum, c, i) =>
+        sum +
+        [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4),
+      0
+    );
+}
+
+export function contrastRatio(fg, bg) {
+  const [a, b] = [srgbLuminance(fg), srgbLuminance(bg)].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05);
+}
+
 // Resolve CSS Color 4 tints in the browser, including alpha compositing over the page.
 export async function checkColors(page, library = false) {
   const report = await page.evaluate(library => {

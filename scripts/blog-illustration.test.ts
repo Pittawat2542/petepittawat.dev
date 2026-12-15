@@ -1,75 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { blogCardSpec, renderCardVisualSvg } from '../src/lib/card-visual/index.ts';
+import {
+  blogCardSpec,
+  renderCardVisualSvg,
+  type CardVisualSpec,
+} from '../src/lib/card-visual/index.ts';
 import { blogDecoration, projectDecoration } from './blog-decoration.ts';
-import { cardVariants } from './asset-manifest.ts';
+import { blogCardSources, cardVariants } from './asset-manifest.ts';
 import { socialArtwork } from './blog-og.ts';
 import { cardArtwork } from './blog-illustration.ts';
 import { readIllustration } from './read-illustration.ts';
 
 test('illustrated blog cards and social previews share one drawing per translation key', async () => {
-  for (const key of [
-    'the-common-language-of-knowledge',
-    'agentic-workflows',
-    'dogfooding',
-    'the-silicon-mind',
-    'ai-collaborator',
-    'clustering',
-    'reasoning-model-landscape',
-    'typhoon-t1',
-    'typhoon-sidata-plus',
-    'typhoon-mcp-tutorial',
-    'review-line-developer-day-2020-the-past-and-future-of-machine-learning-research',
-    '3x3-the-life-changing-concepts',
-    'review-digimon-adventure-last-evolution',
-    'review-harari-books',
-    'review-inferno',
-    'wisdom',
-    'basic-principles-to-write-good-code',
-    'casting-vs-coercing',
-    'jit-compiler-vs-aot-compiler',
-    'memory-partitioning',
-    'parameter-vs-argument',
-    'print-debugging',
-    'dart-cascade-notation',
-    'dart-exception-vs-error',
-    'dart-extension-methods',
-    'dart-sound-null-safety',
-    'dart-write-better-code-with-analysis-option-file',
-    'how-to-split-large-csv-file-pandas',
-    'html-wbr',
-    'js-event-bubbling-capture',
-    'python-flask-wtform',
-    'flutter-dark-mode',
-    'flutter-flexible-vs-expanded',
-    'flutter-inkwell',
-    'flutter-interactiveviewer',
-    'flutter-key',
-    'flutter-pull-to-refresh-list-view',
-    'flutter-save-scroll-position-listview',
-    'flutter-semantics',
-    'flutter-textfield-vs-textformfield',
-    'flutter-app-sizing-tool',
-    'flutter-buildcontext-deep-dive',
-    'flutter-built_value-deserializing-failed-due-to-bad-state-no-element',
-    'flutter-built_value-deserializing-failed-due-to-interal-linked-hashed-map',
-    'flutter-built_value-unknown-type-on-deserialization-need-either-specifiedtype-or-discriminator-field',
-    'flutter-const-vs-final',
-    'flutter-extract-as-a-widget-vs-extract-as-a-method',
-    'flutter-hot-reload-vs-hot-restart-vs-full-restart',
-    'flutter-package-vs-plugin',
-    'flutter-runzoneguarded',
-    'flutter-bloc-flutter-bloc-v5',
-    'flutter-bloc-flutter-bloc-v6',
-    'flutter-engage-2021-prediction',
-    'flutter-ios14',
-    'flutter-triage-label',
-    'flutter-version-number',
-    'flutter-whats-new-in-1-17',
-    'flutter-whats-new-in-1-20',
-    'future-of-flutter-may-2021',
-    'pub-dev-new-version-jul-2020',
-  ]) {
+  const sources = await blogCardSources();
+  assert.ok(sources.length > 0);
+  for (const { key } of sources) {
     const art = await readIllustration(key);
     assert.ok(art);
     assert.match(art, /viewBox="0 0 800 560"/);
@@ -195,9 +140,11 @@ test('voxel talk covers use the same drawing in both themes and fall back when a
       assert.match(svg, /id="tag-glow-0"/);
     }
   }
+  const firstTalk = talks[0];
+  assert.ok(firstTalk);
   for (const mode of ['light', 'dark'] as const) {
-    const spec = { ...talks[0]!.spec, slug: 'unillustrated-test-talk' };
-    assert.equal(await cardArtwork(spec, mode), renderCardVisualSvg(spec, mode));
+    const fallbackSpec: CardVisualSpec = { ...firstTalk.spec, slug: 'unillustrated-test-talk' };
+    assert.equal(await cardArtwork(fallbackSpec, mode), renderCardVisualSvg(fallbackSpec, mode));
   }
 });
 
@@ -223,7 +170,9 @@ test('publication islands share a drawing across themes and preserve the orbital
       assert.match(svg, /id="tag-glow-0"/);
     }
   }
-  const spec = { ...publications[0]!.spec, slug: 'unillustrated-test-paper' };
+  const firstPublication = publications[0];
+  assert.ok(firstPublication);
+  const spec = { ...firstPublication.spec, slug: 'unillustrated-test-paper' };
   for (const mode of ['light', 'dark'] as const) {
     assert.equal(await cardArtwork(spec, mode), renderCardVisualSvg(spec, mode));
   }

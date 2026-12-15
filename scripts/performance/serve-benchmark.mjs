@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { resolve, join, extname } from 'node:path';
+import { resolve, join, extname, relative as pathRelative, isAbsolute } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 // Local-only diagnostic server. Never included in the deployed site.
@@ -119,34 +119,35 @@ createServer(async (req, res) => {
     }
     const isFixture = url.pathname === '/__performance/500/';
     const isNoJS = url.pathname.startsWith('/__nojs/');
-    const relative = isFixture
+    const relPath = isFixture
       ? '/blog/'
       : isNoJS
         ? url.pathname.slice('/__nojs'.length)
         : url.pathname;
-    let path = resolve(join(root, decodeURIComponent(relative)));
-    if (path !== root && !path.startsWith(root + '/')) throw new Error('Invalid path');
-    if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
-    let bytes = await readFile(path);
-    if (delayHeader && /(?:Navbar|Header)\.astro.*\.js$/.test(path))
+    let filePath = resolve(root, '.' + decodeURIComponent(relPath));
+    const inside = pathRelative(root, filePath);
+    if (inside.startsWith('..') || isAbsolute(inside)) throw new Error('Invalid path');
+    if ((await stat(filePath)).isDirectory()) filePath = join(filePath, 'index.html');
+    let bytes = await readFile(filePath);
+    if (delayHeader && /(?:Navbar|Header)\.astro.*\.js$/.test(filePath))
       bytes = Buffer.from(
         'await new Promise(resolve => setTimeout(resolve, 4000));\n' + bytes.toString()
       );
-    if (reducedMotion && extname(path) === '.css')
+    if (reducedMotion && extname(filePath) === '.css')
       bytes = Buffer.from(
         bytes.toString().replace(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g, '@media all')
       );
-    if (extname(path) === '.html') {
+    if (extname(filePath) === '.html') {
       let html = bytes.toString();
       if (isNoJS) html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
       else if (!url.searchParams.has('screenshot'))
         html = html.replace('</body>', (isFixture ? fixture : '') + instrumentation + '</body>');
       bytes = Buffer.from(html);
     }
-    const compressed = /\.(?:html|js|css|json|svg)$/.test(path);
+    const compressed = /\.(?:html|js|css|json|svg)$/.test(filePath);
     if (compressed) bytes = gzipSync(bytes);
     res.writeHead(200, {
-      'Content-Type': types[extname(path)] ?? 'application/octet-stream',
+      'Content-Type': types[extname(filePath)] ?? 'application/octet-stream',
       'Cache-Control': 'no-store',
       ...(compressed ? { 'Content-Encoding': 'gzip' } : {}),
     });
@@ -163,7 +164,11 @@ createServer(async (req, res) => {
     }
     res.end();
   } catch {
-    res.writeHead(404);
-    res.end('Not found');
+    if (!res.headersSent) {
+      res.writeHead(404);
+      res.end('Not found');
+    } else {
+      res.destroy();
+    }
   }
 }).listen(port, '127.0.0.1', () => console.log('Diagnostic server: http://127.0.0.1:' + port));

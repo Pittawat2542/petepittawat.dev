@@ -1,15 +1,66 @@
 import assert from 'node:assert/strict';
+import { StringDecoder } from 'node:string_decoder';
 import test from 'node:test';
 
 import { __testOnly } from './translate-blog-post.mjs';
 
 test('parseArgs ignores a standalone double-dash separator', () => {
   const options = __testOnly.parseArgs(['--', 'src/content/blog/wisdom.mdx', 'en'], {
-    defaultModel: 'moonshotai/kimi-k2.6',
+    defaultModel: 'deepseek-ai/deepseek-v4-pro',
   });
 
   assert.equal(options.sourcePath, 'src/content/blog/wisdom.mdx');
   assert.equal(options.targetLang, 'en');
+});
+
+test('parseArgs rejects unknown flags and missing --model values', () => {
+  assert.throws(
+    () =>
+      __testOnly.parseArgs(['src/content/blog/wisdom.mdx', 'th', '--dryrun'], {
+        defaultModel: 'deepseek-ai/deepseek-v4-pro',
+      }),
+    /Unknown option "--dryrun"/
+  );
+  assert.throws(
+    () =>
+      __testOnly.parseArgs(['src/content/blog/wisdom.mdx', 'th', '--model', '--dry-run'], {
+        defaultModel: 'deepseek-ai/deepseek-v4-pro',
+      }),
+    /Expected a model name/
+  );
+});
+
+test('streaming SSE decoder preserves multi-byte Thai UTF-8 split across chunks', () => {
+  const sseText = 'data: {"choices":[{"delta":{"content":"สวัสดีโลก"}}]}\n\n' + 'data: [DONE]\n\n';
+  const raw = Buffer.from(sseText, 'utf8');
+  const decoder = new StringDecoder('utf8');
+  let buffer = '';
+  let content = '';
+  // Split right inside the 3-byte UTF-8 Thai character boundary.
+  for (const offset of [0, 38, 40, raw.length]) {
+    const start = offset === 0 ? 0 : offset === 38 ? 0 : offset === 40 ? 38 : 40;
+    if (offset === 0) continue;
+    buffer += decoder.write(raw.subarray(start, offset));
+    const processed = __testOnly.consumeEventStreamBuffer(buffer, {
+      onChunk(chunk) {
+        content += chunk;
+      },
+      onDone() {},
+      onError() {},
+      onEvent() {},
+    });
+    buffer = processed.remainder;
+  }
+  assert.equal(buffer + decoder.end(), '');
+  assert.equal(content, 'สวัสดีโลก');
+});
+
+test('parseJsonResponseBody surfaces non-JSON error responses instead of silently returning {}', () => {
+  assert.throws(
+    () => __testOnly.parseJsonResponseBody('<html><body>502 Bad Gateway</body></html>', 502),
+    /Failed to parse API response \(status 502\).*502 Bad Gateway/
+  );
+  assert.deepEqual(__testOnly.parseJsonResponseBody('', 200), {});
 });
 
 test('skips an existing target file by default outside dry-run mode', () => {

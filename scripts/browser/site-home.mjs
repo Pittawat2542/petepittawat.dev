@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { open, search } from './site.mjs';
+import { open } from './site.mjs';
 test('approved corners, panel backgrounds and navigation icons', async t => {
   const page = await open(t, '/blog/');
   const control = page.locator('#navbar-search');

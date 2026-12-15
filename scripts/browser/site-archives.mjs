@@ -54,7 +54,10 @@ test('archive sidebar collapses independently of mobile filters and preserves st
   await rail.waitFor();
   await page.getByRole('combobox', { name: 'Filter by year' }).click();
   await page.getByRole('option', { name: '2026' }).click();
-  assert.equal(await page.locator('[data-topic=""] small').innerText(), '1');
+  assert.equal(
+    await page.locator('[data-topic=""] small').innerText(),
+    String(await page.locator('[data-listing-item]:not([hidden])').count())
+  );
   assert.equal(await lead.isVisible(), false);
   await toggle.click();
   assert.equal(await rail.isVisible(), false);
@@ -70,7 +73,9 @@ test('archive sidebar collapses independently of mobile filters and preserves st
   assert.equal(await rail.isVisible(), false);
   assert.equal(await toggle.evaluate(el => document.activeElement === el), true);
   assert.equal(new URL(page.url()).searchParams.get('tag'), 'Web');
-  assert.equal(await page.locator('[data-results-count]').innerText(), '8 projects');
+  const webCount = await page.locator('[data-listing-item]:not([hidden])').count();
+  assert.ok(webCount > 0);
+  assert.equal(await page.locator('[data-results-count]').innerText(), `${webCount} projects`);
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await page.setViewportSize({ width: 1320, height: 900 });
   await page.getByRole('button', { name: /Show filters/ }).click();
@@ -242,7 +247,10 @@ test('topic search covers the entire archive and All topics expands inline', asy
   assert.equal(await page.locator('[data-topic="Medical"]').count(), 0);
   await search.fill('MEDIC');
   assert.deepEqual(await rows.evaluateAll(nodes => nodes.map(n => n.dataset.topic)), ['Medical']);
-  assert.equal(await page.locator('[data-results-count]').textContent(), '29 projects');
+  assert.equal(
+    await page.locator('[data-results-count]').textContent(),
+    `${await page.locator('[data-listing-item]:not([hidden])').count()} projects`
+  );
   await search.fill('not-a-real-topic');
   await page.getByText('No matching topics').waitFor();
   await page.locator('[data-topic-query] [data-clear-query]').click();

@@ -114,10 +114,11 @@ export function projectDecoration(
   tags: readonly string[],
   light: boolean
 ) {
-  const category = type?.trim().toLowerCase() || 'project';
-  const shapes = Object.hasOwn(projectMotifs, category)
-    ? projectMotifs[category]!
-    : (['cube', 'layers', 'code', 'circuit'] as const);
+  const normalizedType = type?.trim().toLowerCase();
+  const category = normalizedType && normalizedType.length > 0 ? normalizedType : 'project';
+  const shapes =
+    (Object.hasOwn(projectMotifs, category) ? projectMotifs[category] : undefined) ??
+    (['cube', 'layers', 'code', 'circuit'] as const);
   const grid = `<pattern id="project-grid" width="40" height="40" patternUnits="userSpaceOnUse">
     <path d="M40 0H0V40" fill="none" stroke="${light ? '#637ce3' : '#aacaff'}" stroke-width="2"/>
   </pattern>
@@ -224,7 +225,11 @@ function decoration(
   const { sky, colors, random, topics } = tagBackground(key, tags, light);
   const pool = projectShapes
     ? [...projectShapes]
-    : [...new Set(topics.flatMap(tag => (Object.hasOwn(families, tag) ? families[tag]! : [])))];
+    : [
+        ...new Set(
+          topics.flatMap(tag => (Object.hasOwn(families, tag) ? (families[tag] ?? []) : []))
+        ),
+      ];
   if (!pool.length) pool.push('compass', 'layers', 'orbit', 'constellation');
   // Keep the subject and the upper-right badge clear, even at thumbnail size.
   const slots = projectShapes
@@ -250,7 +255,7 @@ function decoration(
     if (!choices.length) choices.push(...pool);
     const motif = small
       ? 'spark'
-      : choices.splice(Math.floor(random('shape' + i) * choices.length), 1)[0]!;
+      : (choices.splice(Math.floor(random('shape' + i) * choices.length), 1)[0] ?? 'compass');
     const scale = (projectShapes ? 0.58 : small ? 0.32 : 0.7) + random('scale' + i) * 0.33;
     const angle = Math.round(random('angle' + i) * 34 - 17);
     const color = small ? (light ? '#da8615' : '#ffc663') : colors[nextColor++ % colors.length];

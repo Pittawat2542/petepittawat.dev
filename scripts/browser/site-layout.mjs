@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { contrastRatio } from './colors.mjs';
 import { open, search } from './site.mjs';
-import verifyReviewUi from '../verify-review-ui.js';
-import verifyStaticUi from '../verify-static-ui.js';
 test('directories and archives share one page heading and keep the glow off articles', async t => {
   const page = await open(t, '/tags/', 390);
   const background = () =>
@@ -536,10 +535,6 @@ test('search hints open on hover and keyboard focus and dismiss independently', 
   await dialog.waitFor({ state: 'hidden' });
 });
 
-test('listing interactions and scroll controls', async t => verifyStaticUi(await open(t, '/')));
-test('search, focus trapping and mobile archive layout', async t =>
-  verifyReviewUi(await open(t, '/')));
-
 test('Browline links work without JavaScript and use Pittawat Blue', async t => {
   const page = await open(t, '/blog/', 1024, { javaScriptEnabled: false });
   const link = page.locator('header a.site-logo-link');
@@ -600,14 +595,8 @@ test('primary fills and dark-surface links keep readable contrast', async t => {
       return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
     });
   });
-  function luminance(rgb) {
-    const [r, g, b] = rgb
-      .map(channel => channel / 255)
-      .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  }
   assert.deepEqual(primary, [44, 97, 206]);
   assert.deepEqual(foreground, [255, 255, 255]);
-  assert.ok((luminance(foreground) + 0.05) / (luminance(primary) + 0.05) >= 4.5);
-  assert.ok((luminance(link) + 0.05) / (luminance(canvas) + 0.05) >= 4.5);
+  assert.ok(contrastRatio(foreground, primary) >= 4.5);
+  assert.ok(contrastRatio(link, canvas) >= 4.5);
 });

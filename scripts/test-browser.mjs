@@ -9,5 +9,6 @@ browserSuite('Site', async () => {
   await import('./browser/site-home.mjs');
   await import('./browser/site-filters.mjs');
   await import('./browser/site-navigation.mjs');
+  await import('./browser/site-interactions.mjs');
   await import('./browser/site-regressions.mjs');
 });

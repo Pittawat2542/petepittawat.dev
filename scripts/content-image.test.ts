@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 import sharp from 'sharp';
@@ -45,8 +46,8 @@ test('card generator uses abstract SVGs even with legacy PNGs and caches unchang
   const outputPath = path.join(root, 'public', spec.imagePath);
   const sourcePath = outputPath.replace(/\.webp$/, '.png');
   const manifestPath = path.join(root, 'public/visual/cards/manifest.json');
-  const script = new URL('./generate-card-visuals.ts', import.meta.url);
-  const run = () => execFileAsync(process.execPath, [script.pathname], { cwd: root });
+  const script = fileURLToPath(new URL('./generate-card-visuals.ts', import.meta.url));
+  const run = () => execFileAsync(process.execPath, [script], { cwd: root });
   const readManifest = async () => JSON.parse(await fs.readFile(manifestPath, 'utf8'));
 
   try {
@@ -80,7 +81,7 @@ test('card generator uses abstract SVGs even with legacy PNGs and caches unchang
     assert.equal(dimensions.width, 1200);
     assert.equal(dimensions.height, 630);
 
-    await execFileAsync(process.execPath, [script.pathname, '--export-svg'], { cwd: root });
+    await execFileAsync(process.execPath, [script, '--export-svg'], { cwd: root });
     const preview = path.join(root, 'output/card-visuals/projects', spec.slug + '.svg');
     assert.equal(await fs.readFile(preview, 'utf8'), renderCardVisualSvg(spec));
     assert.deepEqual(await readManifest(), firstManifest);
@@ -109,7 +110,7 @@ test('card generator uses abstract SVGs even with legacy PNGs and caches unchang
     migratedManifest[spec.manifestKey].hash = 'older-export-settings';
     await fs.writeFile(manifestPath, JSON.stringify(migratedManifest));
     assert.match((await run()).stdout, /0 generated, 2 skipped/);
-    const refreshed = await execFileAsync(process.execPath, [script.pathname, '--refresh'], {
+    const refreshed = await execFileAsync(process.execPath, [script, '--refresh'], {
       cwd: root,
     });
     assert.match(refreshed.stdout, /2 generated, 0 skipped/);

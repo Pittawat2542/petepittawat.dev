@@ -10,34 +10,33 @@ import {
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { preview } from 'astro';
-import { comparePixels, referenceFor, reviewedScenes, warningScene } from './visual-review.mjs';
+import pixelmatch from 'pixelmatch';
 import sharp from 'sharp';
 import { launch } from './fixture.mjs';
+
+function comparePixels(a, b) {
+  const { width, height } = a.info;
+  if (width !== b.info.width || height !== b.info.height) return { count: 'dimensions' };
+  const diff = Buffer.alloc(a.data.length);
+  const count = pixelmatch(a.data, b.data, diff, width, height, { threshold: 0.08 });
+  return { count, diff: count ? diff : undefined };
+}
+
 const output = 'output/playwright/compare';
 mkdirSync(output, { recursive: true });
 const roots = process.argv.slice(2).map(p => realpathSync(p));
 if (roots.length !== 2) throw Error('Specify base and candidate build directories');
 const names = ['base', 'candidate'];
-const { BASE_SHA, REVIEWED_SHA, REVIEWED_DIST, WARNING_SHA, WARNING_DIST } = process.env;
-for (const [name, sha, path] of [
-  ['reviewed', REVIEWED_SHA, REVIEWED_DIST],
-  ['warning', WARNING_SHA, WARNING_DIST],
-]) {
-  if (!path && !sha) continue;
-  if (!path || !sha) throw Error('Incomplete visual review configuration');
-  const dir = realpathSync(path);
-  if (roots.includes(dir)) throw Error('Use an independent reviewed build');
-  roots.push(dir);
-  names.push(name);
-}
 if (process.env.CI && process.env.COMPARE_ROUTE) throw Error('CI must run all visual scenarios');
 const results = {};
+
 async function saveDiff(path, result, { info: { width, height } }) {
   if (result.count && result.diff)
     await sharp(result.diff, { raw: { width, height, channels: 4 } })
       .png()
       .toFile(path);
 }
+
 function inventory(dir) {
   const files = {};
   for (const path of readdirSync(dir, { recursive: true }).sort()) {
@@ -50,9 +49,11 @@ function inventory(dir) {
   );
   return { files, destinations };
 }
+
 const servers = [];
 const browser = await launch();
 const failures = [];
+
 async function capture(origin, route, width, theme, state, path) {
   const page = await browser.newPage({
     baseURL: origin,
@@ -110,6 +111,7 @@ async function capture(origin, route, width, theme, state, path) {
     await page.close();
   }
 }
+
 try {
   for (const [index, dir] of roots.entries()) {
     writeFileSync(output + '/' + names[index] + '.json', JSON.stringify(inventory(dir), null, 2));
@@ -152,74 +154,44 @@ try {
     if (process.env.COMPARE_ROUTE && job[0] !== process.env.COMPARE_ROUTE) continue;
     const key = job.join('-').replace(/[^a-zA-Z0-9.-]/g, '_');
     if (Object.hasOwn(results, key)) throw Error('Duplicate visual scenario: ' + key);
-    const reference = referenceFor(key, BASE_SHA, REVIEWED_SHA, WARNING_SHA);
     const captures = [servers[0], servers[1]];
-    if (reference !== 'base') captures.push(servers[names.indexOf(reference)]);
     const prefix = join(output, key);
-    for (const suffix of ['-diff.png', '-base-diff.png', '-reviewed.png'])
-      rmSync(prefix + suffix, { force: true });
+    rmSync(prefix + '-diff.png', { force: true });
     // Chrome may sample a scaled WebP differently on its first raster pass.
     for (let attempt = 0; attempt < 3; attempt++) {
-      const images = await Promise.all(
+      const [base, candidate] = await Promise.all(
         captures.map(async (s, i) =>
           sharp(
-            await capture(
-              'http://127.0.0.1:' + s.port,
-              ...job,
-              prefix + '-' + (i === 2 ? 'reviewed' : names[i]) + '.png'
-            )
+            await capture('http://127.0.0.1:' + s.port, ...job, prefix + '-' + names[i] + '.png')
           )
             .ensureAlpha()
             .raw()
             .toBuffer({ resolveWithObject: true })
         )
       );
-      const [base, candidate, reviewed] = images;
-      const expected = reviewed ?? base;
-      const result = comparePixels(expected, candidate);
+      const result = comparePixels(base, candidate);
       if (result.count && result.count !== 'dimensions' && attempt < 2) {
         console.warn(key, result.count, 'rechecking raster');
         continue;
       }
       if (result.count) {
         failures.push([key, result.count]);
-        await saveDiff(prefix + '-diff.png', result, expected);
+        await saveDiff(prefix + '-diff.png', result, base);
       }
-      const original = reviewed ? comparePixels(base, candidate) : result;
-      if (reviewed) await saveDiff(prefix + '-base-diff.png', original, base);
       results[key] = {
-        reference,
-        dimensions: images.map(({ info }) => [info.width, info.height]),
-        baseDifference: original.count,
+        dimensions: [
+          [base.info.width, base.info.height],
+          [candidate.info.width, candidate.info.height],
+        ],
         difference: result.count,
-        reason:
-          reference === 'warning'
-            ? 'Search failure icon uses the shared warning text and tint'
-            : reviewed
-              ? reviewedScenes[key]
-              : undefined,
       };
-      console.log(key, reference, result.count);
+      console.log(key, result.count);
       break;
     }
   }
   if (!Object.keys(results).length) throw Error('No visual scenarios matched');
-  if (WARNING_SHA && !process.env.COMPARE_ROUTE && results[warningScene]?.reference !== 'warning')
-    throw Error('Missing warning review scene');
-  if (REVIEWED_SHA && !process.env.COMPARE_ROUTE) {
-    for (const key of Object.keys(reviewedScenes)) {
-      if (!Object.hasOwn(results, key)) throw Error('Missing reviewed visual scenario: ' + key);
-    }
-  }
 } finally {
-  writeFileSync(
-    join(output, 'results.json'),
-    JSON.stringify(
-      { base: BASE_SHA, reviewed: REVIEWED_SHA, warning: WARNING_SHA, results },
-      null,
-      2
-    )
-  );
+  writeFileSync(join(output, 'results.json'), JSON.stringify({ results }, null, 2));
   await browser.close();
   await Promise.all(servers.map(s => s.stop()));
 }

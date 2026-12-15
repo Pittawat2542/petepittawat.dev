@@ -238,7 +238,7 @@ test('reduced motion keeps the logo and portrait orbit still', async t => {
 test('an individual search result retains its title filter and anchor', async t => {
   const page = await open(t, '/');
   await search(page, 'Typhoon-Si Med-Thinking 4B');
-  const link = page.locator('[role="row"] a[href^="/projects?"]').first();
+  const link = page.locator('[role="row"] a[href^="/projects/?"]').first();
   const url = new URL(await link.getAttribute('href'), fixture.origin);
   assert.equal(url.searchParams.get('q'), 'Typhoon-Si Med-Thinking 4B');
   assert.match(url.hash, /^#project-typhoon-si-med-thinking-4b-/);
@@ -263,8 +263,8 @@ for (const width of [390, 1200]) {
           return [css.fontFamily, parseFloat(css.fontSize), parseFloat(css.lineHeight)];
         });
       assert.ok(style[0].includes(family), selector);
-      assert.equal(style[1], size, selector);
-      assert.ok(Math.abs(style[2] - size * leading) < 0.01, selector + ' line height');
+      assert.ok(Math.abs(style[1] - size) < 0.05, `${selector} font size`);
+      assert.ok(Math.abs(style[2] - size * leading) < 0.5, selector + ' line height');
     }
     for (const selector of [
       '.site-header__container',

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
+import fs from 'node:fs/promises';
 import http from 'node:http';
 import https from 'node:https';
-import fs from 'node:fs/promises';
 import path from 'node:path';
+import { StringDecoder } from 'node:string_decoder';
 import { fileURLToPath, URL } from 'node:url';
 
 import {
@@ -142,13 +143,20 @@ function parseArgs(argv, { defaultModel }) {
       continue;
     }
     if (value === '--model') {
-      model = argv[index + 1];
+      const next = argv[index + 1];
+      if (!next || next.startsWith('-')) {
+        throw new Error('Expected a model name after --model.');
+      }
+      model = next;
       index += 1;
       continue;
     }
     if (value.startsWith('--model=')) {
       model = value.slice('--model='.length);
       continue;
+    }
+    if (value.startsWith('-')) {
+      throw new Error(`Unknown option "${value}". Pass --help to see supported options.`);
     }
     positional.push(value);
   }
@@ -231,7 +239,7 @@ function buildRequestHeaders(apiKey) {
 }
 
 function reportStreamingPreview(content) {
-  const preview = formatStreamingPreview(content);
+  const preview = formatStreamingPreview(content.slice(-512));
   if (!preview) {
     return;
   }
@@ -263,6 +271,7 @@ async function requestJson({ body, headers, method, timeoutMs, url }) {
         headers,
       },
       response => {
+        const decoder = new StringDecoder('utf8');
         const chunks = [];
         let streamBuffer = '';
         let streamContent = '';
@@ -275,8 +284,10 @@ async function requestJson({ body, headers, method, timeoutMs, url }) {
         });
         response.on('data', chunk => {
           const bufferChunk = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-          chunks.push(bufferChunk);
-          streamBuffer += bufferChunk.toString('utf8');
+          if (!streamHasEvents) {
+            chunks.push(bufferChunk);
+          }
+          streamBuffer += decoder.write(bufferChunk);
           const processed = consumeEventStreamBuffer(streamBuffer, {
             onChunk(content) {
               streamContent += content;
@@ -290,17 +301,22 @@ async function requestJson({ body, headers, method, timeoutMs, url }) {
             },
             onEvent() {
               streamHasEvents = true;
+              chunks.length = 0;
             },
           });
           streamBuffer = processed.remainder;
         });
         response.on('error', reject);
         response.on('end', () => {
+          streamBuffer += decoder.end();
           if (streamErrorMessage) {
             reject(new Error(streamErrorMessage));
             return;
           }
-          if (streamBuffer.trim().length > 0) {
+          if (
+            streamBuffer.trim().length > 0 &&
+            (streamHasEvents || streamBuffer.includes('data:'))
+          ) {
             const processed = consumeEventStreamBuffer(`${streamBuffer}\n\n`, {
               onChunk(content) {
                 streamContent += content;
@@ -338,11 +354,12 @@ async function requestJson({ body, headers, method, timeoutMs, url }) {
           }
 
           const responseText = Buffer.concat(chunks).toString('utf8');
-          let payload = {};
+          let payload;
           try {
-            payload = responseText.length > 0 ? JSON.parse(responseText) : {};
-          } catch {
-            payload = {};
+            payload = parseJsonResponseBody(responseText, response.statusCode ?? 0);
+          } catch (error) {
+            reject(error);
+            return;
           }
 
           resolve({
@@ -402,7 +419,10 @@ function consumeEventBlock(eventBlock, handlers) {
   let payload;
   try {
     payload = JSON.parse(data);
-  } catch {
+  } catch (error) {
+    const snippet = data.replace(/\s+/g, ' ').trim().slice(0, 120);
+    const reason = error instanceof Error ? error.message : String(error);
+    reportProgress(`Ignored malformed SSE event (${reason}): ${snippet}`);
     return;
   }
 
@@ -441,11 +461,11 @@ function printHelp() {
   console.log(`Translate a blog post into its English or Thai sibling via NVIDIA NIM.
 
 Usage:
-  node scripts/translate-blog-post.mjs <source-path> <target-lang> [--model moonshotai/kimi-k2.6] [--dry-run] [--overwrite]
+  node scripts/translate-blog-post.mjs <source-path> <target-lang> [--model ${DEFAULT_MODEL}] [--dry-run] [--overwrite]
 
 Examples:
   node scripts/translate-blog-post.mjs src/content/blog/wisdom.mdx th
-  node scripts/translate-blog-post.mjs src/content/blog/th/the-silicon-mind.mdx en --model moonshotai/kimi-k2.6
+  node scripts/translate-blog-post.mjs src/content/blog/th/the-silicon-mind.mdx en --model ${DEFAULT_MODEL}
 
 Environment:
   NVIDIA_NIM_API_KEY          Required API key
@@ -468,13 +488,31 @@ Behavior:
 
 export const __testOnly = {
   buildRequestHeaders,
+  consumeEventStreamBuffer,
   formatError,
   formatStreamingPreview,
   getExistingTargetBehavior,
   parseEventStreamPayload,
   parseArgs,
+  parseJsonResponseBody,
   resolveTimeoutMs,
 };
+
+function parseJsonResponseBody(responseText, statusCode) {
+  if (responseText.length === 0) {
+    return {};
+  }
+  try {
+    return JSON.parse(responseText);
+  } catch (error) {
+    const snippet = responseText.replace(/\s+/g, ' ').trim().slice(0, 200);
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Failed to parse API response (status ${statusCode}): ${reason}${snippet ? ` — body: ${snippet}` : ''}`,
+      { cause: error }
+    );
+  }
+}
 
 if (process.argv[1] && path.resolve(process.argv[1]) === SCRIPT_PATH) {
   main().catch(error => {
