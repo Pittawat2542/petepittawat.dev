@@ -191,7 +191,11 @@ test('Utility footer peeks on hover and honors keyboard and motion preferences',
   const page = await open(t, '/', 1200, { reducedMotion: 'no-preference' });
   const logo = page.locator('.site-footer .home');
   const top = page.locator('.site-footer__top');
-  const animation = () => logo.evaluate(el => getComputedStyle(el, '::before').animationName);
+  const animation = () =>
+    logo
+      .locator('.eye')
+      .first()
+      .evaluate(el => getComputedStyle(el).animationName);
   await logo.hover();
   assert.match(await animation(), /browline-peek/);
   // The arrow animation lasts 240 ms. Sample it in the click event before
@@ -217,7 +221,13 @@ test('Utility footer peeks on hover and honors keyboard and motion preferences',
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await logo.hover();
   assert.equal(await animation(), 'none');
-  assert.equal(await logo.evaluate(el => getComputedStyle(el, '::after').opacity), '1');
+  assert.equal(
+    await logo
+      .locator('.eyes')
+      .first()
+      .evaluate(el => getComputedStyle(el).opacity),
+    '1'
+  );
 });
 
 test('site search retries a failed index request without losing the query', async t => {

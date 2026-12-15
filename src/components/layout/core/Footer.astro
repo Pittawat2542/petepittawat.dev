@@ -3,7 +3,6 @@ import { ArrowUp } from 'lucide-react';
 import Container from '@/components/ui/core/Container.astro';
 import { getSiteCopy, type SiteLocale } from '@/data/site/copy';
 import { SITE_CONFIG } from '@/lib/constants';
-import browline from '@/assets/images/browline.svg?inline';
 // Original mark from https://webring.wonderful.software/webring.white.svg
 import webringLogo from '@/assets/images/webring.white.svg?inline';
 
@@ -19,7 +18,30 @@ const home = locale === 'th' ? '/th/' : '/';
   <Container class="site-footer__main">
     <div class="identity">
       <a class="home" href={home} aria-label={footer.homeLabel}>
-        <img src={browline} alt="" width="44" height="16" />
+        <svg class="glasses" viewBox="0 0 124 46" aria-hidden="true">
+          {[0, 60].map(offset => (
+            <g class:list={['half', offset ? 'right' : 'left']}>
+              <path
+                class="frame"
+                transform={`translate(${offset} 0)`}
+                fill-rule="evenodd"
+                d="M0 0H64V23C64 37 55 46 42 46S20 37 20 23V14L15 9H0ZM29 9V23C29 32 34 37 42 37S55 32 55 23V9Z"
+              />
+              <g class="eyes" transform={`translate(${offset + 42} 22.5)`}>
+                <g class="eye">
+                  <ellipse rx="12" ry="11.7" />
+                  <g class="pupil">
+                    <ellipse rx="7.65" ry="8.2" />
+                    <circle cx="-2.6" cy="-3.2" r="2.35" fill="white" />
+                    <circle cx="3.1" cy="2.6" r="1" fill="#accfff" />
+                  </g>
+                  <path class="spiral" d="M0 0 C0 -3 4 -2 3 1 S-3 5 -5 0 S0 -9 5 -5 S9 6 1 9" />
+                </g>
+                <path class="smile" d="M-8 2 Q0 -8 8 2" />
+              </g>
+            </g>
+          ))}
+        </svg>
       </a>
       <span>
         © 2020–{new Date().getFullYear()} {SITE_CONFIG.author}
@@ -44,6 +66,10 @@ const home = locale === 'th' ? '/th/' : '/';
 </footer>
 
 <script>
+  import { setupFooterEyes } from './footer-eyes';
+  const homeLink = document.querySelector<HTMLAnchorElement>('.site-footer .home');
+  if (homeLink) setupFooterEyes(homeLink);
+
   document
     .querySelector<HTMLAnchorElement>('.site-footer__top')
     ?.addEventListener('click', event => {
@@ -117,13 +143,6 @@ const home = locale === 'th' ? '/th/' : '/';
     outline: 2px solid var(--color-accent-primary);
     outline-offset: 3px;
   }
-  .home img {
-    width: 100%;
-    height: auto;
-  }
-  :global(html:not(.light)) .home img {
-    filter: brightness(1.7);
-  }
   :global(html.light) .webring img {
     filter: invert(1);
   }
@@ -153,57 +172,154 @@ const home = locale === 'th' ? '/th/' : '/';
     width: var(--control-height);
     position: relative;
   }
-  /* The lens centers are at x=42 and x=102 in the 124 × 46 Browline mark. */
-  .home::before,
-  .home::after {
-    content: '';
-    position: absolute;
-    top: calc(50% - 3px);
-    left: calc(33.87% - 2.5px);
-    width: 5px;
-    height: 6px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 33% 28%, var(--surface-page) 0.8px, transparent 1px),
-      var(--text-primary);
-    opacity: 0;
+  .glasses {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
     pointer-events: none;
   }
-  .home::after {
-    left: calc(82.26% - 2.5px);
+  .frame {
+    fill: var(--pittawat-blue);
   }
-  .home:is(:focus-visible, :active)::before,
-  .home:is(:focus-visible, :active)::after {
+  :global(html:not(.light)) .frame {
+    fill: #4ba5ff;
+  }
+  .half {
+    transition: transform 150ms var(--motion-ease-decelerate);
+  }
+  .eyes {
+    opacity: 0;
+    transition: opacity 150ms var(--motion-ease-decelerate);
+  }
+  /* Halve the 16-unit bridge without scaling the frames or changing the hit area. */
+  .home:is(.awake, :focus-visible, :active) {
+    --inset: 4px;
+  }
+  .left {
+    transform: translateX(var(--inset, 0px));
+  }
+  .right {
+    transform: translateX(calc(-1 * var(--inset, 0px)));
+  }
+  .home:is(.awake, :focus-visible, :active) .eyes {
     opacity: 1;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .home:hover::before,
-    .home:hover::after {
-      opacity: 1;
-    }
+  .eye {
+    fill: #fffaf2;
+    transform-origin: center;
+    transform-box: fill-box;
+    clip-path: inset(0);
+    transition: clip-path 340ms ease-out;
   }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :global(html:not([data-motion-paused])) .home:hover::before,
-    :global(html:not([data-motion-paused])) .home:hover::after {
-      animation: browline-peek 540ms ease-in-out;
-    }
+  :global(html.light) .eye {
+    fill: #e0ecff;
+  }
+  .pupil {
+    fill: #111930;
+    transition:
+      transform 68ms cubic-bezier(0.18, 0.7, 0.28, 1),
+      opacity 68ms;
+  }
+  .left .pupil {
+    transform: translate(var(--lx, 0px), var(--ly, 0px));
+  }
+  .right .pupil {
+    transform: translate(var(--rx, 0px), var(--ry, 0px));
+  }
+  .smile {
+    fill: none;
+    stroke: #fffaf2;
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0;
+  }
+  :global(html.light) .smile {
+    stroke: #152445;
+  }
+  .blink .eye {
+    animation: browline-peek 430ms ease-in-out;
+  }
+  .blink .smile {
+    animation: happy 430ms ease-in-out;
   }
   @keyframes browline-peek {
-    from {
-      opacity: 0;
-      transform: translateY(1px) scaleY(0.65);
-    }
-    24%,
-    48% {
+    0%,
+    34%,
+    100% {
+      transform: scaleY(1);
       opacity: 1;
-      transform: translateX(1px);
     }
-    64% {
-      transform: scaleY(0.16);
+    49%,
+    70% {
+      transform: scaleY(0.08);
+      opacity: 0;
     }
-    82%,
-    to {
-      transform: none;
+  }
+  @keyframes happy {
+    0%,
+    43%,
+    80%,
+    100% {
+      opacity: 0;
+    }
+    51%,
+    69% {
+      opacity: 1;
+    }
+  }
+
+  .tired .eye {
+    clip-path: inset(48% 0 4% 0 round 10% 10% 45% 45%);
+  }
+  .tired .pupil {
+    transform: translateY(2.6px);
+    transition-duration: 320ms;
+  }
+  .spiral {
+    fill: none;
+    stroke: #111930;
+    stroke-width: 2.65;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 140ms;
+  }
+
+  .confused .pupil {
+    opacity: 0;
+  }
+  .confused .spiral {
+    opacity: 1;
+    animation: wobble 620ms ease-out;
+  }
+  @keyframes wobble {
+    0% {
+      transform: rotate(-65deg);
+    }
+    55% {
+      transform: rotate(22deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home:hover {
+      --inset: 4px;
+    }
+    .home:hover .eyes {
+      opacity: 1;
+    }
+  }
+  :global(html[data-motion-paused]) .glasses * {
+    transition: none;
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glasses * {
+      transition: none;
+      animation: none;
     }
   }
 </style>

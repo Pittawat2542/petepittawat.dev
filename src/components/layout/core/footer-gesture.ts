@@ -50,5 +50,6 @@ export function createGestureDetector() {
     if (circular && Math.abs(turn) > 2.65 * Math.PI) return 'confused';
     if (circular && Math.abs(turn) > 1.6 * Math.PI) return;
     if (elapsed >= 1550 && fast > 0.58 * elapsed && distance / elapsed > 0.43) return 'tired';
+    return undefined;
   };
 }

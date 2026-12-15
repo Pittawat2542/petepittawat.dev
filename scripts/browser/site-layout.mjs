@@ -551,7 +551,7 @@ test('Browline links work without JavaScript and use Pittawat Blue', async t => 
   assert.equal(fill, 'rgb(44, 97, 206)');
   const home = page.locator('.site-footer .home');
   assert.equal(await home.getAttribute('href'), '/');
-  assert.ok(await home.locator('img').evaluate(img => img.naturalWidth > 0));
+  assert.equal(await home.locator('svg.glasses .frame:visible').count(), 2);
   await page.locator('.site-footer__top').click();
   await page.waitForFunction(() => scrollY === 0);
   await page.locator('header a.site-logo-link').press('Enter');
