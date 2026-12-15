@@ -17,14 +17,12 @@ It exists to prevent a specific failure mode:
 | Homepage section details and About cards       | Adjacent component styles. Load About shared styles before section rules.       |
 | Writing grid and localized archive link        | WritingList, with explicit latest and related variants                          |
 | Reading outline and active heading             | OutlineRows and the reading bar controller, keyed by heading ID                 |
-| Choice selection, keyboard movement and forms  | Select, its private navigation hook, option tree and `HiddenNativeSelect`       |
+| Choice selection and keyboard movement         | `Select` and its private navigation hook `useChoiceNavigation`                  |
 | Search loading and completion                  | The lazy search entry, search feature and framework-independent search contract |
 | Routes, sorting, filters and series position   | Pure listing, collection, slug and series modules                               |
 | Published content and artwork                  | Structured frontmatter reader, asset manifest and independent file validation   |
 
 Use `node scripts/browser/compare.mjs BASE_DIST CANDIDATE_DIST` with two independently built sites. Both builds use the same Playwright installation. Review the inventories and any visual differences in `output/playwright/compare`. Run the behavioral suites separately to check motion, keyboard interaction and browser history.
-
-Use the design library route `/preview/thai-article/` to check full-length Thai prose, figures and headings against real MDX. The catalog comparison frames intentionally show short excerpts.
 
 ## CSS hierarchy
 
@@ -34,20 +32,20 @@ Start with [BaseHead](../src/components/layout/core/BaseHead.astro) for the publ
 2. **Tokens** assign roles to those values and define type, spacing, shape, elevation and motion. Theme, viewport and user preference rules override the defaults.
 3. **Global CSS** maps tokens into Tailwind, defines shared utilities and handles document defaults, the page shell, keyboard focus and reduced motion.
 4. **Feature and component CSS** loads through the component that renders the UI. Shared styles live in [styles/components](../src/styles/components). Imported CSS is global even when imported by an Astro component. An Astro `<style>` block scopes its selectors to the component markup.
-5. **Other entry points** have their own imports. [Search](../src/components/search/search.css) loads on demand. The [design library](app/src/base.css) imports the shared tokens and preview foundations. Only some previews import the full site stylesheet. [Social images](../scripts/blog-og.css) have a separate fixed canvas.
+5. **Other entry points** have their own imports. [Search](../src/components/search/search.css) loads on demand. [Social images](../scripts/blog-og.css) have a separate fixed canvas.
 
 ### Cascade order
 
 For normal author declarations, layer priority increases from `properties` through `theme`, `base`, `components` and `utilities`. Unlayered rules win over those layers. Important declarations reverse layer priority. Within the same layer, check selector specificity and source order. Astro scoping adds selector specificity without creating another layer.
 
-The page shell and several element defaults live in the utilities layer. Most component rules are unlayered. [Badge](../src/components/ui/core/badge.css) and [form fields](../src/styles/components/glass-input.css) establish the layer order because Astro can emit them before the global stylesheet. A component that needs a utility in an isolated preview can use `@reference` and `@apply`, as [BrandIcon](../src/components/ui/core/brand-icon.css) does.
+Document defaults live in `@layer base`, while page-shell utilities live in `@layer utilities`. Most component rules are unlayered. [Badge](../src/components/ui/core/badge.css) and [form fields](../src/styles/components/glass-input.css) establish the layer order because Astro can emit them before the global stylesheet. A component that needs a utility in an isolated context can use `@reference` and `@apply`, as [BrandIcon](../src/components/ui/core/brand-icon.css) does.
 
 ### Finding a rule by name
 
 - [Archive](../src/components/listing/Archive.astro) imports [archive.css](../src/styles/components/archive.css) followed by [archive-states.css](../src/styles/components/archive-states.css). The first file orders results, layout, controls, switches and featured blog card rules. The second handles visibility, rendering and featured title sizing. Use `archive-*` for shared layout, `archive-blog-*` and `archive-work-*` for the two card lists. Keep `data-*` hooks stable for filtering and navigation.
 - [Post directories](../src/styles/components/post-directories.css) own tag and series links. [Card interactions](../src/styles/components/card-interactions.css) own hover, focus and press feedback. [Media cards](../src/styles/components/media-card.css) own media, badges, body and footer layout.
 - [AboutPage.css](../src/components/pages/about/AboutPage.css) loads before individual About sections. Homepage sections combine scoped styles with adjacent stylesheets for rules that reach across component boundaries. The activity archive links and 404 star links have independent layouts.
-- Before deleting a rule, check generated markup, JavaScript class and dataset changes, library samples and the [foundation exporter](app/src/foundations/specimen.js). It constructs token names at runtime. A missing literal reference alone cannot establish that a token is unused.
+- Before deleting a rule, check generated markup as well as JavaScript class and dataset mutations.
 
 ## Goals
 
@@ -155,19 +153,14 @@ Preferred pattern:
 
 The `Toc` component should own `.toc-link` styling itself.
 
-### 3. Use shared styles only for truly shared surfaces
+### 3. Shared vs. feature stylesheets in `src/styles/components/`
 
-Put styles in `src/styles/components/` only when all of the following are true:
+Put styles in `src/styles/components/` when they serve multiple independent surfaces OR represent a large multi-file feature subsystem (such as `archive-*.css`, `summit.css`, `listing-horizon.css`, or `academic-services.css`).
 
-- the styles serve multiple independent components or pages
-- the styles are not tightly coupled to one component's DOM structure
-- the styles represent a stable shared pattern rather than one-off page composition
+Use colocated component styles when:
 
-Use colocated component styles when any of the following are true:
-
-- the selectors depend on one component's internal class names
-- the styling defines a component's personality or states
-- the markup and styling are likely to evolve together
+- the styles are small, tightly coupled to one component's DOM, and evolve alongside it (e.g., `button.css`, `badge.css`, `AboutPage.css`)
+- scoped `<style>` in an `.astro` file suffices without `:global(...)` leaks
 
 ### 4. Large layout styles need explicit boundaries
 
@@ -189,7 +182,7 @@ Typical split direction:
 
 ### Shared scales
 
-Edit [the foundation tokens](../src/styles/tokens.css) to adjust the whole site. Keep theme colors in [the brand palette](../src/styles/brand.css). Both Astro applications load the same foundations.
+Edit [the foundation tokens](../src/styles/tokens.css) to adjust the whole site. Keep theme colors in [the brand palette](../src/styles/brand.css).
 
 | Intent                 | Use                                                                                                                                                                                                                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -208,9 +201,9 @@ Change `--pittawat-blue` in `brand.css` to update the palette and static browser
 - Pick a theme-aware role in `tokens.css` for each foreground, border and surface. Use [matching status pairs](brand/README.md#redesign-color-roles) for messages and controls. Search alerts use the same warning foreground and tint as badges. Keep the warm accent for decorative artwork and topic identity.
 - Use `--surface-interactive`, `--surface-hover`, `--surface-selected`, `--border-hover`, `--border-focus` and `--opacity-disabled` for shared states. Keep mixes involving `currentColor` on the element and use the shared tint percentages.
 - For media, use `--text-on-dark` on fixed dark surfaces. Use `--highlight-rgb` and `--scrim-rgb` for layered gradients. Keep mask coverage, content-derived tag hues and illustration palettes local.
-- The library uses `palette-light` for light colors in comparison frames. The site uses `light` to activate its full styling, including card elevation. Historical examples retain their own appearance.
+- The site defaults to dark (`:root`) and switches via `:root.light` for light mode.
 
-Run `pnpm test:content` for color policy checks. Site and library browser suites measure status text on tints and solid fills in both themes, with minimum contrast ratios of 4.5 for text and 3 for status borders against the canvas.
+Run `pnpm test:content` for color policy checks. Site browser suites measure status text on tints and solid fills in both themes, with minimum contrast ratios of 4.5 for text and 3 for status borders against the canvas.
 
 ### 5. Use the project typography system
 
@@ -326,16 +319,15 @@ If the same class of issue continues to slip through, escalate to automation-fir
 
 ## Related Project Artifacts
 
-- Debt inventory and cleanup plan: [frontend-style-debt-audit.md](./frontend-style-debt-audit.md)
-- [Design Library](./app/README.md) and [design philosophy source](./design-philosophy.md)
+- [Brand & Design Decisions](./brand/README.md) and [Design Philosophy](./design-philosophy.md)
 
 ## Navbar
 
-The site and the interactive library preview render the same [Navbar](../src/components/layout/core/Navbar.astro). Keep labels and routes in site copy and pair them with [section icons](../src/components/header/navIcons.ts). Both layouts use the Subtle button treatment. The current link keeps its tint and a 3px primary rule. Desktop links fill the bar height and mobile links use the control radius.
+The site renders [Navbar](../src/components/layout/core/Navbar.astro). Keep labels and routes in site copy and pair them with [section icons](../src/components/header/navIcons.ts). Both layouts use the Subtle button treatment. The current link keeps its tint and a 3px primary rule. Desktop links fill the bar height and mobile links use the control radius.
 
 Below 960px the bar floats above the page. Its native popover works without JavaScript. Pointer input fades and scales the menu from the toggle. Keyboard and reduced-motion interactions skip that transition. Keep the surface opaque when the visitor requests reduced transparency.
 
-The site defaults to dark and restores a saved light theme before paint. Each library example starts with the library theme and keeps its own changes local.
+The site defaults to dark and restores a saved light theme before paint.
 
 ## Footer
 
@@ -353,7 +345,7 @@ The [footer](../src/components/layout/core/Footer.astro) owns the bilingual home
 - Use `Card as="a"` for a single destination. Adding `media` or `footer` gives the card a dedicated body. Keep the default article element when the card contains independent actions.
 - Use `BlogCard` for article links in listings, homepage highlights and suggested reading. Set `nextInSeries` on the first suggestion when it continues the current series.
 - Projects, talks and publications share `CollectionCard`. It shows up to two direct links in one row. The second appears only when both fit. Keep all resources in `CardDetailsTemplate` alongside the full metadata and byline.
-- All four content card types use `Cover`. The site theme selects the generated artwork and fallback gradient. Native picture media queries follow the operating system without scripting. Library frames have independent theme controls. Article heroes use Atlas artwork and keep cover metadata for social cards.
+- All four content card types use `Cover`. The site theme selects the generated artwork and fallback gradient. Native picture media queries follow the operating system without scripting. Article heroes use Atlas artwork and keep cover metadata for social cards.
 - `SegmentedControl` renders buttons for archive language and sorting choices, and links for article translations. The archive owns the hover disclosure behavior.
 - Compose React dialogs from `ui/core/dialog`. Place the title in `DialogHeader`, scrolling content in `DialogBody` and optional actions in `DialogFooter`. The header includes a close button. Set `closeLabel` to name it or pass `false` to hide it. Use `DialogClose asChild` for a custom dismiss action. Set `--dialog-width` on the content for a wider panel.
 - Listing details load `CardDialog` on demand. Card previews use the same Radix dialog. Keep shared panel and backdrop rules in `dialog-surface.css`, card layout in `card-details.css` and search layout in `search-modal.css`.
@@ -365,14 +357,14 @@ Component stylesheets must not establish a cascade layer before the global Tailw
 
 ## Archive component plan
 
-Readers can browse recent work, explore a topic or find a specific item. The design library exposes two components for these tasks.
+Readers can browse recent work, explore a topic or find a specific item through `Archive` and `ArchiveToolbar`.
 
 | Component        | Responsibility                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Archive`        | Lay out the heading, controls, results and empty state. Show the newest item first, followed by two columns of cards. Use a single column on phones.                                                                                                                                                                                                                                                                                                                                                                                       |
 | `ArchiveToolbar` | In the Search First layout, place sorting and blog language opposite the title. Show the other choice on hover or keyboard focus and both choices on touchscreens. Align the filter toggle with the sidebar and place the live count to the right of the main search. Keep active chips above the results so topic search stays in place. At 60rem and above, Hide filters gives results the full width. Show filters restores the sidebar with selections intact. On smaller screens, filters start closed and switches sit above search. |
 
-`WorkArchive` supplies project, talk and publication cards. `BlogArchive` supplies language switching and initial topics. `BlogResults` also renders the alternate language fragment. The design library loads the production project archive in an isolated frame so it exercises the same controls and cards.
+`WorkArchive` supplies project, talk and publication cards. `BlogArchive` supplies language switching and initial topics. `BlogResults` also renders the alternate language fragment.
 
 The seven most frequent topics stay in a stable order. Each count includes the query and field filters and ignores the active topic so readers can compare alternatives. Search topics filters the complete topic list, including topics outside the first seven. **All topics** expands the full list alphabetically. Toggle any row to add or remove a topic. The compact switch above results shows Newest and Oldest. Projects, publications and talks pair the Date/Title switch with the order switch. Both show the current choice until hover or keyboard focus on desktop. Touch devices show both choices at all times. Title changes the switch to A–Z and Z–A. The shared Select handles field filters. Readers can select multiple topics, years, project types, publication types and talk audiences. Results match any choice within a field and must match every active field. Each choice has its own removable chip and URL parameter. Talks separate delivery mode (On-site, Online or Hybrid) from venue. Only recorded venues appear in the venue filter.
 

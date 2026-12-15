@@ -90,7 +90,7 @@ Browser checks covered search/filter empty states and clearing, sort typeahead, 
 
 The listing entry point coordinates filtering, ordering, URL and locale state, menus, and the lazy-loaded Radix details dialog through modules in `src/scripts/listing/`. Project, talk, and publication cards render native links and separate `data-details-trigger` buttons. The details controller populates one dialog from an inert template, updates the trigger's `aria-expanded` state, and restores focus when the dialog closes.
 
-Featured presentation belongs to the card subsystem: shared class names are used during the build and by `updateCardPresentation`, and adaptive overflow rows publish normal and featured limits from their props. Collection inputs are discriminated by kind so unrelated item schemas cannot be mixed. The former React listing/explorer and filter-hook implementations have been removed.
+Featured presentation belongs to the card subsystem: shared class names are used during the build and by `updateCardPresentation`. Collection inputs are discriminated by kind so unrelated item schemas cannot be mixed. The former React listing/explorer and filter-hook implementations have been removed.
 
 Back-to-top and reading-progress markup is rendered by Astro. A shared browser script updates visibility, accessible progress values, and document-height changes without loading React. The progress indicator uses native CSS scroll animation when available and a transform fallback otherwise; back-to-top respects reduced motion.
 
@@ -102,7 +102,7 @@ pnpm run build
 pnpm run test:browser
 ```
 
-The site and design library suites each run up to four tests at a time, capped by the CPU parallelism Node reports. Tests share a browser and preview server but use separate browser contexts. Set `BROWSER_CONCURRENCY=1` to run serially when debugging, or pass another positive integer to override the limit.
+The browser suite runs up to four tests at a time, capped by the CPU parallelism Node reports. Tests share a browser and preview server but use separate browser contexts. Set `BROWSER_CONCURRENCY=1` to run serially when debugging, or pass another positive integer to override the limit.
 
 Set `BUILD_DIR` to preview an alternate output directory. The suite includes English and Thai content, keyboard and focus behavior, reduced motion, navigation without JavaScript, and article layout at 390, 768, 1280, and 1440 pixels.
 

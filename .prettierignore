@@ -1,9 +1,8 @@
 # Ignore files from prettier formatting
 node_modules/
 dist/
-build/
 .astro/
-.next/
+output/
 coverage/
 .cache/
 *.min.js
@@ -17,5 +16,3 @@ yarn.lock
 # Generated files
 src/env.d.ts
 astro.config.mjs
-
-/output/design-lab/

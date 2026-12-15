@@ -36,7 +36,6 @@
       "@/*": ["./src/*"],
       "@/components/*": ["./src/components/*"],
       "@/lib/*": ["./src/lib/*"],
-      "@/types/*": ["./src/types/*"],
       "@/styles/*": ["./src/styles/*"],
       "@/content/*": ["./src/content/*"],
       "@/layouts/*": ["./src/layouts/*"]
@@ -46,6 +45,6 @@
     "incremental": true,
     "tsBuildInfoFile": ".tsbuildinfo"
   },
-  "include": ["src/**/*", "scripts/**/*", "**/*.astro", "test-format.ts"],
-  "exclude": ["node_modules", "dist", "build", ".astro", "public"]
+  "include": ["src/**/*", "scripts/**/*", "src/**/*.astro"],
+  "exclude": ["node_modules", "dist", ".astro", "public"]
 }

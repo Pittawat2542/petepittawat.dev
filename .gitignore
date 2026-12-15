@@ -1,8 +1,7 @@
-# Astro build output and generated types for the site and docs app
+# Astro build output and generated types
 dist/
 .astro/
 *.tsbuildinfo
-/.cache/blog-cover-audit/
 
 # dependencies
 node_modules/
@@ -27,10 +26,6 @@ pnpm-debug.log*
 /.superpowers
 /.pnpm-store
 
-# Local browser verification artifacts
+# Local generated artifacts
 /.playwright-cli/
-output/playwright/
-/output/card-visuals/
-
-# Disposable HTML design studies
-/output/design-lab/
+/output/

@@ -2,11 +2,8 @@
 
 ## Non-blog canonical copy
 
-- Canonical non-blog copy lives in `src/data/site/copy.ts`.
-- Shared site content is English-only.
-- English is the authored source for navigation, layout text, metadata, and other global UI.
-- Longer editorial copy belongs in the site copy module, not in `src/i18n/ui.ts`.
-- `src/i18n/ui.ts` should stay focused on short UI labels and status strings.
+- Canonical site copy (English and Thai navigation, footer, home headings, article notices, and listing metadata) lives in `src/data/site/copy.ts`.
+- English is the authored primary source; bilingual homepages (`/` and `/th/`) and blog article notices consume `getSiteCopy(locale)`.
 
 ## Blog translation conventions
 

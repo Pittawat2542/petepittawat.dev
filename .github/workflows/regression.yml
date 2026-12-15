@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [library, visual, smoke]
+        suite: [visual, smoke]
     env:
       HUSKY: '0'
       ASTRO_TELEMETRY_DISABLED: '1'
@@ -37,13 +37,10 @@ jobs:
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - if: matrix.suite == 'smoke'
         run: pnpm exec playwright install --with-deps --only-shell chromium firefox webkit
-      - if: matrix.suite == 'library'
-        run: pnpm docs:test
-      - if: matrix.suite != 'library'
-        uses: ./.github/actions/build-site
+      - uses: ./.github/actions/build-site
       - if: matrix.suite == 'smoke'
         run: node scripts/browser/smoke.mjs
-      - name: Resolve baseline and reviewed token migration
+      - name: Resolve baseline commit
         id: visual
         if: matrix.suite == 'visual'
         env:
@@ -51,13 +48,6 @@ jobs:
         run: |
           [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ && "$BASE_SHA" != "$GITHUB_SHA" ]] || exit 1
           echo "base=$BASE_SHA" >> "$GITHUB_OUTPUT"
-          node --input-type=module >> "$GITHUB_OUTPUT" <<'JS'
-          import { reviewedCommit, warningCommit } from './scripts/browser/visual-review.mjs';
-          const revision = reviewedCommit(process.env.BASE_SHA);
-          if (revision) console.log('reviewed=' + revision);
-          const warning = warningCommit(process.env.BASE_SHA);
-          if (warning) console.log('warning=' + warning);
-          JS
       - if: matrix.suite == 'visual'
         uses: actions/checkout@v7.0.1
         with:
@@ -72,62 +62,12 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$BASE_SHA"
           pnpm install --frozen-lockfile
-          if [[ "$BASE_SHA" == ae46fb86eb636463c6c7e47453f5e92a08865d5f ]]; then
-            # This snapshot predates the docs-only frontmatter type fix in e6e0e24d.
-            pnpm run generate:content-images
-            pnpm exec astro build
-            pnpm audit:performance
-          else
-            pnpm run build
-          fi
-      - if: steps.visual.outputs.reviewed != ''
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ steps.visual.outputs.reviewed }}
-          path: output/reviewed
-      - name: Build immutable reviewed reference
-        if: steps.visual.outputs.reviewed != ''
-        working-directory: output/reviewed
-        env:
-          REVIEWED_SHA: ${{ steps.visual.outputs.reviewed }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
-          pnpm install --frozen-lockfile
-          pnpm run build
-      - if: steps.visual.outputs.warning != ''
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ steps.visual.outputs.warning }}
-          path: output/warning
-      - name: Build immutable warning reference
-        if: steps.visual.outputs.warning != ''
-        working-directory: output/warning
-        env:
-          WARNING_SHA: ${{ steps.visual.outputs.warning }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$WARNING_SHA"
-          pnpm install --frozen-lockfile
           pnpm run build
       - name: Compare all visual scenarios
         if: matrix.suite == 'visual'
-        env:
-          BASE_SHA: ${{ steps.visual.outputs.base }}
-          WARNING_SHA: ${{ steps.visual.outputs.warning }}
-          REVIEWED_SHA: ${{ steps.visual.outputs.reviewed }}
-        run: |
-          if [[ -n "$WARNING_SHA" ]]; then export WARNING_DIST=output/warning/dist; fi
-          if [[ -n "$REVIEWED_SHA" ]]; then export REVIEWED_DIST=output/reviewed/dist; fi
-          node scripts/browser/compare.mjs output/baseline/dist dist
+        run: node scripts/browser/compare.mjs output/baseline/dist dist
       - if: always() && matrix.suite == 'visual'
         uses: actions/upload-artifact@v4
         with:
           name: visual-comparisons
           path: output/playwright/compare/
-      - if: failure() && matrix.suite == 'library'
-        uses: actions/upload-artifact@v4
-        with:
-          name: library-traces
-          path: output/playwright/traces/
-          if-no-files-found: ignore

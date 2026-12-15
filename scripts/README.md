@@ -92,11 +92,6 @@ The renderer embeds the local Anuphan and Noto Serif fonts in `src/assets/og/hom
 before rendering in offline Chromium. The `shade` rectangle darkens only the scene.
 The Thai homepage uses `src/assets/og/th.svg` and the regular page generator.
 
-### Audit blog covers
-
-Run `pnpm audit:blog-cover` to regenerate the local comparison gallery at
-`.cache/blog-cover-audit/index.html`. Git ignores these generated previews.
-
 For individual content covers, base the visual concept on the article, project,
 paper, or talk rather than its first tag alone. Choose one recognizable subject,
 use restrained lighting and a clear focal point, and keep important details within
