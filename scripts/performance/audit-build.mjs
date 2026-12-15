@@ -10,11 +10,8 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { parse } from 'node-html-parser';
 import { validateRss, validateSearchAnchors } from './validate-build-content.mjs';
-
-export function readAttribute(tag, name) {
-  return tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
-}
 
 export async function collectModuleGraph(filePath, found = new Map()) {
   if (found.has(filePath)) return found;
@@ -55,8 +52,13 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
     )
   );
   const home = await readFile(join(root, 'index.html'), 'utf8');
+  const homeDoc = parse(home);
   for (const name of ['theme-color', 'msapplication-TileColor']) {
-    assert.ok(home.includes(`name="${name}" content="${blue}"`), name);
+    assert.equal(
+      homeDoc.querySelector(`meta[name="${name}"]`)?.getAttribute('content'),
+      blue,
+      name
+    );
   }
 
   const routes = ['blog', 'projects', 'publications', 'talks', 'tags/ai'];
@@ -69,28 +71,29 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
 
   for (const route of routes) {
     const html = await readFile(join(root, route, 'index.html'), 'utf8');
+    const doc = parse(html);
     routeHtml.set(route, html);
-    assert(!html.includes('<astro-island'), `${route} must not hydrate a listing or search island`);
+    assert(
+      !doc.querySelector('astro-island'),
+      `${route} must not hydrate a listing or search island`
+    );
     const files = new Map();
-    for (const tag of html.matchAll(/<script\b[^>]*>/g)) {
-      const src = readAttribute(tag[0], 'src');
-      if (src?.endsWith('.js')) await collectModuleGraph(join(root, src), files);
-    }
-    for (const tag of html.matchAll(/<link\b[^>]*>/g)) {
-      const href = readAttribute(tag[0], 'href');
-      if (readAttribute(tag[0], 'rel') === 'modulepreload' && href?.endsWith('.js')) {
-        await collectModuleGraph(join(root, href), files);
-      }
-    }
     let inlineGzip = 0;
-    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-      if (
-        !readAttribute(match[1], 'src') &&
-        readAttribute(match[1], 'type') !== 'application/ld+json' &&
-        match[2].trim()
+    for (const script of doc.querySelectorAll('script')) {
+      const src = script.getAttribute('src');
+      if (src?.endsWith('.js')) {
+        await collectModuleGraph(join(root, src), files);
+      } else if (
+        !src &&
+        script.getAttribute('type') !== 'application/ld+json' &&
+        script.text.trim()
       ) {
-        inlineGzip += gzipSync(match[2]).length;
+        inlineGzip += gzipSync(script.text).length;
       }
+    }
+    for (const link of doc.querySelectorAll('link[rel="modulepreload"][href]')) {
+      const href = link.getAttribute('href');
+      if (href?.endsWith('.js')) await collectModuleGraph(join(root, href), files);
     }
     const jsGzip =
       inlineGzip + [...files.values()].reduce((sum, bytes) => sum + gzipSync(bytes).length, 0);
@@ -102,25 +105,23 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
       );
     }
     let cssBytes = 0;
-    for (const tag of html.matchAll(/<link\b[^>]*>/g)) {
-      const href = readAttribute(tag[0], 'href');
-      if (readAttribute(tag[0], 'rel') === 'stylesheet' && href) {
-        cssBytes += await getFileSize(join(root, href));
-      }
+    for (const link of doc.querySelectorAll('link[rel="stylesheet"][href]')) {
+      const href = link.getAttribute('href');
+      if (href) cssBytes += await getFileSize(join(root, href));
     }
     assert(cssBytes <= 160 * 1024, `${route}: initial CSS exceeds 160 KiB`);
 
     if (route === 'blog') {
-      for (const [picture] of html.matchAll(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)) {
-        const image = picture.match(/<img\b[^>]*>/)?.[0] ?? '';
-        const src = readAttribute(image, 'src');
+      for (const picture of doc.querySelectorAll('picture')) {
+        const image = picture.querySelector('img');
+        const src = image?.getAttribute('src');
         if (!src?.startsWith('/visual/cards/blog/')) continue;
         const entry = originals.get(src);
         assert(entry, `Unknown blog card ${src}`);
         const light = getCardVisualPath(entry.spec, 'light');
-        assert(picture.includes(light), `Missing light cover for ${src}`);
+        assert(picture.innerHTML.includes(light), `Missing light cover for ${src}`);
         assert(
-          readAttribute(image, 'width') && readAttribute(image, 'height'),
+          image.getAttribute('width') && image.getAttribute('height'),
           'Blog covers need dimensions'
         );
         const originalSize = await getFileSize(entry.source);
@@ -129,7 +130,10 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
         );
         for (const variantPath of [src, light]) {
           const small = variantPath.replace('/cards/', '/cards/small/');
-          assert(picture.includes(small + ' 800w'), `Missing responsive cover for ${variantPath}`);
+          assert(
+            picture.innerHTML.includes(small + ' 800w'),
+            `Missing responsive cover for ${variantPath}`
+          );
           assert(
             (await getFileSize(join(root, small))) < (await getFileSize(join(root, variantPath))),
             `Mobile cover must be smaller than ${variantPath}`
@@ -140,10 +144,9 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
         coverReport.push({ original: originalSize, optimized: largest });
       }
       assert(coverReport.length > 0, 'Missing blog listing covers');
-      const fragmentUrl = readAttribute(
-        html.match(/<section\b[^>]*data-static-listing[^>]*>/)?.[0] ?? '',
-        'data-locale-url'
-      );
+      const fragmentUrl = doc
+        .querySelector('section[data-static-listing]')
+        ?.getAttribute('data-locale-url');
       assert(fragmentUrl, 'Missing alternate language fragment');
       const fragment = await readFile(join(root, fragmentUrl, 'index.html'));
       assert(
@@ -170,7 +173,8 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
   const drafts = await draftPaths();
   for (const draftPath of drafts) {
     const preview = await readFile(join(root, draftPath, 'index.html'), 'utf8');
-    assert(preview.includes('name="robots" content="noindex'), draftPath + ' must be noindex');
+    const robots = parse(preview).querySelector('meta[name="robots"]')?.getAttribute('content');
+    assert(robots?.includes('noindex'), draftPath + ' must be noindex');
     assert(!sitemap.includes(SITE_CONFIG.url + draftPath), draftPath + ' in sitemap');
     assert(!rss.includes(SITE_CONFIG.url + draftPath), draftPath + ' in RSS');
     assert(!search.includes(JSON.stringify(draftPath)), draftPath + ' in search');
@@ -191,9 +195,10 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
   let siteAuthor;
   for (const route of ['', ...articleRoutes]) {
     const html = await readFile(join(root, route, 'index.html'), 'utf8');
-    const schemas = [
-      ...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
-    ].map(match => JSON.parse(match[1]));
+    const doc = parse(html);
+    const schemas = doc
+      .querySelectorAll('script[type="application/ld+json"]')
+      .map(script => JSON.parse(script.text));
     const type = route ? 'BlogPosting' : 'WebSite';
     const entries = schemas.filter(entry => entry['@type'] === type);
     assert.equal(entries.length, 1, `/${route} requires a single ${type}`);
@@ -204,37 +209,37 @@ export async function auditBuild(rootDir = process.argv[2] ?? 'dist') {
     );
     if (route) {
       assert.deepEqual(entries[0].author, siteAuthor, `/${route} author must match site author`);
-      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
       assert.equal(entries[0].url, canonical, `/${route} schema URL differs from canonical`);
       assert.equal(entries[0].mainEntityOfPage, canonical, `/${route} has a different main entity`);
     } else siteAuthor = entries[0].author;
-    for (const match of html.matchAll(/<img\b[^>]*>/g)) {
-      const tag = match[0];
-      const src = readAttribute(tag, 'src');
+    const preloads = doc.querySelectorAll('link[rel="preload"]');
+    for (const img of doc.querySelectorAll('img')) {
+      const src = img.getAttribute('src');
       if (!src?.includes('/cover.')) continue;
       assert(src.endsWith('.webp'), `${route}: cover must use WebP`);
+      assert(img.getAttribute('srcset') ?? img.getAttribute('srcSet'), `${route}: missing srcset`);
       assert(
-        readAttribute(tag, 'srcset') ?? readAttribute(tag, 'srcSet'),
-        `${route}: missing srcset`
-      );
-      assert(
-        readAttribute(tag, 'width') && readAttribute(tag, 'height'),
+        img.getAttribute('width') && img.getAttribute('height'),
         `${route}: missing dimensions`
       );
-      const sizes = readAttribute(tag, 'sizes');
+      const sizes = img.getAttribute('sizes');
       assert(sizes, `${route}: missing sizes`);
       if (sizes.startsWith('auto')) {
         assert(
-          readAttribute(tag, 'loading') === 'lazy',
+          img.getAttribute('loading') === 'lazy',
           'Automatic image sizes require lazy loading'
         );
       }
-      if (route && readAttribute(tag, 'loading') === 'eager') {
+      if (route && img.getAttribute('loading') === 'eager') {
         assert(
           sizes.startsWith('(min-width: 75rem) 67rem,'),
           'Article covers must use the page column'
         );
-        assert(html.includes(`imagesizes="${sizes}"`), 'Article preload must match hero sizing');
+        assert(
+          preloads.some(link => link.getAttribute('imagesizes') === sizes),
+          'Article preload must match hero sizing'
+        );
       }
     }
   }

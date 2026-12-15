@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 
 import fs from 'node:fs/promises';
-import http from 'node:http';
-import https from 'node:https';
 import path from 'node:path';
-import { StringDecoder } from 'node:string_decoder';
 import { fileURLToPath, URL } from 'node:url';
+import { parseArgs as parseCliArgs } from 'node:util';
+import OpenAI from 'openai';
 
 import {
   buildTargetMdx,
@@ -124,90 +123,92 @@ function parseArgs(argv, { defaultModel }) {
     return { help: true };
   }
 
-  const positional = [];
-  let dryRun = false;
-  let overwrite = false;
-  let model = defaultModel;
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const value = argv[index];
-    if (value === '--') {
-      continue;
-    }
-    if (value === '--dry-run') {
-      dryRun = true;
-      continue;
-    }
-    if (value === '--overwrite') {
-      overwrite = true;
-      continue;
-    }
-    if (value === '--model') {
-      const next = argv[index + 1];
-      if (!next || next.startsWith('-')) {
-        throw new Error('Expected a model name after --model.');
+  let values;
+  let positionals;
+  try {
+    ({ values, positionals } = parseCliArgs({
+      args: argv,
+      allowPositionals: true,
+      strict: true,
+      options: {
+        'dry-run': { type: 'boolean', default: false },
+        overwrite: { type: 'boolean', default: false },
+        model: { type: 'string' },
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    }));
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error) {
+      if (error.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
+        const flag = error.message.match(/Unknown option '([^']+)'/)?.[1] ?? '';
+        throw new Error(`Unknown option "${flag}". Pass --help to see supported options.`, {
+          cause: error,
+        });
       }
-      model = next;
-      index += 1;
-      continue;
+      if (error.code === 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE') {
+        throw new Error('Expected a model name after --model.', { cause: error });
+      }
     }
-    if (value.startsWith('--model=')) {
-      model = value.slice('--model='.length);
-      continue;
-    }
-    if (value.startsWith('-')) {
-      throw new Error(`Unknown option "${value}". Pass --help to see supported options.`);
-    }
-    positional.push(value);
+    throw error;
   }
 
-  if (positional.length < 2) {
+  const model = values.model === undefined ? defaultModel : values.model;
+  if (!model || (values.model !== undefined && model.startsWith('-'))) {
+    throw new Error('Expected a model name after --model.');
+  }
+
+  if (positionals.length < 2) {
     throw new Error('Usage: node scripts/translate-blog-post.mjs <source-path> <target-lang>');
   }
 
-  const [sourcePath, targetLang] = positional;
+  const [sourcePath, targetLang] = positionals;
   if (!['en', 'th'].includes(targetLang)) {
     throw new Error(`Unsupported target language "${targetLang}". Expected "en" or "th".`);
   }
 
-  if (!model) {
-    throw new Error('Expected a model name after --model.');
-  }
-
   return {
-    dryRun,
+    dryRun: Boolean(values['dry-run']),
     help: false,
     model,
-    overwrite,
+    overwrite: Boolean(values.overwrite),
     sourcePath,
     targetLang,
   };
 }
 
-async function requestTranslation({ apiKey, apiUrl, input, instructions, model, timeoutMs }) {
-  const requestBody = buildNimChatPayload({
-    model,
-    instructions,
-    input,
-  });
+function resolveApiBaseUrl(apiUrl) {
+  const parsed = new URL(apiUrl);
+  parsed.pathname = parsed.pathname.replace(/\/chat\/completions\/?$/, '') || '/';
+  return parsed.toString().replace(/\/$/, '');
+}
 
-  const response = await requestJson({
-    body: JSON.stringify(requestBody),
-    headers: buildRequestHeaders(apiKey),
-    method: 'POST',
-    timeoutMs,
-    url: apiUrl,
-  });
-
-  if (response.statusCode < 200 || response.statusCode >= 300) {
-    const message =
-      typeof response.payload.error?.message === 'string'
-        ? response.payload.error.message
-        : `NVIDIA NIM API request failed with status ${response.statusCode}.`;
-    throw new Error(message);
+async function collectStreamContent(stream, onProgress) {
+  let content = '';
+  for await (const chunk of stream) {
+    const delta = chunk?.choices?.[0]?.delta?.content ?? chunk?.choices?.[0]?.message?.content;
+    if (typeof delta === 'string' && delta.length > 0) {
+      content += delta;
+      onProgress?.(content);
+    }
   }
+  return content;
+}
 
-  return parseNimChatCompletion(response.payload);
+async function requestTranslation({ apiKey, apiUrl, input, instructions, model, timeoutMs }) {
+  const client = new OpenAI({
+    apiKey,
+    baseURL: resolveApiBaseUrl(apiUrl),
+    timeout: timeoutMs,
+    maxRetries: 0,
+  });
+  const stream = await client.chat.completions.create(
+    buildNimChatPayload({ model, instructions, input })
+  );
+  const content = await collectStreamContent(stream, reportStreamingPreview);
+
+  return parseNimChatCompletion({
+    choices: [{ message: { content } }],
+  });
 }
 
 async function fileExists(filePath) {
@@ -230,14 +231,6 @@ function reportProgress(message) {
   console.error(`[translate-blog-post] ${message}`);
 }
 
-function buildRequestHeaders(apiKey) {
-  return {
-    Authorization: `Bearer ${apiKey}`,
-    Accept: 'text/event-stream, application/json',
-    'Content-Type': 'application/json',
-  };
-}
-
 function reportStreamingPreview(content) {
   const preview = formatStreamingPreview(content.slice(-512));
   if (!preview) {
@@ -257,194 +250,6 @@ function resolveTimeoutMs(rawValue) {
   }
 
   return parsed;
-}
-
-async function requestJson({ body, headers, method, timeoutMs, url }) {
-  const requestUrl = new URL(url);
-  const client = requestUrl.protocol === 'http:' ? http : https;
-
-  return new Promise((resolve, reject) => {
-    const request = client.request(
-      requestUrl,
-      {
-        method,
-        headers,
-      },
-      response => {
-        const decoder = new StringDecoder('utf8');
-        const chunks = [];
-        let streamBuffer = '';
-        let streamContent = '';
-        let streamDone = false;
-        let streamHasEvents = false;
-        let streamErrorMessage;
-
-        response.setTimeout(timeoutMs, () => {
-          response.destroy(new Error(`Response timed out after ${timeoutMs}ms`));
-        });
-        response.on('data', chunk => {
-          const bufferChunk = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-          if (!streamHasEvents) {
-            chunks.push(bufferChunk);
-          }
-          streamBuffer += decoder.write(bufferChunk);
-          const processed = consumeEventStreamBuffer(streamBuffer, {
-            onChunk(content) {
-              streamContent += content;
-              reportStreamingPreview(streamContent);
-            },
-            onDone() {
-              streamDone = true;
-            },
-            onError(message) {
-              streamErrorMessage = message;
-            },
-            onEvent() {
-              streamHasEvents = true;
-              chunks.length = 0;
-            },
-          });
-          streamBuffer = processed.remainder;
-        });
-        response.on('error', reject);
-        response.on('end', () => {
-          streamBuffer += decoder.end();
-          if (streamErrorMessage) {
-            reject(new Error(streamErrorMessage));
-            return;
-          }
-          if (
-            streamBuffer.trim().length > 0 &&
-            (streamHasEvents || streamBuffer.includes('data:'))
-          ) {
-            const processed = consumeEventStreamBuffer(`${streamBuffer}\n\n`, {
-              onChunk(content) {
-                streamContent += content;
-              },
-              onDone() {
-                streamDone = true;
-              },
-              onError(message) {
-                streamErrorMessage = message;
-              },
-              onEvent() {
-                streamHasEvents = true;
-              },
-            });
-            streamBuffer = processed.remainder;
-          }
-          if (streamErrorMessage) {
-            reject(new Error(streamErrorMessage));
-            return;
-          }
-          if (streamHasEvents || streamDone || streamContent.length > 0) {
-            resolve({
-              payload: {
-                choices: [
-                  {
-                    message: {
-                      content: streamContent,
-                    },
-                  },
-                ],
-              },
-              statusCode: response.statusCode ?? 0,
-            });
-            return;
-          }
-
-          const responseText = Buffer.concat(chunks).toString('utf8');
-          let payload;
-          try {
-            payload = parseJsonResponseBody(responseText, response.statusCode ?? 0);
-          } catch (error) {
-            reject(error);
-            return;
-          }
-
-          resolve({
-            payload,
-            statusCode: response.statusCode ?? 0,
-          });
-        });
-      }
-    );
-
-    request.setTimeout(timeoutMs, () => {
-      request.destroy(new Error(`Request timed out after ${timeoutMs}ms`));
-    });
-    request.on('error', reject);
-    request.write(body);
-    request.end();
-  });
-}
-
-function consumeEventStreamBuffer(buffer, handlers) {
-  let remainder = buffer;
-
-  while (true) {
-    const boundaryIndex = findEventBoundary(remainder);
-    if (boundaryIndex === -1) {
-      return { remainder };
-    }
-
-    const eventBlock = remainder.slice(0, boundaryIndex);
-    remainder = remainder.slice(boundaryIndex).replace(/^\r?\n\r?\n/, '');
-    consumeEventBlock(eventBlock, handlers);
-  }
-}
-
-function consumeEventBlock(eventBlock, handlers) {
-  const lines = eventBlock.split(/\r?\n/);
-  const dataLines = [];
-
-  for (const line of lines) {
-    if (!line.startsWith('data:')) {
-      continue;
-    }
-    dataLines.push(line.slice('data:'.length).trimStart());
-  }
-
-  if (dataLines.length === 0) {
-    return;
-  }
-
-  handlers.onEvent();
-  const data = dataLines.join('\n');
-  if (data === '[DONE]') {
-    handlers.onDone();
-    return;
-  }
-
-  let payload;
-  try {
-    payload = JSON.parse(data);
-  } catch (error) {
-    const snippet = data.replace(/\s+/g, ' ').trim().slice(0, 120);
-    const reason = error instanceof Error ? error.message : String(error);
-    reportProgress(`Ignored malformed SSE event (${reason}): ${snippet}`);
-    return;
-  }
-
-  const errorMessage = payload?.error?.message;
-  if (typeof errorMessage === 'string' && errorMessage.length > 0) {
-    handlers.onError(errorMessage);
-    return;
-  }
-
-  const choice = payload?.choices?.[0];
-  const content = choice?.delta?.content ?? choice?.message?.content;
-  if (typeof content === 'string' && content.length > 0) {
-    handlers.onChunk(content);
-  }
-}
-
-function findEventBoundary(buffer) {
-  const unixBoundary = buffer.indexOf('\n\n');
-  const windowsBoundary = buffer.indexOf('\r\n\r\n');
-  if (unixBoundary === -1) return windowsBoundary;
-  if (windowsBoundary === -1) return unixBoundary;
-  return Math.min(unixBoundary, windowsBoundary);
 }
 
 function printDryRun({ plan, sourceChanged, targetMdx }) {
@@ -487,32 +292,14 @@ Behavior:
 }
 
 export const __testOnly = {
-  buildRequestHeaders,
-  consumeEventStreamBuffer,
+  collectStreamContent,
   formatError,
   formatStreamingPreview,
   getExistingTargetBehavior,
-  parseEventStreamPayload,
   parseArgs,
-  parseJsonResponseBody,
+  resolveApiBaseUrl,
   resolveTimeoutMs,
 };
-
-function parseJsonResponseBody(responseText, statusCode) {
-  if (responseText.length === 0) {
-    return {};
-  }
-  try {
-    return JSON.parse(responseText);
-  } catch (error) {
-    const snippet = responseText.replace(/\s+/g, ' ').trim().slice(0, 200);
-    const reason = error instanceof Error ? error.message : String(error);
-    throw new Error(
-      `Failed to parse API response (status ${statusCode}): ${reason}${snippet ? ` — body: ${snippet}` : ''}`,
-      { cause: error }
-    );
-  }
-}
 
 if (process.argv[1] && path.resolve(process.argv[1]) === SCRIPT_PATH) {
   main().catch(error => {
@@ -554,36 +341,6 @@ function formatErrorCause(cause) {
   }
 
   return String(cause);
-}
-
-function parseEventStreamPayload(responseText) {
-  let content = '';
-  let errorMessage;
-
-  consumeEventStreamBuffer(responseText, {
-    onChunk(chunk) {
-      content += chunk;
-    },
-    onDone() {},
-    onError(message) {
-      errorMessage = message;
-    },
-    onEvent() {},
-  });
-
-  if (errorMessage) {
-    throw new Error(errorMessage);
-  }
-
-  return {
-    choices: [
-      {
-        message: {
-          content,
-        },
-      },
-    ],
-  };
 }
 
 function formatStreamingPreview(content) {

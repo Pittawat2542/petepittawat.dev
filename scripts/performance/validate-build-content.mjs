@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { SaxesParser } from 'saxes';
-import sanitizeHtml from 'sanitize-html';
+import { parse } from 'node-html-parser';
 
 const contentNamespace = 'http://purl.org/rss/1.0/modules/content/';
 const archiveRoutes = { project: 'projects', publication: 'publications', talk: 'talks' };
@@ -16,19 +16,19 @@ function validateRssItem({ link, content }, site) {
     /<(?:Figure|Callout|Latex)\b|^import .+ from ['"]/m,
     `Raw MDX in ${link}`
   );
+  const doc = parse(content);
+  assert.equal(doc.querySelectorAll('script, style').length, 0, `Unsafe RSS markup in ${link}`);
+  for (const img of doc.querySelectorAll('img')) {
+    assert(/^https?:\/\//.test(img.getAttribute('src') ?? ''), `Invalid image in ${link}`);
+  }
   let linksToOriginal = false;
-  const text = sanitizeHtml(content, {
-    allowedTags: [],
-    onOpenTag(tag, { href, src }) {
-      assert(!['script', 'style'].includes(tag), `Unsafe RSS markup in ${link}`);
-      if (tag === 'img') assert(/^https?:\/\//.test(src), `Invalid image in ${link}`);
-      if (tag === 'a' && href) {
-        assert(/^(?:https?:\/\/|mailto:|tel:)/.test(href), `Invalid anchor in ${link}`);
-        if (href === link) linksToOriginal = true;
-      }
-    },
-  });
-  assert(text.trim(), `Empty RSS article for ${link}`);
+  for (const anchor of doc.querySelectorAll('a[href]')) {
+    const href = anchor.getAttribute('href');
+    if (!href) continue;
+    assert(/^(?:https?:\/\/|mailto:|tel:)/.test(href), `Invalid anchor in ${link}`);
+    if (href === link) linksToOriginal = true;
+  }
+  assert(doc.textContent.trim(), `Empty RSS article for ${link}`);
   if (new URL(link).origin !== new URL(site).origin)
     assert(linksToOriginal, `Missing original link in external RSS excerpt for ${link}`);
 }
@@ -80,7 +80,12 @@ export function validateSearchAnchors(items, routeHtml) {
   const idsByRoute = new Map(
     [...routeHtml].map(([route, html]) => [
       route,
-      new Set([...html.matchAll(/<[^>]+\sid="([^"]+)"/g)].map(match => match[1])),
+      new Set(
+        parse(html)
+          .querySelectorAll('[id]')
+          .map(el => el.getAttribute('id'))
+          .filter(Boolean)
+      ),
     ])
   );
   const origin = 'https://local.invalid';

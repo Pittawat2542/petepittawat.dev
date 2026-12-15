@@ -1,7 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import sanitizeHtml from 'sanitize-html';
+import { parse } from 'node-html-parser';
 import { SITE_CONFIG } from '../../src/lib/constants.ts';
 
 function safeDecode(value, context) {
@@ -27,21 +27,25 @@ export async function checkInternalLinks(root, drafts = new Set()) {
     const ids = new Set();
     if (!details) routes.set(url, ids);
     const text = await readFile(join(root, file), 'utf8');
-    sanitizeHtml(details ? JSON.parse(text) : text, {
-      onOpenTag(tag, attrs) {
-        if (attrs.id) {
-          assert(!ids.has(attrs.id), url + ' duplicate id ' + attrs.id);
-          ids.add(attrs.id);
-        }
-        for (const name of ['href', 'src', 'data-locale-url', 'data-details-src']) {
-          const val = attrs[name]?.trim();
-          if (val) refs.push([url, val]);
-        }
-        if (tag === 'meta' && attrs.property === 'og:image' && attrs.content?.trim()) {
-          refs.push([url, attrs.content.trim()]);
-        }
-      },
-    });
+    const doc = parse(details ? JSON.parse(text) : text);
+    for (const el of doc.querySelectorAll('[id]')) {
+      const id = el.getAttribute('id');
+      if (!id) continue;
+      assert(!ids.has(id), url + ' duplicate id ' + id);
+      ids.add(id);
+    }
+    for (const el of doc.querySelectorAll(
+      '[href], [src], [data-locale-url], [data-details-src], meta[property="og:image"][content]'
+    )) {
+      for (const name of ['href', 'src', 'data-locale-url', 'data-details-src']) {
+        const val = el.getAttribute(name)?.trim();
+        if (val) refs.push([url, val]);
+      }
+      if (el.rawTagName.toLowerCase() === 'meta' && el.getAttribute('property') === 'og:image') {
+        const content = el.getAttribute('content')?.trim();
+        if (content) refs.push([url, content]);
+      }
+    }
   }
   for (const [page, href] of refs) {
     let target;

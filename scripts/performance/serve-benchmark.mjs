@@ -3,15 +3,29 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, join, extname, relative as pathRelative, isAbsolute } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
+import { parseArgs } from 'node:util';
+
 // Local-only diagnostic server. Never included in the deployed site.
 // Usage: node scripts/performance/serve-benchmark.mjs dist 4330 --mobile
-const root = resolve(process.argv[2] ?? 'dist');
-const port = Number(process.argv[3] ?? 4330);
-const mobile = process.argv.includes('--mobile');
-const failFirst = process.argv.includes('--fail-first');
-const reducedMotion = process.argv.includes('--reduced-motion');
-const failModule = process.argv.includes('--fail-module');
-const delayHeader = process.argv.includes('--delay-header');
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    mobile: { type: 'boolean', default: false },
+    'fail-first': { type: 'boolean', default: false },
+    'reduced-motion': { type: 'boolean', default: false },
+    'fail-module': { type: 'boolean', default: false },
+    'delay-header': { type: 'boolean', default: false },
+  },
+});
+const root = resolve(positionals[0] ?? 'dist');
+const port = Number(positionals[1] ?? 4330);
+const {
+  mobile,
+  'fail-first': failFirst,
+  'reduced-motion': reducedMotion,
+  'fail-module': failModule,
+  'delay-header': delayHeader,
+} = values;
 const attempts = new Map();
 let searchRecovered = false;
 const types = {

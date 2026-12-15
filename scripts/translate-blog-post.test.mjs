@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { StringDecoder } from 'node:string_decoder';
 import test from 'node:test';
 
 import { __testOnly } from './translate-blog-post.mjs';
@@ -30,37 +29,33 @@ test('parseArgs rejects unknown flags and missing --model values', () => {
   );
 });
 
-test('streaming SSE decoder preserves multi-byte Thai UTF-8 split across chunks', () => {
-  const sseText = 'data: {"choices":[{"delta":{"content":"สวัสดีโลก"}}]}\n\n' + 'data: [DONE]\n\n';
-  const raw = Buffer.from(sseText, 'utf8');
-  const decoder = new StringDecoder('utf8');
-  let buffer = '';
-  let content = '';
-  // Split right inside the 3-byte UTF-8 Thai character boundary.
-  for (const offset of [0, 38, 40, raw.length]) {
-    const start = offset === 0 ? 0 : offset === 38 ? 0 : offset === 40 ? 38 : 40;
-    if (offset === 0) continue;
-    buffer += decoder.write(raw.subarray(start, offset));
-    const processed = __testOnly.consumeEventStreamBuffer(buffer, {
-      onChunk(chunk) {
-        content += chunk;
-      },
-      onDone() {},
-      onError() {},
-      onEvent() {},
-    });
-    buffer = processed.remainder;
-  }
-  assert.equal(buffer + decoder.end(), '');
-  assert.equal(content, 'สวัสดีโลก');
+test('resolveApiBaseUrl strips chat completions suffix and preserves base URLs', () => {
+  assert.equal(
+    __testOnly.resolveApiBaseUrl('https://integrate.api.nvidia.com/v1/chat/completions'),
+    'https://integrate.api.nvidia.com/v1'
+  );
+  assert.equal(
+    __testOnly.resolveApiBaseUrl('https://integrate.api.nvidia.com/v1/chat/completions/'),
+    'https://integrate.api.nvidia.com/v1'
+  );
+  assert.equal(
+    __testOnly.resolveApiBaseUrl('https://integrate.api.nvidia.com/v1/'),
+    'https://integrate.api.nvidia.com/v1'
+  );
 });
 
-test('parseJsonResponseBody surfaces non-JSON error responses instead of silently returning {}', () => {
-  assert.throws(
-    () => __testOnly.parseJsonResponseBody('<html><body>502 Bad Gateway</body></html>', 502),
-    /Failed to parse API response \(status 502\).*502 Bad Gateway/
+test('collectStreamContent accumulates delta chunks including Thai text and notifies progress', async () => {
+  async function* mockStream() {
+    yield { choices: [{ delta: { content: 'สวัสดี' } }] };
+    yield { choices: [{ delta: {} }] };
+    yield { choices: [{ delta: { content: 'โลก' } }] };
+  }
+  const progress = [];
+  const content = await __testOnly.collectStreamContent(mockStream(), value =>
+    progress.push(value)
   );
-  assert.deepEqual(__testOnly.parseJsonResponseBody('', 200), {});
+  assert.equal(content, 'สวัสดีโลก');
+  assert.deepEqual(progress, ['สวัสดี', 'สวัสดีโลก']);
 });
 
 test('skips an existing target file by default outside dry-run mode', () => {
@@ -114,29 +109,6 @@ test('rejects invalid timeout values from env', () => {
   assert.throws(() => __testOnly.resolveTimeoutMs('abc'), /NVIDIA_NIM_TIMEOUT_MS/);
 });
 
-test('parses streamed SSE chat completion payloads', () => {
-  const payload = __testOnly.parseEventStreamPayload(
-    [
-      'data: {"choices":[{"delta":{"content":"{\\"title\\":\\"Hello\\","}}]}',
-      '',
-      'data: {"choices":[{"delta":{"content":"\\"excerpt\\":\\"Summary\\",\\"bodyMdx\\":\\"# Heading\\\\n\\\\nBody\\"}"}}]}',
-      '',
-      'data: [DONE]',
-      '',
-    ].join('\n')
-  );
-
-  assert.deepEqual(payload, {
-    choices: [
-      {
-        message: {
-          content: '{"title":"Hello","excerpt":"Summary","bodyMdx":"# Heading\\n\\nBody"}',
-        },
-      },
-    ],
-  });
-});
-
 test('formats a readable streaming preview tail', () => {
   const preview = __testOnly.formatStreamingPreview(
     'Prefix words that should fall off once the preview is truncated.\n' +
@@ -144,14 +116,4 @@ test('formats a readable streaming preview tail', () => {
   );
 
   assert.equal(preview, '...Second line Third line with extra words for preview visibility.');
-});
-
-test('builds streaming-friendly request headers', () => {
-  const headers = __testOnly.buildRequestHeaders('test-key');
-
-  assert.deepEqual(headers, {
-    Authorization: 'Bearer test-key',
-    Accept: 'text/event-stream, application/json',
-    'Content-Type': 'application/json',
-  });
 });

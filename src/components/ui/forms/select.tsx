@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from '../../../lib/utils';
+import { autoUpdate, computePosition, flip, offset, shift, size } from '@floating-ui/dom';
 import { Slot } from '@radix-ui/react-slot';
 import { useChoiceNavigation } from './useChoiceNavigation';
 
@@ -139,48 +140,42 @@ function usePanel(open: boolean) {
     const anchor = root.current;
     const menu = panel.current;
     if (!open || !anchor || !menu) return;
-    function position() {
-      if (!anchor || !menu) return;
-      const rect = anchor.getBoundingClientRect();
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-      const menuHeight = menu.scrollHeight;
-      const width = Math.min(Math.max(220, rect.width), viewportWidth - 16);
-      const left = Math.max(8, Math.min(rect.left, viewportWidth - width - 8));
-      const below = viewportHeight - rect.bottom - 12;
-      const above = rect.top - 12;
-      const up = below < Math.min(300, menuHeight) && above > below;
-      menu.style.setProperty(
-        '--panel-height',
-        Math.min(368, Math.max(0, up ? above : below)) + 'px'
-      );
-      Object.assign(menu.style, {
-        width: width + 'px',
-        left: left + 'px',
-        transformOrigin: rect.left + rect.width / 2 - left + 'px ' + (up ? 'bottom' : 'top'),
-        top: up ? 'auto' : rect.bottom + 5 + 'px',
-        bottom: up ? viewportHeight - rect.top + 5 + 'px' : 'auto',
-      });
-    }
-    let frame = 0;
-    const schedule = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          position();
+    let active = true;
+    const update = () => {
+      void computePosition(anchor, menu, {
+        placement: 'bottom-start',
+        strategy: 'fixed',
+        middleware: [
+          offset(5),
+          flip({ padding: 12, fallbackPlacements: ['top-start'], fallbackStrategy: 'bestFit' }),
+          shift({ padding: 8 }),
+          size({
+            padding: 12,
+            apply({ rects, availableHeight, elements }) {
+              const width = Math.min(Math.max(220, rects.reference.width), window.innerWidth - 16);
+              elements.floating.style.width = `${width}px`;
+              elements.floating.style.setProperty(
+                '--panel-height',
+                `${Math.min(368, Math.max(0, availableHeight))}px`
+              );
+            },
+          }),
+        ],
+      }).then(({ x, y, placement }) => {
+        if (!active) return;
+        const rect = anchor.getBoundingClientRect();
+        Object.assign(menu.style, {
+          left: `${x}px`,
+          top: `${y}px`,
+          bottom: 'auto',
+          transformOrigin: `${rect.left + rect.width / 2 - x}px ${placement.startsWith('top') ? 'bottom' : 'top'}`,
         });
-      }
+      });
     };
-    position();
-    const resize = new ResizeObserver(schedule);
-    resize.observe(anchor);
-    window.addEventListener('resize', schedule);
-    window.addEventListener('scroll', schedule, { capture: true, passive: true });
+    const cleanup = autoUpdate(anchor, menu, update);
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      resize.disconnect();
-      window.removeEventListener('resize', schedule);
-      window.removeEventListener('scroll', schedule, { capture: true });
+      active = false;
+      cleanup();
     };
   }, [open]);
   return { root, panel };
