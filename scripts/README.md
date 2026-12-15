@@ -9,7 +9,7 @@ cards, and blog sharing images, then validates their dimensions. It also runs be
 each build. All derivatives are 1200×630, with orientation corrected and colors
 converted to sRGB. See [Sharp's resize documentation](https://sharp.pixelplumbing.com/api-resize/).
 
-- `generate-site-cover.ts` exports `public/visual/site/home-cover.png` to the
+- `generate-site-cover.ts` renders `public/visual/site/home-cover.png` and exports the
   default sharing image, `public/home-og-image.jpeg`, using quality 94 and 4:4:4
   chroma sampling to preserve typography and colored edges.
 - `generate-card-visuals.ts` composes SVG cards for projects,
@@ -87,25 +87,10 @@ settings change. To explicitly re-export an archive later, pass `--refresh` to
 
 ### Refresh the site cover
 
-```bash
-# Print the art direction and exact copy, using current site metadata
-pnpm prompt:site-cover
-
-# After replacing the source PNG, export the production image
-pnpm generate:site-cover
-```
-
-Use the printed prompt with the built-in image generation tool, supplying
-the [Browline icon](../docs/brand/pete-icon.svg) as the brand reference. Review spelling,
-thumbnail legibility, safe margins, and composition before saving the selected
-image to `public/visual/site/home-cover.png`. Prefer a source at least 1200×630
-in a 1.905:1 aspect ratio; the prompt requests 2400×1260 when available. Save the
-actual prompt beside it as `home-cover.prompt.txt` for future revisions. The
-current cover was generated using the built-in tool, with the original blue logo
-beside the site wordmark, the theme “Research. Build. Understand.”, and a glass
-orbital sculpture on a midnight navy backdrop.
-Builds export the approved artwork locally. The source logo referenced by the
-historical cover prompt is available in Git at `5e544a9:src/assets/images/logo.png`.
+Run `pnpm generate:site-cover` to regenerate the English homepage preview.
+The renderer embeds the local Anuphan and Noto Serif fonts in `src/assets/og/home.svg`
+before rendering in offline Chromium. The `shade` rectangle darkens only the scene.
+The Thai homepage uses `src/assets/og/th.svg` and the regular page generator.
 
 ### Audit blog covers
 

@@ -375,3 +375,7 @@ Let the astronaut walk across the lunar surface, leaving footprints as the terra
 Approved on 14 December 2026. Use the expedition badge wall on Publications. Center the heading inside the wall. Keep the shape legend at bottom left and Reset angles at bottom right. Use round patches for conferences and workshops and octagons for journals. Repeat a venue’s motif across years, with the year on each badge. Order by newest year and latest review cycle or event month, followed by year-only entries.
 
 Stack ACL ARR months within each year. Reveal them on hover, focus or tap. Keep reviewer patches still under a passing shadow and reserve silver reflections for area chairs. Drag sideways or use the arrow keys to turn each badge around its vertical axis. Respect reduced motion.
+
+## 47 · Homepage sharing image
+
+Approved on 15 December 2026. Use Neural Sky with the processor constellation for the English homepage. Place the neural network and processor above the observatory landscape. Apply a 35% navy (#010519) overlay to the scene, keeping the centered Browline icon, wordmark, tagline and author above it.
