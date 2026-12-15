@@ -11,3 +11,5 @@ export const SITE_CONFIG = {
     'Researcher-builder working on language models, reasoning, evaluation, and AI systems. Writing, projects, publications, and talks by Pittawat Taveekitworachai.',
   author: 'Pittawat Taveekitworachai',
 } as const;
+
+export const BLOG_FRAGMENT_DIR = 'listing-assets/blog';

@@ -82,21 +82,24 @@ export function generateBlogPostSchema({
 }
 
 export function computeBlogPostMetadata({
-  slug,
+  routeSlug,
   lang = 'en',
+  ogImagePath,
   site,
   twitterHandle,
 }: {
-  slug?: string | undefined;
+  routeSlug?: string | undefined;
   lang?: BlogTranslationLocale | undefined;
+  ogImagePath?: string | undefined;
   site?: URL | undefined;
   twitterHandle?: string | undefined;
 }) {
-  const authorUrl = site ? new URL('/about', site).href : '/about';
-  const blogPostPath = slug ? getBlogPostPath({ data: { slug, lang } }) : '/';
-  const canonicalUrl = slug ? (site ? new URL(blogPostPath, site).href : blogPostPath) : '/';
+  const authorUrl = site ? new URL('/about/', site).href : '/about/';
+  const blogPostPath = routeSlug ? getBlogPostPath({ data: { slug: routeSlug, lang } }) : '/';
+  const canonicalUrl = routeSlug ? (site ? new URL(blogPostPath, site).href : blogPostPath) : '/';
 
-  const src = slug ? getBlogOgImagePath({ lang, routeSlug: slug }) : '/home-og-image.jpeg';
+  const src =
+    ogImagePath ?? (routeSlug ? getBlogOgImagePath({ lang, routeSlug }) : '/home-og-image.jpeg');
   const imageUrl = site ? new URL(src, site).href : src;
 
   return { canonicalUrl, imageUrl, authorUrl, authorSameAs: getAuthorProfiles(twitterHandle) };

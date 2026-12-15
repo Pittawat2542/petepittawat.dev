@@ -1,5 +1,3 @@
-import type { BlogPost } from '@/lib/content';
-
 export interface SeriesPost {
   id: string;
   data: {
@@ -11,7 +9,7 @@ export interface SeriesPost {
     lang?: string | undefined;
   };
 }
-export interface SeriesInfo<T = BlogPost> {
+export interface SeriesInfo<T = SeriesPost> {
   slug: string;
   title: string;
   description: string;
@@ -19,7 +17,7 @@ export interface SeriesInfo<T = BlogPost> {
   totalParts: number;
   updated: Date;
 }
-export interface SeriesNavigation<T = BlogPost> {
+export interface SeriesNavigation<T = SeriesPost> {
   current: T;
   series: SeriesInfo<T>;
   previousPost: T | undefined;
@@ -55,14 +53,6 @@ export function getAllSeries<T extends SeriesPost>(posts: readonly T[]): SeriesI
 }
 
 /**
- * Get series information for a specific series slug
- */
-export function getSeriesBySlug(posts: BlogPost[], seriesSlug: string): SeriesInfo | null {
-  const allSeries = getAllSeries(posts);
-  return allSeries.find(s => s.slug === seriesSlug) ?? null;
-}
-
-/**
  * Get series navigation information for a specific post
  */
 export function getSeriesNavigation<T extends SeriesPost>(
@@ -95,28 +85,4 @@ export function getSeriesNavigation<T extends SeriesPost>(
     previousPost,
     nextPost,
   };
-}
-
-/**
- * Get the current part number of a post within its series
- */
-export function getPostPartNumber(posts: BlogPost[], post: BlogPost): number | null {
-  const nav = getSeriesNavigation(posts, post);
-  return nav ? nav.series.posts.findIndex(p => p.id === post.id) + 1 : null;
-}
-/**
- * Check if a post belongs to a series
- */
-export function isPartOfSeries(post: BlogPost): boolean {
-  return !!(post.data.seriesSlug && post.data.seriesTitle);
-}
-
-/**
- * Get series progress as a percentage (0-100)
- */
-export function getSeriesProgress(series: SeriesInfo, currentPost: BlogPost): number {
-  const currentIndex = series.posts.findIndex(post => post.id === currentPost.id);
-  if (currentIndex === -1) return 0;
-
-  return Math.round(((currentIndex + 1) / series.totalParts) * 100);
 }

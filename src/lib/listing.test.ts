@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   archiveTopics,
   filterLabel,
+  formatResultCount,
   buildSeriesIndex,
   listingOptions,
   listingHashTarget,
@@ -170,11 +171,13 @@ test('topic search and expansion include topics beyond the first seven', () => {
   }));
   const state = readListingState(new URL('https://example.org/'));
   assert.equal(archiveTopics(many, state, 2).topics.length, 7);
-  assert.equal(archiveTopics(many, state, 2, '', true).topics.length, 12);
-  assert.deepEqual(archiveTopics(many, state, 2, ' tOpIc 11 ').topics, [
+  assert.equal(archiveTopics(many, state, 2, { expanded: true }).topics.length, 12);
+  assert.deepEqual(archiveTopics(many, state, 2, { query: ' tOpIc 11 ' }).topics, [
     { tag: 'Topic 11', count: 1 },
   ]);
-  assert.deepEqual(archiveTopics(many, state, 2, 'missing').topics, []);
+  assert.deepEqual(archiveTopics(many, state, 2, { query: 'missing' }).topics, []);
+  assert.equal(formatResultCount(1, 'blog'), '1 post');
+  assert.equal(formatResultCount(2, 'projects'), '2 projects');
 });
 
 test('year choices match any selected year and intersect with topics and type', () => {

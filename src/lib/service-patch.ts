@@ -1,4 +1,5 @@
 import { months, type ServiceEntry } from './academic-service.ts';
+import { escapeXml } from './article-diagram.ts';
 const cream = '#fff1cf';
 const repeat = (n: number, fn: (i: number) => string) =>
   Array.from({ length: n }, (_, i) => fn(i)).join('');
@@ -116,22 +117,32 @@ function weaveShadow(id: string, outline: string) {
         </g></g>`;
 }
 // SVG markup is generated at build time. Only fixed artwork and validated labels enter the template.
-export function servicePatch(entry: ServiceEntry, year: number, index: number, cycleIndex: number) {
-  const { journal, role, badge } = entry;
+export function servicePatch(
+  entry: ServiceEntry,
+  year: number,
+  index: number,
+  cycleIndex: number,
+  referenceYear = new Date().getUTCFullYear()
+) {
+  const { journal, roles, badge } = entry;
   const id = 'service-' + index + '-' + cycleIndex + '-';
-  const label = Object.hasOwn(art, badge) ? badge : 'Service';
-  const [thread, horizon, scene] = art[label] ?? [
+  const label = escapeXml(badge || 'Service');
+  const [thread, horizon, scene] = (Object.hasOwn(art, badge) ? art[badge] : undefined) ?? [
     '#94cbff',
     '#4573df',
     '<path d="M80 42L90 71L116 80L90 89L80 118L70 89L44 80L70 71Z"/>',
   ];
   const month = months.find(m => m === entry.cycles[cycleIndex]);
-  const foil = role.split(' · ').includes('Area chair');
-  const title = foil ? 'AREA CHAIR' : role === 'Reviewer' ? 'REVIEWER' : 'SERVICE';
+  const foil = roles.includes('Area chair');
+  const title = foil
+    ? 'AREA CHAIR'
+    : roles.length === 1 && roles[0] === 'Reviewer'
+      ? 'REVIEWER'
+      : 'SERVICE';
   const outline = journal
     ? 'M35 6H125L154 35V125L125 154H35L6 125V35Z'
     : 'M80 3a77 77 0 1 1 0 154a77 77 0 1 1 0 -154Z';
-  const hue = (2026 - year) * 21 + (month ? (months.indexOf(month) - 6) * 7 : 0);
+  const hue = (referenceYear - year) * 21 + (month ? (months.indexOf(month) - 6) * 7 : 0);
   const date = month ? month.slice(0, 3).toUpperCase() + ' · ' + year : year;
   const depth = foil ? 3 : 1.5;
   const uid = id + 'back';

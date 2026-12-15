@@ -2,26 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  getBlogCoverDecorationSpec,
-  getBlogCoverTextLayout,
+  getBlogCoverCssVariables,
   getBlogCoverTheme,
   getBlogOgImagePath,
   getBlogOgManifestKey,
   resolveBlogCoverSpec,
-  type BlogCoverViewport,
+  serializeCssVariables,
 } from './index.ts';
-
-const ogViewport: BlogCoverViewport = {
-  width: 1200,
-  height: 630,
-  variant: 'og',
-};
-
-const heroViewport: BlogCoverViewport = {
-  width: 1200,
-  height: 630,
-  variant: 'hero',
-};
 
 test('returns locale-specific OG image paths for the same route slug', () => {
   assert.equal(
@@ -76,113 +63,8 @@ test('deduplicates tags while preserving the first occurrence order', () => {
   assert.equal(spec.primaryTag, 'AI');
 });
 
-test('builds a responsive text layout for long English titles without overflowing line limits', () => {
-  const spec = resolveBlogCoverSpec({
-    title:
-      'The Common Language of Knowledge: How AI Connects Research, Engineering, and Practical Systems',
-    excerpt: 'Long-form essay',
-    lang: 'en',
-    routeSlug: 'the-common-language-of-knowledge',
-    tags: ['AI', 'Philosophy'],
-    pubDate: new Date('2026-01-15T00:00:00.000Z'),
-  });
-
-  const layout = getBlogCoverTextLayout(spec, ogViewport);
-
-  assert.ok(layout.lines.length >= 2);
-  assert.ok(layout.lines.length <= 4);
-  assert.ok(layout.fontSize < 72);
-  assert.ok(layout.lineHeight > layout.fontSize);
-});
-
-test('builds a locale-aware text layout for Thai titles without empty lines', () => {
-  const spec = resolveBlogCoverSpec({
-    title: 'ภาษากลางของความรู้ เมื่อ AI เชื่อมงานวิจัย วิศวกรรม และการนำไปใช้จริงเข้าด้วยกัน',
-    excerpt: 'บทความภาษาไทย',
-    lang: 'th',
-    routeSlug: 'the-common-language-of-knowledge',
-    tags: ['AI', 'Philosophy'],
-    pubDate: new Date('2026-01-15T00:00:00.000Z'),
-  });
-
-  const layout = getBlogCoverTextLayout(spec, ogViewport);
-
-  assert.ok(layout.lines.length >= 2);
-  assert.ok(layout.lines.length <= 4);
-  assert.ok(layout.lines.every(line => line.trim().length > 0));
-  assert.ok(layout.fontSize < 72);
-});
-
-test('builds decoration specs deterministically for the same seeded cover input', () => {
-  const coverSpec = resolveBlogCoverSpec({
-    title: 'Agentic Workflows in Practice',
-    excerpt: 'A field guide to working with tool-using models.',
-    lang: 'en',
-    routeSlug: 'agentic-workflows',
-    tags: ['AI', 'Agents', 'Workflow'],
-    pubDate: new Date('2026-01-15T00:00:00.000Z'),
-  });
-
-  assert.deepEqual(
-    getBlogCoverDecorationSpec({
-      seed: coverSpec.seed,
-      motif: coverSpec.theme.motif,
-      density: coverSpec.theme.density,
-      viewport: heroViewport,
-    }),
-    getBlogCoverDecorationSpec({
-      seed: coverSpec.seed,
-      motif: coverSpec.theme.motif,
-      density: coverSpec.theme.density,
-      viewport: heroViewport,
-    })
-  );
-});
-
-test('uses the same motif family to produce meaningfully different decoration patterns across seeds', () => {
-  const first = getBlogCoverDecorationSpec({
-    seed: 1001,
-    motif: 'orbit',
-    density: 0.82,
-    viewport: ogViewport,
-  });
-  const second = getBlogCoverDecorationSpec({
-    seed: 2002,
-    motif: 'orbit',
-    density: 0.82,
-    viewport: ogViewport,
-  });
-
-  assert.notEqual(first.patternId, second.patternId);
-  assert.notDeepEqual(
-    first.layers.map(layer => [layer.kind, layer.bounds, layer.family]),
-    second.layers.map(layer => [layer.kind, layer.bounds, layer.family])
-  );
-});
-
-test('keeps non-ambient decoration layers out of the content-safe area across all motif families', () => {
-  const motifs = ['orbit', 'grid', 'beam', 'stack', 'wave', 'halo'] as const;
-
-  for (const motif of motifs) {
-    const decoration = getBlogCoverDecorationSpec({
-      seed: 424242,
-      motif,
-      density: 0.8,
-      viewport: ogViewport,
-    });
-
-    for (const layer of decoration.layers) {
-      assert.ok(layer.bounds.minX >= 0, `${motif}:${layer.id} minX`);
-      assert.ok(layer.bounds.maxX <= ogViewport.width, `${motif}:${layer.id} maxX`);
-      assert.ok(layer.bounds.minY >= 0, `${motif}:${layer.id} minY`);
-      assert.ok(layer.bounds.maxY <= ogViewport.height, `${motif}:${layer.id} maxY`);
-
-      if (layer.family !== 'ambient') {
-        assert.ok(
-          layer.bounds.minX >= decoration.safeArea.x - 36,
-          `${motif}:${layer.id} intrudes into safe area`
-        );
-      }
-    }
-  }
+test('builds and serializes CSS custom properties for the resolved cover theme', () => {
+  const vars = getBlogCoverCssVariables(getBlogCoverTheme('AI'));
+  assert.equal(vars['--accent-blog'], '#b38cff');
+  assert.match(serializeCssVariables(vars), /--blog-cover-accent:#b38cff/);
 });

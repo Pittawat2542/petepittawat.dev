@@ -1,0 +1,9 @@
+---
+import { buildBlogListing } from '@/lib/listing-build';
+import BlogResults from '@/components/listing/BlogResults.astro';
+
+export const partial = true;
+const entries = await buildBlogListing('th');
+---
+
+<BlogResults entries={entries} />

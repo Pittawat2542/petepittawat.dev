@@ -1,5 +1,12 @@
 import { blogFamily, blogTemplates } from './blog-templates.ts';
-import type { CardVisualCollection, CardVisualMode, CardVisualSpec } from './index.ts';
+import type {
+  CardShapeName,
+  CardVisualCollection,
+  CardVisualMode,
+  CardVisualSpec,
+  Placement,
+  Template,
+} from './types.ts';
 
 // Background, two gradient pairs, and a contrasting highlight.
 const palettes = [
@@ -18,7 +25,7 @@ const palettes = [
 ] as const;
 
 // All silhouettes share a local origin and a nominal radius of 100.
-const shapes = {
+const shapes: Record<CardShapeName, string> = {
   tile: 'M-64 -96H64Q96 -96 96 -64V64Q96 96 64 96H-64Q-96 96 -96 64V-64Q-96 -96 -64 -96Z',
   hex: 'M-52 -90H52L104 0L52 90H-52L-104 0Z',
   elbow: 'M-96 -96H-18V18H96V96H-96Z',
@@ -39,23 +46,6 @@ const shapes = {
   wave: 'M-110 -60Q-55 -126 0 -60T110 -60V60Q55 126 0 60T-110 60Z',
   bloom: 'M0 -80A57 57 0 0 1 80 0A57 57 0 0 1 0 80A57 57 0 0 1 -80 0A57 57 0 0 1 0 -80Z',
 };
-
-type Placement = readonly [
-  shape: keyof typeof shapes,
-  x: number,
-  y: number,
-  radius: number,
-  rotation: number,
-];
-export type Template = readonly [
-  name: string,
-  angle: number,
-  stripe: Placement,
-  primary: Placement,
-  secondary: Placement,
-  accent: Placement,
-  satellite: Placement,
-];
 
 // Coordinates are relative to the canvas center. Each row is a complete composition.
 // Changing the order or count reassigns existing cards.

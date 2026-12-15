@@ -2,8 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  getAlternateBlogPost,
-  getBlogExclusiveLocaleLabel,
   getBlogPostLanguageState,
   getBlogPostPath,
   getBlogPostsForLocale,
@@ -79,15 +77,6 @@ test('prefers English for discovery pages while keeping Thai-only posts discover
     getPreferredBlogPosts(grouped, 'en').map(post => post.data.slug),
     ['paired-en', 'thai-only', 'english-only']
   );
-});
-
-test('returns the sibling variant only for actual translation pairs', () => {
-  const grouped = groupBlogPostsByTranslation([pairedEn, pairedTh, thaiOnly, englishOnly]);
-
-  assert.equal(getAlternateBlogPost(pairedEn, grouped)?.data.slug, 'paired-th');
-  assert.equal(getAlternateBlogPost(pairedTh, grouped)?.data.slug, 'paired-en');
-  assert.equal(getAlternateBlogPost(thaiOnly, grouped), undefined);
-  assert.equal(getAlternateBlogPost(englishOnly, grouped), undefined);
 });
 
 test('builds post URLs from the post language only', () => {
@@ -175,9 +164,4 @@ test('describes per-post language availability for paired and single-language po
   assert.equal(thaiOnlyState.availability.th.isCurrent, true);
   assert.equal(thaiOnlyState.availability.en.available, false);
   assert.equal(thaiOnlyState.availability.en.href, undefined);
-});
-
-test('returns concise fallback labels for single-language entries', () => {
-  assert.equal(getBlogExclusiveLocaleLabel('en'), 'English only');
-  assert.equal(getBlogExclusiveLocaleLabel('th'), 'Thai only');
 });

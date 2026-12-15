@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { socialLinks } from './footer-social-links.ts';
+import { socialLinks } from './social-links.ts';
 
-test('every footer social link has an explicit brand icon source', () => {
+test('every social link has an explicit brand icon source', () => {
   assert.ok(socialLinks.length > 0);
 
   for (const link of socialLinks) {
@@ -11,7 +11,7 @@ test('every footer social link has an explicit brand icon source', () => {
   }
 });
 
-test('footer labels match the marks supplied to BrandIcon', () => {
+test('social link labels match the marks supplied to BrandIcon', () => {
   for (const link of socialLinks) {
     assert.equal(link.brandIcon.title, link.label);
   }

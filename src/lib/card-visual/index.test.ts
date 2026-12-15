@@ -131,6 +131,36 @@ test('detects stale or missing manifest entries', () => {
     true
   );
   assert.equal(
+    isCardVisualStale(
+      spec,
+      {
+        [`${key}:light`]: {
+          hash: 'asset-hash',
+          inputHash: 'input-hash',
+          generatedAt: '2026-05-08T00:00:00.000Z',
+        },
+      },
+      true,
+      { key: `${key}:light`, hash: 'asset-hash', inputHash: 'input-hash', mode: 'light' }
+    ),
+    false
+  );
+  assert.equal(
+    isCardVisualStale(
+      spec,
+      {
+        [`${key}:light`]: {
+          hash: 'asset-hash',
+          inputHash: 'old-input-hash',
+          generatedAt: '2026-05-08T00:00:00.000Z',
+        },
+      },
+      true,
+      { key: `${key}:light`, hash: 'asset-hash', inputHash: 'input-hash', mode: 'light' }
+    ),
+    true
+  );
+  assert.equal(
     isCardVisualStale(spec, { [key]: { hash, generatedAt: '2026-05-08T00:00:00.000Z' } }, false),
     true
   );

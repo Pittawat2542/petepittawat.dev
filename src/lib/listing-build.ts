@@ -1,10 +1,12 @@
+import { BLOG_FRAGMENT_DIR } from './constants';
 import { getBlogPosts } from '@/lib/content';
 import { getPreferredBlogPostStates, groupBlogPostsByTranslation } from './blog-translations';
 import { buildSeriesIndex } from './listing';
 import type { ListingItem } from './listing';
 import { slugify } from './slug';
+import type { Locale } from './locale';
 
-export async function buildBlogListing(locale: 'en' | 'th') {
+export async function buildBlogListing(locale: Locale) {
   const all = await getBlogPosts();
   const states = getPreferredBlogPostStates(groupBlogPostsByTranslation(all), locale).sort(
     (a, b) => +b.current.data.pubDate - +a.current.data.pubDate
@@ -33,6 +35,6 @@ export async function buildBlogListing(locale: 'en' | 'th') {
     };
   });
 }
-export function blogFragmentPath(locale: 'en' | 'th') {
-  return `/listing-assets/blog/${locale}/`;
+export function blogFragmentPath(locale: Locale) {
+  return `/${BLOG_FRAGMENT_DIR}/${locale}/`;
 }

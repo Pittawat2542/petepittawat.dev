@@ -6,13 +6,13 @@ import { computeBlogPostMetadata, generateBlogPostSchema } from './blog-post-sch
 test('article author identity uses the public profiles and configured Twitter handle', () => {
   const site = new URL('https://petepittawat.dev');
   const schema = generateBlogPostSchema({
-    ...computeBlogPostMetadata({ site, slug: 'post', twitterHandle: '@example' }),
+    ...computeBlogPostMetadata({ site, routeSlug: 'post', twitterHandle: '@example' }),
     siteUrl: site.href,
     title: 'A post',
     excerpt: 'An excerpt',
     pubDate: new Date('2026-05-03'),
   });
-  assert.equal(schema.author.url, 'https://petepittawat.dev/about');
+  assert.equal(schema.author.url, 'https://petepittawat.dev/about/');
   assert.ok(schema.author.sameAs.includes('https://github.com/Pittawat2542'));
   assert.ok(schema.author.sameAs.includes('https://www.linkedin.com/in/pittawat-tav/'));
   assert.ok(schema.author.sameAs.includes('https://twitter.com/example'));
@@ -21,7 +21,7 @@ test('article author identity uses the public profiles and configured Twitter ha
 
 test('computes locale-specific OG fallback image URLs for English blog posts', () => {
   const metadata = computeBlogPostMetadata({
-    slug: 'agentic-workflows',
+    routeSlug: 'agentic-workflows',
     lang: 'en',
     site: new URL('https://petepittawat.dev'),
   });
@@ -31,7 +31,7 @@ test('computes locale-specific OG fallback image URLs for English blog posts', (
 
 test('computes locale-specific OG fallback image URLs for Thai blog posts', () => {
   const metadata = computeBlogPostMetadata({
-    slug: 'agentic-workflows',
+    routeSlug: 'agentic-workflows',
     lang: 'th',
     site: new URL('https://petepittawat.dev'),
   });

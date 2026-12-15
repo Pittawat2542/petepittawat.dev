@@ -1,13 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-
-const toId = (value: string) =>
-  value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+import { slugify } from './lib/slug';
 
 const parseJsonArray = <T extends Record<string, unknown>>(
   fileContent: string,
@@ -38,7 +32,12 @@ const parseJsonArray = <T extends Record<string, unknown>>(
 };
 
 const hasMatchingSeriesMetadata = (
-  value: { seriesSlug?: string | undefined; seriesTitle?: string | undefined },
+  value: {
+    seriesSlug?: string | undefined;
+    seriesTitle?: string | undefined;
+    seriesOrder?: number | undefined;
+    seriesDescription?: string | undefined;
+  },
   ctx: z.RefinementCtx
 ) => {
   const hasSeriesSlug = Boolean(value.seriesSlug);
@@ -50,6 +49,21 @@ const hasMatchingSeriesMetadata = (
       message: 'seriesSlug and seriesTitle must both be present or both absent.',
       path: hasSeriesSlug ? ['seriesTitle'] : ['seriesSlug'],
     });
+  } else if (!hasSeriesSlug && !hasSeriesTitle) {
+    if (value.seriesOrder !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'seriesOrder requires seriesSlug and seriesTitle.',
+        path: ['seriesOrder'],
+      });
+    }
+    if (value.seriesDescription) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'seriesDescription requires seriesSlug and seriesTitle.',
+        path: ['seriesDescription'],
+      });
+    }
   }
 };
 
@@ -118,10 +132,7 @@ const publicationSchema = z.object({
 });
 
 const projectLinkSchema = z.object({
-  role: z
-    .string()
-    .regex(/^(paper|model|repository)$/)
-    .optional(),
+  role: z.enum(['paper', 'model', 'repository']).optional(),
   label: z.string(),
   href: z.string().min(1),
 });
@@ -136,17 +147,6 @@ const projectSchema = z.object({
   role: z.string().optional(),
   collaborators: z.string().optional(),
   type: z.string().optional(),
-});
-
-const aboutTimelineItemSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-  titleTh: z.string().optional(),
-  descriptionTh: z.string().optional(),
-  startYear: z.number().int(),
-  startMonth: z.number().int().min(1).max(12).optional(),
-  accent: z.string(),
-  highlight: z.boolean().optional(),
 });
 
 const talks = defineCollection({
@@ -170,23 +170,16 @@ const projects = defineCollection({
   schema: projectSchema,
 });
 
-const about = defineCollection({
-  loader: file('./src/content/about/timeline.json', {
-    parser: fileContent => parseJsonArray(fileContent, getAboutTimelineItemId),
-  }),
-  schema: aboutTimelineItemSchema,
-});
-
 function getTalkId(item: z.infer<typeof talkSchema>, index: number) {
   const dateStr =
     item.date instanceof Date
       ? item.date.toISOString().split('T')[0]
       : String(item.date).split('T')[0];
-  return `${dateStr}-${toId(item.title) || index.toString()}`;
+  return `${dateStr}-${slugify(item.title) || index.toString()}`;
 }
 
 function getYearTitleId(item: { year: number; title: string }, index: number) {
-  return `${item.year}-${toId(item.title) || index.toString()}`;
+  return `${item.year}-${slugify(item.title) || index.toString()}`;
 }
 
 function getPublicationId(item: z.infer<typeof publicationSchema>, index: number) {
@@ -197,12 +190,7 @@ function getProjectId(item: z.infer<typeof projectSchema>, index: number) {
   return getYearTitleId(item, index);
 }
 
-function getAboutTimelineItemId(item: z.infer<typeof aboutTimelineItemSchema>, index: number) {
-  return `${toId(item.title) || 'timeline-item'}-${index}`;
-}
-
 export const collections = {
-  about,
   blog,
   projects,
   publications,

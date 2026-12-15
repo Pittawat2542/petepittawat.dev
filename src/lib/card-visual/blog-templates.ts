@@ -1,4 +1,4 @@
-import type { Template } from './abstract.ts';
+import type { Template } from './types.ts';
 
 // Translation IDs are shared across languages, unlike titles and localized tags.
 export function blogFamily(id: string): keyof typeof blogTemplates {

@@ -1,19 +1,44 @@
 ---
 import { buttonVariants } from '@/components/ui/navigation/Button';
+import MotionToggle from '@/components/ui/navigation/MotionToggle.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/ui/core/PageIntro.astro';
 import Container from '@/components/ui/core/Container.astro';
-import { ArrowRight, Pause, Play, Search } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/constants';
+import { ArrowRight, Search } from 'lucide-react';
 Astro.response.status = 404;
 const destinations = [
-  { href: '/blog/', title: 'Writing', description: 'Essays, experiments, and field notes.' },
-  { href: '/projects/', title: 'Projects', description: 'Tools and systems built along the way.' },
-  { href: '/publications/', title: 'Publications', description: 'The full research record.' },
-  { href: '/talks/', title: 'Talks', description: 'Presentations, panels, and workshops.' },
-];
+  {
+    key: 'blog',
+    href: '/blog/',
+    title: 'Writing',
+    description: 'Essays, experiments, and field notes.',
+  },
+  {
+    key: 'projects',
+    href: '/projects/',
+    title: 'Projects',
+    description: 'Tools and systems built along the way.',
+  },
+  {
+    key: 'publications',
+    href: '/publications/',
+    title: 'Publications',
+    description: 'The full research record.',
+  },
+  {
+    key: 'talks',
+    href: '/talks/',
+    title: 'Talks',
+    description: 'Presentations, panels, and workshops.',
+  },
+] as const;
 ---
 
-<BaseLayout title="404 - Page Not Found" description="The page you were looking for doesn't exist.">
+<BaseLayout
+  title={`Page Not Found - ${SITE_CONFIG.title}`}
+  description="The page you were looking for doesn't exist."
+>
   <div class="lost">
     <Container>
       <svg class="orbit" viewBox="0 0 550 220" role="img" aria-label="404">
@@ -111,12 +136,8 @@ const destinations = [
       <svg class="track" aria-hidden="true">
         <ellipse cx="50%" cy="50%" rx="50%" ry="50%" />
       </svg>
-      {destinations.map(({ href, title, description }) => (
-        <a
-          href={href}
-          style={`--tint:var(--accent-${href.slice(1)})`}
-          aria-description={description}
-        >
+      {destinations.map(({ key, href, title, description }) => (
+        <a href={href} style={`--tint:var(--accent-${key})`} aria-description={description}>
           <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true">
             <use href="#spark" />
           </svg>
@@ -124,19 +145,14 @@ const destinations = [
         </a>
       ))}
     </nav>
-    <button
-      type="button"
-      class={buttonVariants({ variant: 'subtle', class: 'star-motion-toggle' })}
-      aria-pressed="false"
-      data-motion-toggle
-      aria-label="Pause motion"
-      hidden
-    >
-      <Pause size={16} aria-hidden="true" />
-      <Play size={16} aria-hidden="true" />
-      <span aria-hidden="true">Pause motion</span>
-      <span aria-hidden="true">Resume motion</span>
-    </button>
+    <MotionToggle class="star-motion-toggle" hidden>
+      <span class="pause-label" aria-hidden="true">
+        Pause motion
+      </span>
+      <span class="resume-label" aria-hidden="true">
+        Resume motion
+      </span>
+    </MotionToggle>
   </div>
 </BaseLayout>
 
@@ -335,16 +351,9 @@ const destinations = [
     bottom: 4px;
     min-height: var(--control-height);
   }
-  .star-motion-toggle[aria-pressed='false'] :global(.lucide-play),
-  .star-motion-toggle[aria-pressed='true'] :global(.lucide-pause),
-  .star-motion-toggle[aria-pressed='false'] span:last-child,
-  .star-motion-toggle[aria-pressed='true'] span:first-of-type {
+  :global(html:not([data-motion-paused])) .star-motion-toggle .resume-label,
+  :global(html[data-motion-paused]) .star-motion-toggle .pause-label {
     display: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lost .star-motion-toggle {
-      display: none;
-    }
   }
   @keyframes star-twinkle {
     from {
@@ -428,7 +437,8 @@ const destinations = [
     .star-links a {
       gap: var(--space-1);
     }
-    .star-motion-toggle span {
+    .star-motion-toggle .pause-label,
+    .star-motion-toggle .resume-label {
       display: none;
     }
     .star-motion-toggle {

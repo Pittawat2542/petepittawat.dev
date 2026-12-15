@@ -1,4 +1,6 @@
-export type BlogTranslationLocale = 'en' | 'th';
+import type { Locale } from './locale.ts';
+
+export type BlogTranslationLocale = Locale;
 export const BLOG_TRANSLATION_LOCALES: BlogTranslationLocale[] = ['en', 'th'];
 
 export type BlogTranslationPostLike = {
@@ -72,14 +74,6 @@ export function getPreferredBlogPosts<T extends BlogTranslationPostLike>(
     .filter((post): post is T => Boolean(post));
 }
 
-export function getBlogLanguageName(locale: BlogTranslationLocale) {
-  return locale === 'th' ? 'Thai' : 'English';
-}
-
-export function getBlogExclusiveLocaleLabel(locale: BlogTranslationLocale) {
-  return `${getBlogLanguageName(locale)} only`;
-}
-
 function buildBlogLanguageState<T extends BlogTranslationPostLike>(
   group: readonly T[],
   current: T,
@@ -138,15 +132,6 @@ export function getBlogPostLanguageState<T extends BlogTranslationPostLike>(
   // A preview may link to its published sibling, never the reverse.
   const group = [post, ...published.filter(other => other.id !== post.id)];
   return buildBlogLanguageState(group, post, post.data.lang);
-}
-
-export function getAlternateBlogPost<T extends BlogTranslationPostLike>(
-  post: T,
-  groups: BlogTranslationGroups<T>
-) {
-  const group = groups[getBlogTranslationKey(post)];
-  if (!group) return undefined;
-  return group.find(candidate => candidate.data.lang !== post.data.lang);
 }
 
 export function getBlogPostRouteSlug(post: Pick<BlogTranslationPostLike, 'data'>) {

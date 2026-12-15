@@ -1,27 +1,6 @@
-interface ServiceItem {
-  venue: string;
-  badge?: string;
-  journal?: boolean;
-  eventMonth?: number;
-  roles: readonly string[];
-  cycle?: string;
-  year?: number;
-  years?: readonly number[];
-  url?: string;
-  links?: readonly { year: number; url: string }[];
-}
+import { z } from 'astro/zod';
 
-export interface ServiceEntry {
-  badge: string;
-  journal: boolean;
-  eventMonth: number;
-  venue: string;
-  role: string;
-  url: string | undefined;
-  cycles: string[];
-}
-
-export const months = [
+export const MONTH_NAMES = [
   'January',
   'February',
   'March',
@@ -34,7 +13,55 @@ export const months = [
   'October',
   'November',
   'December',
-];
+] as const;
+
+export const months: readonly string[] = MONTH_NAMES;
+
+const serviceLinkSchema = z.object({
+  year: z.number().int(),
+  url: z.url(),
+});
+
+export const serviceItemSchema = z.object({
+  venue: z.string().min(1),
+  badge: z.string().min(1).optional(),
+  journal: z.boolean().optional(),
+  eventMonth: z.number().int().min(1).max(12).optional(),
+  roles: z.array(z.string().min(1)).min(1),
+  cycle: z.enum(MONTH_NAMES).optional(),
+  year: z.number().int().optional(),
+  years: z.array(z.number().int()).optional(),
+  url: z.url().optional(),
+  links: z.array(serviceLinkSchema).optional(),
+});
+
+export const academicServicesSchema = z.object({
+  sections: z.array(
+    z.object({
+      type: z.enum(['conferences', 'journals']),
+      label: z.string().min(1),
+      items: z.array(serviceItemSchema),
+    })
+  ),
+});
+
+export type ServiceItem = z.infer<typeof serviceItemSchema>;
+export type AcademicServicesData = z.infer<typeof academicServicesSchema>;
+
+export interface ServiceEntry {
+  badge: string;
+  journal: boolean;
+  eventMonth: number;
+  venue: string;
+  roles: readonly string[];
+  role: string;
+  url: string | undefined;
+  cycles: string[];
+}
+
+export function parseAcademicServices(raw: unknown): AcademicServicesData {
+  return academicServicesSchema.parse(raw);
+}
 
 function latestMonth(entry: ServiceEntry) {
   return Math.max(0, ...entry.cycles.map(cycle => months.indexOf(cycle) + 1)) || entry.eventMonth;
@@ -66,6 +93,7 @@ export function academicTimeline(items: readonly ServiceItem[]) {
           journal: !!item.journal,
           eventMonth: item.eventMonth ?? 0,
           venue: item.venue,
+          roles: item.roles,
           role,
           url,
           cycles: item.cycle ? [item.cycle] : [],

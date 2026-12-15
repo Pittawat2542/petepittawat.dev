@@ -1,8 +1,8 @@
-import { profiles } from '../../../data/site/profiles.ts';
+import { profiles } from './profiles.ts';
 import type { SimpleIcon } from 'simple-icons';
 import { siGithub, siGooglescholar, siInstagram, siOrcid } from 'simple-icons';
 
-export interface FooterSocialLink {
+export interface SocialLinkItem {
   group: 'research' | 'elsewhere';
   href: string;
   label: string;
@@ -19,7 +19,8 @@ const icons = {
   'Google Scholar': siGooglescholar,
   ORCID: siOrcid,
 };
-export const socialLinks: FooterSocialLink[] = profiles.map(profile => ({
+
+export const socialLinks: SocialLinkItem[] = profiles.map(profile => ({
   ...profile,
   brandIcon: icons[profile.label],
 }));

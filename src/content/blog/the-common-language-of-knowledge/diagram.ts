@@ -1,19 +1,15 @@
-export type Language = 'en' | 'th';
-type Translate = (en: string, th: string) => string;
+import {
+  diagramThemeCss,
+  escapeXml,
+  renderDiagramSvg,
+  type Translate,
+} from '../../../lib/article-diagram.ts';
+import type { Locale } from '../../../lib/locale.ts';
 
-// Standalone SVGs inherit color-scheme, but not the page's CSS variables.
-// Match brand.css and the sky behind the article's cover illustration.
+export type Language = Locale;
+
 const styles = `
-svg {
-  --sky:#e3eeff; --center:#fbfdff; --ink:#142038; --body:#465268;
-  --accent:#2c61ce; --line:#4878cf; --rim:#a8c5f5; --paper:#fbfdff;
-}
-@media (prefers-color-scheme:dark) {
-  svg {
-    --sky:#080f1d; --center:#162d56; --ink:#f4f7fd; --body:#cad6ec;
-    --accent:#9fbbee; --line:#80aaf4; --rim:#395987; --paper:#101e36;
-  }
-}
+${diagramThemeCss('--paper')}
 text { text-anchor:middle; font:650 26px Anuphan,system-ui,sans-serif; fill:var(--ink) }
 .head { font-size:36px; font-weight:750; letter-spacing:-.5px }
 .detail { font:500 22px Krub,system-ui,sans-serif; fill:var(--body) }
@@ -28,24 +24,23 @@ export function diagram(
   description: [string, string],
   draw: (t: Translate) => string
 ) {
-  return (lang: Language) => {
-    const t: Translate = (en, th) =>
-      (lang === 'th' ? th : en).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" lang="${lang}">
-<title>${t(...title)}</title><desc>${t(...description)}</desc>
-<style>${styles}</style>
-<defs>
-  <radialGradient id="sky" r="69%"><stop stop-color="var(--center)"/><stop offset="1" stop-color="var(--sky)"/></radialGradient>
+  return (lang: Locale) => {
+    const t: Translate = (en, th) => escapeXml(lang === 'th' ? th : en);
+    return renderDiagramSvg({
+      height: 600,
+      lang,
+      title: lang === 'th' ? title[1] : title[0],
+      description: lang === 'th' ? description[1] : description[0],
+      styles,
+      defs: `<radialGradient id="sky" r="69%"><stop stop-color="var(--center)"/><stop offset="1" stop-color="var(--sky)"/></radialGradient>
   <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bad6ff"/></linearGradient>
   <linearGradient id="blue" x2=".4" y2="1"><stop stop-color="#3974e9"/><stop offset="1" stop-color="#2351ae"/></linearGradient>
   <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6 1.5 3Z" fill="var(--line)"/></marker>
-  <path id="spark" fill="#ffb640" d="M0-14Q2-2 13 0Q2 2 0 14Q-2 2-13 0Q-2-2 0-14"/>
-</defs>
-<rect width="900" height="600" fill="url(#sky)"/>
-<path d="M42 94h.1M79 53h.1M815 73h.1M862 127h.1M38 518h.1M845 552h.1M76 561h.1M869 494h.1" stroke="var(--rim)" stroke-linecap="round" stroke-width="5"/>
+  <path id="spark" fill="#ffb640" d="M0-14Q2-2 13 0Q2 2 0 14Q-2 2-13 0Q-2-2 0-14"/>`,
+      body: `<path d="M42 94h.1M79 53h.1M815 73h.1M862 127h.1M38 518h.1M845 552h.1M76 561h.1M869 494h.1" stroke="var(--rim)" stroke-linecap="round" stroke-width="5"/>
 ${label(450, 59, t(...title), 'head')}
-${draw(t)}
-</svg>`;
+${draw(t)}`,
+    });
   };
 }
 

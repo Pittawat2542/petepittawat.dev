@@ -1,4 +1,5 @@
 import { URL } from 'node:url';
+import type { APIContext } from 'astro';
 import { getContainerRenderer as mdxRenderer } from '@astrojs/mdx/container-renderer';
 import { getContainerRenderer as reactRenderer } from '@astrojs/react/container-renderer';
 import rss from '@astrojs/rss';
@@ -14,7 +15,8 @@ import {
   groupBlogPostsByTranslation,
 } from '@/lib/blog-translations';
 
-export async function GET(context) {
+export async function GET(context: APIContext) {
+  const site = context.site ?? new URL(SITE_CONFIG.url);
   const renderers = await loadRenderers([mdxRenderer(), reactRenderer()]);
   const container = await AstroContainer.create({ renderers });
   const posts = getPreferredBlogPosts(groupBlogPostsByTranslation(await getBlogPosts()), 'en').sort(
@@ -37,8 +39,8 @@ export async function GET(context) {
         categories.push(`series:${post.data.seriesSlug}`);
       }
 
-      const url = new URL(getBlogPostDestination(post), context.site);
-      let content;
+      const url = new URL(getBlogPostDestination(post), site);
+      let content: string;
       if (post.data.externalUrl) {
         content = externalFeedHtml(description, url);
       } else {
@@ -61,7 +63,7 @@ export async function GET(context) {
   return rss({
     title: SITE_CONFIG.title,
     description: SITE_CONFIG.description,
-    site: context.site,
+    site,
     items,
     customData: '<language>en</language>',
   });

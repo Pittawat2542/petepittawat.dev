@@ -1,6 +1,8 @@
+import type { Locale } from './locale.ts';
+
 export const searchTypes = ['blog', 'project', 'publication', 'talk', 'page'] as const;
 export type SearchItemType = (typeof searchTypes)[number];
-export type SearchLocale = 'en' | 'th';
+export type SearchLocale = Locale;
 export type SearchItemLocale = SearchLocale;
 
 export type SearchExtra = Record<string, string | number | boolean | null | undefined>;

@@ -2,17 +2,16 @@ import type { APIContext } from 'astro';
 import { siteCopyEn } from '@/data/site/copy';
 import {
   getBlogPostDestination,
+  getBlogTranslationKey,
   getPreferredBlogPosts,
   groupBlogPostsByTranslation,
 } from '@/lib/blog-translations';
 import { getBlogPosts, getProjects, getPublications, getTalks } from '@/lib/content';
 import { buildPageSearchItems } from '@/lib/search-page-items';
 import { collectionMetadata } from '@/lib/collection-listing';
-import type { SearchItem, SearchItemVariant } from '@/lib/search-contract';
+import type { SearchItem, SearchItemVariant, SearchLocale } from '@/lib/search-contract';
 
 export const prerender = true;
-
-type SearchLocale = 'en' | 'th';
 
 function createEnglishItem(
   item: Omit<
@@ -49,7 +48,7 @@ export async function GET(_context: APIContext) {
   const canonicalBlogPosts = getPreferredBlogPosts(groupedBlogPosts, 'en');
 
   for (const canonicalPost of canonicalBlogPosts) {
-    const translationId = canonicalPost.data.translationId ?? canonicalPost.data.slug;
+    const translationId = getBlogTranslationKey(canonicalPost);
     const group = groupedBlogPosts[translationId] ?? [canonicalPost];
     const enPost = group.find(post => post.data.lang === 'en');
     const thPost = group.find(post => post.data.lang === 'th');
@@ -89,7 +88,7 @@ export async function GET(_context: APIContext) {
         type: 'project',
         title: project.title,
         description: project.summary,
-        path: `/projects#${anchor}`,
+        path: `/projects/#${anchor}`,
         tags: project.tags,
         date: project.year,
         extra: {},
@@ -105,7 +104,7 @@ export async function GET(_context: APIContext) {
         type: 'publication',
         title: publication.title,
         description: `${publication.authors} — ${publication.venue}`,
-        path: `/publications#${anchor}`,
+        path: `/publications/#${anchor}`,
         tags: publication.tags,
         date: publication.year,
         extra: { venue: publication.venue, type: publication.type },
@@ -121,7 +120,7 @@ export async function GET(_context: APIContext) {
         type: 'talk',
         title: talk.title,
         description: [talk.audience, talk.mode, talk.venue].filter(Boolean).join(' — '),
-        path: `/talks#${anchor}`,
+        path: `/talks/#${anchor}`,
         tags: talk.tags,
         date: talk.date.toISOString(),
       })
