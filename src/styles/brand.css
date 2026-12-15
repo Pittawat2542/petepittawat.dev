@@ -16,15 +16,11 @@
   --brand-primary: var(--pittawat-blue);
   --brand-primary-variant: color-mix(in oklab, var(--brand-primary) 88%, black);
   --brand-secondary: oklch(from var(--pittawat-blue) l calc(c * 0.5) h);
-  --brand-secondary-variant: color-mix(in oklab, var(--brand-secondary) 88%, black);
   --brand-error: var(--pittawat-red);
   --brand-warning: var(--pittawat-amber);
   --brand-success: var(--pittawat-mint);
   --brand-on-solid: #fff;
   --brand-on-primary: var(--brand-on-solid);
-  --brand-on-primary-variant: var(--brand-on-solid);
-  --brand-on-secondary: var(--brand-on-solid);
-  --brand-on-secondary-variant: var(--brand-on-solid);
   --brand-on-error: var(--brand-on-solid);
   --brand-on-warning: var(--brand-on-solid);
   --brand-on-success: var(--brand-on-solid);
@@ -32,29 +28,10 @@
   --brand-hover: var(--brand-primary-variant);
   --brand-link-dark: color-mix(in oklab, var(--pittawat-blue) 44%, white);
 
-  /* Keep the glow behind artwork and blur only the backdrop of UI surfaces. */
-  --brand-orbit-glow: conic-gradient(
-    from 12deg,
-    transparent,
-    var(--brand-link-dark) 13%,
-    var(--brand-primary) 22%,
-    transparent 36%,
-    var(--brand-primary) 54%,
-    var(--brand-link-dark) 61%,
-    var(--brand-primary) 69%,
-    transparent 88%
-  );
-  --brand-orbit-blur: blur(clamp(16px, 2.2vw, 32px));
   --brand-page-glow: radial-gradient(
     ellipse 55% 100% at 80% 0%,
     color-mix(in oklab, var(--brand-primary) 22%, transparent),
     transparent
-  );
-  --brand-nav-gradient: linear-gradient(
-    110deg,
-    color-mix(in oklab, var(--brand-primary) 12%, transparent),
-    transparent 40%,
-    color-mix(in oklab, var(--brand-primary) 7%, transparent)
   );
   --brand-panel-opacity: 100%;
   --brand-nav-opacity: 100%;
@@ -107,9 +84,6 @@
     --brand-panel-opacity: 100%;
     --brand-nav-opacity: 100%;
     --brand-nav-filter: none;
-    --brand-nav-gradient: none;
     --brand-page-glow: none;
-    --brand-orbit-glow: none;
-    --brand-orbit-blur: none;
   }
 }

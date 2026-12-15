@@ -74,6 +74,7 @@ test('runtime UI consumes shared color roles', () => {
   const errors = sources.flatMap(({ path, source }) => {
     if (['src/styles/brand.css', 'src/styles/tokens.css'].includes(path)) return [];
     const art = [
+      'src/components/layout/core/Footer.astro',
       'src/components/sections/hero/HeroPortrait.astro',
       'src/styles/components/summit.css',
       'src/styles/components/listing-horizon.css',

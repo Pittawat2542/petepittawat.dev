@@ -47,7 +47,7 @@
   --action-lift: 0px;
   --action-shadow: none;
 }
-:root:is(.light, .palette-light) .site-header {
+:root.light .site-header {
   /* The header already blurs the backdrop. Paint the tint on the first frame. */
   --button-hover-fill: var(--surface-hover);
   --button-hover-filter: none;

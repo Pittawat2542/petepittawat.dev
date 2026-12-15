@@ -59,7 +59,6 @@
     0 1px 3px rgb(var(--shadow-ink) / 16%), 0 6px 18px -8px rgb(var(--shadow-ink) / 40%);
   --shadow-overlay: 0 24px 80px -24px rgb(0 0 0 / 55%);
   --surface-overlay: var(--panel);
-  --tint-hover: 8%;
   --tint-subtle: 10%;
   --opacity-disabled: 0.5;
   /* Mix white into the glass so the backdrop stays visible and opaque fallbacks stay solid. */
@@ -99,7 +98,6 @@
   --border: var(--brand-dark-border);
   --input: var(--border);
   --ring: var(--color-accent-primary);
-  --radius: var(--radius-card);
 
   /* Motion. Keep the design values available to the offline CSS exporter. */
   --motion-time-press: 90ms;
@@ -119,23 +117,13 @@
   --motion-spring-default: cubic-bezier(0.22, 0.85, 0.3, 1.08);
   --motion-spring-accent: cubic-bezier(0.22, 0.85, 0.3, 1.2);
   --motion-ease-standard: var(--motion-spring-default);
-  --motion-ease-emphasized: var(--motion-spring-accent);
   --motion-ease-decelerate: var(--motion-spring-settle);
   --default-transition-timing-function: var(--motion-spring-default);
   --default-transition-duration: var(--motion-duration-normal);
-  --motion-ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --motion-time-stagger: 40ms;
-  --motion-stagger-xs: var(--motion-time-stagger);
-  --motion-stagger-sm: 60ms;
-  --motion-stagger-md: 100ms;
-  --motion-stagger-lg: 160ms;
 
   /* Elevation and contrast on top of images. */
   /* Fixed contrast surfaces remain dark even in the light theme. */
   --surface-media: var(--brand-dark-canvas);
-  --text-on-dark: var(--brand-dark-ink);
-  --surface-switch-track: var(--brand-light-body);
-  --surface-switch-grip: var(--brand-light-muted);
   --surface-cover-paper: #faf9ff;
 
   /* Shared channels keep the opacity and geometry local to each layer. */
@@ -147,8 +135,6 @@
   --shadow-raised: 0 6px 16px -4px rgb(var(--shadow-ink) / 32%);
   --shadow-floating: 0 12px 28px -8px rgb(var(--shadow-ink) / 48%);
   --shadow-thumb: 0 1px 3px rgb(var(--shadow-ink) / 20%);
-  --shadow-thumb-raised:
-    0 4px 6px -1px rgb(var(--shadow-ink) / 38%), 0 1px 2px rgb(var(--shadow-ink) / 20%);
   --shadow-menu: 0 8px 30px rgb(var(--shadow-ink) / 16%);
   --surface-search-tags: rgb(var(--highlight-rgb) / 1%);
 
@@ -230,7 +216,6 @@
   --color-accent-gold: var(--brand-dark-gold);
   --color-accent-rose: var(--brand-dark-rose);
   --surface-page: var(--color-canvas);
-  --surface-page-themed: var(--surface-page);
   --surface-panel-strong: var(--panel);
   --surface-card: var(--panel);
   --card-hover-fill: light-dark(var(--surface-card), var(--surface-hover));
@@ -279,7 +264,6 @@
   --site-chrome-focus-ring: var(--focus-ring);
 
   /* Navigation */
-  --nav-bg: var(--panel);
   --nav-height: var(--space-16);
   --nav-content-max-width: var(--site-chrome-max-width);
   --nav-padding-x: var(--site-chrome-padding-x);
@@ -288,11 +272,6 @@
   --nav-active-rule: var(--brand-primary);
   --nav-inset: 0px;
   --nav-active-rule-height: 3px;
-
-  /* Shape */
-  --shape-squircle-radius-lg: var(--radius-card);
-  --shape-squircle-radius-md: var(--radius-control);
-  --shape-squircle-radius-sm: var(--radius-control);
 
   /* Legacy color aliases kept for existing components and Tailwind theme mapping. */
   --accent: var(--color-accent-primary);
@@ -321,8 +300,6 @@
   --media-card-accent-soft: color-mix(in oklab, var(--card-accent, var(--accent)) 12%, transparent);
 }
 
-/* A palette-only preview keeps its own layout, borders and motion. */
-:root.palette-light,
 :root.light {
   --text-info: var(--brand-primary-variant);
   --text-success: color-mix(in oklab, var(--brand-success) 84%, black);
@@ -368,11 +345,10 @@
     :root {
       --panel-opacity: 64%;
     }
-    :root:not(.palette-light, .light) {
+    :root:not(.light) {
       --button-hover: rgb(248 252 255 / 90%);
       --button-pressed: rgb(248 252 255 / 97%);
     }
-    :root.palette-light,
     :root.light {
       --panel-opacity: 56%;
       --panel-gradient: linear-gradient(to bottom, rgb(255 255 255 / 5%), transparent 12px);
@@ -420,7 +396,7 @@
 }
 
 /* Sample t = 0…2π at π/12 intervals and normalize by the last sample.
-   Settle uses 1 − (1+t)exp(−t). Default and accent follow browline.js
+   Settle uses 1 − (1+t)exp(−t). Default and accent follow browline.ts
    with damping factors 1.2 and 0.9 (one 2.4% or 6.3% rebound). */
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
@@ -517,9 +493,5 @@
     --motion-duration-normal: 1ms;
     --motion-duration-slow: 1ms;
     --motion-duration-emphasized: 1ms;
-    --motion-stagger-xs: 0ms;
-    --motion-stagger-sm: 0ms;
-    --motion-stagger-md: 0ms;
-    --motion-stagger-lg: 0ms;
   }
 }

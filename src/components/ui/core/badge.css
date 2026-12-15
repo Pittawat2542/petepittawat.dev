@@ -9,7 +9,7 @@
   --fill-opacity: 80%;
   color: var(--badge-ink, var(--color-on-accent));
   background-color: var(--action-fill);
-  &:where(:root.light *, :root.palette-light *) {
+  &:where(:root.light *) {
     background-image:
       radial-gradient(
         ellipse 65% 145% at 80% 0%,
